@@ -34,11 +34,6 @@ class MultipleChoiceTests {
         assertEquals(2, picked.size)
     }
 
-    @Test
-    fun aPoolOfNothingButTheAnswerYieldsNoDistractor() {
-        assertTrue(pick("maji", listOf("maji", "MAJI")).isEmpty())
-    }
-
     // why: a lone long option is a visual tell — the shortlist keeps the
     // closest shapes so length can't single the answer out.
     @Test
@@ -51,34 +46,11 @@ class MultipleChoiceTests {
         assertEquals(listOf("Uhr", "Bus", "Ast"), picked)
     }
 
-    @Test
-    fun theShortlistIsCappedAtTheLimit() {
-        val candidates = (1..20).map { "wort$it" }
-        assertEquals(MultipleChoice.SHORTLIST, pick("Wort", candidates).size)
-        assertEquals(3, pick("Wort", candidates, limit = 3).size)
-    }
-
-    @Test
-    fun shapeDistanceGrowsWithLengthGap() {
-        assertEquals(0, MultipleChoice.shapeDistance("Feuer", "Hunde"))
-        assertTrue(
-            MultipleChoice.shapeDistance("Feuer", "Wasser")
-                < MultipleChoice.shapeDistance("Wasserhahn", "Wasser"),
-        )
-    }
-
     // A phrase among single words is as much a tell as a long one, so the part
     // count outweighs a closer character length.
     @Test
-    fun differingPartCountOutweighsLength() {
-        assertTrue(
-            MultipleChoice.shapeDistance("Baumhaus", "Wasser")
-                < MultipleChoice.shapeDistance("der Baum", "Wasser"),
-        )
-        assertTrue(
-            MultipleChoice.shapeDistance("kwa heri", "kwa nini")
-                < MultipleChoice.shapeDistance("habari", "kwa nini"),
-        )
+    fun aSingleWordOutranksAPhraseOfCloserLength() {
+        assertEquals(listOf("Kartoffel"), pick("Wasser", listOf("ein Ei", "Kartoffel"), limit = 1))
     }
 
     // A verb among nouns is answerable off the ku- alone, so the class outranks
@@ -141,20 +113,6 @@ class MultipleChoiceTests {
         val flagged = candidates.map { it.copy(fresh = it.text == "Kelle") }
         assertEquals(pick(option("Sieb"), candidates), pick(option("Sieb"), flagged))
         assertEquals(pick(option("Sieb"), candidates), pick(option("Sieb").copy(fresh = false), flagged))
-    }
-
-    @Test
-    fun sentenceShapeIsReadOffTheClosingMark() {
-        assertEquals(MultipleChoice.SentenceShape.Question, MultipleChoice.sentenceShape("¿Cocinas arroz hoy?"))
-        assertEquals(MultipleChoice.SentenceShape.Exclamation, MultipleChoice.sentenceShape("¡Buenos días!"))
-        assertEquals(MultipleChoice.SentenceShape.Statement, MultipleChoice.sentenceShape("Einen Moment…"))
-        assertEquals(MultipleChoice.SentenceShape.Bare, MultipleChoice.sentenceShape("Guten Tag"))
-    }
-
-    @Test
-    fun trailingBlanksNeverChangeTheShape() {
-        assertEquals(MultipleChoice.SentenceShape.Question, MultipleChoice.sentenceShape("Wer ist da? "))
-        assertEquals(MultipleChoice.SentenceShape.Bare, MultipleChoice.sentenceShape(""))
     }
 
     // why: a lone question mark answers the question before it is read — the

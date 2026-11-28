@@ -1,9 +1,10 @@
 package net.spross.kern.session
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class DayMarkTests {
@@ -20,14 +21,12 @@ class DayMarkTests {
         assertNotEquals(DayMark.done(worked = true, streak = 3).emoji, DayMark.done(worked = false, streak = 3).emoji)
     }
 
+    /** The card's own emoji gives way to the run's flame, which carries the count. */
     @Test
-    fun withARunTheRoundCardWearsTheFlame() {
-        assertEquals(DayMark(null, true), DayMark.offer(streak = 4))
-    }
-
-    @Test
-    fun aLongRunLetsTheCountSpeakForItself() {
-        assertTrue(DayMark.showsUnit(streak = 3))
-        assertFalse(DayMark.showsUnit(streak = 106))
+    fun aStandingRunShowsTheFlame() {
+        val withRun = DayMark.offer(streak = 4)
+        assertNull(withRun.emoji)
+        assertTrue(withRun.counted)
+        assertNotNull(DayMark.offer(streak = 0).emoji)
     }
 }

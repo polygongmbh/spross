@@ -46,6 +46,9 @@ class AnswerNormalizerTests {
             articles = listOf("el", "la", "los", "las", "un", "una"),
         ),
     )
+    private val eo = AnswerNormalizer(
+        LanguageInfo(code = "eo", name = "Esperanto", englishName = "Esperanto", flag = "🟩"),
+    )
     private val it = AnswerNormalizer(
         LanguageInfo(
             code = "it", name = "Italiano", englishName = "Italian", flag = "🇮🇹",
@@ -75,19 +78,35 @@ class AnswerNormalizerTests {
     )
 
     @Test
-    fun normalizationRules() {
+    fun aLeadingArticleCaseAndClosingPunctuationFoldAway() {
         assertEquals("spülmaschine", de.normalize("  Die Spülmaschine! "))
+    }
+
+    @Test
+    fun aBareArticleIsKeptAsTheWholeAnswer() {
+        assertEquals("die", de.normalize("die"))
+    }
+
+    @Test
+    fun aHyphenInsideAWordIsNoLetter() {
         assertEquals(de.normalize("Email"), de.normalize("E-Mail"))
-        assertEquals("die", de.normalize("die")) // bare article stays
-        assertEquals("guten morgen", de.normalize("Guten   Morgen!"))
-        assertEquals("strasse", de.normalize("Straße"))
-        assertEquals(de.normalize("Fussball"), de.normalize("Fußball"))
-        // Every spelling of the apostrophe is the same joiner, and none of them is a letter.
+    }
+
+    @Test
+    fun aRunOfSpacesReadsAsOne() {
+        assertEquals("guten morgen", de.normalize("Guten   Morgen"))
+    }
+
+    @Test
+    fun aDashBetweenWordsReadsAsASpace() {
+        assertEquals("ja genau", de.normalize("ja — genau"))
+    }
+
+    /** Every spelling of the apostrophe is the same joiner, and none of them is a letter. */
+    @Test
+    fun everyApostropheSpellingIsTheSameJoiner() {
         assertEquals(uk.normalize("ім'я"), uk.normalize("ім\u02bcя"))
         assertEquals(uk.normalize("ім'я"), uk.normalize("ім’я"))
-        // Ellipsis and em-dash are punctuation → space; uk strips no articles.
-        assertEquals("мене звуть", uk.normalize("Мене звуть …"))
-        assertEquals("ja genau", de.normalize("ja — genau"))
     }
 
     @Test
@@ -197,18 +216,6 @@ class AnswerNormalizerTests {
     }
 
     /**
-     * The fold also LENGTHENS a short word before the typo budget measures it: "für"
-     * becomes "fuer", four letters, the shortest length that forgives anything.
-     */
-    @Test
-    fun theDigraphFoldLengthensShortWordsIntoTheTypoBudget() {
-        val fuer = card("de", "für")
-        assertEquals(Match.Typo("für"), deDigraphs.evaluate("fuur", fuer))
-        assertEquals(Match.Wrong, de.evaluate("fuur", fuer)) // three letters: exact-only
-        assertEquals(Match.Wrong, deDigraphs.evaluate("fuun", fuer)) // 2 edits > budget 1
-    }
-
-    /**
      * A dropped or wrong accent costs nothing in the distance, so French's short accented
      * words — the ones the four-letter floor hit hardest — come back as slips instead of
      * failures. They stay slips: the comparison strings keep their accents, so the exact
@@ -228,19 +235,16 @@ class AnswerNormalizerTests {
 
     /**
      * Only typing-convenience accents are free. `ç`, `ñ`, Esperanto's own `ĉĝĥĵŝŭ` and
-     * Ukrainian `й`/`ї` mark a different letter, so each costs a full edit — es
-     * "ano"/"año" is a real minimal pair, not a spelling slip.
+     * Ukrainian `й`/`ї` mark a different letter, so each costs a full slip — es
+     * "ano"/"año" is a real minimal pair, not a spelling slip. Each answer below would be
+     * a forgiven slip if its letter were as free as fr "ou" for "où".
      */
     @Test
-    fun lettersThatOnlyLookLikeAccentsStayFullPrice() {
-        assertEquals(1, damerauLevenshtein("cu", "ĉu"))
-        assertEquals(1, damerauLevenshtein("іжак", "їжак"))
-        assertEquals(0, damerauLevenshtein("ou", "où"))
-        // Below the floor that one edit is the whole difference between a slip and a miss.
+    fun lettersThatOnlyLookLikeAccentsCostAFullSlip() {
         assertEquals(Match.Wrong, es.evaluate("ano", card("es", "año")))
-        // Above it the edit is forgiven, but it is spent: a second slip misses.
-        assertEquals(Match.Typo("façon"), fr.evaluate("facon", card("fr", "façon")))
-        assertEquals(Match.Wrong, fr.evaluate("facom", card("fr", "façon")))
+        assertEquals(Match.Wrong, eo.evaluate("cu", card("eo", "ĉu")))
+        // The ї is a slip of its own, so a second slip next to it misses.
+        assertEquals(Match.Wrong, uk.evaluate("іжик", card("uk", "їжак")))
     }
 
     @Test

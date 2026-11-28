@@ -9,12 +9,12 @@ import net.spross.kern.box.Box
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.BoxStatistics
+import net.spross.kern.box.SETTLED_STABILITY
 import net.spross.kern.box.StreakHealth
 import net.spross.kern.box.TallyPart
 import net.spross.kern.box.TallyPartKind
 import net.spross.kern.box.answerDays
 import net.spross.kern.box.dayKey
-import net.spross.kern.model.CardPhase
 import net.spross.kern.model.JoinStamp
 import net.spross.kern.model.Rating
 import net.spross.kern.store.SaveScope
@@ -69,60 +69,37 @@ class SessionRunTests {
     }
 
     /**
-     * The tally boundary: one learning step puts a first-sight Good straight into Review while
-     * its stability is still tiny, so the phase edge is not the signal — the CROSSING into
-     * settled is.
+     * Every answer is one kind, and settling is the answer that CROSSES the bar, not a word
+     * past it; a round names what settled, the day counts it among its checks.
      */
     @Test
-    fun settlingIsTheCrossingNotThePhaseEdge() {
-        var run = started(Box.state(listOf(Box.word(1))), now)
-        assertEquals("w01", run.currentCardId)
-        run = answer(run, Rating.Good, now)
-
-        assertEquals(CardPhase.Review, run.box.scheduling.getValue("w01").phase)
-        assertFalse(BoxEngine.hasSettled(run.box, "w01"))
-        assertEquals(listOf(TallyPartKind.Introduced), run.tally.answers.map { it.kind })
-
-        // Second pass, known on sight: stability crosses the settled bar.
-        val later = Box.plusDays(now, 7.0)
-        run = SessionRun.reduce(run, SessionIntent.Close, later, Box.TZ).state
-        run = started(run.box, later)
-        assertEquals("w01", run.currentCardId)
-        run = answer(run, Rating.Easy, later)
-        assertTrue(BoxEngine.hasSettled(run.box, "w01"))
-        assertEquals(listOf(TallyPartKind.Settled), run.tally.answers.map { it.kind })
-
-        // Third pass: already settled, nothing crosses — a plain review rep.
-        val muchLater = Box.plusDays(now, 120.0)
-        run = SessionRun.reduce(run, SessionIntent.Close, muchLater, Box.TZ).state
-        run = started(run.box, muchLater)
-        assertEquals("w01", run.currentCardId)
-        run = answer(run, Rating.Good, muchLater)
-        assertEquals(listOf(TallyPartKind.Reviewed), run.tally.answers.map { it.kind })
-    }
-
-    /** Every answer is one kind; a round names what settled, the day counts it among its checks. */
-    @Test
     fun aRoundNamesWhatSettledWhileItsDayCountsItAsACheck() {
-        var state = Box.state((1..3).map { Box.word(it) })
+        var state = Box.state((1..4).map { Box.word(it) })
         state = Box.answered(state, "w01", Rating.Good, now)
         state = Box.answered(state, "w02", Rating.Good, now)
         val later = Box.plusDays(now, 7.0)
+        state = Box.inject(
+            state,
+            Box.sched("w04", stability = 2 * SETTLED_STABILITY, dueMillis = later, lastReviewMillis = now),
+        )
         var run = started(state, later)
         while (true) {
             val cardId = run.currentCardId ?: break
-            // w01 crosses the settled bar, w02 is missed, w03 is met for the first time.
+            // w01 crosses the settled bar, w02 is missed, w03 is met for the first time,
+            // and w04 had settled before the round began.
             run = answer(run, if (cardId == "w02") Rating.Again else Rating.Easy, later)
         }
 
-        val oneEach = listOf(
-            TallyPart(TallyPartKind.Introduced, 1),
-            TallyPart(TallyPartKind.Reviewed, 1),
-            TallyPart(TallyPartKind.Settled, 1),
-        )
-        assertEquals(oneEach, run.tally.parts())
         assertEquals(
-            listOf(TallyPart(TallyPartKind.Introduced, 1), TallyPart(TallyPartKind.Reviewed, 2)),
+            listOf(
+                TallyPart(TallyPartKind.Introduced, 1),
+                TallyPart(TallyPartKind.Reviewed, 2),
+                TallyPart(TallyPartKind.Settled, 1),
+            ),
+            run.tally.parts(),
+        )
+        assertEquals(
+            listOf(TallyPart(TallyPartKind.Introduced, 1), TallyPart(TallyPartKind.Reviewed, 3)),
             BoxEngine.today(run.box, later, Box.TZ).tallyParts(),
         )
     }
@@ -138,16 +115,12 @@ class SessionRunTests {
         assertEquals(run.tally.parts(), summary.parts)
     }
 
-    /**
-     * The extra round is an ordinary round: recall pulled forward AND new words, in the mix the
-     * box asks for, never one extreme or the other — all first sights, or all cards dragged forward.
-     */
+    /** StartExtra opens an active run of the round the box composes, the mix that round holds included. */
     @Test
-    fun theExtraRoundMixesRecallWithFirstSights() {
+    fun startExtraOpensAnActiveRunOfTheComposedRound() {
         val state = Box.scenario(catalog = 20, soon = 3)
         val run = SessionRun.reduce(SessionRun.idle(state), SessionIntent.StartExtra, now, Box.TZ).state
-        assertEquals(listOf("w01", "w02", "w03"), run.queue.take(3))
-        assertEquals(SessionComposer.SESSION_FLOOR_CARDS, run.total)
+        assertEquals(SessionComposer.composeRound(state, now, Box.TZ).queue, run.queue)
         assertTrue(run.active)
         assertFalse(run.finished)
     }

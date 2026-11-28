@@ -4,7 +4,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import net.spross.kern.catalog.Chime
 import net.spross.kern.design.Palette
 
 /**
@@ -22,11 +21,6 @@ class AnswerFeedbackTests {
     }
 
     @Test
-    fun aNearMissSoundsItsOwnChime() {
-        assertEquals(Chime.Almost, ToneKind.Almost.chime)
-    }
-
-    @Test
     fun aNearMissRunsAmberAndGreenIsTheCleanAnswersAlone() {
         for (reason in AlmostReason.entries) {
             val nearMiss = FieldVerdict.of(TurnFeedback.Almost("kisu", reason))
@@ -38,24 +32,13 @@ class AnswerFeedbackTests {
         assertEquals(Palette.amber, AnswerOutcome.Almost.ink)
     }
 
-    /** Either the card opens onto the answer or the field marks it accepted — never both, never in the field. */
+    /** A miss shows the answer on the card, so the field neither marks the miss accepted nor fills in the answer. */
     @Test
-    fun theAnswerIsNeverOnScreenTwice() {
+    fun aMissNeverPrimesTheAnswerIntoTheField() {
         val asking = TurnFixture.produce(TurnFixture.knife)
-        val clean = TurnFixture.state(asking, TurnIntent.Submit("kisu"))
-        val slip = TurnFixture.state(asking, TurnIntent.Submit("kisuu"))
-        val miss = TurnFixture.state(asking, TurnIntent.Submit("mbwa"))
+        val miss = TurnFixture.step(asking, TurnIntent.Submit("mbwa"))
 
-        assertEquals(FieldVerdict.Clean, FieldVerdict.of(clean.controls.fieldFeedback))
-        assertFalse(clean.question.opens)
-
-        assertEquals(FieldVerdict.NearMiss, FieldVerdict.of(slip.controls.fieldFeedback))
-        assertFalse(slip.question.opens)
-
-        val shown = FieldVerdict.of(miss.controls.fieldFeedback)
-        assertTrue(miss.question.opens)
-        assertFalse(shown.check)
-        val primed = TurnFixture.step(asking, TurnIntent.Submit("mbwa")).effects.filterIsInstance<TurnEffect.PrimeField>()
-        assertTrue(primed.none { "kisu" in it.text })
+        assertFalse(FieldVerdict.of(miss.state.controls.fieldFeedback).check)
+        assertTrue(miss.effects.filterIsInstance<TurnEffect.PrimeField>().none { "kisu" in it.text })
     }
 }

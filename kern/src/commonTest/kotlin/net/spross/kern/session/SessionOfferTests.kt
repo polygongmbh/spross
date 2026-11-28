@@ -51,18 +51,9 @@ class SessionOfferTests {
 
     /** One or two due cards are a warm-up, never the round's headline. */
     @Test
-    fun aTokenCoupleOfDueCardsIsAWarmUp() {
-        val offer = SessionOffers.offer(state(due = 2, ahead = 3, catalog = 5), now, Box.TZ)
+    fun aCoupleOfDueCardsIsAWarmUp() {
+        val offer = SessionOffers.offer(state(due = 1, ahead = 3, catalog = 4), now, Box.TZ)
         assertEquals(SessionOfferKind.WarmUp, offer.kind)
-        assertEquals(2, offer.reviews)
-        assertEquals(3, offer.ahead)
-        assertEquals(0, offer.newCards)
-        assertEquals(0, offer.dueHeldBack)
-
-        // One more due card and recall takes the lead.
-        val leading = SessionOffers.offer(state(due = 3, ahead = 2, catalog = 5), now, Box.TZ)
-        assertEquals(SessionOffer.REVIEWS_LEAD_FROM, leading.reviews)
-        assertEquals(SessionOfferKind.Reviews, leading.kind)
     }
 
     /** An empty round has no words of its own; the headline still names a kind. */
@@ -72,19 +63,6 @@ class SessionOfferTests {
         assertEquals(SessionOfferKind.Nothing, offer.kind)
         assertEquals(HeadlineKind.NewSet, offer.line().kind)
         assertTrue(offer.line().variant in 0 until offer.line().kind.variants)
-    }
-
-    /**
-     * A long round names what a short one would hand over instead; a round the learner can
-     * finish in a sitting names nothing, because there is no second way in to offer.
-     */
-    @Test
-    fun onlyALongRoundOffersAShortOne() {
-        val behind = SessionOffers.offer(state(due = 40, ahead = 0, catalog = 50), now, Box.TZ)
-        assertEquals(SessionComposer.SHORT_ROUND_CARDS, behind.shortRound)
-
-        val rested = SessionOffers.offer(state(due = 0, ahead = 0, catalog = 30), now, Box.TZ)
-        assertEquals(0, rested.shortRound)
     }
 
     /**

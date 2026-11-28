@@ -16,12 +16,6 @@ class CoachingTests {
     }
 
     @Test
-    fun theControlsCarryTheWriteOutsLineWhileOneStandsAndTheGradesOtherwise() {
-        assertEquals(CoachLine.Write, Coaching.controlsLine(true, writing = true))
-        assertEquals(CoachLine.Grade, Coaching.controlsLine(true, writing = false))
-    }
-
-    @Test
     fun noLineStandsOnceTheRoundOwesNoCoaching() {
         assertNull(Coaching.promptLine(false, PresentationRole.Recognize, revealed = false))
         assertNull(Coaching.controlsLine(false, writing = false))

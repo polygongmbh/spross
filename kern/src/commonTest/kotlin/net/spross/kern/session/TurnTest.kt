@@ -217,7 +217,8 @@ class TurnTest {
     fun aWordThatCameInstantlyEarnsEasy() {
         // The verdict-and-clock rule itself is SelfGradingTests'; this is the turn feeding it.
         val revealed = TurnFixture.state(
-            TurnFixture.recognize(TurnFixture.knife), TurnIntent.Reveal, TurnFixture.T0 + 1_300,
+            TurnFixture.recognize(TurnFixture.knife), TurnIntent.Reveal,
+            TurnFixture.T0 + SelfGrading.instantBudgetMs(promptChars = 0) / 2,
         )
         assertEquals(
             listOf(TurnEffect.Answer(Rating.Easy)),
@@ -266,9 +267,7 @@ class TurnTest {
 
     @Test
     fun aCardAskedByEarOwesTheMeaningInTheSourceLanguage() {
-        val turn = byEar()
-        assertEquals("Auto", turn.answerText)
-        assertEquals("de", turn.answerLang)
+        assertEquals("de", byEar().answerLang)
     }
 
     @Test

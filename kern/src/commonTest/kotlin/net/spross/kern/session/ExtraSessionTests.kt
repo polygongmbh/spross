@@ -3,7 +3,6 @@ package net.spross.kern.session
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import net.spross.kern.box.Box
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.model.Rating
@@ -17,22 +16,13 @@ class ExtraSessionTests {
     private val day0 = Box.day1
 
     @Test
-    fun queuedLeadInEveryRoundAndUnqueueOnAnswer() {
-        var state = Box.state((1..10).map { Box.word(it) })
-        state = BoxEngine.queue(state, listOf("w03", "w04", "w05"))
-        val t = Box.plusSeconds(day0, 600)
+    fun queuedWordsLeadTheRoundInTheOrderTheyWereQueued() {
+        val queued = listOf("w12", "w15", "w18")
+        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), queued)
 
-        // The queue comes first, in the order it was queued, then the round fills out in
-        // seed order — one rule, so the day's round and an asked-for one agree.
-        val expected = listOf("w03", "w04", "w05", "w01", "w02", "w06", "w07")
-        assertEquals(expected, SessionComposer.composeSession(state, t, Box.TZ).newCards)
-        assertEquals(expected, SessionComposer.composeRound(state, t, Box.TZ).newCards)
+        val round = SessionComposer.composeRound(state, day0, Box.TZ)
 
-        // Answering introduces them and unqueues.
-        var after = Box.answered(state, "w03", Rating.Good, Box.plusSeconds(t, 100))
-        after = Box.answered(after, "w04", Rating.Good, Box.plusSeconds(t, 200))
-        assertEquals(listOf("w05"), after.queued)
-        assertEquals("w05", SessionComposer.composeSession(after, t, Box.TZ).newCards.first())
+        assertEquals(queued, round.newCards.take(queued.size))
     }
 
     @Test

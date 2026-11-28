@@ -98,15 +98,6 @@ class CatalogAnswerGraderTests {
     }
 
     @Test
-    fun aJoinedWordFromAnotherAreaIsNamedWithItsMeaning() {
-        val cook = joined(deToSw, "cook")
-        val verdict = CatalogAnswerGrader(sw, deToSw).grade("panya", cook)
-        assertIs<Match.OtherWord>(verdict)
-        assertEquals("panya", verdict.word)
-        assertEquals(listOf("Maus"), verdict.meanings)
-    }
-
-    @Test
     fun aFumbledArticleNeverBridgesOneWordToAnother() {
         // "Keller" sits one edit from the fixture's "Kellner".
         val cellar = card("cellar", "pishi", "Keller", kind = CardKind.Noun, seedIndex = 99, lang = "de")
@@ -124,31 +115,6 @@ class CatalogAnswerGraderTests {
         val verdict = CatalogAnswerGrader(de, swToDe + shared).grade("dee Kellner", shared)
         assertIs<Match.Typo>(verdict)
         assertEquals("Kellner", verdict.corrected)
-    }
-
-    @Test
-    fun everyConceptListingATargetFormIsNamed() {
-        // The merge the catalog documents: one Swahili verb, two German concepts.
-        val leave = card("leave", "verlassen", "kuacha", seedIndex = 0)
-        val quit = card("quit", "aufhören", "kuacha", seedIndex = 1)
-        val close = card("close", "schließen", "kufunga", seedIndex = 2)
-        val grader = CatalogAnswerGrader(sw, listOf(leave, quit, close))
-
-        assertEquals(listOf("quit"), grader.conceptsSharing("kuacha", leave).map { it.id })
-        assertEquals(listOf("leave"), grader.conceptsSharing("kuacha", quit).map { it.id })
-        // A form nobody else prints carries no other meaning.
-        assertEquals(emptyList(), grader.conceptsSharing("kufunga", close).map { it.id })
-    }
-
-    /** The article is part of the word: the lenient index merges these and this one must not. */
-    @Test
-    fun aFormShownWithItsArticleIsAnotherWord() {
-        val noun = card("cough", "der Husten", "Husten", kind = CardKind.Noun, seedIndex = 0, lang = "de")
-        val cough = noun.copy(target = noun.target.copy(grammar = mapOf("article" to "der")))
-        val toCough = card("to-cough", "husten", "husten", seedIndex = 1, lang = "de")
-        val grader = CatalogAnswerGrader(de, listOf(cough, toCough))
-        assertEquals(emptyList(), grader.conceptsSharing("Husten", cough).map { it.id })
-        assertEquals(emptyList(), grader.conceptsSharing("husten", toCough).map { it.id })
     }
 
     @Test

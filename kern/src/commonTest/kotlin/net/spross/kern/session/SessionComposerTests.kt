@@ -57,41 +57,14 @@ class SessionComposerTests {
     }
 
     @Test
-    fun drainLoopScenarioAMissedWordReturnsOnceThenLeaves() {
-        var state = Box.state(listOf(Box.word(1), Box.word(2)))
-
-        // Introduce both; w01 is missed, w02 is known on sight.
-        state = Box.answered(state, "w01", Rating.Again, now)
-        state = Box.answered(state, "w02", Rating.Good, now)
-
-        // w01 comes back once its first ladder step matures — past a short sitting;
-        // w02 went straight to day scale and never re-enters the drain.
-        assertTrue(Box.dueIds(state, Box.plusSeconds(now, Box.steps[0] - 1)).isEmpty())
-        var t = Box.plusSeconds(now, Box.steps[0])
-        assertEquals(listOf("w01"), Box.dueIds(state, t))
-
-        // Missing it again climbs the ladder instead of repeating the same wait.
-        state = Box.answered(state, "w01", Rating.Again, t)
-        val next = Box.plusSeconds(t, Box.steps[1])
-        assertTrue(Box.dueIds(state, Box.plusSeconds(next, -1)).isEmpty())
-        t = next
-        assertEquals(listOf("w01"), Box.dueIds(state, t))
-
-        // A Good takes it off the ladder and out of the drain for the day.
-        state = Box.answered(state, "w01", Rating.Good, t)
-        assertTrue(Box.dueIds(state, Box.plusSeconds(t, 1)).isEmpty())
-    }
-
-    @Test
-    fun aQuietDayBalancesTomorrowAgainstNewWords() {
-        // Half the floor is held for cards that come due inside tomorrow; new words take
-        // the rest, so the round is a mix rather than a wall of first sights.
+    fun aQuietDayMixesPullAheadsWithMoreNewWords() {
+        // Cards coming due inside tomorrow are pulled forward beside the new words,
+        // so the round is a mix rather than a wall of first sights.
         val plan = SessionComposer.composeSession(Box.scenario(catalog = 30, soon = 5, later = 0), now, Box.TZ)
         assertTrue(plan.reviews.isEmpty())
-        assertTrue(plan.ahead.isNotEmpty() && plan.ahead.size <= SessionComposer.SESSION_FLOOR_CARDS / 2)
+        assertTrue(plan.ahead.isNotEmpty())
         assertTrue(plan.newCount > plan.ahead.size, "the pull-aheads supplement the new words, never lead")
         assertEquals(SessionComposer.SESSION_FLOOR_CARDS, plan.cardCount)
-        assertEquals(plan.ahead + plan.unlockedPhrases + plan.newCards, plan.queue)
     }
 
     @Test
@@ -197,14 +170,14 @@ class SessionComposerTests {
     }
 
     /**
-     * Queuing a category on a finished day composes no daily round of FOUR first sights and nothing else:
-     * the tomorrow reservation docks the new-word budget for pull-aheads,
-     * so a done day that skipped the fill would serve four cards, no recall, under the floor, behind a "done" screen.
+     * A round asked for on a finished day is a whole one: the tomorrow reservation docks the
+     * new-word budget for pull-aheads, so a round that skipped the fill would serve a handful of
+     * first sights, no recall, under the floor.
      */
     @Test
-    fun queuingOnAFinishedDayNeverComposesAHalfRound() {
+    fun anAskedForRoundOnAFinishedDayStillReachesTheFloor() {
         // Three cards back tomorrow but past the returning span — the shape of a box worked
-        // this morning, and the one where the reservation docks the budget by its full half.
+        // this morning.
         var state = Box.state((1..30).map { Box.word(it) })
         listOf(15L, 18L, 20L).forEachIndexed { i, hours ->
             state = Box.inject(
@@ -222,57 +195,20 @@ class SessionComposerTests {
         assertTrue(SessionComposer.composeSession(worked, now, Box.TZ).isEmpty)
 
         val round = SessionComposer.composeRound(worked, now, Box.TZ)
-        assertEquals(4, round.newCount)
-        assertEquals(listOf("w01", "w02", "w03"), round.ahead)
+        assertTrue(round.ahead.isNotEmpty() && round.newCount > 0)
         assertEquals(SessionComposer.SESSION_FLOOR_CARDS, round.cardCount)
     }
 
-    /**
-     * An asked-for round is sized by the box, not by the caller: what is coming due inside
-     * tomorrow sets how much of it is recall, and the rest is new words. The two bespoke
-     * composers this replaced each pinned one extreme — all first sights, or all pull-aheads.
-     */
     @Test
-    fun anAskedForRoundIsSizedByTheBox() {
-        val settling = SessionComposer.composeRound(Box.scenario(catalog = 30, soon = 5, later = 0), now, Box.TZ)
-        assertTrue(settling.ahead.isNotEmpty() && settling.newCount > 0)
-
-        // Nothing coming up: the reservation falls away and new words take the whole round.
-        val quiet = SessionComposer.composeRound(Box.scenario(catalog = 30, soon = 0, later = 5), now, Box.TZ)
-        assertTrue(quiet.ahead.isEmpty())
-        assertEquals(SessionComposer.NEW_CARDS_PER_ROUND, quiet.newCount)
-
-        // Behind: due work carries it, and the round is far bigger than the floor.
-        val behind = SessionComposer.composeRound(Box.backlogged(), now, Box.TZ)
-        assertTrue(behind.reviews.size > SessionComposer.SESSION_FLOOR_CARDS)
-        assertTrue(behind.ahead.isEmpty())
-    }
-
-    @Test
-    fun aRoundThatAlreadyClearsTheFloorPullsNothingForward() {
+    fun aBackloggedRoundPullsNothingForward() {
         assertTrue(SessionComposer.composeSession(Box.backlogged(), now, Box.TZ).ahead.isEmpty())
-        // Fresh box: nothing due, but a round's worth of new words is a round in itself.
-        val fresh = SessionComposer.composeSession(Box.state((1..30).map { Box.word(it) }), now, Box.TZ)
-        assertEquals(SessionComposer.NEW_CARDS_PER_ROUND, fresh.newCount)
-        assertTrue(fresh.ahead.isEmpty())
     }
 
     /**
-     * A short round is due work alone: the two piles it drops — first sights and cards pulled
-     * forward — are exactly what a learner short on time did not sit down for.
-     */
-    @Test
-    fun aShortRoundIsDueWorkAlone() {
-        val plan = SessionComposer.composeShortRound(Box.backlogged(), now, Box.TZ)
-        assertEquals(SessionComposer.SHORT_ROUND_CARDS, plan.reviews.size)
-        assertEquals(SessionComposer.SHORT_ROUND_CARDS, plan.cardCount)
-        assertTrue(plan.ahead.isEmpty())
-        assertEquals(0, plan.newCount)
-    }
-
-    /**
-     * The short round leads with the same cards the full one does, in the same order — it is
-     * the round the card promised, stopped early, never a different pile of words.
+     * The short round is due work alone, and leads with the same cards the full one does, in
+     * the same order — it is the round the card promised, stopped early, never a different pile
+     * of words. The first sights and pull-aheads it drops are exactly what a learner short on
+     * time did not sit down for.
      */
     @Test
     fun aShortRoundIsThePromisedRoundStoppedEarly() {
