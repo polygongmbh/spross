@@ -33,6 +33,8 @@ private class Carrier(val limb: Int, val tip: Boolean)
 internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
     val limbs = mutableListOf<TreeLimb>()
     private val carriers = mutableListOf<Carrier>()
+    /** How young the tree is, 1 a trunk just forking … 0 a crown forked all the way out. */
+    private val youth = ((5 - vigor) / 3.7).coerceIn(0.0, 1.0)
 
     /** One branch and everything above it, seeded by [path], its name from the trunk up. */
     fun branch(path: Long, x: Double, y: Double, heading: Double, length: Double, width: Double,
@@ -67,7 +69,9 @@ internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
         val leadTurn = rng.range(0.05, 0.20) * (if (rng.next() < 0.5) -1 else 1)
         val leadLength = rng.range(0.86, 0.95)
         val sideTurn = offshoot(rng)
-        val sideLength = rng.range(0.76, 0.90)
+        // why: apical dominance — a sapling's leader outgrows its side shoots, which catch up as the crown fills.
+        val dominance = 1 - 0.45 * youth
+        val sideLength = rng.range(0.76, 0.90) * dominance
         // why: the trunk always forks three ways, so the crown has low limbs on both sides.
         val third = rng.next() < 0.5 || depth == 0
         val thirdTurn = rng.range(0.80, 1.10)
@@ -82,7 +86,7 @@ internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
         branch(path * 4 + 2, endX, endY, sagged + (if (flipped) -side else side) * sideTurn, next * sideLength,
             width * 0.6, depth + 1, index, -side)
         if (third && !flipped && !dips(sagged - side * thirdTurn)) {
-            branch(path * 4 + 3, endX, endY, sagged - side * thirdTurn, next * 0.7, width * 0.45, depth + 1, index, side)
+            branch(path * 4 + 3, endX, endY, sagged - side * thirdTurn, next * 0.7 * dominance, width * 0.45, depth + 1, index, side)
         }
     }
 
