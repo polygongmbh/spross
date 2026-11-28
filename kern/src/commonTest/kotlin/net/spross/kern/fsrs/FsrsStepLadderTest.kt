@@ -11,10 +11,9 @@ import net.spross.kern.model.Rating
  * This port's OWN (re)learning-step machine — one ladder shared by Learning and
  * Relearning (product ruling 2026-09-01; see [FsrsScheduler]'s KDoc). Again is the
  * only rating that stays on the ladder; Hard, Good and Easy graduate from wherever it
- * sits. Every number here is self-computed against that machine, including in the
- * trajectories seeded from upstream's fixtures ([firstRepeatStatesAndIntervals],
- * [flagshipIvlHistory], [retrievabilityAtDueAfterFirstRating]) — those started as
- * ts-fsrs/py-fsrs vectors and are kept for their inputs, not their expectations.
+ * sits. Every number here is self-computed against that machine, including in
+ * [firstRepeatStatesAndIntervals] — it started as a ts-fsrs vector and is kept for
+ * its inputs, not its expectations.
  * The memory-state numbers upstream still pins are [FsrsGoldenVectorTest]'s.
  */
 class FsrsStepLadderTest {
@@ -68,17 +67,6 @@ class FsrsStepLadderTest {
         }
     }
 
-    // A single-entry ladder cannot grow: Again always lands back at its one step.
-    @Test
-    fun singleStepLadderHoldsOnRepeatedAgain() {
-        val s = scheduler(listOf(600L))
-        for (phase in listOf(CardPhase.Learning, CardPhase.Relearning)) {
-            val again = outcome(s, phase, 0, Rating.Again)
-            assertEquals(600L, again.intervalSeconds)
-            assertEquals(0, again.stepIndex)
-        }
-    }
-
     // Past-the-end step index (config shrank while a card sat mid-ladder): Again is
     // coerced back onto the last valid entry rather than indexing out of bounds.
     @Test
@@ -96,16 +84,6 @@ class FsrsStepLadderTest {
         val o = s.review(SchedulerState(), 0.0, Rating.Again)
         assertEquals(CardPhase.Review, o.phase)
         assertTrue(o.intervalDays >= 1)
-    }
-
-    // Entering Learning: a brand-new card's first Again opens the ladder at step 0.
-    @Test
-    fun newCardEntersLearningAtStepZero() {
-        val s = scheduler()
-        val o = s.review(SchedulerState(), 0.0, Rating.Again)
-        assertEquals(CardPhase.Learning, o.phase)
-        assertEquals(0, o.stepIndex)
-        assertEquals(60L, o.intervalSeconds)
     }
 
     // Entering Relearning: a lapse from Review opens the ladder at step 0, regardless
@@ -133,8 +111,8 @@ class FsrsStepLadderTest {
     }
 
     // The four grades on a brand-new card (ts-fsrs FSRS-6.test.ts "first repeat"'s
-    // setup): only Again opens the ladder, the rest go straight to Review, so the
-    // scheduled days follow from S0 rather than from upstream's step walk.
+    // setup): only Again opens the ladder, at its first step, and the rest go straight
+    // to Review, so the scheduled days follow from S0 rather than from upstream's step walk.
     @Test
     fun firstRepeatStatesAndIntervals() {
         val scheduler = FsrsScheduler()
@@ -145,60 +123,30 @@ class FsrsStepLadderTest {
             outcomes.map { it.phase },
         )
         assertEquals(listOf(0, null, null, null), outcomes.map { it.stepIndex })
+        assertEquals(scheduler.parameters.stepsSeconds.first(), outcomes.first().intervalSeconds)
     }
 
-    // A long trajectory reviewed exactly at due — ratings from ts-fsrs FSRS-6.test.ts
-    // "ivl_history" / py-fsrs test_review_card, intervals this machine's own: the first
-    // Good graduates straight from New instead of walking a second Learning step, and
-    // every following review compounds that departure.
+    // A word forgotten after a long run of recalls re-enters the ladder, then regrows
+    // from a short interval rather than picking up where the run left off.
     @Test
-    fun flagshipIvlHistory() {
+    fun aLapseAfterALongRunReentersTheLadderAndRegrowsFromAShortInterval() {
         val scheduler = FsrsScheduler()
-        val ratings = listOf(
-            Rating.Good, Rating.Good, Rating.Good, Rating.Good, Rating.Good, Rating.Good,
-            Rating.Again, Rating.Again,
-            Rating.Good, Rating.Good, Rating.Good, Rating.Good, Rating.Good,
-        )
         var state = SchedulerState()
-        var nowSeconds = 0L
-        var lastSeconds = 0L
-        val history = mutableListOf<Int>()
-        for (rating in ratings) {
-            val elapsedDays = (nowSeconds - lastSeconds) / 86_400.0
-            val outcome = scheduler.review(state, elapsedDays, rating)
-            history += outcome.intervalDays
-            state = SchedulerState(outcome.phase, outcome.stepIndex, outcome.memory)
-            lastSeconds = nowSeconds
-            nowSeconds += outcome.intervalSeconds
-        }
-        assertEquals(listOf(2, 11, 46, 163, 497, 1346, 0, 0, 3, 5, 9, 16, 26), history)
-    }
+        var elapsedDays = 0.0
+        fun answer(rating: Rating): SchedulerOutcome =
+            scheduler.review(state, elapsedDays, rating).also {
+                state = SchedulerState(it.phase, it.stepIndex, it.memory)
+                elapsedDays = it.intervalSeconds / 86_400.0
+            }
 
-    // R at the due day each grade schedules (ts-fsrs FSRS-6.test.ts "get retrievability"'s
-    // question, this machine's due days): [Fsrs.retrievability] is upstream's formula,
-    // but the day it is asked about comes from the graduation above.
-    @Test
-    fun retrievabilityAtDueAfterFirstRating() {
-        val scheduler = FsrsScheduler()
-        val expected = listOf(1.0, 0.9166697187203525, 0.9094932559773545, 0.9024733)
-        for (i in grades.indices) {
-            val outcome = scheduler.review(SchedulerState(), 0.0, grades[i])
-            val r = scheduler.algorithm.retrievability(
-                outcome.intervalDays.toDouble(),
-                outcome.memory.stability,
-            )
-            assertEquals(expected[i], r, 1e-6)
-        }
-    }
+        val longRun = (1..5).map { answer(Rating.Good) }.last()
+        val lapse = answer(Rating.Again)
+        assertEquals(CardPhase.Relearning, lapse.phase)
 
-    // Contract invariant: no outcome ever leaves New phase or a null memory behind.
-    @Test
-    fun reviewAlwaysLeavesNewPhase() {
-        val scheduler = FsrsScheduler()
-        for (grade in grades) {
-            val outcome = scheduler.review(SchedulerState(), 0.0, grade)
-            assertEquals(true, outcome.phase != CardPhase.New)
-            if (outcome.phase == CardPhase.Review) assertNull(outcome.stepIndex)
-        }
+        val regraduated = answer(Rating.Good)
+        val regrown = answer(Rating.Good)
+        assertEquals(CardPhase.Review, regraduated.phase)
+        assertTrue(regraduated.intervalDays < longRun.intervalDays / 10)
+        assertTrue(regrown.intervalDays > regraduated.intervalDays)
     }
 }

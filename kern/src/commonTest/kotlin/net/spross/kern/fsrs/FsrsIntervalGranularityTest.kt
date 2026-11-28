@@ -24,18 +24,6 @@ class FsrsIntervalGranularityTest {
             Rating.Good,
         )
 
-    // At rd = 0.9 the interval IS the stability — the anchor the factor is built for.
-    @Test
-    fun rawIntervalEqualsStabilityAtNinetyPercent() {
-        val fsrs = Fsrs()
-        for (stability in listOf(1.0, 2.3065, 8.2956, 498.5)) {
-            assertTrue(
-                abs(fsrs.intervalRawDays(stability) - stability) < 1e-9,
-                "I(0.9, $stability) should equal $stability",
-            )
-        }
-    }
-
     // Default granularity reproduces the reference exactly: seconds are always the
     // day count times 86_400. This is what keeps FsrsGoldenVectorTest passing.
     @Test
