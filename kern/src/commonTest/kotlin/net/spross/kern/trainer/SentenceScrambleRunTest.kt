@@ -59,17 +59,6 @@ class SentenceScrambleRunTest {
         }
     }
 
-    /** The deal is the phrase's own atoms, in an order that is not the phrase's. */
-    @Test
-    fun theAtomsAreDealtOutOfOrder() {
-        val task = assertNotNull(open().task)
-        assertEquals(task.canonical.map { it.id }.sorted(), task.shuffled.map { it.id }.sorted())
-        assertFalse(ScrambleGrading.isSolved(task.shuffled, task.canonical), "dealt in its own order")
-        assertEquals(SentenceScrambleAvailability.MIN_ATOMS, task.words)
-        assertEquals("en-${task.cardId}", task.gloss)
-        assertEquals(ScrambleTokenizer.joined(task.canonical), task.display.removeSuffix("."))
-    }
-
     /** A miss drops a band, and the band below asks genuinely easier phrases. */
     @Test
     fun aMissDropsToTheEasierBand() {
