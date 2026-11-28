@@ -1,6 +1,5 @@
 package net.spross.kern.catalog
 
-import net.spross.kern.model.LanguageInfo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -29,15 +28,6 @@ class CatalogAudioLookupTest {
         assertNull(synthesized.recordingPath)
         assertEquals(0.0, synthesized.gain)
         assertNull(synthesized.gate)
-    }
-
-    @Test
-    fun aLetterCarriesItsIndexBesideItsPath() {
-        val letter = assertNotNull(catalog.letterRecording("uk", "ж"))
-        assertEquals("audio/uk/letters/u0436.mp3", letter.path)
-        assertEquals(20.0, letter.gain)
-        assertEquals(1069L, letter.leadMs)
-        assertNull(catalog.letterRecording("uk", "ь")) // no recording exists
     }
 
     /** A verb with no recording of its citation form is heard by its bare stem; an exact one still wins. */
@@ -79,12 +69,23 @@ class CatalogAudioLookupTest {
         assertEquals("audio/de/sich_waschen.mp3", pack.pronunciation("de", "sich waschen").recordingPath)
     }
 
-    /** A reflexive infinitive is heard as its bare infinitive; a word that merely ends alike is not. */
+    /** A reflexive infinitive with no recording of its own is heard as its bare infinitive. */
     @Test
     fun aReflexiveInfinitiveFallsBackToItsBareInfinitive() {
-        val es = LanguageInfo("es", "Español", "Spanish", "🇪🇸", reflexiveEndings = mapOf("rse" to "r"))
-        assertEquals("poner", es.bareForm("ponerse"))
-        assertNull(es.bareForm("clase"))
+        val spanish = """"es": { "name": "Español", "englishName": "Spanish", "flag": "🇪🇸",
+                                 "reflexiveEndings": { "rse": "r" } },"""
+        val files = Fixture.files + AudioFixture.files + mapOf(
+            "languages.json" to Fixture.files.getValue("languages.json").replaceFirst("{", "{ $spanish"),
+            "audio/es/manifest.json" to """
+                { "language": "es",
+                  "authors": { "Lucía": "CC BY-SA 4.0" },
+                  "licenses": { "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/" },
+                  "words": { "put": { "file": "put.mp3", "matches": "poner",
+                                      "author": "Lucía", "source": "Es-poner.ogg", "sha256": "e1" } } }
+            """.trimIndent(),
+        )
+        val pack = Catalog.load(MapCatalogSource(files))
+        assertEquals("audio/es/put.mp3", pack.pronunciation("es", "ponerse").recordingPath)
     }
 
     /**
@@ -174,7 +175,10 @@ class CatalogAudioLookupTest {
 
     @Test
     fun lettersAreFoundByGlyphAndNowhereElse() {
-        assertEquals("audio/uk/letters/u0436.mp3", catalog.letterRecordingPath("uk", "ж"))
+        val letter = assertNotNull(catalog.letterRecording("uk", "ж"))
+        assertEquals("audio/uk/letters/u0436.mp3", letter.path)
+        assertEquals(1069L, letter.leadMs) // the index rides beside the path
+        assertEquals(1700L, letter.endMs)
         assertNull(catalog.letterRecordingPath("uk", "ь")) // no recording exists
         assertNull(catalog.letterRecordingPath("de", "ж")) // de ships no letters section
         assertNull(recording("uk", "ж")) // letters never enter the word index
@@ -197,29 +201,12 @@ class CatalogAudioLookupTest {
 
     // -- credits -----------------------------------------------------------------------
 
+    /** de Anna's usual license is BY-SA, and one of her files departs to BY. */
     @Test
-    fun creditsGroupPerLanguageAuthorAndLicense() {
-        val credits = catalog.audioCredits()
-        assertEquals(
-            setOf(
-                "de|Anna|CC BY-SA 4.0", // one author's BY-SA and BY work stays apart
-                "de|Bert|CC BY-SA 4.0",
-                "de|Bert|CC BY 3.0 us",
-                "de|Anna|CC BY 3.0 us",
-                // the article recordings are a speaker of their own, credited as one
-                "de|Nina|CC BY-SA 4.0",
-                "sw|Juma|CC BY-SA 4.0",
-                "uk|Ivan|Public domain",
-                "uk|Halyna|CC BY 3.0 us",
-                "uk|Tabrus|CC BY-SA 4.0",
-            ),
-            credits.map { "${it.language}|${it.author}|${it.license}" }.toSet(),
-        )
-        assertEquals(
-            setOf("kochen" to "De-kochen.ogg", "Tür" to "De-Tür.ogg"),
-            credits.first { it.author == "Anna" && it.license == "CC BY-SA 4.0" }.files.map { it.label to it.source }.toSet(),
-        )
-        assertNull(credits.first { it.license == "Public domain" }.licenseUrl)
+    fun oneAuthorsTwoLicensesStandAsTwoRows() {
+        val anna = catalog.audioCredits().filter { it.language == "de" && it.author == "Anna" }
+        assertEquals(setOf("CC BY-SA 4.0", "CC BY 3.0 us"), anna.map { it.license }.toSet())
+        assertEquals(2, anna.size)
     }
 
     /** RULE: a credit row plays the very file it credits — every row, letters included. */

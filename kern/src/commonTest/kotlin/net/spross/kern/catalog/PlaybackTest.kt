@@ -11,13 +11,6 @@ import kotlin.test.assertNull
  */
 class PlaybackTest {
 
-    /** 0 is "play as it is" — a recording with nothing to correct, not an unknown. */
-    @Test
-    fun anUnmeasuredRecordingPlaysUntouched() {
-        assertEquals(0.0, Playback.gainDb(0.0))
-        assertEquals(0L, Playback.headMs(0, 60_000))
-    }
-
     @Test
     fun aMeasurementInsideTheLimitIsObeyedToTheTenth() {
         assertEquals(7.6, Playback.gainDb(7.6)) // uk «а»

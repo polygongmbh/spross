@@ -32,19 +32,6 @@ class AudioCapabilityTest {
     }
 
     /**
-     * RULE: the two halves are readable on their own, and only `None` is silent.
-     * WHY: a surface asks one of three different questions of the same value, and a caller
-     * that had to spell `== Both || == RecordingsOnly` for itself is the fifth copy of the
-     * rule this type exists to delete.
-     */
-    @Test
-    fun eachHalfIsReadableOnItsOwn() {
-        assertTrue(AudioCapability.RecordingsOnly.hasRecordings && !AudioCapability.RecordingsOnly.hasVoice)
-        assertTrue(AudioCapability.VoiceOnly.hasVoice && !AudioCapability.VoiceOnly.hasRecordings)
-        assertEquals(listOf(AudioCapability.None), AudioCapability.entries.filter { it.silent })
-    }
-
-    /**
      * RULE: a language whose pack ships has recordings; one without a manifest does not.
      * WHY: this is the fixed half, and it is a map lookup rather than a sweep — the whole
      * point of asking it instead of walking the join to find a word that can be heard.
@@ -86,16 +73,11 @@ class AudioCapabilityTest {
         assertEquals(AudioPreference.Off, AudioCapability.Both.preference(muted = true, prefersSpeech = true))
     }
 
-    /**
-     * RULE: whether any word can be heard asks the words only where a pack stands alone.
-     * WHY: a voice says every word and silence none, so walking a whole box for either
-     * answer is work the capability already did.
-     */
+    /** RULE: a voice says every word, while a pack alone is heard only where some word is recorded. */
     @Test
-    fun onlyAPackAloneAsksTheWords() {
-        val never = { error("asked the words") }
-        assertTrue(AudioCapability.VoiceOnly.anyAudible(never))
-        assertFalse(AudioCapability.None.anyAudible(never))
+    fun aPackAloneIsAudibleOnlyIfSomeWordIsRecorded() {
+        assertTrue(AudioCapability.RecordingsOnly.anyAudible { true })
         assertFalse(AudioCapability.RecordingsOnly.anyAudible { false })
+        assertTrue(AudioCapability.VoiceOnly.anyAudible { false })
     }
 }

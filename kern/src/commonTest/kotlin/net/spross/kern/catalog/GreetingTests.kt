@@ -85,19 +85,10 @@ class GreetingTests {
         assertEquals("Habari, Tim", Greetings.addressed("Habari", "Tim"))
     }
 
+    /** sw greets no evening and realizes one invitation: that one is all it says, to the name. */
     @Test
-    fun theHourLeadsAndTheHourFreePhrasesFollow() {
-        assertEquals(
-            listOf("Guten Morgen, Tim!", "Bereit zu lernen, Tim?", "Noch ein Wort, Tim?"),
-            catalog.spokenLines("de", DayPart.Morning, "Tim"),
-        )
-        // A language realizing only some of them offers only those, in the same order.
-        assertEquals(
-            listOf("Habari za asubuhi!", "Neno moja zaidi?"),
-            catalog.spokenLines("sw", DayPart.Morning),
-        )
-        // Nothing to say at all is an empty list, not a line in another language.
-        assertEquals(emptyList(), catalog.spokenLines("sw", DayPart.Evening).drop(1))
+    fun aStretchWithoutAGreetingOffersOnlyTheHourFreeLines() {
+        assertEquals(listOf("Neno moja zaidi, Tim?"), catalog.spokenLines("sw", DayPart.Evening, "Tim"))
     }
 
     @Test

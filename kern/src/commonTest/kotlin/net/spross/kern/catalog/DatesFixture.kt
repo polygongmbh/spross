@@ -8,6 +8,9 @@ package net.spross.kern.catalog
  * which is the lever for "a calendar may be a prompt side and never an answer side".
  */
 internal object DatesFixture {
+    /** pt's one English note line, the fallback for a reader it authors none for. */
+    const val PT_ENGLISH_NOTE = "Monday is the SECOND weekday: the count starts on Sunday."
+
     private const val DE_WEEKDAYS = """
       { "text": "Montag", "abbr": "Mo" },
       { "text": "Dienstag", "abbr": "Di" },
@@ -49,7 +52,8 @@ internal object DatesFixture {
         "dates/pt.json" to """
             { "dateNotes": {
                 "de": ["Der Montag ist der ZWEITE Wochentag — gezählt wird ab Sonntag.",
-                       "Wochentags- und Monatsnamen bleiben kleingeschrieben."] },
+                       "Wochentags- und Monatsnamen bleiben kleingeschrieben."],
+                "en": ["$PT_ENGLISH_NOTE"] },
               "weekdays": [
               { "text": "segunda-feira", "abbr": "seg", "accepts": ["segunda"] },
               { "text": "terça-feira", "abbr": "ter" }, { "text": "quarta-feira", "abbr": "qua" },

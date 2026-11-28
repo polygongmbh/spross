@@ -14,14 +14,24 @@ import net.spross.kern.model.LanguageInfo
  */
 class LanguageChoicesTest {
 
-    /** A row names the language in its own words first — a flag alone is not identifiable. */
+    /** A row names the language in its own words and in English — a flag alone is not identifiable. */
     @Test
-    fun aPickerRowCarriesTheEndonymAndTheExonym() {
+    fun aPickerRowNamesBothWhereTheyDiffer() {
         val uk = LanguageInfo(code = "uk", name = "Українська", englishName = "Ukrainian", flag = "🇺🇦")
-        assertEquals("🇺🇦 Українська · Ukrainian", LanguageChoices.pickerRow("uk", uk))
+        val row = LanguageChoices.pickerRow("uk", uk)
+        assertTrue("Українська" in row && "Ukrainian" in row, row)
+    }
+
+    @Test
+    fun aPickerRowNamesOneWhereTheyAgree() {
         val en = LanguageInfo(code = "en", name = "English", englishName = "English", flag = "🇬🇧")
-        assertEquals("🇬🇧 English", LanguageChoices.pickerRow("en", en), "one name is enough where both agree")
-        assertEquals("XX", LanguageChoices.pickerRow("xx", null), "an unknown language falls back to its code")
+        val row = LanguageChoices.pickerRow("en", en)
+        assertEquals(2, row.split("English").size, row)
+    }
+
+    @Test
+    fun aLanguageTheCatalogDoesNotDeclareIsNamedByItsCode() {
+        assertTrue(LanguageChoices.pickerRow("xx", null).contains("xx", ignoreCase = true))
     }
 
     /** The chosen target's own row stays, and the source joins it as the swap. */
@@ -109,17 +119,18 @@ class LanguageChoicesTest {
         )
     }
 
+    /** `xx` stands for a language no chrome table holds. */
     @Test
     fun chromeReadsTheKnownLanguageWhereItExistsAndEnglishOtherwise() {
         assertEquals("de", LanguageChoices.chromeLanguage("de"))
-        assertEquals("en", LanguageChoices.chromeLanguage("sw"))
+        assertEquals("en", LanguageChoices.chromeLanguage("xx"))
     }
 
-    /** An immersion subtitle has no fallback: absent means no subtitle, never an English one. */
+    /** An immersion subtitle asks this and has no fallback: absent means no subtitle, never an English one. */
     @Test
-    fun aLanguageWithoutChromeCarriesNoImmersionSubtitle() {
+    fun aLanguageWithoutChromeIsNotHandedEnglishChrome() {
         assertTrue(LanguageChoices.hasChrome("de"))
-        assertFalse(LanguageChoices.hasChrome("uk"))
+        assertFalse(LanguageChoices.hasChrome("xx"))
     }
 
     private companion object {

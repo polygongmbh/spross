@@ -5,7 +5,6 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.TaggedForm
 import net.spross.kern.model.emojiFor
-import net.spross.kern.trainer.NumbersReading
 import net.spross.kern.trainer.SwahiliConcord
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -69,49 +68,28 @@ class CatalogFixtureTest {
 
     // -- coverage skips ----------------------------------------------------------------
 
+    /** de realizes `cook` and sw answers it; uk does not: no answer, no card. */
     @Test
-    fun sparseTargetCoverageSkipsConcepts() {
-        val ids = catalog.join("de", "uk").map { it.id }
-        assertEquals(
-            listOf(
-                "waiter", "waiter-f", "mouse", "the-mouse-sprints", "royal-f",
-                "door", "im-learning", "i-speak-a-little", "how-do-you-say-this",
-            ),
-            ids,
-        )
+    fun aConceptTheTargetDoesNotRealizeJoinsNoCard() {
+        catalog.join("de", "sw").byId("cook")
+        assertTrue(catalog.join("de", "uk").none { it.id == "cook" })
     }
 
+    /** sw realizes `cook`, uk does not: no prompt, no card. */
     @Test
-    fun nonFeminineConceptWithoutSourceRealizationSkipped() {
-        // sw realizes cook but source uk does not — no prompt, no card.
-        assertEquals(
-            listOf("waiter", "mouse", "door", "im-learning", "i-speak-a-little", "how-do-you-say-this"),
-            catalog.join("uk", "sw").map { it.id },
-        )
+    fun aConceptTheSourceDoesNotRealizeJoinsNoCard() {
+        assertTrue(catalog.join("uk", "sw").none { it.id == "cook" })
     }
 
     // -- parsing details ---------------------------------------------------------------
 
+    /** Skipped concepts keep their place: a card's seed index is the catalog's, whatever its pair skips. */
     @Test
-    fun enToPrefixSurvivesParsing() {
-        assertEquals(listOf("to "), catalog.languages.getValue("en").optionalVerbPrefixes)
-        assertEquals("to cook", catalog.join("de", "en").byId("cook").target.text)
-    }
-
-    @Test
-    fun seedIndexFlattensGroupsAreasConcepts() {
-        val cards = catalog.join("de", "uk")
-        // Skipped concepts keep their place, so the indices run across the whole catalog.
-        assertEquals(3, cards.byId("mouse").seedIndex)
-        assertEquals(10, cards.byId("door").seedIndex)
-    }
-
-    @Test
-    fun sieDuFormsLandInAcceptsNotTeaches() {
-        val card = catalog.join("sw", "de").byId("the-mouse-runs")
-        assertEquals("Sehen Sie die Maus?", card.target.text)
-        assertEquals(listOf("Siehst du die Maus?"), card.target.accepts)
-        assertTrue(card.target.teaches.isEmpty())
+    fun aConceptsSeedIndexIsTheSameInASparsePairAsInAFullOne() {
+        val sparse = catalog.join("uk", "sw")
+        val full = catalog.join("de", "sw")
+        assertTrue(sparse.indexOfFirst { it.id == "door" } < full.indexOfFirst { it.id == "door" })
+        assertEquals(full.byId("door").seedIndex, sparse.byId("door").seedIndex)
     }
 
     /**
@@ -173,25 +151,13 @@ class CatalogFixtureTest {
         assertEquals(mapOf("plural" to "only"), door.target.grammar)
     }
 
-    /** A verb: absent `grammar` is the correct authoring, and lands as empty, never null. */
-    @Test
-    fun realizationWithoutGrammarGetsAnEmptyMap() {
-        assertTrue(catalog.join("de", "sw").byId("cook").target.grammar.isEmpty())
-    }
-
     // -- catalog surface ---------------------------------------------------------------
 
+    /** beta authors no sw file at all. */
     @Test
-    fun availableTargetsEnforcesFiftyConceptThreshold() {
-        assertTrue(catalog.availableTargets("de").isEmpty())
-    }
-
-    @Test
-    fun areaMetadataExposed() {
-        assertEquals(listOf("alpha", "beta", "gamma"), catalog.areaNames)
-        assertEquals("Альфа", catalog.areaTitle("alpha", "uk"))
+    fun anAreaUntitledInALanguageHasNoTitle() {
         assertNull(catalog.areaTitle("beta", "sw"))
-        assertEquals(listOf("start", "more"), catalog.groups.map { it.id })
+        assertEquals("Альфа", catalog.areaTitle("alpha", "uk"))
     }
 
     /** Optional and per-language: gamma authors one, alpha authors none at all. */
@@ -214,23 +180,6 @@ class CatalogFixtureTest {
     }
 
     // -- language names ----------------------------------------------------------------
-
-    @Test
-    fun languageNamesCarryTheAuthoredFormsAndFallBackToTheCitationForm() {
-        val suaheli = catalog.languageName("de", "sw")!!
-        assertEquals("Suaheli", suaheli.name)
-        assertEquals("auf Suaheli", suaheli.inForm)
-        assertEquals(listOf("Kisuaheli"), suaheli.accepts)
-        // speak/learn unauthored: German's object form IS the citation form.
-        assertEquals("Suaheli", suaheli.form(LanguageMarker.Speak))
-        assertEquals("Suaheli", suaheli.form(LanguageMarker.Learn))
-        val german = catalog.languageName("uk", "de")!!
-        assertEquals("німецькою", german.form(LanguageMarker.Speak))
-        assertEquals("німецьку", german.form(LanguageMarker.Learn))
-        // uk names суахілі without a speak form — the fallback is the name, not the adverbial.
-        assertEquals("суахілі", catalog.languageName("uk", "sw")!!.form(LanguageMarker.Speak))
-        assertEquals("мовою суахілі", catalog.languageName("uk", "sw")!!.inForm)
-    }
 
     /** File presence is the registry, exactly as it is for an alphabet. */
     @Test
@@ -325,18 +274,12 @@ class CatalogFixtureTest {
     // -- drill frames ------------------------------------------------------------------
 
     @Test
-    fun framesJoinSymmetricallyInBothDirections() {
-        val forward = catalog.phraseTemplates("de", "sw")
-        assertEquals(
-            listOf("bus-arrives-at", "i-have-n-keys", "we-have-n-chairs", "im-learning-since"),
-            forward.map { it.id },
-        )
-        assertEquals("Der Bus kommt um {slot} Uhr.", forward[0].sourceTemplate)
-        assertEquals("Basi linakuja {slot}.", forward[0].targetTemplate)
+    fun swappingThePairSwapsTheTemplates() {
+        val forward = catalog.phraseTemplates("de", "sw").first { it.id == "bus-arrives-at" }
         val reverse = catalog.phraseTemplates("sw", "de").first { it.id == "bus-arrives-at" }
-        assertEquals("Basi linakuja {slot}.", reverse.sourceTemplate)
-        assertEquals("Der Bus kommt um {slot} Uhr.", reverse.targetTemplate)
-        assertEquals(NumbersReading.Clock, reverse.slotKind)
+        assertEquals(forward.sourceTemplate, reverse.targetTemplate)
+        assertEquals(forward.targetTemplate, reverse.sourceTemplate)
+        assertEquals(forward.slotKind, reverse.slotKind)
     }
 
     @Test

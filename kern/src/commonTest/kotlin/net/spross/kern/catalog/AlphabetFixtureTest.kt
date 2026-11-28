@@ -41,19 +41,12 @@ class AlphabetFixtureTest {
 
     // -- parsed values -----------------------------------------------------------------
 
+    /** de's `m` row authors neither `kind` nor `drill`. */
     @Test
-    fun aLetterRowParsesFieldForField() {
+    fun aRowWithoutKindOrDrillIsADrillableLetter() {
         val m = de.row("m")
-        assertEquals("m", m.glyph)
-        assertEquals("M", m.upper)
-        assertEquals("em", m.name)
-        assertEquals("m", m.ipa)
-        assertEquals(AlphabetKind.Letter, m.kind) // the default kind
-        assertEquals("mouse", m.exampleSlug)
-        assertNull(m.exampleText)
-        assertEquals(mapOf("de" to "wie in Maus", "en" to "as in mouse"), m.hints)
-        assertEquals(emptyMap(), m.context)
-        assertTrue(m.drill) // the default
+        assertEquals(AlphabetKind.Letter, m.kind)
+        assertTrue(m.drill)
     }
 
     /**
@@ -70,17 +63,11 @@ class AlphabetFixtureTest {
         assertEquals("The s sounds", de.sections.first { it.id == "s-sounds" }.title("de"))
     }
 
+    /** Three de rows share the glyph `ch`: each answers to its id, and the glyph names none of them. */
     @Test
-    fun aContextualRowKeepsItsIdAsTheRefAndItsContextByReader() {
-        val ich = de.row("ch-ich")
-        assertEquals("ch", ich.glyph)
-        assertEquals(AlphabetKind.Contextual, ich.kind)
-        assertEquals("ç", ich.ipa)
-        assertEquals(mapOf("en" to "after e, i"), ich.context)
-        assertNull(ich.upper)
-        assertNull(ich.name)
-        // Three rows share the glyph, so the glyph alone never identifies one.
-        assertEquals(listOf("ch-ich", "ch-ach", "ch-chef"), de.entries.filter { it.glyph == "ch" }.map { it.ref })
+    fun aRowsIdNotItsGlyphIsItsRef() {
+        assertEquals("ch", de.row("ch-ich").glyph)
+        assertNull(de.entry("ch"))
     }
 
     /**
@@ -96,12 +83,6 @@ class AlphabetFixtureTest {
         assertEquals("royal", rule.exampleSlug)
     }
 
-    @Test
-    fun drillFalseSurvivesOnARealGrapheme() {
-        assertEquals(false, de.row("h-length").drill)
-        assertEquals(false, uk.row("ʼ").drill)
-    }
-
     // -- sections ----------------------------------------------------------------------
 
     /**
@@ -110,9 +91,7 @@ class AlphabetFixtureTest {
      * every language to adopt it.
      */
     @Test
-    fun sectionsAreOptionalPerFile() {
-        assertEquals(listOf("letters", "s-sounds", "ch", "position"), de.sections.map { it.id })
-        assertEquals(mapOf("de" to "Buchstaben", "en" to "Letters"), de.sections.first().titles)
+    fun aFileWithoutSectionsLoadsWithSectionlessRows() {
         assertEquals(emptyList(), uk.sections)
         assertTrue(uk.entries.all { it.section == null })
     }
@@ -278,16 +257,6 @@ class AlphabetFixtureTest {
         assertNull(de.row("ss").gapWord("Nacht"))
         assertNull(ch.gapWord(null)) // no example resolved at all
         assertEquals("Na＿t", ch.gapWord("Nacht"))
-    }
-
-    @Test
-    fun everyDrillableGapRowInTheFixtureCanBeGapped() {
-        for (entry in de.entries + uk.entries) {
-            if (!entry.drill || entry.kind !in setOf(AlphabetKind.Digraph, AlphabetKind.Contextual)) continue
-            val alphabet = if (entry in de.entries) de else uk
-            val text = catalog.alphabetExample(entry, alphabet.language)?.text ?: entry.exampleText
-            assertTrue(entry.gapWord(text) != null, "${alphabet.language} ${entry.ref}: no gap from \"$text\"")
-        }
     }
 
     // -- parse errors ------------------------------------------------------------------

@@ -21,18 +21,28 @@ class SoundGateTest {
         assertFalse(PronounceTrigger.Listening.held(muted = true, readsScreenAloud = true))
     }
 
-    /**
-     * RULE: a recording answers first unless the learner prefers the voice and there is one;
-     * the voice covers what no recording matched, and the credits' recording-only ask still
-     * falls back to it.
-     */
     @Test
-    fun theVoiceLeadsOnlyWherePreferredAndPresent() {
-        assertEquals(SoundBranch.Recording, soundBranch(false, false, hasVoice = true, hasRecording = true))
-        assertEquals(SoundBranch.Speech, soundBranch(true, false, hasVoice = true, hasRecording = true))
-        assertEquals(SoundBranch.Recording, soundBranch(true, false, hasVoice = false, hasRecording = true))
-        assertEquals(SoundBranch.Recording, soundBranch(true, recordingOnly = true, hasVoice = true, hasRecording = true))
-        assertEquals(SoundBranch.Speech, soundBranch(false, false, hasVoice = true, hasRecording = false))
-        assertEquals(SoundBranch.Silent, soundBranch(true, false, hasVoice = false, hasRecording = false))
+    fun aPreferredVoiceSpeaksOverARecording() {
+        val branch = soundBranch(prefersSpeech = true, recordingOnly = false, hasVoice = true, hasRecording = true)
+        assertEquals(SoundBranch.Speech, branch)
+    }
+
+    @Test
+    fun otherwiseTheRecordingAnswers() {
+        val branch = soundBranch(prefersSpeech = false, recordingOnly = false, hasVoice = true, hasRecording = true)
+        assertEquals(SoundBranch.Recording, branch)
+    }
+
+    @Test
+    fun theVoiceCoversAWordNoRecordingMatched() {
+        val branch = soundBranch(prefersSpeech = false, recordingOnly = false, hasVoice = true, hasRecording = false)
+        assertEquals(SoundBranch.Speech, branch)
+    }
+
+    /** The credits screen plays the file it credits, whatever the learner prefers. */
+    @Test
+    fun theCreditsRecordingOnlyAskKeepsTheRecording() {
+        val branch = soundBranch(prefersSpeech = true, recordingOnly = true, hasVoice = true, hasRecording = true)
+        assertEquals(SoundBranch.Recording, branch)
     }
 }

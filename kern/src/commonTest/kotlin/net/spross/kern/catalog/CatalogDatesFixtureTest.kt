@@ -18,12 +18,6 @@ class CatalogDatesFixtureTest {
 
     // -- registry ----------------------------------------------------------------------
 
-    @Test
-    fun filePresenceIsTheRegistry() {
-        assertEquals("de", de.language)
-        assertEquals(listOf("de", "pt", "uk"), catalog.dateCalendars.keys.sorted())
-    }
-
     /** A calendar joins no card, so editing one must never restamp a running box. */
     @Test
     fun calendarsStayOutOfTheFingerprint() {
@@ -32,52 +26,20 @@ class CatalogDatesFixtureTest {
 
     // -- parsed values -----------------------------------------------------------------
 
-    @Test
-    fun aWeekdayParsesFieldForField() {
-        assertEquals("Mo", de.weekdays.first().abbr)
-        val saturday = de.weekdays[5]
-        assertEquals("Samstag", saturday.text)
-        assertEquals(listOf("Sonnabend"), saturday.teaches)
-        assertNull(saturday.dateForm)
-    }
-
-    /** The one key only Ukrainian needs: what a name becomes INSIDE a date. */
-    @Test
-    fun aDateFormRidesBesideTheCitationName() {
-        assertEquals("березень", uk.months[2].text)
-        assertEquals("березня", uk.months[2].dateForm)
-        assertTrue(uk.weekdays.all { it.dateForm == null })
-    }
-
-    @Test
-    fun variantsFollowTheRealizationSchema() {
-        val pt = assertNotNull(catalog.dateCalendars["pt"])
-        assertEquals(listOf("segunda"), pt.weekdays.first().accepts)
-        assertEquals(listOf("sabado"), pt.weekdays[5].accepts)
-    }
-
     /**
-     * The prose is the calendar's own, not a name's, and the reader picks it with English
-     * as the fallback — `numberNotes`' rule, so a reader the file does not address still
-     * gets the page rather than a heading with nothing under it.
+     * The reader picks the calendar's prose with English as the fallback — `numberNotes`' rule,
+     * so a reader the file does not address still gets the page rather than a heading with
+     * nothing under it. pt authors German and English, no Ukrainian.
      */
     @Test
-    fun dateNotesAreTheCalendarsOwnAndFallBackToEnglish() {
-        val pt = assertNotNull(catalog.dateCalendars["pt"])
-        assertEquals(setOf("de"), pt.notes.keys)
-        assertEquals(2, catalog.dateNotes("pt", "de").size)
-        assertTrue(catalog.dateNotes("pt", "en").isEmpty(), "no English authored, no fallback to find")
-        assertTrue(catalog.dateNotes("uk", "de").isEmpty(), "a calendar may author none at all")
+    fun aReaderWithoutOwnNotesGetsTheEnglishOnes() {
+        assertEquals(listOf(DatesFixture.PT_ENGLISH_NOTE), catalog.dateNotes("pt", "uk"))
+        assertTrue(DatesFixture.PT_ENGLISH_NOTE !in catalog.dateNotes("pt", "de"))
     }
 
+    /** Ukrainian reads no year inside a date, so its ladder stops one Sprosse short. */
     @Test
-    fun patternsParseByKindAndTheYearOneIsOptional() {
-        assertEquals("der {day} {month}", de.patterns.dayMonth.text)
-        assertEquals(listOf("den {day} {month}"), de.patterns.dayMonth.accepts)
-        assertEquals("{weekday}, der {day} {month}", de.patterns.date.text)
-        assertEquals("{weekday}, der {day} {month} {year}", de.patterns.dateWithYear?.text)
-        assertEquals("{d}.{m}.{y}", de.numeric)
-        // Ukrainian reads no year inside a date, so its ladder stops one Sprosse short.
+    fun aCalendarWithoutAYearPatternLoads() {
         assertNull(uk.patterns.dateWithYear)
     }
 

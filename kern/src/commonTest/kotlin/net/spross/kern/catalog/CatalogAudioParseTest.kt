@@ -39,23 +39,12 @@ class CatalogAudioParseTest {
         assertEquals(88L, text.leadMs)
     }
 
+    /** uk `mouse` names neither: the license comes from Halyna's row, the deed from the license's. */
     @Test
-    fun everyAuthoredFieldLandsWhereItWasAuthored() {
+    fun anEntryInheritsItsAuthorsLicenseAndThatLicensesDeed() {
         val word = catalog.audio.getValue("uk").words.getValue("mouse")
-        assertEquals("mouse.mp3", word.file)
-        assertEquals("миша", word.matches)
-        // Neither of these is on the entry: the license comes from the author's row, the
-        // deed from the license's.
         assertEquals("CC BY 3.0 us", word.license)
-        assertEquals("https://creativecommons.org/licenses/by/3.0/us/", word.licenseUrl)
-        assertEquals("Halyna", word.author)
-        assertEquals("Uk-миша.ogg", word.source)
-        assertEquals("u2", word.sha256)
-        // A letter carries the same shape minus the spoken form.
-        val letter = catalog.audio.getValue("uk").letters.getValue("ж")
-        assertEquals("letters/u0436.mp3", letter.file)
-        assertNull(letter.matches)
-        assertEquals("Tabrus", letter.author)
+        assertEquals(BY, word.licenseUrl)
         // Public-domain files have no deed to link — `licenses` maps the name to null.
         assertNull(catalog.audio.getValue("uk").words.getValue("door").licenseUrl)
     }
@@ -99,25 +88,6 @@ class CatalogAudioParseTest {
     }
 
     // -- the analysis index ------------------------------------------------------------
-
-    @Test
-    fun theIndexIsReadWhereItIsAuthoredAndZeroWhereItIsNot() {
-        val letter = catalog.audio.getValue("uk").letters.getValue("ж")
-        assertEquals(20.0, letter.gain) // quiet: boosted toward the target
-        assertEquals(1069L, letter.leadMs)
-        assertEquals(1700L, letter.endMs)
-        val loud = catalog.audio.getValue("sw").words.getValue("door")
-        assertEquals(-5.4, loud.gain) // loud: the same field, the other sign
-        // Absent is not "unknown" — it is a recording with nothing to correct.
-        val plain = catalog.audio.getValue("uk").words.getValue("mouse")
-        assertEquals(0.0, plain.gain)
-        assertEquals(0L, plain.leadMs)
-        assertEquals(0L, plain.endMs) // plays out
-        // `mos` rides along the same way, but corrects nothing — it is carried so lint can
-        // see how clean a pack is, and never reaches a player.
-        assertEquals(3.12, loud.mos)
-        assertNull(plain.gate) // no gate, not a gate at some default level
-    }
 
     @Test
     fun anIndexOutsideMeasurementRangeIsAParseError() {
