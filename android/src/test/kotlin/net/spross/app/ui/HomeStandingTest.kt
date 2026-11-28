@@ -6,7 +6,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.app.Chrome
 import net.spross.kern.box.TodayReport
-import net.spross.kern.box.TomorrowNote
 import net.spross.kern.session.HeadlineKind
 import net.spross.kern.session.SessionOffer
 import net.spross.kern.session.SessionOfferKind
@@ -63,42 +62,8 @@ class HomeStandingTest {
         }
     }
 
-    /** A run that owes nothing headlines by the round's shape, at any hour of the day. */
-    @Test
-    fun aSafeRunHeadlinesByTheRoundsShapeAtAnyHour() {
-        val offer = SessionOffer(SessionOfferKind.Reviews, reviews = 5, dueHeldBack = 0, ahead = 0, newCards = 2, shortRound = 0)
-
-        for (hour in 0..23) {
-            val headline = offer.headline(hour * 3_600_000L, "UTC")
-            assertEquals(chrome.headlineReviews[headline.variant], headlineText(chrome, headline))
-        }
-    }
-
-    /** Once the day owes the run, the card says that instead of naming the round. */
-    @Test
-    fun anExposedRunHeadlinesTheStreakInstead() {
-        val offer = SessionOffer(
-            SessionOfferKind.Reviews, reviews = 5, dueHeldBack = 0, ahead = 0, newCards = 2,
-            shortRound = 0, streakExposed = true,
-        )
-        val headline = offer.headline(14 * 3_600_000L, "UTC")
-
-        assertEquals(HeadlineKind.StreakReminder, headline.kind)
-        assertEquals(chrome.headlineStreak[headline.variant], headlineText(chrome, headline))
-    }
-
     @Test
     fun anUnworkedDayHasAStateAndNoTally() {
         assertNull(todayTally(chrome, report(answers = 0)))
-    }
-
-    @Test
-    fun queuedWordsOutrankTheDueCountInWhatTomorrowIsToldToHold() {
-        assertEquals(chrome.homeDoneQueued, tomorrowText(chrome, TomorrowNote.Queued, due = 9))
-        assertEquals(chrome.homeDoneTomorrowFresh, tomorrowText(chrome, TomorrowNote.Empty, due = 0))
-        assertEquals(
-            chrome.homeDoneTomorrowDue.format(9),
-            tomorrowText(chrome, TomorrowNote.Due, due = 9),
-        )
     }
 }

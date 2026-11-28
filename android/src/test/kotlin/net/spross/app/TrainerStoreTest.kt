@@ -31,35 +31,34 @@ class TrainerStoreTest {
         )
     }
 
+    /** A lower booking never overwrites a higher one, whichever figure it books. */
     @Test
-    fun aRecordOnlyEverClimbs() {
+    fun aBookedFigureOnlyEverClimbs() {
         val store = TrainerStore(FakePrefs())
         store.bookRecord("numbers.es", 7)
-        assertEquals(7, store.record("numbers.es"))
         store.bookRecord("numbers.es", 4)
-        store.bookRecord("numbers.es", 7)
+        store.bookSprosse("numbers.es", 3)
+        store.bookSprosse("numbers.es", 2)
+        store.bookAnswers("numbers.es", 30)
+        store.bookAnswers("numbers.es", 12)
         assertEquals(7, store.record("numbers.es"))
+        assertEquals(3, store.best("numbers.es"))
+        assertEquals(30, store.answers("numbers.es"))
+
         store.bookRecord("numbers.es", 9)
         assertEquals(9, store.record("numbers.es"))
     }
 
     @Test
-    fun aSprosseOnlyEverClimbs() {
-        val store = TrainerStore(FakePrefs())
-        store.bookSprosse("numbers.es", 3)
-        store.bookSprosse("numbers.es", 2)
-        assertEquals(3, store.best("numbers.es"))
-        store.bookSprosse("numbers.es", 5)
-        assertEquals(5, store.best("numbers.es"))
-    }
-
-    @Test
-    fun aRecordAndASprosseAreFiledApart() {
+    fun aRecordASprosseAndAnAnswerCountAreFiledApart() {
         val store = TrainerStore(FakePrefs())
         store.bookRecord("numbers.es", 12)
         assertEquals(0, store.best("numbers.es"))
+        assertEquals(0, store.answers("numbers.es"))
         store.bookSprosse("numbers.es", 2)
+        store.bookAnswers("numbers.es", 30)
         assertEquals(12, store.record("numbers.es"))
+        assertEquals(2, store.best("numbers.es"))
     }
 
     /** A Sprosse answered out stays answered out: the mask grows, never shrinks or resets. */
@@ -88,16 +87,6 @@ class TrainerStoreTest {
         assertEquals(emptySet(), store.cleared(TrainerStore.sentenceScrambleKey(language)))
     }
 
-    @Test
-    fun theAnswersRecordOnlyEverClimbsAndIsFiledApart() {
-        val store = TrainerStore(FakePrefs())
-        store.bookAnswers("countries.de-sw", 30)
-        store.bookAnswers("countries.de-sw", 12)
-        assertEquals(30, store.answers("countries.de-sw"))
-        assertEquals(0, store.record("countries.de-sw"))
-        assertEquals(0, store.best("countries.de-sw"))
-    }
-
     /** One read hands the page everything, each direction's mask under its own key. */
     @Test
     fun aTypedDrillsStandingReadsBothDirections() {
@@ -115,16 +104,7 @@ class TrainerStoreTest {
         assertEquals(setOf(1), standing.cleared(reverse = true))
     }
 
-    @Test
-    fun aClosedRunsBookingsAreReadBackByTheLadder() {
-        val store = TrainerStore(FakePrefs())
-        val numbers = NumbersMode.progressKey(NumbersExercise.Counting, language)
-        store.book(progress(mapOf(numbers to 4)), nowEpochMillis = 0)
-        assertEquals(4, store.ladder(language)[NumbersExercise.Counting])
-        assertEquals(4, store.standing(language)[numbers])
-        assertEquals(0, store.ladder(language)[NumbersExercise.Clock])
-    }
-
+    /** A closed run's bookings reach the ladder of the next launch, under the exercise it climbed alone. */
     @Test
     fun aSecondStoreReadsWhatTheFirstBooked() {
         val file = mutableMapOf<String, Any?>()
@@ -132,6 +112,8 @@ class TrainerStoreTest {
         TrainerStore(FakePrefs(file)).book(progress(mapOf(numbers to 6)), nowEpochMillis = 0)
         val relaunched = TrainerStore(FakePrefs(file))
         assertEquals(6, relaunched.ladder(language)[NumbersExercise.Counting])
+        assertEquals(6, relaunched.standing(language)[numbers])
+        assertEquals(0, relaunched.ladder(language)[NumbersExercise.Clock])
     }
 
     private fun progress(sprossen: Map<String, Int>) =

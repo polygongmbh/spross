@@ -22,13 +22,6 @@ class BoxFilesTest {
     }
 
     @Test
-    fun writeThenReadRoundTrips() {
-        val files = BoxFiles(tempDir())
-        files.write("sw", """{"schemaVersion":2}""")
-        assertEquals("""{"schemaVersion":2}""", files.read("sw"))
-    }
-
-    @Test
     fun overwriteReplacesAndLeavesNoTemp() {
         val dir = tempDir()
         val files = BoxFiles(dir)

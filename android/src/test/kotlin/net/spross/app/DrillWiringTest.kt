@@ -33,8 +33,8 @@ import net.spross.kern.trainer.NumbersRun
  * draw, the verdict ladder, when the way out is offered) belong to `:kern:jvmTest`; nothing
  * here re-tests them.
  *
- * The harness is the flows with the platform stripped out ([DrillPlatform]). The dates run
- * is [DateDrillWiringTest]'s, the two scrambles [ScrambleWiringTest]'s.
+ * The harness is the flows with the platform stripped out ([DrillPlatform]).
+ * The dates run shares the atlas run's typed flow; the two scrambles are [ScrambleWiringTest]'s.
  */
 class DrillWiringTest {
 

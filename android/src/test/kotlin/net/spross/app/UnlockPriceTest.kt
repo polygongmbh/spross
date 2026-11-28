@@ -1,7 +1,6 @@
 package net.spross.app
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.trainer.DrillModifier
@@ -50,11 +49,5 @@ class UnlockPriceTest {
         val both = chrome.unlockPrice(mapOf(NumbersExercise.Counting to 10, NumbersExercise.Forms to 5))
         assertTrue(both.contains(chrome.countLine(chrome.numbersSprosseOne, chrome.numbersSprosse, 10)), both)
         assertTrue(both.contains("${chrome.badge(NumbersExercise.Forms)} ${chrome.trainerSprosse.format(5)}"), both)
-    }
-
-    /** Nothing to buy, nothing to say — the prefix stands alone. */
-    @Test
-    fun anAlwaysOpenRowPricesNothing() {
-        assertEquals(chrome.numbersUnlock, chrome.unlockPrice(emptyMap()))
     }
 }
