@@ -114,6 +114,8 @@ final class AppModel {
     /// Settable internally only so AppModel+Queries can report reset failures.
     var loadFailure: LoadFailure?
     private(set) var catalog: Catalog?
+    // why: ignored by Observation — only `fetchRecordings` reads it, to run one fetch at a time.
+    @ObservationIgnored private var fetchingRecordings = false
 
     /// The stored document, as a window onto the run: a reduction carries the
     /// box it answered against, so the two can never disagree about which state
@@ -288,6 +290,8 @@ final class AppModel {
             pushWatchSnapshot()
             recomposeSessionIfStale()
             phase = .ready
+            // why: a new pair may lack its recordings; they download behind the voice.
+            Task { await fetchRecordings() }
         } catch {
             loadFailure = .contentUnavailable(reason: error.localizedDescription)
             phase = .ready
@@ -306,6 +310,8 @@ final class AppModel {
         // and a permission changed in the system settings shows on the row.
         replanReminders()
         Task { await ReminderStanding.shared.refreshAllowed() }
+        // why: a pack download that failed earlier is retried each time the app comes back.
+        Task { await fetchRecordings() }
     }
 
     /// Re-posts the practice reminders from the box standing now.
@@ -367,6 +373,22 @@ final class AppModel {
     /// Re-asks `anyWordAudible`, wherever the join or the device's voices can have moved.
     func refreshAudibility() {
         anyWordAudible = composedAnyWordAudible()
+    }
+
+    /// Downloads the recording packs the pair lacks, the target's first,
+    /// and re-reads the catalog once one lands so its manifest counts.
+    /// Recordings sit outside the fingerprint, so a running session keeps its cards.
+    func fetchRecordings() async {
+        guard !fetchingRecordings, let catalog, let target = targetLanguage else { return }
+        let missing = [target, sourceLanguage].filter { !catalog.hasRecordings(lang: $0) }
+        guard !missing.isEmpty else { return }
+        fetchingRecordings = true
+        defer { fetchingRecordings = false }
+        guard await RecordingPacks.fetch(missing),
+              let reloaded = await BundleCatalogSource.load() else { return }
+        self.catalog = reloaded
+        refreshTrainerContent()
+        refreshAudibility()
     }
 
     /// Reload `otherLanguagesAnswerDays` for every catalog language except

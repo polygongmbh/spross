@@ -69,6 +69,8 @@ targets:
         embed: true
       - target: SprossWatch
         embed: true
+      - target: SprossDownloader
+        embed: true
     # why: SprossKern is a Kotlin/Native static framework built by Gradle and
     # linked via search path + ldflags, not SwiftPM (binaryTarget has wrong
     # build ordering and deadlocks on clean checkouts). Only the APP target
@@ -97,6 +99,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIBackgroundModes: [audio]
+        # why: the recordings arrive as Apple-hosted asset packs, one per language
+        # (`RecordingPacks`); the downloader extension shares the app group to hand them over.
+        BAAppGroupID: $(APP_GROUP_ID)
+        BAHasManagedAssetPacks: true
+        BAUsesAppleHosting: true
         # why: the site's challenge page offers spross://challenge/<code> where the
         # universal link did not open the app.
         CFBundleURLTypes:
@@ -164,6 +171,29 @@ targets:
         # why: extension bundle ids must be prefixed by the host app's id,
         # or simctl/App Store installs fail with "Mismatched bundle IDs".
         PRODUCT_BUNDLE_IDENTIFIER: "$(APP_ID_PREFIX).widgets"
+        TARGETED_DEVICE_FAMILY: "1"
+  SprossDownloader:
+    type: extensionkit-extension
+    platform: iOS
+    sources:
+      - Downloader/Sources
+    entitlements:
+      path: Downloader/SprossDownloader.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
+    info:
+      path: Downloader/Info.plist
+      properties:
+        CFBundleDisplayName: Spross
+        # why: extensions must match the host app's version or the build warns
+        # and App Store rejects; inherit from the shared base settings.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        EXAppExtensionAttributes:
+          EXExtensionPointIdentifier: com.apple.background-asset-downloader-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(APP_ID_PREFIX).downloader"
         TARGETED_DEVICE_FAMILY: "1"
   SprossWatch:
     type: application

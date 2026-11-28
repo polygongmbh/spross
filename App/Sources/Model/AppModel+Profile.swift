@@ -54,6 +54,8 @@ extension AppModel {
         refreshStats()
         refreshAudibility()
         recomposeSessionIfStale()
+        // why: the new known language may lack its recordings; they download behind the voice.
+        Task { await fetchRecordings() }
     }
 
     func switchTarget(_ newTarget: String) {

@@ -3,6 +3,7 @@ import SprossKern
 
 /// Path-based `CatalogSource` over the bundled catalog folder reference:
 /// the Xcode project bundles the repo's catalog/ folder, and kern parses it through this reader.
+/// A recording manifest the bundle lacks is read out of its downloaded pack (`RecordingPacks`).
 final class BundleCatalogSource: NSObject, CatalogSource {
     private let directory: URL
 
@@ -11,7 +12,11 @@ final class BundleCatalogSource: NSObject, CatalogSource {
     }
 
     func read(path: String) -> String? {
-        try? String(contentsOf: directory.appendingPathComponent(path), encoding: .utf8)
+        if let text = try? String(contentsOf: directory.appendingPathComponent(path), encoding: .utf8) {
+            return text
+        }
+        guard !RecordingPacks.bundled, path.hasPrefix("audio/") else { return nil }
+        return RecordingPacks.contents(path).flatMap { String(data: $0, encoding: .utf8) }
     }
 
     /// The bundled catalog, parsed; nil where the folder is missing from the bundle.

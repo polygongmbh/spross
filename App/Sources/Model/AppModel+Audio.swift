@@ -3,7 +3,7 @@ import SprossKern
 import UIKit
 
 // The app half of the audio boundary: Kern hands out catalog-relative PATHS
-// and never opens a file, so turning a path into a bundle URL happens here —
+// and never opens a file, so turning a path into a file URL happens here —
 // once, in the model both the session and the drills already hold.
 
 extension AppModel {
@@ -17,12 +17,14 @@ extension AppModel {
     /// `loadCatalog()` reads its JSON through.
     var catalogDirectory: URL? { Self.bundledCatalog }
 
-    /// Bundle URL for a recording path from Kern ("audio/de/words/hund.mp3").
+    /// File URL for a recording path from Kern ("audio/de/words/hund.mp3"),
+    /// in the bundle or in the language's downloaded pack (`RecordingPacks`).
     /// A nil path means no recording matched the visible form; it stays nil,
     /// and the caller falls back to the live voice.
     func audioURL(_ path: String?) -> URL? {
-        guard let path, let directory = catalogDirectory else { return nil }
-        return directory.appending(path: path)
+        guard let path else { return nil }
+        guard RecordingPacks.bundled else { return RecordingPacks.url(path) }
+        return catalogDirectory?.appending(path: path)
     }
 
     /// Whether this device, right now, can say the card's word at all — the one
