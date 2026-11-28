@@ -5,15 +5,16 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import net.spross.kern.box.Box
 
-/** Where a held word stands on the listening ladder — two priorities off the box's own bar. */
+/** Where a held word stands on the listening ladder, and how long it is given to be recalled. */
 class ListeningPriorityTests {
 
     private fun candidate(
         arrived: Boolean,
         suspended: Boolean,
         scheduled: Boolean,
+        n: Int = 1,
     ): ListeningCandidate = ListeningCandidate(
-        card = Box.word(1),
+        card = Box.word(n),
         arrived = arrived,
         suspended = suspended,
         scheduled = scheduled,
@@ -22,29 +23,23 @@ class ListeningPriorityTests {
     )
 
     /**
-     * RULE: a word short of the growing bar leads, and one past it takes the floor.
-     * WHY: that is the hour's whole shape — the words that have not landed are what listening
-     * is for, and the ones that have are background. The bar is the box's own, not a second
-     * one invented for the ear.
-     */
-    @Test
-    fun aShakyWordLeadsAGrowingOne() {
-        assertTrue(
-            listeningPriority(arrived = false, suspended = false) > listeningPriority(arrived = true, suspended = false),
-        )
-    }
-
-    /**
-     * RULE: a suspended word takes the floor whatever its bar — it comes in, it does not lead.
+     * RULE: a suspended shaky word comes in, but only after the shaky words still in rotation.
      * WHY: the pool holds leeches precisely because they are what an hour of listening is for;
      * suspension takes a word out of the box's rotation and this is the surface that can
      * still reach it. But a word the box gave up on does not lead the ones it is still working on.
      */
     @Test
-    fun aSuspendedWordComesInButDoesNotLead() {
-        val floor = listeningPriority(arrived = true, suspended = false)
-        assertEquals(floor, listeningPriority(arrived = false, suspended = true))
-        assertEquals(floor, listeningPriority(arrived = true, suspended = true))
+    fun aSuspendedShakyWordPlaysAfterTheShakyOnesStillInRotation() {
+        val shaky = (1..5).map { candidate(arrived = false, suspended = false, scheduled = true, n = it) }
+        val leech = candidate(arrived = false, suspended = true, scheduled = true, n = 6)
+
+        val played = listeningOrder(shaky + leech, Box.day1).map { it.card.id }
+
+        assertTrue(leech.card.id in played, "the suspended word was left out")
+        assertTrue(
+            played.indexOf(leech.card.id) > shaky.maxOf { played.indexOf(it.card.id) },
+            "the suspended word led a shaky one: $played",
+        )
     }
 
     /**

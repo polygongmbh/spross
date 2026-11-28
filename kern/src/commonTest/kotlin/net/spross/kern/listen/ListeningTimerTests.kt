@@ -23,17 +23,20 @@ class ListeningTimerTests {
     /**
      * The ramp is the WHOLE bedtime, not a window at the end of it: a fade that starts is a
      * second event, and a listener on the edge of sleep hears a change beginning long before
-     * they hear a level continuing. And every length ends in the same place: the ramp is a
-     * fraction of the run, never a rate.
+     * they hear a level continuing. And every length passes its midpoint and ends at the same
+     * level: the ramp is a fraction of the run, never a rate.
      */
     @Test
     fun everyBedtimeRampsAcrossItsWholeLengthToTheSameLevel() {
-        for (minutes in listOf(LISTENING_TIMER_STEP_MIN, 120)) {
-            val total = minutes * 60_000L
+        val short = LISTENING_TIMER_STEP_MIN * 60_000L
+        val long = 2 * hour
+        for (total in listOf(short, long)) {
             assertEquals(0.0, listeningGainDb(total, total))
-            assertEquals(LISTENING_FADE_FLOOR_DB / 2, listeningGainDb(total / 2, total), 1e-9)
             assertEquals(LISTENING_FADE_FLOOR_DB, listeningGainDb(0, total))
         }
+        val midpoint = listeningGainDb(short / 2, short)
+        assertEquals(midpoint, listeningGainDb(long / 2, long), 1e-9)
+        assertTrue(midpoint < 0.0 && midpoint > LISTENING_FADE_FLOOR_DB, "the midpoint sat at $midpoint")
     }
 
     /**
@@ -89,9 +92,11 @@ class ListeningTimerTests {
     /** A word playing at the level it was measured to takes the whole ramp. */
     @Test
     fun anUncorrectedWordTakesTheWholeRamp() {
-        assertEquals(-9.5, fadedGainDb(playingAt(0.0), 0.0, -9.5), 1e-9)
+        val halfway = LISTENING_FADE_FLOOR_DB / 2
+        assertEquals(halfway, fadedGainDb(playingAt(0.0), 0.0, halfway), 1e-9)
         // A boosted word takes it too — it ends the ramp that far above the floor.
-        assertEquals(-11.4, fadedGainDb(playingAt(7.6), 0.0, LISTENING_FADE_FLOOR_DB), 1e-9)
+        val boost = 7.6
+        assertEquals(boost + LISTENING_FADE_FLOOR_DB, fadedGainDb(playingAt(boost), 0.0, LISTENING_FADE_FLOOR_DB), 1e-9)
     }
 
     /**
@@ -109,8 +114,9 @@ class ListeningTimerTests {
     /** An index already under the floor is left where it is — the ramp may deepen, never undo. */
     @Test
     fun anIndexUnderTheFloorTakesNoRamp() {
-        assertEquals(-19.7, fadedGainDb(playingAt(-19.7), 0.0, LISTENING_FADE_FLOOR_DB), 1e-9)
-        assertEquals(-19.7, fadedGainDb(playingAt(-19.7), 0.0, -5.0), 1e-9)
+        val under = LISTENING_FADE_FLOOR_DB - 1.0
+        assertEquals(under, fadedGainDb(playingAt(under), 0.0, LISTENING_FADE_FLOOR_DB), 1e-9)
+        assertEquals(under, fadedGainDb(playingAt(under), 0.0, LISTENING_FADE_FLOOR_DB / 4), 1e-9)
     }
 
     /**

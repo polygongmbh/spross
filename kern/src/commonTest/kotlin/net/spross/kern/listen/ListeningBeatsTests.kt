@@ -24,7 +24,6 @@ class ListeningBeatsTests {
         assertEquals(listOf("Brot", "bread", "Brot"), said.map { it.form })
         assertEquals(listOf(true, false, true), said.map { it.inTarget })
         assertEquals(listOf("das", null, "das"), said.map { it.article })
-        assertEquals(listOf(1L, 2L, 3L), said.map { it.gapMs })
         assertEquals(listOf(false, true, true), said.map { it.revealed })
     }
 

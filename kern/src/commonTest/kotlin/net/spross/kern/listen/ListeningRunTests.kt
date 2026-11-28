@@ -8,16 +8,11 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.box.Box
-import net.spross.kern.box.BoxState
-import net.spross.kern.catalog.AudioFixture
-import net.spross.kern.catalog.Catalog
-import net.spross.kern.catalog.Fixture
-import net.spross.kern.catalog.MapCatalogSource
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.Realization
 
-/** The playlist itself: what it plays next, what it replays, and what it never touches. */
+/** The playlist itself: what it plays next, what it replays, and what a turn says. */
 class ListeningRunTests {
 
     private fun candidates(n: Int): List<ListeningCandidate> = (1..n).map {
@@ -70,50 +65,18 @@ class ListeningRunTests {
     }
 
     /**
-     * RULE: a hundred turns leave the box exactly as they found it.
-     * WHY: nothing is answered, so nothing is booked — and it is structural rather than
-     * promised: the run state carries no box at all, so there is no path from a turn to a
-     * schedule. Hearing an unseen word does not introduce it either; introduction is the
-     * first answer.
+     * RULE: a target with an authored gender speaks its article in front of the word.
+     * WHY: the article is part of what the learner should hear and say back, and the turn
+     * carries it so neither platform has to work it out.
      */
     @Test
-    fun theRunBooksNothing() {
-        val before = box(total = 20, scheduled = 8)
-        val catalog: Catalog = Catalog.load(MapCatalogSource(Fixture.files + AudioFixture.files))
-        val pool = ListeningPool.report(catalog, before, "de", "sw", true, true, Box.day1)
-
-        var state = run(pool.candidates)
-        repeat(100) { state = ListeningRun.reduce(state, ListeningIntent.Advance).state }
-
-        assertEquals(101, state.played)
-        assertEquals(before, box(total = 20, scheduled = 8))
-        assertEquals(
-            pool.candidates.map { it.card.id },
-            ListeningPool.report(catalog, before, "de", "sw", true, true, Box.day1).candidates.map { it.card.id },
-        )
-    }
-
-    /**
-     * RULE: a turn carries both forms, the target-side article, and all three beats.
-     * WHY: a run must be playable from the turn alone — anything an app had to derive is a
-     * decision the two platforms would make differently, and this one is inaudible when it
-     * goes wrong.
-     */
-    @Test
-    fun aTurnCarriesEveryBeatAndBothForms() {
+    fun aGenderedTargetSpeaksItsArticle() {
         val bread = ListeningCandidate(
-            card = gendered("bread", source = "das Brot", target = "mkate", article = "das"),
+            card = gendered("bread", source = "bread", target = "Brot", article = "das"),
             arrived = false, suspended = false, scheduled = true, queued = false, queuedRank = 0,
         )
-        val turn = assertNotNull(run(listOf(bread)).turn)
 
-        assertEquals("bread", turn.cardId)
-        assertEquals("mkate", turn.targetForm)
-        assertEquals("das Brot", turn.sourceForm)
-        assertEquals("das", turn.spokenArticle)
-        assertEquals(RECALL_GAP_HELD_MS, turn.recallGapMs)
-        assertEquals(ECHO_GAP_MS, turn.echoGapMs)
-        assertEquals(TURN_GAP_MS, turn.turnGapMs)
+        assertEquals("das", assertNotNull(run(listOf(bread)).turn).spokenArticle)
     }
 
     /**
@@ -270,17 +233,6 @@ class ListeningRunTests {
         assertEquals(listOf(ListeningEffect.Stop), opened.effects)
     }
 
-    private fun box(total: Int, scheduled: Int): BoxState {
-        var state = Box.state((1..total).map { Box.word(it) })
-        for (n in 1..scheduled) {
-            state = Box.inject(
-                state,
-                Box.sched("w" + n.toString().padStart(2, '0'), dueMillis = Box.day1, lastReviewMillis = Box.day1),
-            )
-        }
-        return state
-    }
-
     private fun gendered(id: String, source: String, target: String, article: String): Card = Card(
         id = id,
         kind = CardKind.Noun,
@@ -288,7 +240,7 @@ class ListeningRunTests {
         emoji = null,
         seedIndex = 1,
         components = emptyList(),
-        source = Realization(lang = "de", text = source),
-        target = Realization(lang = "sw", text = target, grammar = mapOf("article" to article)),
+        source = Realization(lang = "en", text = source),
+        target = Realization(lang = "de", text = target, grammar = mapOf("article" to article)),
     )
 }

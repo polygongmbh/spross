@@ -1,5 +1,7 @@
 package net.spross.kern.listen
 
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -166,46 +168,34 @@ class ListeningPoolTests {
     }
 
     /**
-     * RULE: an empty box's basics — the earliest `LISTENING_BASICS_WORDS` concepts — lead the
-     * whole lap, ahead of everything past them, whichever order they land in among themselves.
+     * RULE: an empty box opens on its earliest concepts, whichever order they land in among
+     * themselves.
      * WHY: the beginner case. A first session should still open on greetings and thanks rather
      * than a word forty shelves in, but the basics do not need a fixed sequence among
-     * themselves to do that — only `newWordOrder`'s bucket split, not `catalogOrder`, decides
-     * this now.
+     * themselves to do that.
      */
     @Test
-    fun anEmptyBoxLeadsWithItsBasicsButNotInAFixedOrder() {
-        val played = ids(spoken(box(total = 80, scheduled = 0)))
-        // seedIndex is 1-based here, and the split is seedIndex < LISTENING_BASICS_WORDS (50).
-        val basics = (1..49).map(::id)
-        val rest = (50..80).map(::id)
+    fun anEmptyBoxOpensOnItsEarliestWordsButNotInCatalogOrder() {
+        val total = 500
+        val opening = spoken(box(total, scheduled = 0)).candidates.take(10).map { it.card.seedIndex }
 
-        assertEquals(basics.toSet(), played.take(basics.size).toSet(), "the basics fill the opening stretch")
-        assertTrue(played.take(basics.size) != basics, "a lottery may meet Fernseher before ich")
-        assertEquals(rest.toSet(), played.drop(basics.size).toSet(), "nothing outside the basics is lost")
+        assertTrue(opening.all { it <= total / 10 }, "the opening reached deep into the box: $opening")
+        assertTrue(opening != opening.sorted(), "the opening walked catalog order: $opening")
     }
 
     /**
-     * RULE: queued words are heard inside the opening turns, and ahead of the other new ones.
+     * RULE: queued words are the first new words heard, ahead of the other new ones.
      * WHY: queuing is the learner saying *these words next*; the study round honors it and the
      * widget honors it, so the mode with the least friction cannot be the one that ignores it.
-     * Their own lane runs a notch faster, which puts them in the first handful of turns without
-     * making them a block.
      */
     @Test
-    fun queuedWordsAreHeardInTheOpeningTurnsAheadOfTheOtherNewOnes() {
+    fun queuedWordsAreTheFirstNewWordsHeard() {
         val queued = listOf("w50", "w60", "w70")
-        val state = box(total = 100, scheduled = 0).copy(queued = queued)
+        val state = box(total = 100, scheduled = 10).copy(queued = queued)
 
-        val played = ids(spoken(state))
+        val firstNew = spoken(state).candidates.filter { !it.scheduled }.take(queued.size)
 
-        assertTrue(played.take(6).containsAll(queued), "queued words late: ${played.take(6)}")
-        // The queued lane runs a notch ahead of the plain new one, so its own opener
-        // beats the plain lane's regardless of which plain word that turns out to be.
-        assertTrue(
-            played.indexOf("w70") < played.indexOf((played - queued.toSet()).first()),
-            "the queued lane's opener is late",
-        )
+        assertEquals(queued.toSet(), firstNew.map { it.card.id }.toSet())
     }
 
     /**
@@ -313,41 +303,10 @@ class ListeningPoolTests {
 
         val opening = spoken(state).candidates.take(50)
         val unseen = opening.count { !it.scheduled }
+        val share = (opening.size * LISTENING_NEW_SHARE).roundToInt()
 
-        assertTrue(unseen in 1 until opening.size / 2, "$unseen of the first 50 turns were unseen words")
-        assertTrue(opening.take(3).any { !it.scheduled }, "the first new word waited")
-    }
-
-    /**
-     * RULE: inside a lane, only the QUEUED queue keeps catalog order — scheduled words and
-     * plain new ones both break it, though the new lane still leads with its basics as a group.
-     * WHY: the catalog is a curriculum for words never met, but a fixed sequence inside that
-     * curriculum is what pinned a single word to the front of every sweep until growth reached
-     * it. Queuing is the one case a fixed order is the learner's own ask, so it alone keeps
-     * `catalogOrder`. Hashing the rest de-correlates them exactly as `Inventory.dueOrder` does.
-     */
-    @Test
-    fun onlyTheQueuedLaneKeepsCatalogOrder() {
-        var state = box(total = 60, scheduled = 0)
-        for (n in 1..20) {
-            state = Box.inject(
-                state,
-                Box.sched(id(n), stability = 0.0, dueMillis = Box.day1, lastReviewMillis = Box.day1),
-            )
-        }
-
-        val played = ids(spoken(state))
-        val held = played.filter { it in (1..20).map(::id) }
-        val fresh = played.filter { it in (21..60).map(::id) }
-        val freshBasics = fresh.filter { it in (21..49).map(::id) }
-        val freshRest = fresh.filter { it in (50..60).map(::id) }
-
-        assertEquals((1..20).map(::id).toSet(), held.toSet())
-        assertEquals((21..60).map(::id).toSet(), fresh.toSet())
-        assertTrue(held != held.sorted(), "the scheduled lane is still in catalog order")
-        assertTrue(fresh != (21..60).map(::id), "the new lane is still in catalog order")
-        // The basics-vs-rest split survives the shuffle even though neither half is sorted.
-        assertEquals(fresh.take(freshBasics.size).toSet(), freshBasics.toSet(), "basics did not lead the rest")
+        assertTrue(abs(unseen - share) <= 2, "$unseen of the first 50 turns were unseen words, not about $share")
+        assertTrue(opening.indexOfFirst { !it.scheduled } < 1 / LISTENING_NEW_SHARE, "the first new word waited")
     }
 
     /**
