@@ -5,8 +5,7 @@ Neighbors: cutting a release and the changelog `release.md`; the install steps a
 One GitHub Actions run, `.github/workflows/release.yml`, builds every route from the tag.
 Android is in no store:
 the APK is attached to the GitHub release, and Obtainium installs and updates it.
-iPhone reaches the App Store and TestFlight from one App Store Connect upload,
-and registered devices get an ad-hoc build over the air whenever its export succeeds.
+iPhone reaches the App Store and TestFlight from one App Store Connect upload.
 
 ## Secrets
 
@@ -24,7 +23,7 @@ Set once, in Settings › Secrets and variables › Actions.
 | `APPLE_DISTRIBUTION_P12_PASSWORD` | the password the `.p12` was exported with |
 
 The first three are enough to ship Android:
-the release job waits for the iPhone build but does not depend on it, so an Apple credential that is missing or expired costs the App Store upload and the IPA, not the release.
+the release job waits for the iPhone build but does not depend on it, so an Apple credential that is missing or expired costs the App Store upload, not the release.
 
 The Android key exists and is never made again: Obtainium and Android pin the signature, so a re-keyed APK is a different app to every install.
 The App Store Connect key is generated in App Store Connect › Users and Access › Integrations with the **App Manager** role, downloadable exactly once;
@@ -45,10 +44,10 @@ Back the keystore up off the machine.
 ## iPhone — signing
 
 Locally every target signs automatically, as `project.yml` sets it.
-The release run signs manually, with one profile per bundle id that `scripts/asc-profiles.py` finds or creates on the imported distribution certificate —
-`Spross App Store <bundle id>` for the archive and the upload, `Spross Ad Hoc <bundle id>` for the IPA.
+The release run signs manually, with one profile per bundle id that `scripts/asc-profiles.py` finds or creates on the imported distribution certificate,
+`Spross App Store <bundle id>`.
 Each target gets its own through `SPROSS_PROFILE_<target>`, which `project.yml`'s `PROVISIONING_PROFILE_SPECIFIER` reads and which stays empty locally.
-A profile that is invalid, expired, on another certificate or, for ad-hoc, off the registered device list is replaced, so no profile is kept as a secret.
+A profile that is invalid, expired or on another certificate is replaced, so no profile is kept as a secret.
 `--dry-run` reports each profile's state against the real account and changes nothing.
 
 ## Signing a release APK locally
@@ -127,39 +126,9 @@ it declares no `INTERNET` permission and hands every URL to another app.
 Obtainium reads the tag as the version and reconciles it against the APK's `versionName`, which is why the workflow derives one from the other.
 A tag whose shape stops matching the name would leave it unable to tell the two apart, and it disables update detection for the app rather than guessing.
 
-## iPhone — ad-hoc
-
-Ad-hoc builds run only on devices registered in the Apple Developer portal **before the build**.
-The IPA is an extra beside the App Store upload, re-signed off the same archive:
-its step may fail without failing the run, and the release then goes out without it.
-`scripts/ExportOptions-ad-hoc.plist` holds the export settings.
-
-Adding a tester means registering their device, not signing them up for anything —
-they never need an Apple developer account.
-Three steps:
-
-1. **Get the UDID.**
-   Settings does not show it.
-   On a Mac with the phone plugged in:
-   Finder's sidebar, then click the line under the device name until it reads UDID, right-click to copy —
-   or Xcode › Window › Devices and Simulators, field "Identifier".
-   For a tester you cannot plug in, a UDID-capture page installs a configuration profile and reads it back, at the cost of handing a stranger the device identity.
-2. **Register it** at developer.apple.com › Devices › `+`.
-   A device your own Mac builds to is registered by Xcode on the spot.
-   The cap is 100 iPhones per membership year, and the list can only be pruned at renewal.
-3. **Re-run the tag's workflow.**
-   Each run recreates the ad-hoc profiles whose device list differs from the registered devices, so a device added after a build is not in that build's IPA.
-
-Install goes through the `itms-services://` link in the release notes, opened in Safari on the device.
-It points at `manifest.plist`, an asset of the same release naming the IPA's URL.
-GitHub strips the scheme from rendered links, so the link is code to copy, not tap.
-
-The build expires when its profile does —
-a year at most, and immediately if the certificate is revoked.
-
 ## iPhone — TestFlight
 
-The tag's main iPhone output is the App Store Connect upload, which is the way past both the UDID list and the 100-device cap.
+The tag's iPhone output is the App Store Connect upload.
 The two audiences run on separate clocks:
 
 - **Internal testers** — up to 100 people holding a role on the App Store Connect team.

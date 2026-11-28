@@ -3,10 +3,9 @@
 
 One profile per bundle id in project.yml's Release config, all on the team's distribution certificate —
 the one whose identity sits in the keychain (`security find-identity`), so no development certificate is ever minted.
-A profile that is invalid, expired, on another certificate or, for ad-hoc, short of a registered device is replaced.
+A profile that is invalid, expired or on another certificate is replaced.
 
   scripts/asc-profiles.py app-store [--export-options OUT]   install the App Store profiles
-  scripts/asc-profiles.py ad-hoc [--export-options OUT]      install the ad-hoc ones, covering every registered device
   scripts/asc-profiles.py app-store --dry-run                report what exists and would change, touching nothing
 
 Reads ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (the .p8) from the environment.
@@ -32,7 +31,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.appstoreconnect.apple.com/v1"
 PROFILE_DIR = os.path.expanduser("~/Library/Developer/Xcode/UserData/Provisioning Profiles")
-KINDS = {"app-store": ("IOS_APP_STORE", "App Store"), "ad-hoc": ("IOS_APP_ADHOC", "Ad Hoc")}
+KINDS = {"app-store": ("IOS_APP_STORE", "App Store")}
 
 
 def log(*parts):
@@ -116,7 +115,7 @@ def certificate(api):
     sys.exit(f"none of the team's {len(certs)} distribution certificates is in the keychain")
 
 
-def stale(api, profile, cert_id, devices):
+def stale(profile, cert_id):
     """Why a profile cannot sign the build, or None."""
     attrs = profile["attributes"]
     if attrs["profileState"] != "ACTIVE":
@@ -125,10 +124,6 @@ def stale(api, profile, cert_id, devices):
         return "expired"
     if cert_id not in {c["id"] for c in profile["relationships"]["certificates"]["data"]}:
         return "on another certificate"
-    if devices is not None:
-        listed, _ = api.all(f"/profiles/{profile['id']}/devices", limit=200)
-        if {d["id"] for d in listed} != devices:
-            return "device list differs from the registered devices"
     return None
 
 
@@ -148,11 +143,6 @@ def main():
         sys.exit(f"bundle ids not registered: {', '.join(sorted(missing))}")
     cert = certificate(api)
     log(f"certificate {cert['id']}: {cert['attributes']['name']}, expires {cert['attributes']['expirationDate'][:10]}")
-    devices = None
-    if args.kind == "ad-hoc":
-        registered, _ = api.all("/devices", **{"filter[status]": "ENABLED", "filter[platform]": "IOS", "limit": 200})
-        devices = {d["id"] for d in registered}
-        log(f"{len(devices)} registered devices")
 
     names = {}
     for target, bundle in wanted.items():
@@ -160,7 +150,7 @@ def main():
         found, _ = api.all("/profiles", **{"filter[name]": name, "filter[profileType]": profile_type,
                                            "include": "certificates", "limit": 200})
         found = [p for p in found if p["attributes"]["name"] == name]
-        problems = [(p, stale(api, p, cert["id"], devices)) for p in found]
+        problems = [(p, stale(p, cert["id"])) for p in found]
         usable = next((p for p, why in problems if why is None), None)
         state = "ok" if usable else "; ".join(why for _, why in problems) or "missing"
         log(f"{target}: {bundle} → '{name}': {state}" + ("" if usable or not args.dry_run else ", would create"))
@@ -172,8 +162,6 @@ def main():
                 api.call("DELETE", f"/profiles/{profile['id']}")
             relations = {"bundleId": {"data": {"type": "bundleIds", "id": bundle_ids[bundle]}},
                          "certificates": {"data": [{"type": "certificates", "id": cert["id"]}]}}
-            if devices is not None:
-                relations["devices"] = {"data": [{"type": "devices", "id": d} for d in sorted(devices)]}
             usable = api.call("POST", "/profiles", {"data": {
                 "type": "profiles", "attributes": {"name": name, "profileType": profile_type},
                 "relationships": relations}})["data"]

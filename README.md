@@ -74,9 +74,7 @@ Neither of those is required:
 is the same file, installed by hand and updated the same way.
 
 **iPhone test builds.**
-Registered test devices only, and updates arrive as new builds rather than in place.
-A release whose ad-hoc build came out carries an `itms-services://` link to open in Safari **on the device**;
-internal TestFlight testers get the same build minutes after the tag, without review.
+Internal TestFlight testers get each tag's build minutes after it, without review.
 
 How a release is cut is `docs/release.md`;
 how it is signed and published is `docs/distribution.md`.
