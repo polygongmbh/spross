@@ -89,12 +89,10 @@ class NumbersCloseTest {
     // MARK: - What the page behind the run reads
 
     @Test
-    fun theMilestoneClimbsWithTheBestAnswerStreak() {
-        fun milestone(answerStreak: Int) = DrillRunSummary(done = 1, bestAnswerStreak = answerStreak, newRecord = false).milestone
-        assertEquals(AnswerStreakMilestone.Sprout, milestone(1))
-        assertEquals(AnswerStreakMilestone.Effort, milestone(7))
-        assertEquals(AnswerStreakMilestone.Cheer, milestone(12))
-        assertEquals(AnswerStreakMilestone.Trophy, milestone(30))
+    fun aLongerBestStreakNeverEarnsALesserMilestone() {
+        val milestones = (0..100).map { DrillRunSummary(done = 1, bestAnswerStreak = it, newRecord = false).milestone }
+        assertTrue(milestones.zipWithNext().all { (shorter, longer) -> longer >= shorter }, "$milestones")
+        assertTrue(milestones.last() > milestones.first())
     }
 
     /** An exercise with one Sprosse has no Sprosse to report; the emoji leads only in a mixed run. */

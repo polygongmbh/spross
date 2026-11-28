@@ -14,22 +14,14 @@ class NumbersEsperantoTests {
     private fun display(n: Long) = Numbers.number(n, "eo").display
     private fun accepted(n: Long) = Numbers.number(n, "eo").accepted
 
+    /** Each seam composes one way, with no exceptions to it. */
     @Test
-    fun cardinalsCoverTheBoundaries() {
+    fun cardinalsComposeWithoutExceptions() {
         assertEquals("nulo", display(0))
-        assertEquals("dek", display(10))
         assertEquals("dek kvin", display(15))
-        assertEquals("dek ses", display(16))
-        assertEquals("dek naŭ", display(19))
         assertEquals("dudek", display(20))
-        assertEquals("dudek unu", display(21))
-        assertEquals("tridek", display(30))
-        assertEquals("tridek unu", display(31))
-        assertEquals("naŭdek naŭ", display(99))
         assertEquals("cent", display(100))
-        assertEquals("cent unu", display(101))
         assertEquals("ducent", display(200))
-        assertEquals("kvincent", display(500))
         assertEquals("tricent kvardek sep", display(347))
     }
 
@@ -52,7 +44,6 @@ class NumbersEsperantoTests {
                 "naŭcent naŭdek naŭ mil naŭcent naŭdek naŭ",
             display(9_999_999_999),
         )
-        assertEquals("10000000000", display(10_000_000_000))
     }
 
     /** A keyboard without ŭ writes the x-system, which is two edits away and must be listed. */

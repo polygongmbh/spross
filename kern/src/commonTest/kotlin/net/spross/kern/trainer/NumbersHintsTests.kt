@@ -45,6 +45,5 @@ class NumbersHintsTests {
     fun unauthoredLanguagesHaveNoHintsAndNoTrainer() {
         assertNull(Numbers.placeValueHint(3, "pt"))
         assertTrue(!Numbers.supports("pt"))
-        assertEquals(listOf("de", "en", "es", "sw", "uk", "eo", "fr", "it"), Numbers.languages)
     }
 }

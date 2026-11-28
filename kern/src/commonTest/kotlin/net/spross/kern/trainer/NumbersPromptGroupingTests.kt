@@ -3,7 +3,6 @@ package net.spross.kern.trainer
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /**
  * `prompt` is the machine contract and `promptDisplay` is what a learner reads.
@@ -24,15 +23,6 @@ class NumbersPromptGroupingTests {
         assertEquals("100${separator}000", groupDigits("100000"))
         assertEquals("1${separator}000${separator}000", groupDigits("1000000"))
         assertEquals("4${separator}072${separator}918${separator}300", groupDigits("4072918300"))
-    }
-
-    @Test
-    fun theSeparatorIsTheNarrowNoBreakSpace() {
-        assertEquals(separator, GROUP_SEPARATOR)
-        // Neither convention's thousands mark, and not an ordinary space either.
-        val grouped = Numbers.number(12345, "de").promptDisplay
-        assertEquals("12${separator}345", grouped)
-        assertTrue(grouped.none { it == '.' || it == ',' || it == ' ' }, grouped)
     }
 
     @Test

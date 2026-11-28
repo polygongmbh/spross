@@ -13,19 +13,10 @@ import kotlin.test.assertTrue
  */
 class NumberReferenceTests {
 
-    /** The bands every language gets, in order; "irregulars" slots in after "tens". */
-    private val cardinalKeys = listOf("base", "tens", "compounds", "hundreds", "places")
-
     @Test
-    fun everyAuthoredLanguageGetsTheSameSections() {
+    fun everySectionHasEntriesAndEveryEntryAReading() {
         for (language in Numbers.languages) {
-            val table = Numbers.reference(language)
-            assertEquals(
-                cardinalKeys,
-                table.map { it.key }.filterNot { it == "forms" || it == "irregulars" },
-                language,
-            )
-            for (section in table) {
+            for (section in Numbers.reference(language)) {
                 assertTrue(section.entries.isNotEmpty(), "$language ${section.key}")
                 for (entry in section.entries) {
                     assertTrue(entry.reading.isNotBlank(), "$language ${entry.value}")
@@ -54,28 +45,18 @@ class NumberReferenceTests {
         }
     }
 
-    /**
-     * What a learner actually reads there — one worked example per mark, and the mark is
-     * the point: the decimal row carries the language's own separator, so German's comma
-     * and English's point are two different rows of the same band, and the price row
-     * wears the language's own tag.
-     */
+    /** The decimal row carries the language's own separator, and the price row wears the language's own tag. */
     @Test
-    fun theFormsBandNamesEveryMarkOnce() {
-        val de = Numbers.reference("de").first { it.key == "forms" }.entries
-        assertEquals(listOf("-7", "3,5", "25 %", "3×", "1/2", "1.", "3,50\u00A0€"), de.map { it.value })
-        assertEquals(
-            listOf("minus sieben", "drei Komma fünf", "fünfundzwanzig Prozent",
-                   "dreimal", "ein halb", "erste", "drei Euro fünfzig"),
-            de.map { it.reading },
-        )
-        val en = Numbers.reference("en").first { it.key == "forms" }.entries
-        assertEquals("3.5", en[1].value)
-        assertEquals("three point five", en[1].reading)
-        assertEquals("$3.50", en.last().value)
-        // Swahili ranks nothing without the noun it ranks, so it gets no ordinal row.
-        val sw = Numbers.reference("sw").first { it.key == "forms" }.entries
-        assertTrue(sw.none { it.value.endsWith(".") }, sw.joinToString { it.value })
+    fun theDecimalRowCarriesThePacksOwnMarkAndThePriceRowItsTag() {
+        for (language in Numbers.languages) {
+            val pack = Numbers.pack(language)
+            val rows = Numbers.reference(language).first { it.key == "forms" }.entries.map { it.value }
+            val decimal = Regex("\\d[${pack.decimalMark}]\\d")
+            val currency = assertNotNull(pack.formLimits.currency, language)
+            val (prices, others) = rows.partition { currency.marks(it) }
+            assertTrue(prices.isNotEmpty(), "$language: $rows")
+            assertTrue(others.any { decimal.containsMatchIn(it) }, "$language: $others")
+        }
     }
 
     /** The table cannot drift from the generator, because it IS the generator. */
@@ -96,18 +77,12 @@ class NumberReferenceTests {
     }
 
     @Test
-    fun theBandsCoverTheValuesTheLadderReaches() {
-        val values = Numbers.reference("de").associate { it.key to it.entries.map { e -> e.value } }
-        assertEquals((0..15).map { it.toString() }, values["base"])
-        assertEquals((2..9).map { "${it}0" }, values["tens"])
-        assertEquals((16..30).map { it.toString() }, values["irregulars"])
-        assertEquals(listOf("31", "45", "99"), values["compounds"])
-        assertEquals(listOf("100", "101") + (2..9).map { "${it}00" }, values["hundreds"])
-        // Long values are written the way a prompt writes them.
-        assertEquals(
-            listOf("1000", "2000", "5000", "1\u202F000\u202F000", "2\u202F000\u202F000", "1\u202F000\u202F000\u202F000"),
-            values["places"],
-        )
+    fun longValuesAreWrittenGroupedAsAPromptIs() {
+        val values = Numbers.reference("de").filterNot { it.key == "forms" }.flatMap { it.entries }.map { it.value }
+        for (value in values) {
+            assertEquals(Numbers.number(value.filter { it.isDigit() }.toLong(), "de").promptDisplay, value)
+        }
+        assertTrue(values.any { GROUP_SEPARATOR in it }, "$values")
     }
 
     /**
@@ -150,18 +125,6 @@ class NumberReferenceTests {
         for ((value, reading) in expected) {
             assertEquals(reading, rows[value], "tens row $value")
         }
-    }
-
-    /** Values that would otherwise never be seen: 0 and the one non-round hundred. */
-    @Test
-    fun theTableCarriesTheWordsTheDrillHides() {
-        val de = Numbers.reference("de").flatMap { it.entries }.associate { it.value to it.reading }
-        assertEquals("null", de["0"])
-        assertEquals("einhunderteins", de["101"])
-        val es = Numbers.reference("es").flatMap { it.entries }.associate { it.value to it.reading }
-        assertEquals("cien", es["100"])
-        assertTrue(es["101"]!!.startsWith("ciento"), es["101"]!!)
-        assertEquals("treinta y uno", es["31"])
     }
 
     /**

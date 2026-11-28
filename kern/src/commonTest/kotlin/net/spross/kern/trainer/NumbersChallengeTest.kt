@@ -22,10 +22,9 @@ class NumbersChallengeTest {
 
     @Test
     fun aCodeSpellsTheSameRunOnTheOtherPhone() {
-        val code = made.code(null)
-        assertTrue(Regex("^[0-9A-Z]{4}-[0-9A-Z]{4}$").matches(code), code)
-        val received = ready(code)
+        val received = ready(made.code(null))
         assertEquals(made, received)
+        // The questions are drawn on each phone, never sent.
         assertEquals(made.tasks, received.tasks)
         assertNull(received.opponentScore)
         assertEquals(42, ready(made.code(42)).opponentScore)

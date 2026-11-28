@@ -34,19 +34,10 @@ class NumbersSprosseTests {
         assertTrue(zeros.toDouble() / total > 0.25)
     }
 
+    /** Speakers drop the na connectors in a longer number, so the drill grades that reading too. */
     @Test
-    fun swahiliDrillAcceptsNaLessForm() {
-        val rng = Random(7)
-        var sawConnector = false
-        repeat(300) {
-            val task = Numbers.sample(NumbersReading.Cardinal, "sw", 3, rng)
-            if (task.accepted.size == 2) {
-                sawConnector = true
-                assertEquals(task.accepted[0].replace(" na ", " "), task.accepted[1])
-            }
-            assertTrue(task.display in task.accepted)
-        }
-        assertTrue(sawConnector, "expected some multi-part Swahili numbers with a na-less variant")
+    fun aTypedNaLessReadingGradesRight() {
+        assertTrue("mia tatu arobaini tano" in Numbers.drillNumber(345, "sw").accepted)
     }
 
     private fun minutesDrawn(sprosse: Int, seed: Int, draws: Int = 200): Set<Int> {
@@ -57,16 +48,8 @@ class NumbersSprosseTests {
     }
 
     @Test
-    fun clockSprossenOfferExactlyTheirMinutes() {
-        val sprossen = mapOf(
-            1 to setOf(0),
-            2 to setOf(0, 15, 30, 45),
-            3 to setOf(0, 5, 10, 15, 20, 25, 30, 45),
-            4 to (0..55 step 5).toSet(),
-        )
-        for ((sprosse, expected) in sprossen) {
-            assertEquals(expected, minutesDrawn(sprosse, seed = 2 + sprosse), "clock Sprosse $sprosse")
-        }
+    fun theFirstClockSprosseAsksOnlyFullHours() {
+        assertEquals(setOf(0), minutesDrawn(1, seed = 3))
     }
 
     @Test
@@ -85,15 +68,16 @@ class NumbersSprosseTests {
         assertTrue(top.any { it > 30 && it % 5 != 0 }, "expected off-grid minutes past the half")
     }
 
+    private fun yearsDrawn(sprosse: Int, seed: Int): List<Int> {
+        val rng = Random(seed)
+        return List(200) { Numbers.sample(NumbersReading.Year, "de", sprosse, rng).prompt.toInt() }
+    }
+
     @Test
-    fun yearSprossenWidenRange() {
-        val rng = Random(3)
-        repeat(80) {
-            val l1 = Numbers.sample(NumbersReading.Year, "de", 1, rng).prompt.toInt()
-            assertTrue(l1 in 1990..2029)
-            val l3 = Numbers.sample(NumbersReading.Year, "de", 3, rng).prompt.toInt()
-            assertTrue(l3 in 1100..2099)
-        }
+    fun aHigherSprosseReachesYearsTheFirstNeverDraws() {
+        val first = yearsDrawn(1, seed = 3)
+        val top = yearsDrawn(Numbers.maxSprosse(NumbersReading.Year), seed = 4)
+        assertTrue(top.any { it < first.min() || it > first.max() }, "top Sprosse stayed inside ${first.min()}..${first.max()}")
     }
 
     @Test

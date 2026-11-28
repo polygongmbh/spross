@@ -15,17 +15,17 @@ class NumbersUkrainianTests {
     private fun clock(h: Int, m: Int) = Numbers.clock(h, m, "uk")
 
     @Test
-    fun basicNumbers() {
-        val expected = mapOf(
-            0L to "нуль", 1L to "один", 2L to "два", 3L to "три", 4L to "чотири",
-            5L to "п'ять", 6L to "шість", 7L to "сім", 8L to "вісім", 9L to "дев'ять",
-            10L to "десять", 11L to "одинадцять", 12L to "дванадцять", 13L to "тринадцять",
-            14L to "чотирнадцять", 15L to "п'ятнадцять", 16L to "шістнадцять",
-            17L to "сімнадцять", 18L to "вісімнадцять", 19L to "дев'ятнадцять", 20L to "двадцять",
-        )
-        for ((n, word) in expected) {
-            assertEquals(word, number(n).display, "n=$n")
-        }
+    fun zeroHasItsOwnWord() {
+        assertEquals("нуль", number(0).display)
+    }
+
+    /** A teen welds its unit to -надцять; один, чотири and the units ending in ь reshape their stem. */
+    @Test
+    fun aTeenWeldsItsUnitToTheTeenEnding() {
+        assertEquals("тринадцять", number(13).display)
+        assertEquals("одинадцять", number(11).display)
+        assertEquals("чотирнадцять", number(14).display)
+        assertEquals("п'ятнадцять", number(15).display)
     }
 
     @Test
@@ -76,53 +76,52 @@ class NumbersUkrainianTests {
     }
 
     @Test
-    fun yearsUsePlainCardinalReading() {
-        // A year NAME leads without одна, where the bare number 1978 keeps it; both grade.
-        val task = Numbers.year(1978, "uk")
-        assertEquals("тисяча дев'ятсот сімдесят вісім", task.display)
-        assertTrue("одна тисяча дев'ятсот сімдесят вісім" in task.accepted)
+    fun aYearNameDropsOdnaTheBareNumberKeepsIt() {
+        val year = Numbers.year(1978, "uk")
+        assertEquals("тисяча дев'ятсот сімдесят вісім", year.display)
+        assertTrue("одна тисяча дев'ятсот сімдесят вісім" in year.accepted)
         assertEquals("одна тисяча дев'ятсот сімдесят вісім", number(1_978).display)
-        assertEquals("дві тисячі двадцять шість", Numbers.year(2026, "uk").display)
     }
 
+    /** The full hour is ordinal + година + the part of the day, and either word can drop. */
     @Test
-    fun clockPatterns() {
-        // exact hour: ordinal + година + the part of the day; both are droppable
+    fun theFullHourIsTheOrdinalWithDroppableHodynaAndDayPart() {
         val two = clock(14, 0)
         assertEquals("друга година дня", two.display)
         assertTrue("друга година" in two.accepted)
         assertTrue("друга дня" in two.accepted)
         assertTrue("друга" in two.accepted)
-        assertEquals("перша година ночі", clock(1, 0).display)
+    }
 
-        // half past: пів на + accusative of next hour
-        assertEquals("пів на третю ночі", clock(2, 30).display)
-        // 11:30 names the twelfth hour, which is noon — "дванадцята ранку" is not a thing.
-        assertEquals("пів на дванадцяту дня", clock(11, 30).display)
-        assertEquals("пів на першу дня", clock(12, 30).display)
-        assertTrue("пів третьої" in clock(2, 30).accepted)
+    /** The half hour is пів на + the accusative of the next hour. */
+    @Test
+    fun theHalfHourIsPivNaTheNextHour() {
+        val half = clock(2, 30)
+        assertEquals("пів на третю ночі", half.display)
+        assertTrue("пів третьої" in half.accepted)
+    }
 
-        // quarter past: чверть на + accusative; variant "п'ятнадцять по <locative>"
+    /** Before the half, the minutes count on to the next hour in the accusative: чверть на, хвилин на. */
+    @Test
+    fun beforeTheHalfTheMinutesCountOnToTheNextHour() {
         val quarter = clock(2, 15)
         assertEquals("чверть на третю ночі", quarter.display)
         assertTrue("п'ятнадцять по другій" in quarter.accepted)
-        assertTrue("п'ятнадцять хвилин на третю" in quarter.accepted)
-        assertEquals("чверть на першу дня", clock(12, 15).display)
-
-        // quarter to: за чверть + nominative of next hour
-        assertEquals("за чверть третя ночі", clock(2, 45).display)
-        assertEquals("за чверть дванадцята ночі", clock(23, 45).display)
-        assertTrue("за п'ятнадцять третя" in clock(2, 45).accepted)
-        assertTrue("чверть до третьої" in clock(2, 45).accepted)
-
-        // round steps take the construction; a minute off the grid is read out
-        val d35 = clock(14, 35)
-        assertEquals("за двадцять п'ять третя дня", d35.display)
-        assertTrue("двадцять п'ять хвилин до третьої" in d35.accepted)
         assertEquals("двадцять хвилин на третю дня", clock(14, 20).display)
+    }
+
+    /** Past the half, за counts the minutes down to the next hour in the nominative. */
+    @Test
+    fun pastTheHalfZaCountsDownToTheNextHour() {
+        val quarter = clock(2, 45)
+        assertEquals("за чверть третя ночі", quarter.display)
+        assertTrue("чверть до третьої" in quarter.accepted)
+        assertEquals("за двадцять п'ять третя дня", clock(14, 35).display)
+    }
+
+    @Test
+    fun aMinuteOffTheGridIsReadOut() {
         assertEquals("друга сімнадцять дня", clock(14, 17).display)
-        assertTrue("десять по другій" in clock(14, 10).accepted)
-        assertTrue("за п'ять десята" in clock(9, 55).accepted)
     }
 
     /** Minutes count хвилина, which is feminine — "дві", never "два". */

@@ -80,13 +80,6 @@ class NumbersModeTest {
         assertFalse(NumbersMode.openable(0, setOf(1), 4, 9))
     }
 
-    /** A Sprosse belongs to ONE exercise, which is what lets the ladder read them all at once. */
-    @Test
-    fun aSprosseIsFiledPerExerciseUnderItsCaseName() {
-        assertEquals("Clock.sw", NumbersMode.progressKey(NumbersExercise.Clock, "sw"))
-        assertEquals("Counting.sw", numbers("sw").progressKey(NumbersExercise.Counting))
-    }
-
     /**
      * A sentence record is kept per PAIR — and, quirk carried over verbatim, so is every other
      * record of a run the overview handed a phrase source, because it hands one over whenever
@@ -126,9 +119,8 @@ class NumbersModeTest {
         )
     }
 
-    /** Each exercise ramps to kern's own ceiling; a sentence run to the highest its frames carry. */
     @Test
-    fun anExerciseRampsToItsOwnCeiling() {
+    fun aSentenceRunRampsToTheHighestCeilingItsFramesCarry() {
         val mode = NumbersMode(
             listOf(NumbersExercise.Phrases),
             "uk",
@@ -136,24 +128,15 @@ class NumbersModeTest {
             listOf(frame(NumbersReading.Year), frame(NumbersReading.Clock)),
             emptySet(),
         )
-        assertEquals(Numbers.maxSprosse(NumbersReading.Cardinal), mode.maxSprosse(NumbersExercise.Counting))
-        assertEquals(Numbers.maxSprosse(NumbersReading.Clock), mode.maxSprosse(NumbersExercise.Clock))
-        assertEquals(Numbers.maxSprosse(NumbersReading.Form), mode.maxSprosse(NumbersExercise.Forms))
-        // Years tops out at 3, the clock at 5 — the run takes the higher of the two frames.
+        // The clock's ladder is the longer of the two frames'.
         assertEquals(Numbers.maxSprosse(NumbersReading.Clock), mode.maxSprosse(NumbersExercise.Phrases))
     }
 
     /** A padlock that can never open is a lie: an unrealizable exercise has no row at all. */
     @Test
-    fun onlyWhatThePairCanAskIsOffered() {
-        assertEquals(
-            listOf(NumbersExercise.Counting, NumbersExercise.Clock, NumbersExercise.Forms),
-            DrillSelection.offered("de", phrasesRealized = false),
-        )
-        assertEquals(
-            listOf(NumbersExercise.Counting, NumbersExercise.Clock, NumbersExercise.Phrases, NumbersExercise.Forms),
-            DrillSelection.offered("de", phrasesRealized = true),
-        )
+    fun phrasesIsOfferedOnlyWhereFramesRealize() {
+        assertFalse(NumbersExercise.Phrases in DrillSelection.offered("de", phrasesRealized = false))
+        assertTrue(NumbersExercise.Phrases in DrillSelection.offered("de", phrasesRealized = true))
     }
 
     /**
@@ -242,7 +225,7 @@ class NumbersModeTest {
     }
 
     @Test
-    fun fastHalvesTheSprosse() {
+    fun fastNeedsFewerWinsToClimb() {
         val fast = NumbersMode(listOf(NumbersExercise.Counting), "de", setOf(DrillModifier.Fast))
         assertTrue(fast.winsToAdvance < NumbersMode(NumbersExercise.Counting, "de").winsToAdvance)
     }

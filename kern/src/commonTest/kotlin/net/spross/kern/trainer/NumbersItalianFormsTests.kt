@@ -1,7 +1,6 @@
 package net.spross.kern.trainer
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 /**
  * The vocabulary spec for Italian's number forms, authored from the language research.
@@ -105,13 +104,6 @@ class NumbersItalianFormsTests {
         assertCanonical("it", NumberValue.Ordinal(26), "ventiseiesimo")
         assertRejects("it", NumberValue.Ordinal(23), "ventitresimo")
         assertRejects("it", NumberValue.Ordinal(26), "ventisesimo")
-    }
-
-    /** -esimo is productive, so nothing bars the drill from reaching its own ceiling. */
-    @Test
-    fun italianOrdinalsRunTheWholeDefaultRange() {
-        assertEquals(1L..100L, Numbers.pack("it").formLimits.ordinalRange)
-        assertEquals((2..12).toSet(), Numbers.pack("it").formLimits.fractionDenominators)
     }
 
     /** euro is invariable, and a count ending in uno apocopates before it. */

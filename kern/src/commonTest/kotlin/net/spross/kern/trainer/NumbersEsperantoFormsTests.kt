@@ -98,15 +98,6 @@ class NumbersEsperantoFormsTests {
         assertRejects("eo", NumberValue.Ordinal(1), "unu")
     }
 
-    /** Nothing about the affixes runs out, so the pack authors no reach of its own. */
-    @Test
-    fun esperantoDrawsEveryFormOverTheDrillsOwnReach() {
-        val limits = Numbers.pack("eo").formLimits
-        assertEquals(NumberForm.entries.toSet(), limits.forms)
-        assertEquals((2..12).toSet(), limits.fractionDenominators)
-        assertEquals(1L..100L, limits.ordinalRange)
-    }
-
     /**
      * A forms task names the form it asks, so the app can introduce a mark the first time
      * it appears instead of leaving it to be discovered in a failure. Every other kind

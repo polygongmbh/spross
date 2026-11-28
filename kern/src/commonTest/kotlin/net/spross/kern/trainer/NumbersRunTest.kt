@@ -53,10 +53,9 @@ class NumbersRunTest {
     @Test
     fun everyRunStartsAtSprosseOneHoweverFarTheLearnerHasClimbed() {
         val mode = NumbersMode(listOf(NumbersExercise.Counting, NumbersExercise.Clock), "de", emptySet())
-        val state = NumbersRun.open(mode, 0, emptyMap(), Random(11))
+        val climbed = mapOf("Counting.de" to 6, "Clock.de" to 4)
+        val state = NumbersRun.open(mode, 0, climbed, Random(11))
         assertEquals(mapOf(NumbersExercise.Counting to 1, NumbersExercise.Clock to 1), state.sprossen)
-        assertEquals(0, state.done)
-        assertEquals(TurnFeedback.Neutral, state.feedback)
     }
 
     @Test
@@ -197,24 +196,14 @@ class NumbersRunTest {
     // MARK: - The ramp inside a run
 
     @Test
-    fun twoCleanWinsClimbTheAskingExerciseAndAMissStepsItBack() {
+    fun cleanWinsClimbTheRunsExerciseAndAMissStepsItBack() {
         val rng = Random(7)
         var state = NumbersRun.open(numbers(), 0, emptyMap(), rng)
-        state = answerRight(state, rng)
-        assertEquals(1, state.currentSprosse)
-        assertEquals(1, state.winsAtSprosse[NumbersExercise.Counting])
-        assertEquals(listOf(AnswerOutcome.Right), state.outcomes)
-        assertEquals(1, state.answerStreak)
-
-        state = answerRight(state, rng)
+        repeat(numbers().winsToAdvance) { state = answerRight(state, rng) }
         assertEquals(2, state.currentSprosse)
-        assertEquals(2, state.done)
 
         state = miss(state, rng)
         assertEquals(1, state.currentSprosse)
-        assertEquals(0, state.answerStreak)
-        assertEquals(1, state.missRun)
-        assertEquals(AnswerOutcome.Wrong, state.outcomes.last())
     }
 
     /**

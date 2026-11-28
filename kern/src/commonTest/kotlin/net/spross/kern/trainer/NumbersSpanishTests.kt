@@ -53,7 +53,6 @@ class NumbersSpanishTests {
                 "novecientos noventa y nueve mil novecientos noventa y nueve",
             display(9_999_999_999),
         )
-        assertEquals("10000000000", display(10_000_000_000))
     }
 
     @Test

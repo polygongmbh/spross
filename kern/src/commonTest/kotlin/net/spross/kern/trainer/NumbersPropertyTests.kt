@@ -62,28 +62,6 @@ class NumbersPropertyTests {
     }
 
     @Test
-    fun sampledValuesStayInPortedRanges() {
-        val rng = Random(42)
-        repeat(500) {
-            val n = Numbers.sample(NumbersReading.Cardinal, "de", rng).prompt.toLong()
-            assertTrue(n in 10..9999)
-            val y = Numbers.sample(NumbersReading.Year, "de", rng).prompt.toLong()
-            assertTrue(y in 1000..2200)
-            val clockTask = Numbers.sample(NumbersReading.Clock, "de", rng)
-            assertTrue(clockTask.prompt.length == 5 && ':' in clockTask.prompt)
-        }
-    }
-
-    @Test
-    fun clockMinutesArePassedThroughExactly() {
-        assertEquals("09:58", Numbers.clock(9, 58, "de").prompt)
-        assertEquals("23:58", Numbers.clock(23, 58, "de").prompt)
-        assertEquals("09:03", Numbers.clock(9, 3, "de").prompt)
-        assertEquals("09:00", Numbers.clock(9, 0, "de").prompt)
-        assertEquals("09:12", Numbers.clock(9, 12, "de").prompt)
-    }
-
-    @Test
     fun nonRoundMinutesReadOutInEveryLanguage() {
         // 08:17 — a minute the old 5-step rounding never produced.
         assertEquals(

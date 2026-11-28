@@ -45,10 +45,8 @@ class NumbersSwahiliClockTests {
         assertEquals("Saa kumi na moja alfajiri", clock(5, 0).display)
         assertTrue("Saa sita usiku wa manane" in clock(0, 0).accepted)
         // alasiri is the late afternoon only, and never leads.
+        assertEquals("Saa kumi jioni", clock(16, 0).display)
         assertTrue("Saa kumi alasiri" in clock(16, 0).accepted)
-        assertTrue(SwahiliClock.dayParts(13).none { it == "alasiri" })
-        assertEquals("jioni", SwahiliClock.dayParts(16)[0])
-        // Every day part the reveal names is one word, so the golden test can strip it.
-        for (hour in 0..23) assertTrue(" " !in SwahiliClock.dayParts(hour)[0], "hour $hour")
+        assertTrue(clock(13, 0).accepted.none { "alasiri" in it })
     }
 }

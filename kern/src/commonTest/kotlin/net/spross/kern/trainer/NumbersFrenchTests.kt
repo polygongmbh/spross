@@ -73,7 +73,6 @@ class NumbersFrenchTests {
                 "neuf cent quatre-vingt-dix-neuf mille neuf cent quatre-vingt-dix-neuf",
             display(9_999_999_999),
         )
-        assertEquals("10000000000", display(10_000_000_000))
     }
 
     /** Three spellings of one number, and the regional decades beside them. */

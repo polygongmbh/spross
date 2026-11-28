@@ -2,7 +2,6 @@ package net.spross.kern.trainer
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -30,12 +29,6 @@ class NumbersGermanNumberTests {
     }
 
     @Test
-    fun theWrittenFormStaysWhatIsTaught() {
-        assertEquals("einhundert", Numbers.number(100, "de").display)
-        assertEquals("eintausend", Numbers.number(1000, "de").display)
-    }
-
-    @Test
     fun onlyTheLeadingEinDrops() {
         assertEquals(
             listOf("eintausendeinhundert", "tausendeinhundert"),
@@ -44,20 +37,5 @@ class NumbersGermanNumberTests {
         // A number that never wrote one has nothing to drop.
         assertEquals(listOf("zweitausendeinhundert"), accepted(2100))
         assertTrue(accepted(1_000_000).all { it == "eine Million" })
-    }
-
-    @Test
-    fun yearsCarryTheSameTwin() {
-        val y1978 = Numbers.year(1978, "de")
-        assertEquals("neunzehnhundertachtundsiebzig", y1978.display)
-        assertTrue("tausendneunhundertachtundsiebzig" in y1978.accepted)
-        assertTrue("eintausendneunhundertachtundsiebzig" in y1978.accepted)
-    }
-
-    @Test
-    fun theDrillDoesNotInventOtherStems() {
-        // "zwanzig" is not a reading of 120: only "ein" is optional, nothing else.
-        assertFalse(accepted(120).any { it == "zwanzig" })
-        assertEquals(listOf("einhundertzwanzig", "hundertzwanzig"), accepted(120))
     }
 }

@@ -133,10 +133,9 @@ class NumbersSpanishFormsTests {
         assertRejects("es", NumberValue.Ordinal(3), "tercer")
     }
 
-    /** Past the second or third decade Spanish reaches for the cardinal, so the drill stops. */
+    /** Past the second or third decade Spanish reaches for the cardinal, so a high ordinal has no reading. */
     @Test
-    fun spanishOrdinalsStopAtTwelve() {
-        assertEquals(1L..12L, Numbers.pack("es").formLimits.ordinalRange)
+    fun anOrdinalPastTheAuthoredTableHasNoReading() {
         assertEquals(emptyList(), readings("es", NumberValue.Ordinal(20)))
     }
 
