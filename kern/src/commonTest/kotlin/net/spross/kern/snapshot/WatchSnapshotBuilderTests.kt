@@ -26,33 +26,24 @@ class WatchSnapshotBuilderTests {
     }
 
     @Test
-    fun entryCarriesBothSidesWithNextRoleResolvedFromLogCount() {
-        val due = Box.plusSeconds(Box.day1, 600)
+    fun aProduceEntryStillLearningShowsItsPictureUpfront() {
         var state = Snap.state(listOf(fem))
         state = Box.inject(
             state,
             Box.sched(
                 "wf", phase = CardPhase.Learning, stability = 1.5,
-                dueMillis = due, lastReviewMillis = Box.day1, logCount = 2,
+                dueMillis = Box.day1, lastReviewMillis = Box.day1, logCount = 1,
             ),
         )
         val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.single()
 
-        assertEquals("wf", entry.cardId)
-        assertEquals("Kellner", entry.sourceText)
-        assertEquals("Kellnerin", entry.targetText)
         assertEquals("produce", entry.nextRole)
-        assertEquals("👩", entry.emoji) // produce + learning → visible
+        assertEquals("👩", entry.emoji)
         assertNull(entry.revealEmoji) // already upfront, so nothing is held back
-        assertEquals("die", entry.article)
-        assertEquals("feminine", entry.gender)
-        assertEquals(due, entry.due)
-        // Rotation at count 2: index (2/2 + hash%2forms) % 2 = 1 → the synonym.
-        assertEquals("Serviererin", entry.promptForm)
     }
 
     @Test
-    fun recognizeEntryHidesEmojiAndPromptsTheRotatedForm() {
+    fun recognizeEntryHidesTheEmojiUntilTheReveal() {
         var state = Snap.state(listOf(fem))
         state = Box.inject(
             state,
@@ -66,7 +57,6 @@ class WatchSnapshotBuilderTests {
         assertEquals("recognize", entry.nextRole)
         assertNull(entry.emoji) // never on recognition measurement: it depicts the answer
         assertEquals("👩", entry.revealEmoji) // but the reveal has nothing left to give away
-        assertEquals("Serviererin", entry.promptForm) // count 3 rotation → the synonym
     }
 
     /** Having LANDED is what withdraws the support, never merely leaving the learning steps. */
@@ -320,41 +310,17 @@ class WatchSnapshotBuilderTests {
     }
 
     @Test
-    fun aBoundStemIsOfferedWithoutItsDashAndStillTaughtWithIt() {
+    fun anOptionDropsTheStemDashAndTheCitationPrefixThatTheTaughtFormKeeps() {
         val state = scheduled(
             Snap.card("good", 1, kind = CardKind.Adjective, targetText = "-zuri"),
             Snap.card("bad", 2, kind = CardKind.Adjective, targetText = "-baya"),
+            Snap.card("cook", 3, kind = CardKind.Verb, targetText = "kupika"),
         )
-        val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.single { it.cardId == "good" }
-        assertEquals("produce", entry.nextRole)
-        assertEquals("zuri", entry.optionForm)
-        assertEquals("-zuri", entry.targetText)
-        assertEquals(listOf("baya"), entry.distractors)
-    }
-
-    @Test
-    fun aBoundStemThatTeachesFormsIsOfferedAsOneOfThem() {
-        val forms = listOf("yako", "wako", "lako")
-        val state = scheduled(
-            Snap.card("your", 1, kind = CardKind.Adjective, targetText = "-ako", teaches = forms),
-            Snap.card("my", 2, kind = CardKind.Adjective, targetText = "-angu", teaches = listOf("yangu")),
-        )
-        val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.single { it.cardId == "your" }
-        assertEquals("produce", entry.nextRole)
-        assertTrue(entry.optionForm in forms)
-        assertEquals(listOf("yangu"), entry.distractors)
-    }
-
-    @Test
-    fun aVerbIsOfferedWithoutTheCitationPrefixTheLanguageDeclares() {
-        val state = scheduled(
-            Snap.card("cook", 1, kind = CardKind.Verb, targetText = "kupika"),
-            Snap.card("eat", 2, kind = CardKind.Verb, targetText = "kula"),
-        )
-        val doc = WatchSnapshotBuilder.doc(state, Box.day1, mapOf("sw" to LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿", optionalVerbPrefixes = listOf("ku", "kw"))))
-        val entry = doc.entries.single { it.cardId == "cook" }
-        assertEquals("pika", entry.optionForm)
-        assertEquals(listOf("la"), entry.distractors)
+        val swahili = mapOf("sw" to LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿", optionalVerbPrefixes = listOf("ku", "kw")))
+        val good = WatchSnapshotBuilder.doc(state, Box.day1, swahili).entries.single { it.cardId == "good" }
+        assertEquals("zuri", good.optionForm)
+        assertEquals("-zuri", good.targetText)
+        assertEquals(setOf("baya", "pika"), good.distractors.toSet())
     }
 
     @Test

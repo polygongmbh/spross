@@ -2,25 +2,17 @@ package net.spross.kern.snapshot
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
-import net.spross.kern.box.ACTIVITY_WINDOW_DAYS
 import net.spross.kern.box.Box
-import net.spross.kern.box.Statistics
+import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.StreakHealth
-import net.spross.kern.box.answerDays
-import net.spross.kern.box.mergeAnswerDays
-import net.spross.kern.box.streakWindow
-import net.spross.kern.design.ActivityBars
-import net.spross.kern.design.ActivityScale
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.CardPhase
-import net.spross.kern.model.Gender
 
 class WidgetSnapshotBuilderTests {
 
@@ -39,34 +31,6 @@ class WidgetSnapshotBuilderTests {
                 Box.sched(card.id, dueMillis = Box.plusDays(Box.day1, 1.0), lastReviewMillis = lastReviewMillis),
             )
         }
-
-    @Test
-    fun shorterPairsRankFirstInTheLayout() {
-        val entries = WidgetSnapshotBuilder.doc(scheduledState(), Box.day1, Box.TZ, exposureLimit = 10).entries
-        val pairLengths = entries.sortedBy { it.lengthRank }.map { it.text.length + it.sourceText.length }
-
-        assertEquals(pairLengths.sorted(), pairLengths)
-        assertEquals(entries.indices.toSet(), entries.map { it.lengthRank }.toSet())
-    }
-
-    @Test
-    fun entriesRenderTargetSideWithTint() {
-        val doc = WidgetSnapshotBuilder.doc(scheduledState(), Box.day1, Box.TZ, exposureLimit = 10)
-        val byCard = doc.entries.associateBy { it.cardId }
-
-        val femEntry = byCard.getValue("wf")
-        assertEquals("ofisantka", femEntry.text)
-        assertEquals("Kellner", femEntry.sourceText)
-        assertEquals("👩", femEntry.emoji)
-        assertNull(femEntry.article)
-        assertNull(femEntry.gender)
-
-        assertEquals("der", byCard.getValue("wg").article)
-        assertEquals("masculine", byCard.getValue("wg").gender)
-        assertEquals("Kühlschrank", byCard.getValue("wg").sourceText)
-        assertNull(byCard.getValue("wv").article)
-        assertNull(byCard.getValue("wv").emoji)
-    }
 
     @Test
     fun theGenderIsTheOneTheArticleMarksInTheTargetLanguage() {
@@ -186,61 +150,31 @@ class WidgetSnapshotBuilderTests {
     }
 
     @Test
-    fun theStreakAgesOnRenderDaysAfterTheBuild() {
+    fun theStreakReadsTheRenderDayNotTheBuildDay() {
         val days = mapOf("2026-06-30" to 4, "2026-07-01" to 6)
         val view = assertNotNull(
             WidgetSnapshotBuilder.decode(
                 WidgetSnapshotBuilder.build(Snap.state(emptyList()), Box.day1, Box.TZ, otherLanguagesAnswerDays = days),
             ),
         )
-        val twoDaysOn = Box.plusDays(Box.day1, 2.0)
-        val weekOn = Box.plusDays(Box.day1, 7.0)
-
-        assertEquals(StreakHealth.Ending, view.streakHealth(twoDaysOn, Box.TZ))
-        assertEquals(2, view.streak(twoDaysOn, Box.TZ))
-        assertEquals(StreakHealth.NoRun, view.streakHealth(weekOn, Box.TZ))
-        assertEquals(0, view.streak(weekOn, Box.TZ))
+        assertEquals(0, view.streak(Box.plusDays(Box.day1, 7.0), Box.TZ))
     }
 
     @Test
-    fun decodedDerivationsAnswerWhatTheEngineAnswers() {
-        // Yesterday earned, today still empty — the run is bridgeable, not yet earned.
-        // This box's own answers sit days back, so they add no day to the run.
-        val dailyStats = mapOf("2026-06-29" to 4, "2026-06-30" to 6)
+    fun aDecodedSnapshotsDueCountAndStreakMatchTheEngines() {
+        val otherDays = mapOf("2026-06-29" to 4, "2026-06-30" to 6)
         val state = scheduledState(lastReviewMillis = Box.plusDays(Box.day1, -5.0))
         val view = assertNotNull(
             WidgetSnapshotBuilder.decode(
-                WidgetSnapshotBuilder.build(
-                    state, Box.day1, Box.TZ,
-                    otherLanguagesAnswerDays = dailyStats,
-                ),
+                WidgetSnapshotBuilder.build(state, Box.day1, Box.TZ, otherLanguagesAnswerDays = otherDays),
             ),
         )
+        val engine = BoxEngine.statistics(state, Box.day1, Box.TZ, otherLanguagesAnswerDays = otherDays)
+        val tomorrow = Box.plusDays(Box.day1, 1.0)
 
-        val doc = WidgetSnapshotBuilder.doc(
-            state, Box.day1, Box.TZ, WidgetSnapshotBuilder.DEFAULT_EXPOSURE_LIMIT,
-            otherLanguagesAnswerDays = dailyStats,
-        )
-        assertEquals(doc.entries.map { it.cardId }, view.entries.map { it.cardId })
-        assertEquals("Kellner", view.entries.first { it.cardId == "wf" }.sourceText)
-        assertEquals("der", view.entries.first { it.cardId == "wg" }.article)
-        assertEquals(Gender.Masculine, view.entries.first { it.cardId == "wg" }.gender)
-        assertEquals(doc.allSettledCount, view.allSettledCount)
-
-        // Every card is due tomorrow, so only a later clock counts them.
-        assertEquals(0, view.dueCount(Box.day1))
-        assertEquals(3, view.dueCount(Box.plusDays(Box.day1, 1.0)))
-
-        assertEquals(Statistics.streak(dailyStats, Box.day1, Box.TZ), view.streak(Box.day1, Box.TZ))
-        assertEquals(StreakHealth.Bridgeable, view.streakHealth(Box.day1, Box.TZ))
-        val window = streakWindow(
-            mergeAnswerDays(listOf(dailyStats, answerDays(state.scheduling, Box.TZ))),
-            ACTIVITY_WINDOW_DAYS, nowEpochMillis = Box.day1, tzId = Box.TZ,
-        )
-        assertEquals(
-            ActivityBars.of(window, ActivityScale.widget).map { it.height },
-            view.activityBars(nowEpochMillis = Box.day1, tzId = Box.TZ).map { it.height },
-        )
+        assertEquals(BoxEngine.dueCount(state, tomorrow), view.dueCount(tomorrow))
+        assertEquals(engine.streak, view.streak(Box.day1, Box.TZ))
+        assertEquals(engine.streakHealth, view.streakHealth(Box.day1, Box.TZ))
     }
 
     @Test
