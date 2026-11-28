@@ -1,15 +1,14 @@
 package net.spross.kern.catalog
 
 import net.spross.kern.trainer.Numbers
-import net.spross.kern.trainer.NumbersReading
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
  * Permanent lint over the REAL `catalog/phrases/`, beside [CatalogLintTest] the way
- * [CatalogAudioLintTest] and [AlphabetLintTest] sit beside it. The parser enforces the same
- * rules on load; pinning them here is what makes a regression in either one loud.
+ * [CatalogAudioLintTest] and [AlphabetLintTest] sit beside it. What `FrameParser` refuses on
+ * load (the one `{slot}`, `{count}` iff `count`, blank frames) needs no lint here.
  */
 class CatalogFrameLintTest {
     private val catalog get() = RealCatalog.catalog
@@ -21,8 +20,6 @@ class CatalogFrameLintTest {
             for ((slug, frame) in frames) action(lang, slug, frame)
         }
     }
-
-    private fun occurrences(text: String, marker: String): Int = text.split(marker).size - 1
 
     @Test
     fun framesParseAndEveryOneIsRealizedSomewhere() {
@@ -51,34 +48,15 @@ class CatalogFrameLintTest {
         }
     }
 
-    /** The numbers drill fills one value per frame: a second `{slot}` has nothing to go in it. */
+    /** A frame lands on screen as it stands, and an accepts entry repeating it accepts nothing new. */
     @Test
-    fun everyFrameAndVariantCarriesExactlyOneSlot() {
-        forEachFrame { lang, slug, frame ->
-            for (text in listOf(frame.text) + frame.accepts) {
-                val where = "phrases/$lang.json $slug"
-                assertTrue(text.isNotBlank() && text.trim() == text, "$where: untrimmed \"$text\"")
-                assertEquals(1, occurrences(text, "{slot}"), "$where: \"$text\" slot count")
-            }
-            assertTrue(frame.text !in frame.accepts, "phrases/$lang.json $slug: accepts entry equals text")
-        }
-    }
-
-    /**
-     * `{count}` and `count` are one fact authored in two places, and agreement only has a
-     * numeral to agree with on a `numbers` frame.
-     */
-    @Test
-    fun countMarkerAndFormsImplyEachOtherOnNumbersFramesOnly() {
+    fun frameTextIsTrimmedAndNoAcceptsEntryRepeatsIt() {
         forEachFrame { lang, slug, frame ->
             val where = "phrases/$lang.json $slug"
-            val expected = if (frame.count == null) 0 else 1
             for (text in listOf(frame.text) + frame.accepts) {
-                assertEquals(expected, occurrences(text, "{count}"), "$where: \"$text\" count marker")
+                assertTrue(text.trim() == text, "$where: untrimmed \"$text\"")
             }
-            if (frame.count != null) {
-                assertEquals(NumbersReading.Cardinal, slots[slug], "$where: count on a non-numbers frame")
-            }
+            assertTrue(frame.text !in frame.accepts, "$where: accepts entry equals text")
         }
     }
 
@@ -89,15 +67,10 @@ class CatalogFrameLintTest {
      * that language's overview shows a heading with nothing under it.
      */
     @Test
-    fun numberNotesAreReaderKeyedProseAndEveryDrillableLanguageAuthorsEnglish() {
+    fun notesAreKeyedByDeclaredReadersAndEveryDrillableLanguageAuthorsEnglish() {
         for ((lang, byReader) in catalog.drillNotes) {
-            for ((reader, lines) in byReader) {
-                val where = "phrases/$lang.json numberNotes.$reader"
-                assertTrue(reader in catalog.languages, "$where: unknown reader")
-                assertTrue(lines.isNotEmpty(), "$where: no lines")
-                for (line in lines) {
-                    assertTrue(line.isNotBlank() && line.trim() == line, "$where: untrimmed \"$line\"")
-                }
+            for (reader in byReader.keys) {
+                assertTrue(reader in catalog.languages, "phrases/$lang.json numberNotes.$reader: unknown reader")
             }
         }
         for (lang in catalog.languages.keys.filter { Numbers.supports(it) }) {

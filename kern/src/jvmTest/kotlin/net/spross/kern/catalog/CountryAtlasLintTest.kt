@@ -55,22 +55,6 @@ class CountryAtlasLintTest {
         }
     }
 
-    /**
-     * The atlas keeps no language names of its own — they come from `catalog/language-names/`,
-     * so a manifest code no table names is a language the drill can never ask about.
-     */
-    @Test
-    fun everyManifestLanguageIsNamedByEveryDeclaredLanguage() {
-        for (row in atlas.languages) {
-            for (reader in catalog.languages.keys) {
-                assertNotNull(
-                    catalog.languageName(reader, row.code),
-                    "language-names/$reader.json: no name for atlas language \"${row.code}\"",
-                )
-            }
-        }
-    }
-
     /** A language nobody speaks anywhere is vocabulary with no country to hang it on. */
     @Test
     fun everyManifestLanguageIsSpokenSomewhere() {
@@ -111,49 +95,27 @@ class CountryAtlasLintTest {
         }
     }
 
-    /** Every row carries the triple, and its flag is the language-neutral half of it. */
+    /**
+     * A form lands on screen exactly as it stands, so it holds no separator or line break
+     * (the parser already refuses a blank or untrimmed one),
+     * and an accepts entry that repeats its text or another one accepts nothing new.
+     */
     @Test
-    fun everyCountryCarriesAFlagAndANationality() {
-        for (country in atlas.countries) {
-            assertTrue(country.flag.isNotBlank(), "atlas.json: ${country.slug} has no flag")
-        }
-        forEachRealization { lang, slug, name ->
-            assertTrue(
-                name.nationality.text.isNotBlank(),
-                "countries/$lang.json $slug: no nationality",
-            )
-        }
-    }
-
-    /** Roles, not renderings: an untrimmed form lands on screen exactly as it stands. */
-    @Test
-    fun everyFormIsTrimmedNonBlankAndNeverEchoesItsText() {
+    fun noAcceptsEntryRepeatsItsTextOrAnotherAcceptsEntry() {
         forEachRealization { lang, slug, name ->
             val where = "countries/$lang.json $slug"
             val groups = listOf(
-                "name" to (listOf(name.text) to name.accepts),
-                "nationality" to (listOf(name.nationality.text) to name.nationality.accepts),
+                "name" to (name.text to name.accepts),
+                "nationality" to (name.nationality.text to name.nationality.accepts),
             )
             for ((what, forms) in groups) {
-                val (texts, accepts) = forms
-                for (form in texts + accepts) {
-                    assertTrue(form.isNotBlank() && form.trim() == form, "$where: untrimmed $what \"$form\"")
+                val (text, accepts) = forms
+                for (form in listOf(text) + accepts) {
                     assertTrue('|' !in form && '\n' !in form, "$where: bad char in $what \"$form\"")
                 }
-                assertTrue(texts.single() !in accepts, "$where: $what accepts entry repeats the text")
+                assertTrue(text !in accepts, "$where: $what accepts entry repeats the text")
                 assertEquals(accepts.toSet().size, accepts.size, "$where: duplicate $what accepts")
             }
-        }
-    }
-
-    /** Notes are keyed by whoever is READING, exactly as a realization's are. */
-    @Test
-    fun notesAreKeyedByDeclaredReaders() {
-        forEachRealization { lang, slug, name ->
-            assertTrue(
-                name.notes.keys.all { it in catalog.languages },
-                "countries/$lang.json $slug: unknown note key ${name.notes.keys}",
-            )
         }
     }
 

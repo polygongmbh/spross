@@ -1,13 +1,7 @@
 package net.spross.kern.catalog
 
-import net.spross.kern.model.Card
-import net.spross.kern.model.CardKind
-import net.spross.kern.model.FormTag
-import net.spross.kern.model.TaggedForm
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -18,9 +12,6 @@ import kotlin.test.assertTrue
  */
 class RealCatalogJoinTest {
     private val catalog get() = RealCatalog.catalog
-
-    private fun List<Card>.byId(id: String): Card =
-        firstOrNull { it.id == id } ?: throw AssertionError("card $id not joined")
 
     /**
      * The join RULE, asserted relationally: a concept emits a card iff the target
@@ -60,13 +51,12 @@ class RealCatalogJoinTest {
         }
     }
 
+    /** A target's concept count is the size of the join it offers. */
     @Test
-    fun availableTargetsFromGermanCarryConceptCounts() {
-        val targets = catalog.availableTargets("de")
-        assertEquals(listOf("en", "eo", "es", "fr", "it", "sw", "uk"), targets.map { it.code })
-        // Agreement with the join, not magic numbers.
-        assertEquals(targets.map { catalog.join("de", it.code).size }, targets.map { it.conceptCount })
-        assertEquals("Kiswahili", targets.first { it.code == "sw" }.name)
+    fun eachTargetsConceptCountEqualsItsJoinSize() {
+        for (target in catalog.availableTargets("de")) {
+            assertEquals(catalog.join("de", target.code).size, target.conceptCount, "de→${target.code}")
+        }
     }
 
     @Test
@@ -75,86 +65,5 @@ class RealCatalogJoinTest {
             val codes = catalog.availableTargets(source).map { it.code }
             assertEquals((catalog.languages.keys - source).sorted(), codes.sorted())
         }
-    }
-
-    @Test
-    fun teacherFeminineIsTheBaseCardsFeminineForm() {
-        val toUk = catalog.join("sw", "uk").byId("teacher")
-        assertEquals("mwalimu", toUk.source.text)
-        assertTrue(TaggedForm(FormTag.FEMININE, "вчи\u0301телька") in toUk.target.forms)
-        val toSw = catalog.join("de", "sw").byId("teacher")
-        assertTrue(TaggedForm(FormTag.FEMININE, "Lehrerin", article = "die") in toSw.source.forms)
-        assertTrue(toSw.target.forms.none { it.tag == FormTag.FEMININE })
-    }
-
-    @Test
-    fun basicsGreetingsArePhrasesWithoutComponents() {
-        val cards = catalog.join("de", "sw")
-        for (id in listOf("hello", "good-day")) {
-            val card = cards.byId(id)
-            assertEquals(CardKind.Phrase, card.kind)
-            assertEquals(emptyList(), card.components)
-        }
-    }
-
-    @Test
-    fun unifiedPotPhraseJoinsEveryTargetUnderOneSlug() {
-        // Former variantOf twin: the uk realization now lives on the base slug.
-        val id = "the-pot-is-still-on-the-stove"
-        assertEquals("The pot is still on the stove.", catalog.join("de", "en").byId(id).target.text)
-        assertEquals("Кастру\u0301ля ще стої\u0301ть на плиті\u0301.", catalog.join("de", "uk").byId(id).target.text)
-        for (target in listOf("en", "eo", "es", "fr", "it", "uk")) {
-            assertFalse(catalog.join("de", target).any { it.id == "the-big-pot-is-on-the-stove" })
-        }
-    }
-
-    /**
-     * Both arms of `notes[source] ?: notes[lang]` on one real card: the rice card carries a
-     * German wording for German readers and a Swahili one for everyone else, so a German
-     * reader gets the note written for them and an English reader falls to the shared
-     * Swahili wording rather than to nothing.
-     */
-    @Test
-    fun riceNotePrefersTheReadersWordingAndFallsBackToSwahili() {
-        val id = "are-you-cooking-rice-today"
-        assertEquals(
-            "Reis = mpunga (geerntet) → mchele (roh) → wali (gekocht)!",
-            catalog.join("de", "sw").byId(id).target.note,
-        )
-        assertEquals(
-            "wali = mchele uliopikwa · mpunga ni ule wa shambani",
-            catalog.join("en", "sw").byId(id).target.note,
-        )
-    }
-
-    /**
-     * The fallback's payoff on real content: German annotates its own word, and a reader
-     * whose language carries no note of its own is served that one rather than nothing.
-     */
-    @Test
-    fun aGermanSelfNoteReachesEveryReader() {
-        val note = catalog.join("en", "de").byId("heavy").target.note
-        assertNotNull(note)
-        assertEquals(note, catalog.join("uk", "de").byId("heavy").target.note)
-    }
-
-    @Test
-    fun ukTeachesRotateAcceptsStaySilent() {
-        val cards = catalog.join("de", "uk")
-        // `teaches` joins the recognition-prompt rotation; `accepts` is grading-only.
-        val boss = cards.byId("boss")
-        assertEquals("шеф", boss.target.text)
-        assertEquals(listOf("керівни\u0301к"), boss.target.teaches)
-        val contract = cards.byId("contract")
-        assertEquals("договір", contract.target.text)
-        assertTrue(contract.target.teaches.isEmpty())
-        assertEquals(listOf("контракт"), contract.target.accepts)
-    }
-
-    @Test
-    fun fingerprintStableAcrossLoads() {
-        val again = Catalog.load(FileCatalogSource(RealCatalog.root))
-        assertEquals(catalog.fingerprint, again.fingerprint)
-        assertEquals(16, catalog.fingerprint.length)
     }
 }

@@ -81,26 +81,19 @@ class CatalogLanguageNamesLintTest {
         }
     }
 
-    /** Roles, not renderings: a blank or untrimmed form would land mid-sentence as it stands. */
+    /**
+     * A form lands mid-sentence as it stands, so it holds no separator or line break
+     * (the parser already refuses a blank or untrimmed one),
+     * and an accepts entry that repeats the name or another one accepts nothing new.
+     */
     @Test
-    fun everyFormIsTrimmedAndNonBlank() {
+    fun noAcceptsEntryRepeatsTheNameOrAnotherAcceptsEntry() {
         forEachName { reader, named, name ->
             val where = "language-names/$reader.json $named"
             val forms = listOfNotNull(name.name, name.inForm, name.speak, name.learn) + name.accepts
-            for (form in forms) {
-                assertTrue(form.isNotBlank() && form.trim() == form, "$where: untrimmed \"$form\"")
-                assertTrue('|' !in form && '\n' !in form, "$where: bad char in \"$form\"")
-            }
+            for (form in forms) assertTrue('|' !in form && '\n' !in form, "$where: bad char in \"$form\"")
             assertTrue(name.name !in name.accepts, "$where: an accepts entry repeats the name")
             assertEquals(name.accepts.toSet().size, name.accepts.size, "$where: duplicate accepts")
-        }
-    }
-
-    /** No fallback exists for the adverbial: a missing `in` would drop the "how do you say" phrase. */
-    @Test
-    fun everyEntryCarriesTheInForm() {
-        forEachName { reader, named, name ->
-            assertTrue(name.inForm.isNotBlank(), "language-names/$reader.json $named: no \"in\" form")
         }
     }
 

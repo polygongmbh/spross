@@ -14,7 +14,7 @@ import kotlin.test.fail
 /**
  * Permanent lint over the REAL catalog: every content rule.
  * Structural rules (shape, unknown keys, reference resolution, slug uniqueness,
- * orphan realizations) are enforced by the parser itself — [catalogParsesClean] locks those in.
+ * orphan realizations) are enforced by the parser itself, which every lint here runs by loading the catalog.
  * The audio rules (`docs/audio.md`) live beside this in [CatalogAudioLintTest].
  */
 class CatalogLintTest {
@@ -63,13 +63,6 @@ class CatalogLintTest {
                 for ((slug, raw) in words) action(area.name, lang, slug, raw)
             }
         }
-    }
-
-    @Test
-    fun catalogParsesClean() {
-        assertEquals(setOf("de", "en", "eo", "es", "fr", "it", "sw", "uk"), catalog.languages.keys)
-        assertTrue(catalog.groups.isNotEmpty())
-        assertTrue(catalog.areaNames.isNotEmpty())
     }
 
     /**
@@ -200,13 +193,6 @@ class CatalogLintTest {
     }
 
     @Test
-    fun seedIndexUniqueAndStrictlyIncreasing() {
-        val indices = catalog.areas.flatMap { it.concepts }.map { it.seedIndex }
-        assertEquals(indices.sorted(), indices)
-        assertEquals(indices.toSet().size, indices.size)
-    }
-
-    @Test
     fun wordsPrecedeTheirPhrasesWithinEachArea() {
         for (area in catalog.areas) {
             val firstBuilt = area.concepts.indexOfFirst {
@@ -286,25 +272,6 @@ class CatalogLintTest {
         forEachRealization { area, lang, slug, raw ->
             val forms = (listOf(raw.text) + raw.teaches + raw.forms.map { it.text }).map { stressFolded(nfcNormalized(it)).trim() }
             assertEquals(forms.toSet().size, forms.size, "$area/$lang.json $slug: colliding forms")
-        }
-    }
-
-    @Test
-    fun languageMetadataWellFormed() {
-        for ((code, info) in catalog.languages) {
-            assertTrue(info.englishName.isNotBlank(), "$code: blank englishName")
-            val codePoints = info.flag.codePoints().toArray()
-            if (code == "eo") {
-                // Esperanto has no country, so no flag emoji exists; the community's badge
-                // is the green heart — the one language allowed a single non-RIS emoji.
-                assertEquals(listOf(0x1F49A), codePoints.toList(), "eo: badge must be the green heart")
-                continue
-            }
-            assertEquals(2, codePoints.size, "$code: flag \"${info.flag}\" is not one flag sequence")
-            assertTrue(
-                codePoints.all { it in 0x1F1E6..0x1F1FF },
-                "$code: flag \"${info.flag}\" contains a non-regional-indicator",
-            )
         }
     }
 

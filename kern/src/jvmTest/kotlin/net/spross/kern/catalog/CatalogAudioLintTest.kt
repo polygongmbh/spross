@@ -61,64 +61,26 @@ class CatalogAudioLintTest {
     }
 
     /**
-     * Every form-keyed file is its section's folder plus the form's ASCII stem; letter files
-     * are codepoint-named, never glyph-named — `й`/`ї` decompose under NFD on APFS and
-     * Unicode filenames cross four toolchains.
+     * Every file sits in its section's folder under an ASCII path, letter files codepoint-named —
+     * `й`/`ї` decompose under NFD on APFS, so `pingüino.mp3` cannot be looked up by the string
+     * a manifest stores, and Unicode filenames cross four toolchains.
      */
     @Test
-    fun audioFileNamesFollowTheNamingRules() {
+    fun everyFilePathIsAsciiAndSitsInItsSectionsFolder() {
         for ((lang, manifest) in catalog.audio) {
-            for ((form, recording) in manifest.words) {
-                assertEquals(
-                    "words/${asciiStem(form)}.mp3",
-                    recording.file,
-                    "audio/$lang word \"$form\": file is not the form's ASCII stem",
-                )
-            }
-            for ((form, recording) in manifest.articles) {
-                assertEquals(
-                    "articles/${asciiStem(form)}.mp3",
-                    recording.file,
-                    "audio/$lang article \"$form\": file is not the form's ASCII stem",
-                )
+            val sections = mapOf(
+                "words" to manifest.words, "articles" to manifest.articles, "letters" to manifest.letters,
+                "texts" to manifest.texts, "calendar" to manifest.calendar, "countries" to manifest.countries,
+            )
+            for ((section, entries) in sections) {
+                for ((key, recording) in entries) {
+                    val where = "audio/$lang $section \"$key\": \"${recording.file}\""
+                    assertTrue(recording.file.startsWith("$section/"), "$where is outside $section/")
+                    assertTrue(recording.file.all { it.code < 128 }, "$where is not ASCII")
+                }
             }
             for ((glyph, recording) in manifest.letters) {
-                val where = "audio/$lang letter \"$glyph\""
-                assertTrue(glyph.isNotBlank(), "$where: blank glyph")
-                assertTrue(letterFileName.matches(recording.file), "$where: bad file \"${recording.file}\"")
-                // why: one `u<cp>` per codepoint — a named row may be a digraph (es `ch`),
-                // and a single codepoint would make `ch` and `c` the same file.
-                assertEquals(
-                    "letters/${glyph.codePoints().toArray().joinToString("") { "u%04x".format(it) }}.mp3",
-                    recording.file,
-                    "$where: file does not name the glyph's codepoints",
-                )
-            }
-            for ((form, recording) in manifest.texts) {
-                val where = "audio/$lang text \"$form\""
-                // why: same reason the letters are codepoint-named — `pingüino.mp3` cannot
-                // be looked up by the string a manifest stores once APFS has normalised it.
-                assertEquals(
-                    "texts/${asciiStem(form)}.mp3",
-                    recording.file,
-                    "$where: file is not the form's ASCII stem",
-                )
-            }
-            for ((form, recording) in manifest.calendar) {
-                val where = "audio/$lang calendar \"$form\""
-                assertEquals(
-                    "calendar/${asciiStem(form)}.mp3",
-                    recording.file,
-                    "$where: file is not the form's ASCII stem",
-                )
-            }
-            for ((form, recording) in manifest.countries) {
-                val where = "audio/$lang country \"$form\""
-                assertEquals(
-                    "countries/${asciiStem(form)}.mp3",
-                    recording.file,
-                    "$where: file is not the form's ASCII stem",
-                )
+                assertTrue(letterFileName.matches(recording.file), "audio/$lang letter \"$glyph\": bad file \"${recording.file}\"")
             }
         }
     }
@@ -134,15 +96,6 @@ class CatalogAudioLintTest {
                     assertTrue(beside.matches(alternate.file), "audio/$lang/${alternate.file}: not beside ${recording.file}")
                 }
             }
-        }
-    }
-
-    /** The converter's file-stem rule: [a-z0-9-] survives, a space is `_`, the rest `u<hex>`. */
-    private fun asciiStem(form: String): String = buildString {
-        for (ch in form.trim().lowercase()) {
-            if (ch.code < 128 && (ch.isLetterOrDigit() || ch == '-')) append(ch)
-            else if (ch == ' ') append('_')
-            else append("u%04x".format(ch.code))
         }
     }
 

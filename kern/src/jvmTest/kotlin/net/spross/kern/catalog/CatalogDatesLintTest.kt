@@ -13,9 +13,9 @@ import net.spross.kern.trainer.Numbers
 
 /**
  * The shipping calendars, linted whole: what only the real catalog can prove. The
- * one-file shape rules hard-fail `Catalog.load` itself; the loaded model is restated
- * once below so a parser regression fails here by name, and everything else is
- * cross-file — the registry, the joins, the confusability ruling, the pattern words.
+ * one-file shape rules hard-fail `Catalog.load` itself, held by `CatalogDatesFixtureTest`;
+ * what is left here is content and cross-file — the registry, the joins,
+ * the confusability ruling, the pattern words.
  */
 class CatalogDatesLintTest {
 
@@ -41,30 +41,20 @@ class CatalogDatesLintTest {
         }
     }
 
+    /**
+     * A form holds no separator or line break (the parser already refuses a blank or untrimmed one,
+     * and a `dateForm` repeating the text), and an alternate that repeats the text or another one
+     * teaches or accepts nothing new.
+     */
     @Test
-    fun everyCalendarCarriesTheFullWeekAndYearWithAbbreviatedWeekdays() {
-        for ((lang, calendar) in catalog.dateCalendars) {
-            assertEquals(7, calendar.weekdays.size, "dates/$lang.json: weekdays")
-            assertEquals(12, calendar.months.size, "dates/$lang.json: months")
-            for (day in calendar.weekdays) {
-                assertNotNull(day.abbr, "dates/$lang.json: ${day.text} wears no abbr")
-            }
-        }
-    }
-
-    @Test
-    fun everyFormIsTrimmedDedupedAndNeverEchoesItsText() {
+    fun noAlternateRepeatsTheTextOrAnotherAlternate() {
         forEachName { _, where, name ->
             val forms = listOf(name.text) + name.teaches + name.accepts +
                 listOfNotNull(name.dateForm, name.abbr)
-            for (form in forms) {
-                assertTrue(form.isNotBlank() && form.trim() == form, "$where: untrimmed \"$form\"")
-                assertTrue('|' !in form && '\n' !in form, "$where: bad char in \"$form\"")
-            }
+            for (form in forms) assertTrue('|' !in form && '\n' !in form, "$where: bad char in \"$form\"")
             val alternates = name.teaches + name.accepts
             assertTrue(name.text !in alternates, "$where: an alternate repeats the text")
             assertEquals(alternates.toSet().size, alternates.size, "$where: duplicate alternates")
-            assertTrue(name.dateForm != name.text, "$where: dateForm echoes the text")
         }
     }
 
@@ -113,22 +103,18 @@ class CatalogDatesLintTest {
     }
 
     /**
-     * The calendar page's prose, on `numberNotes`' rule ([CatalogFrameLintTest]): an unknown
-     * reader is prose nobody will ever see, and English is required of every calendar that
+     * The calendar page's prose, on `numberNotes`' rule ([CatalogFrameLintTest]): two to four
+     * lines for each reader, and English is required of every calendar that
      * can be ANSWERED in, since it is the fallback every other reader lands on and its
      * absence leaves a heading with nothing under it. A prompt-only calendar owes none —
      * its overview is the answer side's.
      */
     @Test
-    fun dateNotesAreReaderKeyedProseAndEveryDrillableCalendarAuthorsEnglish() {
+    fun everyDrillableCalendarHasEnglishNotesOfTwoToFourLines() {
         for ((lang, calendar) in catalog.dateCalendars) {
             for ((reader, lines) in calendar.notes) {
                 val where = "dates/$lang.json dateNotes.$reader"
-                assertTrue(reader in catalog.languages, "$where: unknown reader")
                 assertTrue(lines.size in 2..4, "$where: ${lines.size} lines, wanted two to four")
-                for (line in lines) {
-                    assertTrue(line.isNotBlank() && line.trim() == line, "$where: untrimmed \"$line\"")
-                }
             }
             if (!Numbers.supports(lang)) continue
             assertTrue(

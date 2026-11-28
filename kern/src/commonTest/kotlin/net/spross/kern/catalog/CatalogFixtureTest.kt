@@ -92,6 +92,13 @@ class CatalogFixtureTest {
         assertEquals(full.byId("door").seedIndex, sparse.byId("door").seedIndex)
     }
 
+    /** One count runs across every group and area, so no two concepts share an index. */
+    @Test
+    fun seedIndicesRunOnAcrossAreas() {
+        val indices = catalog.join("de", "sw").map { it.seedIndex }
+        assertEquals(indices.distinct().sorted(), indices)
+    }
+
     /**
      * The key decides who reads a note: one written FOR this reader wins, and the one
      * written in the language being explained is what every other reader falls to.
