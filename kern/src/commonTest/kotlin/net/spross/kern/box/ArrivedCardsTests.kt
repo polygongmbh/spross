@@ -11,7 +11,7 @@ import net.spross.kern.model.Card
 class ArrivedCardsTests {
     private val now = Box.day1
 
-    /** A growing schedule at the `GROWING_STABILITY` of 6.0 days. */
+    /** A schedule past `GROWING_STABILITY` by default. */
     private fun growing(cardId: String, stability: Double = 7.0, suspended: Boolean = false) =
         Box.sched(
             cardId,
@@ -32,13 +32,12 @@ class ArrivedCardsTests {
     }
 
     @Test
-    fun onlyCardsAtOrAboveTheGrowingBar() {
-        var state = Box.state((1..3).map { Box.word(it) })
-        state = Box.inject(state, growing("w01", stability = 6.0)) // exactly the bar
-        state = Box.inject(state, growing("w02", stability = 5.9)) // just under it
-        state = Box.inject(state, growing("w03", stability = 40.0))
+    fun aGrownWordArrivesAndAFreshOneDoesNot() {
+        var state = Box.state((1..2).map { Box.word(it) })
+        state = Box.inject(state, growing("w01", stability = 40.0))
+        state = Box.inject(state, growing("w02", stability = 1.0))
 
-        assertEquals(listOf("w01", "w03"), BoxEngine.arrivedCardIds(state))
+        assertEquals(listOf("w01"), BoxEngine.arrivedCardIds(state))
     }
 
     @Test

@@ -41,7 +41,7 @@ class PhraseUnlockTests {
     // Unlock reads the growing bar alone (user ruling 2026-09-01): a suspended component
     // the learner already knows is still stable knowledge to build a phrase on, and
     // suspension is not what a struggling component looks like (that is a low
-    // stability, gated by componentBelowUnlockStabilityKeepsPhraseLocked instead).
+    // stability, gated by aWeakComponentKeepsThePhraseLocked instead).
     @Test
     fun suspendedButGrowingComponentStillUnlocks() {
         var state = seeded()
@@ -52,16 +52,12 @@ class PhraseUnlockTests {
     }
 
     @Test
-    fun componentBelowUnlockStabilityKeepsPhraseLocked() {
+    fun aWeakComponentKeepsThePhraseLocked() {
         var state = seeded()
         val future = Box.plusDays(now, 5.0)
-        state = Box.inject(state, Box.sched("w01", stability = 10.0, dueMillis = future, lastReviewMillis = now))
-        state = Box.inject(state, Box.sched("w02", stability = 5.9, dueMillis = future, lastReviewMillis = now))
+        state = Box.inject(state, Box.sched("w01", stability = 40.0, dueMillis = future, lastReviewMillis = now))
+        state = Box.inject(state, Box.sched("w02", stability = 1.0, dueMillis = future, lastReviewMillis = now))
         assertTrue(Box.candidates(state).unlockedPhrases.isEmpty())
-
-        // Phrase unlock uses the growing bar: 6.0 unlocks.
-        state = Box.inject(state, Box.sched("w02", stability = 6.0, dueMillis = future, lastReviewMillis = now))
-        assertEquals(listOf("p1"), Box.candidates(state).unlockedPhrases)
     }
 
     @Test

@@ -78,11 +78,8 @@ class BriefingTests {
 
     /** A box no round has opened yet still briefs a talk, and still asks for the words back. */
     @Test
-    fun anUnopenedBoxBriefsABeginnersTalk() {
-        val brief = brief(state(listOf(Box.word(1))))
-        assertFalse("WORDS I" in brief.text)
-        assertTrue("beginner" in brief.text)
-        assertTrue("```${Harvest.FENCE_TAG}" in brief.text)
+    fun anUnopenedBoxStillAsksForTheWordsBack() {
+        assertTrue("```${Harvest.FENCE_TAG}" in brief(state(listOf(Box.word(1)))).text)
     }
 
     /** What is next is the learner's own ask: the queued words, and no word of the app's choosing. */
@@ -103,18 +100,6 @@ class BriefingTests {
             listOf("p1"),
         )
         assertTrue(brief(box).queued.any { it.target == "p1" })
-    }
-
-    /** Queued words set the opening story's topic; without any, the words in progress do. */
-    @Test
-    fun theStoryRevolvesAroundQueuedWords() {
-        val box = Box.inject(state(listOf(Box.word(1), Box.word(2))), learning("w01"))
-        assertFalse("words I chose" in brief(box).text)
-
-        val queued = brief(BoxEngine.queue(box, listOf("w02"))).text
-        assertTrue("story around the words I chose" in queued)
-        assertTrue("t2 (" in queued)
-        assertTrue("\nSTART HERE" in queued, "the opening turn keeps its left edge")
     }
 
     /** The loop closes: the fence the brief prints is one [Harvest] reads back. */

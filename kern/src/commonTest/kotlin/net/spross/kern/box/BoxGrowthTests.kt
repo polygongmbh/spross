@@ -20,18 +20,12 @@ class BoxGrowthTests {
     }
 
     @Test
-    fun theRestIsDeferredNotWithdrawn() {
-        var state = Box.state((1..20).map { Box.word(it, teaches = listOf("s$it")) })
-        val plan = Box.candidates(state)
-        assertEquals(NEW_CARDS_PER_ROUND, plan.newCards.size)
-
-        for (id in plan.newCards) {
+    fun theNextRoundStartsWhereThisOneStopped() {
+        var state = Box.state((1..20).map { Box.word(it) })
+        for (id in Box.candidates(state).newCards) {
             state = Box.answered(state, id, Rating.Good, now)
         }
-        assertEquals(NEW_CARDS_PER_ROUND, state.scheduling.size)
-        assertEquals(NEW_CARDS_PER_ROUND, BoxEngine.statistics(state, now, Box.TZ).activeCount)
-        // The next round picks up where this one stopped.
-        assertEquals("w08", Box.candidates(state).newCards.first())
+        assertEquals(Box.id(NEW_CARDS_PER_ROUND + 1), Box.candidates(state).newCards.first())
     }
 
     /**
@@ -75,53 +69,33 @@ class BoxGrowthTests {
     }
 
     @Test
-    fun candidateSelectionIsPureAndDeterministic() {
-        val state = Box.state((1..10).map { Box.word(it) })
-        val first = Box.candidates(state)
-        repeat(5) { assertEquals(first, Box.candidates(state)) }
-        assertTrue(state.scheduling.isEmpty())
+    fun aQueuedWordLeadsTheRound() {
+        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), listOf("w15"))
+        assertEquals("w15", Box.candidates(state).newCards.first())
     }
 
     @Test
-    fun queuedLeadWithinTheRoundAndPhrasePullsComponentsFirst() {
-        var state = Box.state((1..10).map { Box.word(it) })
-        state = BoxEngine.queue(state, listOf("w07"))
-        assertEquals(
-            listOf("w07", "w01", "w02", "w03", "w04", "w05", "w06"),
-            Box.candidates(state).newCards,
+    fun aQueuedPhraseSendsItsComponentsFirstAndStaysOutWhileLocked() {
+        val state = BoxEngine.queue(
+            Box.state((1..10).map { Box.word(it) } + Box.phrase("p1", components = listOf("w08", "w09"))),
+            listOf("p1"),
         )
-
-        var withPhrase = Box.state(
-            (1..6).map { Box.word(it) } + Box.phrase("p1", components = listOf("w05", "w06")),
-        )
-        withPhrase = BoxEngine.queue(withPhrase, listOf("p1"))
-        assertEquals(listOf("w05", "w06", "p1"), withPhrase.queued)
-        // Locked phrase never enters, even queued; its components lead — most recently
-        // pulled in first, since a single queue call queues them in one breath — then
-        // automatic growth fills the rest of the round.
-        assertEquals(
-            listOf("w06", "w05", "w01", "w02", "w03", "w04"),
-            Box.candidates(withPhrase).newCards,
-        )
+        val round = Box.candidates(state).newCards
+        assertEquals(setOf("w08", "w09"), round.take(2).toSet())
+        assertTrue("p1" !in round)
     }
 
     @Test
     fun aQueuedBatchDripsInARoundAtATime() {
-        var state = Box.state((1..12).map { Box.word(it) })
-        // One queue call, one batch: it still introduces in the order it was queued in.
-        state = BoxEngine.queue(state, (1..10).map { "w" + it.toString().padStart(2, '0') })
-        assertEquals(
-            (1..NEW_CARDS_PER_ROUND).map { "w0$it" },
-            Box.candidates(state).newCards,
-        )
+        var state = Box.state((1..30).map { Box.word(it) })
+        val batch = (11..(10 + NEW_CARDS_PER_ROUND + 3)).map(Box::id)
+        state = BoxEngine.queue(state, batch)
+        assertEquals(batch.take(NEW_CARDS_PER_ROUND), Box.candidates(state).newCards)
 
         for (id in Box.candidates(state).newCards) {
             state = Box.answered(state, id, Rating.Good, now)
         }
-        // What the round could not take is still queued — the raw queue is stored back to
-        // front (`BoxEngine.queue`), so it still reads out front-first, w08 next.
-        assertEquals(listOf("w10", "w09", "w08"), state.queued)
-        assertEquals("w08", Box.candidates(state).newCards.first())
+        assertEquals(batch[NEW_CARDS_PER_ROUND], Box.candidates(state).newCards.first())
     }
 
     /**

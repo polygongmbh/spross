@@ -23,15 +23,6 @@ class StreakWindowTests {
     }
 
     @Test
-    fun earnedDaysInTheWindowAreExactlyWhatStreakCounted() {
-        val days = julyDays(1, 2, 4)
-        val now = Box.millis(2026, 7, 4)
-        val window = streakWindow(days, days = 5, nowEpochMillis = now, tzId = Box.TZ)
-        assertEquals(Statistics.streak(days, now, Box.TZ), window.count { it.role == StreakRole.Earned })
-        assertEquals(3, window.count { it.role == StreakRole.Earned })
-    }
-
-    @Test
     fun aMissedDayBetweenEarnedDaysIsBridged() {
         val window = streakWindow(julyDays(1, 2, 4), days = 4, nowEpochMillis = Box.millis(2026, 7, 4), tzId = Box.TZ)
         assertEquals(

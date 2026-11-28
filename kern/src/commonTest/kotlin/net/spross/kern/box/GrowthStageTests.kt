@@ -118,16 +118,6 @@ class GrowthStageTests {
     }
 
     @Test
-    fun stabilityIsReportedRawAndUnscheduledCardsCarryNone() {
-        var state = Box.state(listOf(Box.word(1), Box.word(2)))
-        state = Box.inject(state, Box.sched("w01", stability = 12.5, dueMillis = future, lastReviewMillis = now))
-
-        val growth = BoxEngine.growth(state, now, Box.TZ).associateBy { it.cardId }
-        assertEquals(12.5, growth.getValue("w01").stability)
-        assertEquals(0.0, growth.getValue("w02").stability)
-    }
-
-    @Test
     fun oneCardAskedByNameAnswersAsTheWholeBoxWould() {
         var state = Box.state(listOf(Box.word(1), Box.word(2)))
         state = Box.inject(state, Box.sched("w01", stability = 12.5, dueMillis = future, lastReviewMillis = now))

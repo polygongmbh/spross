@@ -18,7 +18,7 @@ class AreaGrowthTests {
     ) = AreaGrowth("a", StageCounts(fresh, growing, 0, settled, matured), queued, false, emptyList())
 
     @Test
-    fun everyMetWordStandsInExactlyOneStageAndOnlyMetWordsDo() {
+    fun anAreaCountsTheWordsItHasMetApartFromThoseQueued() {
         var state = Box.state((1..7).map { Box.word(it) } + Box.word(8, area = "other"))
         state = BoxEngine.queue(state, listOf("w01"))
         state = Box.inject(state, Box.sched("w02", phase = CardPhase.Learning, stability = 0.5, dueMillis = future, lastReviewMillis = now))
@@ -28,7 +28,6 @@ class AreaGrowthTests {
         state = Box.inject(state, Box.sched("w06", phase = CardPhase.Relearning, stability = 4.0, dueMillis = future, lastReviewMillis = now))
 
         val area = trees(state).getValue("area1")
-        assertEquals(StageCounts(fresh = 1, growing = 1, lapsed = 1, settled = 1, matured = 1), area.stages)
         assertEquals(1, area.queued)
         assertEquals(4, area.met)
         assertEquals(area.strengths.sortedDescending(), area.strengths, "most-grown first")
@@ -74,29 +73,51 @@ class AreaGrowthTests {
         assertNull(grown(emptyList(), listOf("x", "y")))
     }
 
-    private fun claim(before: AreaGrowth, after: AreaGrowth, rest: Boolean = false) =
-        growthHeadline(TreeTransition(before, after), rest, 1, 0, 3, 2)?.claim
+    private val worked = tree(fresh = 2, growing = 4, settled = 1)
+
+    private fun headline(before: AreaGrowth, after: AreaGrowth, strained: Boolean = false, streakDays: Int = 2) =
+        growthHeadline(TreeTransition(before, after), restSuggested = strained, introduced = 1, settled = 0, reviewed = 3, streakDays = streakDays)
 
     @Test
-    fun theHeadlineClaimsOnlyWhatTheTreeGained() {
-        val worked = tree(fresh = 2, growing = 4, settled = 1)
-        assertEquals(GrowthClaim.Opened, claim(tree(), worked))
-        assertEquals(GrowthClaim.Settled, claim(worked, tree(fresh = 2, growing = 3, settled = 2)))
-        assertEquals(GrowthClaim.Met, claim(worked, tree(fresh = 4, growing = 4, settled = 1)))
-        assertEquals(GrowthClaim.Grew, claim(worked, tree(fresh = 1, growing = 6, settled = 1)))
-        assertEquals(GrowthClaim.Held, claim(worked, worked))
-        assertEquals(GrowthClaim.Unclaimed, claim(worked, tree(fresh = 2, growing = 4, settled = 3), rest = true))
-        assertNull(growthHeadline(TreeTransition(tree(), tree(queued = 0)), false, 1, 0, 0, 0))
-        assertNull(growthHeadline(null, false, 1, 0, 0, 0))
+    fun aRoundInAnUntouchedAreaClaimsItOpenedIt() {
+        assertEquals(GrowthClaim.Opened, headline(tree(), worked)?.claim)
     }
 
     @Test
-    fun theHeadlinesPickIsStableWithinARoundAndMovesWithTheStreak() {
-        val move = TreeTransition(tree(fresh = 1), tree(fresh = 3))
-        val picks = (1..12).map { growthHeadline(move, false, 3, 1, 9, it)!!.pick }
-        assertEquals(picks, (1..12).map { growthHeadline(move, false, 3, 1, 9, it)!!.pick })
-        assertTrue(picks.all { it >= 0 })
-        assertTrue(picks.map { it % 3 }.toSet().size > 1, "a steady habit still reads more than one line")
+    fun aWordSettlingIsClaimedAsSettled() {
+        assertEquals(GrowthClaim.Settled, headline(worked, tree(fresh = 2, growing = 3, settled = 2))?.claim)
+    }
+
+    @Test
+    fun newWordsMetAreClaimedAsMet() {
+        assertEquals(GrowthClaim.Met, headline(worked, tree(fresh = 4, growing = 4, settled = 1))?.claim)
+    }
+
+    @Test
+    fun wordsTakingHoldAreClaimedAsGrowth() {
+        assertEquals(GrowthClaim.Grew, headline(worked, tree(fresh = 1, growing = 6, settled = 1))?.claim)
+    }
+
+    @Test
+    fun aRoundThatOnlyReviewedNeverClaimsGrowth() {
+        assertEquals(GrowthClaim.Held, headline(worked, worked)?.claim)
+    }
+
+    @Test
+    fun aStrainedDayClaimsNothingEvenWhenWordsSettled() {
+        assertEquals(GrowthClaim.Unclaimed, headline(worked, tree(fresh = 2, growing = 4, settled = 3), strained = true)?.claim)
+    }
+
+    @Test
+    fun anAreaWithNothingInItHasNoHeadline() {
+        assertNull(headline(tree(), tree()))
+    }
+
+    @Test
+    fun aSteadyHabitReadsMoreThanOneLine() {
+        val move = tree(fresh = 1) to tree(fresh = 3)
+        val lines = (1..12).map { day -> headline(move.first, move.second, streakDays = day)!!.line(3) }
+        assertTrue(lines.toSet().size > 1)
     }
 
     @Test

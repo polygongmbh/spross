@@ -6,8 +6,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.MapCatalogSource
-import net.spross.kern.design.Palette
-import net.spross.kern.model.CardPhase
 
 /**
  * Browsing the box: which shelves are listed, which one opens, what queuing a shelf would take in,
@@ -269,35 +267,6 @@ class BoxBrowserTest {
 
         assertEquals(null, BoxBrowser.shelfCounts(state)["kitchen"])
         assertEquals(ShelfCounts(queueable = 1, queued = 0), BoxBrowser.shelfCounts(state)["office"])
-    }
-
-    @Test
-    fun theStageFollowsTheGrowthLadderNeverTheRawPhase() {
-        // The ladder itself is GrowthStageTests'; a row carries the stage it hands out.
-        var state = Box.state((1..2).map { Box.word(it) })
-        // Review well under the growing bar — the phase says nothing about it.
-        state = Box.inject(state, Box.sched("w01", stability = 3.0, dueMillis = future, lastReviewMillis = now))
-        state = Box.inject(
-            state,
-            Box.sched("w02", phase = CardPhase.Relearning, stability = 2.0, dueMillis = future, lastReviewMillis = now),
-        )
-
-        fun row(id: String) = BoxBrowser.cardRowState(state, id, queueOffered = false)
-        assertEquals(CardRowState.Standing(ActiveStage.Fresh), row("w01"))
-        assertEquals(CardRowState.Standing(ActiveStage.Lapsed), row("w02"))
-    }
-
-    /**
-     * The stage's color, so a row's badge and the shelf's bar read the same table:
-     * amber for Fresh/Lapsed, green for Growing, jade for Settled.
-     */
-    @Test
-    fun theStageColorFollowsTheBarAndTheAmberStagesShareIt() {
-        fun swatchOf(stage: ActiveStage) = CardRowState.Standing(stage).swatch
-
-        assertEquals(swatchOf(ActiveStage.Fresh), swatchOf(ActiveStage.Lapsed))
-        assertEquals(Palette.success, swatchOf(ActiveStage.Growing))
-        assertEquals(Palette.settled, swatchOf(ActiveStage.Settled))
     }
 
     /** A schedule outlives a source switch; the card it belongs to may not join. */

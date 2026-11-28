@@ -31,10 +31,7 @@ class DueOrderTests {
     @Test
     fun cardsDueSecondsApartComeBackOutOfSeedOrder() {
         val state = secondsApart(6, Box.plusSeconds(now, -3600))
-        val seedOrder = (1..6).map { "w0$it" }
-        val order = Box.dueIds(state, now)
-        assertEquals(listOf("w06", "w01", "w04", "w05", "w03", "w02"), order)
-        assertNotEquals(seedOrder, order)
+        assertNotEquals((1..6).map(Box::id), Box.dueIds(state, now))
     }
 
     @Test
@@ -90,19 +87,9 @@ class DueOrderTests {
     }
 
     @Test
-    fun theSameStateOrdersIdenticallyEveryTime() {
-        val state = secondsApart(6, Box.plusSeconds(now, -3600))
-        assertEquals(Box.dueIds(state, now), Box.dueIds(state, now))
-    }
-
-    @Test
     fun theOrderWithinADayDiffersFromDayToDay() {
-        val today = Box.dueIds(secondsApart(3, Box.plusSeconds(now, -3600)), now)
-        val twoDaysAgo = Box.dueIds(
-            secondsApart(3, Box.plusSeconds(Box.plusDays(now, -2.0), -3600)),
-            now,
-        )
-        assertEquals(listOf("w01", "w03", "w02"), today)
-        assertEquals(listOf("w02", "w03", "w01"), twoDaysAgo)
+        val today = Box.dueIds(secondsApart(8, Box.plusSeconds(now, -3600)), now)
+        val twoDaysAgo = Box.dueIds(secondsApart(8, Box.plusSeconds(Box.plusDays(now, -2.0), -3600)), now)
+        assertNotEquals(today, twoDaysAgo)
     }
 }

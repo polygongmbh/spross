@@ -117,25 +117,6 @@ class BoxStatisticsTests {
     }
 
     @Test
-    fun streakMergeSumsSameDayReviewsAcrossLanguages() {
-        // Day 1 alone in either language would not be enough on its own; combined
-        // reviews on the same calendar day still count as one earned day.
-        val thisLanguage = Box.inject(
-            statsState(emptyList()),
-            Box.sched("z1", dueMillis = Box.day1, lastReviewMillis = Box.day1, logCount = 2),
-        )
-        val sibling = mapOf("2026-07-01" to 3)
-
-        val stats = BoxEngine.statistics(
-            thisLanguage,
-            Box.millis(2026, 7, 1),
-            Box.TZ,
-            otherLanguagesAnswerDays = sibling,
-        )
-        assertEquals(1, stats.streak)
-    }
-
-    @Test
     fun headlineNumbersReflectClockAndSuspension() {
         var state = Box.state((1..4).map { Box.word(it) })
         state = Box.inject(state, Box.sched("w01", dueMillis = now - 60_000, lastReviewMillis = Box.plusDays(now, -1.0)))

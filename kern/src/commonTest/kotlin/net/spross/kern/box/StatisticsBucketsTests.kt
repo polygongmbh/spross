@@ -10,32 +10,10 @@ import net.spross.kern.model.CardPhase
 class StatisticsBucketsTests {
     private val now = Box.day1
 
-    @Test
-    fun allGrowingIsTheActiveCardsThatHaveNotSettledYet() {
-        var state = Box.state(
-            listOf(
-                Box.word(1, area = "kitchen"), Box.word(2, area = "kitchen"),
-                Box.word(3, area = "kitchen"), Box.word(4, area = "kitchen"),
-            ),
-        )
-        val future = Box.plusDays(now, 5.0)
-        state = Box.inject(state, Box.sched("w01", stability = 35.0, dueMillis = future, lastReviewMillis = now))
-        state = Box.inject(
-            state,
-            Box.sched("w02", phase = CardPhase.Learning, stability = 1.0, dueMillis = future, lastReviewMillis = now),
-        )
-
-        val stats = BoxEngine.statistics(state, now, Box.TZ)
-        assertEquals(1, stats.allGrowingCount) // w02: active, not settled
-        val kitchen = stats.areas.single()
-        assertEquals(1, kitchen.allGrowing)
-        assertEquals(4, kitchen.progressTotal)
-    }
-
-    /** Each active card counts on its own stage; the two halves of the split are sums of them. */
+    /** Each active card counts on its own stage; the two halves of the split are sums of them, and the bar spans the unseen too. */
     @Test
     fun eachActiveCardCountsOnItsOwnStage() {
-        var state = Box.state((1..5).map { Box.word(it, area = "kitchen") })
+        var state = Box.state((1..6).map { Box.word(it, area = "kitchen") })
         val future = Box.plusDays(now, 5.0)
         state = Box.inject(state, Box.sched("w01", stability = 3.0, dueMillis = future, lastReviewMillis = now))
         state = Box.inject(state, Box.sched("w02", stability = 9.0, dueMillis = future, lastReviewMillis = now))
@@ -46,10 +24,13 @@ class StatisticsBucketsTests {
         state = Box.inject(state, Box.sched("w04", stability = 35.0, dueMillis = future, lastReviewMillis = now))
         state = Box.inject(state, Box.sched("w05", stability = MATURED_STABILITY, dueMillis = future, lastReviewMillis = now))
 
-        val kitchen = BoxEngine.statistics(state, now, Box.TZ).areas.single()
+        val stats = BoxEngine.statistics(state, now, Box.TZ)
+        val kitchen = stats.areas.single()
         assertEquals(StageCounts(fresh = 1, growing = 1, lapsed = 1, settled = 1, matured = 1), kitchen.stages)
         assertEquals(3, kitchen.allGrowing)
         assertEquals(2, kitchen.allSettled)
+        assertEquals(3, stats.allGrowingCount)
+        assertEquals(6, kitchen.progressTotal)
     }
 
     /** Queued-but-unintroduced cards get their own bucket — the bar's clay segment. */

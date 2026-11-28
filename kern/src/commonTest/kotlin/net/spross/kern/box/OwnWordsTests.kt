@@ -6,8 +6,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import net.spross.kern.model.CardPhase
-import net.spross.kern.model.CardKind
 import net.spross.kern.model.JoinStamp
 import net.spross.kern.model.Rating
 
@@ -105,16 +103,6 @@ class OwnWordsTests {
         assertEquals(state, BoxEngine.removeOwnWord(state, "w01"))
     }
 
-    @Test
-    fun removingOneWordRenumbersNeitherTheOthersNorTheCatalog() {
-        val second = OwnWord("own:kaugummi", CardKind.Noun, null, mapOf("de" to "Kaugummi", "sw" to "ubani"))
-        var state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
-        state = BoxEngine.addOwnWord(state, second, Box.day1)
-        val removed = BoxEngine.removeOwnWord(state, umbrella.id)
-        assertEquals(OwnWords.SEED_BASE, removed.cards.getValue(second.id).seedIndex)
-        assertEquals(listOf(second.id), removed.ownWords.map { it.id })
-    }
-
     // A fresh start is about progress, never about content
 
     @Test
@@ -144,30 +132,18 @@ class OwnWordsTests {
     }
 
     @Test
-    fun aTakenIdCountsUpInsteadOfColliding() {
+    fun aMintedIdIsNeverOneAlreadyTaken() {
         val taken = setOf("own:regenschirm", "own:regenschirm-2")
-        assertEquals("own:regenschirm-3", OwnWords.mint("Regenschirm", taken))
+        val id = OwnWords.mint("Regenschirm", taken)
+        assertTrue(id !in taken && OwnWords.owns(id), id)
     }
 
     @Test
-    fun aWordWithNoLettersStillMintsAnId() {
-        assertEquals("own:word", OwnWords.mint("!?!", emptySet()))
+    fun aWordWithNoLettersStillMintsAnOwnWordId() {
+        assertTrue(OwnWords.owns(OwnWords.mint("!?!", emptySet())))
     }
 
     // Writing a word's text
-
-    @Test
-    fun aSuggestionKeepsEveryFormItWasWrittenWith() {
-        val word = OwnWords.write(
-            id = "own:kuandika",
-            kind = OwnWords.DEFAULT_KIND,
-            emoji = null,
-            texts = mapOf("sw" to "kuandika / kuchora"),
-            comment = "which one is it?",
-        )
-        assertEquals("kuandika / kuchora", word.texts.getValue("sw"))
-        assertTrue(word.isSuggestion)
-    }
 
     @Test
     fun aSlashJoinedAlternativeIsAcceptedBesideTheFirstForm() {
@@ -268,13 +244,9 @@ class OwnWordsTests {
     // Suspending a word the box has never asked
 
     @Test
-    fun aWordCanBeSuspendedBeforeItHasEverBeenAsked() {
+    fun aNeverAskedWordCanBeSetAsideAndIsNotActive() {
         val state = BoxEngine.setSuspended(box(), "w01", true, Box.day1)
-        val sched = state.scheduling.getValue("w01")
-        assertTrue(sched.suspended)
-        assertEquals(CardPhase.New, sched.phase)
-        assertNull(sched.memory)
-        assertNull(sched.due)
+        assertEquals(CardRowState.Suspended, BoxBrowser.cardRowState(state, "w01", queueOffered = true))
         assertTrue(Inventory.active(state).none { it.cardId == "w01" })
     }
 

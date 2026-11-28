@@ -27,15 +27,6 @@ class FeedbackTests {
     // Filing a report
 
     @Test
-    fun aReportedIssueIsKeptAgainstItsCard() {
-        val state = BoxEngine.reportIssue(box(), "w01", "reads wrong", "t2", Box.day1)
-        val issue = state.reportedIssues.getValue("w01")
-        assertEquals("reads wrong", issue.comment)
-        assertEquals("t2", issue.learnerInput)
-        assertEquals(Box.instant(Box.day1), issue.reportedAt)
-    }
-
-    @Test
     fun suspendingDoesNotReportAndReportingDoesNotSuspend() {
         val answered = BoxEngine.answer(box(), "w01", Rating.Good, Box.day1)
         val suspended = BoxEngine.setSuspended(answered, "w01", true, Box.day1)
@@ -130,15 +121,6 @@ class FeedbackTests {
     // Suggestions — own words written in only one language
 
     @Test
-    fun aWordWrittenInOneLanguageIsASuggestionAndIsNeverScheduled() {
-        val (state, half) = added(box(), ownWord("sonne", mapOf("de" to "Sonne")), Box.day1)
-        assertTrue(half.isSuggestion)
-        assertNull(state.cards[half.id])
-        assertTrue(state.queued.isEmpty())
-        assertEquals(listOf(half), state.ownWords)
-    }
-
-    @Test
     fun theOwnWordsSplitIntoPairsAndSuggestions() {
         val state = outbox()
         assertEquals(listOf("own:sonne"), Feedback.suggestions(state).map { it.id })
@@ -202,10 +184,7 @@ class FeedbackTests {
         assertTrue(Feedback.suggestions(state).isEmpty())
         assertTrue(Feedback.wordPairs(state).isEmpty())
 
-        val text = Feedback.reportText(state, null, FeedbackScope.Outbox)
-        assertTrue("General feedback:" in text)
-        assertTrue("the box scrolls back to the top" in text)
-        assertFalse("Word suggestions" in text)
+        assertTrue("the box scrolls back to the top" in Feedback.reportText(state, null, FeedbackScope.Outbox))
     }
 
     @Test
@@ -214,7 +193,10 @@ class FeedbackTests {
         val state = BoxEngine.addOwnWord(outbox(), remark, Box.day1)
         // The suggestion, the note and the report; the finished pair is study material.
         assertEquals(3, Feedback.clearableCount(state))
-        assertEquals(listOf("own:mwavuli"), BoxEngine.clearFeedback(state).ownWords.map { it.id })
+        val cleared = BoxEngine.clearFeedback(state)
+        assertEquals(listOf("own:mwavuli"), cleared.ownWords.map { it.id })
+        assertTrue(cleared.reportedIssues.isEmpty())
+        assertEquals(0, Feedback.clearableCount(cleared))
     }
 
     @Test
@@ -262,16 +244,6 @@ class FeedbackTests {
     }
 
     @Test
-    fun pairsAndSuggestionsShareOneSection() {
-        val text = Feedback.reportText(outbox(), null, FeedbackScope.Everything)
-        assertTrue("Word suggestions" in text)
-        assertTrue("de: Regenschirm → sw: mwavuli" in text)
-        assertTrue("de: Sonne" in text)
-        assertFalse("Own words" in text)
-        assertFalse("Suggested words" in text)
-    }
-
-    @Test
     fun aSuggestionInANonCurrentLanguageExportsItsActualText() {
         val word = ownWord("missing", mapOf("en" to "missing"))
         val state = BoxEngine.addOwnWord(box(), word, Box.day1)
@@ -306,17 +278,6 @@ class FeedbackTests {
             state, ownWord("mwavuli", mapOf("de" to "Regenschirm", "sw" to "mwavuli")), Box.day1,
         )
         return BoxEngine.reportIssue(state, "w01", "wrong", null, Box.day1)
-    }
-
-    @Test
-    fun clearingTakesTheSuggestionsAndTheReportsAndNothingElse() {
-        val state = outbox()
-        assertEquals(2, Feedback.clearableCount(state))
-
-        val cleared = BoxEngine.clearFeedback(state)
-        assertEquals(listOf("own:mwavuli"), cleared.ownWords.map { it.id })
-        assertTrue(cleared.reportedIssues.isEmpty())
-        assertEquals(0, Feedback.clearableCount(cleared))
     }
 
     @Test

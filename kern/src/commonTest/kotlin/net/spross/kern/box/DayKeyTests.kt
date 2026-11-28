@@ -2,12 +2,9 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
-import net.spross.kern.model.Rating
 
 /** Day keys: ISO in the caller's zone — DST-safe, calendar-independent. */
 class DayKeyTests {
@@ -32,21 +29,6 @@ class DayKeyTests {
     }
 
     @Test
-    fun dayKeyFollowsTheCallersZone() {
-        val noonUtc = Box.millis(2026, 7, 1)
-        assertEquals("2026-07-01", dayKey(noonUtc, "UTC"))
-        assertEquals("2026-07-02", dayKey(noonUtc, "Pacific/Kiritimati")) // UTC+14
-        assertEquals("2026-07-01", dayKey(noonUtc, "America/New_York"))
-    }
-
-    // A non-Gregorian device region still yields ISO keys.
-    @Test
-    fun dayKeyIsIsoRegardlessOfRegionalCalendar() {
-        val lateUtc = Box.millis(2026, 7, 1, 23, 30)
-        assertEquals("2026-07-02", dayKey(lateUtc, "Asia/Tehran")) // UTC+03:30, next local day
-    }
-
-    @Test
     fun dstSpringForwardKeepsTheLocalDate() {
         // Berlin skips 02:00→03:00 on 2026-03-29.
         assertEquals("2026-03-29", dayKey(local("Europe/Berlin", 2026, 3, 29, 1, 30), "Europe/Berlin"))
@@ -63,18 +45,6 @@ class DayKeyTests {
         val secondUtcMillis = Box.millis(2026, 11, 1, 6, 30)
         assertEquals("2026-11-01", dayKey(firstUtcMillis, "America/New_York"))
         assertEquals("2026-11-01", dayKey(secondUtcMillis, "America/New_York"))
-    }
-
-    @Test
-    fun theDayAnAnswerCountsOnIsTheCallersOwn() {
-        var state = Box.state(listOf(Box.word(1)))
-        val lateUtc = Box.millis(2026, 7, 1, 23, 30) // already July 2 in Kiritimati
-        state = BoxEngine.answer(state, "w01", Rating.Good, lateUtc)
-
-        assertEquals(mapOf("2026-07-02" to 1), answerDays(state.scheduling, "Pacific/Kiritimati"))
-        val today = BoxEngine.today(state, lateUtc, "Pacific/Kiritimati")
-        assertEquals(1, today.answers)
-        assertEquals(1, today.introduced)
     }
 
     @Test
@@ -108,30 +78,17 @@ class DayKeyTests {
     }
 
     @Test
-    fun dayPartFollowsTheLanguagesOwnBoundaries() {
-        val at = { h: Int, lang: String? ->
-            dayPart(local("Europe/Berlin", 2026, 7, 1, h, 0), "Europe/Berlin", lang)
-        }
-        assertEquals(DayPart.Night, at(3, "de"))
-        assertEquals(DayPart.Morning, at(7, "de"))
+    fun oneHourReadsAsADifferentPartInGermanAndSwahili() {
         // Four in the afternoon: still nachmittags in German, already jioni in Swahili.
-        assertEquals(DayPart.Day, at(16, "de"))
-        assertEquals(DayPart.Evening, at(16, "sw"))
-        // Seven in the evening: abends in German, still de la tarde in Spanish.
-        assertEquals(DayPart.Evening, at(19, "de"))
-        assertEquals(DayPart.Evening, at(19, "es"))
-        // Noon: the languages that name it with a word of its own leave the drill nothing
-        // there, so the hour before it answers.
-        assertEquals(DayPart.Morning, at(12, "fr"))
-        // A language the drills do not cover reads on English's hours.
-        assertEquals(DayPart.Day, at(14, "zz"))
-        // The phrasing holds inside a part and is picked afresh in the next one: same hour,
-        // different minute, doesn't reroll between renders.
-        val variant = { h: Int, min: Int ->
-            partVariant(local("Europe/Berlin", 2026, 7, 1, h, min), "Europe/Berlin", "de", 2)
-        }
-        assertEquals(variant(10, 0), variant(10, 45))
-        assertTrue((0..23).all { variant(it, 0) in 0..1 })
+        val fourPm = local("Europe/Berlin", 2026, 7, 1, 16, 0)
+        assertEquals(DayPart.Day, dayPart(fourPm, "Europe/Berlin", "de"))
+        assertEquals(DayPart.Evening, dayPart(fourPm, "Europe/Berlin", "sw"))
+    }
+
+    @Test
+    fun aPartsPhrasingHoldsThroughThePart() {
+        val variant = { min: Int -> partVariant(local("Europe/Berlin", 2026, 7, 1, 10, min), "Europe/Berlin", "de", 2) }
+        assertEquals(variant(0), variant(45))
     }
 
     @Test

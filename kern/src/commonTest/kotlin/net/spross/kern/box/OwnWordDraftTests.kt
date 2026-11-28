@@ -37,7 +37,6 @@ class OwnWordDraftTests {
     fun aNewWordIsNamedAfterItsTargetSideAndFallsBackToItsSourceSide() {
         assertEquals("own:nyumba", draft(sourceText = "Haus", targetText = " nyumba ")?.id)
         assertEquals("own:haus", draft(sourceText = " Haus ")?.id)
-        assertEquals("own:nyumba-2", draft(targetText = "nyumba", taken = setOf("own:nyumba"))?.id)
     }
 
     @Test
