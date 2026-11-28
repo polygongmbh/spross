@@ -104,7 +104,8 @@ A session ends with at most one simulator or emulator running, the one the owner
   independent of implementation details and tweakable constants
 - Extract pure logic so it's testable without the framework
 - When one code change needs multiple test changes, assess the sensibility of the tests and keep the fewest that hold the rule;
-  a presentation choice (an order, a wording, a layout) stays untested
+  a design decision (an order, a wording, a layout, which picture shows when) is a choice, not a truth:
+  it stays untested, and its absence is no coverage gap
 
 ## Tools
 
