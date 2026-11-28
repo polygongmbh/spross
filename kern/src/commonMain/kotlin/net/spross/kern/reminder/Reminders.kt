@@ -12,15 +12,43 @@ import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
+import net.spross.kern.box.DayPart
+import net.spross.kern.box.StreakHealth
+import net.spross.kern.box.answerDays
+import net.spross.kern.box.chromePart
 import net.spross.kern.box.localDate
+import net.spross.kern.box.mergeAnswerDays
+import net.spross.kern.box.streakHealth
 import net.spross.kern.box.zoneOf
+import net.spross.kern.session.HeadlineKind
 import net.spross.kern.store.StoredBoxes
 
 /** When the learner asked to be reminded; [Off] until they turn it on. */
 enum class ReminderMode { Off, Usual, Fixed }
 
-/** One reminder to post: when, and how many words of the box it was planned from stand due by then. */
-data class ReminderFire(val atEpochMillis: Long, val dueCount: Int)
+/**
+ * What a reminder's title says, with how many phrasings it offers.
+ * [Streak] takes the home card's streak lines ([HeadlineKind.StreakReminder]); [LastCall] has lines of its own.
+ */
+enum class ReminderTone(val variants: Int) {
+    /** Time for the words; no run is exposed, or the day has barely started. */
+    Practice(1),
+
+    /** Nothing today yet, and a miss would only spend the run's bridge. */
+    Streak(HeadlineKind.StreakReminder.variants),
+
+    /** Yesterday was the bridge: a day without practice ends the run. */
+    LastCall(3),
+}
+
+/** One reminder to post: when, how many words of the box it was planned from stand due by then, and what its title says. */
+data class ReminderFire(
+    val atEpochMillis: Long,
+    val dueCount: Int,
+    val tone: ReminderTone = ReminderTone.Practice,
+    /** Which of [ReminderTone.variants] phrasings it takes. */
+    val variant: Int = 0,
+)
 
 /** The reminders to post now, replacing every one posted before; [paused] once ignoring them has stopped them. */
 data class ReminderPlan(val fires: List<ReminderFire>, val paused: Boolean)
@@ -38,6 +66,8 @@ data class ReminderPlan(val fires: List<ReminderFire>, val paused: Boolean)
  * - A reminder is dropped once the learner has answered since the one before it that day, or since midnight.
  * - Days without an answer since the last practice day (or since reminders were turned on) thin them out:
  *   from [THIN_AFTER_DAYS] on they come every other day, and from [STOP_AFTER_DAYS] on they stop until the learner answers again.
+ * - A reminder past the morning on a day that has not yet renewed the streak speaks for the streak ([ReminderTone]),
+ *   read off the run across every language, as the home card's headline does; its phrasing turns with the day.
  *
  * The platform calls [plan] whenever the box is saved and posts [ReminderPlan.fires] in place of what it posted before,
  * so a reminder already answered never goes out.
@@ -66,10 +96,28 @@ object Reminders {
         val schedules = boxes.boxes.filterKeys { it != state.joinStamp.target }.values.map { it.scheduling } + state.scheduling
         val answers = schedules.flatMap { byCard -> byCard.values.flatMap { s -> s.log.map { it.date } } }
         val (times, paused) = fireTimes(mode, setMinutes, enabledAtEpochMillis, answers, nowEpochMillis, tzId)
+        val runDays = mergeAnswerDays(
+            listOf(boxes.answerDaysExcept(state.joinStamp.target, tzId), answerDays(state.scheduling, tzId, state.drillDays)),
+        )
         return ReminderPlan(
-            fires = times.map { ReminderFire(it.toEpochMilliseconds(), BoxEngine.dueCount(state, it.toEpochMilliseconds())) },
+            fires = times.map {
+                val at = it.toEpochMilliseconds()
+                val tone = tone(runDays, at, tzId)
+                val variant = (localDate(at, tzId).toEpochDays() % tone.variants).toInt()
+                ReminderFire(at, BoxEngine.dueCount(state, at), tone, variant)
+            },
             paused = paused,
         )
+    }
+
+    /** The plan holds until the next save, so a later day's tone assumes no practice in between. */
+    internal fun tone(runDays: Map<String, Int>, atEpochMillis: Long, tzId: String): ReminderTone {
+        if (chromePart(atEpochMillis, tzId) == DayPart.Morning) return ReminderTone.Practice
+        return when (streakHealth(runDays, atEpochMillis, tzId)) {
+            StreakHealth.Bridgeable -> ReminderTone.Streak
+            StreakHealth.Ending -> ReminderTone.LastCall
+            StreakHealth.Earned, StreakHealth.NoRun -> ReminderTone.Practice
+        }
     }
 
     internal fun fireTimes(

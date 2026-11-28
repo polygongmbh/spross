@@ -5289,6 +5289,57 @@
         }
       }
     },
+    "reminder.title.lastCall.0" : {
+      "comment" : "Title of a practice reminder on the day a miss would end the streak",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Chance für deine Serie!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last chance for your streak!"
+          }
+        }
+      }
+    },
+    "reminder.title.lastCall.1" : {
+      "comment" : "Title of a practice reminder on the day a miss would end the streak",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Flamme flackert!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your flame is flickering!"
+          }
+        }
+      }
+    },
+    "reminder.title.lastCall.2" : {
+      "comment" : "Title of a practice reminder on the day a miss would end the streak",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Runde hält das Feuer am Leben!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One round keeps the fire alive!"
+          }
+        }
+      }
+    },
     "report.action" : {
       "comment" : "The menu entry a word grows, and the way back out of a report already filed.",
       "localizations" : {

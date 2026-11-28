@@ -14,6 +14,7 @@ import net.spross.app.R
 import net.spross.app.SprossActivity
 import net.spross.app.countLine
 import net.spross.kern.reminder.ReminderFire
+import net.spross.kern.reminder.ReminderTone
 
 /**
  * Kern's reminder plan as alarms: each one posts a notification when it goes off.
@@ -23,6 +24,8 @@ object ReminderAlarms {
 
     private const val ACTION_FIRE = "net.spross.app.reminder.FIRE"
     private const val EXTRA_DUE = "due"
+    private const val EXTRA_TONE = "tone"
+    private const val EXTRA_VARIANT = "variant"
     private const val CHANNEL_ID = "reminders"
     private const val NOTIFICATION_ID = 2
     private const val WINDOW_MILLIS = 10 * 60 * 1000L
@@ -30,17 +33,20 @@ object ReminderAlarms {
     /** Arms [fires] in place of every reminder armed before. */
     fun arm(context: Context, store: ReminderStore, fires: List<ReminderFire>) {
         val alarms = context.getSystemService(AlarmManager::class.java)
-        store.armed.indices.drop(fires.size).forEach { alarms.cancel(pending(context, it, 0)) }
+        store.armed.indices.drop(fires.size).forEach { alarms.cancel(pending(context, it, null)) }
         fires.forEachIndexed { index, fire ->
-            alarms.setWindow(AlarmManager.RTC_WAKEUP, fire.atEpochMillis, WINDOW_MILLIS, pending(context, index, fire.dueCount))
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, fire.atEpochMillis, WINDOW_MILLIS, pending(context, index, fire))
         }
         store.armed = fires
     }
 
-    private fun pending(context: Context, index: Int, due: Int): PendingIntent = PendingIntent.getBroadcast(
+    private fun pending(context: Context, index: Int, fire: ReminderFire?): PendingIntent = PendingIntent.getBroadcast(
         context,
         index,
-        Intent(context, ReminderReceiver::class.java).setAction(ACTION_FIRE).putExtra(EXTRA_DUE, due),
+        Intent(context, ReminderReceiver::class.java).setAction(ACTION_FIRE)
+            .putExtra(EXTRA_DUE, fire?.dueCount ?: 0)
+            .putExtra(EXTRA_TONE, fire?.tone?.name)
+            .putExtra(EXTRA_VARIANT, fire?.variant ?: 0),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
@@ -48,14 +54,25 @@ object ReminderAlarms {
         val prefs = context.getSharedPreferences(ProfileStore.PREFS_NAME, Context.MODE_PRIVATE)
         val store = ReminderStore(prefs)
         when (intent.action) {
-            ACTION_FIRE -> post(context, ProfileStore(prefs).source, intent.getIntExtra(EXTRA_DUE, 0))
+            ACTION_FIRE -> post(
+                context,
+                ProfileStore(prefs).source,
+                ReminderFire(
+                    atEpochMillis = System.currentTimeMillis(),
+                    dueCount = intent.getIntExtra(EXTRA_DUE, 0),
+                    tone = intent.getStringExtra(EXTRA_TONE)
+                        ?.let { runCatching { ReminderTone.valueOf(it) }.getOrNull() } ?: ReminderTone.Practice,
+                    variant = intent.getIntExtra(EXTRA_VARIANT, 0),
+                ),
+            )
             // why: a reboot clears every alarm, and the box is not read until the app opens.
             Intent.ACTION_BOOT_COMPLETED ->
                 arm(context, store, store.armed.filter { it.atEpochMillis > System.currentTimeMillis() })
         }
     }
 
-    private fun post(context: Context, source: String?, due: Int) {
+    private fun post(context: Context, source: String?, fire: ReminderFire) {
+        val due = fire.dueCount
         val chrome = Chrome.forSource(source ?: "en")
         val manager = context.getSystemService(NotificationManager::class.java)
         // why: re-declared on every post, so a switched known language renames the channel in the system settings.
@@ -71,13 +88,23 @@ object ReminderAlarms {
         val body = if (due > 0) chrome.countLine(chrome.reminderBodyDueOne, chrome.reminderBodyDue, due) else chrome.reminderBodyFresh
         val notification = Notification.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_sprout)
-            .setContentTitle(chrome.reminderTitle)
+            .setContentTitle(title(chrome, fire))
             .setContentText(body)
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
         if (manager.areNotificationsEnabled()) manager.notify(NOTIFICATION_ID, notification)
     }
+}
+
+/** A reminder's title in kern's tone and variant. */
+internal fun title(chrome: Chrome, fire: ReminderFire): String {
+    val lines = when (fire.tone) {
+        ReminderTone.Practice -> return chrome.reminderTitle
+        ReminderTone.Streak -> chrome.headlineStreak
+        ReminderTone.LastCall -> chrome.reminderTitleLastCall
+    }
+    return lines[fire.variant % lines.size]
 }
 
 /** Where an armed reminder goes off, and where a reboot arms them again. */

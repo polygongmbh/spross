@@ -93,6 +93,7 @@ FAMILIES = {
     'headlineReviews': Series('home.offer.headline.reviews'),
     'headlineStreak': Series('home.offer.headline.streakReminder'),
     'headlineWarmUp': Series('home.offer.headline.warmUp'),
+    'reminderTitleLastCall': Series('reminder.title.lastCall'),
 
     'numberSections': {section: 'numbers.section.%s' % section for section in
                        ('base', 'tens', 'irregulars', 'compounds',

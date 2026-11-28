@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- Afternoon reminders cheer your streak on, and nudge a little harder when it is your last chance to save it.
+
 ## 9.3.4 — 2026-11-24
 
 - Hundreds of words sound better, and a word whose recording was poor is read by your phone's own voice instead.

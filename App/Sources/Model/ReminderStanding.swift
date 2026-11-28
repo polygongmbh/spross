@@ -64,7 +64,7 @@ final class ReminderStanding {
         center.removePendingNotificationRequests(withIdentifiers: (0..<Self.maxPending).map(Self.identifier))
         for (index, fire) in plan.fires.enumerated() {
             let content = UNMutableNotificationContent()
-            content.title = ChromeStrings.string("reminder.title", locale: locale)
+            content.title = ChromeStrings.string(titleKey(fire), locale: locale)
             content.body = fire.dueCount > 0
                 ? String(format: ChromeStrings.string("reminder.body.due %lld", locale: locale),
                          locale: locale, Int(fire.dueCount))
@@ -78,6 +78,15 @@ final class ReminderStanding {
         }
         let paused = plan.paused
         Task { @MainActor in shared.paused = paused }
+    }
+
+    /// The streak tones borrow the home card's streak lines, the last call has its own.
+    private nonisolated static func titleKey(_ fire: ReminderFire) -> String {
+        switch fire.tone {
+        case .streak: return "home.offer.headline.streakReminder.\(fire.variant)"
+        case .lastCall: return "reminder.title.lastCall.\(fire.variant)"
+        default: return "reminder.title"
+        }
     }
 
     private nonisolated static var storedMode: ReminderMode {

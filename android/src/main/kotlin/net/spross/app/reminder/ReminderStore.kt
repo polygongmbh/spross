@@ -2,6 +2,7 @@ package net.spross.app.reminder
 
 import android.content.SharedPreferences
 import net.spross.kern.reminder.ReminderFire
+import net.spross.kern.reminder.ReminderTone
 import net.spross.kern.reminder.ReminderMode
 
 /**
@@ -32,11 +33,16 @@ class ReminderStore(private val prefs: SharedPreferences) {
 
     var armed: List<ReminderFire>
         get() = prefs.getString(KEY_ARMED, null).orEmpty().split(';').mapNotNull { entry ->
-            val (at, due) = entry.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
-            ReminderFire(at.toLongOrNull() ?: return@mapNotNull null, due.toIntOrNull() ?: 0)
+            val parts = entry.split(':').takeIf { it.size >= 2 } ?: return@mapNotNull null
+            ReminderFire(
+                atEpochMillis = parts[0].toLongOrNull() ?: return@mapNotNull null,
+                dueCount = parts[1].toIntOrNull() ?: 0,
+                tone = parts.getOrNull(2)?.let { runCatching { ReminderTone.valueOf(it) }.getOrNull() } ?: ReminderTone.Practice,
+                variant = parts.getOrNull(3)?.toIntOrNull() ?: 0,
+            )
         }
         set(value) {
-            prefs.edit().putString(KEY_ARMED, value.joinToString(";") { "${it.atEpochMillis}:${it.dueCount}" }).apply()
+            prefs.edit().putString(KEY_ARMED, value.joinToString(";") { "${it.atEpochMillis}:${it.dueCount}:${it.tone.name}:${it.variant}" }).apply()
         }
 
     private companion object {

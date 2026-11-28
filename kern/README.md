@@ -311,6 +311,8 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --
   at the learner's set times or the times they habitually start practicing, several a day where they practice several times;
   a reminder already answered is dropped, and ignored ones thin out and then stop.
+  Past the morning, a reminder on a day the streak still owes speaks for the streak in the home card's lines,
+  and on the day after the bridge it is the last call to save it.
   The platform reposts `Reminders.plan` on every save.
 - **Leniency is safe only to the extent the catalog can disprove it.**
   The typo budget forgives a slip,

@@ -116,6 +116,11 @@ internal object ChromeEn : Chrome {
     override val reminderBodyDue = "%d words are ready for review."
     override val reminderBodyDueOne = "%d word is ready for review."
     override val reminderBodyFresh = "A few minutes with your words?"
+    override val reminderTitleLastCall = listOf(
+        "Last chance for your streak!",
+        "Your flame is flickering!",
+        "One round keeps the fire alive!",
+    )
     override val creditsTitle = "Legal & Licenses"
     override val creditsRecordings = "%d recordings"
     override val creditsRecordingsOne = "%d recording"
