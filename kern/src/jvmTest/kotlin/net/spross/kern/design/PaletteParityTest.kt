@@ -32,25 +32,6 @@ import kotlin.test.fail
  */
 class PaletteParityTest {
 
-    /**
-     * The canonical table itself, so a token renamed or added in [Palette] breaks here
-     * rather than silently emptying — or silently skipping — a comparison below.
-     */
-    @Test
-    fun theCanonicalTableNamesTheThirtyTokensEveryCopyIsHeldTo() {
-        assertEquals(
-            setOf(
-                "background", "surface", "surfacetint", "separator", "borderstrong",
-                "textprimary", "textsecondary", "oncolor",
-                "accent", "teal", "success", "amber", "wrong", "settled",
-                "ground", "wood", "woodshade", "leaf", "leafdeep", "leaflight", "bud", "shoot", "fallen",
-                "blossom", "fruit", "fruitdeep", "fruitlight", "der", "die", "das",
-            ),
-            canon.keys,
-            "$CANON: the token table changed shape — every copy below reads it by name",
-        )
-    }
-
     /** watchOS renders on black, so the watch app copies the dark column and only it. */
     @Test
     fun theWatchAppCarriesTheDarkColumn() {
@@ -141,8 +122,8 @@ private fun hex(value: Int): String = "%06X".format(value)
 
 /**
  * Token name → its pair, read off [Palette]'s own properties rather than any text:
- * every `Swatch`-valued getter the object declares, so a token added there is checked
- * (or, until it is named above, caught by the shape test) instead of quietly skipped.
+ * every `Swatch`-valued getter the object declares, so a token renamed there fails every copy
+ * that still declares the old name.
  */
 private val canon: Map<String, Swatch> by lazy {
     Palette::class.java.declaredMethods

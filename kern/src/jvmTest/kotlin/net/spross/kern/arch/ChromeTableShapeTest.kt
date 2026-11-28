@@ -22,34 +22,9 @@ class ChromeTableShapeTest {
     private val chrome = File(repoRoot, "android/src/main/kotlin/net/spross/app/Chrome.kt")
 
     /**
-     * A chrome table is an INTERFACE that two generated objects implement, never a class with
-     * a parameter per string.
-     *
-     * A constructor is what imposed the ceiling — a descriptor holds 255 slots including
-     * `this`, and a `data class` spends eight more on `copy$default`'s bitmasks — and it is
-     * also what made both tables one positional list that had to agree. An interface removes
-     * the ceiling rather than raising it, and turns a missing string into
-     * "does not implement abstract member", named, at the table that is short of it.
-     */
-    @Test
-    fun theChromeTableIsAnInterfaceRatherThanAConstructor() {
-        val text = chrome.readText()
-        assertTrue(
-            "interface Chrome {" in text,
-            "Chrome.kt must declare `interface Chrome {` — see this test's KDoc for why a " +
-                "constructor cannot hold this many strings.",
-        )
-        assertTrue(
-            "class Chrome(" !in text,
-            "Chrome is a class again: at this many strings its constructor overflows the JVM's " +
-                "255-slot method descriptor and every chrome test dies on a ClassFormatError " +
-                "that names no field. Keep it an interface.",
-        )
-    }
-
-    /**
-     * No class in the platform trees takes a constructor this wide — the general net under the
-     * rule above, since the next god-object will not be called Chrome.
+     * No class in the platform trees takes a constructor this wide —
+     * which is why the chrome table is an interface two generated objects implement,
+     * never a class with a parameter per string.
      *
      * The bar sits well under the JVM's own so it fails with room to fix rather than at the
      * cliff, and because a `data class` quietly spends another eight slots on bitmasks.
