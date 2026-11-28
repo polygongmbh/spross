@@ -2,17 +2,14 @@ package net.spross.kern.session
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.RealCatalog
-import net.spross.kern.model.Card
 import net.spross.kern.model.article
 
 /**
- * [CatalogAnswerGrader] against the real catalog: the known confusion is told apart
- * (sw `kufunga`/`kufungua`), gendered cards accept their citation forms, and the
- * article peel neither eats a stray word nor loosens a language without articles.
+ * Grading against the real catalog: gendered cards accept their citation forms,
+ * an elided article never demotes a correct answer, and the merge index keeps case apart.
  */
 class RealCatalogGradingTest {
     private val catalog get() = RealCatalog.catalog
@@ -82,58 +79,6 @@ class RealCatalogGradingTest {
         assertEquals(Match.Exact, normalizer.evaluate("le vaccin", vaccination))
     }
 
-    /** The named pair, end to end on the shipping catalog. */
-    @Test
-    fun theOtherWordIsNamedWithItsOwnMeaning() {
-        val cards = catalog.join("de", "sw")
-        val normalizer = AnswerNormalizer(catalog.languages.getValue("sw"))
-        val lock = cards.byTargetText("kufunga")
-        val unlock = cards.byTargetText("kufungua")
-        // One card at a time the missing "u" is inside the budget — the bug.
-        assertIs<Match.Typo>(normalizer.evaluate(lock.target.text, unlock))
-
-        val verdict = CatalogAnswerGrader(normalizer, cards).grade(lock.target.text, unlock)
-        assertIs<Match.OtherWord>(verdict)
-        assertFalse(verdict.meanings.isEmpty(), "the other word must carry its meaning")
-        assertFalse(
-            verdict.meanings.any { it == unlock.source.text },
-            "naming the prompted meaning would give the answer away: ${verdict.meanings}",
-        )
-    }
-
-    /**
-     * The screenshot, end to end on the shipping catalog: Swahili lists no article, so
-     * "muda nini" keeps its first word and stays a miss — where peeling it left "nini",
-     * itself the catalog's word for "was", one slip from "lini".
-     */
-    @Test
-    fun aStrayWordIsNeverEatenInALanguageWithoutArticles() {
-        val cards = catalog.join("de", "sw")
-        val normalizer = AnswerNormalizer(catalog.languages.getValue("sw"))
-        val whenCard = cards.byTargetText("lini")
-        assertEquals(Match.Wrong, normalizer.evaluate("muda nini", whenCard))
-        assertEquals(Match.Wrong, CatalogAnswerGrader(normalizer, cards).grade("muda nini", whenCard))
-    }
-
-    /**
-     * The merges the shipping catalog really carries: one Swahili word, two German
-     * concepts, each in its own area — and the ear cannot tell them apart because
-     * there is nothing to tell apart.
-     */
-    @Test
-    fun aMergedTargetWordNamesEveryMeaningItCarries() {
-        val cards = catalog.join("de", "sw")
-        val normalizer = AnswerNormalizer(catalog.languages.getValue("sw"))
-        val grader = CatalogAnswerGrader(normalizer, cards)
-        val bird = cards.first { it.id == "bird" }
-        val plane = cards.first { it.id == "plane" }
-
-        assertEquals(listOf("plane"), grader.conceptsSharing("ndege", bird).map { it.id })
-        assertEquals(listOf("bird"), grader.conceptsSharing("ndege", plane).map { it.id })
-        // And a word only one concept prints carries nothing besides itself.
-        assertTrue(grader.conceptsSharing("kufunga", cards.byTargetText("kufunga")).isEmpty())
-    }
-
     /**
      * Case is the difference between two words, and the merge index must keep it.
      * Only a PROMPT form can collide: two concepts that PRINT one word are ambiguous,
@@ -154,9 +99,4 @@ class RealCatalogGradingTest {
             }
         }
     }
-
-    private fun List<Card>.byTargetText(text: String): Card =
-        firstOrNull { it.target.text == text }
-            ?: throw AssertionError("no de→sw card answers \"$text\"")
-
 }

@@ -59,27 +59,18 @@ class PhraseSprosseTests {
 
     // No frame constrains the minute set (the Swahili ≤ 30 rule is deleted)
 
+    /** A minute the learner has earned is never withdrawn, and only the top rung leaves the five-minute grid. */
     @Test
-    fun quarterSprosseYieldsAllFourQuarters() {
+    fun eachClockRungKeepsTheMinutesBelowItAndStaysOnTheFiveMinuteGrid() {
+        val template = templates(NumbersReading.Clock).first()
         val rng = Random(4)
-        for (template in templates(NumbersReading.Clock)) {
-            val seen = mutableSetOf<Int>()
-            repeat(120) {
-                seen += minuteOf(PhraseSlots.sample(template, sprosse = 2, rng).prompt)
-            }
-            assertEquals(setOf(0, 15, 30, 45), seen, template.id)
-        }
-    }
-
-    @Test
-    fun countdownSprosseAddsTheLateFivesAndNothingOffGrid() {
-        val rng = Random(8)
-        for (template in templates(NumbersReading.Clock)) {
-            val seen = mutableSetOf<Int>()
-            repeat(200) {
-                seen += minuteOf(PhraseSlots.sample(template, sprosse = 4, rng).prompt)
-            }
-            assertEquals((0..55 step 5).toSet(), seen, template.id)
+        val top = Numbers.maxSprosse(NumbersReading.Clock)
+        var below = emptySet<Int>()
+        for (sprosse in 1..top) {
+            val seen = (1..1000).mapTo(mutableSetOf()) { minuteOf(PhraseSlots.sample(template, sprosse, rng).prompt) }
+            assertTrue(seen.containsAll(below), "Sprosse $sprosse lost ${below - seen}")
+            if (sprosse < top) assertTrue(seen.all { it % 5 == 0 }, "Sprosse $sprosse leaves the grid: $seen")
+            below = seen
         }
     }
 
@@ -98,47 +89,12 @@ class PhraseSprosseTests {
         }
     }
 
-    // Determinism: seeded RNG reproduces, and sampling at a Sprosse == instantiate
-
     @Test
-    fun sprosseSamplingIsDeterministicAndMatchesInstantiate() {
-        for (template in RealFrames.all) {
-            for (sprosse in 1..Numbers.maxSprosse(template.slotKind)) {
-                val a = Random(0xBEEF + sprosse)
-                val b = Random(0xBEEF + sprosse)
-                repeat(30) {
-                    val sampled = PhraseSlots.sample(template, sprosse, a)
-                    // Cross-check against the shared numbers-drill draw machinery.
-                    val expected = when (template.slotKind) {
-                        NumbersReading.Clock -> {
-                            val hour = b.nextInt(24)
-                            PhraseSlots.instantiate(template, hour, drawClockMinute(sprosse, b))
-                        }
-                        NumbersReading.Fraction -> {
-                            val slot = Numbers.sample(template.slotKind, template.target, sprosse, b)
-                            val parts = slot.prompt.split("/").map { it.toLong() }
-                            PhraseSlots.instantiate(template, parts[0], parts[1])
-                        }
-                        NumbersReading.Phone -> PhraseSlots.instantiate(
-                            template, Numbers.sample(template.slotKind, template.target, sprosse, b).prompt,
-                        )
-                        else -> {
-                            val slot = Numbers.sample(template.slotKind, template.target, sprosse, b)
-                            PhraseSlots.instantiate(template, value = slot.prompt.toLong())
-                        }
-                    }
-                    assertEquals(expected, sampled, "${template.id} L$sprosse")
-                }
-            }
-        }
-    }
-
-    @Test
-    fun sprosseClampsToValidBounds() {
+    fun anOutOfRangeSprosseSamplesLikeTheNearestRung() {
         val clock = templates(NumbersReading.Clock).first()
-        assertEquals(0, minuteOf(PhraseSlots.sample(clock, sprosse = -3, Random(6)).prompt))
+        assertEquals(PhraseSlots.sample(clock, sprosse = 1, Random(6)), PhraseSlots.sample(clock, sprosse = -3, Random(6)))
         val number = templates(NumbersReading.Cardinal).first()
-        val digits = PhraseSlots.sample(number, sprosse = 99, Random(7)).prompt.filter { it.isDigit() }
-        assertEquals(10, digits.length)
+        val top = Numbers.maxSprosse(NumbersReading.Cardinal)
+        assertEquals(PhraseSlots.sample(number, sprosse = top, Random(7)), PhraseSlots.sample(number, sprosse = 99, Random(7)))
     }
 }

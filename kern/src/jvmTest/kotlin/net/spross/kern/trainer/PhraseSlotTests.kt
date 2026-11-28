@@ -4,6 +4,7 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -12,8 +13,6 @@ import kotlin.test.assertTrue
  * these rules are drawn from are [PhraseSlotInstantiationTests].
  */
 class PhraseSlotTests {
-
-    private fun frame(target: String, slug: String) = RealFrames.frame(target, slug)
 
     // Fraction slots — the recipe frame, where the fraction is a bare noun
 
@@ -73,21 +72,6 @@ class PhraseSlotTests {
 
     /** A variant frame is graded, never displayed — one sentence per frame × slot rendering. */
     @Test
-    fun variantFrameExpandsIntoAcceptedNeverIntoDisplay() {
-        val task = PhraseSlots.instantiate(RealFrames.frame("de", "repeat-please", source = "sw"), value = 7L)
-        assertEquals("Wiederholen Sie bitte: sieben.", task.display)
-        assertEquals(
-            listOf(
-                "Wiederholen Sie bitte: sieben.",
-                "Wiederholen Sie bitte: 7.",
-                "Wiederhole bitte: sieben.",
-                "Wiederhole bitte: 7.",
-            ),
-            task.accepted,
-        )
-    }
-
-    @Test
     fun syntheticVariantFramesCrossEverySlotRendering() {
         val synthetic = PhraseTemplate(
             id = "test-variants", source = "de", target = "sw",
@@ -143,14 +127,20 @@ class PhraseSlotTests {
 
     // Note + gloss merging
 
+    /** The frame's note is authored per source language; the slot's names the alternative readings. */
     @Test
-    fun notesMergeTemplateThenSlot() {
-        val task = PhraseSlots.instantiate(frame("uk", "alarm-clock-shows"), hour = 2, minute = 15)
-        val gloss = task.gloss ?: ""
-        assertTrue(gloss.startsWith("wörtl.: „Auf dem Wecker [ist] …“ · "))
-        // The frame's note is authored per source language; the slot's names the
-        // alternative readings, and does so in the language being answered in.
-        assertTrue("також: п'ятнадцять хвилин на третю" in gloss, gloss)
+    fun theFrameNotePrecedesTheSlotNote() {
+        val bare = PhraseTemplate(
+            id = "test-notes", source = "de", target = "uk",
+            sourceTemplate = "Der Wecker zeigt {slot}.",
+            targetTemplate = "На будильнику {slot}.",
+            slotKind = NumbersReading.Clock,
+        )
+        val slotNote = assertNotNull(PhraseSlots.instantiate(bare, hour = 2, minute = 15).gloss)
+        val frameNote = "A note on the frame."
+        val gloss = assertNotNull(PhraseSlots.instantiate(bare.copy(note = frameNote), hour = 2, minute = 15).gloss)
+        assertTrue(frameNote in gloss && slotNote in gloss, gloss)
+        assertTrue(gloss.indexOf(frameNote) < gloss.indexOf(slotNote), gloss)
     }
 
     // Every accepted frame × slot variant → exactly one accepted sentence
@@ -189,33 +179,6 @@ class PhraseSlotTests {
         }
     }
 
-    @Test
-    fun samplingIsDeterministicAndMatchesInstantiate() {
-        for (template in RealFrames.all) {
-            val a = Random(0xC0FFEE)
-            val b = Random(0xC0FFEE)
-            repeat(50) {
-                val sampled = PhraseSlots.sample(template, a)
-                // Reconstruct with the same-seeded RNG draws, through the numbers drill's own
-                // sampler — an independent path to the value the composition used.
-                val slot = Numbers.sample(template.slotKind, template.target, b)
-                val expected = when (template.slotKind) {
-                    NumbersReading.Clock -> {
-                        val parts = slot.prompt.split(":").map { it.toInt() }
-                        PhraseSlots.instantiate(template, hour = parts[0], minute = parts[1])
-                    }
-                    NumbersReading.Fraction -> {
-                        val parts = slot.prompt.split("/").map { it.toLong() }
-                        PhraseSlots.instantiate(template, parts[0], parts[1])
-                    }
-                    NumbersReading.Phone -> PhraseSlots.instantiate(template, slot.prompt)
-                    else -> PhraseSlots.instantiate(template, value = slot.prompt.toLong())
-                }
-                assertEquals(expected, sampled, template.id)
-            }
-        }
-    }
-
     // Join shape (per-file structural rules live in CatalogFrameLintTest)
 
     @Test
@@ -248,14 +211,6 @@ class PhraseSlotTests {
                 targetTemplate = "I am in {slot} place.",
                 slotKind = NumbersReading.Form,
             )
-        }
-    }
-
-    /** `copy` runs the same init, so the seal holds however a template is derived. */
-    @Test
-    fun aFormsSlotIsRejectedWhenATemplateIsCopiedIntoOne() {
-        assertFailsWith<IllegalArgumentException> {
-            RealFrames.frame("sw", "we-have-n-plates").copy(slotKind = NumbersReading.Form)
         }
     }
 

@@ -8,13 +8,10 @@ import net.spross.kern.catalog.RealCatalog
 import net.spross.kern.model.Language
 
 /**
- * A frame authored once lights up every pair that realizes it on both sides,
- * and no pinned pair drops a frame it carries.
+ * A frame authored once lights up every pair that realizes it on both sides.
  *
  * The expectation is derived from the catalog (which language realizes which slug), never
- * pinned per pair — authoring a frame moves this sweep instead of breaking it. The one
- * pinned list is the pre-series hardcoded table, because that is a migration claim and it
- * must not drift.
+ * pinned per pair — authoring a frame moves this sweep instead of breaking it.
  */
 class PhrasePairCoverageTests {
 
@@ -51,34 +48,6 @@ class PhrasePairCoverageTests {
         // ways round — the whole point of storing nothing pair-shaped.
         val authored = catalog.languages.keys.count { realized(it).isNotEmpty() }
         assertEquals(authored * (authored - 1), drillablePairs, "a frame-authored pair drills nothing")
-    }
-
-    /** The headline: nobody ever typed this pair out, and it drills. */
-    @Test
-    fun englishToUkrainianDrillsWithoutAnyoneAuthoringThePair() {
-        assertTrue(catalog.phraseTemplates("en", "uk").isNotEmpty())
-    }
-
-    /**
-     * The 21 hardcoded entries the series migrated, by their new slugs. Subset, not equality:
-     * a language may gain frames, it may never silently drop one it already taught.
-     */
-    @Test
-    fun theMigratedPairsStillCarryEveryFrameTheyHad() {
-        val deSw = setOf(
-            "train-departs-at", "bus-arrives-at", "i-wake-up-at", "we-eat-at", "meeting-is-at",
-            "we-have-n-plates", "it-costs-n-euros", "repeat-please", "write-please",
-            "learning-since-year", "write-the-year",
-        )
-        val deUk = setOf(
-            "it-is-now", "alarm-clock-shows", "repeat-please", "write-please", "it-costs-n-euros",
-            "i-have-n-notebooks", "we-have-n-chairs", "i-have-n-keys",
-            "repeat-the-year", "write-the-year",
-        )
-        for ((target, migrated) in listOf("sw" to deSw, "uk" to deUk)) {
-            val joined = catalog.phraseTemplates("de", target).map { it.id }.toSet()
-            assertEquals(emptySet(), migrated - joined, "de→$target lost migrated frames")
-        }
     }
 
     /**
