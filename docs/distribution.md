@@ -5,7 +5,8 @@ Neighbors: cutting a release and the changelog `release.md`; the install steps a
 One GitHub Actions run, `.github/workflows/release.yml`, builds every route from the tag.
 Android is in no store:
 the APK is attached to the GitHub release, and Obtainium installs and updates it.
-iPhone reaches the App Store and TestFlight from one App Store Connect upload.
+iPhone reaches the App Store and TestFlight from one App Store Connect upload,
+with the recordings beside it as one asset pack per language.
 
 ## Secrets
 
@@ -144,6 +145,29 @@ The upload needs an app record to exist in App Store Connect, and it is the step
 A failed upload fails the iPhone job but not the release —
 the GitHub release is the delivery that must not depend on Apple being up, so the APK publishes anyway.
 `CFBundleVersion` is the workflow's run number, which never repeats, because App Store Connect rejects a build number it has already seen for a version.
+
+## iPhone — recording packs
+
+The App Store build carries no recordings:
+a Release build drops `catalog/audio/` from the product (`project.yml`), which keeps the download under the cellular limit.
+Each language's `catalog/audio/<lang>/` is an Apple-hosted Background Assets pack, `audio-<lang>`,
+which the app downloads for the learner's pair (`RecordingPacks.swift`) through its downloader extension, `SprossDownloader`.
+Debug builds bundle every recording and fetch nothing.
+
+`scripts/audio-packs.py upload`, the tag's step before the archive, packages and uploads each language whose manifest changed.
+The tag `audio-pack/<lang>/<manifest hash>` marks an uploaded manifest, so an unchanged pack is never uploaded again.
+Apple serves a pack version independently of the build:
+internal TestFlight testers get the newest processed version at once,
+while external testers and the App Store get a version only after review.
+The first versions go to review in the same submission as an app version;
+a later version is added to the next submission in the App Store Connect UI, or submitted on its own.
+A pack only ever answers for the paths it holds, and every surface speaks with the live voice while one is missing,
+so an app version that is ahead of its packs plays what it can.
+
+Each language's pack can be built locally with `scripts/audio-packs.py build`.
+The packs cannot reach a simulator, a Debug build or a `devicectl` install, because Apple hosts them for App Store and TestFlight installs only.
+`SprossDownloader` signs like every other target:
+its bundle id, `net.spross.app.downloader`, is registered with the App Groups capability on `group.net.spross.data`.
 
 ## iPhone — App Store
 

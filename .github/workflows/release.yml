@@ -137,6 +137,15 @@ jobs:
           ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
         run: python3 scripts/asc-profiles.py app-store --export-options "$RUNNER_TEMP/app-store.plist" >> "$GITHUB_ENV"
 
+      # why: the build carries no recordings, so a language whose pack changed is uploaded
+      # before the build that may need it; an unchanged one is never uploaded again.
+      - name: Recording packs
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
+        run: python3 scripts/audio-packs.py upload --apple-id 6810577722
+
       - name: Archive
         id: archive
         run: |
@@ -149,6 +158,7 @@ jobs:
             SPROSS_PROFILE_SprossWidgets="$SPROSS_PROFILE_SprossWidgets" \
             SPROSS_PROFILE_SprossWatch="$SPROSS_PROFILE_SprossWatch" \
             SPROSS_PROFILE_SprossWatchWidgets="$SPROSS_PROFILE_SprossWatchWidgets" \
+            SPROSS_PROFILE_SprossDownloader="$SPROSS_PROFILE_SprossDownloader" \
             MARKETING_VERSION="$SPROSS_VERSION" \
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             -quiet archive

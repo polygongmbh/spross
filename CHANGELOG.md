@@ -4,6 +4,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- On iPhone, Spross is a far smaller download, and only the recordings of the languages you learn follow it.
 - Afternoon reminders cheer your streak on, and nudge a little harder when it is your last chance to save it.
 
 ## 9.3.4 — 2026-11-24

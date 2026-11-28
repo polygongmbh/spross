@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""The recordings as Apple-hosted asset packs, one per language: see --help."""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+USAGE = """\
+The App Store build carries no recordings; each language's `catalog/audio/<lang>/`
+travels as its own Background Assets pack, `audio-<lang>`, downloaded on demand (`RecordingPacks.swift`).
+A pack keeps the catalog-relative paths, so `audio/de/words/hund.mp3` resolves unchanged.
+
+    scripts/audio-packs.py build [lang...] [--out DIR]   # one .aar per language (default: all, into build/audio-packs)
+    scripts/audio-packs.py pending                       # languages whose manifest has no upload tag on origin
+    scripts/audio-packs.py upload --apple-id ID          # build, upload and tag every pending language
+
+A pack's content is its manifest: every recording's sha256 is in it.
+An uploaded manifest is marked by the tag `audio-pack/<lang>/<first 12 hex of its sha256>`,
+so a release uploads exactly the packs whose recordings changed.
+`upload` reads ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (the .p8) from the environment.
+An uploaded version still goes to App Review with the next app version (docs/distribution.md § Recording packs).
+"""
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CATALOG = os.path.join(ROOT, 'catalog')
+AUDIO = os.path.join(CATALOG, 'audio')
+
+
+def languages():
+    return sorted(lang for lang in os.listdir(AUDIO)
+                  if os.path.isfile(os.path.join(AUDIO, lang, 'manifest.json')))
+
+
+def tag(lang):
+    with open(os.path.join(AUDIO, lang, 'manifest.json'), 'rb') as f:
+        return 'audio-pack/%s/%s' % (lang, hashlib.sha256(f.read()).hexdigest()[:12])
+
+
+def build(lang, out):
+    """Packages `catalog/audio/<lang>/` into OUT/audio-<lang>.aar; returns its path."""
+    manifest = {
+        'assetPackID': 'audio-%s' % lang,
+        'downloadPolicy': {'onDemand': {}},
+        'fileSelectors': [{'directory': 'audio/%s' % lang}],
+        'platforms': ['iOS'],
+    }
+    os.makedirs(out, exist_ok=True)
+    archive = os.path.join(out, 'audio-%s.aar' % lang)
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+        json.dump(manifest, f)
+    try:
+        # why: ba-package resolves the selectors against its working directory, which makes
+        # the in-pack paths catalog-relative.
+        subprocess.run(['xcrun', 'ba-package', 'package', f.name, '--output-path', archive, '--quiet'],
+                       cwd=CATALOG, check=True)
+    finally:
+        os.unlink(f.name)
+    return archive
+
+
+def pending():
+    remote = subprocess.run(['git', 'ls-remote', '--tags', 'origin', 'audio-pack/*'],
+                            cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    uploaded = {line.split('refs/tags/', 1)[1] for line in remote.splitlines() if 'refs/tags/' in line}
+    return [lang for lang in languages() if tag(lang) not in uploaded]
+
+
+def upload(apple_id, out):
+    env = {key: os.environ.get(key) for key in ('ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY_PATH')}
+    missing = [key for key, value in env.items() if not value]
+    if missing:
+        sys.exit('unset: %s (see --help)' % ', '.join(missing))
+    langs = pending()
+    if not langs:
+        print('every recording pack is uploaded')
+    for lang in langs:
+        archive = build(lang, out)
+        print('uploading %s (%.1f MB)' % (os.path.basename(archive), os.path.getsize(archive) / 1e6), flush=True)
+        subprocess.run(['xcrun', 'altool', '--upload-asset-pack', archive, '--apple-id', apple_id,
+                        '--api-key', env['ASC_KEY_ID'], '--api-issuer', env['ASC_ISSUER_ID'],
+                        '--p8-file-path', env['ASC_KEY_PATH'], '--wait'], check=True)
+        name = tag(lang)
+        subprocess.run(['git', 'tag', name], cwd=ROOT, check=True)
+        subprocess.run(['git', 'push', '--quiet', 'origin', 'refs/tags/' + name], cwd=ROOT, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=USAGE, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest='command', required=True)
+    b = sub.add_parser('build')
+    b.add_argument('langs', nargs='*')
+    b.add_argument('--out', default=os.path.join(ROOT, 'build', 'audio-packs'))
+    sub.add_parser('pending')
+    u = sub.add_parser('upload')
+    u.add_argument('--apple-id', required=True)
+    u.add_argument('--out', default=os.path.join(ROOT, 'build', 'audio-packs'))
+    args = parser.parse_args()
+
+    if args.command == 'build':
+        unknown = set(args.langs) - set(languages())
+        if unknown:
+            parser.error('no recordings for %s (see --help)' % ', '.join(sorted(unknown)))
+        for lang in args.langs or languages():
+            print(build(lang, args.out))
+    elif args.command == 'pending':
+        print('\n'.join(pending()))
+    else:
+        upload(args.apple_id, args.out)
+
+
+if __name__ == '__main__':
+    main()

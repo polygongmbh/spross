@@ -30,11 +30,12 @@
 <p class="lang-switch"><a href="privacy.de.html" hreflang="de" lang="de">Diese Seite auf Deutsch</a></p>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 31 October 2026</p>
+<p class="updated">Last updated: 28 November 2026</p>
 
 <div class="card">
   <p><strong>The short version.</strong>
-    The Spross app contains no networking code at all.
+    The Spross app talks to no server of ours;
+    on iPhone, the recordings of the languages you pick download from Apple's App Store, as the app itself does.
     Nothing you learn, type or answer leaves your phone —
     there is no account, no analytics, no crash reporting, no advertising and no tracking SDK.</p>
   <p>This website is almost as quiet.
@@ -66,8 +67,10 @@
 <h2>2. The app: everything stays on your phone</h2>
 
 <p>Spross is an offline app.
-  It has no server behind it, and the code that would talk to one does not exist:
-  the iOS and watchOS sources contain no network API of any kind,
+  It has no server behind it, and the code that would talk to one does not exist.
+  The one download is on iPhone: iOS fetches the recordings of the languages you learn from Apple's App Store,
+  the same servers the app itself comes from, and the app names nothing in that request but the language.
+  The watchOS app contains no network API of any kind,
   and the Android app does not even declare the <code>INTERNET</code> permission,
   which means the operating system itself blocks it from opening a connection.</p>
 

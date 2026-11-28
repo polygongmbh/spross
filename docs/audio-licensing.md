@@ -10,6 +10,9 @@ lives in `data/reference/audio/README.md` (external workspace).
 Every bundled recording is a Wikimedia Commons transcode under CC BY-SA, CC BY, CC0
 or a public-domain dedication --
 no NC and no ND clause ships, in audio or anywhere else.
+The iPhone's App Store build downloads each language's recordings with its manifest as one Apple-hosted pack
+(`distribution.md` § iPhone — recording packs),
+so its credits screen names exactly the recordings on the device.
 
 How many files each pack holds, which licenses they carry and who spoke them
 are in the manifests;

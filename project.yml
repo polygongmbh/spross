@@ -79,6 +79,15 @@ targets:
       - name: Build SprossKern
         script: exec sh "$SRCROOT/scripts/build-kern.sh"
         basedOnDependencyAnalysis: false
+    # why: a Release build reaches the App Store, which serves each language's recordings
+    # as its own Background Assets pack (scripts/audio-packs.py); bundled, they push the
+    # download past the cellular limit. Debug keeps them, so simulators and UI tests need no network.
+    postBuildScripts:
+      - name: Leave the recordings to their packs
+        script: |
+          [ "$CONFIGURATION" = Release ] || exit 0
+          rm -rf "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/catalog/audio"
+        basedOnDependencyAnalysis: false
     entitlements:
       path: App/Spross.entitlements
       properties:
@@ -128,7 +137,7 @@ targets:
         # why: files the app under Education on the App Store and in the
         # device's App Library / Screen Time grouping.
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        # why: no network request and no cryptography anywhere in the app, so the
+        # why: no cryptography anywhere in the app (the recording packs download through the system), so the
         # export-compliance answer is settled — declared here, or App Store Connect
         # asks it by hand on every upload.
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
