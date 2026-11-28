@@ -3,13 +3,12 @@ package net.spross.kern.session
 import kotlin.math.max
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
-import net.spross.kern.box.DayPart
 import net.spross.kern.box.Growth
 import net.spross.kern.box.answerDays
 import net.spross.kern.box.answersOn
-import net.spross.kern.box.chromePart
 import net.spross.kern.box.mergeAnswerDays
 import net.spross.kern.box.streakHealth
+import net.spross.kern.box.streakSpeaksUp
 import net.spross.kern.model.fnv1a64
 
 /**
@@ -97,10 +96,9 @@ data class SessionOffer(
     /**
      * Which line names this round right now, and which of its phrasings it takes.
      *
-     * A run today has not renewed takes the card over from late morning on: the round's own
-     * words say the same thing every day, and on the day the streak is actually exposed that is
-     * the one thing they fail to say. Mornings stay quiet — a day that has barely started is
-     * owed nothing yet — and a run that is safe or absent never nags at all.
+     * A run today has not renewed takes the card over once the morning is past ([streakSpeaksUp]):
+     * the round's own words say the same thing every day, and on the day the streak is actually
+     * exposed that is the one thing they fail to say. A run that is safe or absent never nags at all.
      */
     fun headline(nowEpochMillis: Long, tzId: String): SessionHeadline {
         val kind = headlineKind(nowEpochMillis, tzId)
@@ -108,7 +106,7 @@ data class SessionOffer(
     }
 
     private fun headlineKind(nowEpochMillis: Long, tzId: String): HeadlineKind {
-        if (streakExposed && chromePart(nowEpochMillis, tzId) != DayPart.Morning) {
+        if (streakExposed && streakSpeaksUp(nowEpochMillis, tzId)) {
             return HeadlineKind.StreakReminder
         }
         return when (kind) {

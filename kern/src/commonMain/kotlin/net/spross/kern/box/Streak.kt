@@ -73,6 +73,12 @@ fun streakHealth(
     }
 }
 
+/**
+ * Whether the day is far enough along for an exposed run to speak up — on the home card's headline and in reminders alike.
+ * A day that has barely started owes the run nothing yet, so the morning stays quiet.
+ */
+fun streakSpeaksUp(nowEpochMillis: Long, tzId: String): Boolean = chromePart(nowEpochMillis, tzId) != DayPart.Morning
+
 /** One day of the activity window: what the box recorded, and how the streak rule reads it. */
 data class ActivityDay(
     /** ISO `yyyy-MM-dd` local day key — the same key [answerDays] counts under. */

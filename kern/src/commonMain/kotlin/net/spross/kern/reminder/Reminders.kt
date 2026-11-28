@@ -12,13 +12,12 @@ import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
-import net.spross.kern.box.DayPart
 import net.spross.kern.box.StreakHealth
 import net.spross.kern.box.answerDays
-import net.spross.kern.box.chromePart
 import net.spross.kern.box.localDate
 import net.spross.kern.box.mergeAnswerDays
 import net.spross.kern.box.streakHealth
+import net.spross.kern.box.streakSpeaksUp
 import net.spross.kern.box.zoneOf
 import net.spross.kern.session.HeadlineKind
 import net.spross.kern.store.StoredBoxes
@@ -112,7 +111,7 @@ object Reminders {
 
     /** The plan holds until the next save, so a later day's tone assumes no practice in between. */
     internal fun tone(runDays: Map<String, Int>, atEpochMillis: Long, tzId: String): ReminderTone {
-        if (chromePart(atEpochMillis, tzId) == DayPart.Morning) return ReminderTone.Practice
+        if (!streakSpeaksUp(atEpochMillis, tzId)) return ReminderTone.Practice
         return when (streakHealth(runDays, atEpochMillis, tzId)) {
             StreakHealth.Bridgeable -> ReminderTone.Streak
             StreakHealth.Ending -> ReminderTone.LastCall
