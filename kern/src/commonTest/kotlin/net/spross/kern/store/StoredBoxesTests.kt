@@ -11,7 +11,7 @@ class StoredBoxesTests {
 
     private val uk = StoreFixture.state()
     private val sw = Box.state(listOf(Box.word(1)))
-        .let { Box.inject(it, Box.sched("w01", dueMillis = Box.day1, lastReviewMillis = Box.day1, logCount = 3)) }
+        .let { Box.inject(it, Box.sched("w01", dueMillis = Box.day1, lastReviewMillis = Box.day1, logCount = 2)) }
         .let { it.copy(joinStamp = JoinStamp("de", "sw", "fixture")) }
 
     @Test
@@ -45,7 +45,7 @@ class StoredBoxesTests {
     @Test
     fun theOtherLanguagesDaysLeaveThisOneOut() {
         val both = StoredBoxes.EMPTY.with(uk).with(sw)
-        assertEquals(mapOf("2026-07-01" to 3), both.answerDaysExcept("uk", Box.TZ))
+        assertEquals(mapOf("2026-07-01" to 2), both.answerDaysExcept("uk", Box.TZ))
         assertEquals(mapOf("2026-07-01" to 3), both.answerDaysExcept("sw", Box.TZ))
     }
 }

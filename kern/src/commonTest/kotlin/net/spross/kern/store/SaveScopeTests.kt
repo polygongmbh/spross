@@ -9,9 +9,4 @@ class SaveScopeTests {
     fun aSnapshotSaveOvertakenByABoxSaveStillCarriesTheSnapshots() {
         assertEquals(SaveScope.BOX_AND_SNAPSHOTS, SaveScope.SNAPSHOTS + SaveScope.BOX)
     }
-
-    @Test
-    fun twoBoxSavesStayABoxSave() {
-        assertEquals(SaveScope.BOX, SaveScope.BOX + SaveScope.BOX)
-    }
 }

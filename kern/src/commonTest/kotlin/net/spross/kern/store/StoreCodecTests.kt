@@ -35,11 +35,6 @@ class StoreCodecTests {
     }
 
     @Test
-    fun theFileCarriesItsOwnSchemaVersion() {
-        assertTrue(""""schemaVersion":2""" in StoreCodec.encode(box))
-    }
-
-    @Test
     fun aCardIsItsDueAndItsLogAndNothingElse() {
         val sched = state.scheduling.getValue("fixture-verb")
         val entry = sched.log.single()

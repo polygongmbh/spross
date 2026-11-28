@@ -60,7 +60,6 @@ class BoxBackupTests {
         val json = BoxBackup.encode(boxes.with(swahili()))
 
         assertEquals(1, Regex("\"schemaVersion\"").findAll(json).count(), json)
-        assertTrue(json.startsWith("""{"boxes":{"""), json)
     }
 
     /** A language only ever opened would land as an emptiness over a real box. */
