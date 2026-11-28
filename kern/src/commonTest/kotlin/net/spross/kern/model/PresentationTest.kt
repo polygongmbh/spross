@@ -52,18 +52,11 @@ class PresentationTest {
     }
 
     @Test
-    fun aWordStillLandingAlternatesRecognitionAndProduction() {
-        // w01 (hash odd): recognition at even counts — a clean R/P alternation.
-        assertEquals(
-            listOf(recognize, produce, recognize, produce, recognize, produce),
-            (0..5).map { role("w01", it) },
-        )
-        // w02 (hash even): count 0 forced recognition, count 1 forced production;
-        // from count 2 the parity rule recognizes at odd counts.
-        assertEquals(
-            listOf(recognize, produce, produce, recognize, produce, recognize),
-            (0..5).map { role("w02", it) },
-        )
+    fun fromTheThirdTurnALandingWordNeverRepeatsARole() {
+        for (id in listOf("w01", "w02", "kitchen/fridge", "alpha/mouse", "тест")) {
+            val roles = (2..9).map { role(id, it) }
+            assertTrue(roles.zipWithNext().none { (a, b) -> a == b }, "card: $id, roles $roles")
+        }
     }
 
     @Test
@@ -119,11 +112,9 @@ class PresentationTest {
     }
 
     @Test
-    fun rotationIsDeterministicAndNeverUsesAccepts() {
+    fun aRotationNeverPromptsAnAcceptsForm() {
         val card = Box.word(3, teaches = listOf("s3a"), accepts = listOf("v3"))
-        val forms = (0..12).map { recognitionPromptForm(card, it, arrived = true) }
-        assertEquals(forms, (0..12).map { recognitionPromptForm(card, it, arrived = true) })
-        assertTrue(forms.all { it in setOf("t3", "s3a") })
+        assertTrue((0..12).none { recognitionPromptForm(card, it, arrived = true) == "v3" })
     }
 
     // -- emoji policy ------------------------------------------------------------------

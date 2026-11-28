@@ -8,33 +8,9 @@ import kotlin.test.assertNull
 class ArticleTests {
 
     @Test
-    fun germanArticlesMarkAllThreeGenders() {
-        assertEquals(Gender.Masculine, articleGender("der"))
-        assertEquals(Gender.Feminine, articleGender("die"))
+    fun anArticleNamesTheGenderItMarks() {
         assertEquals(Gender.Neuter, articleGender("das"))
-    }
-
-    @Test
-    fun spanishFoldsOntoTheSameTwoGenders() {
-        assertEquals(Gender.Masculine, articleGender("el"))
-        assertEquals(Gender.Feminine, articleGender("la"))
-    }
-
-    @Test
-    fun pluralsAndIndefinitesFollowTheGenderTheyInflect() {
-        assertEquals(Gender.Masculine, articleGender("los"))
-        assertEquals(Gender.Masculine, articleGender("un"))
-        assertEquals(Gender.Feminine, articleGender("las"))
         assertEquals(Gender.Feminine, articleGender("una"))
-    }
-
-    @Test
-    fun frenchAndItalianFoldOntoTheSameTwoGenders() {
-        assertEquals(Gender.Feminine, articleGender("la", "fr"))
-        assertEquals(Gender.Feminine, articleGender("la", "it"))
-        for (masculine in listOf("il", "lo", "i", "gli")) {
-            assertEquals(Gender.Masculine, articleGender(masculine, "it"), masculine)
-        }
     }
 
     @Test

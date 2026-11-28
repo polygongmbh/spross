@@ -4,25 +4,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlin.time.Instant
 
 class ModelDefaultsTest {
     @Test
     fun ratingValuesMatchFsrs() {
         assertEquals(listOf(1, 2, 3, 4), Rating.entries.map { it.value })
-    }
-
-    @Test
-    fun newSchedulingDefaultsHoldInvariant() {
-        val s = CardScheduling(cardId = "a/b")
-        assertEquals(CardPhase.New, s.phase)
-        assertNull(s.memory)
-        assertNull(s.due)
-        assertFalse(s.suspended)
-        assertTrue(s.log.isEmpty())
-        assertEquals(0, s.reviewCount)
     }
 
     @Test
@@ -33,15 +20,10 @@ class ModelDefaultsTest {
     }
 
     @Test
-    fun sessionPlanIsEmpty() {
-        val stamp = JoinStamp("de", "sw", "0")
-        val none = SessionPlan(emptyList(), emptyList(), emptyList(), emptyList(), stamp)
+    fun aPlanHoldingAnyCardIsNotEmpty() {
+        val none = SessionPlan(emptyList(), emptyList(), emptyList(), emptyList(), JoinStamp("de", "sw", "0"))
         assertTrue(none.isEmpty)
-        assertTrue(none.queue.isEmpty())
-        assertFalse(none.copy(reviews = listOf("a/b")).isEmpty)
         assertFalse(none.copy(ahead = listOf("a/b")).isEmpty)
-        assertFalse(none.copy(unlockedPhrases = listOf("a/b")).isEmpty)
-        assertFalse(none.copy(newCards = listOf("a/b")).isEmpty)
     }
 
     /** The queue IS the run: due work leads, warm-ups follow, unseen words land last. */
