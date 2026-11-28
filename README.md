@@ -4,7 +4,7 @@ What Spross is, how to build and run it, and where each part is documented; the 
 A curated vocabulary app that supports getting to actually speaking a language:
 pick the language you know (source) and the one you learn (target)
 from the in-repo catalog (eight languages, declared in `catalog/languages.json`).
-Native iOS (SwiftUI, iOS 17+) + watchOS companion, fully offline,
+Native iOS (SwiftUI, iOS 26+) + watchOS companion, fully offline,
 plus an Android app (Jetpack Compose) on the same engine.
 
 ## What sets it apart

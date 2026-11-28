@@ -6,7 +6,7 @@ options:
   # user's KNOWN language (de, or en until sw/uk UIs are authored).
   developmentLanguage: de
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "26.0"
     watchOS: "10.0"
 # why: settings shared by ALL targets live here — per-target copies drift, and the
 # project is GENERATED, so a setting left to the IDE is discarded by the next
