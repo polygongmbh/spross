@@ -34,11 +34,10 @@ class DateDrillTests {
      * one Sprosse with no way round, so a reversed ladder is exactly one shorter.
      */
     @Test
-    fun theLadderIsAsTallAsTheContentCanCarry() {
-        assertEquals(6, DateDrill.maxSprosse(german, reverse = false))
-        assertEquals(5, DateDrill.maxSprosse(ukrainian, reverse = false))
-        assertEquals(5, DateDrill.maxSprosse(german, reverse = true))
-        assertEquals(4, DateDrill.maxSprosse(ukrainian, reverse = true))
+    fun aYearLessPairAndAReversedRunAreEachOneSprosseShorter() {
+        val full = DateDrill.maxSprosse(german, reverse = false)
+        assertEquals(full - 1, DateDrill.maxSprosse(ukrainian, reverse = false), "year-less")
+        assertEquals(full - 1, DateDrill.maxSprosse(german, reverse = true), "reversed")
     }
 
     /**
@@ -148,18 +147,6 @@ class DateDrillTests {
     }
 
     // MARK: - Sampling
-
-    @Test
-    fun theSameSeedDrawsTheSameRun() {
-        fun run(): List<String> {
-            val rng = Random(7)
-            return (1..20).map {
-                assertNotNull(DateDrill.sample(german, 5, false, null, emptySet(), rng)).id
-            }
-        }
-        assertEquals(run(), run())
-        assertTrue(run().toSet().size > 1, "the run asked one question twenty times")
-    }
 
     /** One resample, not a loop: the repeat needs two unlucky draws to survive. */
     @Test

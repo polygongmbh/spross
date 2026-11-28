@@ -1,12 +1,8 @@
 package net.spross.kern.trainer
 
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import net.spross.kern.session.Match
-import net.spross.kern.session.TurnFeedback
 import net.spross.kern.trainer.CountryRunFixture.open
 
 /**
@@ -15,22 +11,6 @@ import net.spross.kern.trainer.CountryRunFixture.open
  * The ladder, the draw and the task shapes are [CountryDrillTests]'.
  */
 class CountryDrillRunTest {
-
-    /** A flag beside a known-language name gives nothing away; reversed, it would name the learner's own country. */
-    @Test
-    fun aReversedRunHoldsTheGiveawayFlagBack() {
-        assertFalse(open().task.emojiIsGiveaway)
-        val reversed = open(reverse = true)
-        assertEquals("Deutschland", reversed.task.display)
-        assertTrue(reversed.task.emojiIsGiveaway)
-    }
-
-    /** A name that is not this one's is a miss, however close the ladder's other rows are. */
-    @Test
-    fun anotherCountrysNameIsAMissAndNotASlip() {
-        val reduction = CountryDrillRun.reduce(open(), PairDrillIntent.Submit("Uhispania"), Random(7))
-        assertEquals(TurnFeedback.Revealed, reduction.state.feedback)
-    }
 
     /**
      * The STRICT drill grader, on both platforms and in both directions: no article

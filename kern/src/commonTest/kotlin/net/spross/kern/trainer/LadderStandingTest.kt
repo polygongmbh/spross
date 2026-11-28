@@ -3,7 +3,6 @@ package net.spross.kern.trainer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import net.spross.kern.session.AlmostReason
@@ -88,11 +87,9 @@ class LadderStandingTest {
     }
 
     @Test
-    fun theSummaryIsNothingUntouchedAndARecordOnlyWhereOneIsKeptAndBeaten() {
-        assertNull(LadderStanding.summary(Run(), standingRecord = 0, Drill.Letters))
-        val answered = Run(core = DrillRunCore().book(correct = true, clean = true, solves = null))
-        assertFalse(LadderStanding.summary(answered, standingRecord = null, Drill.Letters)!!.newRecord)
-        assertFalse(LadderStanding.summary(answered, standingRecord = 1, Drill.Letters)!!.newRecord)
-        assertTrue(LadderStanding.summary(answered, standingRecord = 0, Drill.Letters)!!.newRecord)
+    fun aRunsBestStreakIsANewRecordOnlyWhenItBeatsTheOneFiled() {
+        val fiveInARow = Run(core = (1..5).fold(DrillRunCore()) { core, _ -> core.book(correct = true, clean = true, solves = null) })
+        assertTrue(LadderStanding.summary(fiveInARow, standingRecord = 2, Drill.Letters)!!.newRecord)
+        assertFalse(LadderStanding.summary(fiveInARow, standingRecord = 9, Drill.Letters)!!.newRecord)
     }
 }

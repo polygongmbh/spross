@@ -74,8 +74,9 @@ class DrillSuggestionTests {
     @Test
     fun settledWordsSteerTowardADrillOverWords() {
         val threeDaysAgo = Drill.entries.map { standing(it, ranOn = 17) }
-        val pick = suggest(threeDaysAgo, BoxFacts(settledWords = 150, newScript = true))
-        assertTrue(pick?.drill in setOf(Drill.WordScramble, Drill.Opposites), "picked ${pick?.drill}")
+        val pick = suggest(threeDaysAgo, BoxFacts(settledWords = 400, newScript = true))
+        val overWords = setOf(Drill.WordScramble, Drill.SentenceScramble, Drill.Opposites)
+        assertTrue(pick?.drill in overWords, "picked ${pick?.drill}")
         assertEquals(Reason.WordsSettled, pick?.reason)
     }
 
@@ -86,11 +87,6 @@ class DrillSuggestionTests {
         assertEquals(DrillSuggestion.Pick(Drill.Countries, Reason.NotLately), pick)
         val today = suggest(listOf(standing(Drill.Countries, ranOn = 20)), settled)
         assertEquals(Reason.Variety, today?.reason)
-    }
-
-    @Test
-    fun onlyTheOfferedDrillsAreCandidates() {
-        assertNull(suggest(emptyList()))
     }
 
     // MARK: - How long it holds

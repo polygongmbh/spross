@@ -130,13 +130,13 @@ class PairDrillRunTest {
 
     // MARK: - The ramp
 
-    /** Three clean wins a Sprosse, and the question moves on with the booking; Fast spends one. */
+    /** A Sprosse's clean wins carry the run, and the question moves on with each booking; Fast spends one. */
     @Test
     fun cleanWinsCarryTheRunAndFastSpendsOne() {
         var run = open(sprosse = 5)
         repeat(PairDrill.WINS_TO_ADVANCE) { run = run.answered(run.task.display) }
         assertEquals(6, run.sprosse)
-        assertEquals(3, run.index)
+        assertEquals(PairDrill.WINS_TO_ADVANCE, run.index)
         assertTrue(run.owesAnswer, "the next question is up, not the last one's verdict")
 
         val fast = open(fast = true, sprosse = 5)

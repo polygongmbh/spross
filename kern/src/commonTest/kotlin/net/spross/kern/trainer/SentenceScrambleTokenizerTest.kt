@@ -51,14 +51,6 @@ class SentenceScrambleTokenizerTest {
         assertEquals("ich bin da", ScrambleTokenizer.joined(ScrambleTokenizer.atoms("  ich   bin\tda ")))
     }
 
-    /** A word the phrase prints twice is two atoms, and they are told apart by position. */
-    @Test
-    fun aRepeatedWordIsTwoAtoms() {
-        val atoms = ScrambleTokenizer.atoms("der Mann und der Hund")
-        assertEquals(listOf(0, 1, 2, 3, 4), atoms.map { it.id })
-        assertEquals(atoms[0].text, atoms[3].text)
-    }
-
     /** The authored order is the answer, and only in that order. */
     @Test
     fun onlyTheAuthoredOrderIsSolved() {

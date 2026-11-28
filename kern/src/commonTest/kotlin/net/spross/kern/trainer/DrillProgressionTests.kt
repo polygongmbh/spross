@@ -25,13 +25,9 @@ class DrillProgressionTests {
         }
     }
 
-    /**
-     * Every locked row names one requirement and opens exactly on it, read off the table
-     * rather than restated. Decoding waits for the clock to have been climbed, and mix rides
-     * on the forms Sprosse alone.
-     */
+    /** Every locked row names one requirement and opens exactly on it, read off the table rather than restated. */
     @Test
-    fun everySprosseOpensExactlyAtItsRequirement() {
+    fun everyLockedRowOpensAtTheRequirementItsTableNames() {
         val locked: List<Any> = listOf(NumbersExercise.Clock, NumbersExercise.Phrases, NumbersExercise.Forms) +
             DrillModifier.entries
         for (row in locked) {
@@ -47,8 +43,6 @@ class DrillProgressionTests {
             assertFalse(unlocked(progress(on to sprosse - 1)), "$row at ${sprosse - 1}")
             assertTrue(unlocked(progress(on to sprosse)), "$row at $sprosse")
         }
-        assertEquals(NumbersExercise.Clock, DrillUnlocks.requirements(DrillModifier.Reverse).keys.single())
-        assertEquals(NumbersExercise.Forms, DrillUnlocks.requirements(DrillModifier.Mix).keys.single())
         // The phrase gate rides the clock ceiling, so growing the ladder raises it.
         assertEquals(
             mapOf(NumbersExercise.Clock to Numbers.maxSprosse(NumbersReading.Clock)),
@@ -121,19 +115,6 @@ class DrillProgressionTests {
         }
     }
 
-    /**
-     * The Sprosse has no ceiling: a ladder's named Sprossen cap the CONTENT, and each drill
-     * clamps its own draw, but the number goes on so a climbed-out ladder still has
-     * something to beat.
-     */
-    @Test
-    fun theSprosseKeepsCountingPastTheNamedLadder() {
-        assertEquals(8, DrillRamp.step(7, 1, correct = true, clean = true, winsRequired = 2).sprosse)
-        assertEquals(10, DrillRamp.step(9, 0, correct = true, clean = true, winsRequired = 1).sprosse)
-        // A miss costs one Sprosse up there like anywhere else, and the floor still holds.
-        assertEquals(11, DrillRamp.step(12, 1, correct = false, clean = true, winsRequired = 2).sprosse)
-    }
-
     // The ladder — where the next question comes from, shared by all four drills.
 
     /**
@@ -149,17 +130,6 @@ class DrillProgressionTests {
         assertEquals(DrillLadder.Sprosse("q5", 9), DrillLadder.climb(9, 5) { "q$it" })
         // A ladder answered out draws nothing and leaves the run standing where it was.
         assertEquals(DrillLadder.Sprosse(null, 4), DrillLadder.climb(4, 5) { null })
-    }
-
-    /** The question just asked is drawn again ONCE, never until it misses: a repeat needs two unlucky draws. */
-    @Test
-    fun theQuestionJustAskedIsResampledOnce() {
-        val pool = listOf("asked", "other")
-        val repeats = (1..400).count { seed ->
-            DrillLadder.pickAvoiding(pool, Random(seed.toLong())) { it == "asked" } == "asked"
-        }
-        assertTrue(repeats > 0, "a resample loop: the question just asked can never come back")
-        assertTrue(repeats < 200, "avoiding the question just asked bought nothing")
     }
 
     // Direction

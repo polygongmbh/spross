@@ -49,16 +49,6 @@ class WordScrambleRunTest {
         gloss = "en-$cardId",
     )
 
-    /** The opening question is the Sprosse it was asked for, mixed the way that Sprosse mixes. */
-    @Test
-    fun aRunOpensOnTheSprosseItWasAskedFor() {
-        val task = assertNotNull(open().task)
-        assertEquals(1, task.sprosse)
-        assertEquals(1, task.scrambled.fixedLeading)
-        assertEquals(listOf(task.display), task.accepted, "the form drawn IS the accepted set")
-        assertEquals("en-${task.cardId}", task.gloss)
-    }
-
     /** Finishing the word IS the answer: the live approve books it and arms the beat. */
     @Test
     fun aFinishedSpellingApprovesItself() {

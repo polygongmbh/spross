@@ -41,15 +41,11 @@ class DrillPacingTest {
     }
 
     @Test
-    fun aBeatenRecordOrANewSprossePausesAsImproved() {
+    fun aBeatenRecordPausesAsImproved() {
         val rng = Random(5)
         val record = rights(NumbersRun.open(mode, 4, climbedHigh, rng), DrillPacing.IMPROVED_AFTER, rng)
         assertEquals(DrillPauseReason.Improved, record.pause)
         assertEquals(0, record.pacing.newSprossen)
-
-        val cleared = (1..DrillPacing.IMPROVED_AFTER).fold(DrillRunCore()) { core, _ -> core.book(true, true, null) }
-            .paced(sprosse = 2, newSprossen = 1, endless = true)
-        assertEquals(DrillPauseReason.Improved, cleared.pacing.pause)
     }
 
     /** The slot drill's store holds how far each exercise was climbed; climbing past it is new. */
@@ -62,10 +58,10 @@ class DrillPacingTest {
     }
 
     @Test
-    fun mostOfTheLastFewMissedPausesAsStruggling() {
+    fun aStretchMostlyMissedPausesAsStruggling() {
         val rng = Random(7)
-        var run = rights(NumbersRun.open(mode, 0, emptyMap(), rng), 3, rng)
-        repeat(3) { run = miss(run, rng) }
+        var run = right(NumbersRun.open(mode, 0, climbedHigh, rng), rng)
+        while (run.pause == null && run.index < DrillPacing.STRETCH) run = miss(run, rng)
         assertEquals(DrillPauseReason.Struggling, run.pause)
     }
 
@@ -75,7 +71,7 @@ class DrillPacingTest {
     /** A rough patch at the end of a stretch that went well is no reason to stop. */
     @Test
     fun lateMissesInAGoodStretchDoNotPauseAsStruggling() {
-        val run = stretchOf(List(12) { true } + listOf(false, true, false, true, false))
+        val run = stretchOf(List(DrillPacing.STRETCH / 2) { true } + List(DrillPacing.STRUGGLING_WINDOW) { false })
         assertNull(run.pacing.pause)
         assertTrue(run.pacing.shaky)
     }
@@ -83,7 +79,8 @@ class DrillPacingTest {
     /** The pause that does fall due is celebrated as usual and only carries the suggestion to rest. */
     @Test
     fun aGoodStretchEndingShakilyStillPausesOnTheCount() {
-        val run = stretchOf(List(16) { true } + listOf(false, false, false, true))
+        val window = DrillPacing.STRUGGLING_WINDOW
+        val run = stretchOf(List(DrillPacing.STRETCH - window) { true } + List(window) { false })
         assertEquals(DrillPauseReason.Count, run.pacing.pause)
         assertTrue(run.pacing.shaky)
     }

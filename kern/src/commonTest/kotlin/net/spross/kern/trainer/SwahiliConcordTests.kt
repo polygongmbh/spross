@@ -33,8 +33,10 @@ class SwahiliConcordTests {
     fun theKiViClassPrefixesKiOnOneAndViOnEveryOtherStem() {
         assertEquals("kimoja", kiVi(1)) // ATTESTED: "kiti kimoja - one chair" (Table 18.1)
         assertEquals("viwili", kiVi(2)) // ATTESTED: "viti viwili - two chairs" (Table 18.1)
+        // 2 is the one stem that changes shape: the N-class's own *mbili* is a sibling of *viwili*, never its base.
+        assertEquals("mbili", SwahiliNumbers.cardinal(2))
         assertEquals("vitatu", kiVi(3)) // ATTESTED: "Vichwa vitatu - three heads" (p. 187)
-        assertEquals("vinne", kiVi(4))
+        assertEquals("vinne", kiVi(4)) // the geminate survives the prefix rather than collapsing to *vine
         assertEquals("vitano", kiVi(5)) // ATTESTED: "vikombe vitano vya chai"
         assertEquals("vinane", kiVi(8))
     }
@@ -48,22 +50,6 @@ class SwahiliConcordTests {
         assertEquals("manne", jiMa(4)) // ATTESTED: "mayai ... ishirini na manne"
         assertEquals("matano", jiMa(5)) // ATTESTED: "Magari matano - five cars" (p. 187)
         assertEquals("manane", jiMa(8)) // ATTESTED: "Magari tisini na manane" (p. 187)
-    }
-
-    /**
-     * The whole reason this file cannot be built on [SwahiliNumbers]: its `2` is already
-     * the N-class's own concorded output, so *mbili* is a sibling of *viwili*, not a base
-     * for it. Getting this backwards would spell every other class through a nasal mutation
-     * it never had.
-     */
-    @Test
-    fun twoIsTheOneStemThatChangesShapeSoMbiliIsNotABase() {
-        assertEquals("mbili", SwahiliNumbers.cardinal(2))
-        assertEquals("viwili", kiVi(2))
-        assertEquals("mawili", jiMa(2))
-        // ...and the geminate of 4 survives the prefix rather than collapsing to *vine.
-        assertEquals("vinne", kiVi(4))
-        assertEquals("manne", jiMa(4))
     }
 
     /** 6/7/9 are Arabic loans: no class ever touches them. */

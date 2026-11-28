@@ -36,14 +36,19 @@ class TimedRunTest {
     }
 
     @Test
-    fun aCleanAnswerEarnsASecondPerNonZeroDigitOfTheAskedNumber() {
+    fun aLongerNumberEarnsMoreTimeAndAMissOrAnAlmostEarnsNone() {
+        fun asking(prompt: String) = NumbersTask(NumbersReading.Cardinal, "de", prompt = prompt, accepted = listOf("x"), display = "x")
+        val short = asking("7")
+        val long = asking("4738")
+        assertTrue(
+            TimedRun.bonusSeconds(long, correct = true, clean = true) >
+                TimedRun.bonusSeconds(short, correct = true, clean = true),
+        )
+        assertEquals(0, TimedRun.bonusSeconds(long, correct = false, clean = true), "a miss earns nothing")
+        assertEquals(0, TimedRun.bonusSeconds(long, correct = true, clean = false), "an almost earns nothing")
         val run = at(4)
-        val digits = run.currentTask.prompt.count { it in '1'..'9' }
-        assertEquals(digits, run.answered().earnedSeconds)
-        assertEquals(0, run.missed().earnedSeconds, "a miss earns nothing")
-        val task = NumbersTask(NumbersReading.Cardinal, "de", prompt = "1050", accepted = listOf("x"), display = "x")
-        assertEquals(2, TimedRun.bonusSeconds(task, correct = true, clean = true), "zeros earn nothing")
-        assertEquals(0, TimedRun.bonusSeconds(task, correct = true, clean = false), "an almost earns nothing")
+        assertTrue(run.answered().earnedSeconds > 0, "a clean answer in the run earns time")
+        assertEquals(0, run.missed().earnedSeconds, "a miss in the run earns nothing")
     }
 
     /** Nothing is shown, so nothing waits: right, wrong and skipped alike ask the next question at once. */

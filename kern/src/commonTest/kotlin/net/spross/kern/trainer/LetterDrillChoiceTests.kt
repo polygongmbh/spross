@@ -47,19 +47,10 @@ class LetterDrillChoiceTests {
                 assertEquals(LetterDrill.CHOICE_COUNT, tiles.size, "Sprosse $sprosse, ${task.answerRef}: $tiles")
                 assertEquals(tiles.distinct(), tiles, "a tile may never repeat: $tiles")
                 assertEquals(1, tiles.count { it == task.display }, "the answer sits once: $tiles")
-            }
-        }
-    }
-
-    @Test
-    fun proseRowsAndSameGlyphSiblingsNeverReachATile() {
-        for (sprosse in 1..5) {
-            for (task in tasks(sprosse)) {
-                val answer = LetterDrillFixture.entry(task.answerRef)
-                val tiles = task.choices.orEmpty()
                 // A rule row on a 44 pt tile reads as nonsense and leaks by elimination.
                 assertFalse("b d g" in tiles, "a rule row reached a tile: $tiles")
                 // The two `ch` rows are one tile; a question can never offer its own glyph twice.
+                val answer = LetterDrillFixture.entry(task.answerRef)
                 assertEquals(
                     1,
                     tiles.count { it.equals(answer.glyph, ignoreCase = true) },
@@ -92,20 +83,30 @@ class LetterDrillChoiceTests {
     }
 
     @Test
-    fun theConfusableSprosseDrawsOneThenTwoThenThree() {
-        for (sprosse in 3..5) {
-            val wanted = sprosse - 2
-            for (task in tasks(sprosse)) {
-                val answer = LetterDrillFixture.entry(task.answerRef)
-                val near = nearGlyphs(answer, task.gapText)
-                val drawn = (task.choices.orEmpty() - task.display).count { it in near }
-                assertEquals(
-                    minOf(wanted, near.size),
-                    drawn,
-                    "Sprosse $sprosse, ${task.answerRef}: drew $drawn of $near in ${task.choices}",
+    fun aHigherConfusableSprosseNeverDrawsFewerConfusables() {
+        /** How many confusables each question drew at [sprosse], keyed by what it asked. */
+        fun confusablesDrawn(sprosse: Int): Map<Pair<String, String?>, Set<Int>> =
+            tasks(sprosse).groupBy({ it.answerRef to it.gapText }) { task ->
+                val near = nearGlyphs(LetterDrillFixture.entry(task.answerRef), task.gapText)
+                (task.choices.orEmpty() - task.display).count { it in near }
+            }.mapValues { it.value.toSet() }
+        val bySprosse = (3..5).associateWith(::confusablesDrawn)
+        for (sprosse in 3 until 5) {
+            val lower = bySprosse.getValue(sprosse)
+            val higher = bySprosse.getValue(sprosse + 1)
+            for (asked in lower.keys intersect higher.keys) {
+                assertTrue(
+                    higher.getValue(asked).min() >= lower.getValue(asked).max(),
+                    "$asked drew ${higher[asked]} confusables at Sprosse ${sprosse + 1}, ${lower[asked]} below it",
                 )
             }
         }
+        val first = bySprosse.getValue(3)
+        val top = bySprosse.getValue(5)
+        assertTrue(
+            (first.keys intersect top.keys).any { top.getValue(it).min() > first.getValue(it).max() },
+            "the top confusable Sprosse drew no more confusables than the first",
+        )
     }
 
     @Test

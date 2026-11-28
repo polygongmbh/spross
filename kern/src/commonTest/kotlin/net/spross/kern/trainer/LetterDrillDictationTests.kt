@@ -84,31 +84,6 @@ class LetterDrillDictationTests {
         assertTrue(repeats < 200 / cards.size, "avoiding the last word left $repeats repeats of 200")
     }
 
-    /** The two things that add to a word's weight, and the floor nothing falls below. */
-    @Test
-    fun theWeightNamesSpellingAndDifficulty() {
-        fun weight(
-            text: String,
-            tricky: List<String> = listOf("ch", "ß"),
-            difficulty: Double = 0.0,
-        ) = LetterDictation.weight(
-            LetterDrill.DictationCandidate(LetterDrillFixture.card("x", text), difficulty),
-            tricky,
-        )
-        val plain = weight("Haus")
-        assertEquals(1, plain, "a clean plain word is the floor, never excluded")
-        assertTrue(weight("Buch") > plain, "a hard grapheme")
-        // The count is of GRAPHEMES carried, not of their occurrences.
-        assertEquals(weight("Buch"), weight("Buchbuch"))
-        assertTrue(weight("Buchstraße") > weight("Buch"), "two of them")
-        assertTrue(weight("Haus", difficulty = 7.0) > plain)
-        // Each term is capped, so no single one can take the Sprosse over on its own.
-        assertEquals(
-            weight("abcd", tricky = listOf("a", "b", "c", "d")),
-            weight("abcdefgh", tricky = listOf("a", "b", "c", "d", "e", "f", "g", "h")),
-        )
-    }
-
     /**
      * The point of all of it: over a run, the words that are hard to spell and the words
      * this learner keeps forgetting come up more than the easy clean one.

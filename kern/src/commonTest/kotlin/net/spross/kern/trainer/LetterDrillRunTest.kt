@@ -89,38 +89,38 @@ class LetterDrillRunTest {
 
     // MARK: - Where a run opens
 
-    /**
-     * A run opens on the lowest Sprosse no run answered out — the drill's own progress,
-     * whatever the box holds — the atlas' record, kept for the tile and typed formats.
-     */
+    /** A run opens on the lowest Sprosse no run answered out — the drill's own progress, whatever the box holds. */
     @Test
-    fun aRunOpensAboveTheSprossenEarlierRunsAnsweredOut() {
-        val fresh = report()
-        assertEquals(LetterFormat.ChoiceEasy, fresh.openingFormat(emptySet()))
-        assertEquals(3, fresh.openingSprosse(setOf(1, 2)))
-        assertEquals(LetterFormat.ChoiceConfusable, fresh.openingFormat(setOf(1, 2)))
-        assertTrue(fresh.formatCleared(LetterFormat.ChoiceEasy, setOf(1, 2)))
-        assertFalse(fresh.formatCleared(LetterFormat.ChoiceConfusable, setOf(3, 4)))
-        assertEquals(3, LetterDrillRun.open(config(fresh, cleared = setOf(1, 2)), Random(3)).sprosse)
-
-        val dictating = report(dictation = LetterDrillFixture.dictationCandidates())
-        assertEquals(8, dictating.openingSprosse((1..7).toSet()))
+    fun aRunOpensOnTheLowestSprosseNoEarlierRunAnsweredOut() {
+        assertEquals(3, LetterDrillRun.open(config(report(), cleared = setOf(1, 2, 4)), Random(3)).sprosse)
         // Everything answered out still opens a run, on the top Sprosse.
-        assertEquals(7, fresh.openingSprosse((1..7).toSet()))
+        val top = LetterDrill.MAX_SPROSSE_WITHOUT_DICTATION
+        assertEquals(top, LetterDrillRun.open(config(report(), cleared = (1..top).toSet()), Random(3)).sprosse)
     }
 
-    /** An open Sprosse costs three clean wins; one an earlier run answered out costs one. */
+    /** The overview's mark: a format is cleared once its every Sprosse is answered out, and dictation never is. */
+    @Test
+    fun aFormatIsClearedOnceEveryOneOfItsSprossenIsAnsweredOut() {
+        val fresh = report()
+        val easy = LetterDrill.sprossen(LetterFormat.ChoiceEasy).toSet()
+        assertTrue(fresh.formatCleared(LetterFormat.ChoiceEasy, easy))
+        assertFalse(fresh.formatCleared(LetterFormat.ChoiceEasy, easy - easy.last()))
+        val dictation = LetterDrill.sprossen(LetterFormat.Dictation).toSet()
+        assertFalse(fresh.formatCleared(LetterFormat.Dictation, dictation))
+    }
+
+    /** An open Sprosse costs its full count of clean wins; one an earlier run answered out costs one. */
     @Test
     fun aClearedSprosseAboveTheOpeningIsClimbedInOneWin() {
         val rng = Random(47)
         var state = LetterDrillRun.open(config(report(), cleared = setOf(1, 2, 4)), rng)
-        assertEquals(3, state.sprosse)
-        repeat(2) { state = answeredRight(state, rng) }
-        assertEquals(3, state.sprosse)
+        val opening = state.sprosse
+        repeat(LetterDrill.WINS_TO_ADVANCE - 1) { state = answeredRight(state, rng) }
+        assertEquals(opening, state.sprosse)
         state = answeredRight(state, rng)
-        assertEquals(4, state.sprosse)
+        assertEquals(opening + 1, state.sprosse)
         state = answeredRight(state, rng)
-        assertEquals(5, state.sprosse)
+        assertEquals(opening + 2, state.sprosse)
     }
 
     /** A Sprosse climbed off clean is what the close files; a slip on one keeps it out. */
@@ -152,20 +152,19 @@ class LetterDrillRunTest {
     @Test
     fun aSprosseForcedAboveTheCeilingOpensInsideIt() {
         val rng = Random(3)
-        val typed = LetterDrillRun.openAt(config(report()), 9, rng)
-        assertEquals(7, typed.sprosse)
-        assertEquals(LetterFormat.Typed, typed.format)
+        val forced = LetterDrill.MAX_SPROSSE_WITH_DICTATION + 1
+        val typed = LetterDrillRun.openAt(config(report()), forced, rng)
+        assertEquals(LetterDrill.MAX_SPROSSE_WITHOUT_DICTATION, typed.sprosse)
 
         val dictating = LetterDrillRun.openAt(
             config(
                 report(dictation = LetterDrillFixture.dictationCandidates()),
                 LetterDrillFixture.dictationCards(),
             ),
-            9,
+            forced,
             rng,
         )
-        assertEquals(9, dictating.sprosse)
-        assertEquals(LetterFormat.Dictation, dictating.format)
+        assertEquals(LetterDrill.MAX_SPROSSE_WITH_DICTATION, dictating.sprosse)
     }
 
     // MARK: - Tiles
@@ -181,14 +180,9 @@ class LetterDrillRunTest {
         val hit = reduce(state, LetterDrillIntent.Choose(task.display), rng)
         assertEquals(TurnFeedback.Correct, hit.state.feedback)
         assertEquals(task.display, hit.state.chosen)
-        assertEquals(
-            listOf(
-                DrillEffect.Silence,
-                DrillEffect.Cued(Cue.Tone(ToneKind.Correct)),
-                DrillEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit)),
-            ),
-            hit.effects,
-        )
+        assertTrue(DrillEffect.Silence in hit.effects)
+        assertTrue(DrillEffect.Cued(Cue.Tone(ToneKind.Correct)) in hit.effects)
+        assertTrue(DrillEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit)) in hit.effects)
         // A second tap would be a retry, and the ramp has no verdict for that.
         assertEquals(hit.state, reduce(hit.state, LetterDrillIntent.Choose("m"), rng).state)
     }

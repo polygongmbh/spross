@@ -17,13 +17,8 @@ class DrillSolvedTest {
     fun aSprosseIsClearedOnlyOnceEveryPromptOfItIsSolved() {
         assertEquals(emptySet(), DrillSolved.cleared(setOf("a"), 4, pools::get))
         assertEquals(setOf(1), DrillSolved.cleared(setOf("a", "b"), 4, pools::get))
+        // An empty pool has answered nothing, and a drawn Sprosse has no pool to answer out.
         assertEquals(setOf(1, 2), DrillSolved.cleared(setOf("a", "b", "c"), 4, pools::get))
-    }
-
-    /** An empty pool has answered nothing, and a drawn Sprosse has no pool to answer out. */
-    @Test
-    fun anEmptyOrGeneratedSprosseIsNeverCleared() {
-        assertEquals(setOf(1, 2), DrillSolved.cleared(setOf("a", "b", "c", "z"), 4, pools::get))
     }
 
     @Test

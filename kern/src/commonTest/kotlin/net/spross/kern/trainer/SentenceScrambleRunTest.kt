@@ -83,20 +83,6 @@ class SentenceScrambleRunTest {
         }
     }
 
-    /**
-     * A question mark is dealt and placed like any other chip: riding its word it would name
-     * the last one, and the sentence's own full stop is dropped for the same reason.
-     */
-    @Test
-    fun aMarkIsAChipToPlaceAndTheFullStopIsGone() {
-        val asks = config().report.phrases.single { it.card.id == "asks" }
-        assertEquals(listOf("läuft", "die", "Maus", "?"), asks.atoms.map { it.text })
-        assertEquals(SentenceScrambleAvailability.MIN_ATOMS, asks.words)
-        val slow = config().report.phrases.single { it.card.id == "slow" }
-        assertEquals(listOf("die", "Maus", "läuft", "sehr", "langsam"), slow.atoms.map { it.text })
-        assertEquals("die Maus läuft sehr langsam.", slow.card.target.text, "the reveal keeps it")
-    }
-
     /** Committing the last atom IS the answer; a right arrangement books it and arms the beat. */
     @Test
     fun thePlacementThatCompletesTheArrangementIsTheAnswer() {

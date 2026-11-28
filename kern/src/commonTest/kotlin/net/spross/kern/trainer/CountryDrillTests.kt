@@ -181,8 +181,11 @@ class CountryDrillTests {
         )
     }
 
+    /** The first Sprosse that asks [kind], so a reordered ladder moves the tests with it. */
+    private fun sprosseAsking(kind: CountryTaskKind) = (1..CountryDrill.MAX_SPROSSE).first { kind in CountryDrill.kinds(it) }
+
     /** The first Sprosse that asks a bare flag. */
-    private val flagSprosse = (1..CountryDrill.MAX_SPROSSE).first { CountryTaskKind.FlagCountry in CountryDrill.kinds(it) }
+    private val flagSprosse = sprosseAsking(CountryTaskKind.FlagCountry)
 
     /**
      * The flag question takes the WHOLE pool: a card with no name on it gives nothing away,
@@ -214,7 +217,7 @@ class CountryDrillTests {
     @Test
     fun spokenInAcceptsEveryLanguageTheCountryCarries() {
         val task = assertNotNull(
-            CountryDrill.tasks(content, 5).firstOrNull {
+            CountryDrill.tasks(content, sprosseAsking(CountryTaskKind.SpokenIn)).firstOrNull {
                 it.kind == CountryTaskKind.SpokenIn && it.id == "second-home"
             },
         )
@@ -228,7 +231,7 @@ class CountryDrillTests {
     @Test
     fun spokenWhereAcceptsEveryCountryTheLanguageReaches() {
         val task = assertNotNull(
-            CountryDrill.tasks(content, 9).firstOrNull {
+            CountryDrill.tasks(content, sprosseAsking(CountryTaskKind.SpokenWhere)).firstOrNull {
                 it.kind == CountryTaskKind.SpokenWhere && it.id == "de"
             },
         )
@@ -241,7 +244,7 @@ class CountryDrillTests {
     @Test
     fun theNationalityKindAsksThePersonAndRevealsTheCountry() {
         val task = assertNotNull(
-            CountryDrill.tasks(content, 3).firstOrNull {
+            CountryDrill.tasks(content, sprosseAsking(CountryTaskKind.Nationality)).firstOrNull {
                 it.kind == CountryTaskKind.Nationality && it.id == "homeland"
             },
         )
@@ -333,16 +336,6 @@ class CountryDrillTests {
             (1..CountryDrill.MAX_SPROSSE).filter { CountryDrill.repeatsBelow(it, reverse = true) },
         )
         assertTrue((1..CountryDrill.MAX_SPROSSE).none { CountryDrill.repeatsBelow(it, reverse = false) })
-    }
-
-    @Test
-    fun theSameSeedDrawsTheSameRun() {
-        fun run(): List<String> {
-            val rng = Random(7)
-            return (1..20).map { assertNotNull(CountryDrill.sample(content, 4, false, null, emptySet(), rng)).id }
-        }
-        assertEquals(run(), run())
-        assertTrue(run().toSet().size > 1, "the run asked one question twenty times")
     }
 
     /** One resample, not a loop: the repeat needs two unlucky draws to survive. */

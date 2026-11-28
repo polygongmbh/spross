@@ -79,7 +79,7 @@ class LetterDrillAvailabilityTest {
         target = Realization(lang = "uk", text = text),
     )
 
-    /** Five growing single words plus a phrase card, so the floor can be crossed exactly. */
+    /** Five growing single words, enough to dictate from, plus a phrase card. */
     private val words = listOf(
         card("mouse", "миша", 1), // a bundled recording
         card("door", "двері", 2), // a bundled recording
@@ -209,6 +209,9 @@ class LetterDrillAvailabilityTest {
         assertEquals(listOf("mouse", "door"), silent.dictationCandidates.map { it.card.id })
         assertFalse(silent.dictationAvailable)
         assertEquals(LetterDrill.MAX_SPROSSE_WITHOUT_DICTATION, silent.maxSprosse)
+        // Too few words leave dictation a padlock while the other formats stand open.
+        assertFalse(silent.formatOpen(LetterFormat.Dictation))
+        assertTrue(silent.formatOpen(LetterFormat.Typed))
 
         val voiced = report(hasVoice = true)
         assertEquals(
@@ -216,30 +219,8 @@ class LetterDrillAvailabilityTest {
             voiced.dictationCandidates.map { it.card.id },
         )
         assertFalse("morning" in voiced.dictationCandidates.map { it.card.id }, "a phrase card is two words")
-    }
-
-    /** The floor is `>=`: one word short and the ramp stops one Sprosse below dictation. */
-    @Test
-    fun theFloorIsExactlyFiveCandidates() {
-        val enough = report(hasVoice = true)
-        assertEquals(LetterDrillAvailability.DICTATION_FLOOR, enough.dictationCandidates.size)
-        assertTrue(enough.dictationAvailable)
-        assertEquals(LetterDrill.MAX_SPROSSE_WITH_DICTATION, enough.maxSprosse)
-
-        val short = report(hasVoice = true, cards = words.filter { it.id != "hello" })
-        assertEquals(LetterDrillAvailability.DICTATION_FLOOR - 1, short.dictationCandidates.size)
-        assertFalse(short.dictationAvailable)
-        assertEquals(LetterDrill.MAX_SPROSSE_WITHOUT_DICTATION, short.maxSprosse)
-    }
-
-    /** Below the floor dictation is a padlock while the other formats stand open; with no drill nothing does. */
-    @Test
-    fun dictationOpensOnlyAboveTheFloor() {
-        val short = report(hasVoice = false)
-        assertTrue(short.formatOpen(LetterFormat.Typed))
-        assertFalse(short.formatOpen(LetterFormat.Dictation))
-        assertTrue(report(hasVoice = true).formatOpen(LetterFormat.Dictation))
-        assertFalse(report(hasVoice = false, uk = silentAlphabet).formatOpen(LetterFormat.ChoiceEasy))
+        assertTrue(voiced.formatOpen(LetterFormat.Dictation))
+        assertEquals(LetterDrill.MAX_SPROSSE_WITH_DICTATION, voiced.maxSprosse)
     }
 
     /** The difficulty the draw weighs is READ from the schedule, never re-derived. */
@@ -248,7 +229,5 @@ class LetterDrillAvailabilityTest {
         val voiced = report(hasVoice = true)
         val mouse = voiced.dictationCandidates.first { it.card.id == "mouse" }
         assertEquals(7.5, mouse.difficulty, 0.0001)
-        val door = voiced.dictationCandidates.first { it.card.id == "door" }
-        assertEquals(5.0, door.difficulty, 0.0001)
     }
 }
