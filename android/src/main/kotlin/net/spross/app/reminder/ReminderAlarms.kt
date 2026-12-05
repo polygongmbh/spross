@@ -40,6 +40,11 @@ object ReminderAlarms {
         store.armed = fires
     }
 
+    /** Takes the posted reminder, if any, off the shade. */
+    fun dismissPosted(context: Context) {
+        context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+    }
+
     private fun pending(context: Context, index: Int, fire: ReminderFire?): PendingIntent = PendingIntent.getBroadcast(
         context,
         index,

@@ -36,6 +36,8 @@ class ReminderStanding(private val context: Context, private val store: Reminder
     fun replan(state: BoxState, boxes: StoredBoxes, nowEpochMillis: Long, tzId: String) {
         val plan = Reminders.plan(store.mode, store.setMinutes, store.enabledAt, state, boxes, nowEpochMillis, tzId)
         ReminderAlarms.arm(context, store, plan.fires)
+        // why: a replan runs on every save and return, so a reminder still posted predates the practice or the opening and is stale.
+        ReminderAlarms.dismissPosted(context)
         Handler(Looper.getMainLooper()).post { paused = plan.paused }
     }
 }

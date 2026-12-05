@@ -125,6 +125,7 @@ What licenses a second component is a parameter attempted and found not to carry
   at their usual times (learned, `../kern/README.md` §6) or at times they set, as many a day as they choose.
   The system's permission is asked for at that switch and nowhere else;
   a reminder is a normal alert whose priority the system settings own.
+  A delivered reminder leaves the notification list when the app opens or the box is saved.
 - **Mid-round**, report and suspend are offered only once the answer is out
   (`TurnState.answerOut`).
   A report carries the typed answer along without asking about it,

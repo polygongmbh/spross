@@ -50,7 +50,7 @@ final class ReminderStanding {
         allowed = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus != .denied
     }
 
-    /// Posts kern's plan for `state` in place of every reminder posted before. Runs on the box store's actor.
+    /// Posts kern's plan for `state` in place of every reminder posted before, delivered ones included. Runs on the box store's actor.
     nonisolated static func replan(state: BoxState, boxes: StoredBoxes) {
         let defaults = UserDefaults.standard
         let plan = Reminders.shared.plan(
@@ -62,6 +62,8 @@ final class ReminderStanding {
         let locale = Locale(identifier: LanguageChoices.shared.chromeLanguage(source: state.joinStamp.source))
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: (0..<Self.maxPending).map(Self.identifier))
+        // why: a replan runs on every save and return, so a reminder still delivered predates the practice or the opening and is stale.
+        center.removeAllDeliveredNotifications()
         for (index, fire) in plan.fires.enumerated() {
             let content = UNMutableNotificationContent()
             content.title = ChromeStrings.string(titleKey(fire), locale: locale)
