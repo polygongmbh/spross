@@ -62,7 +62,7 @@ struct BoxAreaSection: View {
     }
 
     /// The shelf's own control as kern names it (`ShelfControl`): queue, take the batch
-    /// back out, or a mark — jade once settled, green otherwise.
+    /// back out, or a mark — the settled seal the words wear once settled, a green check otherwise.
     /// Icon-only, so the header stays one line tall; the spoken label names the area.
     @ViewBuilder
     private var queueControl: some View {
@@ -76,7 +76,7 @@ struct BoxAreaSection: View {
                 model.unqueueArea(area)
             }
         } else {
-            Image(systemName: "checkmark.circle.fill")
+            Image(systemName: control == .settled ? "checkmark.seal.fill" : "checkmark.circle.fill")
                 .font(Theme.typography.headline)
                 .foregroundStyle(control == .settled ? Theme.colors.settled : Theme.colors.success)
                 .frame(width: 40, height: 40)
