@@ -72,6 +72,7 @@ final class ReminderStanding {
                          locale: locale, Int(fire.dueCount))
                 : ChromeStrings.string("reminder.body.fresh", locale: locale)
             content.sound = .default
+            content.threadIdentifier = "reminders"
             let date = Date(epochMillis: fire.atEpochMillis)
             let trigger = UNCalendarNotificationTrigger(
                 dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date),
