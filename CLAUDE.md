@@ -120,24 +120,19 @@ A session ends with at most one simulator or emulator running, the one the owner
 
 ## Extended docs
 
-- A checkable rule earns a gate (pre-commit or test, `--fix` and a per-line waiver where it can) and keeps its sentence for the why; every rule lives in the repo.
-- **One fact, one home**: each topic owned by exactly one doc; a plan links into it.
-- Docs hold only what future implementers need across several places in the code;
-  what has one place in the code is documented there (KDoc, Swift doc comment),
-  and what carries no weight for a future decision goes to `docs/archive/` or is cut;
-  a needed cross-link means a fact is filed in the wrong doc.
-  Which screen holds which control, where it sits, how it looks and how big it is is the code's;
-  a doc keeps what the code cannot say: the why, a rule across screens or platforms, a ruled-out alternative.
-- A rule states what to do, in positive terms.
-- Before editing any `.md` file, read its first three lines — heading, scope and layout, neighbors — keep them true in the same edit,
-  put what the scope excludes where the neighbors point, and keep file-describing prose to those lines.
-- A doc's body states its content; what the doc itself is belongs in its scope line.
+- **One fact, one home**: each topic is owned by exactly one doc, and a plan links into it;
+  a new `docs/` file is for a topic no existing doc owns, and a needed cross-link means a fact is filed in the wrong doc.
+  Every license term of the bundled recordings lives in `docs/audio-licensing.md`.
+- **A doc keeps what the code cannot say**: the why, a rule spanning screens, platforms or several places in the code, a ruled-out alternative.
+  What has one place in the code is documented there (KDoc, Swift doc comment);
+  which screen holds which control, where it sits, how it looks and how big it is, the code says itself;
+  what carries no weight for a future decision goes to `docs/archive/` or is cut.
+- Every rule lives in the repo and states what to do, in positive terms; a checkable one earns a gate
+  (pre-commit or test, `--fix` and a per-line waiver where it can) and keeps its sentence for the why.
+- A `.md` file opens with three lines — heading, scope and layout, neighbors — that alone describe the file:
+  read them before editing, keep them true in the same edit, and put what the scope excludes where the neighbors point.
 - Out-of-scope discoveries go to `docs/backlog.md`, catalog content to `catalog/backlog.md`, with pointers; prune on fix.
-- Whose the bundled recordings are and what their licenses oblige — the ship/legal record —
-  is `docs/audio-licensing.md`, the one home of every license term.
-- Write plans into docs/plans/ and delete them once shipped, whoever wrote them —
-  an audit, triage or sweep result listing work still to do is a plan and goes there too;
-  a plan or handoff doc is working state and stays uncommitted until asked
-- Whenever you are corrected or do extensive research, tighten or replace the line that should
-  have caught it before adding a new one; a new docs/ file is for a topic no existing doc owns
-- Documented behavior rulings are snapshots: when challenged, most of them can change
+- Plans go into `docs/plans/`, including an audit, triage or sweep result listing work still to do;
+  a plan or handoff doc is working state and stays uncommitted until asked, and is deleted once shipped, whoever wrote it.
+- When corrected or after extensive research, tighten or replace the line that should have caught it before adding a new one.
+- Documented behavior rulings are snapshots: when challenged, most of them can change.
