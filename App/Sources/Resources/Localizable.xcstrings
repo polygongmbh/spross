@@ -1750,23 +1750,6 @@
         }
       }
     },
-    "common.back" : {
-      "comment" : "The way back out of a page, wherever a flow has one behind it.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zurück"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
-          }
-        }
-      }
-    },
     "common.cancel" : {
       "localizations" : {
         "de" : {
@@ -4854,71 +4837,6 @@
         }
       }
     },
-    "onboarding.firstRound.grade" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deck es auf und sag ehrlich, wie gut du es wusstest. Das entscheidet, wann es wiederkommt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reveal it and say honestly how well you knew it. That decides when it comes back."
-          }
-        }
-      }
-    },
-    "onboarding.firstRound.recognize" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du siehst ein Wort. Kennst du es?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You see a word. Do you know it?"
-          }
-        }
-      }
-    },
-    "onboarding.firstRound.title" : {
-      "comment" : "What a round asks of you, before the first one runs.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine erste Runde"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your First Round"
-          }
-        }
-      }
-    },
-    "onboarding.firstRound.write" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nicht gewusst? Schreib es einmal ab, damit es hängen bleibt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Didn't know it? Write it out once so it sticks."
-          }
-        }
-      }
-    },
     "onboarding.import" : {
       "localizations" : {
         "de" : {
@@ -5001,6 +4919,23 @@
         }
       }
     },
+    "onboarding.tour.adaptive" : {
+      "comment" : "The onboarding line that says the difficulty follows the learner.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles fängt leicht an, und Spross legt nach, sobald du sicherer wirst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything starts easy, and Spross adds more as you get it right."
+          }
+        }
+      }
+    },
     "onboarding.tour.box" : {
       "comment" : "The onboarding tour's line under the box's name: queuing an area picks the next words.",
       "localizations" : {
@@ -5019,35 +4954,86 @@
       }
     },
     "onboarding.tour.home" : {
-      "comment" : "The onboarding tour's line under Home's name: where the day's round starts, and that more practice sits below it.",
+      "comment" : "The onboarding tour's line under Home's name: today's round is the card at the top, the rest is extra.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipp oben auf die Karte für deine Runde von heute. Darunter findest du weitere Übungen."
+            "value" : "Tipp oben auf die Karte für deine Runde von heute. Alles darunter kannst du zusätzlich üben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the card at the top for today's round. More ways to practice sit below it."
+            "value" : "Tap the card at the top for today's round. Everything below it is extra practice."
+          }
+        }
+      }
+    },
+    "onboarding.tour.meadow" : {
+      "comment" : "The onboarding tour's line under the meadow's name: drills deepen one element at a time.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertiefe einzelne Dinge: Zahlen, Buchstaben, Datum oder ganze Sätze. Übe, was noch wackelt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice one thing deeply: numbers, letters, dates or whole sentences. Pick whatever still feels shaky."
+          }
+        }
+      }
+    },
+    "onboarding.tour.round" : {
+      "comment" : "The onboarding paragraph: how a round is answered, and that the grade sets when a word returns.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du siehst ein Wort. Kennst du es? Deck es auf, sag ehrlich, wie gut du es wusstest, und schreib es einmal ab, wenn nicht. Das entscheidet, wann es wiederkommt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You see a word and ask yourself: do you know it? Reveal it, say honestly how well you knew it, and write it once if you didn't. That decides when it comes back."
+          }
+        }
+      }
+    },
+    "onboarding.tour.round.title" : {
+      "comment" : "The heading of the onboarding paragraph that explains the first round.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine erste Runde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your First Round"
           }
         }
       }
     },
     "onboarding.tour.title" : {
-      "comment" : "The onboarding page that shows where things are, before the first round.",
+      "comment" : "The onboarding page that shows where things are, how a round is answered and that the difficulty follows the learner.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wo du anfängst"
+            "value" : "So funktioniert Spross"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Where to Start"
+            "value" : "How Spross Works"
           }
         }
       }

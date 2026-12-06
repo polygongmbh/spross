@@ -6,16 +6,18 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,9 +27,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
@@ -37,10 +41,27 @@ import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.catalog.Onboarding
 import net.spross.kern.catalog.OnboardingPage
 
+/** How many language tiles stand in a row: three names this long fit a phone's width. */
+private const val GRID_COLUMNS = 3
+
 /**
- * First launch, in three pages: the pair, where things are ([TourPage]),
- * and what a round asks of you ([FirstRoundPage]).
- * Only the last one commits — the two before it merely turn the page —
+ * The columns a text scale leaves room for: a tile has to hold the same name at every
+ * setting, so a large reader gets two columns and the largest one column rather than an ellipsis.
+ */
+@Composable
+private fun gridColumns(): Int {
+    val scale = LocalDensity.current.fontScale
+    return when {
+        scale >= 1.6f -> 1
+        scale >= 1.2f -> 2
+        else -> GRID_COLUMNS
+    }
+}
+
+/**
+ * First launch, in two pages: the pair, then where things are, how a round is answered
+ * and that the difficulty follows the learner ([TourPage]).
+ * Only the last one commits — the pair merely turns the page —
  * so the box is joined once, behind something worth reading.
  *
  * Chrome speaks the language being picked: the device language greets first
@@ -55,10 +76,9 @@ import net.spross.kern.catalog.OnboardingPage
  * box's own settings, where the pickers stand beside everything else the box is configured
  * by, and takes none of these pages.
  *
- * One side is open at a time and the other shows its pick as a row that opens it:
- * both lists at once is more of the screen than the two questions are worth, and a
- * pick answers its own question — so choosing a source hands the screen to the target.
- * The known side opens folded, the device language being a good guess already.
+ * One side stands open as compact tiles rather than hiding the other's list: both
+ * questions fit the page at once, and a pick is answered on the side it was made and
+ * kept in view on the other ([LanguageTile]).
  */
 @Composable
 fun OnboardingScreen(model: AppModel) {
@@ -72,7 +92,6 @@ fun OnboardingScreen(model: AppModel) {
     var target by rememberSaveable {
         mutableStateOf(joined?.target ?: catalog.availableTargets(initialSource).firstOrNull()?.code)
     }
-    var pickingSource by rememberSaveable { mutableStateOf(false) }
     // The name already saved, else the device's own guess where it is named after somebody
     // ([DeviceName]) — offered filled in, and worth nothing until the last page commits it.
     var name by rememberSaveable {
@@ -92,18 +111,18 @@ fun OnboardingScreen(model: AppModel) {
         target = sel.target
     }
 
-    val label: (String) -> String = { LanguageChoices.pickerRow(it, catalog.languages[it]) }
+    val label: (String) -> String = { LanguageChoices.tileLabel(it, catalog.languages[it]) }
 
-    // why: without a handler, back on a reading page finishes the activity and throws the
+    // why: without a handler, back on the reading page finishes the activity and throws the
     // language pick away. Page one keeps the default — leaving a first-run screen with no
     // profile is what back means there.
     BackHandler(enabled = page != OnboardingPage.Languages) {
-        page.back(starting)?.let { page = it }
+        page.back?.let { page = it }
     }
 
     AnimatedContent(
         targetState = page,
-        // why: `using null` drops the default size transform — the three pages differ in
+        // why: `using null` drops the default size transform — the two pages differ in
         // height, and animating the container drags the button up the screen mid-fade.
         transitionSpec = {
             fadeIn(tween(Onboarding.PAGE_FADE_MS)) togetherWith fadeOut(tween(Onboarding.PAGE_FADE_MS)) using null
@@ -119,12 +138,9 @@ fun OnboardingScreen(model: AppModel) {
 
                 PickerSection(
                     heading = chrome.onboardingKnownQuestion,
-                    open = pickingSource,
                     options = catalog.coveredSources(),
                     selected = source,
-                    chrome = chrome,
                     label = label,
-                    onOpen = { pickingSource = true },
                 ) { code ->
                     apply(
                         LanguageChoices.pickSource(
@@ -133,17 +149,13 @@ fun OnboardingScreen(model: AppModel) {
                             code,
                         ),
                     )
-                    pickingSource = false
                 }
 
                 PickerSection(
                     heading = chrome.onboardingLearningQuestion,
-                    open = !pickingSource,
                     options = choices,
                     selected = target,
-                    chrome = chrome,
                     label = label,
-                    onOpen = { pickingSource = false },
                 ) { code ->
                     val picked = LanguageChoices.Selection(source, target)
                     apply(LanguageChoices.pickTarget(picked, code))
@@ -159,13 +171,6 @@ fun OnboardingScreen(model: AppModel) {
             OnboardingPage.Tour -> TourPage(
                 chrome = chrome,
                 emoji = current.emoji,
-                onNext = { current.next?.let { page = it } },
-                onBack = { current.back(starting)?.let { page = it } },
-            )
-
-            OnboardingPage.FirstRound -> FirstRoundPage(
-                chrome = chrome,
-                emoji = current.emoji,
                 busy = starting,
                 onStart = {
                     // why: the join activates the profile and raises the first round, both
@@ -177,7 +182,6 @@ fun OnboardingScreen(model: AppModel) {
                         model.completeOnboarding(source, it, thenPractice = true)
                     }
                 },
-                onBack = current.back(starting)?.let { back -> { page = back } },
             )
         }
     }
@@ -198,54 +202,70 @@ private fun NameSection(chrome: Chrome, name: String, onName: (String) -> Unit) 
 }
 
 /**
- * One side of the pair: its question, and either the languages to choose from or the
- * chosen one as the row that opens them again.
+ * One side of the pair: its question, and its languages as compact tiles.
+ *
+ * Both sides stand open, so a tap is answered where the learner made it and
+ * the other side keeps its pick in view ([LanguageTile]).
  */
 @Composable
 private fun PickerSection(
     heading: String,
-    open: Boolean,
     options: List<String>,
     selected: String?,
-    chrome: Chrome,
     label: (String) -> String,
-    onOpen: () -> Unit,
     onPick: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
         Text(heading, style = MaterialTheme.typography.titleSmall)
-        if (open) {
-            options.forEach { code ->
+        val columns = gridColumns()
+        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
+            options.chunked(columns).forEach { row ->
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().selectable(
-                        selected = selected == code,
-                        role = Role.RadioButton,
-                        onClick = { onPick(code) },
-                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
                 ) {
-                    RadioButton(selected = selected == code, onClick = null)
-                    Text(label(code), style = MaterialTheme.typography.bodyLarge)
+                    row.forEach { code ->
+                        LanguageTile(
+                            text = label(code),
+                            picked = selected == code,
+                            modifier = Modifier.weight(1f),
+                        ) { onPick(code) }
+                    }
+                    // why: a short last row keeps the other rows' column width instead of stretching.
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
-        } else {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp)
-                    .clickable(onClick = onOpen)
-                    .semantics { stateDescription = chrome.a11yStateCollapsed },
-            ) {
-                Text(
-                    selected?.let(label).orEmpty(),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Icon(
-                    SprossIcons.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
         }
+    }
+}
+
+/**
+ * One tile: the flag and the language's own name, the picked one tinted and edged
+ * in the accent. The tint and the edge ARE the choice — no second control stands beside it.
+ */
+@Composable
+private fun LanguageTile(text: String, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val palette = Theme.colors
+    Box(
+        modifier = modifier
+            .sizeIn(minHeight = 48.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .background(if (picked) palette.surfaceTint else palette.surface)
+            .border(
+                width = if (picked) 2.dp else 1.dp,
+                color = if (picked) palette.accent else palette.separator,
+                shape = MaterialTheme.shapes.medium,
+            )
+            .selectable(selected = picked, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = Theme.spacing.sm),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
     }
 }

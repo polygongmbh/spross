@@ -10,8 +10,10 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 
 ## Profile & onboarding
 
-- Onboarding ends inside the first round, with no way back once its last page commits (`OnboardingPage`);
-  that round explains itself in the aside line, for that round only.
+- Onboarding has two pages: the pair, then one tour that says where things are,
+  how a round is answered and that the difficulty follows the learner
+  (`OnboardingPage`, `OnboardingTourStop`). Only the tour commits, and it carries no way back:
+  a mis-picked pair is changed in the box's own settings.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.

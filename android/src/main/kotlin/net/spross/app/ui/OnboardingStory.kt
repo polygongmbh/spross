@@ -16,7 +16,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,10 +28,10 @@ import net.spross.app.Chrome
 import net.spross.kern.catalog.OnboardingTourStop
 
 /**
- * The frame every onboarding page stands in: one scrolling column, one rhythm.
+ * The frame the onboarding pages stand in: one scrolling column, one rhythm.
  *
- * The two pages built on it here ([TourPage], [FirstRoundPage]) take chrome and callbacks
- * and never the model, so [OnboardingScreen] stays the one place the flow is decided.
+ * The tour ([TourPage]) takes chrome and callbacks and never the model,
+ * so [OnboardingScreen] stays the one place the flow is decided.
  * The scroll is the reachability floor for a large font scale, never a step of the flow.
  */
 @Composable
@@ -109,14 +108,6 @@ fun OnboardingPrimary(
     }
 }
 
-/** The way back to the page before, quieter than the way on and centered under it. */
-@Composable
-private fun ColumnScope.OnboardingBack(label: String, onBack: () -> Unit) {
-    TextButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-        Text(label)
-    }
-}
-
 /**
  * One stop of the tour: its glyph, the name its own screen carries, and what the learner does there.
  * The pair reads as one item to a screen reader.
@@ -136,12 +127,15 @@ fun TourStopRow(emoji: String, title: String, body: String) {
 }
 
 /**
- * Where things are, before the first round:
- * the day's round on Home, and the box where the learner picks what comes next.
- * Each stop is named by its own screen's chrome, so the learner recognizes it on arrival.
+ * Where things are, how a round is answered, and that the difficulty follows the learner —
+ * the one page between the pick and the box being joined.
+ *
+ * Each stop is named by its own screen's chrome, so the learner recognizes it on arrival,
+ * and each line says what to do there. Nothing about scheduling: the session coaches
+ * the round's own moments as they apply (`SessionCoach`), which is why this stays short.
  */
 @Composable
-fun TourPage(chrome: Chrome, emoji: String, onNext: () -> Unit, onBack: () -> Unit) {
+fun TourPage(chrome: Chrome, emoji: String, busy: Boolean, onStart: () -> Unit) {
     OnboardingStoryPage {
         OnboardingHero(emoji, chrome.onboardingTourTitle)
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
@@ -149,34 +143,20 @@ fun TourPage(chrome: Chrome, emoji: String, onNext: () -> Unit, onBack: () -> Un
                 val (title, body) = when (stop) {
                     OnboardingTourStop.Home -> chrome.homeName to chrome.onboardingTourHome
                     OnboardingTourStop.Box -> chrome.boxName to chrome.onboardingTourBox
+                    OnboardingTourStop.Meadow -> chrome.trainerHubTitle to chrome.onboardingTourMeadow
                 }
                 TourStopRow(stop.emoji, title, body)
             }
         }
-        OnboardingPrimary(chrome.commonNext, onClick = onNext)
-        OnboardingBack(chrome.commonBack, onBack)
-    }
-}
-
-/**
- * What a round asks of you, before the first one runs.
- *
- * Three lines, in the order the learner will meet them: recognize, grade, write.
- * Nothing about scheduling — the one job here is that a blank card is not a test you can fail.
- * The session then coaches the same three at the moment each applies (`SessionCoach`),
- * which is why these stay short enough to be read once and left.
- */
-@Composable
-fun FirstRoundPage(chrome: Chrome, emoji: String, busy: Boolean, onStart: () -> Unit, onBack: (() -> Unit)?) {
-    OnboardingStoryPage {
-        OnboardingHero(emoji, chrome.onboardingFirstRoundTitle)
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-            Text(chrome.onboardingFirstRoundRecognize, style = MaterialTheme.typography.bodyLarge)
-            Text(chrome.onboardingFirstRoundGrade, style = MaterialTheme.typography.bodyLarge)
-            Text(chrome.onboardingFirstRoundWrite, style = MaterialTheme.typography.bodyLarge)
+        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
+            Text(chrome.onboardingTourRoundTitle, style = MaterialTheme.typography.titleMedium)
+            Text(chrome.onboardingTourRound, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                chrome.onboardingTourAdaptive,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         OnboardingPrimary(chrome.onboardingStart, busy = busy, onClick = onStart)
-        // why: no way back while the box is being joined — the join leaves this screen itself.
-        onBack?.let { OnboardingBack(chrome.commonBack, it) }
     }
 }

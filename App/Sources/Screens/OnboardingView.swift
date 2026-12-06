@@ -10,15 +10,13 @@ import SprossKern
 /// English for a source we have no chrome for yet.
 /// Neither side hides the other's pick: choosing it swaps the selections.
 ///
-/// One side is open at a time and the other stands folded on its pick: both lists
-/// at once is more of the screen than the two questions are worth, and a pick answers
-/// its own question — so choosing a source hands the screen to the target.
-/// The known side opens folded, the device language being a good guess already.
+/// Both lists stand open as compact grids of tiles: a tile is one line, so the two
+/// questions share the page rather than taking turns on it, and the pair a tap makes
+/// is visible on both sides at once.
 ///
-/// Three pages: the pair, where things are, then what a round asks of you
-/// (`OnboardingView+Story.swift`). Only the last one commits — the two before it
-/// merely turn the page — so the box is joined once, behind something worth reading,
-/// and the pair stays reachable through the way back the story pages carry.
+/// Two pages: the pair, then where things are and what a round asks of you
+/// (`OnboardingView+Story.swift`). Only the last one commits — the pair merely turns
+/// the page — so the box is joined once, behind something worth reading.
 /// This view opens on `phase == .onboarding` (`RootView`), either the first run
 /// or a deliberate restart (Box settings' "restart tutorial" row,
 /// `AppModel.restartOnboarding`); a later language change alone is the box's
@@ -30,7 +28,6 @@ struct OnboardingView: View {
 
     @State private var source: String
     @State private var target: String?
-    @State private var pickingSource = false
     /// Worth nothing until the last page commits it, like the pair beside it.
     @State private var name: String
     // why: internal, not private — the story pages live in an extension of their own.
@@ -117,7 +114,6 @@ struct OnboardingView: View {
                         switch page {
                         case .languages: languagesPage
                         case .tour: tourPage
-                        case .firstRound: firstRoundPage
                         }
                     }
                 }
@@ -130,7 +126,7 @@ struct OnboardingView: View {
         }
     }
 
-    // why: internal, not private — the story pages turn to their neighbors themselves.
+    // why: internal, not private — the story page turns to the pair from its own extension.
     func turn(to next: Page?) {
         guard let next else { return }
         withAnimation(.easeInOut(duration: Double(Onboarding.shared.PAGE_FADE_MS) / 1000)) { page = next }
@@ -158,6 +154,12 @@ struct OnboardingView: View {
     }
 
     private func languageName(_ code: String) -> String {
+        LanguageNames.tile(code, catalog: model.catalog)
+    }
+
+    /// What a screen reader calls the same tile: both names, since a flag alone
+    /// is not identifiable by ear.
+    private func spokenName(_ code: String) -> String {
         LanguageNames.pickerRow(code, catalog: model.catalog)
     }
 
@@ -165,15 +167,12 @@ struct OnboardingView: View {
 
     private var sourceSection: some View {
         picker(question: "onboarding.known.question",
-               open: pickingSource,
                options: sources,
-               selected: source,
-               onOpen: { pickingSource = true }) { candidate in
+               selected: source) { candidate in
             guard let catalog = model.catalog else { return }
             apply(LanguageChoices.shared.pickSource(catalog: catalog,
                                                     selection: selection,
                                                     code: candidate))
-            withAnimation(.easeInOut(duration: 0.2)) { pickingSource = false }
         }
     }
 
@@ -188,10 +187,8 @@ struct OnboardingView: View {
 
     private var targetSection: some View {
         picker(question: "onboarding.learning.question",
-               open: !pickingSource,
                options: targetChoices,
-               selected: target,
-               onOpen: { pickingSource = false }) { candidate in
+               selected: target) { candidate in
             apply(LanguageChoices.shared.pickTarget(selection: selection, code: candidate))
         }
     }
@@ -217,31 +214,21 @@ struct OnboardingView: View {
 
     // MARK: - One side of the pair
 
-    /// The question, and either the languages to choose from or the chosen one as
-    /// the row that opens them again.
+    /// The question, and its languages as tiles. Both sides stand open, so a tap on
+    /// either is answered where the learner made it and the other side keeps its pick in view.
     private func picker(question: LocalizedStringKey,
-                        open: Bool,
                         options: [String],
                         selected: String?,
-                        onOpen: @escaping () -> Void,
                         onPick: @escaping (String) -> Void) -> some View {
         VStack(alignment: .leading, spacing: Theme.spacing.sm) {
             Text(question)
                 .font(Theme.typography.headline)
                 .foregroundStyle(Theme.colors.textPrimary)
-            if open {
-                ForEach(options, id: \.self) { candidate in
-                    SelectionRow(title: Text(verbatim: languageName(candidate)),
-                                   mark: .one,
-                                   selected: selected == candidate) { onPick(candidate) }
-                }
-            } else if let selected {
-                SelectionRow(title: Text(verbatim: languageName(selected)),
-                               mark: .fold,
-                               selected: false) {
-                    withAnimation(.easeInOut(duration: 0.2)) { onOpen() }
-                }
-            }
+            LanguageGrid(codes: options,
+                         selected: selected,
+                         title: languageName,
+                         spoken: spokenName,
+                         onPick: onPick)
         }
     }
 

@@ -86,6 +86,18 @@ object LanguageChoices {
     }
 
     /**
+     * A picker TILE: "🇩🇪 Deutsch" — the flag and the language's own name.
+     *
+     * A row ([pickerRow]) spells both names out because a list gives it the width;
+     * a grid does not, and the flag already tells a reader where to look,
+     * so a tile keeps the one name the language's own speakers use.
+     */
+    fun tileLabel(code: Language, info: LanguageInfo?): String {
+        val language = info ?: return code.uppercase()
+        return "${language.flag} ${language.name}"
+    }
+
+    /**
      * The collapsed form a dropdown wears as its own label, having half a row to live in:
      * flag plus English exonym — the shorter of the two names, and the one that stays identifiable to everyone.
      */

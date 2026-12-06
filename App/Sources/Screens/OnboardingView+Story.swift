@@ -1,32 +1,44 @@
 import SwiftUI
 import SprossKern
 
-/// The picker's two story pages: where things are, then what a round asks of you.
+/// The picker's one story page: where things are, how a round is answered,
+/// and that the difficulty follows the learner.
 ///
-/// They stand BETWEEN the pick and the box being built, which is the only place they can:
+/// It stands BETWEEN the pick and the box being built, which is the only place it can:
 /// activating the profile ends onboarding (`phase → .ready`) and takes the sheet with it,
-/// so a page shown afterwards would have nothing to stand on. Reading them also covers the
+/// so a page shown afterwards would have nothing to stand on. Reading it also covers the
 /// join, so the wait for a first box is spent on something.
 ///
 /// The tour names each stop by the name its own screen carries, so the learner
-/// recognizes it on arrival. The round page says nothing about scheduling: its one job is
-/// that a blank card is not a test you can fail. The session then coaches the same three
-/// moments as each applies (`SessionCoach`), which is why these stay short.
+/// recognizes it on arrival, and each line says what to do there. No word about
+/// scheduling: the session coaches the round's own moments as they apply (`SessionCoach`),
+/// which is why this stays short.
 extension OnboardingView {
 
-    // MARK: - Where things are
+    // MARK: - Where things are and what a round asks
 
     var tourPage: some View {
         OnboardingStoryPage(emoji: page.emoji,
                             title: "onboarding.tour.title",
-                            actionLabel: "common.next",
-                            action: { turn(to: page.next) },
-                            onBack: { turn(to: page.back(joining: starting)) }) {
+                            actionLabel: "onboarding.start",
+                            busy: starting,
+                            action: { start() }) {
             VStack(alignment: .leading, spacing: Theme.spacing.lg) {
                 ForEach(OnboardingTourStop.allCases, id: \.self) { stop in
                     let (title, body) = Self.tourCopy(stop)
                     tourStop(stop.emoji, title, body)
                 }
+            }
+            VStack(alignment: .leading, spacing: Theme.spacing.sm) {
+                Text("onboarding.tour.round.title")
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(Theme.colors.textPrimary)
+                paragraph("onboarding.tour.round")
+                Text("onboarding.tour.adaptive")
+                    .font(Theme.typography.body)
+                    .foregroundStyle(Theme.colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
@@ -36,6 +48,7 @@ extension OnboardingView {
         switch stop {
         case .home: ("home.name", "onboarding.tour.home")
         case .box: ("box.name", "onboarding.tour.box")
+        case .meadow: ("trainer.hub.title", "onboarding.tour.meadow")
         }
     }
 
@@ -63,26 +76,9 @@ extension OnboardingView {
         .accessibilityElement(children: .combine)
     }
 
-    // MARK: - What a round asks of you
-
-    var firstRoundPage: some View {
-        OnboardingStoryPage(emoji: page.emoji,
-                            title: "onboarding.firstRound.title",
-                            actionLabel: "onboarding.start",
-                            busy: starting,
-                            action: { start() },
-                            onBack: page.back(joining: starting).map { back in { turn(to: back) } }) {
-            VStack(alignment: .leading, spacing: Theme.spacing.md) {
-                moment("onboarding.firstRound.recognize")
-                moment("onboarding.firstRound.grade")
-                moment("onboarding.firstRound.write")
-            }
-        }
-    }
-
-    /// One moment of a round, in the learner's own voice — full-strength text, since
-    /// this is the page's substance and not a footnote to the title above it.
-    private func moment(_ key: LocalizedStringKey) -> some View {
+    /// The page's prose, in the learner's own voice — full strength, since it is
+    /// the page's substance and not a footnote to the heading above it.
+    private func paragraph(_ key: LocalizedStringKey) -> some View {
         Text(key)
             .font(Theme.typography.body)
             .foregroundStyle(Theme.colors.textPrimary)
@@ -132,8 +128,7 @@ extension OnboardingHero where Trailing == EmptyView {
 // MARK: - OnboardingStoryPage
 
 /// A page that tells rather than asks: centered hero, a slot of left-aligned prose,
-/// and the way on. Both story pages take it, so their rhythm cannot drift apart —
-/// the picker keeps its own, a form being a different shape of page.
+/// and the way on. The picker keeps its own rhythm, a form being a different shape of page.
 ///
 /// The page stands alone on `Theme.colors.background`: no card, no panel, nothing for the eye
 /// to weigh before it reads.
@@ -144,22 +139,12 @@ struct OnboardingStoryPage<Content: View>: View {
     /// The commit is running: the primary spins, and nothing on the page can be tapped.
     var busy: Bool = false
     var action: () -> Void
-    /// Left out where there is nothing behind the page — or nothing left to undo.
-    /// The sheet cannot be swiped away (`RootView` disables that), so this is the
-    /// only way back to a mis-picked language.
-    var onBack: (() -> Void)?
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(spacing: Theme.spacing.xl) {
             OnboardingHero(emoji: emoji, title: title)
             content
-            buttons
-        }
-    }
-
-    private var buttons: some View {
-        VStack(spacing: Theme.spacing.md) {
             Button(action: action) {
                 Group {
                     if busy {
@@ -172,10 +157,6 @@ struct OnboardingStoryPage<Content: View>: View {
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(busy)
-            if let onBack {
-                Button("common.back", action: onBack)
-                    .buttonStyle(SoftButtonStyle())
-            }
         }
     }
 }

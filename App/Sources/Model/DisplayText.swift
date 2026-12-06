@@ -23,6 +23,11 @@ enum LanguageNames {
         LanguageChoices.shared.pickerRow(code: code, info: catalog?.languages[code])
     }
 
+    /// A picker tile ("🇩🇪 Deutsch"): the flag and the name its own speakers use.
+    static func tile(_ code: String, catalog: Catalog?) -> String {
+        LanguageChoices.shared.tileLabel(code: code, info: catalog?.languages[code])
+    }
+
     static func pickerLabel(_ code: String, catalog: Catalog?) -> String {
         LanguageChoices.shared.pickerLabel(code: code, info: catalog?.languages[code])
     }

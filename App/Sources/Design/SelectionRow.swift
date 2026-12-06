@@ -19,9 +19,6 @@ struct SelectionRow: View {
         case many
         /// Not yet unlocked: a padlock, and no response to a tap.
         case locked
-        /// The whole list, folded shut onto the choice already made:
-        /// a chevron where the mark would be, and a tap that opens it again.
-        case fold
     }
 
     let title: Text
@@ -55,11 +52,6 @@ struct SelectionRow: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                if isFold {
-                    Image(systemName: "chevron.right")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.colors.textSecondary)
-                }
             }
             .padding(Theme.spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -73,14 +65,11 @@ struct SelectionRow: View {
 
     private var isLocked: Bool { if case .locked = mark { return true }; return false }
 
-    private var isFold: Bool { if case .fold = mark { return true }; return false }
-
     private var symbol: String? {
         switch mark {
         case .one: return selected ? "checkmark.circle.fill" : "circle"
         case .many: return selected ? "checkmark.square.fill" : "square"
         case .locked: return "lock.fill"
-        case .fold: return nil
         }
     }
 

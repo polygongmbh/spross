@@ -34,6 +34,20 @@ class LanguageChoicesTest {
         assertTrue(LanguageChoices.pickerRow("xx", null).contains("xx", ignoreCase = true))
     }
 
+    /** A grid tile keeps the one name its own speakers use — the flag carries the rest. */
+    @Test
+    fun aPickerTileNamesTheLanguageInItsOwnWords() {
+        val uk = LanguageInfo(code = "uk", name = "Українська", englishName = "Ukrainian", flag = "🇺🇦")
+        val tile = LanguageChoices.tileLabel("uk", uk)
+        assertEquals("🇺🇦 Українська", tile)
+        assertFalse("Ukrainian" in tile, tile)
+    }
+
+    @Test
+    fun aTileForALanguageTheCatalogDoesNotDeclareIsItsCode() {
+        assertEquals("XX", LanguageChoices.tileLabel("xx", null))
+    }
+
     /** The chosen target's own row stays, and the source joins it as the swap. */
     @Test
     fun targetChoicesIncludeTheCurrentSourceAsTheSwapRow() {

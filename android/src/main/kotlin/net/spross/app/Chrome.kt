@@ -60,14 +60,13 @@ interface Chrome {
     val settingsLearningTitle: String
     val onboardingNameQuestion: String
     val onboardingStart: String
-    val commonBack: String
     val onboardingTourTitle: String
     val onboardingTourHome: String
     val onboardingTourBox: String
-    val onboardingFirstRoundTitle: String
-    val onboardingFirstRoundRecognize: String
-    val onboardingFirstRoundGrade: String
-    val onboardingFirstRoundWrite: String
+    val onboardingTourMeadow: String
+    val onboardingTourRoundTitle: String
+    val onboardingTourRound: String
+    val onboardingTourAdaptive: String
     val commonCheck: String
     val commonReveal: String
     val commonNext: String
