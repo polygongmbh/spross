@@ -76,7 +76,7 @@ struct BoxAreaSection: View {
                 model.unqueueArea(area)
             }
         } else {
-            Image(systemName: control == .settled ? "checkmark.seal.fill" : "checkmark.circle.fill")
+            Image(systemName: control == .settled ? settledSymbol : "checkmark.circle.fill")
                 .font(Theme.typography.headline)
                 .foregroundStyle(control == .settled ? Theme.colors.settled : Theme.colors.success)
                 .frame(width: 40, height: 40)
