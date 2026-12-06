@@ -47,7 +47,7 @@ extension NumbersRunView {
         let sprosse = Int(line.sprosse)
         let text = line.digits ? Text("numbers.sprosse \(sprosse)") : Text("trainer.sprosse \(sprosse.counted(locale))")
         guard let emoji = line.emoji else { return text }
-        return Text(verbatim: "\(emoji) ") + text
+        return .concat(Text(verbatim: "\(emoji) "), text)
     }
 
     // why: no "Wusste ich" under a reveal here — drills are generated, so

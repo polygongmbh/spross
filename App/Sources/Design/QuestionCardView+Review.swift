@@ -147,10 +147,12 @@ extension QuestionCardView {
             .font(headlineFont)
             .foregroundStyle(emphasized ? Theme.colors.accent : Theme.colors.textPrimary)
         guard let article = side.article else { return word }
-        return Text(verbatim: articledForm(article: article, form: ""))
-            .font(headlineFont)
-            .foregroundStyle(Theme.genderColor(side.gender))
-            + word
+        return .concat(
+            Text(verbatim: articledForm(article: article, form: ""))
+                .font(headlineFont)
+                .foregroundStyle(Theme.genderColor(side.gender)),
+            word
+        )
     }
 
     @ViewBuilder

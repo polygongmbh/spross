@@ -6,7 +6,7 @@ extension Text {
     /// punctuation stays out of the String Catalog. Use for fixed compositions;
     /// for a dynamic `[Text]` use the `Sequence` variant below.
     static func joined(_ first: Text, _ rest: Text..., separator: String = " · ") -> Text {
-        rest.reduce(first) { $0 + Text(verbatim: separator) + $1 }
+        rest.reduce(first) { .concat($0, Text(verbatim: separator), $1) }
     }
 }
 
@@ -17,7 +17,7 @@ extension Sequence where Element == Text {
     /// handling) instead of being flattened into a single `String`.
     func joined(separator: String = " · ") -> Text? {
         reduce(nil) { acc, part in
-            acc.map { $0 + Text(verbatim: separator) + part } ?? part
+            acc.map { .concat($0, Text(verbatim: separator), part) } ?? part
         }
     }
 }

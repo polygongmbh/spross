@@ -29,7 +29,7 @@ extension QuestionCardView {
     func promptText(_ side: Question.Side, _ text: String) -> Text {
         let lead = min(Int(side.fixedLeading), text.count)
         guard lead > 0 else { return Text(verbatim: text) }
-        return Text(verbatim: String(text.prefix(lead))).bold() + Text(verbatim: String(text.dropFirst(lead)))
+        return .concat(Text(verbatim: String(text.prefix(lead))).bold(), Text(verbatim: String(text.dropFirst(lead))))
     }
 
     /// The prompt as VoiceOver reads it, in the voice of the language it is written in —

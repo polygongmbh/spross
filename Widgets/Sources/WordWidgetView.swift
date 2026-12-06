@@ -31,7 +31,7 @@ struct WordWidgetView: View {
     private var awaitingContent: some View {
         switch family {
         case .accessoryInline:
-            Text(verbatim: "🌱 ") + Text("widget.awaiting.title", tableName: GlanceChrome.table)
+            Text.concat(Text(verbatim: "🌱 "), Text("widget.awaiting.title", tableName: GlanceChrome.table))
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
                 Text("widget.awaiting.title", tableName: GlanceChrome.table).font(.headline)
@@ -207,7 +207,7 @@ struct WordWidgetView: View {
     /// Target word with the article word prefixed and colored by the gender it
     /// marks; genderless targets render plain.
     private func wordLine(for word: WidgetWord, font: Font) -> some View {
-        (articleText(word) + Text(word.word))
+        Text.concat(articleText(word), Text(word.word))
             .font(font)
             .lineLimit(1)
             .minimumScaleFactor(0.6)

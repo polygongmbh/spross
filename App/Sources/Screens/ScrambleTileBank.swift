@@ -131,8 +131,8 @@ struct ScrambleTileBank<Reveal: View>: View {
 
     private var spokenValue: Text {
         switch verdict.spoken {
-        case .correct: return Text(verbatim: arranged) + Text(verbatim: ", ") + Text("a11y.verdict.correct")
-        case .wrong: return Text(verbatim: arranged) + Text(verbatim: ", ") + Text("a11y.verdict.wrong")
+        case .correct: return .concat(Text(verbatim: arranged), Text(verbatim: ", "), Text("a11y.verdict.correct"))
+        case .wrong: return .concat(Text(verbatim: arranged), Text(verbatim: ", "), Text("a11y.verdict.wrong"))
         default: return Text(verbatim: arranged)
         }
     }

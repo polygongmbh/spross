@@ -206,10 +206,12 @@ struct BoxCardRow: View {
             .foregroundStyle(Theme.colors.textPrimary)
         guard let article = CardDisplay.articleLabel(of: card.target, shown: card.target.text)
         else { return word }
-        return Text(verbatim: articledForm(article: article.text, form: ""))
-            .font(Theme.typography.body)
-            .foregroundStyle(Theme.genderColor(article.gender))
-            + word
+        return .concat(
+            Text(verbatim: articledForm(article: article.text, form: ""))
+                .font(Theme.typography.body)
+                .foregroundStyle(Theme.genderColor(article.gender)),
+            word
+        )
     }
 
     /// The row's right edge, drawn. WHICH of the five things a row has to state

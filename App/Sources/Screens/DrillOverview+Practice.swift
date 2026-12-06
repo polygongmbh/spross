@@ -150,8 +150,8 @@ extension DrillOverview {
             // why: what fast buys is priced against this ladder's own pace,
             // kern's count, so no ladder's line can misstate what it costs.
             (open ? Text("trainer.modifier.fast.hint \(Face.winsToAdvance)")
-                  : Text("numbers.unlock") + Text(verbatim: " ")
-                      + Text("trainer.sprosse \(Face.fastPrice(content, reverse: reverse).counted(locale))"))
+                  : Text.concat(Text("numbers.unlock"), Text(verbatim: " "),
+                                Text("trainer.sprosse \(Face.fastPrice(content, reverse: reverse).counted(locale))")))
                 .font(Theme.typography.caption)
                 .foregroundStyle(Theme.colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

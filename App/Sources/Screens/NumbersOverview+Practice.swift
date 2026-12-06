@@ -46,7 +46,7 @@ extension NumbersOverview {
     private func exerciseRow(_ exercise: NumbersExercise) -> some View {
         let open = unlocked(exercise)
         return SelectionRow(
-            title: Text(verbatim: "\(numbersExerciseEmoji(exercise: exercise)) ") + Text(exercise.trainerTitleKey),
+            title: .concat(Text(verbatim: "\(numbersExerciseEmoji(exercise: exercise)) "), Text(exercise.trainerTitleKey)),
             caption: open ? bestCaption(exercise)
                           : unlockCaption(DrillUnlocks.shared.requirements(exercise: exercise)),
             mark: open ? (combining ? .many : .one) : .locked,
@@ -119,11 +119,11 @@ extension NumbersOverview {
         let parts: [Text] = NumbersExercise.allCases.compactMap { exercise in
             guard let sprosse = required[exercise].map({ Int(truncating: $0) }) else { return nil }
             guard exercise != .counting else { return Text("numbers.sprosse \(sprosse)") }
-            return Text(verbatim: "\(numbersExerciseEmoji(exercise: exercise)) ") + Text(exercise.trainerTitleKey)
-                + Text(verbatim: " ") + Text("trainer.sprosse \(sprosse.counted(locale))")
+            return .concat(Text(verbatim: "\(numbersExerciseEmoji(exercise: exercise)) "), Text(exercise.trainerTitleKey),
+                           Text(verbatim: " "), Text("trainer.sprosse \(sprosse.counted(locale))"))
         }
         guard let priced = parts.joined() else { return Text("numbers.unlock") }
-        return Text("numbers.unlock") + Text(verbatim: " ") + priced
+        return .concat(Text("numbers.unlock"), Text(verbatim: " "), priced)
     }
 
     /// How far this exercise has ever climbed, under its name — the record the
@@ -132,9 +132,9 @@ extension NumbersOverview {
     /// price does; nothing shows until a run has booked a Sprosse.
     private func bestCaption(_ exercise: NumbersExercise) -> Text? {
         guard let sprosse = progress[exercise], sprosse > 0 else { return nil }
-        return Text("numbers.best") + Text(verbatim: " ")
-            + (exercise == .counting ? Text("numbers.sprosse \(sprosse)")
-                                   : Text("trainer.sprosse \(sprosse.counted(locale))"))
+        return .concat(Text("numbers.best"), Text(verbatim: " "),
+                       exercise == .counting ? Text("numbers.sprosse \(sprosse)")
+                                             : Text("trainer.sprosse \(sprosse.counted(locale))"))
     }
 
     /// The ladder as kern wants to read it — one conversion, not one per row.
