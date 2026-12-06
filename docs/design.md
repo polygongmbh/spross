@@ -84,10 +84,10 @@ What licenses a second component is a parameter attempted and found not to carry
 
 - **Three peer sections**: Home, Box, Settings.
   The tab bar stands on those three and on nothing else.
-- **Home** carries the day: the round, listening, the drills, the companion, the trees.
-  - Where the day's card leads with something else (`DayLead`), it says why, and the round is a smaller button under it.
+- **Home** carries the day (`HomeSection`).
+  - Where the day's card leads with something else (`DayLead`), it says why.
   - The streak flame is one grade (`BoxStatistics.streakHealth`), merged across every language,
-    and every surface that draws a flame reads it — the 🔥 itself, worn at the opacity and saturation that grade names.
+    and every surface that draws a flame reads it.
   - The round card names what the round is led by (due work or new-word offer),
     and its headline calls to act ("Ran an die Wörter!"), so it never reads like the greeting's question.
     What it promises is what the round will hand over — the cap, never the pile.
@@ -96,15 +96,14 @@ What licenses a second component is a parameter attempted and found not to carry
 - **The companion**: the box briefs a chat assistant
   and reads the conversation's answer back as own words (`Briefing`, `Harvest`),
   pasted or from a file (`WordListFile`); every box briefs, one no round has opened as a beginner's talk.
-  It stands under the day's card, never in it.
   The prompt text is never shown, only the loop it runs.
   Of what comes back, only the new group arrives ticked (`HarvestKind`).
 - **The trees**: one tree per area, catalog order.
   Answers how the box is shaped and which corners have never been opened.
   **The unit is the area, not the word.**
   How a tree grows and is drawn is kern's (`TreePicture`); merely queued hangs nothing, and a suspended word gets no space.
-  Accessibility: canvas hidden, each tree has a tap target speaking its area name,
-  blossom differs from leaf in shape before color, figures spelled out beneath for the eye.
+  Accessibility: canvas hidden, each tree speaks its area name,
+  blossom differs from leaf in shape before color, and the figures are spelled out.
   Nothing moves.
 - **Box**: browse by area, queue words, unqueue, revive suspended.
   The area is the unit for queuing and unqueuing
@@ -140,14 +139,11 @@ What licenses a second component is a parameter attempted and found not to carry
 
 - How a window splits into panes and how large its type grows are kern's (`WindowPanes`, `TypeScale`).
 - **Navigation and a screen's own controls stand where the platform's guidance puts them** on a wide window (`CLAUDE.md`).
-- Each of Home's panes (`HomeSection`) scrolls on its own.
-- The Box puts its areas in one pane and the chosen area's words in the other.
 - A sheet follows the same hinge: on a half-open book it stands in the trailing half,
   lying flat it keeps the platform's placement; an alert stays centered.
-- **Only a symbol that says what it does goes into a bar** (✕, ✓, ▶, send — `BarSymbol`);
+- **Only a symbol that says what it does goes into a bar** (`BarSymbol`);
   an action that needs its words, like a summary's Chat about them and Keep practicing, stays a labeled button in the content.
-- **A session's card keeps the whole width**; its close, progress and read-aloud stand where the platform puts a task's controls,
-  and the status line stays over the card.
+- **A session's card keeps the whole width**; its controls stand where the platform puts a task's.
 
 ## Design language
 
