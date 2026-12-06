@@ -24,6 +24,14 @@ enum class ChoiceTile {
             Open, Dead -> null
         }
 
+    /** The mark the tile wears in its corner; null for a tile with nothing to report. */
+    val mark: Mark?
+        get() = when (this) {
+            Answer -> Mark.Right
+            WrongPick -> Mark.Wrong
+            Open, Dead -> null
+        }
+
     companion object {
         fun of(option: String, answer: String, chosen: String?): ChoiceTile = when {
             chosen == null -> Open

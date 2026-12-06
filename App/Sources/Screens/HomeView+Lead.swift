@@ -41,7 +41,8 @@ extension HomeView {
     private var dayHeader: some View {
         HStack(spacing: Theme.spacing.md) {
             VStack(alignment: .leading, spacing: Theme.spacing.xs) {
-                Label("home.done.title", systemImage: "checkmark.circle.fill")
+                // layer-ok: a day done wears the plain right mark
+                Label { Text("home.done.title") } icon: { MarkImage(.right) }
                     .font(Theme.typography.headline)
                     .foregroundStyle(Theme.colors.textPrimary)
                 if let today = model.today, today.worked {

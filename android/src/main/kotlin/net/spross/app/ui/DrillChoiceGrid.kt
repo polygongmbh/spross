@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import net.spross.app.Chrome
 import net.spross.kern.design.ChoiceTile
 import net.spross.kern.design.ChoiceVerdict
+import androidx.compose.foundation.layout.size
 
 /**
  * The 2×2 a multiple-choice question is answered off, wherever one is asked:
@@ -89,11 +90,7 @@ private fun Tile(
     val state = ChoiceTile.of(option, answer, chosen)
     // why: correctness is never color alone — the mark carries it on screen and the state
     // description carries it to TalkBack.
-    val mark = when (state) {
-        ChoiceTile.Answer -> "✓"
-        ChoiceTile.WrongPick -> "✗"
-        else -> null
-    }
+    val mark = state.mark
     val palette = Theme.colors
     val target = when (state) {
         ChoiceTile.Answer -> palette.wash(palette.success)
@@ -106,7 +103,6 @@ private fun Tile(
     val fill by animateColorAsState(target, turnTween(), label = "tileFill")
     // why: the mark fades in rather than snapping alongside the fill.
     val markAlpha by animateFloatAsState(if (mark != null) 1f else 0f, turnTween(), label = "tileMark")
-    val markColor = if (state == ChoiceTile.Answer) palette.success else palette.wrong
     OutlinedButton(
         onClick = onClick,
         enabled = state == ChoiceTile.Open,
@@ -130,12 +126,7 @@ private fun Tile(
             Text(option, style = optionStyle)
             // why: pinned to the tile's corner rather than appended after the word, and
             // faded in rather than snapping in alongside the fill.
-            Text(
-                mark.orEmpty(),
-                style = MaterialTheme.typography.titleMedium,
-                color = markColor,
-                modifier = Modifier.align(Alignment.TopEnd).alpha(markAlpha),
-            )
+            mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).size(20.dp).alpha(markAlpha)) }
         }
     }
 }

@@ -1,5 +1,7 @@
 package net.spross.kern.box
 
+import net.spross.kern.design.Mark
+
 /**
  * What an area's own control in the box browser offers — the area is the unit it acts on.
  *
@@ -19,6 +21,14 @@ enum class ShelfControl {
 
     /** The area is done: its counts and bar step aside for the mark. */
     val hidesProgress: Boolean get() = this == Settled
+
+    /** The mark the shelf wears in place of a control, null while it offers one. */
+    val mark: Mark?
+        get() = when (this) {
+            Settled -> Mark.Settled
+            AllQueued -> Mark.Right
+            Queue, Unqueue -> null
+        }
 
     companion object {
         /** The fewest queued words the shelf offers to take back out at once. */

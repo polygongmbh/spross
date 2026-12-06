@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +38,7 @@ import net.spross.app.Chrome
 import net.spross.kern.box.ActiveStage
 import net.spross.kern.box.CardRowState
 import net.spross.kern.box.swatch
+import net.spross.kern.design.Mark
 import net.spross.kern.model.FormDimension
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Gender
@@ -99,10 +101,16 @@ fun StageBadge(standing: CardRowState.Standing, chrome: Chrome) {
     when (standing.stage) {
         // Settled needs no word: a seal already reads as "done" on its own, where
         // Fresh/Shaky/Growing would be ambiguous glyphs without one.
-        ActiveStage.Settled -> Pill(
-            SEAL, color,
-            modifier = Modifier.semantics { contentDescription = chrome.a11yBoxStageSettled },
-        )
+        ActiveStage.Settled -> standing.stage.mark?.let {
+            MarkIcon(
+                it,
+                Modifier
+                    .background(Theme.colors.wash(color), RoundedCornerShape(percent = 50))
+                    .padding(horizontal = Theme.spacing.md, vertical = Theme.spacing.xs)
+                    .size(16.dp)
+                    .semantics { contentDescription = chrome.a11yBoxStageSettled },
+            )
+        }
         // why: the stages on the way up are the eye's; only Settled is read.
         ActiveStage.Growing -> Pill("$HERB ${chrome.boxStageGrowing}", color, Modifier.clearAndSetSemantics { })
         ActiveStage.Lapsed -> Pill("$LEAF ${chrome.boxStageLapsed}", color, Modifier.clearAndSetSemantics { })
@@ -110,8 +118,19 @@ fun StageBadge(standing: CardRowState.Standing, chrome: Chrome) {
     }
 }
 
-/** The settled mark; the same glyph the area's own count row leads with. */
-const val SEAL = "✔"
+/** The vector each [Mark] draws; its color is kern's ([Mark.swatch]). */
+val Mark.icon: ImageVector
+    get() = when (this) {
+        Mark.Right -> SprossIcons.Check
+        Mark.Wrong -> SprossIcons.Close
+        Mark.Settled -> SprossIcons.Seal
+    }
+
+/** A status mark in its one color. */
+@Composable
+fun MarkIcon(mark: Mark, modifier: Modifier = Modifier) {
+    Icon(mark.icon, contentDescription = null, modifier = modifier, tint = mark.swatch.tint())
+}
 
 /** …and the one for a word still on its way in. */
 const val LEAF = "🌱"

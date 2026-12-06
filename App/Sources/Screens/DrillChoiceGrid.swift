@@ -81,17 +81,14 @@ struct DrillChoiceGrid: View {
 
     @ViewBuilder
     private func mark(_ state: ChoiceTile) -> some View {
-        if state == .answer {
-            markImage("checkmark.circle.fill", tint: Theme.colors.success)
-        } else if state == .wrongPick {
-            markImage("xmark.circle.fill", tint: Theme.colors.wrong)
+        if let mark = state.mark {
+            markImage(mark)
         }
     }
 
-    private func markImage(_ symbol: String, tint: Color) -> some View {
-        Image(systemName: symbol)
+    private func markImage(_ mark: Mark) -> some View {
+        MarkImage(mark)
             .font(.title3)
-            .foregroundStyle(tint)
             .padding(Theme.spacing.sm)
             .accessibilityHidden(true)
     }

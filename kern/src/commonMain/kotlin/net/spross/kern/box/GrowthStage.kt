@@ -2,6 +2,7 @@ package net.spross.kern.box
 
 import kotlin.math.max
 import kotlin.math.roundToInt
+import net.spross.kern.design.Mark
 import net.spross.kern.model.CardPhase
 import net.spross.kern.model.CardScheduling
 
@@ -54,6 +55,15 @@ enum class ActiveStage(val growth: GrowthStage) {
     Growing(GrowthStage.Growing),
     Settled(GrowthStage.Settled),
     Lapsed(GrowthStage.Lapsed),
+    ;
+
+    /** The mark a card at this stage wears; the stages still short of growing wear none. */
+    val mark: Mark?
+        get() = when (this) {
+            Settled -> Mark.Settled
+            Growing -> Mark.Right
+            Fresh, Lapsed -> null
+        }
 }
 
 /**

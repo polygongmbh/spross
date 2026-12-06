@@ -130,3 +130,5 @@ a second component takes a parameter tried and found not to fit.
 A noun's article wears its gender's hue (`Palette.der`/`die`/`das`, `Gender`);
 a noun taking both genders (l'élève) stays neutral.
 Colors come from `Palette` only.
+A status icon is a `Mark`, one symbol in one color on each phone:
+a screen picks the mark and never tints it, so no symbol means two things by color alone.

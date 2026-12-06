@@ -42,6 +42,8 @@ import net.spross.kern.box.BoxBrowser
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.ShelfControl
 import net.spross.kern.box.StageCounts
+import net.spross.kern.design.Mark
+import androidx.compose.foundation.layout.size
 
 /**
  * A foldable group row — a hairline and no card of its own, so the area cards below stay
@@ -185,7 +187,7 @@ internal fun AreaSection(
 
 /**
  * The shelf's own control as kern's [ShelfControl] names it: a plus, a minus taking the queue
- * back out as a batch, or a check — jade once settled, green otherwise.
+ * back out as a batch, or the shelf's mark ([ShelfControl.mark]).
  * Icon-only, so the heading stays one line tall; the spoken label names the area.
  */
 @Composable
@@ -201,15 +203,15 @@ internal fun QueueControl(
     } else if (control == ShelfControl.Unqueue) {
         QueueButton(QueueDirection.Out, chrome.a11yBoxShelfUnqueue.format(areaName), onUnqueue)
     } else {
-        Text(
-            SEAL,
-            color = if (control == ShelfControl.Settled) Theme.colors.settled else Theme.colors.success,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier
-                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                .padding(Theme.spacing.md)
-                .clearAndSetSemantics {}, // why: a minor status mark; the bar already says the area is done
-        )
+        control.mark?.let {
+            MarkIcon(
+                it,
+                Modifier
+                    .padding(Theme.spacing.md)
+                    .size(24.dp)
+                    .clearAndSetSemantics {}, // why: a minor status mark; the bar already says the area is done
+            )
+        }
     }
 }
 
@@ -271,7 +273,8 @@ fun AreaChip(
                 // Two counts where the bar beneath draws three stages: there is room here for
                 // the split that matters (cleared the bar, or not yet), and the bar carries
                 // the finer one.
-                CountLabel("$SEAL ${chrome.countLine(chrome.progressAllSettledCountOne, chrome.progressAllSettledCount, settled)}", Theme.colors.settled)
+                // layer-ok: the settled count wears the settled stage's own mark
+                CountLabel(chrome.countLine(chrome.progressAllSettledCountOne, chrome.progressAllSettledCount, settled), Theme.colors.settled, Mark.Settled)
                 CountLabel("$LEAF ${chrome.countLine(chrome.progressAllGrowingCountOne, chrome.progressAllGrowingCount, allGrowing)}", Theme.colors.success)
                 // why: the padlock carries the "locked", so the text only names what is
                 // locked — and it appears only when it says something.
@@ -285,14 +288,17 @@ fun AreaChip(
 }
 
 @Composable
-private fun CountLabel(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodySmall,
-        color = color,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-    )
+private fun CountLabel(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant, mark: Mark? = null) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
+        mark?.let { MarkIcon(it, Modifier.size(14.dp)) }
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            color = color,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** What an area the statistics have not caught up with draws: a bar with nothing on it. */

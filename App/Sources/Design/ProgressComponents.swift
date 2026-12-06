@@ -6,9 +6,6 @@ import SwiftUI
 // Small reusable stat pieces. All color-coded elements also carry their
 // meaning in text or icons (colorblind-safe).
 
-/// The settled mark, worn by a settled word, a settled shelf and the count of settled words.
-let settledSymbol = "checkmark.seal.fill"
-
 // MARK: AreaChip
 
 /// Per-area chip: emoji + name + settled/growing counts over a bar that
@@ -106,7 +103,8 @@ struct AreaChip: View {
         let lockedPhrases = stats?.lockedPhrases ?? 0
         return HStack(spacing: Theme.spacing.md) {
             Label("progress.allSettledCount \(stats?.allSettledCards ?? 0)",
-                  systemImage: settledSymbol)
+                  // layer-ok: the settled count wears the settled stage's own mark
+                  systemImage: Mark.settled.symbol)
                 .foregroundStyle(Theme.colors.settled)
             Label("progress.allGrowingCount \(Int(stats?.allGrowing ?? 0))", systemImage: "leaf.fill")
                 .foregroundStyle(Theme.colors.success)
@@ -151,15 +149,9 @@ struct StageBadge: View {
         }
     }
 
-    /// The area row's own icon at the settled end; Growing gets one, and the two
-    /// amber stages share the leaf their shared color already pairs them by.
-    private var icon: String {
-        switch stage {
-        case .settled: return settledSymbol
-        case .growing: return "checkmark.circle.fill"
-        case .fresh, .lapsed: return "leaf.fill"
-        }
-    }
+    /// The stage's mark (`ActiveStage.mark`); the two amber stages wear none and share
+    /// the leaf their shared color already pairs them by.
+    private var icon: String { stage.mark?.symbol ?? "leaf.fill" }
 
     var body: some View {
         Group {

@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathBuilder
+import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
@@ -19,8 +20,9 @@ import androidx.compose.ui.unit.dp
  * that cannot take a tint.
  *
  * They are cut to one system: a 24 unit box, a 2 unit stroke, round caps and joins.
- * They are drawn in black and TINTED at the call site — `Icon` color-filters the whole
- * vector — so every glyph takes `Theme.colors` like the text it sits with.
+ * They are drawn in black and TINTED — `Icon` color-filters the whole vector:
+ * a status mark in its one color through [MarkIcon], every other glyph at the call site
+ * in `Theme.colors` like the text it sits with.
  *
  * PICTURES are not affordances and stay emoji: the card's own illustration, the sprout, the
  * Workshop's 🔢 and 🔤. Those carry the app's warmth and the iOS cut keeps them too — it
@@ -34,7 +36,19 @@ object SprossIcons {
         moveTo(18f, 6f); lineTo(6f, 18f)
     }
 
-    /** Confirmed — a right answer, a settled card, the verdict that says it came. */
+    /** A settled word or shelf: a scalloped seal with a check cut out (Material's "verified"). */
+    val Seal: ImageVector = ImageVector.Builder(
+        name = "Seal", defaultWidth = SIZE.dp, defaultHeight = SIZE.dp, viewportWidth = SIZE, viewportHeight = SIZE,
+    ).addPath(
+        addPathNodes(
+            "M23,12l-2.44,-2.79l0.34,-3.69l-3.61,-0.82L15.4,1.5L12,2.96L8.6,1.5L6.71,4.69L3.1,5.5L3.44,9.2L1,12" +
+                "l2.44,2.79l-0.34,3.7l3.61,0.82L8.6,22.5l3.4,-1.47l3.4,1.46l1.89,-3.19l3.61,-0.82l-0.34,-3.69L23,12z" +
+                "M10.09,16.72l-3.8,-3.81l1.48,-1.48l2.32,2.33l5.85,-5.87l1.48,1.48L10.09,16.72z",
+        ),
+        fill = SolidColor(Color.Black),
+    ).build()
+
+    /** Confirmed — a right answer, the verdict that says it came. */
     val Check = stroked("Check") {
         moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 6.5f)
     }
