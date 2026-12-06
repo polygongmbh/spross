@@ -77,9 +77,7 @@ Nothing wears a prefix one scope wider than what it serves.
   Reading matter and the run it prepares you for are ONE surface:
   a look-up five taps inside a running drill is a look-up nobody makes.
   The run comes first because it is what the page is opened for.
-  Every page wears the app's corners -- the X out on the left, the run in on the right --
-  and the right one repeats the start button on purpose:
-  it is the one still in reach from inside the reading.
+  The start stays in reach from inside the reading, so the page repeats it on purpose.
 - **The picks are never stored** -- they last as long as the screen does,
   so a page reopened offers the defaults.
   The stored Sprosse is written by a closing RUN, never by the page.
