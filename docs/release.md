@@ -19,7 +19,7 @@ then order the bullets from what most learners meet to what fewest do.
 
 The number is a judgment call; `release.sh` prints commit counts as guidance.
 
-- A major introduces a non-reversible breaking storage format change.
+- A major breaks with what came before for good: a storage format that cannot be read back, a platform version left behind, or a change to how the app reaches the learner.
 - A minor adds something the learner can do or learn that was not there: a new area, drill, screen or mode.
 - A patch refines what was there — fixes, wording, layout, look, recordings — however many learners meet it.
 - The counts are a prompt, not a rule:
