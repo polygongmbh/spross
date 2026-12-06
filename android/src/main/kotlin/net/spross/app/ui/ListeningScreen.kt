@@ -52,11 +52,6 @@ import net.spross.kern.listen.question
  * hold back — and the meaning arrives with its reading, which is the one moment of the turn
  * where the word and what it means meet. The picture comes with it for the same reason.
  *
- * There is no mute button: entering a surface whose only content is a sound is itself the
- * request to hear one (`docs/audio.md`), so neither mute reaches this screen and a switch
- * would only offer to break it. There is no end screen and no progress either — a run the
- * learner ends when they like has nothing to celebrate, and nothing here is being graded.
- *
  * The set of controls, their order, their copy and their states are the OTHER phone's too;
  * only the drawing is this one's (`docs/design.md` § App structure).
  */
@@ -138,11 +133,6 @@ private fun BackFromRun(chrome: Chrome, onClose: () -> Unit) {
 internal val ListeningCornerHeight = 52.dp
 
 /**
- * Reporting the word on air takes two forms: that what the learner just HEARD sounds off, in
- * one tap and nothing typed, and the review's own report form for anything else. One entry
- * rather than two, because both are about the same word and neither is a control the run
- * needs at a glance.
- *
  * The form needs reading and maybe typing, which a word talking over it gets in the way of:
  * the run waits while it is up, and plays on when it closes.
  */
