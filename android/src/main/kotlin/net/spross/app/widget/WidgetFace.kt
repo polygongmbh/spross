@@ -55,15 +55,6 @@ object WidgetFaces {
      */
     val WINDOW: Int = minOf(GRID_CELLS, WidgetSnapshotBuilder.DEFAULT_EXPOSURE_LIMIT)
 
-    /**
-     * How long one window stands before the head moves on ([net.spross.kern.snapshot.WidgetRotation]).
-     *
-     * Half an hour rather than the iOS timeline's quarter: a Glance tile has no timeline
-     * of future entries to hand the host, so a window only changes when the tile is
-     * redrawn, and the shortest period the platform will schedule is thirty minutes.
-     */
-    const val ROTATION_MILLIS: Long = 30 * 60 * 1000
-
     /** A card with no picture of its own still needs one, and this is the app's own stand-in. */
     private const val FALLBACK_PICTURE = "🗂️"
 
@@ -79,7 +70,7 @@ object WidgetFaces {
         // The window stays in kern's ranking order from its head on: a tile takes as many cells as its shape fits off the FRONT of this list, and a
         // window sorted by length would hand a one-cell tile the shortest word rather than
         // the one most worth seeing. Where the cells then land is [GridFace]'s.
-        val words = view.window(nowEpochMillis, WINDOW, ROTATION_MILLIS).map {
+        val words = view.window(nowEpochMillis, WINDOW).map {
             WidgetWord(it.emoji ?: FALLBACK_PICTURE, it.article, it.gender, it.text, it.sourceText, it.lengthRank)
         }
         val tz = TimeZone.getDefault().id

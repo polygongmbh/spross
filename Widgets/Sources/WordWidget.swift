@@ -141,10 +141,10 @@ struct WordProvider: TimelineProvider {
     /// Cells in the large family's poster grid (2 × 3).
     private static let listSize = 6
 
-    /// How long one window stands: the timeline hands WidgetKit an entry per quarter hour.
-    private static let stepMillis: Int64 = 15 * 60 * 1000
+    // layer-ok: kern `WidgetRotation.STEP_MILLIS`, copied for the same reason as the head below.
+    private static let stepMillis: Int64 = 30 * 60 * 1000
 
-    /// Up to 6 h of 15-minute entries cycling through attention-worthy cards.
+    /// Up to 12 h of half-hour entries cycling through attention-worthy cards.
     /// The compact families see one rotating card; the list families see a
     /// rotating window of up to `listSize` cards plus box stats.
     /// `nil` when there is no box to render — the caller falls back to the sprout.

@@ -12,8 +12,7 @@ Neighbors: the snapshots they decode `snapshots.md`, the review card on the phon
   Only the picker advertises with a sample box, and only where a picker can hold one:
   iOS previews the gallery entry from a made-up box, while the Android widget picker gets the app's own mark rather than a second layout written to say what a real tile says better.
   Every family names its tap destination, so the tile opens the app in that state too.
-- **A tile rotates when it is redrawn, not on a schedule of its own** (`WidgetRotation`, `WidgetFace.ROTATION_MILLIS`):
-  iOS hands its host a timeline of quarter-hour entries, a Glance tile moves on the half hour,
+- **A tile rotates on the half hour on both phones, read off the clock** (`WidgetRotation.STEP_MILLIS`),
   and the app pushes a redraw on every persist,
   so the numbers are as fresh as the last answer and the words turn over whether or not anyone opened the app.
 - Watch: one graded **multiple-choice** loop —

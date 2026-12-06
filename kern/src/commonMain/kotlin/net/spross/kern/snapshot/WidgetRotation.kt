@@ -6,10 +6,16 @@ package net.spross.kern.snapshot
  * The head walks kern's attention ranking one row per step, and its position is read off the
  * clock itself, epoch-aligned — so a tile that reloads, or a host that rebuilds its timeline,
  * picks the rotation up where it stands instead of starting it over at the first row.
- * How long a step lasts and how many rows a tile shows are the platform's:
- * each host schedules redraws at its own shortest period, and each tile family holds its own count.
+ * How many rows a tile shows is the platform's: each tile family holds its own count.
  */
 object WidgetRotation {
+
+    /**
+     * How long one window stands before the head moves on, on every platform.
+     * A Glance tile has no timeline to hand its host and is redrawn at most every thirty minutes,
+     * so the half hour is the shortest step both phones can keep.
+     */
+    const val STEP_MILLIS: Long = 30 * 60 * 1000
 
     /**
      * Indices into [rowCount] rows, head first, in ranking order from the head on:

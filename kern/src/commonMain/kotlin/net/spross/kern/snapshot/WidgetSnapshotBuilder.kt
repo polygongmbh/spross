@@ -150,8 +150,8 @@ class WidgetSnapshotView internal constructor(private val doc: WidgetSnapshotDoc
     }
 
     /** The rows a tile of [count] cells shows at [nowEpochMillis], head first ([WidgetRotation]). */
-    fun window(nowEpochMillis: Long, count: Int, stepMillis: Long): List<WidgetExposure> =
-        WidgetRotation.window(entries.size, nowEpochMillis, count, stepMillis).map { entries[it] }
+    fun window(nowEpochMillis: Long, count: Int): List<WidgetExposure> =
+        WidgetRotation.window(entries.size, nowEpochMillis, count, WidgetRotation.STEP_MILLIS).map { entries[it] }
 
     /** The language the tile's own chrome is written in, the one the app's chrome follows. */
     val chromeLanguage: String get() = doc.chromeLanguage
