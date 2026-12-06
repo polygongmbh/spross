@@ -89,7 +89,7 @@ Nothing wears a prefix one scope wider than what it serves.
   spoken in the language being learned (`audio.md`).
 - **Two to four authored prose notes sit under a generated table**,
   on what trips a learner up in that language.
-- **Every Sprosse row is ONE line**, named for what the Sprosse asks or adds.
+- **Every Sprosse row is named for what the Sprosse asks or adds.**
 - **What is not open yet keeps its row and states its price**,
   out of kern's unlock table rather than a number authored beside it.
   Where the Sprossen are not earned at all -- the atlas' and the calendar's --
@@ -108,17 +108,12 @@ Nothing wears a prefix one scope wider than what it serves.
 - **A run that has slipped once clears nothing more**, in every drill that files Sprossen;
   what a run files and where the next one opens are kern's (`SprosseMark`, `DrillBookings`, `NumbersMode.entrySprosse`).
 - **An endless run offers its exit where it is wanted, and pauses at a natural stop** (`DrillRunProgress.offersFinish`, `DrillPacing`).
-  The pause stands in place of the question on the round summary's own screen
-  and wears the round's exit pair: one closes the run as the X does, the other goes on with the SAME run.
+  The pause wears the round's exit pair: one closes the run as the X does, the other goes on with the SAME run.
   What ends a run unasked is running OUT of questions:
   a run asks each prompt once, so a ladder answered out hands its figures over.
 - **A run is a FULL screen however it was started, and its X is the one way out.**
-  The four overviews open theirs in a cover;
-  the scrambles and the opposites the hub opens directly wear the same one.
 - **A closed run has no screen of its own** (`DrillRunSummary`):
-  its figures are one tile on the page that started it,
-  or on the hub card for a drill opened straight from the hub;
-  the tile reports the run just closed, so the app going to the background clears it.
+  its figures are one tile that reports the run just closed, so the app going to the background clears it.
 - **Only the numbers, atlas and calendar ladders keep a RECORD of their own** --
   the longest clean answer streak and the most answers one run took.
   The letter drill, the two scrambles and the opposites keep none,
