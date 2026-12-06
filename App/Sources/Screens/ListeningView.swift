@@ -70,12 +70,10 @@ struct ListeningView: View {
 
     // MARK: - Reporting
 
-    /// One flag beside the timer, and behind it the two things a learner
-    /// may want to say about the word on air: that what they just HEARD sounds
-    /// off, in one tap and nothing typed, and the review's own report form for
-    /// anything else. One button rather than two, because both are about the
-    /// same word and neither is a control the run needs at a glance.
-    /// The flag fills once the word carries a report.
+    /// Reporting the word on air takes two forms: that what the learner just
+    /// HEARD sounds off, in one tap and nothing typed, and the review's own
+    /// report form for anything else. One entry rather than two, because both
+    /// are about the same word and neither is a control the run needs at a glance.
     @ViewBuilder
     private var reportMenu: some View {
         if let turn, model.isReportable(turn.cardId) {

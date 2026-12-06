@@ -126,6 +126,8 @@ A session ends with at most one simulator or emulator running, the one the owner
   what has one place in the code is documented there (KDoc, Swift doc comment),
   and what carries no weight for a future decision goes to `docs/archive/` or is cut;
   a needed cross-link means a fact is filed in the wrong doc.
+  Which screen holds which control, where it sits, how it looks and how big it is is the code's;
+  a doc keeps what the code cannot say: the why, a rule across screens or platforms, a ruled-out alternative.
 - A rule states what to do, in positive terms.
 - Before editing any `.md` file, read its first three lines — heading, scope and layout, neighbors — keep them true in the same edit,
   put what the scope excludes where the neighbors point, and keep file-describing prose to those lines.
