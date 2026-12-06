@@ -59,14 +59,11 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   A tap is a request, so it plays under `.playback`.
   App-fired sounds stay `.ambient` (`AudioSession`).
   The audio setting's hint line names the gesture once.
-- **Speaker icon follows the surface.**
-  Card/drill: the speaker beside the word is the control;
-  a form with no audio drops the icon; the card holds its height regardless.
-  Reference pages: content is the control (tap a row to hear it),
-  one hint line under the heading, shown only where the device can say the language.
-  Credits: a row plays the recording it credits (never a voice in its place),
-  and each row carries a small trailing link to its Commons page, the one per-row icon on any list.
-  Alphabet sheet keeps glyphs (rows disagree about what they hold).
+- **A speaker icon marks a word that sounds on a card or drill; elsewhere the content is the control.**
+  A form with no audio drops the icon, and the card holds its height regardless.
+  Reference pages: tap a row to hear it, with one hint line shown only where the device can say the language.
+  Credits: a row plays the recording it credits (never a voice in its place).
+  The alphabet sheet keeps glyphs (rows disagree about what they hold).
   Drill prompts in the learning language draw a speaker (same rule as a card).
   Revealed letter: no speaker (the glyph is not a form);
   dictated word: speaker (it is a word in the learning language).
@@ -79,9 +76,7 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   ON lifts autoplay past a silenced phone, OFF silences it.
   From following the phone a tap turns it ON, since a tap there is a request to hear;
   after that it toggles between ON and OFF.
-  Its icon names what autoplay does now:
-  a bell where the silent switch decides (iOS's own sign for it),
-  a speaker where it plays past the switch, a slashed speaker where the app is muted.
+  Its icon names what autoplay does now (`SessionScaffold`).
   The middle state is iOS's: Android's media stream ignores the ringer, so there it is ON.
 - **The audio setting's "No autoplay" is stored; the top-bar switch holds for the launch.**
   Every launch starts at following the phone, or muted where "No autoplay" is stored, on both phones.
@@ -93,7 +88,7 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   "Can't listen right now?" on screen (`AnswerControls.cantListen`).
 - **A screen about to play words at a very low volume says so.**
   Review cards and drills while reading aloud is on, the letter drill and Listening always:
-  a line under the top bar asks for the volume to come up, and goes once it has.
+  a line asks for the volume to come up, and goes once it has.
   The threshold is kern's (`isVolumeLow`); it never holds a sound or a card back.
   Android's ringer mode is not read (silencing notifications leaves media playing).
 - **Audio setting: three-way row -- No autoplay, Recordings, Speech.**
