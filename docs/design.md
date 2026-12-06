@@ -96,7 +96,6 @@ What licenses a second component is a parameter attempted and found not to carry
 - **The companion**: the box briefs a chat assistant
   and reads the conversation's answer back as own words (`Briefing`, `Harvest`),
   pasted or from a file (`WordListFile`); every box briefs, one no round has opened as a beginner's talk.
-  It is a card of its own, never folded into the day's card.
   The prompt text is never shown, only the loop it runs.
   Of what comes back, only the new group arrives ticked (`HarvestKind`).
 - **The trees**: one tree per area, catalog order.
