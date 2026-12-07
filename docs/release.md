@@ -18,16 +18,12 @@ These rules follow the shared guidelines' `release-notes.md`, in the learner's w
 
 ## Version numbers
 
-The number is a judgment call; `release.sh` prints commit counts as guidance, a prompt rather than a rule.
-
 - A major breaks with what came before for good:
   a storage format that cannot be read back, a platform version left behind, a new way the app reaches the learner.
 - A minor adds something the learner can newly do or learn: a new area, drill, screen or mode.
-- A patch refines what was there — fixes, wording, layout, look, recordings — however many learners meet it;
-  a feature reached from one button in a corner is a patch, however many `feat:` commits it took.
-- Every upload is its own version; a fix after an upload is the next patch.
-- A version leaves out a zero patch, 10.1 rather than 10.1.0, everywhere it is written:
-  the tag, the changelog, the build and the store.
+- A patch refines what was there, however many learners meet it,
+  and a feature reached from one button in a corner is one.
+- Every upload is its own version, written without a zero patch (10.1, not 10.1.0).
 
 ## Changelog
 

@@ -5,7 +5,7 @@ Usage: scripts/release.sh [--check] [--no-app] VERSION
 
 Cuts a release: changelog heading, version increment, build verification, tag, push.
 
-  VERSION      major.minor[.patch], minor and patch below 100, no zero patch: 5.7, 5.7.2
+  VERSION      major.minor[.patch], minor and patch below 100, e.g. 5.7 or 5.7.2
   --check      everything up to the tag, nothing written to origin
   --no-app     skip the app build (Linux/cloud, no Xcode)
   -h, --help   this text
@@ -36,8 +36,6 @@ esac
 echo "$VERSION" | awk -F. '
   NF < 2 || NF > 3 || $1 !~ /^[0-9]+$/ || $2 !~ /^[0-9]+$/ || (NF == 3 && $3 !~ /^[0-9]+$/) {
     print "error: version must read major.minor or major.minor.patch" > "/dev/stderr"; exit 1 }
-  NF == 3 && $3 == 0 {
-    print "error: a zero patch is left out — " $1 "." $2 " (docs/release.md)" > "/dev/stderr"; exit 1 }
   $2 >= 100 || $3 >= 100 {
     print "error: minor and patch stay under 100 — versionCode packs them two digits wide" > "/dev/stderr"; exit 1 }
 '
