@@ -52,4 +52,5 @@ An entry lands under `## Unreleased` with the work it describes;
 
 Handed to the owner at each release, never kept in the repo:
 a few short bullets in English and German, each on its own line starting with "• ",
-drawn from the version's changelog entries only, so a polish without an entry stays out.
+one per new thing the version brings;
+refinements never get a bullet of their own, at most one compressed closing bullet such as "• Smaller touches to reminders and the trees.".
