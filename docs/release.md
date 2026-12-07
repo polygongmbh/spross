@@ -26,6 +26,8 @@ The number is a judgment call; `release.sh` prints commit counts as guidance, a 
 - A patch refines what was there — fixes, wording, layout, look, recordings — however many learners meet it;
   a feature reached from one button in a corner is a patch, however many `feat:` commits it took.
 - Every upload is its own version; a fix after an upload is the next patch.
+- The App Store version's name leaves out a zero patch, so 10.0.0 is listed as 10.0;
+  the build, the tags and the changelog keep all three numbers.
 
 ## Changelog
 

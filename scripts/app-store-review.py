@@ -12,7 +12,8 @@ USAGE = """\
     scripts/app-store-review.py --apple-id ID VERSION BUILD [--no-submit]
 
 Waits until App Store Connect has processed build BUILD of VERSION, then
-opens the App Store version VERSION (or reuses it, or renames the one still being prepared),
+opens the App Store version named VERSION without a zero patch, 10.0.0 as 10.0
+(or reuses it, or renames the one still being prepared),
 attaches the build, fills each localization's What's New from marketing/whats-new.md,
 adds the version to the app's iOS review draft, where the tag's new recording packs already wait,
 and submits the draft; --no-submit leaves the submitting to the owner.
@@ -81,10 +82,11 @@ def main():
 
     build = processed_build(args.apple_id, args.version, args.build)
     api = Api()
-    version = app_store_version(api, args.apple_id, args.version)
+    name = re.sub(r'\.0$', '', args.version)
+    version = app_store_version(api, args.apple_id, name)
     api.call('PATCH', '/appStoreVersions/%s/relationships/build' % version,
              {'data': {'type': 'builds', 'id': build}})
-    print('App Store version %s carries build %s' % (args.version, args.build))
+    print('App Store version %s carries build %s of %s' % (name, args.build, args.version))
 
     localizations, _ = api.all('/appStoreVersions/%s/appStoreVersionLocalizations' % version, limit=50)
     for localization in localizations:
@@ -104,7 +106,7 @@ def main():
         return
     api.call('PATCH', '/reviewSubmissions/%s' % submission, {'data': {
         'type': 'reviewSubmissions', 'id': submission, 'attributes': {'submitted': True}}})
-    print('submitted for App Review: %s with its recording packs' % args.version)
+    print('submitted for App Review: %s with its recording packs' % name)
 
 
 if __name__ == '__main__':
