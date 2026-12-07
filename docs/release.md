@@ -16,6 +16,10 @@ Between releases a new entry lands anywhere in `## Unreleased` and existing ones
 the section is reviewed once, right before the cut, against the rules below:
 prune and merge, reword for the learner,
 then order the bullets from what most learners meet to what fewest do.
+Once the tag is pushed, the App Store's "What's New" is handed to the owner to paste, not kept in the repo:
+a few short bullets in English and German, each on its own line starting with "• ",
+the iPhone changes a learner notices most since the last release, in the app's own words,
+plus a one-sentence `Summary:` / `Zusammenfassung:`.
 
 The number is a judgment call; `release.sh` prints commit counts as guidance.
 
