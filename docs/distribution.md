@@ -154,13 +154,15 @@ Each language's `catalog/audio/<lang>/` is an Apple-hosted Background Assets pac
 which the app downloads for the learner's pair (`RecordingPacks.swift`) through its downloader extension, `SprossDownloader`.
 Debug builds bundle every recording and fetch nothing.
 
-`scripts/audio-packs.py upload`, the tag's step before the archive, packages and uploads each language whose manifest changed.
+`scripts/audio-packs.py upload`, the tag's step before the archive, packages and uploads each language whose manifest changed,
+then puts each new version into the app's iOS review draft in App Store Connect, opening one where none is.
 The tag `audio-pack/<lang>/<manifest hash>` marks an uploaded manifest, so an unchanged pack is never uploaded again.
 Apple serves a pack version independently of the build:
 internal TestFlight testers get the newest processed version at once,
 while external testers and the App Store get a version only after review.
-The first versions go to review in the same submission as an app version;
-a later version is added to the next submission in the App Store Connect UI, or submitted on its own.
+Submitting the draft stays the owner's, with the release's app version added to it in App Store Connect,
+so a version and the packs it may need go to review together;
+`scripts/audio-packs.py draft` adds a language by hand where the upload's draft step failed.
 A pack only ever answers for the paths it holds, and every surface speaks with the live voice while one is missing,
 so an app version that is ahead of its packs plays what it can.
 

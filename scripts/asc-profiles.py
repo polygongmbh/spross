@@ -17,25 +17,17 @@ import argparse
 import base64
 import datetime
 import hashlib
-import json
 import os
 import plistlib
 import re
 import subprocess
 import sys
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
+
+from asc_api import Api, log
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = "https://api.appstoreconnect.apple.com/v1"
 PROFILE_DIR = os.path.expanduser("~/Library/Developer/Xcode/UserData/Provisioning Profiles")
 KINDS = {"app-store": ("IOS_APP_STORE", "App Store")}
-
-
-def log(*parts):
-    print(*parts, file=sys.stderr)
 
 
 def targets():
@@ -49,54 +41,6 @@ def targets():
         elif target and (m := re.search(r'PRODUCT_BUNDLE_IDENTIFIER: "\$\(APP_ID_PREFIX\)([^"]*)"', line)):
             found[target] = prefix + m.group(1)
     return found
-
-
-def der_to_raw(sig):
-    """ECDSA signature from openssl's DER SEQUENCE{r, s} to the JWS r||s form."""
-    def integer(at):
-        assert sig[at] == 2
-        size = sig[at + 1]
-        return sig[at + 2:at + 2 + size].lstrip(b"\0").rjust(32, b"\0"), at + 2 + size
-    r, at = integer(2 if sig[1] < 0x80 else 3)
-    s, _ = integer(at)
-    return r + s
-
-
-def token():
-    b64 = lambda raw: base64.urlsafe_b64encode(raw).rstrip(b"=")
-    now = int(time.time())
-    header = {"alg": "ES256", "kid": os.environ["ASC_KEY_ID"], "typ": "JWT"}
-    claims = {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"}
-    signing_input = b64(json.dumps(header).encode()) + b"." + b64(json.dumps(claims).encode())
-    der = subprocess.run(["openssl", "dgst", "-sha256", "-sign", os.environ["ASC_KEY_PATH"]],
-                         input=signing_input, capture_output=True, check=True).stdout
-    return (signing_input + b"." + b64(der_to_raw(der))).decode()
-
-
-class Api:
-    def __init__(self):
-        self.auth = {"Authorization": "Bearer " + token(), "Content-Type": "application/json"}
-
-    def call(self, method, url, body=None):
-        url = url if url.startswith("https:") else API + url
-        request = urllib.request.Request(url, method=method, headers=self.auth,
-                                         data=json.dumps(body).encode() if body else None)
-        try:
-            with urllib.request.urlopen(request) as response:
-                raw = response.read()
-        except urllib.error.HTTPError as error:
-            sys.exit(f"{method} {url.split('?')[0]}: HTTP {error.code} {error.read().decode()[:600]}")
-        return json.loads(raw) if raw else None
-
-    def all(self, path, **query):
-        """Every page of a list, data and included."""
-        url, data, included = path + "?" + urllib.parse.urlencode(query), [], []
-        while url:
-            page = self.call("GET", url)
-            data += page["data"]
-            included += page.get("included", [])
-            url = page.get("links", {}).get("next")
-        return data, included
 
 
 def keychain_sha1s():
