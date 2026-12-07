@@ -15,7 +15,7 @@ Waits until App Store Connect has processed build BUILD of VERSION, then
 opens the App Store version named VERSION without a zero patch, 10.0.0 as 10.0
 (or reuses it, or renames the one still being prepared),
 attaches the build, fills each localization's What's New from marketing/whats-new.md,
-adds the version to the app's iOS review draft, where the tag's new recording packs already wait,
+adds the version to the app's iOS review draft, beside anything already waiting there (new asset packs),
 and submits the draft; --no-submit leaves the submitting to the owner.
 Reads ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (the .p8) from the environment.
 """
@@ -106,7 +106,7 @@ def main():
         return
     api.call('PATCH', '/reviewSubmissions/%s' % submission, {'data': {
         'type': 'reviewSubmissions', 'id': submission, 'attributes': {'submitted': True}}})
-    print('submitted for App Review: %s with its recording packs' % name)
+    print('submitted for App Review: %s and whatever else the draft held' % name)
 
 
 if __name__ == '__main__':

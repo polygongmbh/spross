@@ -51,8 +51,8 @@ if [ -n "$LAST" ]; then
 fi
 
 # why: the tag's run fills App Store Connect from this file, so last release's text would ship again.
-if [ -n "$LAST" ] && git diff --quiet "$LAST" -- marketing/whats-new.md; then
-  echo "error: marketing/whats-new.md is unchanged since $LAST — write this release's App Store text (docs/release.md)" >&2
+if ! grep -q '^• ' marketing/whats-new.md || { [ -n "$LAST" ] && git diff --quiet "$LAST" -- marketing/whats-new.md; }; then
+  echo "error: marketing/whats-new.md holds no new App Store text — write this release's (docs/release.md)" >&2
   exit 1
 fi
 
