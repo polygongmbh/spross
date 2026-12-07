@@ -12,7 +12,7 @@ xdevice --release --all              # your own devices ($APPLE_DEVICES) — a s
 
 The script owns the mechanical half (`--help`);
 two things stay yours: which number, and what the entries say.
-Once the tag is pushed, the App Store's "What's New" is handed to the owner to paste.
+The tag's run submits the release for App Review by itself (`docs/distribution.md`).
 
 These rules follow the shared guidelines' `release-notes.md`, in the learner's words.
 
@@ -50,7 +50,8 @@ An entry lands under `## Unreleased` with the work it describes;
 
 ## The App Store's "What's New"
 
-Handed to the owner at each release, never kept in the repo:
-a few short bullets in English and German, each on its own line starting with "• ",
+`marketing/whats-new.md` holds the next release's text, rewritten at each cut, which `release.sh` checks;
+the tag's run fills it into App Store Connect, one `## <locale>` section per store language.
+It is a few short bullets, each on its own line starting with "• ",
 one per new thing the version brings;
 refinements never get a bullet of their own, at most one compressed closing bullet such as "• Smaller touches to reminders and the trees.".

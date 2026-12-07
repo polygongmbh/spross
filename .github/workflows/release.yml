@@ -181,6 +181,31 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             -quiet
 
+  review:
+    name: App Review
+    # why: Apple processes the uploaded build for 10–30 minutes; a Linux runner waits for it,
+    # then submits the version with its What's New and the tag's new recording packs.
+    needs: ios
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version from tag
+        run: echo "SPROSS_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: App Store Connect API key from secret
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+        run: printf '%s' "$ASC_PRIVATE_KEY" | base64 -d > "$RUNNER_TEMP/asc.p8"
+
+      - name: Submit for App Review
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
+        run: python3 scripts/app-store-review.py --apple-id 6810577722 "$SPROSS_VERSION" "$GITHUB_RUN_NUMBER"
+
   publish:
     name: GitHub Release
     # why: the iOS job reaches users through App Store Connect, so an Apple-side failure

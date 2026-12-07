@@ -45,7 +45,8 @@ class Api:
     def __init__(self):
         self.auth = {"Authorization": "Bearer " + token(), "Content-Type": "application/json"}
 
-    def call(self, method, url, body=None):
+    def call(self, method, url, body=None, tolerate=()):
+        """The JSON answer; None for an empty one or an HTTP status in [tolerate]."""
         url = url if url.startswith("https:") else API + url
         request = urllib.request.Request(url, method=method, headers=self.auth,
                                          data=json.dumps(body).encode() if body else None)
@@ -53,6 +54,8 @@ class Api:
             with urllib.request.urlopen(request) as response:
                 raw = response.read()
         except urllib.error.HTTPError as error:
+            if error.code in tolerate:
+                return None
             sys.exit(f"{method} {url.split('?')[0]}: HTTP {error.code} {error.read().decode()[:600]}")
         return json.loads(raw) if raw else None
 
@@ -65,3 +68,23 @@ class Api:
             included += page.get("included", [])
             url = page.get("links", {}).get("next")
         return data, included
+
+
+def review_draft(api, app_id):
+    """The id of the app's iOS review submission still open for items, opened where none is."""
+    drafts, _ = api.all("/reviewSubmissions", **{"filter[app]": app_id, "filter[platform]": "IOS",
+                                                 "filter[state]": "READY_FOR_REVIEW", "limit": 5})
+    if drafts:
+        return drafts[0]["id"]
+    return api.call("POST", "/reviewSubmissions", {"data": {
+        "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
+
+
+def add_for_review(api, submission, kind, item_id):
+    """Puts one item ([kind] a relationship name such as appStoreVersion) into [submission];
+    an item already there is left as it is."""
+    api.call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission}},
+        kind: {"data": {"type": kind + "s", "id": item_id}}}}}, tolerate=(409,))
+

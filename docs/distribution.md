@@ -160,9 +160,11 @@ The tag `audio-pack/<lang>/<manifest hash>` marks an uploaded manifest, so an un
 Apple serves a pack version independently of the build:
 internal TestFlight testers get the newest processed version at once,
 while external testers and the App Store get a version only after review.
-Submitting the draft stays the owner's, with the release's app version added to it in App Store Connect,
-so a version and the packs it may need go to review together;
-`scripts/audio-packs.py draft` adds a language by hand where the upload's draft step failed.
+The run's last job, `scripts/app-store-review.py`, waits until Apple has processed the build,
+opens the App Store version with that build and `marketing/whats-new.md` as its What's New,
+adds it to the same draft and submits it, so a version and the packs it may need go to review together.
+`scripts/audio-packs.py draft` adds a language by hand where the upload's draft step failed,
+and `app-store-review.py --no-submit` prepares a release without submitting it.
 A pack only ever answers for the paths it holds, and every surface speaks with the live voice while one is missing,
 so an app version that is ahead of its packs plays what it can.
 

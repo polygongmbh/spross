@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from asc_api import Api
+from asc_api import Api, add_for_review, review_draft
 
 USAGE = """\
 The App Store build carries no recordings; each language's `catalog/audio/<lang>/`
@@ -25,7 +25,7 @@ An uploaded manifest is marked by the tag `audio-pack/<lang>/<first 12 hex of it
 so a release uploads exactly the packs whose recordings changed.
 `upload` and `draft` read ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (the .p8) from the environment.
 A new version needs App Review before the App Store serves it: it lands in the app's iOS review draft,
-which the owner submits, together with the app version a release brings (docs/distribution.md § Recording packs).
+which the tag's run submits together with the release's app version (scripts/app-store-review.py).
 """
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,21 +104,12 @@ def draft(apple_id, langs):
     api = Api()
     packs, _ = api.all('/apps/%s/backgroundAssets' % apple_id, limit=200)
     pack_ids = {p['attributes']['assetPackIdentifier']: p['id'] for p in packs}
-    drafts, _ = api.all('/reviewSubmissions', **{'filter[app]': apple_id, 'filter[platform]': 'IOS',
-                                                 'filter[state]': 'READY_FOR_REVIEW', 'limit': 5})
-    if drafts:
-        submission = drafts[0]['id']
-    else:
-        submission = api.call('POST', '/reviewSubmissions', {'data': {
-            'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
-            'relationships': {'app': {'data': {'type': 'apps', 'id': apple_id}}}}})['data']['id']
+    submission = review_draft(api, apple_id)
     for lang in langs:
         versions, _ = api.all('/backgroundAssets/%s/versions' % pack_ids['audio-' + lang], limit=200)
         newest = max((v for v in versions if v['attributes']['state'] == 'COMPLETE'),
                      key=lambda v: int(v['attributes']['version']))
-        api.call('POST', '/reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {
-            'reviewSubmission': {'data': {'type': 'reviewSubmissions', 'id': submission}},
-            'backgroundAssetVersion': {'data': {'type': 'backgroundAssetVersions', 'id': newest['id']}}}}})
+        add_for_review(api, submission, 'backgroundAssetVersion', newest['id'])
         print('audio-%s version %s is in the review draft' % (lang, newest['attributes']['version']), flush=True)
 
 
