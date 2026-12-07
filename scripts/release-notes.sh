@@ -4,7 +4,7 @@ usage() { cat <<'EOF'
 Usage: scripts/release-notes.sh VERSION
 
 Prints VERSION's CHANGELOG section, the body of its GitHub release;
-a one-entry version prints the entry its heading carries.
+an older one-entry version prints the entry its heading carries.
 An empty section is an error: a release whose version never got a changelog
 heading is a release nobody wrote notes for, worth failing the tag build over.
 EOF

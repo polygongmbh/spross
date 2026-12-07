@@ -1,10 +1,13 @@
 # Changelog
-Curated user-facing changes by version, newest first, one sentence per entry.
+Curated user-facing changes by version, newest first: a `Summary:` and a `Zusammenfassung:` line, then one sentence per entry.
 Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
 ## 10.0.0 — 2026-12-06
+
+Summary: On iPhone, Spross needs iOS 26 and is a far smaller download, and afternoon reminders look out for your streak.
+Zusammenfassung: Auf dem iPhone braucht Spross iOS 26 und ist ein viel kleinerer Download, und Erinnerungen am Nachmittag achten auf deine Serie.
 
 - On iPhone, Spross now needs iOS 26.
 - On iPhone, Spross is a far smaller download, and only the recordings of the languages you learn follow it.
