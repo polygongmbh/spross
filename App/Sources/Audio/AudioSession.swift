@@ -11,6 +11,13 @@ enum AudioSession {
     /// The category for sounds the app fires by itself.
     private(set) static var standing: AVAudioSession.Category = .ambient
 
+    /// Sets the standing category synchronously, before anything builds an audio graph:
+    /// the session starts out `.soloAmbient`, which stops other apps' audio once anything activates it,
+    /// and a session not yet active takes a category at once.
+    static func prime() {
+        try? AVAudioSession.sharedInstance().setCategory(standing)
+    }
+
     /// Applies the read-aloud setting's category at once, so a mid-session change reaches the next word.
     static func adopt(_ setting: ReadAloud) {
         standing = setting == .on ? .playback : .ambient

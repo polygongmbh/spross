@@ -13,6 +13,8 @@ struct SprossApp: App {
         // switch keeps its authority over autoplay and the feedback chimes
         // alike, unless reading aloud was switched on by hand. A deliberate tap
         // raises it per sound; the whole rule lives in AudioSession.
+        // Primed before `Pronouncer.shared` builds its engine, so music playing at launch keeps playing.
+        AudioSession.prime()
         AudioSession.adopt(Pronouncer.shared.readAloud)
     }
 
