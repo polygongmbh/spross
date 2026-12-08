@@ -13,13 +13,9 @@ import SprossKern
 /// either. So: one player node through a noise gate and one EQ into the main
 /// mixer, and nothing else.
 ///
-/// The audio session's CATEGORY is chosen per fire (`AudioSession`) — that is
-/// the only lever over the ring/silent switch — and the main thread never
-/// activates it by hand: `setActive` is synchronous, and the review loop cannot
-/// afford a hitch on a transition that carries the keyboard. Activation is
-/// implicit — starting the engine performs it, see `warmUp(url:)` for where the
-/// first one is paid — except for a ducking word, whose activation
-/// `AudioSession.prepare` makes off the main thread.
+/// The engine runs only while a word sounds: `AudioSession.beginWord` activates
+/// the session off the main thread before it starts, and `release()` stops it
+/// so the session can be handed back.
 @MainActor
 final class PronunciationPlayer {
 
@@ -38,7 +34,7 @@ final class PronunciationPlayer {
     /// The ONE format the graph is wired in. An effect that is already running
     /// refuses to be re-wired into another one (`-10868`), so the wiring is
     /// fixed and the player node converts each file into it — measured: the
-    /// mono warm-up clip arrives at its own level, unchanged. All 1126 shipped
+    /// a mono clip arrives at its own level, unchanged. All 1126 shipped
     /// recordings are 44.1 kHz stereo and convert not at all. nil is
     /// unreachable; then nothing ever sounds.
     private let wiring = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)
@@ -48,10 +44,8 @@ final class PronunciationPlayer {
     /// Which playback a pending completion belongs to — a scheduled segment
     /// calls back after `stop()` as well, and that one answers to nobody.
     private var playback = 0
-    private var warmedUp = false
     /// The word in the air, kept whole so it can be put back. The engine's I/O
-    /// is rebuilt under us on a route change — headphones, and the category
-    /// flip a tap performs (`AudioSession`) — which drops a segment scheduled a
+    /// is rebuilt under us on a route change, such as headphones, which drops a segment scheduled a
     /// moment earlier without it ever sounding. Re-arming THIS word is what
     /// spares the learner a second tap on it.
     private var pending: Request?
@@ -201,7 +195,7 @@ final class PronunciationPlayer {
         node.stop()
     }
 
-    /// Stops the engine too, so the audio session can be deactivated (`AudioSession.prepare`);
+    /// Stops the engine too, so the audio session can be handed back (`AudioSession.endWord`);
     /// the next word starts it again.
     func release() {
         stop()
@@ -219,24 +213,9 @@ final class PronunciationPlayer {
         if !play(request) { request.onFinish?() }
     }
 
-    /// Pays the process's FIRST audio-session activation — implicit, on the
-    /// main thread, inside `AVAudioEngine.start()` — with an inaudible clip,
-    /// so it never lands on a produce reveal with the keyboard up and the
-    /// answer field focused (the focus discipline in design.md is fragile
-    /// about exactly that moment). The clip runs the whole path, scheduling
-    /// and conversion included. Once per process; later calls do nothing.
-    func warmUp(url: URL) {
-        guard !warmedUp else { return }
-        warmedUp = true
-        play(url: url)
-    }
-
     /// Whether there is an audio path at all, starting the engine where it is
-    /// not running yet. Started, it is LEFT running: stopping it between words
-    /// would hand `warmUp`'s activation cost back to the very next card. A
-    /// route change (headphones in, or the category a tap raises) stops the
-    /// engine on its own — a word already in the air is put back by `rearm()`,
-    /// and one that had not started yet finds the engine stopped here.
+    /// not running yet. A route change (headphones in) stops the engine on its
+    /// own — a word already in the air is put back by `rearm()`.
     private func running() -> Bool {
         guard wiring != nil else { return false }
         // why: an output reporting 0 Hz (no hardware path, as on some simulators) makes

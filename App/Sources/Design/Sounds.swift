@@ -23,7 +23,7 @@ import UIKit
 // level in `scripts/sounds.py` reaches it. One domain for both is what makes
 // those levels mean anything.
 //
-// The session is the app's own, never activated by hand, and the chimes play
+// The session is the app's own, activated by the chime itself, and the chimes play
 // under the STANDING category (`AudioSession`) exactly as autoplay does: they
 // follow the ring/silent switch, and they follow a hand-switched read-aloud
 // past it. Only a deliberate tap on a word is louder than the phone — a chime
@@ -68,8 +68,7 @@ enum Sound {
 
     /// Loads the players off the answering path, so the first chime of a
     /// session does not pay `prepareToPlay`'s buffer allocation on the very tap
-    /// that fires it. Called beside `Pronouncer.warmUp()`, which pays the
-    /// session's first activation the same way.
+    /// that fires it.
     static func warmUp() {
         _ = correctPlayer
         _ = almostPlayer

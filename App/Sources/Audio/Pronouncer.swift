@@ -138,25 +138,19 @@ final class Pronouncer {
             onFinish?()
             return
         }
-        let ducks: Bool
-        switch trigger {
-        case .auto:
-            AudioSession.useStanding()
-            ducks = readAloud == .on
-        case .listening:
-            // why: the run took the audio OVER for its whole length
-            // (`AudioSession.useListening`), and a per-word category would hand
-            // it back mid-turn.
-            ducks = false
-        case .essential, .tap:
-            // why: `.playback` is what lets a request past the phone's switch.
-            ducks = true
-        }
         // why: one word at a time — a new fire replaces whatever is sounding.
-        silence()
+        stop()
         owedFinish = onFinish
+        // why: the run took the audio OVER for its whole length
+        // (`AudioSession.useListening`), and a word's own session would hand it back mid-turn.
+        guard trigger != .listening else {
+            sound(pronunciation, recordingURL: recordingURL, article: article,
+                  fadeDb: fadeDb, recordingOnly: recordingOnly)
+            return
+        }
         let fire = fires
-        duck(ducks) { [weak self] in
+        // why: `.playback` is what lets a request past the phone's switch; autoplay takes the standing category.
+        AudioSession.beginWord(explicit: trigger != .auto) { [weak self] in
             guard let self, fire == fires else { return }
             sound(pronunciation, recordingURL: recordingURL, article: article,
                   fadeDb: fadeDb, recordingOnly: recordingOnly)
@@ -229,38 +223,25 @@ final class Pronouncer {
     }
 
     func stop() {
-        silence()
-        release()
-    }
-
-    /// Cuts the word in the air and ends its reading, leaving other audio as ducked as it is.
-    private func silence() {
         fires += 1
         player.stop()
         speaker.stop()
         playingKey = nil
+        release()
         settle()
     }
 
-    /// A word said out: it stops pulsing, other audio comes back up, and its reading ends.
+    /// A word said out: it stops pulsing, the session is handed back, and its reading ends.
     private func ended(_ key: String) {
         clearPlaying(key)
         release()
         settle()
     }
 
-    /// Ducks other audio for a word under `.playback`, or lets it back up, then plays.
-    private func duck(_ ducks: Bool, then play: @escaping @MainActor () -> Void) {
-        // why: running I/O keeps the activation that the change has to replace.
-        if ducks != AudioSession.ducking { player.release() }
-        AudioSession.prepare(ducking: ducks, then: play)
-    }
-
-    /// Lets ducked audio back up once nothing is sounding.
+    /// Stops the engine and hands the session back, before a finish that may fire the next word.
     private func release() {
-        guard AudioSession.ducking else { return }
         player.release()
-        AudioSession.prepare(ducking: false) {}
+        AudioSession.endWord()
     }
 
     private func settle() {
@@ -274,17 +255,6 @@ final class Pronouncer {
     private func clearPlaying(_ key: String) {
         guard playingKey == key else { return }
         playingKey = nil
-    }
-
-    /// Plays the bundled silent clip once so the process's first audio-session
-    /// activation happens here rather than on a focus-bearing transition
-    /// (`PronunciationPlayer.warmUp`). Call it where nothing is typed.
-    /// The asset is generated, not recorded:
-    /// `ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 0.05 -b:a 32k silence.mp3`.
-    func warmUp() {
-        guard let url = Bundle.main.url(forResource: "silence", withExtension: "mp3")
-        else { return }
-        player.warmUp(url: url)
     }
 
     #if DEBUG

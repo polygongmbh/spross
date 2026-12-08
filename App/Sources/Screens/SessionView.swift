@@ -110,10 +110,7 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
             // why: the card-change hook does not see the FIRST card, so the
             // first turn (and with it the recall clock) begins here.
             ensureTurn()
-            // why: pays the process's first audio-session activation with an
-            // inaudible clip, here where nothing is typed — never on a produce
-            // reveal that carries the keyboard.
-            Pronouncer.shared.warmUp()
+            // why: loads the chimes here, where nothing is typed.
             Sound.warmUp()
             readAloud()
         }

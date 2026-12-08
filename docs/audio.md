@@ -62,8 +62,9 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
 - **A word ducks other audio while it sounds, where the platform lets it; chimes never duck.**
   Android ducks every word (transient may-duck focus, `WordAudioFocus`).
   iOS ducks only a word under `.playback` — a tap, the letter drill's prompt, and autoplay with reading aloud switched on by hand —
-  since `.ambient` cannot duck and only `.ambient` follows the silent switch;
-  ducking holds from activation to deactivation, so the engine stops after each such word.
+  since `.ambient` cannot duck and only `.ambient` follows the silent switch.
+  As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends,
+  so nothing holds the audio between words.
   A listening run takes the audio over instead.
   The audio setting's hint line names the gesture once.
 - **A speaker icon marks a word that sounds on a card or drill; elsewhere the content is the control.**
