@@ -11,7 +11,8 @@ import net.spross.kern.model.CardScheduling
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.model.Language
 import net.spross.kern.model.LanguageInfo
-import net.spross.kern.model.PresentationRole
+import net.spross.kern.model.PromptSide
+import net.spross.kern.model.shape
 import net.spross.kern.model.Realization
 import net.spross.kern.model.article
 import net.spross.kern.model.emojiCue
@@ -218,10 +219,7 @@ object WatchSnapshotBuilder {
             article = card.target.article,
             gender = wireGender(card),
             due = sched.due!!.toEpochMilliseconds(),
-            nextRole = when (nextRole) {
-                PresentationRole.Produce -> "produce"
-                PresentationRole.Recognize, PresentationRole.Hear -> "recognize"
-            },
+            nextRole = if (nextRole.shape.asks == PromptSide.Source) "produce" else "recognize",
             promptForm = recognitionPromptForm(card, reviewCount, arrived),
         )
     }

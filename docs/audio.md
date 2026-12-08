@@ -41,8 +41,9 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   (`scripts/audio/coverage.py --credits` lists which packs carry an `articles{}` section).
   Badge, plural line and alternates stay unspoken.
 - **Audio may never give the answer away**:
-  recognition speaks the word at once, produce says the meaning it asks by and waits for the reveal to say the word.
-  A review card and a drill task read aloud through ONE mechanism, kern's `Reading` (cues: `pronunciationCue`, `meaningCue`),
+  a card says its prompt's side as it goes up and the other side once it settles, each in the form the card shows,
+  so a prompt in the target speaks the word at once and a prompt in the source waits for the reveal to say it.
+  A review card and a drill task read aloud through ONE mechanism, kern's `Reading`,
   fired by one reader per app (iOS `Reader`, Android `rememberReadAloud`), so no screen decides what is heard.
 - **Autoplay fires only where the card holds the learner.**
   A clean correct answer says the word too, and its flip waits for the saying to end, up to a ceiling (`READING_CEILING_MS`);

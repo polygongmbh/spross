@@ -19,6 +19,30 @@ enum class PresentationRole {
     Hear,
 }
 
+/** The language a turn's prompt stands in; its answer is always in the other one. */
+enum class PromptSide { Target, Source }
+
+/**
+ * What a [PresentationRole] means, as the three choices every turn rule reads.
+ * Nothing past [shape] names a role (`RoleShapeTest`), so two roles sharing a choice behave alike on it
+ * and a side of the card reads the same whichever role asked it.
+ */
+data class TurnShape(
+    /** The language the prompt stands in. */
+    val asks: PromptSide,
+    /** The prompt plays as a sound, and the word stands written only once nothing is left to withhold. */
+    val byEar: Boolean,
+    /** The answer may be typed ([turnAnswer]); otherwise every turn is recalled and self-graded. */
+    val typable: Boolean,
+)
+
+val PresentationRole.shape: TurnShape
+    get() = when (this) {
+        PresentationRole.Produce -> TurnShape(PromptSide.Source, byEar = false, typable = true)
+        PresentationRole.Recognize -> TurnShape(PromptSide.Target, byEar = false, typable = false)
+        PresentationRole.Hear -> TurnShape(PromptSide.Target, byEar = true, typable = true)
+    }
+
 /**
  * Role of a card's next review, resolved at render time from the review-log count.
  *
@@ -120,9 +144,9 @@ fun emojiCue(givesAnswerAway: Boolean): EmojiCue =
     if (givesAnswerAway) EmojiCue.OnReveal else EmojiCue.Upfront
 
 /**
- * Emoji policy. The picture is there from the START iff role == Produce and the word
+ * Emoji policy. The picture is there from the START iff the prompt stands in the source and the word
  * has not landed — the one place it supports recall without giving the answer away,
- * since a produce prompt already names the concept in the source language and asks
+ * since such a prompt already names the concept in the source language and asks
  * for the other one. Everywhere else it waits for the reveal, in every phase: once
  * the answer is out the picture can leak nothing, and binding it to the meaning is
  * exactly what a word still matched on novelty needs.
@@ -136,7 +160,7 @@ fun emojiCue(givesAnswerAway: Boolean): EmojiCue =
  * does.
  *
  * Nothing is withheld from a learner meeting the word. The target form is on screen,
- * its sound plays ([pronunciationCue] is Upfront on every recognition prompt), and
+ * its sound plays (`TurnState.reading` says a prompt's own side as it goes up), and
  * the reveal brings meaning and picture together — which is where a first sight
  * teaches. Only WHERE the picture lands moved: off the prompt no one can grade
  * honestly, onto the typed produce turn that comes next, which is the first review
@@ -146,38 +170,11 @@ fun emojiCue(
     role: PresentationRole,
     arrived: Boolean,
 ): EmojiCue =
-    if (role == PresentationRole.Produce && !arrived) {
+    if (role.shape.asks == PromptSide.Source && !arrived) {
         EmojiCue.Upfront
     } else {
         EmojiCue.OnReveal
     }
-
-/** WHEN target-language audio may play without giving the answer away. */
-enum class PronunciationCue {
-    /** From the start — the target form is on screen from frame one. */
-    Upfront,
-
-    /** Held back until the reveal, where the form the learner owes is out. */
-    OnReveal,
-}
-
-/**
- * Pronunciation policy — the audio twin of [emojiCue], and the ONE rule both apps
- * consume rather than re-deriving the role each in their own way.
- * Recognition prompts the target itself, so hearing it teaches, and a hear turn's sound
- * IS its prompt; production asks for that very form, so the word waits for the reveal.
- */
-fun pronunciationCue(role: PresentationRole): PronunciationCue =
-    if (role == PresentationRole.Produce) PronunciationCue.OnReveal else PronunciationCue.Upfront
-
-/**
- * WHEN the learner's own side — the meaning — is said: the mirror of [pronunciationCue].
- * A produce card says it as the question, which gives nothing away;
- * everywhere else the meaning is what the card reveals, so it waits for the reveal.
- * Each side is said once, so every card pairs the word with its meaning.
- */
-fun meaningCue(role: PresentationRole): PronunciationCue =
-    if (role == PresentationRole.Produce) PronunciationCue.Upfront else PronunciationCue.OnReveal
 
 /**
  * FNV-1a 64-bit over UTF-8

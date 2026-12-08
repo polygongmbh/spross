@@ -5,6 +5,7 @@ import net.spross.kern.model.PresentationRole
 import net.spross.kern.model.TurnAnswer
 import net.spross.kern.model.PromptForm
 import net.spross.kern.model.Rating
+import net.spross.kern.model.shape
 
 /**
  * The produce/recognize turn as pure state plus one reducer, the one machine both apps drive.
@@ -52,7 +53,7 @@ class TurnMachine(
     ): TurnState = TurnState(
         card = card,
         role = role,
-        answer = answer,
+        answer = if (role.shape.typable) answer else TurnAnswer.Recalled,
         promptForm = promptForm.text,
         promptTag = promptForm.tag,
         firstExposure = firstExposure,
@@ -61,10 +62,10 @@ class TurnMachine(
         revealed = false,
         pendingRating = null,
         otherWord = null,
-        alsoMeans = grading.alsoMeans(card, role, promptForm.text),
+        alsoMeans = grading.alsoMeans(card, role.shape, promptForm.text),
         retryApproved = false,
         copyStep = null,
-        promptInText = cannotListen && role == PresentationRole.Hear,
+        promptInText = cannotListen && role.shape.byEar,
         promptShownAtMillis = nowEpochMillis,
         recallMs = 0,
     )
@@ -88,10 +89,7 @@ class TurnMachine(
     // MARK: - Typing
 
     private fun typed(state: TurnState, text: String): TurnReduction = when {
-        // Recognition is a comprehension check and is never typed (README §3), so no schedule
-        // is ever graded against a language it was not learned with. The write-out is the one
-        // field it can carry, and that is reduced before this.
-        state.role == PresentationRole.Recognize -> unchanged(state)
+        // A recalled turn has no field; the write-out is the one it can carry, and that is reduced before this.
         state.answer == TurnAnswer.Recalled -> unchanged(state)
         // The blank reveal handed the turn to the self-grade buttons; there is no field left.
         state.revealed -> unchanged(state)
@@ -154,18 +152,13 @@ class TurnMachine(
     /**
      * An explicit Check/Enter, graded once. A submit with nothing typed IS the ask to see the
      * answer ([reveal]) — the surface has ONE primary action, and its two triggers may not
-     * disagree on what a press means. Inert unless the turn is still open: recognition is
-     * never typed, a doubled Enter during the beat that follows an answer books nothing
-     * extra, and a turn already handed to the self-grade buttons neither re-grades nor
-     * re-reveals.
+     * disagree on what a press means. Inert unless the turn is still open: a doubled Enter
+     * during the beat that follows an answer books nothing extra, and a turn already handed
+     * to the self-grade buttons neither re-grades nor re-reveals.
      */
     private fun submit(state: TurnState, text: String, nowEpochMillis: Long): TurnReduction {
         val trimmed = text.trim()
-        if (state.role == PresentationRole.Recognize || state.revealed ||
-            state.feedback != TurnFeedback.Neutral
-        ) {
-            return unchanged(state)
-        }
+        if (state.revealed || state.feedback != TurnFeedback.Neutral) return unchanged(state)
         // A recalled turn has no field, so its one action can only ever ask for the answer.
         if (trimmed.isEmpty() || state.answer == TurnAnswer.Recalled) return reveal(state, nowEpochMillis)
         val graded = grading.grade(state, trimmed)
@@ -219,7 +212,7 @@ class TurnMachine(
      * grade. Idempotent, and inert on a card that was never asked by ear.
      */
     private fun showPromptText(state: TurnState): TurnReduction {
-        if (state.role != PresentationRole.Hear || state.promptInText) return unchanged(state)
+        if (!state.shape.byEar || state.promptInText) return unchanged(state)
         return TurnReduction(state.copy(promptInText = true), emptyList())
     }
 

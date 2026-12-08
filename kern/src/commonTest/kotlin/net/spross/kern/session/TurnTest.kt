@@ -126,6 +126,14 @@ class TurnTest {
         assertTrue(TurnFixture.step(green, TurnIntent.Submit("kisu")).effects.isEmpty())
     }
 
+    /** A recalled turn is self-graded, recognition always: its one action is the reveal, whatever reaches the field. */
+    @Test
+    fun aRecalledTurnAnswersSubmitWithTheReveal() {
+        val start = TurnFixture.recognize(TurnFixture.knife)
+        assertEquals(start, TurnFixture.state(start, TurnIntent.InputChanged("kisu")))
+        assertEquals(TurnFixture.state(start, TurnIntent.Reveal), TurnFixture.state(start, TurnIntent.Submit("kisu")))
+    }
+
     /** The sound-prompted produce turn: "gari" played, nothing on screen. */
     private fun byEar(card: Card = TurnFixture.car): TurnState = TurnFixture.hear(card)
 }

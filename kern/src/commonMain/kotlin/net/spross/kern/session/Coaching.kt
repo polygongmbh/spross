@@ -1,6 +1,8 @@
 package net.spross.kern.session
 
 import net.spross.kern.model.PresentationRole
+import net.spross.kern.model.PromptSide
+import net.spross.kern.model.shape
 
 /**
  * The three lines the FIRST round teaches itself with, one per moment the learner meets:
@@ -26,12 +28,14 @@ enum class CoachLine {
 object Coaching {
 
     /**
-     * The line the prompt owes — the recognition this presentation is asking for.
-     * Recognition only, and only while the answer is still hidden: produce says what it
+     * The line the prompt owes — over a word written in the target, the recognition it asks for,
+     * and only while the answer is still hidden: a prompt in the source says what it
      * wants with a field and a keyboard, and a revealed card is past the moment this describes.
      */
-    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean): CoachLine? =
-        CoachLine.Recognize.takeIf { coaching && role == PresentationRole.Recognize && !revealed }
+    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean): CoachLine? {
+        val shape = role?.shape ?: return null
+        return CoachLine.Recognize.takeIf { coaching && shape.asks == PromptSide.Target && !shape.byEar && !revealed }
+    }
 
     /**
      * The line under the answer controls: the write-out's while one stands, else the grade's,

@@ -4,16 +4,19 @@ package net.spross.kern.model
 data class PromptForm(val text: String, val tag: FormTag?)
 
 /**
- * The form a turn asks with, by role:
- * recognize rotates the target's citation, its `teaches` and every tagged form;
- * produce rotates the source's citation and those of its tagged forms whose tag the target has too,
+ * The form a turn asks with, by its [shape]:
+ * a prompt in the target rotates the target's citation, its `teaches` and every tagged form;
+ * a prompt in the source rotates the source's citation and those of its tagged forms whose tag the target has too,
  * so a prompt only ever asks for a form the answer side can give;
- * a hear turn plays the target citation.
+ * a prompt by ear plays the target citation.
  */
-fun turnPrompt(card: Card, role: PresentationRole, reviewCount: Int, arrived: Boolean): PromptForm = when (role) {
-    PresentationRole.Recognize -> rotated(card.id, recognitionForms(card.target), reviewCount, arrived)
-    PresentationRole.Hear -> PromptForm(card.target.text, null)
-    PresentationRole.Produce -> rotated(card.id, produceForms(card), reviewCount, arrived)
+fun turnPrompt(card: Card, role: PresentationRole, reviewCount: Int, arrived: Boolean): PromptForm {
+    val shape = role.shape
+    return when {
+        shape.asks == PromptSide.Source -> rotated(card.id, produceForms(card), reviewCount, arrived)
+        shape.byEar -> PromptForm(card.target.text, null)
+        else -> rotated(card.id, recognitionForms(card.target), reviewCount, arrived)
+    }
 }
 
 private fun recognitionForms(target: Realization): List<PromptForm> =

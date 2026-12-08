@@ -139,7 +139,7 @@ extension SessionView {
     /// correction's speaker and the reveal's word all turn on it.
     var answerIsMeaning: Bool {
         guard let turn else { return false }
-        return turn.answerLang != turn.card.target.lang
+        return !turn.answersInTarget
     }
 
     /// The card was asked by ear and the learner could not listen: the word

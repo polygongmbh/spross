@@ -75,8 +75,7 @@ the rules the declarations cannot state are here.
 - **Grammar display is target-side only**:
   the plural line and the article coloring render for the target realization alone
   (`model/DisplayText.kt`).
-  The plural line belongs to the reveal on every turn, whichever side the target word stands on,
-  so no role's prompt carries more than another's (`Question.Closing.plural`).
+  The plural line belongs to the reveal, whichever side the target word stands on (`Question.Closing.plural`).
 - **The reveal's family line** excludes every form already standing on screen
   (`alternates`) -- otherwise the reveal offers the learner
   the very word they are looking at as though it were another one.
@@ -94,6 +93,12 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
 - **RECOGNIZE**: prompt = one target form, **reveal + self-grade** (section 6) -- never typed.
   Phrases alternate too: self-graded sentence recognition is legitimate comprehension practice.
 - **HEAR**: prompt = the target spoken, nothing on screen; the answer is the meaning, typed in the source or recalled.
+- **A role is read only as its shape** (`TurnShape`):
+  which language the prompt stands in, whether it plays by ear, whether it may be typed.
+  Every turn rule reads those three choices, never the role (`RoleShapeTest`),
+  so two roles that share a choice cannot drift apart on it,
+  and each side of the card -- the target word, the meaning -- is built once,
+  shown and said the same whichever role put it there.
 - **Role resolution** is a pure render-time function of `(cardId, log.count, arrived, audible)`:
   - First exposure (`count == 0`) is ALWAYS recognition --
     the learner cannot produce a word never seen;
@@ -115,7 +120,7 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
 - **The target is spoken with its article; the source is not** (user ruling 2026-08-21).
 - **Emoji cue**: `emojiCue(role, growing)` answers WHEN the picture appears,
   never whether or where:
-  **Upfront** iff role == Produce and the word has not landed (section 5),
+  **Upfront** iff the prompt stands in the source and the word has not landed (section 5),
   **OnReveal** everywhere else --
   **the first exposure included** (ruling 2026-08-07).
   Why each branch falls where it does is `emojiCue`'s KDoc.

@@ -1,6 +1,5 @@
 package net.spross.kern.session
 
-import net.spross.kern.model.PresentationRole
 import net.spross.kern.model.Rating
 
 /**
@@ -16,17 +15,17 @@ import net.spross.kern.model.Rating
 internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
 
     /**
-     * Whether this miss should ask for the word to be written out: production, or the first
+     * Whether this miss should ask for the word to be written out: a prompt in the source, or the first
      * exposure — the two moments where writing the word is more than copying it back off the
      * prompt. A first exposure is the word being TAUGHT, so it is written once as it is met;
-     * a LATER recognition miss is the target having stood on screen since the first frame, and
-     * transcribing it teaches nothing the reading did not — the next review asks properly,
+     * a LATER miss on a prompt in the target is that word having stood on screen or played since the first frame,
+     * and transcribing it teaches nothing the prompt did not — the next review asks properly,
      * which is production. Only Again ever asks, and never for a word that already sticks.
      */
     fun wanted(state: TurnState, rating: Rating): Boolean =
         rating == Rating.Again &&
             state.card.target.text.isNotEmpty() &&
-            (state.role == PresentationRole.Produce || state.firstExposure) &&
+            (state.answersInTarget || state.firstExposure) &&
             !state.arrived
 
     fun reduce(state: TurnState, step: CopyStep, intent: TurnIntent): TurnReduction = when (intent) {

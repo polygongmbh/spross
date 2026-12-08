@@ -3,10 +3,7 @@ package net.spross.kern.session
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.audible
 import net.spross.kern.model.Language
-import net.spross.kern.model.PronunciationCue
-import net.spross.kern.model.counterpart
-import net.spross.kern.model.meaningCue
-import net.spross.kern.model.pronunciationCue
+import net.spross.kern.model.PromptSide
 import net.spross.kern.model.shownArticle
 
 /**
@@ -36,13 +33,9 @@ val TurnState.settled: Boolean
  * ([hearsMeaning]). [hasTargetVoice] is whether the device has a voice for the language being learned.
  */
 fun TurnState.reading(catalog: Catalog?, hasTargetVoice: Boolean): Reading {
-    val saysMeaning = hearsMeaning(Saying(heardTargetForm, card.target.lang), catalog, hasTargetVoice)
+    val saysMeaning = hearsMeaning(Saying(targetForm, card.target.lang), catalog, hasTargetVoice)
     return Reading(card.id, promptSaying(saysMeaning), answerSaying(saysMeaning))
 }
-
-/** The target form the card says — the prompted one where it goes up first, the owed word otherwise. */
-private val TurnState.heardTargetForm: String
-    get() = if (pronunciationCue(role) == PronunciationCue.Upfront) promptForm else counterpart(card.target, promptTag).text
 
 /**
  * Whether a question's meaning is said: only beside a [target] saying this device can sound —
@@ -52,13 +45,12 @@ internal fun hearsMeaning(target: Saying?, catalog: Catalog?, hasTargetVoice: Bo
     target != null && (catalog?.let { audible(target.form, target.lang, it, hasTargetVoice) } ?: hasTargetVoice)
 
 /**
- * What the card says as it goes up — the side its cue lets be heard from frame one.
- * The prompted form on the target side, so a rotated synonym is heard as itself;
+ * What the card says as it goes up — the prompt's side, in the form the card shows, so a rotated form is heard as itself;
  * the meaning only where [saysMeaning], beside a word that can be heard.
  */
 internal fun TurnState.promptSaying(saysMeaning: Boolean): Saying? = when {
-    pronunciationCue(role) == PronunciationCue.Upfront -> targetSaying(promptForm)
-    saysMeaning && meaningCue(role) == PronunciationCue.Upfront -> Saying(card.source.text, card.source.lang)
+    shape.asks == PromptSide.Target -> targetSaying(targetForm)
+    saysMeaning -> Saying(sourceForm.text, card.source.lang)
     else -> null
 }
 
@@ -74,8 +66,8 @@ internal fun TurnState.answerSaying(saysMeaning: Boolean): Saying? {
     if (!settled) return null
     val correction = (feedback as? TurnFeedback.Almost)?.correctForm
     return when {
-        pronunciationCue(role) == PronunciationCue.OnReveal -> targetSaying(correction ?: answerText)
-        saysMeaning -> Saying(correction ?: counterpart(card.source, promptTag).text, card.source.lang)
+        answersInTarget -> targetSaying(correction ?: targetForm)
+        saysMeaning -> Saying(correction ?: sourceForm.text, card.source.lang)
         else -> null
     }
 }

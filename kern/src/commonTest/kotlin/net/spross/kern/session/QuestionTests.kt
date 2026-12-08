@@ -29,6 +29,20 @@ class QuestionTests {
         assertEquals(PluralForm.Form("visu"), revealed.closing.plural)
     }
 
+    /** RULE: a role only decides which side asks; each side reads the same whichever role put it there. */
+    @Test
+    fun eachSideReadsTheSameWhicheverRoleAskedIt() {
+        val (produced, recognized, heard) = listOf(
+            TurnFixture.produce(knife), TurnFixture.recognize(knife), TurnFixture.hear(knife),
+        ).map { TurnFixture.state(it, TurnIntent.Reveal).question }
+        assertEquals(produced.prompt, recognized.answer)
+        assertEquals(recognized.answer, heard.answer)
+        assertEquals(produced.answer, recognized.prompt)
+        assertEquals(recognized.prompt, heard.prompt)
+        assertEquals(produced.closing, recognized.closing)
+        assertEquals(recognized.closing, heard.closing)
+    }
+
     @Test
     fun productionAsksWithTheSourceAndOpensOnlyOnAMiss() {
         val asking = TurnFixture.produce(knife)

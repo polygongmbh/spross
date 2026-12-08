@@ -2,10 +2,14 @@ package net.spross.kern.session
 
 import net.spross.kern.model.Card
 import net.spross.kern.model.FormTag
+import net.spross.kern.model.Counterpart
 import net.spross.kern.model.PresentationRole
+import net.spross.kern.model.PromptSide
 import net.spross.kern.model.TurnAnswer
+import net.spross.kern.model.TurnShape
 import net.spross.kern.model.Rating
 import net.spross.kern.model.counterpart
+import net.spross.kern.model.shape
 
 /**
  * Where one answer stands inside a turn.
@@ -108,11 +112,11 @@ data class CopyStep(
 data class TurnState(
     /** The card under review: what is graded, and what a write-out copies. */
     val card: Card,
-    /** [PresentationRole.Hear] moves the answer to the SOURCE side: the card asks what it means. */
+    /** How the turn was asked; every rule reads it as its [shape]. */
     val role: PresentationRole,
-    /** [TurnAnswer.Recalled] puts no field on a produce or hear turn: reveal and self-grade only. */
+    /** [TurnAnswer.Recalled] puts no field on the turn: reveal and self-grade only. */
     val answer: TurnAnswer,
-    /** The form the prompt stands on — the rotated target form on recognize. */
+    /** The form the prompt stands on, in the language [TurnShape.asks] names. */
     val promptForm: String,
     /** Which inflected form [promptForm] is; null for the citation form or a synonym. */
     val promptTag: FormTag? = null,
@@ -155,6 +159,14 @@ data class TurnState(
     /** The recall attempt in ms; 0 means unmeasured and never earns Easy. */
     val recallMs: Long,
 ) {
+    /** What [role] means, and the only thing any turn rule reads of it. */
+    val shape: TurnShape
+        get() = role.shape
+
+    /** The answer is the target word; otherwise it is the meaning. */
+    val answersInTarget: Boolean
+        get() = shape.asks == PromptSide.Source
+
     /**
      * The card carries the answer, because nothing was produced.
      * A clean answer and a typo's correction already stand in the learner's own text,
@@ -165,7 +177,7 @@ data class TurnState(
 
     /** The turn asks for the word in writing — what mounts the answer field. */
     val typesAnswer: Boolean
-        get() = role != PresentationRole.Recognize && answer == TurnAnswer.Typed
+        get() = answer == TurnAnswer.Typed
 
     /**
      * The word the card owes back is on screen and the turn is waiting on the learner:
@@ -179,40 +191,36 @@ data class TurnState(
     val answerOut: Boolean
         get() = answerRevealed || feedback is TurnFeedback.Almost
 
-    /**
-     * What had to be READ before recall could start — the prompted form on recognize and
-     * on a card asked by ear (the target word, heard or written), the source word on the
-     * produce card that was revealed.
-     */
+    /** What had to be READ before recall could start: the prompted form, heard or written. */
     val promptChars: Int
-        get() = if (role != PresentationRole.Produce) {
-            promptForm.length
-        } else {
-            card.source.text.length
-        }
+        get() = promptForm.length
+
+    /** The target word this turn puts on the card, on whichever side: the prompted form, or the one the prompt asks for. */
+    val targetForm: String
+        get() = if (shape.asks == PromptSide.Target) promptForm else counterpart(card.target, promptTag).text
+
+    /** The meaning in the prompt's form: its own where the source has one, else its citation and the marker for the rest. */
+    val sourceForm: Counterpart
+        get() = counterpart(card.source, promptTag)
 
     /**
-     * The language the ANSWER is written in — the source on a card asked by ear, which asks
-     * what the word means, the target everywhere else. The one place a field's placeholder,
+     * The language the ANSWER is written in. The one place a field's placeholder,
      * a screen reader tag and a keyboard hint read it from.
      */
     val answerLang: String
-        get() = if (role == PresentationRole.Hear) card.source.lang else card.target.lang
+        get() = if (answersInTarget) card.target.lang else card.source.lang
 
-    /**
-     * The form the turn owes back: the meaning on a card asked by ear, the target word
-     * everywhere else, in the form the prompt asks for. What a miss reveals as the answer.
-     */
+    /** The form the turn owes back, in the form the prompt asks for. What a miss reveals as the answer. */
     val answerText: String
-        get() = if (role == PresentationRole.Hear) card.source.text else counterpart(card.target, promptTag).text
+        get() = if (answersInTarget) targetForm else sourceForm.text
 
     /**
-     * A miss keeps the field open for the retype — except on a card asked by ear, whose miss
-     * was a MEANING: nothing is ever written out in the language the learner already has, so
+     * A miss keeps the field open for the retype — except where the miss was a MEANING:
+     * nothing is ever written out in the language the learner already has, so
      * the reveal stands alone and the one way on is [TurnIntent.GiveUp], an honest Again.
      */
     val retypes: Boolean
-        get() = feedback == TurnFeedback.Revealed && role != PresentationRole.Hear
+        get() = feedback == TurnFeedback.Revealed && answersInTarget
 
     /**
      * The answer a report filed from this turn carries, given the [fieldText] standing now:
