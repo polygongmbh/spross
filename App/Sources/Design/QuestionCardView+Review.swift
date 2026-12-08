@@ -35,10 +35,7 @@ extension QuestionCardView {
                 CardEmoji(emoji, cue: question.emojiCue, revealed: opens)
             }
             VStack(spacing: Theme.spacing.sm) {
-                VStack(spacing: Theme.spacing.xs) {
-                    headwordBlock(question.prompt, emphasized: false)
-                    pluralLine(question.prompt)
-                }
+                headwordBlock(question.prompt, emphasized: false)
                 if opens {
                     // why: the divider belongs beside the picture, so the reveal
                     // grows the row rather than starting a second stack under it.
@@ -57,7 +54,7 @@ extension QuestionCardView {
     /// the closing note. They are the long lines and sit beside nothing, so they take the full width.
     private var closingLines: some View {
         VStack(spacing: Theme.spacing.xs) {
-            pluralLine(question.answer)
+            pluralLine
             alternatesLine
             if let noteText {
                 Text(noteText).noteLine()
@@ -67,7 +64,7 @@ extension QuestionCardView {
     }
 
     private var hasClosingLines: Bool {
-        noteText != nil || question.answer.plural != nil || !question.closing.alternates.isEmpty
+        noteText != nil || question.closing.plural != nil || !question.closing.alternates.isEmpty
     }
 
     private var reviewEmoji: String? {
@@ -83,15 +80,12 @@ extension QuestionCardView {
                 CardEmoji(emoji, size: .hero, cue: question.emojiCue, revealed: opens)
             }
             VStack(spacing: Theme.spacing.lg) {
-                VStack(spacing: Theme.spacing.xs) {
-                    headwordBlock(question.prompt, emphasized: false)
-                    pluralLine(question.prompt)
-                }
+                headwordBlock(question.prompt, emphasized: false)
                 if opens {
                     CardReveal(note: noteText) {
                         VStack(spacing: Theme.spacing.xs) {
                             headwordBlock(question.answer, emphasized: true)
-                            pluralLine(question.answer)
+                            pluralLine
                             alternatesLine
                         }
                     }
@@ -156,8 +150,8 @@ extension QuestionCardView {
     }
 
     @ViewBuilder
-    func pluralLine(_ side: Question.Side) -> some View {
-        if let plural = side.plural {
+    var pluralLine: some View {
+        if let plural = question.closing.plural {
             Text(pluralText(plural))
                 .font(Theme.typography.subheadline)
                 .foregroundStyle(Theme.colors.textSecondary)

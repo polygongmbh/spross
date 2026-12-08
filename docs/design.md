@@ -42,7 +42,7 @@ Grade buttons live on that path only.
   A picture's slot is held whether or not the picture is in it, so a reveal never reflows the words.
   A picture that would answer the question is withheld until the reveal (`CardEmoji.Cue`).
 - Ambiguous prompts carry an area label, produce only, never graded.
-- Grammar (plural, article color) renders target-side only.
+- Grammar (plural, article color) renders target-side only; the plural line waits for the reveal on every turn.
 - Drill cards wear the same face (`drills.md`).
 
 ## Review UX rules

@@ -19,6 +19,7 @@ internal const val FORM_JOIN = " / "
 /**
  * The review card as it stands: grammar on the target side only, and only on the form the
  * catalog cites — a rotated synonym is a different word and may carry another gender or plural.
+ * The plural belongs to the reveal whatever the role, so every prompt asks as bare as every other.
  *
  * Its prompt and answer by role:
  * - recognize asks with the rotated target form and opens onto the meaning, with no context cue,
@@ -37,18 +38,14 @@ val TurnState.question: Question
         emojiCue = emojiCue(role, arrived),
         opens = answerRevealed,
         closing = Question.Closing(
+            plural = pluralForm(card.target).takeIf { shownTarget == card.target.text },
             // The prompt still stands above the reveal, so whatever form it put on screen is no alternative;
             // nor is a citation the prompt's form disagrees with (sw `lengo` under `Ziele`).
             alternates = answerForms(card, promptTag).let { forms ->
                 alternates(
                     card.target,
-                    shown = listOf(
-                        when {
-                            role == PresentationRole.Recognize -> promptForm
-                            askedByEar -> card.target.text
-                            else -> answerText
-                        },
-                    ) + if (card.target.text in forms.right) emptyList() else listOf(card.target.text) + card.target.teaches,
+                    shown = listOf(shownTarget) +
+                        if (card.target.text in forms.right) emptyList() else listOf(card.target.text) + card.target.teaches,
                     forms = forms.rightForms,
                 )
             },
@@ -58,6 +55,14 @@ val TurnState.question: Question
     )
 
 private val TurnState.askedByEar: Boolean get() = role == PresentationRole.Hear
+
+/** The target form the open card shows, on whichever side. */
+private val TurnState.shownTarget: String
+    get() = when {
+        role == PresentationRole.Recognize -> promptForm
+        askedByEar -> card.target.text
+        else -> answerText
+    }
 
 private val TurnState.promptSide: Question.Side
     get() = when {
@@ -85,14 +90,13 @@ private val TurnState.answerSide: Question.Side
         )
     }
 
-/** [form] on the target side: its article and plural only where it is the cited form, and the speaker that says it. */
+/** [form] on the target side: its article only where it is the cited form, and the speaker that says it. */
 private fun TurnState.targetSide(form: String): Question.Side {
     val article = formArticle(form)
     return Question.Side(
         text = form, lang = card.target.lang, form = Question.Form.Word,
         article = article,
         gender = card.target.shownGender(article),
-        plural = pluralForm(card.target).takeIf { form == card.target.text },
         saying = Saying(form, card.target.lang, article),
     )
 }

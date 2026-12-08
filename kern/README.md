@@ -75,6 +75,8 @@ the rules the declarations cannot state are here.
 - **Grammar display is target-side only**:
   the plural line and the article coloring render for the target realization alone
   (`model/DisplayText.kt`).
+  The plural line belongs to the reveal on every turn, whichever side the target word stands on,
+  so no role's prompt carries more than another's (`Question.Closing.plural`).
 - **The reveal's family line** excludes every form already standing on screen
   (`alternates`) -- otherwise the reveal offers the learner
   the very word they are looking at as though it were another one.

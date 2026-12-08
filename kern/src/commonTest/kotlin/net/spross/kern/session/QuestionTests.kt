@@ -4,6 +4,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import net.spross.kern.model.FormTag
+import net.spross.kern.model.PluralForm
+import net.spross.kern.model.TaggedForm
 
 /** What the card shows: the side it asks with, and the answer once there is nothing left to withhold. */
 class QuestionTests {
@@ -16,6 +19,14 @@ class QuestionTests {
         val revealed = TurnFixture.state(TurnFixture.recognize(knife), TurnIntent.Reveal).question
         assertTrue(revealed.opens)
         assertEquals("Messer", revealed.answer.text)
+    }
+
+    /** The plural is part of the reveal, whichever side the target word stands on. */
+    @Test
+    fun aRecognitionCardClosesOnThePlural() {
+        val knives = knife.copy(target = knife.target.copy(forms = listOf(TaggedForm(FormTag.PLURAL, "visu"))))
+        val revealed = TurnFixture.state(TurnFixture.recognize(knives), TurnIntent.Reveal).question
+        assertEquals(PluralForm.Form("visu"), revealed.closing.plural)
     }
 
     @Test

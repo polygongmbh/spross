@@ -49,7 +49,7 @@ data class Question(
 ) {
     /**
      * One side of the card: the prompt it asks with, or the answer it opens onto.
-     * Grammar ([article], [plural]) is set only where the side stands in the language being learned.
+     * Its [article] is set only where the side stands in the language being learned.
      */
     data class Side(
         /** What stands written; null where the side has no words — a flag asked alone, a sound, an arrangement. */
@@ -60,7 +60,6 @@ data class Question(
         val article: String? = null,
         /** The gender that tints [article] — the word's own where the article cannot show it; null where none. */
         val gender: Gender? = null,
-        val plural: PluralForm? = null,
         /** Which form [text] stands for where it cannot show it itself (`teacher` ♀ for `Lehrerin`); null marks none. */
         val marker: FormTag? = null,
         /** How many letters at the head of [text] stand as written — a word scramble's kept opening. */
@@ -95,10 +94,12 @@ data class Question(
 
     /**
      * The lines the card closes on once it opens, after the answer.
+     * [plural] is the target word's, whichever side it stood on, so no prompt shows it before the reveal;
      * [alternates] are the word's family beyond every form already on the card;
      * the app labels both and joins the forms.
      */
     data class Closing(
+        val plural: PluralForm? = null,
         val alternates: List<Alternate> = emptyList(),
         val note: ClosingNote? = null,
     )

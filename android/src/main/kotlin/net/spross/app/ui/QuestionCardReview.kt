@@ -53,7 +53,6 @@ internal fun CardContext.ReviewFace(modifier: Modifier) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     HeadwordBlock(question.prompt, emphasized = false)
-                    PluralLine(question.prompt)
                     // why: the divider belongs beside the picture, so the reveal grows the row
                     // rather than starting a second stack under it.
                     if (opens) CardReveal { HeadwordBlock(question.answer, emphasized = true) }
@@ -77,7 +76,7 @@ private fun CardContext.ClosingLines() {
         verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        PluralLine(question.answer)
+        PluralLine()
         alternatesText()?.let { CardLine(it) }
         noteText()?.let { PauseLine(it) }
     }
@@ -107,8 +106,8 @@ internal fun CardContext.HeadwordBlock(side: Question.Side, emphasized: Boolean)
 }
 
 @Composable
-internal fun CardContext.PluralLine(side: Question.Side) {
-    side.plural?.let { CardLine(pluralText(it, chrome)) }
+internal fun CardContext.PluralLine() {
+    question.closing.plural?.let { CardLine(pluralText(it, chrome)) }
 }
 
 /**
