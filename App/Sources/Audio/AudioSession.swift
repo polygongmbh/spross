@@ -5,6 +5,7 @@ import SprossKern
 /// `.ambient` obeys it, `.playback` does not, and no API reads its position.
 /// A sound the learner asked for plays under `.playback`, one the app fires by itself under `standing`,
 /// which is `.playback` only while reading aloud is switched on by hand.
+/// A word under `.playback` ducks other audio while it sounds (`prepare`); `.ambient` cannot duck.
 @MainActor
 enum AudioSession {
 
@@ -27,8 +28,49 @@ enum AudioSession {
     /// Before an autoplay or a feedback chime.
     static func useStanding() { use(standing) }
 
-    /// Before a tap, which plays through the silent switch.
+    /// Before a probe, which plays through the silent switch.
     static func useExplicit() { use(.playback) }
+
+    /// Whether a word holds the session with other audio ducked.
+    private(set) static var ducking = false
+    /// The word waiting on the session change `prepare` queued, and which change it waits on.
+    private static var waiting: (token: Int, play: @MainActor () -> Void)?
+    private static var tokens = 0
+
+    /// Brings other audio down for a word, or back up after one, then calls `play`.
+    /// iOS ducks only when the session activates and lets go only when it deactivates,
+    /// so the change activates by hand, off the main thread, and `play` waits for it;
+    /// the caller stops its I/O first, as a running engine refuses deactivation.
+    static func prepare(ducking: Bool, then play: @escaping @MainActor () -> Void) {
+        guard !listening, ducking != self.ducking else {
+            waiting = nil
+            play()
+            return
+        }
+        self.ducking = ducking
+        tokens += 1
+        let token = tokens
+        waiting = (token, play)
+        let standing = standing
+        change { session in
+            if ducking {
+                // why: a session a chime or the warm-up left active would not duck until it activates anew.
+                try? session.setActive(false)
+                try? session.setCategory(.playback, options: [.duckOthers])
+                try? session.setActive(true)
+            } else {
+                try? session.setActive(false, options: .notifyOthersOnDeactivation)
+                try? session.setCategory(standing, options: options(for: standing))
+            }
+            DispatchQueue.main.async { MainActor.assumeIsolated { resume(token) } }
+        }
+    }
+
+    private static func resume(_ token: Int) {
+        guard let waiting, waiting.token == token else { return }
+        self.waiting = nil
+        waiting.play()
+    }
 
     /// Whether the volume is too low to hear a word (kern `isVolumeLow`), for `VolumeHint`;
     /// it never withholds a sound.
@@ -45,6 +87,8 @@ enum AudioSession {
     static func useListening() {
         guard !listening else { return }
         listening = true
+        ducking = false
+        waiting = nil
         change { session in
             try? session.setCategory(.playback, mode: .spokenAudio, options: [])
             try? session.setActive(true)
@@ -65,20 +109,25 @@ enum AudioSession {
         let standing = standing
         change { session in
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
-            try? session.setCategory(standing,
-                                     options: standing == .playback ? [.mixWithOthers] : [])
+            try? session.setCategory(standing, options: options(for: standing))
         }
     }
 
-    /// `.playback` gets `.mixWithOthers` so one word does not stop other audio;
+    /// `.playback` gets `.mixWithOthers` so a chime does not stop other audio;
     /// `.ambient` mixes already and rejects the option.
+    private nonisolated static func options(for category: AVAudioSession.Category)
+        -> AVAudioSession.CategoryOptions {
+        category == .playback ? [.mixWithOthers] : []
+    }
+
     private static func use(_ category: AVAudioSession.Category) {
-        // why: a sound fired during a run would otherwise hand the run's session back.
-        guard !listening else { return }
+        // why: a sound fired during a run or a ducked word would otherwise hand its session back.
+        guard !listening, !ducking else { return }
         change { session in
+            let wanted = options(for: category)
             // why: a redundant set still posts a route change.
-            guard session.category != category else { return }
-            try? session.setCategory(category, options: category == .playback ? [.mixWithOthers] : [])
+            guard session.category != category || session.categoryOptions != wanted else { return }
+            try? session.setCategory(category, options: wanted)
         }
     }
 

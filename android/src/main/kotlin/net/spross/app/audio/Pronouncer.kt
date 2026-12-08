@@ -54,6 +54,7 @@ class Pronouncer(context: Context, private val prefs: SharedPreferences) {
         .getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     private val player = PronunciationPlayer()
     private val speaker = Speaker(context)
+    private val focus = WordAudioFocus(context)
 
     /** Path of the clip the player still holds — asking for it again needs no load. */
     private var loaded: String? = null
@@ -216,9 +217,12 @@ class Pronouncer(context: Context, private val prefs: SharedPreferences) {
         owedFinish = onFinish
         val fire = ++fires
         sounding = pronunciation
+        // why: a listening run holds focus of its own, and a word asking for more would pause it.
+        if (trigger == PronounceTrigger.Listening) focus.release() else focus.take()
         val ended: () -> Unit = {
             if (fires == fire) {
                 sounding = null
+                focus.release()
                 settle()
             }
         }
@@ -265,6 +269,7 @@ class Pronouncer(context: Context, private val prefs: SharedPreferences) {
         player.stop()
         speaker.stop()
         loaded = null
+        focus.release()
         settle()
     }
 

@@ -59,6 +59,12 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
 - **Tapping a word says it again, past both mutes.**
   A tap is a request, so it plays under `.playback`.
   App-fired sounds stay `.ambient` (`AudioSession`).
+- **A word ducks other audio while it sounds, where the platform lets it; chimes never duck.**
+  Android ducks every word (transient may-duck focus, `WordAudioFocus`).
+  iOS ducks only a word under `.playback` — a tap, the letter drill's prompt, and autoplay with reading aloud switched on by hand —
+  since `.ambient` cannot duck and only `.ambient` follows the silent switch;
+  ducking holds from activation to deactivation, so the engine stops after each such word.
+  A listening run takes the audio over instead.
   The audio setting's hint line names the gesture once.
 - **A speaker icon marks a word that sounds on a card or drill; elsewhere the content is the control.**
   A form with no audio drops the icon, and the card holds its height regardless.

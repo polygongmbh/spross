@@ -14,11 +14,12 @@ import SprossKern
 /// mixer, and nothing else.
 ///
 /// The audio session's CATEGORY is chosen per fire (`AudioSession`) — that is
-/// the only lever over the ring/silent switch — but the session is NEVER
-/// activated by hand: `setActive` is main-thread synchronous, and the review
-/// loop cannot afford a synchronous hitch on a transition that carries the
-/// keyboard. Activation stays implicit — starting the engine performs it — see
-/// `warmUp(url:)` for where the first one is paid.
+/// the only lever over the ring/silent switch — and the main thread never
+/// activates it by hand: `setActive` is synchronous, and the review loop cannot
+/// afford a hitch on a transition that carries the keyboard. Activation is
+/// implicit — starting the engine performs it, see `warmUp(url:)` for where the
+/// first one is paid — except for a ducking word, whose activation
+/// `AudioSession.prepare` makes off the main thread.
 @MainActor
 final class PronunciationPlayer {
 
@@ -198,6 +199,13 @@ final class PronunciationPlayer {
         onFinish = nil
         pending = nil
         node.stop()
+    }
+
+    /// Stops the engine too, so the audio session can be deactivated (`AudioSession.prepare`);
+    /// the next word starts it again.
+    func release() {
+        stop()
+        engine.stop()
     }
 
     /// Puts the word back after the engine's I/O was rebuilt under it. Nothing

@@ -61,6 +61,8 @@ final class Pronouncer {
 
     /// The end owed to the word sounding now, settled once however it ends.
     private var owedFinish: (@MainActor () -> Void)?
+    /// Counts fires and stops, so a word still waiting on the session is dropped once replaced.
+    private var fires = 0
 
     /// The source in force for `language`.
     func voiceSource(for language: String) -> VoiceSource {
@@ -136,21 +138,34 @@ final class Pronouncer {
             onFinish?()
             return
         }
+        let ducks: Bool
         switch trigger {
         case .auto:
             AudioSession.useStanding()
+            ducks = readAloud == .on
         case .listening:
             // why: the run took the audio OVER for its whole length
             // (`AudioSession.useListening`), and a per-word category would hand
             // it back mid-turn.
-            break
+            ducks = false
         case .essential, .tap:
-            // why: the category is what lets a request past the phone's switch.
-            AudioSession.useExplicit()
+            // why: `.playback` is what lets a request past the phone's switch.
+            ducks = true
         }
         // why: one word at a time — a new fire replaces whatever is sounding.
-        stop()
+        silence()
         owedFinish = onFinish
+        let fire = fires
+        duck(ducks) { [weak self] in
+            guard let self, fire == fires else { return }
+            sound(pronunciation, recordingURL: recordingURL, article: article,
+                  fadeDb: fadeDb, recordingOnly: recordingOnly)
+        }
+    }
+
+    /// The word itself, once the session is ready for it.
+    private func sound(_ pronunciation: Pronunciation, recordingURL: URL?, article: String?,
+                       fadeDb: Double, recordingOnly: Bool) {
         let key = Self.key(for: pronunciation)
         let lang = pronunciation.lang
         let prefersSpeech = voiceSource(for: lang) == .tts
@@ -176,6 +191,7 @@ final class Pronouncer {
         guard branch == .speech, say(key: key, text: spoken(pronunciation, article: article),
                                      language: lang, fadeDb: fadeDb)
         else {
+            release()
             settle()
             return
         }
@@ -213,16 +229,38 @@ final class Pronouncer {
     }
 
     func stop() {
+        silence()
+        release()
+    }
+
+    /// Cuts the word in the air and ends its reading, leaving other audio as ducked as it is.
+    private func silence() {
+        fires += 1
         player.stop()
         speaker.stop()
         playingKey = nil
         settle()
     }
 
-    /// A word said out: it stops pulsing and its reading ends.
+    /// A word said out: it stops pulsing, other audio comes back up, and its reading ends.
     private func ended(_ key: String) {
         clearPlaying(key)
+        release()
         settle()
+    }
+
+    /// Ducks other audio for a word under `.playback`, or lets it back up, then plays.
+    private func duck(_ ducks: Bool, then play: @escaping @MainActor () -> Void) {
+        // why: running I/O keeps the activation that the change has to replace.
+        if ducks != AudioSession.ducking { player.release() }
+        AudioSession.prepare(ducking: ducks, then: play)
+    }
+
+    /// Lets ducked audio back up once nothing is sounding.
+    private func release() {
+        guard AudioSession.ducking else { return }
+        player.release()
+        AudioSession.prepare(ducking: false) {}
     }
 
     private func settle() {
