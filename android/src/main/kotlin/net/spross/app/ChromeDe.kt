@@ -475,8 +475,8 @@ internal object ChromeDe : Chrome {
     override val sessionDoneTallyNewOnly = "%s neue Wörter"
     override val sessionDoneTallyReviewed = "%s gecheckt"
     override val sessionDoneTallyReviewedOnly = "%s Wörter gecheckt"
-    override val sessionDoneRestHint = "Heute sitzt wenig — ein Kopf, der müde ist, behält nichts mehr. Morgen geht's leichter."
-    override val sessionDoneGrowthGrew = "Auch heute bleibt was hängen"
+    override val sessionDoneRestHint = "Heute will wenig sitzen. Ein müder Kopf behält schwer, morgen geht's leichter."
+    override val sessionDoneGrowthUnclaimed = "Gut, dass du dran warst"
     override val sessionDoneGrowthOpened = "Deine ersten Wörter in guter Erde"
     override val pauseSprosse = listOf(
         "Du bist bis Sprosse %s geklettert!",

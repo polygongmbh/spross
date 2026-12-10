@@ -544,7 +544,7 @@ interface Chrome {
     val sessionDoneTallyReviewedOnly: String // %d
     val sessionDoneRestHint: String
 
-    val sessionDoneGrowthGrew: String
+    val sessionDoneGrowthUnclaimed: String
     val sessionDoneGrowthOpened: String
     val pauseSprosse: List<String>             // %s each
     val growthBlooming: List<String>

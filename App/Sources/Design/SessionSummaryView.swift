@@ -118,7 +118,7 @@ struct SessionSummaryView: View {
         let line = Int(headline.line(count: 3))
         let key: String
         switch headline.claim {
-        case .unclaimed: key = "session.done.growth.grew"
+        case .unclaimed: key = "session.done.growth.unclaimed"
         case .opened: key = "session.done.growth.opened"
         case .settled: key = "session.done.growth.blooming.\(line)"
         case .met: key = "session.done.growth.sown.\(line)"

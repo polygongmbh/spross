@@ -5769,23 +5769,6 @@
         }
       }
     },
-    "session.done.growth.grew" : {
-      "comment" : "What the round's area GREW, read off the tree's own delta rather than the round's tallies. session.done.growth.grew is the one line a strained day gets — no growth claim on a bad day — and session.done.growth.opened the first ground broken in an area; the three lists are the variants a stable seeded pick chooses from.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auch heute bleibt was hängen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Some of it sticks today too"
-          }
-        }
-      }
-    },
     "session.done.growth.grown.0" : {
       "localizations" : {
         "de" : {
@@ -5898,6 +5881,23 @@
         }
       }
     },
+    "session.done.growth.unclaimed" : {
+      "comment" : "What the round's area GREW, read off the tree's own delta rather than the round's tallies. session.done.growth.unclaimed is the one line a strained day gets, acknowledging the effort with no growth claim, and session.done.growth.opened the first ground broken in an area; the three lists are the variants a stable seeded pick chooses from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut, dass du dran warst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good that you showed up"
+          }
+        }
+      }
+    },
     "session.done.keepPracticing" : {
       "localizations" : {
         "de" : {
@@ -5920,13 +5920,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heute sitzt wenig — ein Kopf, der müde ist, behält nichts mehr. Morgen geht's leichter."
+            "value" : "Heute will wenig sitzen. Ein müder Kopf behält schwer, morgen geht's leichter."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not much is sticking today — a tired head keeps nothing. Tomorrow will go easier."
+            "value" : "Not much is sticking today. A tired head holds on poorly; tomorrow will go easier."
           }
         }
       }

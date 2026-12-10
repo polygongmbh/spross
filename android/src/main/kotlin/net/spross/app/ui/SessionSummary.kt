@@ -86,7 +86,7 @@ fun SessionSummary(model: AppModel, ui: SessionUi) {
 internal fun growthLine(chrome: Chrome, headline: GrowthHeadline): String {
     fun List<String>.pick() = this[headline.line(size)]
     return when (headline.claim) {
-        GrowthClaim.Unclaimed -> chrome.sessionDoneGrowthGrew
+        GrowthClaim.Unclaimed -> chrome.sessionDoneGrowthUnclaimed
         GrowthClaim.Opened -> chrome.sessionDoneGrowthOpened
         GrowthClaim.Settled -> chrome.growthBlooming.pick()
         GrowthClaim.Met -> chrome.growthSown.pick()
