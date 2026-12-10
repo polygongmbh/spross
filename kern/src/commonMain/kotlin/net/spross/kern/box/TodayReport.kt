@@ -18,6 +18,13 @@ data class TodayReport(
     val missed: Int,
     /** The retention the box is scheduling for ([net.spross.kern.model.BoxConfig]). */
     val expectedRecall: Double,
+    /**
+     * Today's answers on words met before today: the only ones the schedule expects to be recalled.
+     * A miss on a word met today is how it is learned, so a day of many new words is no worse for it.
+     */
+    val recallAnswers: Int = answers,
+    /** [recallAnswers] rated Again. */
+    val recallMissed: Int = missed,
 ) {
     /**
      * Today's other answers ([TallyPartKind.Reviewed]) —
@@ -39,17 +46,18 @@ data class TodayReport(
     fun tallyParts(): List<TallyPart> = tallyParts(introduced, reviewed, settled = 0)
 
     /**
-     * Share of today's answers the learner got.
+     * Share of today's [recallAnswers] the learner got.
      * Null below [MIN_ANSWERS_FOR_RECALL] — a handful of answers says nothing
      * about how a day is going, and a number built on three of them invites
      * exactly the over-reading it cannot support.
      */
     val recall: Double?
-        get() = if (answers >= MIN_ANSWERS_FOR_RECALL) 1.0 - missed.toDouble() / answers else null
+        get() = if (recallAnswers >= MIN_ANSWERS_FOR_RECALL) 1.0 - recallMissed.toDouble() / recallAnswers else null
 
     /**
      * Today's recall is far enough under what the schedule expects
-     * that more reps are unlikely to stick.
+     * that more reps are unlikely to stick: answers come out unexpectedly bad,
+     * which a day of many new words alone never makes it.
      *
      * The rule, not the remedy: what a surface does with it — suggest a break,
      * say nothing, soften the next prompt — is the app's call.
@@ -106,14 +114,21 @@ internal fun todayReport(state: BoxState, nowEpochMillis: Long, tzId: String): T
     var answers = 0
     var missed = 0
     var introduced = 0
+    var recallAnswers = 0
+    var recallMissed = 0
     // why: raw schedules rather than the join — an answer really happened, and switching
     // the known language must not un-happen a day's work.
     for (sched in state.scheduling.values) {
+        val metBefore = (sched.log.firstOrNull() ?: continue).date < start
         sched.log.forEachIndexed { index, entry ->
             if (entry.date < start || entry.date >= end) return@forEachIndexed
             answers += 1
             if (entry.rating == Rating.Again) missed += 1
             if (index == 0) introduced += 1
+            if (metBefore) {
+                recallAnswers += 1
+                if (entry.rating == Rating.Again) recallMissed += 1
+            }
         }
     }
     return TodayReport(
@@ -121,5 +136,7 @@ internal fun todayReport(state: BoxState, nowEpochMillis: Long, tzId: String): T
         introduced = introduced,
         missed = missed,
         expectedRecall = state.config.desiredRetention,
+        recallAnswers = recallAnswers,
+        recallMissed = recallMissed,
     )
 }

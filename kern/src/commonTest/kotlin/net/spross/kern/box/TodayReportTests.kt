@@ -13,8 +13,16 @@ class TodayReportTests {
 
     private fun boxOf(count: Int) = Box.state((1..count).map { Box.word(it) })
 
+    /** A box of [count] words, the first [met] of them met and recalled yesterday. */
+    private fun metYesterday(count: Int, met: Int = count): BoxState {
+        var state = boxOf(count)
+        for (n in 1..met) state = Box.answered(state, Box.id(n), Rating.Good, Box.plusDays(now, -1.0))
+        return state
+    }
+
+    /** Today's report after recalling [of] words met yesterday, the first [misses] of them missed. */
     private fun answering(misses: Int, of: Int): TodayReport {
-        var state = boxOf(30)
+        var state = metYesterday(30)
         for (n in 1..of) {
             state = Box.answered(state, Box.id(n), if (n <= misses) Rating.Again else Rating.Good, now)
         }
@@ -46,5 +54,16 @@ class TodayReportTests {
         assertTrue(answering(misses = 8, of = 12).recallStrained)
         // A day merely under target is not a day going badly.
         assertFalse(answering(misses = 2, of = 12).recallStrained)
+    }
+
+    /** Missing a word on the day it is met is how it is learned, not a sign the day is going badly. */
+    @Test
+    fun newWordsMissedNeverStrainTheDay() {
+        var state = metYesterday(40, met = 12)
+        for (n in 1..12) state = Box.answered(state, Box.id(n), Rating.Good, now)
+        for (n in 13..40) state = Box.answered(state, Box.id(n), Rating.Again, now)
+        val today = BoxEngine.today(state, now, Box.TZ)
+        assertEquals(1.0, today.recall)
+        assertFalse(today.recallStrained)
     }
 }
