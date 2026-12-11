@@ -68,13 +68,13 @@ extension View {
 extension View {
     /// Places a sheet on the trailing side, beside the system's bar, while the hinge is half open;
     /// a flat window keeps the system's placement.
-    func trailingPresentation() -> some View {
-        HingeReader { halfOpen in
-            if #available(iOS 27.0, *), halfOpen {
-                presentationPlacement(.trailing)
-            } else {
-                self
-            }
+    /// One modifier either way, so a hinge change never rebuilds the sheet's content.
+    @ViewBuilder
+    func trailingPresentation(halfOpen: Bool) -> some View {
+        if #available(iOS 27.0, *) {
+            presentationPlacement(halfOpen ? .trailing : .automatic)
+        } else {
+            self
         }
     }
 }

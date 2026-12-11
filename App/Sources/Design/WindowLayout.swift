@@ -115,17 +115,23 @@ struct PaneSplit<Leading: View, Trailing: View>: View {
 
 extension View {
     /// A sheet that measures its own panes; on a half-open foldable it stands on the trailing side, beside the system's bar.
+    /// The presenter reads the hinge, so the sheet is placed before its first layout;
+    /// a placement arriving later moves the laid-out sheet and leaves its bar under the status pill.
     func paneSheet<Sheet: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil,
                                 @ViewBuilder content: @escaping () -> Sheet) -> some View {
-        sheet(isPresented: isPresented, onDismiss: onDismiss) {
-            content().measuresWindowPanes().clearsWindowBars().trailingPresentation()
+        HingeReader { halfOpen in
+            sheet(isPresented: isPresented, onDismiss: onDismiss) {
+                content().measuresWindowPanes().clearsWindowBars().trailingPresentation(halfOpen: halfOpen)
+            }
         }
     }
 
     func paneSheet<Item: Identifiable, Sheet: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil,
                                                     @ViewBuilder content: @escaping (Item) -> Sheet) -> some View {
-        sheet(item: item, onDismiss: onDismiss) {
-            content($0).measuresWindowPanes().clearsWindowBars().trailingPresentation()
+        HingeReader { halfOpen in
+            sheet(item: item, onDismiss: onDismiss) {
+                content($0).measuresWindowPanes().clearsWindowBars().trailingPresentation(halfOpen: halfOpen)
+            }
         }
     }
 }
