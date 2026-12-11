@@ -1,0 +1,374 @@
+{
+ "poster": {
+  "subtitle": {
+   "de": "Kiswahili kwa mtazamo mmoja — Nominalklassen, Verb-Baukasten & Orte",
+   "en": "Kiswahili kwa mtazamo mmoja — noun classes, verb building blocks & places"
+  }
+ },
+ "sections": [
+  {
+   "id": "noun-classes",
+   "topics": ["plural", "plural-invariable"],
+   "title": { "de": "Nominalklassen (ngeli)", "en": "Noun classes (ngeli)" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Klasse", "en": "Class" },
+      { "de": "Sg.", "en": "Sg." },
+      { "de": "Pl.", "en": "Pl." },
+      { "de": "Beispiel", "en": "Example" }
+     ],
+     "rows": [
+      [{ "de": "**M-/WA-** (Menschen)", "en": "**M-/WA-** (people)" }, "m-", "wa-", "mtu → watu"],
+      [
+       { "de": "**M-/MI-** (u.a. Pflanzen)", "en": "**M-/MI-** (incl. plants)" },
+       "m-",
+       "mi-",
+       "mti → miti"
+      ],
+      [{ "de": "**KI-/VI-** (Dinge)", "en": "**KI-/VI-** (things)" }, "ki-", "vi-", "kiti → viti"],
+      [
+       { "de": "**N-** (bleibt gleich!)", "en": "**N-** (stays the same!)" },
+       "–",
+       "–",
+       "nyumba, taa, friji"
+      ],
+      ["**JI-/MA-**", "(ji-)", "ma-", "tunda → matunda"],
+      ["**U-**", "u-", "(n-)", "ufunguo → funguo"],
+      [
+       { "de": "**KU-** (Infinitive)", "en": "**KU-** (infinitives)" },
+       "ku-",
+       "–",
+       "kupika, kulala"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Viele Lehnwörter (friji, laptop, shampuu) landen in der **N-Klasse**: Singular = Plural. Easy!",
+      "en": "Many loanwords (friji, laptop, shampuu) land in the **N class**: singular = plural. Easy!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "negation",
+   "title": { "de": "Verneinung", "en": "Negation" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "Negative Subjektpräfixe: **si-** (ich), **hu-** (du), **ha-** (er/sie), **hatu-** (wir), **ham-** (ihr), **hawa-** (sie).",
+      "en": "Negative subject prefixes: **si-** (I), **hu-** (you), **ha-** (he/she), **hatu-** (we), **ham-** (you all), **hawa-** (they)."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Präsens: **-na-** fällt weg, Endung **-a → -i**:",
+      "en": "Present: **-na-** drops out, the ending **-a → -i**:"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "ninapika (ich koche) → **sipiki** (ich koche nicht)",
+      "en": "ninapika (I cook) → **sipiki** (I don't cook)"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Vergangenheit: -li- → **-ku-**: **sikupika** (ich kochte nicht)",
+      "en": "Past: -li- → **-ku-**: **sikupika** (I didn't cook)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "imperative",
+   "title": { "de": "Imperativ", "en": "Imperative" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Pika!** = Koch! (du) · **Pikeni!** = Kocht! (ihr)",
+      "en": "**Pika!** = Cook! (one person) · **Pikeni!** = Cook! (several)"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Verneint mit u…e: **Usipike!** = Koch nicht!",
+      "en": "Negative with u…e: **Usipike!** = Don't cook!"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Höflicher mit -e: **Tafadhali upike** … = Bitte koch …",
+      "en": "Politer with -e: **Tafadhali upike** … = Please cook …"
+     }
+    }
+   ]
+  },
+  {
+   "id": "here-there",
+   "title": { "de": "Hier, da, dort", "en": "Here, there, over there" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Klasse", "en": "Class" },
+      { "de": "hier", "en": "here" },
+      { "de": "da", "en": "there" },
+      { "de": "dort", "en": "over there" }
+     ],
+     "rows": [
+      [
+       { "de": "**PA** genau der Punkt", "en": "**PA** the exact spot" },
+       "**hapa**",
+       "**hapo**",
+       "**pale**"
+      ],
+      [
+       { "de": "**KU** Gegend ringsum", "en": "**KU** the area around" },
+       "**huku**",
+       "**huko**",
+       "**kule**"
+      ],
+      [{ "de": "**MU** drinnen", "en": "**MU** inside" }, "**humu**", "**humo**", "**mle**"],
+      [
+       { "de": "**Dinge** (N-Klasse)", "en": "**Things** (N class)" },
+       "**hii**",
+       "**hiyo**",
+       "**ile**"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Bauplan: h + Echo-Vokal + Silbe (h-a-**pa**) · da **-o** · dort **-le**. Im Alltag: **Niko hapa!** = Ich bin hier.",
+      "en": "Pattern: h + echo vowel + syllable (h-a-**pa**) · there **-o** · over there **-le**. Every day: **Niko hapa!** = I'm here."
+     }
+    }
+   ]
+  },
+  {
+   "id": "question-words",
+   "title": { "de": "Fragewörter (maswali)", "en": "Question words (maswali)" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "**nani?** wer", "en": "**nani?** who" },
+       { "de": "**nini?** was", "en": "**nini?** what" },
+       { "de": "**wapi?** wo", "en": "**wapi?** where" }
+      ],
+      [
+       { "de": "**lini?** wann", "en": "**lini?** when" },
+       { "de": "**kwa nini?** warum", "en": "**kwa nini?** why" },
+       { "de": "**-ngapi?** wie viele", "en": "**-ngapi?** how many" }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Das Fragewort steht meist **hinten**: Wewe ni **nani**? = Wer bist du?",
+      "en": "The question word mostly comes **last**: Wewe ni **nani**? = Who are you?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verb-builder",
+   "title": { "de": "Das Verb ist ein Baukasten", "en": "The verb is built from blocks" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": { "de": "**ni** + **na** + **pika** = ich koche", "en": "**ni** + **na** + **pika** = I cook" }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Wer?** Subjektpräfix · **Wann?** Zeitmarker · **Was?** Verbstamm",
+      "en": "**Who?** subject prefix · **When?** tense marker · **What?** verb stem"
+     }
+    },
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Wer? Sg.", "en": "Who? sg." },
+      { "de": "Wer? Pl.", "en": "Who? pl." },
+      { "de": "Wann?", "en": "When?" },
+      { "de": "Zeitform", "en": "Tense" }
+     ],
+     "rows": [
+      [
+       { "de": "**ni-** ich", "en": "**ni-** I" },
+       { "de": "**tu-** wir", "en": "**tu-** we" },
+       "**-na-**",
+       { "de": "Präsens", "en": "present" }
+      ],
+      [
+       { "de": "**u-** du", "en": "**u-** you" },
+       { "de": "**m-** ihr", "en": "**m-** you all" },
+       "**-li-**",
+       { "de": "Vergangenheit", "en": "past" }
+      ],
+      [
+       { "de": "**a-** er/sie", "en": "**a-** he/she" },
+       { "de": "**wa-** sie", "en": "**wa-** they" },
+       "**-me-**",
+       { "de": "Perfekt", "en": "perfect" }
+      ],
+      ["–", "–", "**-ta-**", { "de": "Zukunft", "en": "future" }]
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      { "de": "**ninapika** = ich koche (gerade)", "en": "**ninapika** = I'm cooking (right now)" },
+      { "de": "**ulilala** = du schliefst", "en": "**ulilala** = you slept" },
+      {
+       "de": "**tumekula** = wir haben (schon) gegessen",
+       "en": "**tumekula** = we have (already) eaten"
+      },
+      { "de": "**watakuja** = sie werden kommen", "en": "**watakuja** = they will come" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuwa",
+   "title": { "de": "Ausnahme: kuwa (sein)", "en": "Exception: kuwa (to be)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Identität:** nur **ni** = bin/bist/ist … (Mimi ni Turi.)",
+      "en": "**Identity:** just **ni** = am/are/is … (Mimi ni Turi.)"
+     }
+    },
+    {
+     "kind": "text",
+     "text": { "de": "Verneint: **si** (Yeye si mwalimu.)", "en": "Negative: **si** (Yeye si mwalimu.)" }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Ort (-ko):** ni**ko**, u**ko**, yu**ko**, tu**ko**, m**ko**, wa**ko** — Uko wapi? = Wo bist du?",
+      "en": "**Place (-ko):** ni**ko**, u**ko**, yu**ko**, tu**ko**, m**ko**, wa**ko** — Uko wapi? = Where are you?"
+     }
+    },
+    {
+     "kind": "text",
+     "text": { "de": "**Vergangenheit:** nilikuwa = ich war", "en": "**Past:** nilikuwa = I was" }
+    }
+   ]
+  },
+  {
+   "id": "kuwa-na",
+   "title": { "de": "Ausnahme: kuwa na (haben)", "en": "Exception: kuwa na (to have)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**nina** (ich habe), **una**, **ana**, **tuna**, **mna**, **wana**",
+      "en": "**nina** (I have), **una**, **ana**, **tuna**, **mna**, **wana**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Verneint: **sina**, huna, hana … — Sina muda! = Ich habe keine Zeit!",
+      "en": "Negative: **sina**, huna, hana … — Sina muda! = I have no time!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "object",
+   "title": { "de": "Objekt einfach einschieben", "en": "Just slip the object in" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "Das Objekt wandert **vor den Stamm**:",
+      "en": "The object moves **in front of the stem**:"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "nina**ku**penda = ich liebe **dich** · nina**m**saidia = ich helfe **ihm/ihr**",
+      "en": "nina**ku**penda = I love **you** · nina**m**saidia = I help **him/her**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Gute Nachricht: **kein grammatisches Geschlecht, keine Artikel!** Dafür Nominalklassen: Die Vorsilbe bestimmt Sg./Pl. und färbt auf Verben & Adjektive ab (Konkordanz).",
+       "en": "Good news: **no grammatical gender, no articles!** Noun classes instead: the prefix sets sg./pl. and carries over to verbs & adjectives (agreement)."
+      },
+      {
+       "de": "Betonung fast immer auf der **vorletzten Silbe**: ka-RI-bu.",
+       "en": "Stress almost always falls on the **second-to-last syllable**: ka-RI-bu."
+      },
+      {
+       "de": "Jeder Buchstabe wird gesprochen — **lies wie geschrieben**.",
+       "en": "Every letter is pronounced — **read it as it's written**."
+      },
+      {
+       "de": "Ein Wort kann ein ganzer Satz sein: **Nitakupikia!** = Ich werde für dich kochen!",
+       "en": "One word can be a whole sentence: **Nitakupikia!** = I'll cook for you!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yes-no",
+   "title": { "de": "Ja/Nein-Frage mit „Je“", "en": "Yes/no questions with “Je”" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Je, unataka chai?** = Willst du Tee? · **Ndiyo** = ja · **Hapana** = nein",
+      "en": "**Je, unataka chai?** = Do you want tea? · **Ndiyo** = yes · **Hapana** = no"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "„Je“ darf fehlen: **Unataka chai?** mit steigender Stimme.",
+      "en": "“Je” can be left out: **Unataka chai?** with a rising voice."
+     }
+    }
+   ]
+  }
+ ]
+}

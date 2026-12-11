@@ -1,0 +1,335 @@
+{
+ "poster": { "subtitle": "Українська з першого погляду — рід, відмінки та дієслова" },
+ "sections": [
+  {
+   "id": "gender",
+   "topics": ["plural", "plural-only"],
+   "title": { "de": "Drei Geschlechter — am Ende erkennbar", "en": "Three genders — told by the ending" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Endung", "en": "Ending" },
+      { "de": "Genus", "en": "Gender" },
+      { "de": "Beispiel", "en": "Example" }
+     ],
+     "rows": [
+      [
+       { "de": "Konsonant", "en": "consonant" },
+       { "de": "{m:maskulin}", "en": "{m:masculine}" },
+       "стіл, ніж, ключ"
+      ],
+      ["**-а / -я**", { "de": "{f:feminin}", "en": "{f:feminine}" }, "ла́мпа, кастру́ля"],
+      ["**-о / -е**", { "de": "{n:neutrum}", "en": "{n:neuter}" }, "вікно́, лі́жко, крі́сло"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Ausnahmen gibt's (feminin auf -ь: ніч, сіль) — aber die Regel trifft meistens. Plural oft **-и/-і**: ла́мпи, столи́. **две́рі** (Tür) und **схо́ди** (Treppe) gibt es nur im Plural!",
+      "en": "There are exceptions (feminine in -ь: ніч, сіль) — but the rule mostly holds. Plural often **-и/-і**: ла́мпи, столи́. **две́рі** (door) and **схо́ди** (stairs) exist only in the plural!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": { "de": "Die 7 Fälle — Beispiel: ла́мпа", "en": "The 7 cases — example: ла́мпа" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Fall", "en": "Case" },
+      { "de": "Form", "en": "Form" },
+      { "de": "Frage / Nutzen", "en": "Question / use" }
+     ],
+     "rows": [
+      [
+       { "de": "**Називни́й** (Nom.)", "en": "**Називни́й** (nom.)" },
+       "ла́мп**а**",
+       { "de": "wer/was?", "en": "who/what?" }
+      ],
+      [
+       { "de": "**Родови́й** (Gen.)", "en": "**Родови́й** (gen.)" },
+       "ла́мп**и**",
+       { "de": "wessen? / kein …", "en": "whose? / no …" }
+      ],
+      [
+       { "de": "**Дава́льний** (Dat.)", "en": "**Дава́льний** (dat.)" },
+       "ла́мп**і**",
+       { "de": "wem?", "en": "to whom?" }
+      ],
+      [
+       { "de": "**Знахі́дний** (Akk.)", "en": "**Знахі́дний** (acc.)" },
+       "ла́мп**у**",
+       { "de": "wen/was?", "en": "whom/what?" }
+      ],
+      [
+       { "de": "**Ору́дний** (Instr.)", "en": "**Ору́дний** (instr.)" },
+       "ла́мп**ою**",
+       { "de": "womit?", "en": "with what?" }
+      ],
+      [
+       { "de": "**Місце́вий** (Lok.)", "en": "**Місце́вий** (loc.)" },
+       "(у) ла́мп**і**",
+       { "de": "wo? (mit у/на)", "en": "where? (with у/на)" }
+      ],
+      [
+       { "de": "**Кли́чний** (Vok.)", "en": "**Кли́чний** (voc.)" },
+       "ла́мп**о**!",
+       { "de": "Anrede!", "en": "calling out!" }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Drei mehr als im Deutschen. Der **Vokativ** ist für Menschen, die man anspricht: **Янеку! Турі!**",
+      "en": "The **vocative** is for the person you are talking to: **Янеку! Турі!**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alphabet",
+   "title": { "de": "Das Alphabet — so klingt's", "en": "The alphabet — how it sounds" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "**А а** = a", "en": "**А а** = ah" },
+       "**Б б** = b",
+       { "de": "**В в** = w", "en": "**В в** = v/w" },
+       "**Д д** = d",
+       "**Е е** = e"
+      ],
+      [
+       { "de": "**Є є** = je", "en": "**Є є** = ye" },
+       { "de": "**І і** = i", "en": "**І і** = ee" },
+       { "de": "**Ї ї** = ji", "en": "**Ї ї** = yee" },
+       { "de": "**Й й** = j", "en": "**Й й** = y" },
+       "**К к** = k"
+      ],
+      ["**Л л** = l", "**М м** = m", "**Н н** = n", "**О о** = o", "**П п** = p"],
+      [
+       "**Р р** = r",
+       { "de": "**С с** = ss", "en": "**С с** = s" },
+       "**Т т** = t",
+       { "de": "**У у** = u", "en": "**У у** = oo" },
+       "**Ф ф** = f"
+      ],
+      [
+       { "de": "**Ц ц** = z", "en": "**Ц ц** = ts" },
+       { "de": "**Ч ч** = tsch", "en": "**Ч ч** = ch" },
+       { "de": "**Ш ш** = sch", "en": "**Ш ш** = sh" },
+       { "de": "**Ю ю** = ju", "en": "**Ю ю** = yu" },
+       { "de": "**Я я** = ja", "en": "**Я я** = ya" }
+      ]
+     ]
+    },
+    { "kind": "text", "text": { "de": "**Die Stolpersteine:**", "en": "**The tricky ones:**" } },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Г г** = h wie „Haus“ (nicht g!) — **Ґ ґ** ist das echte g",
+      "en": "**Г г** = h as in “ahead” (not g!) — **Ґ ґ** is the real g"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**И и** = kurzes, dunkles i wie in „Tisch“ — **І і** = klares i",
+      "en": "**И и** = short, dark i as in “bit” — **І і** = clear ee"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Ж ж** = weiches sch wie „Journal“ · **З з** = summendes s wie „Sonne“",
+      "en": "**Ж ж** = s as in “measure” · **З з** = z as in “zoo”"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Х х** = ch wie „Bach“ · **Щ щ** = schtsch (борщ!)",
+      "en": "**Х х** = ch as in Scottish “loch” · **Щ щ** = shch (борщ!)"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Ь ь** = stumm, macht den Konsonanten davor weich",
+      "en": "**Ь ь** = silent, softens the consonant before it"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**'** Apostroph = kleine Pause: п'ять = „p-jat“",
+      "en": "**'** apostrophe = a small break: п'ять = “p-yat”"
+     }
+    }
+   ]
+  },
+  {
+   "id": "present",
+   "title": { "de": "Verben im Präsens: роби́ти (machen)", "en": "Verbs in the present: роби́ти (to do)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["я робл**ю́**", "ми ро́б**имо**"],
+      ["ти ро́б**иш**", "ви ро́б**ите**"],
+      ["він/вона́ ро́б**ить**", "вони́ ро́бл**ять**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** роби́! (du) · робі́ть! (ihr/Sie)",
+      "en": "**Imperative:** роби́! (one person) · робі́ть! (several, polite)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "title": { "de": "Vergangenheit: Genus statt Person!", "en": "Past tense: gender, not person!" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "він роби́**в** (er) · вона́ роби́**ла** (sie) · воно́ роби́**ло** (es) · ми/ви/вони́ роби́**ли**",
+      "en": "він роби́**в** (he) · вона́ роби́**ла** (she) · воно́ роби́**ло** (it) · ми/ви/вони́ роби́**ли**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nur 4 Formen — einfacher geht's kaum. Aber: **Я втоми́вся** sagt er, **я втоми́лася** sagt sie!",
+      "en": "Only 4 forms — it hardly gets simpler. But: **Я втоми́вся** says a man, **я втоми́лася** a woman!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aspect",
+   "title": {
+    "de": "Aspekt — fast jedes Verb hat einen Zwilling",
+    "en": "Aspect — almost every verb has a twin"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**роби́ти** Prozess · **зроби́ти** Ergebnis",
+      "en": "**роби́ти** process · **зроби́ти** result"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "писа́ти/написа́ти, пи́ти/ви́пити … **Futur:** perfektiv einfach (**зроблю́** = ich mach's fertig), imperfektiv zusammengesetzt (**бу́ду роби́ти** oder **роби́тиму**).",
+      "en": "писа́ти/написа́ти, пи́ти/ви́пити … **Future:** perfective is one word (**зроблю́** = I'll get it done), imperfective is built (**бу́ду роби́ти** or **роби́тиму**)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buty",
+   "title": { "de": "Ausnahme: бу́ти (sein)", "en": "Exception: бу́ти (to be)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Präsens fällt meist weg** oder ist nur **є**: Я Янек. = Ich (bin) Janek.",
+      "en": "**The present is mostly left out** or just **є**: Я Янек. = I (am) Janek."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Vergangenheit:** був / була́ / було́ / були́",
+      "en": "**Past:** був / була́ / було́ / були́"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Futur:** бу́ду, бу́деш, бу́де, бу́демо, бу́дете, бу́дуть",
+      "en": "**Future:** бу́ду, бу́деш, бу́де, бу́демо, бу́дете, бу́дуть"
+     }
+    }
+   ]
+  },
+  {
+   "id": "have",
+   "title": { "de": "„Haben“ heißt meist „bei mir ist“", "en": "“Have” is mostly “at me is”" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**У ме́не є ка́ва.** = Ich habe Kaffee.",
+      "en": "**У ме́не є ка́ва.** = I have coffee."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Verneint mit Genitiv: **У ме́не нема́є ка́ви.** = Ich habe keinen Kaffee.",
+      "en": "Negative with the genitive: **У ме́не нема́є ка́ви.** = I have no coffee."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "У те́бе є …? = Hast du …? · Auch **ма́ти**: я ма́ю час.",
+      "en": "У те́бе є …? = Do you have …? · Also **ма́ти**: я ма́ю час."
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Gute Nachricht: **keine Artikel!** Das Genus steht meist am Wortende.",
+       "en": "Good news: **no articles!** The gender mostly shows in the ending."
+      },
+      {
+       "de": "Ukrainisch hat **33 Buchstaben** — fast alles wird gesprochen, wie es dasteht (siehe Alphabet).",
+       "en": "Ukrainian has **33 letters** — almost everything is said as it is written (see the alphabet)."
+      },
+      {
+       "de": "Wortstellung ist **flexibel** — die Fälle (Endungen) zeigen, wer was tut.",
+       "en": "Word order is **flexible** — the cases (endings) show who does what."
+      },
+      {
+       "de": "Betonung ist unberechenbar & wichtig: за́мок (Schloss/Burg) ≠ замо́к (Türschloss) — **immer mitlernen**.",
+       "en": "Stress is unpredictable & matters: за́мок (castle) ≠ замо́к (lock) — **always learn it with the word**."
+      },
+      {
+       "de": "**Я тебе́ коха́ю** = romantisch · **люблю́** = lieben/mögen allgemein.",
+       "en": "**Я тебе́ коха́ю** = romantic love · **люблю́** = love/like in general."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
