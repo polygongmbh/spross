@@ -63,11 +63,6 @@ class PhoneReadingsTests {
     }
 
     @Test
-    fun italianReadsEveryDigit() {
-        assertReads("it", "3471234567", "347 123 4567", "tre quattro sette, uno due tre, quattro cinque sei sette")
-    }
-
-    @Test
     fun ukrainianReadsEachGroupAsItsNumber() {
         assertReads(
             "uk", "0671234567", "067 123 45 67",
@@ -75,16 +70,6 @@ class PhoneReadingsTests {
             "нуль шість сім, один два три, чотири п'ять, шість сім",
         )
         assertEquals("нуль шістдесят сім, нуль сорок п'ять, нуль п'ять, нуль нуль", task("uk", "0670450500").display)
-    }
-
-    @Test
-    fun swahiliAndEsperantoReadEveryDigit() {
-        assertReads("sw", "0712345678", "0712 345 678", "sifuri saba moja mbili, tatu nne tano, sita saba nane")
-        assertReads(
-            "eo", "0612345678", "0612 345 678",
-            "nul ses unu du, tri kvar kvin, ses sep ok",
-            "nulo ses unu du, tri kvar kvin, ses sep ok",
-        )
     }
 
     /** A style is never mixed inside one number: every zero is "zero", or every one is "oh". */

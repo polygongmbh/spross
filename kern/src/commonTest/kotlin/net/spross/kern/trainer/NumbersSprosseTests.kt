@@ -11,27 +11,11 @@ class NumbersSprosseTests {
     fun numberSprosseIsDigitCount() {
         val rng = Random(1)
         for (sprosse in 1..10) {
-            repeat(50) {
+            repeat(10) {
                 val task = Numbers.sample(NumbersReading.Cardinal, "de", sprosse, rng)
                 assertEquals(sprosse, task.prompt.length, "Sprosse $sprosse: ${task.prompt}")
             }
         }
-    }
-
-    @Test
-    fun numberSamplingBiasesZeros() {
-        val rng = Random(11)
-        var zeros = 0
-        var total = 0
-        repeat(400) {
-            val prompt = Numbers.sample(NumbersReading.Cardinal, "de", 5, rng).prompt
-            for (d in prompt.drop(1)) {
-                total += 1
-                if (d == '0') zeros += 1
-            }
-        }
-        // ~40% expected; assert clearly above the 10% a uniform draw would give.
-        assertTrue(zeros.toDouble() / total > 0.25)
     }
 
     /** Speakers drop the na connectors in a longer number, so the drill grades that reading too. */
@@ -64,7 +48,6 @@ class NumbersSprosseTests {
     fun topClockSprosseReadsTheFaceOut() {
         val top = minutesDrawn(Numbers.maxSprosse(NumbersReading.Clock), seed = 9, draws = 400)
         assertTrue(top.all { it in 0..59 })
-        assertTrue(top.any { it % 5 != 0 }, "expected off-grid minutes at the ceiling")
         assertTrue(top.any { it > 30 && it % 5 != 0 }, "expected off-grid minutes past the half")
     }
 

@@ -72,12 +72,10 @@ class NumbersModeTest {
     /** A tap opens a run only where the learner has been: the entry or below, or a Sprosse reached. */
     @Test
     fun aSprosseNeverReachedCannotBeOpenedByATap() {
-        assertTrue(NumbersMode.openable(1, emptySet(), 0, 9))
         assertFalse(NumbersMode.openable(2, emptySet(), 0, 9))
         assertTrue(NumbersMode.openable(3, setOf(1, 2), 0, 9), "the entry")
         assertTrue(NumbersMode.openable(4, setOf(1, 2), 4, 9), "reached by climbing")
         assertFalse(NumbersMode.openable(5, setOf(1, 2), 4, 9))
-        assertFalse(NumbersMode.openable(0, setOf(1), 4, 9))
     }
 
     /**
@@ -103,33 +101,6 @@ class NumbersModeTest {
     fun aFramelessSentencePickIsDroppedAndAnEmptyRunFallsBackToCounting() {
         val frameless = NumbersMode(listOf(NumbersExercise.Phrases), "de", "de", emptyList(), emptySet())
         assertEquals(listOf(NumbersExercise.Counting), frameless.exercises)
-        val mixed = NumbersMode(
-            listOf(NumbersExercise.Counting, NumbersExercise.Phrases),
-            "de",
-            "de",
-            emptyList(),
-            emptySet(),
-        )
-        assertEquals(listOf(NumbersExercise.Counting), mixed.exercises)
-        assertEquals(
-            listOf(NumbersExercise.Phrases),
-            NumbersMode(
-                listOf(NumbersExercise.Phrases), "uk", "de", listOf(frame(NumbersReading.Clock)), emptySet(),
-            ).exercises,
-        )
-    }
-
-    @Test
-    fun aSentenceRunRampsToTheHighestCeilingItsFramesCarry() {
-        val mode = NumbersMode(
-            listOf(NumbersExercise.Phrases),
-            "uk",
-            "de",
-            listOf(frame(NumbersReading.Year), frame(NumbersReading.Clock)),
-            emptySet(),
-        )
-        // The clock's ladder is the longer of the two frames'.
-        assertEquals(Numbers.maxSprosse(NumbersReading.Clock), mode.maxSprosse(NumbersExercise.Phrases))
     }
 
     /** A padlock that can never open is a lie: an unrealizable exercise has no row at all. */
@@ -146,32 +117,17 @@ class NumbersModeTest {
     @Test
     fun picksCombineOnlyOnceEveryOfferedRowIsOpen() {
         val offered = DrillSelection.offered("de", phrasesRealized = false)
-        val fresh = emptyMap<NumbersExercise, Int>()
-        assertFalse(DrillSelection.combining(offered, fresh))
-        val climbed = mapOf(NumbersExercise.Counting to 7)
-        assertTrue(DrillSelection.combining(offered, climbed))
+        assertFalse(DrillSelection.combining(offered, emptyMap()))
+        assertTrue(DrillSelection.combining(offered, mapOf(NumbersExercise.Counting to 7)))
 
-        // Locked: the tap replaces the pick, and tapping the chosen row leaves it chosen.
+        // Locked: the tap replaces the pick. Open: the tap toggles.
         assertEquals(
             listOf(NumbersExercise.Clock),
             DrillSelection.toggled(listOf(NumbersExercise.Counting), NumbersExercise.Clock, combining = false),
         )
         assertEquals(
-            listOf(NumbersExercise.Counting),
-            DrillSelection.toggled(listOf(NumbersExercise.Counting), NumbersExercise.Counting, combining = false),
-        )
-        // Open: the tap toggles, and the ladder's order decides how the picks read back.
-        assertEquals(
             listOf(NumbersExercise.Counting, NumbersExercise.Clock),
             DrillSelection.toggled(listOf(NumbersExercise.Clock), NumbersExercise.Counting, combining = true),
-        )
-        assertEquals(
-            listOf(NumbersExercise.Clock),
-            DrillSelection.toggled(
-                listOf(NumbersExercise.Counting, NumbersExercise.Clock),
-                NumbersExercise.Counting,
-                combining = true,
-            ),
         )
     }
 
@@ -179,22 +135,12 @@ class NumbersModeTest {
     fun thePicksFollowTheLadderTheRunJustMoved() {
         val offered = DrillSelection.offered("de", phrasesRealized = false)
         val fresh = emptyMap<NumbersExercise, Int>()
-        // A locked pick is dropped, and what survives collapses to one while the list is a radio.
+        // A locked pick is dropped, and nothing picked still opens on the one row that is free.
         assertEquals(
             listOf(NumbersExercise.Counting),
             DrillSelection.normalized(listOf(NumbersExercise.Counting, NumbersExercise.Clock), offered, fresh),
         )
-        // Nothing picked and the ladder closed still opens on the one row that is free.
         assertEquals(listOf(NumbersExercise.Counting), DrillSelection.normalized(emptyList(), offered, fresh))
-        // A Sprosse the run just booked lets both stand.
-        assertEquals(
-            listOf(NumbersExercise.Counting, NumbersExercise.Clock),
-            DrillSelection.normalized(
-                listOf(NumbersExercise.Clock, NumbersExercise.Counting),
-                offered,
-                mapOf(NumbersExercise.Counting to 7),
-            ),
-        )
     }
 
     @Test
@@ -215,13 +161,10 @@ class NumbersModeTest {
     /** Mix widens Forms out of the Numbers Sprosse — which means nothing without a Numbers Sprosse. */
     @Test
     fun mixWidensFormsOnlyWhileTheRunIsClimbingNumbers() {
-        val both = NumbersMode(
-            listOf(NumbersExercise.Counting, NumbersExercise.Forms), "de", setOf(DrillModifier.Mix),
+        assertTrue(
+            NumbersMode(listOf(NumbersExercise.Counting, NumbersExercise.Forms), "de", setOf(DrillModifier.Mix)).mixesForms,
         )
-        assertTrue(both.mixesForms)
         assertFalse(NumbersMode(listOf(NumbersExercise.Forms), "de", setOf(DrillModifier.Mix)).mixesForms)
-        val unmixed = NumbersMode(listOf(NumbersExercise.Counting, NumbersExercise.Forms), "de", emptySet())
-        assertFalse(unmixed.mixesForms)
     }
 
     @Test

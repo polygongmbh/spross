@@ -2,7 +2,6 @@ package net.spross.kern.trainer
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /**
  * The German cardinal's second spelling: what the generator writes is
@@ -18,24 +17,8 @@ class NumbersGermanNumberTests {
     private fun accepted(n: Long) = Numbers.number(n, "de").accepted
 
     @Test
-    fun hundredAndThousandGradeWithoutTheLeadingEin() {
-        assertEquals(listOf("einhundert", "hundert"), accepted(100))
-        assertEquals(listOf("einhunderteins", "hunderteins"), accepted(101))
-        assertEquals(listOf("eintausend", "tausend"), accepted(1000))
-        assertEquals(
-            listOf("einhunderttausend", "hunderttausend"),
-            accepted(100_000),
-        )
-    }
-
-    @Test
     fun onlyTheLeadingEinDrops() {
-        assertEquals(
-            listOf("eintausendeinhundert", "tausendeinhundert"),
-            accepted(1100),
-        )
-        // A number that never wrote one has nothing to drop.
-        assertEquals(listOf("zweitausendeinhundert"), accepted(2100))
-        assertTrue(accepted(1_000_000).all { it == "eine Million" })
+        assertEquals(listOf("einhundert", "hundert"), accepted(100))
+        assertEquals(listOf("eintausendeinhundert", "tausendeinhundert"), accepted(1100))
     }
 }

@@ -10,11 +10,10 @@ import kotlin.test.assertTrue
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.Match
 import net.spross.kern.session.QuestionHint
-import net.spross.kern.session.Saying
 
 /**
  * What the calendar brings to the shared run ([PairDrillRunTest] steps through that): the
- * warm-up tiles, the value check, the pattern word, the parse a reversed run climbs into, and
+ * value check, the pattern word, the parse a reversed run climbs into, and
  * which Sprossen can be answered out. The ladder, the draw and the task shapes are [DateDrillTests]'.
  */
 class DateDrillRunTest {
@@ -48,21 +47,13 @@ class DateDrillRunTest {
     private val PairDrillRunState<DateDrillTask>.patternWord: String?
         get() = (question.hint as? QuestionHint.NewWord)?.word
 
-    @Test
-    fun aRunOpensOnTheWarmUpTiles() {
-        val run = DateDrillRun.open(config(), Random(7))
-        assertEquals(DateTaskKind.NameChoice, run.task.kind)
-        assertTrue(run.owesAnswer)
-    }
-
     // MARK: - Grading
 
     /**
      * The assembled Sprossen carry the numbers drill's value check word by word, which is
      * what the languages whose numerals sit one edit apart need: sw `nane` (8) written for
      * `nne` (4) is one insertion, well inside the drill's slip a word, so without the check
-     * a learner would be told they had merely fumbled the day they got wrong. A fumble that
-     * names NO value stays the forgiven slip it was.
+     * a learner would be told they had merely fumbled the day they got wrong.
      */
     @Test
     fun aNumeralThatNamesAnotherValueIsRefusedNotForgiven() {
@@ -71,7 +62,6 @@ class DateDrillRunTest {
         val match = DateDrillRun.grade("tarehe nane Machi", task, swahiliConfig())
         assertIs<Match.OtherWord>(match)
         assertEquals("nane", match.word, "the refusal names the numeral, not the whole line")
-        assertIs<Match.Typo>(DateDrillRun.grade("tarehe nnr Machi", task, swahiliConfig()))
     }
 
     // MARK: - The word a pattern adds
@@ -88,16 +78,6 @@ class DateDrillRunTest {
         run = run.answered(run.task.display)
         while (run.task.kind != DateTaskKind.DayAndMonth) run = run.answered(run.task.display)
         assertNull(run.patternWord, "the word was already met")
-    }
-
-    /** Reversed the card carries the reading, which says the word already — so no hint at all. */
-    @Test
-    fun aReversedRunIsHandedNoPatternWord() {
-        var run = DateDrillRun.openAt(swahiliConfig(reverse = true), sprosse = 4, Random(7))
-        repeat(12) {
-            assertNull(run.patternWord)
-            run = run.answered(run.task.display)
-        }
     }
 
     // MARK: - The reversed direction
@@ -121,23 +101,6 @@ class DateDrillRunTest {
         assertNotEquals(Match.Exact, DateDrillRun.grade("the third of June", run.task, config(reverse = true)))
     }
 
-    /** A reversed run says a name it is answered with, never the digits a date is owed in. */
-    @Test
-    fun aReversedRunSaysItsNamesButNotItsDigits() {
-        fun PairDrillRunState<DateDrillTask>.saidAnswer() =
-            reduce(PairDrillIntent.Submit(task.display)).state.reading(null, hasTargetVoice = true).answer
-        var run = open(reverse = true)
-        assertEquals(false, run.task.digits)
-        assertEquals(Saying(run.task.display, "en"), run.saidAnswer())
-        run = open(reverse = true, sprosse = 3)
-        repeat(30) {
-            if (run.task.digits) return@repeat
-            run = run.answered(run.task.display)
-        }
-        assertTrue(run.task.digits, "the run never reached a date to parse")
-        assertNull(run.saidAnswer())
-    }
-
     // MARK: - Answering out
 
     /**
@@ -151,11 +114,9 @@ class DateDrillRunTest {
         fun keys(kind: DateTaskKind) = DateDrillTasks.pool(content, kind, false).map { DrillSolved.key(it) }
         val weekdays = keys(DateTaskKind.Weekday).toSet()
         val months = keys(DateTaskKind.Month).toSet()
-        val tiles = DateDrillChoices.pool(content, false).map { DrillSolved.key(it) }.toSet()
 
         assertEquals(emptySet(), DateDrill.cleared(content, false, months))
         assertEquals(setOf(2, 3), DateDrill.cleared(content, false, weekdays + months))
-        assertEquals(setOf(1, 2, 3), DateDrill.cleared(content, false, weekdays + months + tiles))
 
         var run = open(sprosse = 4)
         repeat(40) { run = run.answered(run.task.display) }

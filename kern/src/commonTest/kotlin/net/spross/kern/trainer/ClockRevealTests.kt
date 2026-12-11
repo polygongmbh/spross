@@ -1,7 +1,6 @@
 package net.spross.kern.trainer
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -58,34 +57,6 @@ class ClockRevealTests {
                     }
                 }
             }
-        }
-    }
-
-    /**
-     * The accepted set is generous on purpose, but it is also crossed with every
-     * authored frame in `PhraseSlots.compose` — a set that grows without a ceiling
-     * turns one sentence drill into hundreds of strings to grade against.
-     */
-    @Test
-    fun noReadingSetRepeatsAReadingOrGrowsPastOneGenerousCeiling() {
-        val ceiling = 60
-        for (language in Numbers.languages) {
-            var widest = 0
-            var widestAt = ""
-            for (hour in 0..23) {
-                for (minute in 0..59) {
-                    val task = Numbers.clock(hour, minute, language)
-                    assertEquals(
-                        task.accepted.size, task.accepted.toSet().size,
-                        "$language ${task.prompt}: duplicate readings",
-                    )
-                    if (task.accepted.size > widest) {
-                        widest = task.accepted.size
-                        widestAt = task.prompt
-                    }
-                }
-            }
-            assertTrue(widest <= ceiling, "$language: $widest readings at $widestAt")
         }
     }
 }

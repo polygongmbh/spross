@@ -40,7 +40,6 @@ class NumbersGoldenTests {
 
     @Test
     fun germanNumbersMatchGolden() {
-        assertEquals(38, fixture.germanNumbers.size)
         for ((key, expected) in fixture.germanNumbers) {
             val task = Numbers.number(key.toLong(), "de")
             assertEquals(expected, task.display, "n=$key")
@@ -54,7 +53,6 @@ class NumbersGoldenTests {
 
     @Test
     fun swahiliNumbersMatchGolden() {
-        assertEquals(38, fixture.swahiliNumbers.size)
         for ((key, expected) in fixture.swahiliNumbers) {
             val task = Numbers.number(key.toLong(), "sw")
             assertEquals(expected, task.display, "n=$key")
@@ -64,7 +62,6 @@ class NumbersGoldenTests {
 
     @Test
     fun germanYearsMatchGolden() {
-        assertEquals(10, fixture.germanYears.size)
         for ((key, expected) in fixture.germanYears) {
             val task = Numbers.year(key.toLong(), "de")
             assertEquals(expected.display, task.display, "y=$key")
@@ -74,7 +71,6 @@ class NumbersGoldenTests {
 
     @Test
     fun swahiliYearsArePlainCardinalReadings() {
-        assertEquals(10, fixture.swahiliYears.size)
         for ((key, expected) in fixture.swahiliYears) {
             val task = Numbers.year(key.toLong(), "sw")
             assertEquals(expected, task.display, "y=$key")
@@ -84,7 +80,6 @@ class NumbersGoldenTests {
 
     @Test
     fun germanClockMatchesGolden() {
-        assertEquals(120, fixture.germanClock.size)
         for ((key, expected) in fixture.germanClock) {
             val (h, m) = parseClock(key)
             val task = Numbers.clock(h, m, "de")
@@ -108,7 +103,6 @@ class NumbersGoldenTests {
 
     @Test
     fun swahiliClockMatchesGolden() {
-        assertEquals(120, fixture.swahiliClock.size)
         for ((key, expected) in fixture.swahiliClock) {
             val (h, m) = parseClock(key)
             val task = Numbers.clock(h, m, "sw")

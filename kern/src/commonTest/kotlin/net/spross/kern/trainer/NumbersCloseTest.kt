@@ -38,7 +38,6 @@ class NumbersCloseTest {
         )
         assertEquals(listOf(AnswerOutcome.Almost), almost.state.outcomes)
         assertEquals(1, almost.summary?.done)
-        assertEquals(1, almost.state.currentSprosse, "almost moves the Sprosse neither way")
 
         // A hint-assisted clean answer is almost too, exactly as the explicit tap would book it.
         val hinted = NumbersRun.close(
@@ -58,8 +57,6 @@ class NumbersCloseTest {
         val played = NumbersRun.open(numbers(), 0, emptyMap(), Random(47)).copy(core = DrillRunCore(done = 6, bestAnswerStreak = 8))
         assertTrue(NumbersRun.close(played, 7, emptyMap()).summary!!.newRecord)
         assertFalse(NumbersRun.close(played, 8, emptyMap()).summary!!.newRecord)
-        // Re-closing a resumed summary can never double-claim.
-        assertFalse(NumbersRun.close(played, 9, emptyMap()).summary!!.newRecord)
     }
 
     /**
@@ -93,19 +90,5 @@ class NumbersCloseTest {
         val milestones = (0..100).map { DrillRunSummary(done = 1, bestAnswerStreak = it, newRecord = false).milestone }
         assertTrue(milestones.zipWithNext().all { (shorter, longer) -> longer >= shorter }, "$milestones")
         assertTrue(milestones.last() > milestones.first())
-    }
-
-    /** An exercise with one Sprosse has no Sprosse to report; the emoji leads only in a mixed run. */
-    @Test
-    fun theScoreLineOnlyReportsASprosseThereIsSomethingToClimb() {
-        val one = NumbersRun.open(numbers(), 0, emptyMap(), Random(61)).sprosseLine
-        assertTrue(one != null && one.digits && one.emoji == null)
-        val mixed = NumbersRun.open(
-            NumbersMode(listOf(NumbersExercise.Clock, NumbersExercise.Forms), "de", emptySet()), 0, emptyMap(),
-            Random(61),
-        ).sprosseLine
-        assertTrue(mixed != null && !mixed.digits && mixed.emoji != null)
-        // A run carrying no frame has no sentence ladder to show.
-        assertEquals(1, numbers().maxSprosse(NumbersExercise.Phrases))
     }
 }

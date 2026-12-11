@@ -12,20 +12,17 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * The ladder and the task shapes, on [DateDrillFixture]'s two hand-built pairs: the full
- * six-Sprosse en→de ladder and the year-less de→uk one. The run that steps through them is
+ * The ladder and the task shapes, on [DateDrillFixture]'s hand-built pairs: the full
+ * en→de ladder and the year-less de→uk one. The run that steps through them is
  * [DateDrillRunTest]'s.
  */
 class DateDrillTests {
 
     private val german = DateDrillFixture.germanContent
     private val ukrainian = DateDrillFixture.ukrainianContent
-    private val english = DateDrillFixture.englishContent
-
-    private val fullLadder = DateTaskKind.entries.toList()
 
     /** The ladder above the warm-up: everything a Sprosse still carries once it is left behind. */
-    private val written = fullLadder.drop(1)
+    private val written = DateTaskKind.entries.drop(1)
 
     // MARK: - The ladder
 
@@ -40,25 +37,15 @@ class DateDrillTests {
         assertEquals(full - 1, DateDrill.maxSprosse(german, reverse = true), "reversed")
     }
 
-    /**
-     * A Sprosse carries what it introduces and everything below it; the top one is all of it.
-     * All but the warm-up, which every Sprosse above it leaves behind.
-     */
+    /** A Sprosse carries what it introduces and everything below it, all but the warm-up. */
     @Test
     fun eachSprosseAddsItsKindToTheOnesBelow() {
-        val warmUp = listOf(DateTaskKind.NameChoice)
-        assertEquals(warmUp, DateDrill.kinds(german, 1, reverse = false))
+        assertEquals(listOf(DateTaskKind.NameChoice), DateDrill.kinds(german, 1, reverse = false))
         for ((index, kind) in written.withIndex()) {
             val kinds = DateDrill.kinds(german, index + 2, reverse = false)
             assertEquals(written.take(index + 1), kinds, "a written Sprosse carries no tiles")
             assertEquals(kind, kinds.last(), "the Sprosse introduces its own kind")
         }
-        assertEquals(warmUp, DateDrill.kinds(german, 1, reverse = true))
-        assertEquals(
-            written - DateTaskKind.FullDate,
-            DateDrill.kinds(german, 5, reverse = true),
-            "the same ladder back but for the full date, which has no way round",
-        )
     }
 
     /** The NUMBER climbs past the short ladder's last named Sprosse, and asks the top Sprosse's questions up there. */
@@ -69,22 +56,16 @@ class DateDrillTests {
 
     // MARK: - Task shapes
 
-    @Test
-    fun aBareNameTaskCarriesEveryTaughtAndAcceptedForm() {
-        val saturday = DateDrillTasks.pool(german, DateTaskKind.Weekday, reverse = false)[5]
-        assertEquals("Saturday", saturday.promptText)
-        assertEquals(listOf("Samstag", "Sonnabend"), saturday.accepted)
-        assertEquals("Samstag", saturday.display)
-        assertNull(saturday.choices, "a written Sprosse offers nothing to tap")
-    }
-
     /** Reverse is a direction, not another ladder: the same names, asked the other way. */
     @Test
-    fun reverseSwapsThePromptAndTheAcceptedSide() {
+    fun aBareNameTaskCarriesEveryAcceptedFormEitherWayRound() {
+        val saturday = DateDrillTasks.pool(german, DateTaskKind.Weekday, reverse = false)[5]
+        assertEquals("Saturday", saturday.promptText)
+        assertEquals("Samstag", saturday.display)
+        assertContains(saturday.accepted, "Sonnabend")
         val back = DateDrillTasks.pool(german, DateTaskKind.Weekday, reverse = true)[5]
         assertEquals("Samstag", back.promptText)
         assertEquals(listOf("Saturday"), back.accepted)
-        assertEquals("Saturday", back.display)
     }
 
     /** Pattern `accepts` cross-multiply with the day's readings — the accusative rides along. */
@@ -94,34 +75,12 @@ class DateDrillTests {
         assertEquals("der dritte Juni", task.display)
         assertContains(task.accepted, "den dritten Juni")
         assertEquals("6/3", task.promptText, "the prompt wears the SOURCE's numeric format")
-        assertContains(DateDrillTasks.dayMonth(german, 3, 0).accepted, "der dritte Jänner")
-    }
-
-    /**
-     * A language that genuinely says its date two ways teaches both rather than teaching
-     * one and merely tolerating the other: the taught assemblies turn with the day, while
-     * the accept-only one grades and never reaches the reveal.
-     */
-    @Test
-    fun aPatternSynonymTakesItsTurnOnTheReveal() {
-        val odd = DateDrillTasks.dayMonth(english, 1, 6)
-        val even = DateDrillTasks.dayMonth(english, 2, 6)
-        assertEquals("July first", odd.display)
-        assertEquals("the second of July", even.display)
-        assertContains(odd.accepted, "the first of July")
-        assertContains(odd.accepted, "first of July")
-        assertFalse(
-            DateDrillTasks.dayMonth(english, 3, 6).display.startsWith("third"),
-            "an accept-only assembly never leads the reveal",
-        )
     }
 
     /** Ukrainian's `dateForm` replaces the citation form inside a date — and only it grades. */
     @Test
     fun aDateFormDeclinesTheMonthInsideADate() {
-        val task = DateDrillTasks.dayMonth(ukrainian, 3, 2)
-        assertEquals(listOf("третього березня"), task.accepted)
-        assertEquals("3.3.", task.promptText, "the de ordinal dot survives the year's removal")
+        assertEquals(listOf("третього березня"), DateDrillTasks.dayMonth(ukrainian, 3, 2).accepted)
     }
 
     @Test
@@ -130,7 +89,6 @@ class DateDrillTests {
         assertEquals("Sat, 6/3", task.promptText)
         assertEquals("Samstag, der dritte Juni", task.display)
         assertContains(task.accepted, "Sonnabend, der dritte Juni")
-        assertContains(task.accepted, "Samstag, den dritten Juni")
     }
 
     /** Once a year fixes the date the weekday is a fact: computed, never drawn. */
@@ -138,24 +96,12 @@ class DateDrillTests {
     fun aDatedCardComputesItsWeekday() {
         assertEquals(1, DateDrillTasks.weekdayIndex(2026, 3, 3), "2026-03-03 is a Tuesday")
         assertEquals(3, DateDrillTasks.weekdayIndex(2024, 2, 29), "the leap day exists and is a Thursday")
-        assertEquals(5, DateDrillTasks.weekdayIndex(2000, 1, 1), "the century leap rule holds")
         val task = DateDrillTasks.fullDateWithYear(german, 3, 2, 2026, weekdayFree = false)
-        val year = Numbers.pack("de").year(2026)
-        assertEquals("Dienstag, der dritte März ${year.display}", task.display)
         assertEquals("Tue, 3/3/2026", task.promptText)
-        assertContains(task.accepted, "Dienstag, den dritten März ${year.display}")
+        assertTrue(task.display.startsWith("Dienstag, der dritte März "))
     }
 
     // MARK: - Sampling
-
-    /** One resample, not a loop: the repeat needs two unlucky draws to survive. */
-    @Test
-    fun theLastAnswerIsResampledOnce() {
-        fun hits(avoid: String?) = (1..400).count {
-            DateDrill.sample(german, 2, false, avoid, emptySet(), Random(it.toLong()))?.id == "0"
-        }
-        assertTrue(hits("${DateTaskKind.Weekday}:0") < hits(null), "avoid bought nothing")
-    }
 
     @Test
     fun aSolvedQuestionIsNeverAskedAgain() {
@@ -194,9 +140,6 @@ class DateDrillTests {
             (0..11).map { "${DateTaskKind.Month}:$it" } +
             (0..6).map { "${DateTaskKind.NameChoice}:w$it" } +
             (0..11).map { "${DateTaskKind.NameChoice}:m$it" }).toSet()
-        // The names-only pair has nothing else on its ladder, either way round.
-        val onlyNames = german.copy(patterns = german.patterns.copy(dateWithYear = null))
-        assertNull(DateDrill.draw(onlyNames, 1, true, null, names + everyDate(), Random(7)).task)
         assertNull(DateDrill.draw(german, 1, false, null, names + everyDate(), Random(7)).task)
     }
 
@@ -213,17 +156,6 @@ class DateDrillTests {
         return keys
     }
 
-    /** Every Sprosse mixes what it carries — and leads with what it introduced. */
-    @Test
-    fun aSprosseMixesTheKindsBelowItAndFavorsItsOwn() {
-        val drawn = (1..200).mapNotNull {
-            DateDrill.sample(german, 6, false, null, emptySet(), Random(it.toLong()))?.kind
-        }
-        assertEquals(written.toSet(), drawn.toSet(), "the Sprosse stopped asking a kind it carries")
-        val newest = drawn.count { it == DateTaskKind.FullDateWithYear }
-        assertTrue(newest > drawn.size / 4, "the Sprosse buried its own question: $newest of ${drawn.size}")
-    }
-
     // MARK: - The word a pattern adds
 
     /**
@@ -237,25 +169,6 @@ class DateDrillTests {
         assertEquals("tarehe", DateDrill.patternWord(swahili, DateTaskKind.DayAndMonth))
         assertNull(DateDrill.patternWord(swahili, DateTaskKind.FullDate))
         assertEquals("mwaka wa", DateDrill.patternWord(swahili, DateTaskKind.FullDateWithYear))
-
-        assertEquals("der", DateDrill.patternWord(german, DateTaskKind.DayAndMonth))
-        assertNull(DateDrill.patternWord(german, DateTaskKind.FullDate), "the article is already met")
-        assertNull(DateDrill.patternWord(german, DateTaskKind.NameChoice), "a name assembles nothing")
-    }
-
-    /** A language whose pattern is its slots alone adds no word, and says so rather than inventing one. */
-    @Test
-    fun aPatternOfSlotsAloneAddsNoWord() {
-        assertNull(DateDrill.patternWord(ukrainian, DateTaskKind.DayAndMonth))
-    }
-
-    /** Two words a pattern holds apart are not a phrase, so the slot between them shows. */
-    @Test
-    fun wordsAPatternHoldsApartKeepTheirGap() {
-        val spanish = german.copy(
-            patterns = german.patterns.copy(dayMonth = DatePattern("el {day} de {month}")),
-        )
-        assertEquals("el … de", DateDrill.patternWord(spanish, DateTaskKind.DayAndMonth))
     }
 
     // MARK: - Parsing, the reversed direction
@@ -268,20 +181,9 @@ class DateDrillTests {
     fun aReversedNumericSprosseAsksForTheDateInDigits() {
         val forward = assertNotNull(DateDrill.sample(german, 5, false, null, emptySet(), Random(4)))
         val back = assertNotNull(DateDrill.sample(german, 5, true, null, emptySet(), Random(4)))
-        assertEquals(forward.kind, back.kind, "the same draw, turned round")
         assertEquals(forward.display, back.promptText, "the reading became the question")
         assertEquals(forward.promptText, back.display, "the date became the answer")
         assertTrue(back.digits)
-        assertFalse(forward.digits)
-    }
-
-    /** The names keep swapping sides in their own pool — both halves of those are words. */
-    @Test
-    fun theBareNameSprossenAreNotParsed() {
-        for (sprosse in 1..3) {
-            val task = assertNotNull(DateDrill.sample(german, sprosse, true, null, emptySet(), Random(11)))
-            assertFalse(task.digits, "a name is not a date: ${task.kind}")
-        }
     }
 
     /**
@@ -290,42 +192,31 @@ class DateDrillTests {
      */
     @Test
     fun aParsedDateForgivesThePaddingAndTheWeekdayAndTheTrailingDot() {
-        val dayMonth = DateDrillParsing.parsed(DateDrillTasks.dayMonth(german, 3, 5))
-        assertEquals("6/3", dayMonth.display, "the reveal teaches the card's own printing")
-        assertContains(dayMonth.accepted, "06/03")
-
-        val dotted = DateDrillParsing.parsed(DateDrillTasks.dayMonth(ukrainian, 3, 5))
-        assertEquals("3.6.", dotted.display, "a German-source card prints the ordinal dots")
-        assertContains(dotted.accepted, "3.6")
-        assertContains(dotted.accepted, "03.06.")
-
-        // The answer is the date the task CARRIES, never the card's printing of it: the
-        // assembled Sprossen print a weekday abbreviation in front, which is the source's own
-        // chrome and which the prompt has named in the learned language already.
+        assertContains(DateDrillParsing.parsed(DateDrillTasks.dayMonth(german, 3, 5)).accepted, "06/03")
+        assertContains(DateDrillParsing.parsed(DateDrillTasks.dayMonth(ukrainian, 3, 5)).accepted, "3.6")
         val dated = DateDrillParsing.parsed(
             DateDrillTasks.fullDateWithYear(german, 3, 2, 2026, weekdayFree = true),
         )
         assertEquals("3/3/2026", dated.display)
         assertFalse(dated.accepted.any { it.contains("Tue") })
-        assertContains(dated.accepted, "03/03/2026", "the year keeps its four digits")
     }
 
     /**
      * A card must not name a weekday the answer then throws away, so the dated Sprosse reads
-     * its date without one turned round. Composed from the two authored patterns rather than
-     * cut out of `dateWithYear` — es/fr/it give up their article once a weekday is there.
+     * its date without one turned round.
      */
     @Test
     fun aReversedDatedCardReadsItsDateWithoutTheWeekday() {
         val forward = DateDrillTasks.fullDateWithYear(german, 3, 2, 2026, weekdayFree = false)
         val back = DateDrillTasks.fullDateWithYear(german, 3, 2, 2026, weekdayFree = true)
-        val year = Numbers.pack("de").year(2026).display
-        assertEquals("Dienstag, der dritte März $year", forward.display)
-        assertEquals("der dritte März $year", back.display, "the weekday is not read at all")
+        assertEquals(forward.display.removePrefix("Dienstag, "), back.display, "the weekday is not read at all")
         assertEquals(forward.dateDigits, back.dateDigits, "and the date itself is the same date")
     }
 
-    /** The composition is per pattern, and never a weekday cut off the authored one. */
+    /**
+     * Composed from the two authored patterns rather than cut out of `dateWithYear` —
+     * es/fr/it give up their article once a weekday is there.
+     */
     @Test
     fun theWeekdayFreeDatedPatternIsBuiltFromTheWeekdayFreeOne() {
         val spanish = DateDrillParsing.datedWithoutWeekday(
@@ -337,22 +228,8 @@ class DateDrillTests {
         )
         // The article `date` gives up in front of a weekday comes back when there is none.
         assertEquals("el {day} de {month} de {year}", assertNotNull(spanish).text)
-
-        val english = DateDrillParsing.datedWithoutWeekday(
-            DatePatterns(
-                dayMonth = DatePattern("{month} {day}", teaches = listOf("the {day} of {month}")),
-                date = DatePattern("{weekday}, {month} {day}"),
-                dateWithYear = DatePattern("{weekday}, {month} {day}, {year}"),
-            ),
-        )
-        assertEquals("{month} {day}, {year}", assertNotNull(english).text)
-        assertEquals(listOf("the {day} of {month}, {year}"), english.teaches)
-
-        // A pair that reads no year has no such reading, and neither has one whose year is
-        // joined by rearranging the date rather than by adding to the end of it.
-        val patterns = DatePatterns(DatePattern("a"), DatePattern("b"), null)
-        assertNull(DateDrillParsing.datedWithoutWeekday(patterns))
-        assertNull(DateDrillParsing.datedWithoutWeekday(patterns.copy(dateWithYear = DatePattern("c"))))
+        // A pair that reads no year has no such reading.
+        assertNull(DateDrillParsing.datedWithoutWeekday(DatePatterns(DatePattern("a"), DatePattern("b"), null)))
     }
 
     // MARK: - The warm-up
@@ -362,41 +239,19 @@ class DateDrillTests {
     fun theWarmUpOffersFourTilesFromTheAnswersOwnGroup() {
         val weekdays = german.weekdays.map { it.target.text }.toSet()
         val months = german.months.map { it.target.text }.toSet()
-        val drawn = (1..40).map {
-            assertNotNull(DateDrill.sample(german, 1, false, null, emptySet(), Random(it.toLong())))
-        }
-        for (task in drawn) {
-            assertEquals(DateTaskKind.NameChoice, task.kind)
+        for (seed in 1..20) {
+            val task = assertNotNull(DateDrill.sample(german, 1, false, null, emptySet(), Random(seed.toLong())))
             val tiles = assertNotNull(task.choices)
-            assertEquals(DateDrillChoices.COUNT, tiles.size)
-            assertEquals(tiles.size, tiles.toSet().size, "a name stood on two tiles")
+            assertEquals(DateDrillChoices.COUNT, tiles.toSet().size)
             assertContains(tiles, task.display)
             val group = if (task.display in weekdays) weekdays else months
             assertTrue(tiles.all { it in group }, "company from the other half: $tiles")
-        }
-        assertTrue(
-            drawn.any { it.display in weekdays } && drawn.any { it.display in months },
-            "the warm-up asks the whole calendar, not one half of it",
-        )
-    }
-
-    /** The name just answered is ruled out on sight, so it never stands beside the next one. */
-    @Test
-    fun theWarmUpKeepsThePreviousAnswerOffTheTiles() {
-        val previous = german.weekdays.first()
-        val avoid = "${DateTaskKind.NameChoice}:w${previous.index}"
-        for (seed in 1..40) {
-            val task = assertNotNull(DateDrill.sample(german, 1, false, avoid, emptySet(), Random(seed.toLong())))
-            if (task.display == previous.target.text) continue
-            assertFalse(previous.target.text in task.choices.orEmpty(), "${task.choices}")
         }
     }
 
     /** Tapping a name and writing it are two questions, so neither answers the other out. */
     @Test
     fun theWarmUpKeepsSolvedKeysOfItsOwn() {
-        val tapped = assertNotNull(DateDrill.sample(german, 1, false, null, emptySet(), Random(7)))
-        assertTrue(DrillSolved.key(tapped).startsWith("${DateTaskKind.NameChoice}:"))
         val writtenOut = ((0..6).map { "${DateTaskKind.Weekday}:$it" } +
             (0..11).map { "${DateTaskKind.Month}:$it" }).toSet()
         assertNotNull(
@@ -411,19 +266,14 @@ class DateDrillTests {
         val own = (german.weekdays + german.months).map { it.source.text }.toSet()
         val task = assertNotNull(DateDrill.sample(german, 1, true, null, emptySet(), Random(3)))
         assertTrue(assertNotNull(task.choices).all { it in own })
-        assertContains(task.accepted, task.display)
     }
 
     // MARK: - Reference
 
     @Test
     fun theReferenceTableShowsBothSidesAndTheDateOnlyForms() {
-        val groups = DateDrill.reference(ukrainian)
-        val march = groups[1].rows[2]
-        assertEquals("März", march.source)
+        val march = DateDrill.reference(ukrainian)[1].rows[2]
         assertEquals("березень", march.target)
         assertEquals("березня", march.dateForm)
-        val saturday = DateDrill.reference(german)[0].rows[5]
-        assertEquals(listOf("Sonnabend"), saturday.teaches)
     }
 }

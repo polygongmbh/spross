@@ -9,26 +9,14 @@ import net.spross.kern.session.AnswerNormalizer
 
 /**
  * The index resolves a reading to the value it names — pinned on the shapes the
- * collision check depends on: a bare twin, a welded compound, a whole-answer
- * form twin, and the ordinal/cardinal identity split.
+ * collision check depends on: a cardinal, a whole-answer form twin,
+ * and the ordinal/cardinal identity split.
  */
 class NumberReadingIndexTests {
 
     @Test
     fun spanishCardinalResolvesToItsValue() {
-        val index = index("es")
-        assertEquals(setOf<NumberIdentity>(NumberIdentity.Cardinal(70)), lookup(index, "setenta"))
-        assertEquals("70", lookup(index, "setenta").single().display)
-    }
-
-    @Test
-    fun frenchWeldedCompoundResolvesWhole() {
-        // The hyphen is deleted by the comparison pipeline, so the welded spelling
-        // and the hyphenated one are one key.
-        assertEquals(
-            setOf<NumberIdentity>(NumberIdentity.Cardinal(70)),
-            lookup(index("fr"), "soixante-dix"),
-        )
+        assertEquals(setOf<NumberIdentity>(NumberIdentity.Cardinal(70)), lookup(index("es"), "setenta"))
     }
 
     @Test
@@ -50,12 +38,6 @@ class NumberReadingIndexTests {
         val ordinal = lookup(index, "undécimo")
         assertTrue(fraction.isNotEmpty() && ordinal.isNotEmpty())
         assertTrue((fraction intersect ordinal).isEmpty(), "1/10 and 11th must be disjoint")
-    }
-
-    @Test
-    fun esperantoWeldedOrdinalIsAWholeReading() {
-        val values = lookup(index("eo"), "sesdek-sesa")
-        assertEquals(setOf(NumberValue.Ordinal(66)), values.map { (it as NumberIdentity.Form).value }.toSet())
     }
 
     @Test

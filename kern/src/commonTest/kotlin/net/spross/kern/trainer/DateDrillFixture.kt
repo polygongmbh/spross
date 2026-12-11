@@ -11,9 +11,8 @@ import net.spross.kern.model.LanguageInfo
  * Hand-built calendars for the drill and run tests: an en→de pair carrying the full
  * ladder (a `dateWithYear`, the article patterns, a synonym on Samstag and Januar, the
  * distance-1 `Juni`/`Juli`), a de→uk pair carrying the short one (a `dateForm` on
- * every month, no year pattern), a de→en pair whose patterns carry a SYNONYM, and a de→sw
- * pair whose numerals sit one edit apart (`sita`/`saba`) — the shapes
- * the content can take. Every target is a pack language, so
+ * every month, no year pattern), and a de→sw pair whose numerals sit one edit apart
+ * (`nne`/`nane`) — the shapes the content can take. Every target is a pack language, so
  * the generated Sprossen draw.
  */
 internal object DateDrillFixture {
@@ -27,8 +26,6 @@ internal object DateDrillFixture {
         code = "en", name = "English", englishName = "English", flag = "🇬🇧",
         articles = listOf("the", "a", "an"),
     )
-
-    val ukrainian = LanguageInfo(code = "uk", name = "Українська", englishName = "Ukrainian", flag = "🇺🇦")
 
     val swahili = LanguageInfo(code = "sw", name = "Kiswahili", englishName = "Swahili", flag = "🇹🇿")
 
@@ -91,27 +88,6 @@ internal object DateDrillFixture {
                 "{weekday}, der {day} {month} {year}",
                 accepts = listOf("{weekday}, den {day} {month} {year}"),
             ),
-        ),
-    )
-
-    /** de→en: the one language that SAYS its date two ways, so the reveal has a turn to take. */
-    val englishContent = DateDrillContent(
-        source = "de",
-        target = "en",
-        weekdays = entries(deWeekdays, enWeekdays),
-        months = entries(deMonths, enMonths),
-        numeric = "{d}.{m}.{y}",
-        patterns = DatePatterns(
-            dayMonth = DatePattern(
-                "{month} {day}",
-                teaches = listOf("the {day} of {month}"),
-                accepts = listOf("{day} of {month}"),
-            ),
-            date = DatePattern(
-                "{weekday}, {month} {day}",
-                teaches = listOf("{weekday}, the {day} of {month}"),
-            ),
-            dateWithYear = null,
         ),
     )
 

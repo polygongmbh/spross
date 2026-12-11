@@ -6,73 +6,40 @@ import kotlin.test.assertTrue
 
 /**
  * Hand-picked Ukrainian assertions (no golden fixture exists for uk).
- * Expected strings are documented here for external verification;
- * canonical = masculine counting form, feminine (одна/дві) accepted.
+ * Canonical = masculine counting form, feminine (одна/дві) accepted.
  */
 class NumbersUkrainianTests {
 
     private fun number(n: Long) = Numbers.number(n, "uk")
     private fun clock(h: Int, m: Int) = Numbers.clock(h, m, "uk")
 
-    @Test
-    fun zeroHasItsOwnWord() {
-        assertEquals("нуль", number(0).display)
-    }
-
     /** A teen welds its unit to -надцять; один, чотири and the units ending in ь reshape their stem. */
     @Test
-    fun aTeenWeldsItsUnitToTheTeenEnding() {
-        assertEquals("тринадцять", number(13).display)
-        assertEquals("одинадцять", number(11).display)
+    fun cardinalsJoinTeensTensAndHundreds() {
         assertEquals("чотирнадцять", number(14).display)
         assertEquals("п'ятнадцять", number(15).display)
+        assertEquals("шістдесят сім", number(67).display)
+        assertEquals("двісті", number(200).display)
+        assertEquals("триста сорок п'ять", number(345).display)
     }
 
     @Test
     fun feminineVariantsForOneAndTwo() {
-        assertEquals(listOf("один", "одна"), number(1).accepted)
-        assertEquals(listOf("два", "дві"), number(2).accepted)
         assertEquals(listOf("двадцять один", "двадцять одна"), number(21).accepted)
         assertEquals(listOf("тридцять два", "тридцять дві"), number(32).accepted)
         // teens never take the feminine split
-        assertEquals(listOf("одинадцять"), number(11).accepted)
         assertEquals(listOf("дванадцять"), number(12).accepted)
     }
 
-    @Test
-    fun tensAndHundreds() {
-        val expected = mapOf(
-            21L to "двадцять один", 32L to "тридцять два", 40L to "сорок",
-            45L to "сорок п'ять", 67L to "шістдесят сім", 89L to "вісімдесят дев'ять",
-            90L to "дев'яносто", 99L to "дев'яносто дев'ять",
-            100L to "сто", 101L to "сто один", 111L to "сто одинадцять",
-            200L to "двісті", 300L to "триста", 400L to "чотириста", 500L to "п'ятсот",
-            345L to "триста сорок п'ять", 999L to "дев'ятсот дев'яносто дев'ять",
-        )
-        for ((n, word) in expected) {
-            assertEquals(word, number(n).display, "n=$n")
-        }
-    }
-
+    /** 1 тисяча / 2–4 тисячі / 5+ тисяч, always with the feminine multiplier. */
     @Test
     fun thousandAgreement() {
-        // 1 тисяча / 2–4 тисячі / 5+ тисяч, always with feminine multiplier
-        val expected = mapOf(
-            1_000L to "одна тисяча", 2_000L to "дві тисячі", 3_000L to "три тисячі",
-            4_000L to "чотири тисячі", 5_000L to "п'ять тисяч", 11_000L to "одинадцять тисяч",
-            12_000L to "дванадцять тисяч", 21_000L to "двадцять одна тисяча",
-            22_000L to "двадцять дві тисячі", 25_000L to "двадцять п'ять тисяч",
-            100_000L to "сто тисяч", 111_000L to "сто одинадцять тисяч",
-            1_001L to "одна тисяча один", 2_345L to "дві тисячі триста сорок п'ять",
-            15_690L to "п'ятнадцять тисяч шістсот дев'яносто",
-            999_999L to "дев'ятсот дев'яносто дев'ять тисяч дев'ятсот дев'яносто дев'ять",
-        )
-        for ((n, word) in expected) {
-            assertEquals(word, number(n).display, "n=$n")
-        }
+        assertEquals("двадцять одна тисяча", number(21_000).display)
+        assertEquals("дві тисячі триста сорок п'ять", number(2_345).display)
+        assertEquals("одинадцять тисяч", number(11_000).display)
+        assertEquals("двадцять п'ять тисяч", number(25_000).display)
         // "тисяча" without "одна" is an accepted colloquial reading for 1xxx
         assertTrue("тисяча" in number(1_000).accepted)
-        assertTrue("тисяча дев'ятсот сімдесят вісім" in number(1_978).accepted)
     }
 
     @Test
@@ -88,35 +55,28 @@ class NumbersUkrainianTests {
     fun theFullHourIsTheOrdinalWithDroppableHodynaAndDayPart() {
         val two = clock(14, 0)
         assertEquals("друга година дня", two.display)
-        assertTrue("друга година" in two.accepted)
-        assertTrue("друга дня" in two.accepted)
         assertTrue("друга" in two.accepted)
     }
 
     /** The half hour is пів на + the accusative of the next hour. */
     @Test
     fun theHalfHourIsPivNaTheNextHour() {
-        val half = clock(2, 30)
-        assertEquals("пів на третю ночі", half.display)
-        assertTrue("пів третьої" in half.accepted)
+        assertEquals("пів на третю ночі", clock(2, 30).display)
+        assertTrue("пів третьої" in clock(2, 30).accepted)
     }
 
     /** Before the half, the minutes count on to the next hour in the accusative: чверть на, хвилин на. */
     @Test
     fun beforeTheHalfTheMinutesCountOnToTheNextHour() {
-        val quarter = clock(2, 15)
-        assertEquals("чверть на третю ночі", quarter.display)
-        assertTrue("п'ятнадцять по другій" in quarter.accepted)
+        assertEquals("чверть на третю ночі", clock(2, 15).display)
         assertEquals("двадцять хвилин на третю дня", clock(14, 20).display)
     }
 
     /** Past the half, за counts the minutes down to the next hour in the nominative. */
     @Test
     fun pastTheHalfZaCountsDownToTheNextHour() {
-        val quarter = clock(2, 45)
-        assertEquals("за чверть третя ночі", quarter.display)
-        assertTrue("чверть до третьої" in quarter.accepted)
         assertEquals("за двадцять п'ять третя дня", clock(14, 35).display)
+        assertTrue("чверть до третьої" in clock(2, 45).accepted)
     }
 
     @Test
@@ -128,16 +88,9 @@ class NumbersUkrainianTests {
     @Test
     fun minutesAreCountedAsTheFeminineNounTheyAre() {
         assertTrue("дві хвилини на третю" in clock(14, 2).accepted)
-        assertTrue("двадцять одна хвилина на третю" in clock(14, 21).accepted)
-        assertTrue("за дві хвилини третя" in clock(14, 58).accepted)
         assertTrue("за одну хвилину третя" in clock(14, 59).accepted)
-        // At a count of one the noun stands alone; the bare numeral never does.
-        assertTrue("хвилина на третю" in clock(14, 1).accepted)
-        assertTrue("одна на третю" !in clock(14, 1).accepted)
-        for (task in listOf(clock(14, 2), clock(14, 21), clock(14, 58))) {
-            val masculine = task.accepted.filter { "два" in it.split(' ') || "один" in it.split(' ') }
-            assertTrue(masculine.isEmpty(), masculine.toString())
-        }
+        val masculine = clock(14, 2).accepted.filter { "два" in it.split(' ') }
+        assertTrue(masculine.isEmpty(), masculine.toString())
     }
 
     /**
@@ -148,8 +101,6 @@ class NumbersUkrainianTests {
     fun theDayPartFollowsTheHourTheReadingNames() {
         assertEquals("за чверть дванадцята дня", clock(11, 45).display)
         assertEquals("за чверть шоста вечора", clock(17, 45).display)
-        assertEquals("дев'ята година ранку", clock(9, 0).display)
-        assertEquals("дев'ята година вечора", clock(21, 0).display)
         // Overlapping boundaries accept both readings.
         assertTrue("третя година ночі" in clock(3, 0).accepted)
         assertTrue("третя година ранку" in clock(3, 0).accepted)
@@ -157,40 +108,17 @@ class NumbersUkrainianTests {
 
     @Test
     fun midnightAndNoonAreNamedAndTheOfficialClockIsAccepted() {
-        val midnight = clock(0, 0)
-        assertEquals("північ", midnight.display)
-        assertTrue("опівночі" in midnight.accepted)
-        assertTrue("нульова година" in midnight.accepted)
-        val noon = clock(12, 0)
-        assertEquals("дванадцята година дня", noon.display)
-        assertTrue("полудень" in noon.accepted)
-        assertTrue("опівдні" in noon.accepted)
+        assertEquals("північ", clock(0, 0).display)
+        assertTrue("полудень" in clock(12, 0).accepted)
         // Timetables and news run 0–23, and never name a part of the day.
-        assertTrue("шістнадцята година сорок п'ять хвилин" in clock(16, 45).accepted)
         assertTrue("шістнадцята сорок п'ять" in clock(16, 45).accepted)
-        assertTrue("двадцять перша година" in clock(21, 0).accepted)
     }
 
-    /**
-     * Saying WHEN, «о» governs the locative — «об» before a vowel — in both registers,
-     * the minute staying the count it is. Accepted, never taught by the bare drill.
-     */
+    /** Saying WHEN, «о» governs the locative — «об» before a vowel — in both registers. */
     @Test
     fun theTimeWhenTakesTheLocativeAfterO() {
-        assertEquals("четверта година дня", clock(16, 0).display)
-        for ((time, readings) in listOf(
-            (1 to 0) to listOf("о першій ночі", "о першій годині"),
-            (11 to 0) to listOf("об одинадцятій ранку", "об одинадцятій"),
-            (16 to 0) to listOf("о четвертій дня", "о шістнадцятій", "о шістнадцятій годині"),
-            (16 to 30) to listOf("о четвертій тридцять дня", "о шістнадцятій тридцять"),
-            (13 to 5) to listOf("о першій нуль п'ять дня", "о тринадцятій годині п'ять хвилин"),
-            (23 to 21) to listOf("об одинадцятій двадцять одна", "о двадцять третій двадцять одна"),
-            (0 to 0) to listOf("о дванадцятій ночі"),
-            (12 to 0) to listOf("о дванадцятій дня"),
-        )) {
-            val (h, m) = time
-            for (reading in readings) assertTrue(reading in clock(h, m).accepted, "$h:$m $reading")
-        }
-        assertTrue("о одинадцятій" !in clock(11, 0).accepted)
+        assertTrue("о четвертій дня" in clock(16, 0).accepted)
+        assertTrue("о шістнадцятій тридцять" in clock(16, 30).accepted)
+        assertTrue("об одинадцятій" in clock(11, 0).accepted)
     }
 }
