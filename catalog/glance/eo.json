@@ -1,0 +1,259 @@
+{
+ "poster": { "subtitle": { "de": "Esperanto per unu rigardo — Endungen, Plural & Verben" } },
+ "sections": [
+  {
+   "id": "endings",
+   "title": { "de": "Die Endung zeigt die Wortart", "en": "The ending shows the part of speech" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**-o** Nomen", "en": "**-o** noun" }, "la dom**o** · la tabl**o**"],
+      [{ "de": "**-a** Adjektiv", "en": "**-a** adjective" }, "grand**a** · bel**a**"],
+      [{ "de": "**-e** Adverb", "en": "**-e** adverb" }, "rapid**e** · hejm**e**"],
+      [
+       { "de": "**-i** Verb (Grundform)", "en": "**-i** verb (dictionary form)" },
+       "manĝ**i** · parol**i**"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Ein Stamm, viele Wörter: **san**a gesund → **san**o Gesundheit → **mal**san**a** krank",
+      "en": "One root, many words: **san**a healthy → **san**o health → **mal**san**a** sick"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Kein Genus:** la = der, die, das — auch im Plural · kein „ein“: domo = (ein) Haus",
+      "en": "**No gender:** la = the — plural too · no “a”: domo = (a) house"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronouns",
+   "title": { "de": "Personalpronomen", "en": "Personal pronouns" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**mi** ich", "en": "**mi** I" }, { "de": "**ni** wir", "en": "**ni** we" }],
+      [
+       { "de": "**vi** du, Sie", "en": "**vi** you" },
+       { "de": "**vi** ihr, Sie", "en": "**vi** you (all)" }
+      ],
+      [
+       { "de": "**li** er · **ŝi** sie · **ĝi** es", "en": "**li** he · **ŝi** she · **ĝi** it" },
+       { "de": "**ili** sie", "en": "**ili** they" }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**+ a** = mein, dein …: mi**a**, vi**a**, ŝi**a** — mit -j, -n wie jedes Adjektiv: mia**j** gepatroj · **oni** = man",
+      "en": "**+ a** = my, your …: mi**a**, vi**a**, ŝi**a** — with -j, -n like any adjective: mia**j** gepatroj · **oni** = one, people"
+     }
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "topics": ["plural"],
+   "title": { "de": "Plural + j, Objekt + n", "en": "Plural + j, object + n" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "Plural: **+ j**", "en": "Plural: **+ j**" }, "la domo → la domo**j**"],
+      [{ "de": "Adjektiv macht mit", "en": "Adjectives follow" }, "grand**aj** dom**oj**"],
+      [{ "de": "Objekt: **+ n**", "en": "Object: **+ n**" }, "Mi vidas la kat**on**."],
+      [{ "de": "beides: **-jn**", "en": "both: **-jn**" }, "Mi vidas bel**ajn** flor**ojn**."],
+      [{ "de": "Richtung: **+ n**", "en": "Direction: **+ n**" }, "Mi iras hejm**en**."]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Ohne Ausnahme** — kein unregelmäßiger Plural · **-oj** = „oi“, **-aj** = „ai“",
+      "en": "**No exceptions** — no irregular plural · **-oj** = “oy” as in boy, **-aj** = “eye”"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": { "de": "Aussprache: ein Buchstabe, ein Laut", "en": "Pronunciation: one letter, one sound" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**c** = ts wie in Zahl", "en": "**c** = ts as in cats" }, "**c**epo · la**c**a"],
+      [
+       {
+        "de": "**ĉ** = tsch · **ĝ** = dsch",
+        "en": "**ĉ** = ch as in church · **ĝ** = j as in jam"
+       },
+       "**ĉ**ambro · man**ĝ**i"
+      ],
+      [
+       {
+        "de": "**ŝ** = sch · **ĵ** = j wie in Journal",
+        "en": "**ŝ** = sh · **ĵ** = s as in measure"
+       },
+       "**ŝ**uo · pi**ĵ**amo"
+      ],
+      [
+       {
+        "de": "**j** = j wie in ja · **ŭ** = kurzes u",
+        "en": "**j** = y as in yes · **ŭ** = w as in how"
+       },
+       "**j**es · a**ŭ**to"
+      ],
+      [
+       { "de": "**ĥ** = ch wie in Bach (selten)", "en": "**ĥ** = ch as in Scottish loch (rare)" },
+       "**ĥ**oro"
+      ],
+      [
+       {
+        "de": "**z** = s wie in Rose · **s** immer scharf",
+        "en": "**z** = z as in zoo · **s** always as in sun"
+       },
+       "ku**z**o · **s**upo"
+      ],
+      [
+       {
+        "de": "**r** gerollt · **g** immer hart · **h** hörbar",
+        "en": "**r** rolled · **g** always as in go · **h** always heard"
+       },
+       "**r**ivero · **g**enuo · **h**ejme"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Kein Buchstabe ist stumm · betont wird **immer die vorletzte** Silbe: fa-mi-**LI**-o",
+      "en": "No letter is silent · the stress is **always on the second-to-last** syllable: fa-mi-**LI**-o"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs",
+   "title": { "de": "Verben: eine Form für alle Personen", "en": "Verbs: one form for every person" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**-as** Gegenwart", "en": "**-as** present" }, "mi manĝ**as**"],
+      [{ "de": "**-is** Vergangenheit", "en": "**-is** past" }, "mi manĝ**is**"],
+      [{ "de": "**-os** Zukunft", "en": "**-os** future" }, "mi manĝ**os**"],
+      [{ "de": "**-us** würde", "en": "**-us** would" }, "mi manĝ**us**"],
+      [{ "de": "**-u** Befehl, Wunsch", "en": "**-u** command, wish" }, "Manĝ**u**!"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "mi, vi, li, ni, ili … manĝ**as** — **kein** unregelmäßiges Verb, auch esti nicht: mi **estas**, ili **estas**",
+      "en": "mi, vi, li, ni, ili … manĝ**as** — **no** irregular verbs, not even esti: mi **estas**, ili **estas**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "correlatives",
+   "title": { "de": "Tabellwörter: ki- fragt, ti- zeigt", "en": "Table words: ki- asks, ti- points" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [
+      { "de": "Endung", "en": "Ending" },
+      { "de": "ki- w-?", "en": "ki- wh-?" },
+      { "de": "ti- da", "en": "ti- that" },
+      { "de": "i- irgend", "en": "i- some" },
+      { "de": "ĉi- jed", "en": "ĉi- every" },
+      { "de": "neni- kein", "en": "neni- no" }
+     ],
+     "rows": [
+      [{ "de": "-o Ding", "en": "-o thing" }, "kio", "tio", "io", "ĉio", "nenio"],
+      [{ "de": "-u Person", "en": "-u person" }, "kiu", "tiu", "iu", "ĉiu", "neniu"],
+      [{ "de": "-e Ort", "en": "-e place" }, "kie", "tie", "ie", "ĉie", "nenie"],
+      [{ "de": "-am Zeit", "en": "-am time" }, "kiam", "tiam", "iam", "ĉiam", "neniam"],
+      [{ "de": "-el Art und Weise", "en": "-el way" }, "kiel", "tiel", "iel", "ĉiel", "neniel"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Ebenso **-a** (was für ein), **-om** (wie viel), **-al** (warum), **-es** (wessen): Kiom kostas?",
+      "en": "Likewise **-a** (what kind), **-om** (how much), **-al** (why), **-es** (whose): Kiom kostas?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "word-building",
+   "title": { "de": "Wörter bauen", "en": "Building words" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**mal-** Gegenteil", "en": "**mal-** opposite" }, "granda → **mal**granda"],
+      [{ "de": "**-in-** weiblich", "en": "**-in-** female" }, "patro → patr**in**o"],
+      [{ "de": "**-ej-** Ort", "en": "**-ej-** place" }, "vendi → vend**ej**o"],
+      [{ "de": "**-il-** Werkzeug", "en": "**-il-** tool" }, "tranĉi → tranĉ**il**o"],
+      [{ "de": "**-ist-** Beruf", "en": "**-ist-** profession" }, "dento → dent**ist**o"],
+      [
+       { "de": "**-et-** klein · **-eg-** groß", "en": "**-et-** small · **-eg-** big" },
+       "bel**et**a · varm**eg**a"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**ne** vor das Verb: Mi **ne** komprenas.",
+       "en": "**ne** before the verb: Mi **ne** komprenas."
+      },
+      {
+       "de": "Ja/Nein-Frage mit **ĉu**: **Ĉu** vi parolas Esperanton?",
+       "en": "A yes/no question starts with **ĉu**: **Ĉu** vi parolas Esperanton?"
+      },
+      {
+       "de": "**vi** = du, ihr und Sie — eine Anrede für alle.",
+       "en": "**vi** is every “you” — one person or many, polite or not."
+      },
+      {
+       "de": "Freie Wortstellung — das **-n** zeigt das Objekt: La kato**n** vidas la hundo. (Der Hund sieht die Katze.)",
+       "en": "Free word order — the **-n** shows the object: La kato**n** vidas la hundo. (The dog sees the cat.)"
+      },
+      {
+       "de": "Lern **Stämme**: die Endung macht daraus Nomen, Verb oder Adjektiv.",
+       "en": "Learn **roots**: the ending turns each into a noun, verb or adjective."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
