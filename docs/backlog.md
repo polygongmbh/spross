@@ -51,8 +51,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 
 ### Apps & tooling
-- A store-shot hook for a genuinely grown Box is missing: `-uitest-trees` fakes Home and the summary only, so Box screens stay early.
-- On the iPhone Duo `xsim --shot` captures the dark cover display and `idb ui` fails on it; both need the lit display picked (`simctl io screenshot --display`).
+- On the iPhone Duo `idb ui` fails on the dark cover display; it needs the lit display picked, as `xsim --shot` does with `simctl io screenshot --display=internal`.
 
 
 ## Revisit when it grows

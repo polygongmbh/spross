@@ -151,6 +151,10 @@ final class AppModel {
         UserDefaults.standard.object(forKey: "uitest-trees") == nil
             ? nil : UserDefaults.standard.double(forKey: "uitest-trees")
     }
+    var uitestGrownAge: Double? {
+        UserDefaults.standard.object(forKey: "uitest-grown") == nil
+            ? nil : UserDefaults.standard.double(forKey: "uitest-grown")
+    }
     #endif
 
     let store: BoxStore
@@ -272,7 +276,14 @@ final class AppModel {
                                       joinStamp: JoinStamp(source: source, target: target,
                                                            catalogFingerprint: catalog.fingerprint))
             }.value
-            let state = opened.box
+            var state = opened.box
+            #if DEBUG
+            // UI-test hook: `-uitest-grown 0.6` grows the box to that age with real schedules
+            // (`SampleBox`), so the Box screens show a grown box; saved like any answer.
+            if let age = uitestGrownAge {
+                state = SampleBox.shared.grown(state: state, age: age, nowEpochMillis: Date().epochMillis)
+            }
+            #endif
             // why: resolved before `box` is published, so the Box screen's first
             // render of the new language already carries matching stats/areas —
             // an `await` between the two let SwiftUI draw the new box against the
