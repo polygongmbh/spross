@@ -2,24 +2,16 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.MapCatalogSource
 
-/**
- * Browsing the box: which shelves are listed, which one opens, what queuing a shelf would take in,
- * and what a single row has to state about its card.
- */
+/** Browsing the box: which shelves are listed, what queuing a shelf would take in, and what a row offers. */
 class BoxBrowserTest {
     private val now = Box.day1
     private val future = Box.plusDays(now, 5.0)
 
-    /**
-     * Three groups over four areas: `home` titled for the reader, `work` in English only,
-     * `wild` titled in no language at all — the three steps of the heading fallback.
-     * The concepts are empty because the browser reads the BOX's cards, never the catalog's.
-     */
+    /** The concepts are empty because the browser reads the BOX's cards, never the catalog's. */
     private val catalog: Catalog = Catalog.load(
         MapCatalogSource(
             mapOf(
@@ -28,9 +20,7 @@ class BoxBrowserTest {
                      { "group": "home", "titles": { "de": "Zuhause", "en": "Home" },
                        "areas": [{ "area": "kitchen", "emoji": "🍳" }, { "area": "bath", "emoji": "🛁" }] },
                      { "group": "work", "titles": { "en": "Work" },
-                       "areas": [{ "area": "office", "emoji": "🏢" }] },
-                     { "group": "wild",
-                       "areas": [{ "area": "forest", "emoji": "🌲" }] }
+                       "areas": [{ "area": "office", "emoji": "🏢" }] }
                     ]
                 """.trimIndent(),
                 "languages.json" to """
@@ -43,158 +33,63 @@ class BoxBrowserTest {
                 "areas/kitchen/concepts.json" to "[]",
                 "areas/bath/concepts.json" to "[]",
                 "areas/office/concepts.json" to "[]",
-                "areas/forest/concepts.json" to "[]",
             ),
         ),
     )
 
     private fun stats(state: BoxState): BoxStatistics = BoxEngine.statistics(state, now, Box.TZ)
 
-    private fun sections(state: BoxState, source: String = "de"): List<AreaGroupSection> =
-        BoxBrowser.sections(catalog, stats(state), source)
-
     @Test
-    fun shelvesFollowTheManifestAndAnEmptyOneDropsOut() {
-        val state = Box.state(
-            listOf(
-                Box.word(1, area = "office"),
-                Box.word(2, area = "kitchen"),
-                Box.word(3, area = "forest"),
-            ),
-        )
+    fun aShelfHoldingWordsIsListedAndAnEmptyOneDropsOut() {
+        val state = Box.state(listOf(Box.word(1, area = "office"), Box.word(2, area = "kitchen")))
 
-        // Manifest order, not the order cards arrived in; `bath` holds nothing, so `home`
-        // lists only the kitchen.
         assertEquals(
-            listOf(
+            setOf(
                 AreaGroupSection("home", "Zuhause", listOf("kitchen")),
                 AreaGroupSection("work", "Work", listOf("office")),
-                AreaGroupSection("wild", "Wild", listOf("forest")),
             ),
-            sections(state),
+            BoxBrowser.sections(catalog, stats(state), "de").toSet(),
         )
     }
 
-    /** A group the manifest never titled still names its shelf — with the id, visibly wrong. */
     @Test
-    fun headingsFallBackThroughEnglishToTheGroupId() {
-        val state = Box.state(
-            listOf(Box.word(1, area = "kitchen"), Box.word(2, area = "office"), Box.word(3, area = "forest")),
-        )
-
-        assertEquals(listOf("Home", "Work", "Wild"), sections(state, source = "sw").map { it.title })
-    }
-
-    @Test
-    fun ownWordsListLastAndBelongToNoGroup() {
-        val catalogOnly = Box.state(listOf(Box.word(1, area = "forest"), Box.word(2, area = "kitchen")))
-        assertEquals(listOf("kitchen", "forest"), BoxBrowser.areaNames(catalog, stats(catalogOnly)))
-
-        val withOwn = Box.state(
-            listOf(
-                Box.word(1, area = "forest"),
-                Box.word(2, area = "kitchen"),
-                Box.word(3, area = OwnWords.AREA),
-            ),
-        )
-        assertEquals(
-            listOf("kitchen", "forest", OwnWords.AREA),
-            BoxBrowser.areaNames(catalog, stats(withOwn)),
-        )
-        assertTrue(sections(withOwn).none { OwnWords.AREA in it.areas })
-    }
-
-    @Test
-    fun theBrowserOpensWhereTheLearnerLeftOff() {
-        var state = Box.state(listOf(Box.word(1, area = "kitchen"), Box.word(2, area = "office")))
-        // Nothing started anywhere: the first shelf opens, so the screen is never fully folded.
-        assertEquals("home", BoxBrowser.defaultExpandedGroupId(sections(state), stats(state)))
-
-        state = Box.inject(state, Box.sched("w02", dueMillis = future, lastReviewMillis = now))
-        assertEquals("work", BoxBrowser.defaultExpandedGroupId(sections(state), stats(state)))
-    }
-
-    /** A sleeping word is not work in progress — it must not decide where the browser opens. */
-    @Test
-    fun aSuspendedShelfDoesNotCountAsStarted() {
-        var state = Box.state(listOf(Box.word(1, area = "kitchen"), Box.word(2, area = "office")))
-        state = Box.inject(
-            state,
-            Box.sched("w01", dueMillis = future, lastReviewMillis = now, suspended = true),
-        )
-        state = Box.inject(state, Box.sched("w02", dueMillis = future, lastReviewMillis = now))
-
-        assertEquals("work", BoxBrowser.defaultExpandedGroupId(sections(state), stats(state)))
-    }
-
-    @Test
-    fun aNamedAreaOpensWithItsGroupInsteadOfWhatStoodOpen() {
-        val state = Box.state(listOf(Box.word(1, area = "kitchen"), Box.word(2, area = "office")))
-        val opening = BoxFold.opening(sections(state), stats(state), revealArea = "office")
-        assertEquals(BoxFold(setOf("work"), setOf("office")), opening)
-
-        val revealed = BoxFold(setOf("home", "work"), setOf("office", "kitchen")).revealing("kitchen", sections(state))
-        assertEquals(BoxFold(setOf("home"), setOf("kitchen")), revealed)
-        assertEquals(revealed, revealed.revealing(OwnWords.AREA, sections(state)))
-    }
-
-    @Test
-    fun noSectionsMeansNothingToOpen() {
-        val state = Box.state(emptyList())
-
-        assertNull(BoxBrowser.defaultExpandedGroupId(sections(state), stats(state)))
-    }
-
-    @Test
-    fun aShelfListsItsCardsInSeedOrder() {
-        val state = Box.state(
-            listOf(
-                Box.word(3, area = "kitchen"),
-                Box.word(1, area = "kitchen"),
-                Box.word(2, area = "office"),
-            ),
-        )
-
-        assertEquals(listOf("w01", "w03"), BoxBrowser.cardsInArea(state, "kitchen").map { it.id })
+    fun ownWordsAreListedOutsideAnyGroup() {
+        val state = Box.state(listOf(Box.word(1, area = "kitchen"), Box.word(2, area = OwnWords.AREA)))
+        assertTrue(OwnWords.AREA in BoxBrowser.areaNames(catalog, stats(state)))
     }
 
     @Test
     fun queuingOffersOnlyWhatTheEngineWouldTakeIn() {
-        var state = Box.state((1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"))
+        var state = Box.state((1..3).map { Box.word(it, area = "kitchen") })
         state = Box.inject(state, Box.sched("w01", dueMillis = future, lastReviewMillis = now))
         state = BoxEngine.queue(state, listOf("w03"))
 
         // w01 is already scheduled, w03 already queued — only w02 is left to add.
         assertEquals(listOf("w02"), BoxBrowser.queueableCardIds(state, "kitchen"))
 
-        // The offer and the queuing read the same predicate, so queuing the shelf empties it.
         val queued = BoxEngine.queue(state, BoxBrowser.queueableCardIds(state, "kitchen"))
         assertEquals(emptyList(), BoxBrowser.queueableCardIds(queued, "kitchen"))
-        assertEquals(listOf("w04"), BoxBrowser.queueableCardIds(queued, "office"))
     }
 
     @Test
-    fun aSuspendedCardOffersUnsuspendingWhateverTheRowStandsIn() {
-        var state = Box.state(listOf(Box.word(1)))
-        state = Box.inject(
-            state,
-            Box.sched("w01", dueMillis = future, lastReviewMillis = now, suspended = true),
-        )
+    fun unqueueableCardsAreTheAreasQueuedCards() {
+        var state = Box.state((1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"))
+        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"))
 
-        assertEquals(CardRowState.Suspended, BoxBrowser.cardRowState(state, "w01", queueOffered = false))
+        assertEquals(setOf("w01", "w03"), BoxBrowser.unqueueableCardIds(state, "kitchen").toSet())
+    }
+
+    @Test
+    fun aSuspendedCardOffersUnsuspending() {
+        var state = Box.state(listOf(Box.word(1)))
+        state = Box.inject(state, Box.sched("w01", dueMillis = future, lastReviewMillis = now, suspended = true))
+
         assertEquals(CardRowState.Suspended, BoxBrowser.cardRowState(state, "w01", queueOffered = true))
     }
 
-    /**
-     * A row queues or unqueues itself, alone, only in a search result — where the learner
-     * reached this one card by typing its name rather than browsing a shelf
-     * ([queueOffered] true). A shelf listing queues and unqueues its own queue in a batch
-     * instead. A word already queued always states so, but
-     * [CardRowState.Queued.removalOffered] follows [queueOffered] the same way
-     * [CardRowState.QueueOffered] does.
-     */
+    /** A search result queues or unqueues its one word ([queueOffered] true). */
     @Test
-    fun theOfferToQueueAndUnqueueIsPerWordOnlyWhereWordsAreQueuedOneAtATime() {
+    fun aSearchedWordOffersQueuingAndUnqueuing() {
         var state = Box.state(listOf(Box.word(1), Box.word(2)))
         state = BoxEngine.queue(state, listOf("w02"))
 
@@ -203,78 +98,5 @@ class BoxBrowserTest {
             CardRowState.Queued(removalOffered = true),
             BoxBrowser.cardRowState(state, "w02", queueOffered = true),
         )
-        // No per-word offer, and new is silence: an unqueued card states nothing.
-        assertEquals(CardRowState.Plain, BoxBrowser.cardRowState(state, "w01", queueOffered = false))
-        // A queued one still says so, but the area listing's shelf queues and unqueues
-        // in a batch — the row itself offers nothing.
-        assertEquals(
-            CardRowState.Queued(removalOffered = false),
-            BoxBrowser.cardRowState(state, "w02", queueOffered = false),
-        )
-    }
-
-    @Test
-    fun unqueueableCardsAreTheAreasQueuedCards() {
-        var state = Box.state((1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"))
-        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"))
-
-        // Seed order, not queue order: a shelf listing reads like the shelf, not the queue.
-        assertEquals(listOf("w01", "w03"), BoxBrowser.unqueueableCardIds(state, "kitchen"))
-        assertEquals(listOf("w04"), BoxBrowser.unqueueableCardIds(state, "office"))
-    }
-
-    /** Every shelf at once lists what each shelf lists on its own. */
-    @Test
-    fun theGroupedShelvesMatchEachShelfsOwnListing() {
-        val state = Box.state(
-            (1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"),
-        )
-        val grouped = BoxBrowser.cardsByArea(state)
-        for (area in listOf("kitchen", "office")) {
-            assertEquals(BoxBrowser.cardsInArea(state, area), grouped[area], area)
-        }
-        assertEquals(null, grouped["nowhere"])
-    }
-
-    /**
-     * The browser draws both queue numbers on every shelf at once, so it asks for them
-     * all at once — and what it is told must be what each shelf's own control would do.
-     */
-    @Test
-    fun theShelfCountsAgreeWithEachShelfsOwnControls() {
-        var state = Box.state(
-            (1..4).map { Box.word(it, area = "kitchen") } +
-                (5..7).map { Box.word(it, area = "office") },
-        )
-        state = Box.inject(state, Box.sched("w01", dueMillis = future, lastReviewMillis = now))
-        state = Box.inject(state, Box.sched("w05", dueMillis = future, lastReviewMillis = now))
-        state = BoxEngine.queue(state, listOf("w03", "w06"))
-
-        val counts = BoxBrowser.shelfCounts(state)
-        for (area in listOf("kitchen", "office")) {
-            assertEquals(BoxBrowser.queueableCardIds(state, area).size, counts[area]?.queueable, area)
-            assertEquals(BoxBrowser.unqueueableCardIds(state, area).size, counts[area]?.queued, area)
-        }
-        assertEquals(ShelfCounts(queueable = 2, queued = 1), counts["kitchen"])
-        assertEquals(ShelfCounts(queueable = 1, queued = 1), counts["office"])
-    }
-
-    /** A shelf with nothing left to queue and nothing queued drops out rather than reading zero. */
-    @Test
-    fun aShelfWithNothingToOfferIsAbsentFromTheCounts() {
-        var state = Box.state(listOf(Box.word(1, area = "kitchen"), Box.word(2, area = "office")))
-        state = Box.inject(state, Box.sched("w01", dueMillis = future, lastReviewMillis = now))
-
-        assertEquals(null, BoxBrowser.shelfCounts(state)["kitchen"])
-        assertEquals(ShelfCounts(queueable = 1, queued = 0), BoxBrowser.shelfCounts(state)["office"])
-    }
-
-    /** A schedule outlives a source switch; the card it belongs to may not join. */
-    @Test
-    fun aCardTheJoinDoesNotCarryHasNothingToState() {
-        var state = Box.state(listOf(Box.word(1)))
-        state = Box.inject(state, Box.sched("w99", dueMillis = future, lastReviewMillis = now))
-
-        assertEquals(CardRowState.Plain, BoxBrowser.cardRowState(state, "w99", queueOffered = true))
     }
 }

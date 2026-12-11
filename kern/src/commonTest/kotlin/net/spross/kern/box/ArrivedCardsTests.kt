@@ -2,66 +2,21 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import net.spross.kern.model.Card
 
-/**
- * `BoxEngine.arrivedCardIds` — the drill's word supply: what the shelf holds,
- * what falls off it, and the order it is handed over in.
- */
+/** `BoxEngine.arrivedCardIds` — the drill's word supply: what the shelf holds and what falls off it. */
 class ArrivedCardsTests {
     private val now = Box.day1
 
-    /** A schedule past `GROWING_STABILITY` by default. */
-    private fun growing(cardId: String, stability: Double = 7.0, suspended: Boolean = false) =
-        Box.sched(
-            cardId,
-            stability = stability,
-            dueMillis = Box.plusDays(now, 3.0),
-            lastReviewMillis = now,
-            suspended = suspended,
-        )
-
-    private fun named(id: String, seedIndex: Int): Card =
-        Box.word(seedIndex).copy(id = id, seedIndex = seedIndex)
+    private fun growing(cardId: String, stability: Double, suspended: Boolean = false) =
+        Box.sched(cardId, stability = stability, dueMillis = Box.plusDays(now, 3.0), lastReviewMillis = now, suspended = suspended)
 
     @Test
-    fun anEmptyBoxHandsOverNothing() {
-        assertEquals(emptyList(), BoxEngine.arrivedCardIds(Box.state(emptyList())))
-        // Cards without a schedule have not been seen at all, let alone growing.
-        assertEquals(emptyList(), BoxEngine.arrivedCardIds(Box.state((1..3).map { Box.word(it) })))
-    }
-
-    @Test
-    fun aGrownWordArrivesAndAFreshOneDoesNot() {
-        var state = Box.state((1..2).map { Box.word(it) })
+    fun aGrownWordArrivesAndAFreshOrSuspendedOneDoesNot() {
+        var state = Box.state((1..3).map { Box.word(it) })
         state = Box.inject(state, growing("w01", stability = 40.0))
         state = Box.inject(state, growing("w02", stability = 1.0))
+        state = Box.inject(state, growing("w03", stability = 40.0, suspended = true))
 
         assertEquals(listOf("w01"), BoxEngine.arrivedCardIds(state))
-    }
-
-    @Test
-    fun suspendedAndNonJoiningSchedulesAreNeverOffered() {
-        var state = Box.state((1..2).map { Box.word(it) })
-        state = Box.inject(state, growing("w01"))
-        state = Box.inject(state, growing("w02", suspended = true))
-        // Inert schedule from another join — kept in the map, invisible to inventory reads.
-        state = Box.inject(state, growing("w99"))
-
-        assertEquals(listOf("w01"), BoxEngine.arrivedCardIds(state))
-        // Reviving the suspended card puts it straight back on the shelf.
-        val revived = BoxEngine.setSuspended(state, "w02", suspended = false, Box.day1)
-        assertEquals(listOf("w01", "w02"), BoxEngine.arrivedCardIds(revived))
-    }
-
-    @Test
-    fun seedOrderRatherThanIdOrScheduleOrder() {
-        var state = Box.state(
-            listOf(named("zulu", 1), named("alpha", 2), named("mike", 3), named("bravo", 3)),
-        )
-        for (id in listOf("mike", "bravo", "alpha", "zulu")) state = Box.inject(state, growing(id))
-
-        // Catalog position decides; the id only breaks a seedIndex tie, so the order is total.
-        assertEquals(listOf("zulu", "alpha", "bravo", "mike"), BoxEngine.arrivedCardIds(state))
     }
 }

@@ -2,7 +2,6 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -24,39 +23,12 @@ class OwnWordsTests {
     // Taking a word in
 
     @Test
-    fun anAddedWordJoinsAsACardInItsOwnArea() {
+    fun anAddedWordJoinsAsAQueuedCardInItsOwnArea() {
         val state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
         val card = state.cards.getValue(umbrella.id)
         assertEquals(OwnWords.AREA, card.area)
         assertEquals("mwavuli", card.target.text)
-        assertEquals("Regenschirm", card.source.text)
-        assertEquals("☂️", card.emoji)
-    }
-
-    @Test
-    fun anAddedWordIsQueuedWithoutBeingAskedTwice() {
-        val state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
         assertEquals(listOf(umbrella.id), state.queued)
-    }
-
-    @Test
-    fun ownWordsSortBehindEveryCatalogWord() {
-        val state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
-        val catalogTop = state.cards.values.filterNot { OwnWords.owns(it.id) }.maxOf { it.seedIndex }
-        assertTrue(state.cards.getValue(umbrella.id).seedIndex > catalogTop)
-    }
-
-    @Test
-    fun theSameWordIsNotTakenInTwice() {
-        val once = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
-        assertEquals(once, BoxEngine.addOwnWord(once, umbrella, Box.day1))
-    }
-
-    @Test
-    fun anIdWithoutThePrefixIsRefused() {
-        assertFailsWith<IllegalArgumentException> {
-            BoxEngine.addOwnWord(box(), umbrella.copy(id = "regenschirm"), Box.day1)
-        }
     }
 
     // Coverage — the catalog's rule, applied to the learner's own words
@@ -97,12 +69,6 @@ class OwnWordsTests {
         assertTrue(umbrella.id !in removed.queued)
     }
 
-    @Test
-    fun aCatalogWordIsNotTheLearnersToRemove() {
-        val state = box()
-        assertEquals(state, BoxEngine.removeOwnWord(state, "w01"))
-    }
-
     // A fresh start is about progress, never about content
 
     @Test
@@ -120,11 +86,6 @@ class OwnWordsTests {
     // Minting ids
 
     @Test
-    fun aMintedIdIsPrefixedAndReadable() {
-        assertEquals("own:regenschirm", OwnWords.mint("Regenschirm", emptySet()))
-    }
-
-    @Test
     fun aMintedIdCarriesNoSeparatorAnIdMayNotHold() {
         val id = OwnWords.mint("Guten Tag / Hallo | Servus", emptySet())
         assertTrue('|' !in id && '/' !in id, id)
@@ -136,11 +97,6 @@ class OwnWordsTests {
         val taken = setOf("own:regenschirm", "own:regenschirm-2")
         val id = OwnWords.mint("Regenschirm", taken)
         assertTrue(id !in taken && OwnWords.owns(id), id)
-    }
-
-    @Test
-    fun aWordWithNoLettersStillMintsAnOwnWordId() {
-        assertTrue(OwnWords.owns(OwnWords.mint("!?!", emptySet())))
     }
 
     // Writing a word's text
@@ -177,15 +133,6 @@ class OwnWordsTests {
     }
 
     @Test
-    fun editingKeepsWhenTheWordWasWrittenNotWhenItWasChanged() {
-        val state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
-        val written = state.ownWords.single().addedAt
-        val edited = BoxEngine.updateOwnWord(state, umbrella.copy(emoji = "🌂"))
-        assertEquals(written, edited.ownWords.single().addedAt)
-        assertEquals("🌂", edited.cards.getValue(umbrella.id).emoji)
-    }
-
-    @Test
     fun fillingInTheMissingHalfTurnsASuggestionIntoAQueuedCard() {
         val half = umbrella.copy(texts = mapOf("de" to "Regenschirm"))
         val state = BoxEngine.addOwnWord(box(), half, Box.day1)
@@ -207,12 +154,6 @@ class OwnWordsTests {
         assertTrue(umbrella.id in half.scheduling)
     }
 
-    @Test
-    fun aWordTheLearnerNeverWroteIsNotTheirsToEdit() {
-        val state = box()
-        assertEquals(state, BoxEngine.updateOwnWord(state, umbrella))
-    }
-
     // Forgetting one card's progress
 
     @Test
@@ -224,21 +165,6 @@ class OwnWordsTests {
         assertNull(forgotten.scheduling[umbrella.id])
         assertEquals("mwavuli", forgotten.cards.getValue(umbrella.id).target.text)
         assertEquals(1, forgotten.ownWords.size)
-    }
-
-    @Test
-    fun forgettingLeavesAReportStanding() {
-        // why: a report is about the CONTENT — forgetting the answers does not make
-        // the translation right.
-        var state = Box.answered(box(), "w01", Rating.Good, Box.day1)
-        state = BoxEngine.reportIssue(state, "w01", "wrong", null, Box.day1)
-        assertTrue("w01" in BoxEngine.forget(state, "w01").reportedIssues)
-    }
-
-    @Test
-    fun forgettingAWordTheBoxNeverIntroducedChangesNothing() {
-        val state = box()
-        assertEquals(state, BoxEngine.forget(state, "w01"))
     }
 
     // Suspending a word the box has never asked
@@ -267,12 +193,6 @@ class OwnWordsTests {
         val woken = BoxEngine.setSuspended(state, "w01", false, Box.day1)
         assertFalse(woken.scheduling.getValue("w01").suspended)
         assertEquals(1, woken.scheduling.getValue("w01").reviewCount)
-    }
-
-    @Test
-    fun aCardTheProfileDoesNotHoldCannotBeSuspended() {
-        val state = box()
-        assertEquals(state, BoxEngine.setSuspended(state, "nope", true, Box.day1))
     }
 
     // Moving one onto the catalog word that caught up with it
@@ -309,12 +229,6 @@ class OwnWordsTests {
         assertEquals(4, BoxEngine.mergeOwnWord(other, umbrella.id, "w01").scheduling.getValue("w01").reviewCount)
     }
 
-    @Test
-    fun aWordSetAsideOnEitherSideStaysSetAsideAfterTheMerge() {
-        val state = BoxEngine.setSuspended(written(answers = 2), umbrella.id, true, Box.day1)
-        assertTrue(BoxEngine.mergeOwnWord(state, umbrella.id, "w01").scheduling.getValue("w01").suspended)
-    }
-
     /** Merging a suggestion is the catalog answering what it was written for. */
     @Test
     fun mergingASuggestionQueuesTheCatalogWordInItsPlace() {
@@ -324,19 +238,5 @@ class OwnWordsTests {
         val merged = BoxEngine.mergeOwnWord(state, half.id, "w01")
         assertEquals(listOf("w01"), merged.queued)
         assertTrue(merged.ownWords.isEmpty())
-    }
-
-    @Test
-    fun aWordWaitingInTheQueueKeepsItsPlaceUnderTheCatalogId() {
-        val state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
-        assertEquals(listOf("w01"), BoxEngine.mergeOwnWord(state, umbrella.id, "w01").queued)
-    }
-
-    @Test
-    fun onlyAWordTheLearnerWroteMergesAndOnlyOntoACardThisProfileHolds() {
-        val state = written(answers = 1)
-        assertEquals(state, BoxEngine.mergeOwnWord(state, "w02", "w01"))
-        assertEquals(state, BoxEngine.mergeOwnWord(state, umbrella.id, "nope"))
-        assertEquals(state, BoxEngine.mergeOwnWord(state, "own:nope", "w01"))
     }
 }

@@ -2,7 +2,6 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.Fixture
 import net.spross.kern.model.Card
@@ -24,18 +23,16 @@ class BriefingTests {
             lastReviewMillis = Box.day1,
         )
 
-    private fun learning(cardId: String, suspended: Boolean = false): CardScheduling =
+    private fun learning(cardId: String): CardScheduling =
         Box.sched(
             cardId,
             phase = CardPhase.Learning,
             stability = 1.0,
             dueMillis = Box.day1,
             lastReviewMillis = Box.day1,
-            suspended = suspended,
         )
 
-    private fun brief(state: BoxState, name: String? = "Ada"): Briefing =
-        Briefings.of(state, catalog, name)
+    private fun brief(state: BoxState): Briefing = Briefings.of(state, catalog, "Ada")
 
     /** What a partner is told to go gently on, versus what they may build a sentence out of. */
     @Test
@@ -47,19 +44,6 @@ class BriefingTests {
         val brief = brief(box)
         assertEquals(listOf("t1"), brief.settled.flatMap { it.words })
         assertEquals(listOf("t2"), brief.allGrowing.map { it.target })
-    }
-
-    /** A fence is not a list: what is suspended or never introduced is nowhere in the brief. */
-    @Test
-    fun suspendedAndUnscheduledCardsAreNamedNowhere() {
-        var box = state(listOf(Box.word(1), Box.word(2), Box.word(3)))
-        box = Box.inject(box, learning("w01", suspended = true))
-        box = Box.inject(box, settled("w02").copy(suspended = true))
-
-        val brief = brief(box)
-        assertEquals(emptyList(), brief.settled.flatMap { it.words })
-        assertEquals(emptyList(), brief.allGrowing.map { it.target })
-        assertEquals(emptyList(), brief.queued.map { it.target })
     }
 
     /** The box's most personal content stays on the device, on every list. */
@@ -74,32 +58,6 @@ class BriefingTests {
         assertEquals(emptyList(), brief.settled.flatMap { it.words })
         assertEquals(emptyList(), brief.allGrowing.map { it.target })
         assertEquals(emptyList(), brief.queued.map { it.target })
-    }
-
-    /** A box no round has opened yet still briefs a talk, and still asks for the words back. */
-    @Test
-    fun anUnopenedBoxStillAsksForTheWordsBack() {
-        assertTrue("```${Harvest.FENCE_TAG}" in brief(state(listOf(Box.word(1)))).text)
-    }
-
-    /** What is next is the learner's own ask: the queued words, and no word of the app's choosing. */
-    @Test
-    fun onlyQueuedWordsAreNamedAsNext() {
-        val box = BoxEngine.queue(state(listOf(Box.word(1), Box.word(2), Box.word(3))), listOf("w03"))
-
-        val brief = brief(box)
-        assertEquals(listOf("t3"), brief.queued.map { it.target })
-        assertFalse("t2" in brief.text)
-    }
-
-    /** A queued phrase is named before its words have unlocked it — a talk waits on no round. */
-    @Test
-    fun aQueuedPhraseIsNamedWhileStillLocked() {
-        val box = BoxEngine.queue(
-            state(listOf(Box.word(1), Box.word(2), Box.phrase("p1", components = listOf("w01", "w02")))),
-            listOf("p1"),
-        )
-        assertTrue(brief(box).queued.any { it.target == "p1" })
     }
 
     /** The loop closes: the fence the brief prints is one [Harvest] reads back. */

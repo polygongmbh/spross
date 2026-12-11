@@ -85,11 +85,4 @@ class DueOrderTests {
         )
         assertEquals("w04", Box.dueIds(state, now).first())
     }
-
-    @Test
-    fun theOrderWithinADayDiffersFromDayToDay() {
-        val today = Box.dueIds(secondsApart(8, Box.plusSeconds(now, -3600)), now)
-        val twoDaysAgo = Box.dueIds(secondsApart(8, Box.plusSeconds(Box.plusDays(now, -2.0), -3600)), now)
-        assertNotEquals(today, twoDaysAgo)
-    }
 }

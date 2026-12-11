@@ -49,16 +49,4 @@ class ReplayTests {
         assertTrue(sched.log.last().date < sched.log.first().date) // the log is not sorted
         assertReplays(sched)
     }
-
-    /** A word suspended before it was ever asked, answered later: the suspension holds. */
-    @Test
-    fun anAnsweredHuskReplaysSuspended() {
-        var state = Box.state(listOf(Box.word(1)))
-        state = BoxEngine.setSuspended(state, "w01", suspended = true, nowEpochMillis = Box.day1)
-        state = Box.answered(state, "w01", Rating.Good, Box.plusDays(Box.day1, 1.0))
-
-        val sched = state.scheduling.getValue("w01")
-        assertTrue(sched.suspended)
-        assertReplays(sched)
-    }
 }

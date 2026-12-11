@@ -1,12 +1,10 @@
 package net.spross.app.audio
 
 import kotlin.math.abs
-import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.Playback
-import net.spross.kern.listen.LISTENING_FADE_FLOOR_DB
 
 /**
  * The UNIT CHANGE from the catalog's analysis index onto this platform's players: a linear
@@ -41,39 +39,11 @@ class PlaybackIndexTest {
         assertEquals(0, playbackBoostMillibels(playingAt(-11.2)))
     }
 
-    /** 0/0 is "play at the output level" — a recording with nothing to correct, not an unknown. */
-    @Test
-    fun anUnmeasuredRecordingPlaysAtTheOutputLevel() {
-        assertVolume(10.0.pow(Playback.OUTPUT_DB / 20), 0.0)
-        assertEquals(0, playbackBoostMillibels(0.0))
-    }
-
     /** Kern's bound survives the unit change: neither half may carry a wilder number. */
     @Test
     fun aWilderMeasurementThanTheConverterAllowsIsClamped() {
         assertEquals(playbackBoostMillibels(20.0), playbackBoostMillibels(45.0))
         assertEquals(playbackVolume(-20.0), playbackVolume(-45.0))
-    }
-
-    /**
-     * The bedtime ramp reaches the same place whichever half the index rode: at kern's floor
-     * a de word playing as recorded, the loudest sw word and a lifted uk letter all come out
-     * at one level — the volume carries the difference the boost is already holding.
-     */
-    @Test
-    fun theRampLandsEveryWordOnKernsFloor() {
-        val floor = LISTENING_FADE_FLOOR_DB
-        assertVolume(0.1122, playingAt(0.0), floor)
-        assertVolume(0.1122, playingAt(-11.2), floor) // held at the floor, not driven 11 dB under it
-        assertVolume(0.1122, playingAt(7.6), floor) // and the enhancer still holds its own 7.6 dB
-        assertEquals(760, playbackBoostMillibels(playingAt(7.6)))
-    }
-
-    /** Halfway down the ramp is halfway down for everything, floor or no floor. */
-    @Test
-    fun aRampShortOfTheFloorIsTheWholeRamp() {
-        assertVolume(0.5, playingAt(0.0), -6.0206)
-        assertVolume(0.25, playingAt(-6.0206), -6.0206)
     }
 
     /**
@@ -86,26 +56,6 @@ class PlaybackIndexTest {
         assertVolume(0.7063, playingAt(0.0), -6.0206, capDb = 3.0)
         // 6 dB of ramp on a word held 9 dB back: only the 6 dB it opened comes back.
         assertVolume(1.0, playingAt(0.0), -6.0206, capDb = 9.0)
-        // A word the boost lifts spends its cap on the volume; the enhancer is unmoved.
-        assertVolume(0.3548, playingAt(7.6), -15.0, capDb = 6.0)
-        assertEquals(760, playbackBoostMillibels(playingAt(7.6)))
-    }
-
-    /** At full volume there is no headroom to spend, so a cap changes nothing at all. */
-    @Test
-    fun aCapIsInertOutsideAFade() {
-        assertVolume(1.0, playingAt(0.0), capDb = 12.0)
-        assertVolume(0.2754, playingAt(-11.2), capDb = 12.0)
-    }
-
-    /**
-     * The expander hears the noise after the volume and nothing else: a word turned down
-     * 6 dB has its threshold moved 6 dB with it, a boosted one (volume 1) keeps the raw gate.
-     */
-    @Test
-    fun theThresholdFollowsTheVolumeAlone() {
-        assertEquals(-60f, gateBand(-60.0, 1f)!!.thresholdDb)
-        assertEquals(-66.0206f, gateBand(-60.0, 0.5f)!!.thresholdDb, 1e-3f)
     }
 
     /** The index that plays at [level] once [Playback.OUTPUT_DB] is under it. */

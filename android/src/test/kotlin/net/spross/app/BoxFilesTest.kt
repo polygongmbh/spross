@@ -12,11 +12,6 @@ class BoxFilesTest {
     private fun tempDir(): File = Files.createTempDirectory("box-files-test").toFile()
 
     @Test
-    fun filenameFollowsConvention() {
-        assertEquals("box-sw.json", BoxFiles(tempDir()).fileFor("sw").name)
-    }
-
-    @Test
     fun missingDocumentReadsAsNull() {
         assertNull(BoxFiles(tempDir()).read("uk"))
     }

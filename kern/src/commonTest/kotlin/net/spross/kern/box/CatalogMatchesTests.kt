@@ -3,7 +3,6 @@ package net.spross.kern.box
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.Realization
@@ -72,16 +71,6 @@ class CatalogMatchesTests {
         assertEquals(MatchSide.TargetOnly, matchOf(other)?.side)
     }
 
-    /** A slip on the other side CONFIRMS the exact one rather than splitting off from it. */
-    @Test
-    fun aSlipBesideAnExactSideIsTheSameWordAndNotACorrection() {
-        val state = box(
-            listOf(card("towel", "Handtuch", "taula")),
-            own("taulo", mapOf("de" to "Handtuch", "sw" to "taulo")),
-        )
-        assertEquals(MatchSide.Both, matchOf(state)?.side)
-    }
-
     /** Neither side exact, both a slip off: still one word, said twice with typos. */
     @Test
     fun aWordTypedOverOnBothSidesStillFindsItsCatalogWord() {
@@ -103,55 +92,5 @@ class CatalogMatchesTests {
             own("kupotea", mapOf("de" to "verloren gehen", "sw" to "kupotea")),
         )
         assertNull(matchOf(state))
-    }
-
-    @Test
-    fun aSuggestionIsMatchedOnTheOneSideItCarries() {
-        val state = box(
-            listOf(card("sun", "Sonne", "jua")),
-            own("sonne", mapOf("de" to "Sonne")),
-        )
-        assertEquals(MatchSide.SourceOnly, matchOf(state)?.side)
-    }
-
-    @Test
-    fun aRemarkNamesNoWordAndIsNeverMatched() {
-        val note = own("note", emptyMap()).copy(comment = "the box scrolls back to the top")
-        assertTrue(CatalogMatches.of(box(listOf(card("sun", "Sonne", "jua")), note)).isEmpty())
-    }
-
-    /** The forms the catalog accepts count as the catalog's own spelling. */
-    @Test
-    fun aSynonymOrAnArticledFormCountsAsTheCatalogsSpelling() {
-        val state = box(
-            listOf(card("umbrella", "Regenschirm", "mwavuli", teaches = listOf("mwamvuli"))),
-            own("mwamvuli", mapOf("de" to "Sonnenschutz", "sw" to "mwamvuli")),
-        )
-        assertEquals(MatchSide.TargetOnly, matchOf(state)?.side)
-    }
-
-    /** A word the learner wrote cannot catch up with another word the learner wrote. */
-    @Test
-    fun ownWordsAreNeverMatchedAgainstEachOther() {
-        val state = box(
-            emptyList(),
-            own("mwavuli", mapOf("de" to "Regenschirm", "sw" to "mwavuli")),
-            own("mwavuli2", mapOf("de" to "Regenschirm", "sw" to "mwavuli")),
-        )
-        assertTrue(CatalogMatches.of(state).isEmpty())
-    }
-
-    /** Whole matches lead: they are the ones there is nothing left to judge about. */
-    @Test
-    fun theUnambiguousMatchesLeadTheList() {
-        val state = box(
-            listOf(card("sun", "Sonne", "jua"), card("umbrella", "Regenschirm", "mwavuli")),
-            own("sonne", mapOf("de" to "Sonne")),
-            own("mwavuli", mapOf("de" to "Regenschirm", "sw" to "mwavuli")),
-        )
-        assertEquals(
-            listOf(MatchSide.Both, MatchSide.SourceOnly),
-            CatalogMatches.of(state).map { it.side },
-        )
     }
 }

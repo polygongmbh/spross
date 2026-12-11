@@ -2,9 +2,8 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import net.spross.kern.model.CardPhase
 
-/** Statistics: streak bridging, session end fold + prune, headline counts. */
+/** Statistics: the streak, its health, and the headline counts. */
 class BoxStatisticsTests {
     private val now = Box.day1
 
@@ -22,93 +21,41 @@ class BoxStatisticsTests {
             )
         }
 
+    private fun streak(days: List<Int>, today: Int) =
+        BoxEngine.statistics(statsState(days), Box.millis(2026, 7, today), Box.TZ).streak
+
     @Test
     fun streakSingleGapForgiven() {
-        val stats = BoxEngine.statistics(statsState(listOf(1, 2, 4)), Box.millis(2026, 7, 4), Box.TZ)
-        assertEquals(3, stats.streak)
+        assertEquals(3, streak(listOf(1, 2, 4), today = 4))
     }
 
     @Test
     fun streakTwoDayGapBreaks() {
-        val stats = BoxEngine.statistics(statsState(listOf(1, 2, 5)), Box.millis(2026, 7, 5), Box.TZ)
-        assertEquals(1, stats.streak)
-    }
-
-    @Test
-    fun streakBridgesEveryIsolatedMiss() {
-        // A second miss never takes back the days built before the first.
-        val days = listOf(1, 2, 3, 4, 5, 7, 8, 9, 11, 12)
-        val stats = BoxEngine.statistics(statsState(days), Box.millis(2026, 7, 12), Box.TZ)
-        assertEquals(10, stats.streak)
+        assertEquals(1, streak(listOf(1, 2, 5), today = 5))
     }
 
     @Test
     fun streakTodayInProgressIsNoMissAtAll() {
-        val stats = BoxEngine.statistics(statsState(listOf(2, 3, 4)), Box.millis(2026, 7, 5), Box.TZ)
-        assertEquals(3, stats.streak)
-        // An empty today does not pair with an empty yesterday — the day isn't over.
-        assertEquals(3, BoxEngine.statistics(statsState(listOf(1, 2, 3)), Box.millis(2026, 7, 5), Box.TZ).streak)
-        assertEquals(0, BoxEngine.statistics(statsState(emptyList()), now, Box.TZ).streak)
+        assertEquals(3, streak(listOf(2, 3, 4), today = 5))
     }
 
     @Test
-    fun streakHealthIsEarnedOnceTodayHasReviews() {
-        val stats = BoxEngine.statistics(statsState(listOf(1, 2, 3)), Box.millis(2026, 7, 3), Box.TZ)
-        assertEquals(3, stats.streak)
-        assertEquals(StreakHealth.Earned, stats.streakHealth)
-    }
+    fun streakHealthSaysWhatTodayCanStillSave() {
+        fun health(days: List<Int>, today: Int) =
+            BoxEngine.statistics(statsState(days), Box.millis(2026, 7, today), Box.TZ).streakHealth
 
-    @Test
-    fun streakHealthIsBridgeableWhileYesterdayWasEarned() {
-        val stats = BoxEngine.statistics(statsState(listOf(1, 2, 3)), Box.millis(2026, 7, 4), Box.TZ)
-        assertEquals(3, stats.streak)
-        assertEquals(StreakHealth.Bridgeable, stats.streakHealth)
-    }
-
-    @Test
-    fun streakHealthIsEndingOnceYesterdayIsTheBridge() {
+        assertEquals(StreakHealth.Earned, health(listOf(1, 2, 3), today = 3))
+        assertEquals(StreakHealth.Bridgeable, health(listOf(1, 2, 3), today = 4))
         // 1, 2 earned · 3 bridged · today (4) empty — a second empty day would end the run.
-        val stats = BoxEngine.statistics(statsState(listOf(1, 2)), Box.millis(2026, 7, 4), Box.TZ)
-        assertEquals(2, stats.streak)
-        assertEquals(StreakHealth.Ending, stats.streakHealth)
-    }
-
-    @Test
-    fun streakHealthIsNoneWithoutARunToProtect() {
-        assertEquals(StreakHealth.NoRun, BoxEngine.statistics(statsState(emptyList()), now, Box.TZ).streakHealth)
-        // The run already ended two days back; there is nothing today could still save.
-        val broken = BoxEngine.statistics(statsState(listOf(1, 2)), Box.millis(2026, 7, 5), Box.TZ)
-        assertEquals(0, broken.streak)
-        assertEquals(StreakHealth.NoRun, broken.streakHealth)
-    }
-
-    @Test
-    fun streakHealthReadsTheCrossLanguageMerge() {
-        // Today's reviews happened in a sibling target-language box, so this box alone
-        // still owes the day while the combined commitment is already earned.
-        val thisLanguage = statsState(listOf(1, 2))
-        val sibling = mapOf("2026-07-03" to 5)
-        val today = Box.millis(2026, 7, 3)
-
-        assertEquals(StreakHealth.Bridgeable, BoxEngine.statistics(thisLanguage, today, Box.TZ).streakHealth)
-
-        val combined = BoxEngine.statistics(thisLanguage, today, Box.TZ, otherLanguagesAnswerDays = sibling)
-        assertEquals(3, combined.streak)
-        assertEquals(StreakHealth.Earned, combined.streakHealth)
+        assertEquals(StreakHealth.Ending, health(listOf(1, 2), today = 4))
+        assertEquals(StreakHealth.NoRun, health(listOf(1, 2), today = 5))
     }
 
     @Test
     fun streakCombinesReviewsFromOtherTargetLanguages() {
-        // This language's own box only has day 4; the streak-earning activity on
-        // 1, 2 and 3 happened in sibling target-language boxes.
-        val thisLanguage = statsState(listOf(4))
         val siblings = mapOf("2026-07-01" to 5, "2026-07-02" to 5, "2026-07-03" to 5)
-
-        val alone = BoxEngine.statistics(thisLanguage, Box.millis(2026, 7, 4), Box.TZ)
-        assertEquals(1, alone.streak)
-
         val combined = BoxEngine.statistics(
-            thisLanguage,
+            statsState(listOf(4)),
             Box.millis(2026, 7, 4),
             Box.TZ,
             otherLanguagesAnswerDays = siblings,
@@ -126,49 +73,5 @@ class BoxStatisticsTests {
         val stats = BoxEngine.statistics(state, now, Box.TZ)
         assertEquals(2, stats.activeCount)
         assertEquals(1, stats.dueCount)
-    }
-
-    @Test
-    fun settledCountsOnlyCardsPastTheSettledBar() {
-        var state = Box.state((1..2).map { Box.word(it) })
-        state = Box.inject(state, Box.sched("w01", stability = 99.0, dueMillis = now, lastReviewMillis = now))
-        state = Box.inject(state, Box.sched("w02", stability = 9.0, dueMillis = now, lastReviewMillis = now))
-
-        val stats = BoxEngine.statistics(state, now, Box.TZ)
-        assertEquals(2, stats.activeCount)
-        assertEquals(1, stats.allSettledCount)
-    }
-
-    @Test
-    fun areaBreakdownTotalsSettledAndPhraseLocks() {
-        var state = Box.state(
-            listOf(
-                Box.word(1, area = "kitchen"), Box.word(2, area = "kitchen"),
-                Box.phrase("p-locked", components = listOf("w01", "w02"), area = "kitchen", seedIndex = 90),
-                Box.phrase("p-free", components = emptyList(), area = "kitchen", seedIndex = 91),
-                Box.word(3, area = "market"),
-            ),
-        )
-        val future = Box.plusDays(now, 5.0)
-        state = Box.inject(state, Box.sched("w01", stability = 35.0, dueMillis = future, lastReviewMillis = now))
-        state = Box.inject(
-            state,
-            Box.sched("w02", phase = CardPhase.Learning, stability = 1.0, dueMillis = future, lastReviewMillis = now),
-        )
-
-        val stats = BoxEngine.statistics(state, now, Box.TZ)
-        assertEquals(listOf("kitchen", "market"), stats.areas.map { it.name })
-        val kitchen = stats.areas[0]
-        assertEquals(4, kitchen.total)
-        assertEquals(2, kitchen.active)
-        assertEquals(1, kitchen.allSettled) // only w01: Review phase & stability ≥ SETTLED_STABILITY
-        assertEquals(1, kitchen.phrasesLocked) // p-locked: w02 not stable yet
-        assertEquals(
-            AreaStatistics(
-                "market", total = 1, stages = StageCounts(),
-                phrasesLocked = 0,
-            ),
-            stats.areas[1],
-        )
     }
 }

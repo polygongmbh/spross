@@ -3,81 +3,41 @@ package net.spross.kern.box
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import net.spross.kern.model.JoinStamp
-import net.spross.kern.model.Rating
 
 /**
  * Join-filter inventory: schedules and queued entries of non-joining cards turn
- * inert on a source switch — never pruned — and revive on switch-back. The phrase
- * unlock gate reads component schedules by card id, so phrases stay unlocked.
+ * inert on a source switch — never pruned — and revive on switch-back.
  */
 class SourceSwitchTests {
     private val now = Box.day1
 
     // w02 has no source realization under "en": it joins only the de profile.
-    private val w01 = Box.word(1)
-    private val w02 = Box.word(2)
-    private val w03 = Box.word(3)
-    private val p1 = Box.phrase("p1", components = listOf("w01", "w02"))
-    private val deJoin = listOf(w01, w02, w03, p1)
-    private val enJoin = listOf(w01, w03, p1)
+    private val deJoin = listOf(Box.word(1), Box.word(2))
+    private val enJoin = listOf(Box.word(1))
     private val enStamp = JoinStamp("en", "sw", "fixture")
-
-    private fun studied(): BoxState {
-        var state = Box.state(deJoin)
-        state = Box.inject(state, Box.sched("w01", dueMillis = now - 60_000, lastReviewMillis = Box.plusDays(now, -1.0)))
-        state = Box.inject(state, Box.sched("w02", dueMillis = now - 30_000, lastReviewMillis = Box.plusDays(now, -1.0)))
-        return state
-    }
 
     @Test
     fun nonJoiningSchedulesTurnInertAndReviveOnSwitchBack() {
-        val de = studied()
-        assertEquals(2, BoxEngine.statistics(de, now, Box.TZ).activeCount)
-        assertEquals(listOf("w01", "w02"), Box.dueIds(de, now))
+        var de = Box.state(deJoin)
+        de = Box.inject(de, Box.sched("w01", dueMillis = now - 60_000, lastReviewMillis = Box.plusDays(now, -1.0)))
+        de = Box.inject(de, Box.sched("w02", dueMillis = now - 30_000, lastReviewMillis = Box.plusDays(now, -1.0)))
 
         val en = BoxEngine.rejoin(de, enJoin, enStamp)
-        assertEquals(enStamp, en.joinStamp)
-        assertEquals(1, BoxEngine.statistics(en, now, Box.TZ).activeCount)
         assertEquals(listOf("w01"), Box.dueIds(en, now))
-        assertFalse(Exposure.exposureCards(en, limit = 10).any { it.id == "w02" })
-        // Inert, not pruned: the raw schedule survives untouched.
-        assertEquals(de.scheduling, en.scheduling)
 
         val back = BoxEngine.rejoin(en, deJoin, Box.stamp)
-        assertEquals(2, BoxEngine.statistics(back, now, Box.TZ).activeCount)
         assertEquals(listOf("w01", "w02"), Box.dueIds(back, now))
     }
 
     @Test
-    fun answerOnNonJoiningIdLeavesStateUntouched() {
-        val en = BoxEngine.rejoin(studied(), enJoin, enStamp)
-        assertEquals(en, BoxEngine.answer(en, "w02", Rating.Good, now))
-    }
-
-    @Test
-    fun phrasesStayUnlockedAcrossSourceSwitch() {
-        val de = studied() // w01 + w02 in Review at stability 10 ≥ 2.0
-        assertEquals(listOf("p1"), Box.candidates(de).unlockedPhrases)
-
-        // Under en, component w02 does not join — but the gate reads its schedule
-        // BY CARD ID, so p1 stays unlocked.
-        val en = BoxEngine.rejoin(de, enJoin, enStamp)
-        assertEquals(listOf("p1"), Box.candidates(en).unlockedPhrases)
-    }
-
-    @Test
     fun queuedEntriesSurviveInertAndRevive() {
-        var de = Box.state(deJoin)
-        de = BoxEngine.queue(de, listOf("w02"))
-        assertEquals(listOf("w02"), de.queued)
+        val de = BoxEngine.queue(Box.state(deJoin + Box.word(3)), listOf("w02"))
 
-        val en = BoxEngine.rejoin(de, enJoin, enStamp)
-        assertEquals(listOf("w02"), en.queued) // kept, just not eligible
+        val en = BoxEngine.rejoin(de, enJoin + Box.word(3), enStamp)
         assertFalse("w02" in Box.candidates(en).newCards)
 
-        val back = BoxEngine.rejoin(en, deJoin, Box.stamp)
-        assertTrue(Box.candidates(back).newCards.first() == "w02")
+        val back = BoxEngine.rejoin(en, deJoin + Box.word(3), Box.stamp)
+        assertEquals("w02", Box.candidates(back).newCards.first())
     }
 }

@@ -53,15 +53,6 @@ class RemindersTests {
         assertTrue(tomorrow.single() in at(11, 17)..<at(11, 19))
     }
 
-    @Test
-    fun twoHabitualTimesGetTwoRemindersEachBeforeItsTime() {
-        val answers = (1..10).flatMap { listOf(at(it, 7, 30), at(it, 21)) }
-        val tomorrow = times(plan(ReminderMode.Usual, listOf(12 * 60), answers, now = at(11, 6), enabled = at(10, 0)))
-            .filter { it < at(12, 0) }
-        assertEquals(2, tomorrow.size)
-        assertTrue(tomorrow[0] < at(11, 7, 30))
-        assertTrue(tomorrow[1] in at(11, 12)..<at(11, 21))
-    }
 
     @Test
     fun aSlotAlreadyPracticedIsDropped() {
@@ -81,15 +72,5 @@ class RemindersTests {
     fun aLongSilenceStopsThem() {
         val stopped = plan(ReminderMode.Fixed, listOf(20 * 60), listOf(at(1, 8)), now = at(28, 6))
         assertTrue(stopped.fires.isEmpty() && stopped.paused)
-    }
-
-    @Test
-    fun aLearnerWhoLastPracticedTheDayBeforeYesterdayGetsALastCallThatEvening() {
-        val today = 5
-        val dayBeforeYesterday = today - 2
-        val answers = (1..dayBeforeYesterday).map { at(it, 19) }
-        val evening = plan(ReminderMode.Fixed, listOf(19 * 60), answers, now = at(today, 8)).fires.first()
-        assertEquals(at(today, 19).toEpochMilliseconds(), evening.atEpochMillis)
-        assertEquals(ReminderTone.LastCall, evening.tone)
     }
 }

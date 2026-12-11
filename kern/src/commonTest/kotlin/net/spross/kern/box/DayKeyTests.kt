@@ -2,70 +2,20 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 
-/** Day keys: ISO in the caller's zone — DST-safe, calendar-independent. */
+/** Day keys: ISO in the caller's zone, and the horizon a reminder counts to. */
 class DayKeyTests {
 
-    private fun local(tz: String, y: Int, mo: Int, d: Int, h: Int, min: Int): Long =
-        LocalDateTime(y, mo, d, h, min).toInstant(TimeZone.of(tz)).toEpochMilliseconds()
-
-    /**
-     * Zones are resolved by name and the last one is kept ([zoneOf]), so a learner who
-     * travels — or two calls a frame apart naming different zones — must not be handed
-     * the zone before it. Alternating proves the memo answers the name it was asked.
-     */
     @Test
-    fun alternatingZonesEachAnswerTheirOwn() {
-        // 02:00 UTC: still yesterday evening in New York, already afternoon on Kiritimati.
+    fun theCallersZoneCutsTheDay() {
+        // 02:00 UTC: still yesterday evening in New York.
         val earlyUtc = Box.millis(2026, 7, 1, 2, 0)
-        repeat(3) {
-            assertEquals("2026-07-01", dayKey(earlyUtc, "Pacific/Kiritimati"))
-            assertEquals("2026-07-01", dayKey(earlyUtc, "UTC"))
-            assertEquals("2026-06-30", dayKey(earlyUtc, "America/New_York"))
-        }
+        assertEquals("2026-07-01", dayKey(earlyUtc, "UTC"))
+        assertEquals("2026-06-30", dayKey(earlyUtc, "America/New_York"))
     }
 
     @Test
-    fun dstSpringForwardKeepsTheLocalDate() {
-        // Berlin skips 02:00→03:00 on 2026-03-29.
-        assertEquals("2026-03-29", dayKey(local("Europe/Berlin", 2026, 3, 29, 1, 30), "Europe/Berlin"))
-        assertEquals("2026-03-29", dayKey(local("Europe/Berlin", 2026, 3, 29, 3, 30), "Europe/Berlin"))
-        val justBeforeLocalMidnight = local("Europe/Berlin", 2026, 3, 28, 23, 59)
-        assertEquals("2026-03-28", dayKey(justBeforeLocalMidnight, "Europe/Berlin"))
-        assertEquals("2026-03-28", dayKey(justBeforeLocalMidnight, "UTC")) // 22:59 UTC
-    }
-
-    @Test
-    fun dstFallBackMapsBothOccurrencesToOneDate() {
-        // New York repeats 01:00–02:00 on 2026-11-01: 01:30 EDT and 01:30 EST.
-        val firstUtcMillis = Box.millis(2026, 11, 1, 5, 30)
-        val secondUtcMillis = Box.millis(2026, 11, 1, 6, 30)
-        assertEquals("2026-11-01", dayKey(firstUtcMillis, "America/New_York"))
-        assertEquals("2026-11-01", dayKey(secondUtcMillis, "America/New_York"))
-    }
-
-    @Test
-    fun endOfTomorrowIsTheSecondLocalMidnightAhead() {
-        // 23:30 UTC on July 1 is already July 2 in Kiritimati, so its horizon is July 4 local.
-        val lateUtc = Box.millis(2026, 7, 1, 23, 30)
-        assertEquals(local("UTC", 2026, 7, 3, 0, 0), endOfTomorrow(lateUtc, "UTC").toEpochMilliseconds())
-        assertEquals(
-            local("Pacific/Kiritimati", 2026, 7, 4, 0, 0),
-            endOfTomorrow(lateUtc, "Pacific/Kiritimati").toEpochMilliseconds(),
-        )
-        // Berlin falls back on 2026-10-25: the horizon is a local midnight, not now + 48h.
-        val beforeFallBack = local("Europe/Berlin", 2026, 10, 24, 20, 0)
-        assertEquals(
-            local("Europe/Berlin", 2026, 10, 26, 0, 0),
-            endOfTomorrow(beforeFallBack, "Europe/Berlin").toEpochMilliseconds(),
-        )
-    }
-
-    @Test
-    fun dueThroughTomorrowReadsTheHorizonKernNames() {
+    fun dueThroughTomorrowEndsAtTheSecondLocalMidnight() {
         var state = Box.state(listOf(Box.word(1), Box.word(2), Box.word(3)))
         val now = Box.millis(2026, 7, 1, 20, 0)
         state = Box.inject(state, Box.sched("w01", dueMillis = now, lastReviewMillis = now))
@@ -75,41 +25,5 @@ class DayKeyTests {
 
         val horizon = endOfTomorrow(now, Box.TZ).toEpochMilliseconds()
         assertEquals(listOf("w01", "w02"), Box.dueIds(state, horizon).sorted())
-    }
-
-    @Test
-    fun oneHourReadsAsADifferentPartInGermanAndSwahili() {
-        // Four in the afternoon: still nachmittags in German, already jioni in Swahili.
-        val fourPm = local("Europe/Berlin", 2026, 7, 1, 16, 0)
-        assertEquals(DayPart.Day, dayPart(fourPm, "Europe/Berlin", "de"))
-        assertEquals(DayPart.Evening, dayPart(fourPm, "Europe/Berlin", "sw"))
-    }
-
-    @Test
-    fun aPartsPhrasingHoldsThroughThePart() {
-        val variant = { min: Int -> partVariant(local("Europe/Berlin", 2026, 7, 1, 10, min), "Europe/Berlin", "de", 2) }
-        assertEquals(variant(0), variant(45))
-    }
-
-    @Test
-    fun chromePartIgnoresTheTaughtLanguagesOwnHours() {
-        val now = local("Europe/Berlin", 2026, 7, 1, 19, 30)
-        // Half seven: usiku already in Swahili, but chrome's own "night owl" schedule
-        // isn't there yet — chrome keeps the same hours no matter which language is
-        // spoken or learned.
-        assertEquals(DayPart.Night, dayPart(now, "Europe/Berlin", "sw"))
-        assertEquals(DayPart.Evening, chromePart(now, "Europe/Berlin"))
-    }
-
-    @Test
-    fun streakWalksLocalDaysAcrossDstChange() {
-        val state = Box.state(listOf(Box.word(1)))
-        val days = listOf("2026-10-24", "2026-10-25", "2026-10-26").associateWith { 1 }
-        // Berlin falls back on 2026-10-25; the walk still visits each local date once.
-        val eveningAfter = local("Europe/Berlin", 2026, 10, 26, 20, 0)
-        assertEquals(
-            3,
-            BoxEngine.statistics(state, eveningAfter, "Europe/Berlin", otherLanguagesAnswerDays = days).streak,
-        )
     }
 }

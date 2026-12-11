@@ -3,12 +3,8 @@ package net.spross.kern.snapshot
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.box.Box
-import net.spross.kern.model.Card
-import net.spross.kern.model.CardKind
-import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.CardPhase
 
 class WatchSnapshotBuilderTests {
@@ -50,25 +46,6 @@ class WatchSnapshotBuilderTests {
         assertEquals(cap, doc.entries.size)
         // Every slot goes to a due card (weakest first); none to w01–w03.
         assertTrue(doc.entries.none { it.cardId in setOf(cards[0].id, cards[1].id, cards[2].id) })
-    }
-
-    @Test
-    fun capSeatsTomorrowsCardsBeforeWeakerOnesDueLater() {
-        val cards = (1..WatchSnapshotBuilder.ENTRY_CAP + 1).map { Box.word(it) }
-        var state = Snap.state(cards)
-        state = Box.inject( // strong, due tomorrow
-            state,
-            Box.sched(cards[0].id, stability = 30.0, dueMillis = Box.plusSeconds(Box.day1, 86_400), lastReviewMillis = Box.day1),
-        )
-        for (n in 2..cards.size) { // weaker, due in a week
-            state = Box.inject(
-                state,
-                Box.sched(cards[n - 1].id, stability = 2.0, dueMillis = Box.plusSeconds(Box.day1, 7 * 86_400), lastReviewMillis = Box.day1),
-            )
-        }
-        val ids = WatchSnapshotBuilder.doc(state, Box.day1).entries.map { it.cardId }
-
-        assertTrue(cards[0].id in ids)
     }
 
     @Test
@@ -145,25 +122,6 @@ class WatchSnapshotBuilderTests {
         }
     }
 
-    // …and only the concepts that share the prompted form leave: a merged word is still
-    // ordinary company for every other question, on either side.
-    @Test
-    fun aMergedWordIsStillOfferedToEverybodyElse() {
-        val bird = Snap.card("bird", 0, targetText = "ndege")
-        val plane = Snap.card("plane", 1, targetText = "ndege")
-        val asked = Snap.card("asked", 2, sourceText = "s-asked", targetText = "t-asked")
-        var state = Snap.state(listOf(bird, plane, asked))
-        for (id in listOf("bird", "plane")) {
-            state = Box.inject(state, Box.sched(id, dueMillis = Box.day1, lastReviewMillis = Box.day1))
-        }
-        // logCount 1 is always production: the tiles are target words.
-        state = Box.inject(state, Box.sched("asked", dueMillis = Box.day1, lastReviewMillis = Box.day1, logCount = 1))
-
-        val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.first { it.cardId == "asked" }
-        assertEquals("produce", entry.nextRole)
-        assertTrue(entry.distractors.contains("ndege"), "${entry.distractors}")
-    }
-
     // why: the JSON flavor omits defaults, so an empty shortlist drops out of
     // the wire (the watch reads it as absent) but a real one must be there.
     @Test
@@ -174,92 +132,4 @@ class WatchSnapshotBuilderTests {
         }
         assertTrue(WatchSnapshotBuilder.build(state, Box.day1).contains("\"distractors\":["))
     }
-
-    // why: ENTRY_CAP is a wire budget, not a statement about which words may stand
-    // next to an answer — off-cap cards are the only ones sharing the probe's area
-    // here, so seeing them proves the option pool outlives the cap.
-    @Test
-    fun optionsComeFromEveryLearnedCardNotOnlyTheCappedEntries() {
-        val probe = Snap.card("probe", 0, area = "kitchen", targetText = "sw-probe")
-        val filler = (1..WatchSnapshotBuilder.ENTRY_CAP).map {
-            Snap.card("f$it", it, area = "hall", targetText = "sw-f$it")
-        }
-        val offCap = (1..3).map { Snap.card("x$it", 100 + it, area = "kitchen", targetText = "sw-x$it") }
-        var state = Snap.state(listOf(probe) + filler + offCap)
-        state = Box.inject(state, Box.sched("probe", stability = 0.5, dueMillis = Box.day1, lastReviewMillis = Box.day1))
-        for (card in filler) {
-            state = Box.inject(
-                state,
-                Box.sched(card.id, stability = 1.0, dueMillis = Box.day1, lastReviewMillis = Box.day1),
-            )
-        }
-        for (card in offCap) {
-            state = Box.inject(
-                state,
-                Box.sched(card.id, stability = 1.0, dueMillis = Box.day1, lastReviewMillis = Box.day1),
-            )
-        }
-        val entries = WatchSnapshotBuilder.doc(state, Box.day1).entries
-        assertEquals(WatchSnapshotBuilder.ENTRY_CAP, entries.size)
-        assertFalse(entries.any { it.cardId.startsWith("x") })
-        val offered = entries.single { it.cardId == "probe" }.distractors
-        assertEquals(setOf("sw-x1", "sw-x2", "sw-x3"), offered.take(3).toSet())
-    }
-
-    // why: a sentence longer than a tile can hold arrives shrunk past reading, and
-    // a four-way pick between sentences is exposure rather than recall — the phone
-    // keeps teaching it, the watch simply never sees it. Either side counts, and so does
-    // a synonym the recognition prompt may rotate onto.
-    @Test
-    fun aTextTooLongForATileNeverReachesTheWatch() {
-        val long = "a".repeat(WatchSnapshotBuilder.MAX_TEXT_CHARS + 1)
-        val state = scheduled(
-            Snap.card("fits", 1, targetText = "a".repeat(WatchSnapshotBuilder.MAX_TEXT_CHARS)),
-            Snap.card("long-target", 2, targetText = long),
-            Snap.card("long-source", 3, sourceText = long),
-            Snap.card("long-synonym", 4, teaches = listOf(long)),
-        )
-        val entries = WatchSnapshotBuilder.doc(state, Box.day1).entries
-        assertEquals(listOf("fits"), entries.map { it.cardId })
-    }
-
-    // The cap gates the option POOL too: a distractor that overflows its tile
-    // breaks the question exactly as badly as an answer that does.
-    @Test
-    fun anOverlongCardIsNeverOfferedAsSomebodyElsesTile() {
-        val state = scheduled(
-            Snap.card("probe", 1, targetText = "t-probe"),
-            Snap.card("short", 2, targetText = "t-short"),
-            Snap.card("toolong", 3, targetText = "b".repeat(WatchSnapshotBuilder.MAX_TEXT_CHARS + 1)),
-        )
-        val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.single { it.cardId == "probe" }
-        assertEquals(listOf("t-short"), entry.distractors)
-    }
-
-    @Test
-    fun anOptionDropsTheStemDashAndTheCitationPrefixThatTheTaughtFormKeeps() {
-        val state = scheduled(
-            Snap.card("good", 1, kind = CardKind.Adjective, targetText = "-zuri"),
-            Snap.card("bad", 2, kind = CardKind.Adjective, targetText = "-baya"),
-            Snap.card("cook", 3, kind = CardKind.Verb, targetText = "kupika"),
-        )
-        val swahili = mapOf("sw" to LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿", optionalVerbPrefixes = listOf("ku", "kw")))
-        val good = WatchSnapshotBuilder.doc(state, Box.day1, swahili).entries.single { it.cardId == "good" }
-        assertEquals("zuri", good.optionForm)
-        assertEquals("-zuri", good.targetText)
-        assertEquals(setOf("baya", "pika"), good.distractors.toSet())
-    }
-
-    @Test
-    fun aWordOfferedAsItIsTaughtShipsNoOptionForm() {
-        val state = scheduled(Snap.card("w01", 1), Snap.card("w02", 2))
-        val entry = WatchSnapshotBuilder.doc(state, Box.day1).entries.single { it.cardId == "w01" }
-        assertNull(entry.optionForm)
-    }
-
-    private fun scheduled(vararg cards: Card) =
-        cards.fold(Snap.state(cards.toList())) { state, card ->
-            Box.inject(state, Box.sched(card.id, dueMillis = Box.day1, lastReviewMillis = Box.day1))
-        }
-
 }

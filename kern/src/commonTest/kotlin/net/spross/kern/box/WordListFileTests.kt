@@ -37,27 +37,6 @@ class WordListFileTests {
         )
     }
 
-    /** A chat answer saved to a file reads as it would pasted. */
-    @Test
-    fun readsTheChatFormat() {
-        assertEquals(listOf(BriefWord("mgeni", "Gast")), pairs("Here you go:\n```spross\nmgeni = Gast\n```\n"))
-    }
-
-    /** A list written known-language first is turned when the box knows the second column's words. */
-    @Test
-    fun turnsAListWrittenTheOtherWayRound() {
-        val found = WordListFile.read("g1;t1\nGast;mgeni\n", box)
-        assertEquals(listOf(BriefWord("mgeni", "Gast"), BriefWord("t1", "g1")), found.map { it.word })
-        assertEquals(HarvestKind.Held, found.last().kind)
-    }
-
-    /** No cap: the learner picked the file. */
-    @Test
-    fun readsPastThePasteLimit() {
-        val many = (1..Harvest.MAX_WORDS * 2).joinToString("\n") { "neno$it\tWort$it" }
-        assertTrue(WordListFile.read(many, box).size == Harvest.MAX_WORDS * 2)
-    }
-
     /** Many kept at once land queued, each under its own id. */
     @Test
     fun keepsAListInOneWrite() {

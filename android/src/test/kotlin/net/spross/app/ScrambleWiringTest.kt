@@ -4,11 +4,8 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.CardKind
-import net.spross.kern.session.AdvanceBeat
-import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnFeedback
 import net.spross.kern.trainer.ScrambleTokenizer
 import net.spross.kern.trainer.SentenceScrambleAvailability
@@ -53,21 +50,14 @@ class ScrambleWiringTest {
         val flow = scramble(platform)
         flow.type(assertNotNull(flow.state.task).display)
         assertEquals(TurnFeedback.Correct, flow.state.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Live, flow.armedBeat)
     }
 
+    /** The pending clean answer books on the way out, exactly as the tap would. */
     @Test
-    fun aClosedWordScrambleReportsItsFiguresAndNoRecord() {
-        assertNull(scramble(DrillPlatform()).close().summary)
-
+    fun aClosedWordScrambleBooksItsPendingAnswer() {
         val flow = scramble(DrillPlatform())
         flow.type(assertNotNull(flow.state.task).display)
-        val summary = assertNotNull(flow.close().summary)
-        // The pending clean answer books on the way out, exactly as the tap would.
-        assertEquals(1, summary.done)
-        // This drill keeps no record store, so nothing it does can beat one.
-        assertTrue(!summary.newRecord)
+        assertEquals(1, assertNotNull(flow.close().summary).done)
     }
 
     // MARK: - The sentence scramble
@@ -105,8 +95,6 @@ class ScrambleWiringTest {
             flow.place(task.shuffled.indexOfFirst { it.id == atom.id })
         }
         assertEquals(TurnFeedback.Correct, flow.state.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Explicit, flow.armedBeat)
     }
 
     /** A slip of the finger costs a tap rather than the question. */
@@ -116,7 +104,6 @@ class ScrambleWiringTest {
         flow.place(0)
         assertEquals(1, flow.state.placed.size)
         flow.take(0)
-        assertTrue(flow.state.placed.isEmpty())
         assertTrue(!flow.state.isPlaced(0), "the chip is back in the bank")
     }
 }

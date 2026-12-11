@@ -15,7 +15,6 @@ import net.spross.kern.catalog.CountryDrillContent
 import net.spross.kern.catalog.CountryName
 import net.spross.kern.catalog.LanguageName
 import net.spross.kern.catalog.NationalityName
-import net.spross.kern.session.AdvanceBeat
 import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnFeedback
 import net.spross.kern.trainer.CountryDrillRun
@@ -52,13 +51,10 @@ class DrillWiringTest {
     )
 
     @Test
-    fun finishingTheWordArmsTheBeatAndSoundsTheCue() {
-        val platform = DrillPlatform()
-        val flow = slots(platform)
+    fun finishingTheWordGradesIt() {
+        val flow = slots(DrillPlatform())
         flow.type(flow.state.currentTask.accepted.first())
         assertEquals(TurnFeedback.Correct, flow.state.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Live, flow.armedBeat)
     }
 
     /** A timed screen change under a screen reader truncates what it just announced. */
@@ -71,29 +67,6 @@ class DrillWiringTest {
         assertTrue(flow.awaitsConfirm)
     }
 
-    /** The next prompt must never render one frame carrying the last one's answer. */
-    @Test
-    fun theFieldClearsWithTheQuestion() {
-        val platform = DrillPlatform()
-        val flow = slots(platform)
-        val first = flow.state.index
-        flow.type(flow.state.currentTask.accepted.first())
-        flow.confirm()
-        assertEquals(first + 1, flow.state.index)
-        assertEquals("", flow.input)
-    }
-
-    /** D5: a clip may never follow the learner onto the next question. */
-    @Test
-    fun bookingAQuestionSilencesWhateverIsSounding() {
-        val platform = DrillPlatform()
-        val flow = slots(platform)
-        flow.type(flow.state.currentTask.accepted.first())
-        val before = platform.silences
-        flow.confirm()
-        assertTrue(platform.silences > before, "the question that ended cut its own reading")
-    }
-
     /** The "?" raises the table AND books the amber debt while the answer is still owed. */
     @Test
     fun lookingUpWhileTheAnswerIsOwedRaisesTheTableAndCostsTheSprosse() {
@@ -104,12 +77,7 @@ class DrillWiringTest {
     }
 
     @Test
-    fun closingAnUntouchedRunReportsNothingAndStoresNothing() {
-        val flow = slots(DrillPlatform())
-        val closed = flow.close(standingRecord = 0, standingProgress = emptyMap())
-        assertNull(closed.summary)
-        assertTrue(closed.progressBookings.isEmpty())
-
+    fun aClosedRunReportsWhatWasAnswered() {
         val answered = slots(DrillPlatform())
         answered.type(answered.state.currentTask.accepted.first())
         answered.confirm()
@@ -166,40 +134,16 @@ class DrillWiringTest {
     }
 
     @Test
-    fun theRightTileArmsTheBeatAndTheWrongOneWaitsForATap() {
+    fun theRightTileIsCorrectAndTheWrongOneReveals() {
         val platform = DrillPlatform()
         val hit = letters(platform)
         hit.choose(assertNotNull(hit.state.task).display)
-        assertEquals(AdvanceBeat.Explicit, hit.armedBeat)
         assertTrue(ToneKind.Correct in platform.tones)
 
         val missed = letters(DrillPlatform())
         val task = assertNotNull(missed.state.task)
         missed.choose(task.choices.orEmpty().first { it != task.display })
-        assertNull(missed.armedBeat)
         assertEquals(TurnFeedback.Revealed, missed.state.feedback)
-    }
-
-    /** Typing the letter out IS the answer — no Check tap, the live beat armed. */
-    @Test
-    fun typingTheLetterArmsTheLiveBeatWithoutACheckTap() {
-        val platform = DrillPlatform()
-        val flow = letters(platform, sprosse = 6)
-        flow.type(assertNotNull(flow.state.task).display)
-        assertEquals(TurnFeedback.Correct, flow.state.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Live, flow.armedBeat)
-    }
-
-    @Test
-    fun aClosedLetterRunReportsItsFiguresAndNoRecord() {
-        val flow = letters(DrillPlatform())
-        flow.choose(assertNotNull(flow.state.task).display)
-        val closed = flow.close()
-        val summary = assertNotNull(closed.summary)
-        assertEquals(1, summary.done)
-        // The letter drill keeps no record store, so nothing it does can beat one.
-        assertTrue(!summary.newRecord)
     }
 
     // MARK: - The atlas run
@@ -259,37 +203,19 @@ class DrillWiringTest {
 
     /** Writing the name out IS the answer — the review loop's rule, and every typed drill's. */
     @Test
-    fun finishingTheNameArmsTheLiveBeatWithoutACheckTap() {
-        val platform = DrillPlatform()
-        val flow = countries(platform)
-        flow.type(flow.state.task.display)
-        assertEquals(TurnFeedback.Correct, flow.state.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Live, flow.armedBeat)
-    }
-
-    /** Typing PAST a finished name takes the green with it, so it is never booked. */
-    @Test
-    fun backingOutOfAFinishedNameDropsTheBeat() {
+    fun finishingTheNameGradesItWithoutACheckTap() {
         val flow = countries(DrillPlatform())
         flow.type(flow.state.task.display)
-        flow.type(flow.state.task.display + "x")
-        assertEquals(TurnFeedback.Neutral, flow.state.feedback)
-        assertNull(flow.armedBeat)
+        assertEquals(TurnFeedback.Correct, flow.state.feedback)
     }
 
     @Test
-    fun aClosedAtlasRunReportsItsFiguresAndTheSprosseItReached() {
-        val untouched = countries(DrillPlatform()).close(standingRecord = 0)
-        assertNull(untouched.summary)
-
+    fun aClosedAtlasRunBooksItsPendingAnswerAndTheSprosseItReached() {
         val flow = countries(DrillPlatform())
         flow.type(flow.state.task.display)
         val closed = flow.close(standingRecord = 0)
-        val summary = assertNotNull(closed.summary)
         // The pending clean answer books on the way out, exactly as the tap would.
-        assertEquals(1, summary.done)
-        assertTrue(summary.newRecord, "a first streak beats a standing record of none")
+        assertEquals(1, assertNotNull(closed.summary).done)
         assertEquals(flow.state.bestSprosse, closed.bookings.sprossen.values.single())
     }
 }

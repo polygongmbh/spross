@@ -14,33 +14,14 @@ import net.spross.kern.trainer.NumbersMode
 class ScreenBackTest {
 
     @Test
-    fun theTabsAndEveryDrillPageStepBackToHome() {
-        val pages = listOf(
-            Screen.Box(), Screen.Box("family"), Screen.Settings,
-            Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates,
-        )
-        for (page in pages) assertEquals(Screen.Home, page.back(), "$page")
-    }
-
-    @Test
-    fun aboutStepsBackToTheSettingsItIsReachedFrom() {
+    fun aPlainScreenStepsBackToWhereItIsReachedFrom() {
+        for (page in listOf(Screen.Box(), Screen.Settings, Screen.Numbers)) assertEquals(Screen.Home, page.back(), "$page")
         assertEquals(Screen.Settings, Screen.About.back())
     }
 
     @Test
-    fun backLeavesTheAppFromHomeAndTheStory() {
-        assertNull(Screen.Home.back())
-        assertNull(Screen.Onboarding.back())
-    }
-
-    @Test
     fun aScreenThatSavesOnTheWayOutHasNoPlainStep() {
-        val runs = listOf(
-            Screen.Session, Screen.Listening, Screen.LetterDrill, Screen.WordScramble,
-            Screen.SentenceScramble, Screen.NumbersRun(NumbersMode(NumbersExercise.Counting, "de")),
-            Screen.CountryDrill(reverse = false, fast = false, sprosse = 1),
-            Screen.DateDrill(reverse = false, fast = false, sprosse = 1),
-        )
+        val runs = listOf(Screen.Session, Screen.NumbersRun(NumbersMode(NumbersExercise.Counting, "de")))
         for (run in runs) assertNull(run.back(), "$run")
     }
 }

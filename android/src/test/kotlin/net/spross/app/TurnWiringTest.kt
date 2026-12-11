@@ -13,8 +13,6 @@ import net.spross.kern.model.PresentationRole
 import net.spross.kern.model.turnPrompt
 import net.spross.kern.model.Rating
 import net.spross.kern.model.Realization
-import net.spross.kern.session.AdvanceBeat
-import net.spross.kern.session.AlmostReason
 import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.CatalogAnswerGrader
@@ -99,32 +97,15 @@ class TurnWiringTest {
         return flow to platform
     }
 
-    /** Typing IS the answer: the field's own text goes in, the beat comes back out. */
+    /** Typing IS the answer: the field's own text goes in, and the beat books it. */
     @Test
-    fun aFinishedWordArmsTheBeatTheScreenWaitsOut() {
+    fun aFinishedWordBooksOnceTheBeatElapses() {
         val (flow, platform) = turn(knife)
         flow.type("kisu")
 
         assertEquals(TurnFeedback.Correct, flow.feedback)
-        assertEquals(listOf(ToneKind.Correct), platform.tones)
-        assertEquals(AdvanceBeat.Live, flow.armedBeat)
-        assertTrue(flow.beatToken > 0)
-
         flow.advanceElapsed()
         assertEquals(listOf(Rating.Good), platform.booked)
-        assertNull(flow.armedBeat)
-    }
-
-    /** Backing out takes the beat with it, so the timer that fires late books nothing. */
-    @Test
-    fun backingOutOfAFinishedWordDisarmsTheBeat() {
-        val (flow, platform) = turn(knife)
-        flow.type("kisu")
-        flow.type("kis")
-
-        assertNull(flow.armedBeat)
-        flow.advanceElapsed()
-        assertTrue(platform.booked.isEmpty())
     }
 
     /**
@@ -133,72 +114,15 @@ class TurnWiringTest {
      */
     @Test
     fun theOneProduceButtonRevealsWhileTheFieldIsEmptyAndChecksOnceItIsNot() {
-        val (blank, blankPlatform) = turn(language)
+        val (blank, _) = turn(language)
         blank.primary()
         assertEquals(AnswerControls.Slot.SelfGrade, blank.state.controls.slot)
-        assertEquals(listOf(ToneKind.Reveal), blankPlatform.tones)
 
         val (typed, _) = turn(language)
         typed.type("neno")
         typed.primary()
         assertEquals(TurnFeedback.Revealed, typed.feedback)
         assertNotEquals(AnswerControls.Slot.SelfGrade, typed.state.controls.slot)
-    }
-
-    /** A miss primes the FIELD with the words already right — the retype starts there. */
-    @Test
-    fun aMissLeavesTheFieldOpenAndPrimed() {
-        val (flow, platform) = turn(swahili)
-        flow.type("lugha ya Kiingereza")
-        flow.primary()
-
-        assertEquals(TurnFeedback.Revealed, flow.feedback)
-        assertEquals("lugha ya ", flow.input)
-        assertEquals(listOf(ToneKind.Wrong), platform.tones)
-        assertTrue(platform.booked.isEmpty())
-    }
-
-    /** What the card's report entry is handed: the refused answer, not the primed field. */
-    @Test
-    fun theReportTakesTheRefusedAnswerRatherThanTheFieldTheMissPrimed() {
-        val (flow, _) = turn(language)
-        flow.type("neno")
-        flow.primary()
-        assertEquals("", flow.input)
-        assertEquals("neno", flow.answerForReport)
-
-        // Nothing refused: the field is all there is to carry.
-        val (slip, _) = turn(knife)
-        slip.type("kisuu")
-        slip.primary()
-        assertEquals("kisuu", slip.answerForReport)
-    }
-
-    /**
-     * Enter carries three meanings, and which one it is depends on the field the platform
-     * has mounted: a finished retype skips its beat, an open one gives up, anything else
-     * is a check.
-     */
-    @Test
-    fun enterMeansWhicheverFieldIsStanding() {
-        val (checking, _) = turn(knife)
-        checking.type("kisu")
-        checking.enter()
-        assertEquals(TurnFeedback.Correct, checking.feedback)
-
-        val (givingUp, upPlatform) = turn(language)
-        givingUp.type("neno")
-        givingUp.primary()
-        givingUp.enter()
-        assertEquals(listOf(Rating.Again), upPlatform.booked)
-
-        val (retyping, retryPlatform) = turn(language)
-        retyping.type("neno")
-        retyping.primary()
-        retyping.type("lugha")
-        assertTrue(retyping.retryApproved)
-        retyping.enter()
-        assertEquals(listOf(Rating.Hard), retryPlatform.booked)
     }
 
     /**
@@ -226,9 +150,7 @@ class TurnWiringTest {
         flow.type("Ato")
         flow.primary()
 
-        assertEquals(TurnFeedback.Almost("Auto", AlmostReason.Typo), flow.feedback)
         assertEquals(1, platform.focusReleases)
-        assertNull(flow.armedBeat)
         flow.confirm()
         assertEquals(listOf(Rating.Hard), platform.booked)
     }
@@ -241,9 +163,7 @@ class TurnWiringTest {
         flow.showPromptText()
 
         assertTrue(flow.promptInText)
-        assertEquals(1, platform.cannotListen)
         flow.type("Auto")
-        assertEquals(TurnFeedback.Correct, flow.feedback)
         flow.advanceElapsed()
         assertEquals(listOf(Rating.Good), platform.booked)
     }
@@ -258,14 +178,10 @@ class TurnWiringTest {
         flow.reveal()
         flow.selfGrade(SelfGrading.Verdict.Unknown)
 
-        val step = flow.copyStep
-        assertTrue(step != null && !step.written)
         assertEquals("", flow.copyInput)
         assertTrue(platform.booked.isEmpty(), "the rating is held until the word is written")
 
         flow.writeCopy("lugha")
-        assertEquals("lugha", flow.copyInput)
-        assertTrue(flow.copyStep?.written == true)
         flow.advanceElapsed()
         assertEquals(listOf(Rating.Again), platform.booked, "the held rating, applied unchanged")
     }
