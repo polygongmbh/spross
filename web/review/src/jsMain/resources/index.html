@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Spross — review</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Spross</h1>
+      <p id="box-line">Loading…</p>
+    </header>
+
+    <section id="home" hidden>
+      <button id="start" type="button" class="primary">Start today's round</button>
+      <div class="files">
+        <label class="quiet">Open a backup… <input id="open-file" type="file" accept=".json,application/json"></label>
+        <button id="download" type="button" class="quiet">Save backup</button>
+      </div>
+    </section>
+
+    <section id="turn" hidden>
+      <div id="segments" aria-hidden="true"></div>
+      <p id="position" class="meta"></p>
+      <article id="card">
+        <div id="emoji" aria-hidden="true"></div>
+        <div id="prompt" class="side"></div>
+        <button id="replay" type="button" class="quiet" hidden>▶︎ Play again</button>
+        <div id="answer" class="side" hidden></div>
+        <p id="correction" hidden></p>
+        <dl id="closing" hidden></dl>
+      </article>
+      <form id="field-form" autocomplete="off">
+        <input id="field" type="text" autocapitalize="off" spellcheck="false" hidden>
+      </form>
+      <div id="controls"></div>
+    </section>
+
+    <section id="done" hidden>
+      <h2>Round done</h2>
+      <p id="done-line"></p>
+      <button id="download-2" type="button" class="primary">Save backup</button>
+      <button id="home-again" type="button" class="quiet">Back</button>
+    </section>
+  </main>
+  <script src="review-kern.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>
