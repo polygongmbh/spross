@@ -30,13 +30,14 @@
 <p class="lang-switch"><a href="privacy.html" hreflang="en" lang="en">This page in English</a></p>
 
 <h1>Datenschutzerklärung</h1>
-<p class="updated">Stand: 28. November 2026</p>
+<p class="updated">Stand: 12. Dezember 2026</p>
 
 <div class="card">
   <p><strong>Die kurze Fassung.</strong>
-    Die Spross-App spricht mit keinem Server von uns;
+    Die Spross-App spricht mit keinem Server von uns, solange die Synchronisation nicht eingeschaltet ist,
+    und was die Synchronisation dort ablegt, ist so verschlüsselt, dass nur die eigenen Geräte es lesen können;
     auf dem iPhone kommen die Aufnahmen der gewählten Sprachen aus Apples App Store, wie die App selbst.
-    Nichts, was du lernst, tippst oder beantwortest, verlässt dein Telefon —
+    Sonst verlässt nichts, was du lernst, tippst oder beantwortest, dein Telefon —
     es gibt kein Konto, keine Analyse, keine Absturzberichte, keine Werbung und kein Tracking-SDK.</p>
   <p>Diese Website ist fast genauso still.
     Sie setzt keine Cookies, misst nichts und lädt nichts von fremden Servern.
@@ -67,12 +68,10 @@
 <h2>2. Die App: Alles bleibt auf deinem Telefon</h2>
 
 <p>Spross ist eine Offline-App.
-  Hinter ihr steht kein Server, und der Code, der mit einem sprechen würde, existiert nicht.
+  Der einzige Server von uns, mit dem sie sprechen kann, ist der Synchronisationsserver, und das erst, wenn die Synchronisation eingeschaltet ist (unten).
   Der einzige Download geschieht auf dem iPhone: Die Aufnahmen der Sprachen, die du lernst, lädt iOS aus Apples App Store,
   von denselben Servern wie die App selbst, und die App nennt dabei nichts außer der Sprache.
-  In der watchOS-App kommt keine einzige Netzwerk-API vor,
-  und die Android-App fordert nicht einmal die Berechtigung <code>INTERNET</code> an —
-  das Betriebssystem selbst hindert sie damit daran, eine Verbindung zu öffnen.</p>
+  In der watchOS-App kommt keine einzige Netzwerk-API vor.</p>
 
 <h3>Was gespeichert wird, und wo</h3>
 
@@ -84,7 +83,7 @@
 </ul>
 <p>Wir bekommen davon nichts zu sehen.
   Wer die App löscht, löscht diese Daten mit,
-  und es gibt keine Kopie anderswo, die wir auf Anfrage löschen könnten —
+  und ohne Synchronisation gibt es keine Kopie anderswo, die wir auf Anfrage löschen könnten —
   was zugleich heißt: Die App ist deine einzige Sicherung, solange dein Gerät keine anlegt (siehe unten).</p>
 
 <h3>Was die App nicht tut</h3>
@@ -105,6 +104,18 @@
 <p>iPhone und Apple Watch halten sich über Apples WatchConnectivity gegenseitig aktuell.
   Die Daten gehen dabei direkt zwischen den beiden gekoppelten Geräten über Bluetooth oder das lokale Netz.
   Sie laufen nicht über das Internet und erreichen weder einen Server von uns noch einen von Apple.</p>
+
+<h3>Synchronisation zwischen Ihren Geräten (Beta)</h3>
+
+<p>Wenn Sie die Synchronisation einschalten, wird Ihr Lernfortschritt — der Inhalt einer Sicherungsdatei — auf Ihrem Gerät verschlüsselt
+  und auf unserem Server in Deutschland gespeichert, damit Ihre anderen Geräte ihn abrufen können.
+  Der Schlüssel verlässt Ihre Geräte nie: Wir können das Gespeicherte nicht lesen,
+  und der Server kennt keinen Namen, keine E-Mail-Adresse und kein Konto, nur eine zufällige Kennung der verschlüsselten Datei.
+  Ihre IP-Adresse erreicht den Server wie bei jeder Verbindung;
+  sie wird höchstens einige Stunden im Arbeitsspeicher gehalten, um Missbrauch zu begrenzen, und nie gespeichert.
+  Die verschlüsselte Datei wird gelöscht, wenn Sie sie in der App vom Server entfernen
+  oder 180 Tage lang keines Ihrer Geräte synchronisiert hat.
+  Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, die Bereitstellung der von Ihnen gewünschten Funktion.</p>
 
 <h3>Wörter hörbar machen</h3>
 
@@ -235,6 +246,7 @@
 
 <ul>
   <li><strong>App-Daten:</strong> Wir erhalten sie nie; sie liegen auf deinem Gerät, bis du die App löschst.</li>
+  <li><strong>Synchronisation:</strong> die verschlüsselte Kopie, bis Sie sie in der App entfernen, oder 180 Tage nach der letzten Synchronisation eines Ihrer Geräte.</li>
   <li><strong>Server-Logs:</strong> der kurze technische Zeitraum, den unser Host für Auslieferung und Sicherheit braucht.</li>
   <li><strong>Newsletter:</strong> bis zur Abmeldung.</li>
   <li><strong>Korrespondenz:</strong> bis die Sache erledigt ist, vorbehaltlich gesetzlicher Aufbewahrungsfristen.</li>

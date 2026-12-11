@@ -30,13 +30,14 @@
 <p class="lang-switch"><a href="privacy.de.html" hreflang="de" lang="de">Diese Seite auf Deutsch</a></p>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 28 November 2026</p>
+<p class="updated">Last updated: 12 December 2026</p>
 
 <div class="card">
   <p><strong>The short version.</strong>
-    The Spross app talks to no server of ours;
+    The Spross app talks to no server of ours unless you turn on sync,
+    and what sync stores there is encrypted so that only your own devices can read it;
     on iPhone, the recordings of the languages you pick download from Apple's App Store, as the app itself does.
-    Nothing you learn, type or answer leaves your phone —
+    Otherwise nothing you learn, type or answer leaves your phone —
     there is no account, no analytics, no crash reporting, no advertising and no tracking SDK.</p>
   <p>This website is almost as quiet.
     It sets no cookies, runs no analytics and loads nothing from other servers.
@@ -67,12 +68,10 @@
 <h2>2. The app: everything stays on your phone</h2>
 
 <p>Spross is an offline app.
-  It has no server behind it, and the code that would talk to one does not exist.
+  The one server of ours it can talk to is the sync server, and only once you turn sync on (below).
   The one download is on iPhone: iOS fetches the recordings of the languages you learn from Apple's App Store,
   the same servers the app itself comes from, and the app names nothing in that request but the language.
-  The watchOS app contains no network API of any kind,
-  and the Android app does not even declare the <code>INTERNET</code> permission,
-  which means the operating system itself blocks it from opening a connection.</p>
+  The watchOS app contains no network API of any kind.</p>
 
 <h3>What is stored, and where</h3>
 
@@ -84,7 +83,7 @@
 </ul>
 <p>We never see any of it.
   Deleting the app removes this data from the device along with it,
-  and there is no copy anywhere else for us to delete on request —
+  and without sync there is no copy anywhere else for us to delete on request —
   which also means the app itself is your only backup unless your device makes one (see below).</p>
 
 <h3>What the app does not do</h3>
@@ -108,6 +107,18 @@
 <p>iPhone and Apple Watch keep each other up to date through Apple's WatchConnectivity,
   which passes the data directly between the two paired devices over Bluetooth or the local network.
   It does not travel over the internet and it does not reach a server of ours or of Apple's.</p>
+
+<h3>Sync between your devices (beta)</h3>
+
+<p>If you turn on sync, your progress — what a backup file holds — is encrypted on your device
+  and stored on our server in Germany, so that your other devices can fetch it.
+  The key never leaves your devices: we cannot read what is stored,
+  and the server knows no name, email address or account, only a random identifier for the encrypted file.
+  Your IP address reaches the server with each sync, as with any connection;
+  it is held in memory for a few hours at most to limit abuse, and never stored.
+  The encrypted file is deleted when you remove it from the server in the app,
+  or once none of your devices has synced for 180 days.
+  This is processed to provide the function you asked for, under Art. 6(1)(b) GDPR.</p>
 
 <h3>Saying words out loud</h3>
 
@@ -236,6 +247,7 @@
 
 <ul>
   <li><strong>App data:</strong> we never receive it; it lives on your device until you delete the app.</li>
+  <li><strong>Sync:</strong> the encrypted copy until you remove it in the app, or 180 days after any of your devices last synced.</li>
   <li><strong>Server logs:</strong> the short technical period our host needs for delivery and security.</li>
   <li><strong>Mailing list:</strong> until you unsubscribe.</li>
   <li><strong>Correspondence:</strong> until the matter is settled, subject to statutory retention periods.</li>
