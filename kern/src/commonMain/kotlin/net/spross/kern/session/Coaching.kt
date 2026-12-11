@@ -5,10 +5,11 @@ import net.spross.kern.model.PromptSide
 import net.spross.kern.model.shape
 
 /**
- * The three lines the FIRST round teaches itself with, one per moment the learner meets:
- * give the word a moment, answer honestly, write the one you missed.
+ * The lines the FIRST round teaches itself with, one per moment the learner meets:
+ * give the word a moment, answer honestly, write the one you missed —
+ * and, as an aside, that a plural opens the rules behind it.
  *
- * The same three the onboarding page said in advance — said again where each applies,
+ * The first three are what the onboarding page said in advance — said again where each applies,
  * because a page read once before any card is not where a rule lands. They are copy and
  * nothing else: no step is added, no button waits on them, and a learner who ignores them
  * gets exactly the round everyone else does. The words are each app's string table's.
@@ -22,6 +23,9 @@ enum class CoachLine {
 
     /** Write the one you missed — under the write-out field. */
     Write,
+
+    /** The plural opens the rules behind it — over a revealed card whose plural line links the rules sheet. */
+    Rules,
 }
 
 /** Which [CoachLine] stands where, while the round still owes its coaching ([coaching]). */
@@ -31,10 +35,17 @@ object Coaching {
      * The line the prompt owes — over a word written in the target, the recognition it asks for,
      * and only while the answer is still hidden: a prompt in the source says what it
      * wants with a field and a keyboard, and a revealed card is past the moment this describes.
+     * Once revealed, the slot points at the rules sheet where the card's plural line [linksRules] —
+     * an aside, so a learner meets the sheet once without anything asking them to read it.
      */
-    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean): CoachLine? {
+    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean, linksRules: Boolean): CoachLine? {
         val shape = role?.shape ?: return null
-        return CoachLine.Recognize.takeIf { coaching && shape.asks == PromptSide.Target && !shape.byEar && !revealed }
+        return when {
+            !coaching -> null
+            revealed -> CoachLine.Rules.takeIf { linksRules }
+            shape.asks == PromptSide.Target && !shape.byEar -> CoachLine.Recognize
+            else -> null
+        }
     }
 
     /**

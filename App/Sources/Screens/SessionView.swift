@@ -50,6 +50,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     /// The card whose report sheet is up, with the answer as it stood when the
     /// menu was tapped — the field itself has moved on by the time it presents.
     @State private var reporting: ReportedCard?
+    /// The rules sheet section the card's plural line opened, while its sheet is up.
+    @State private var rulesOpen: RulesAnchor?
     /// The conversation offer taken from the completion screen (`BriefingSheet`).
     @State private var briefing = false
     /// Owned here (not in AnswerInputView) so whichever field is on screen —
@@ -164,7 +166,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         questionPage { question in
             // why: the input, the button and the keyboard share this
             // screen with the card — the picture goes beside the words.
-            QuestionCardView(question: question, surface: .review, voice: model.cardVoice)
+            QuestionCardView(question: question, surface: .review, voice: model.cardVoice,
+                             openRules: rulesAnchor.map { anchor in { rulesOpen = RulesAnchor(id: anchor) } })
                 // why: only once the answer is out — before it, the learner has
                 // not seen the translation they would be reporting, and a menu
                 // over the prompt is a menu over a question. A typo's hold counts:
@@ -172,7 +175,7 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                 .contextMenu { if answerOut { cardMenu(card) } }
         } area: { controls in
             if let line = Coaching.shared.promptLine(coaching: model.coachActive, role: turn?.role,
-                                                     revealed: revealed) {
+                                                     revealed: revealed, linksRules: rulesAnchor != nil) {
                 Text(SessionCoach.key(line)).pauseLine()
             }
             answerArea(controls)
@@ -181,6 +184,20 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
             ReportIssueSheet(model: model, card: reported.card, learnerInput: reported.input)
                 .environment(\.locale, locale)
         }
+        .paneSheet(item: $rulesOpen) { open in
+            if let target = model.targetLanguage,
+               let sections = model.catalog?.rulesSheet(learned: target, reader: model.sourceLanguage) {
+                let name = LanguageNames.display(target, catalog: model.catalog)
+                RulesSheetCover(title: Text("rules.title \(name)"), sections: sections, anchor: open.id)
+                    .environment(\.locale, locale)
+            }
+        }
+    }
+
+    /// The rules sheet section the card's plural line opens; nil where the learned language's sheet has none.
+    private var rulesAnchor: String? {
+        guard let plural = question?.closing.plural, let target = model.targetLanguage else { return nil }
+        return model.catalog?.rulesSection(learned: target, reader: model.sourceLanguage, plural: plural)
     }
 
     /// The two things a learner can say about the word in front of them, and they

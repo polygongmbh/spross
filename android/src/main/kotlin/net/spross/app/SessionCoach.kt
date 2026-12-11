@@ -17,5 +17,6 @@ object SessionCoach {
         CoachLine.Recognize -> chrome.sessionCoachRecognize
         CoachLine.Grade -> chrome.sessionCoachGrade
         CoachLine.Write -> chrome.sessionCoachWrite
+        CoachLine.Rules -> chrome.sessionCoachRules
     }
 }

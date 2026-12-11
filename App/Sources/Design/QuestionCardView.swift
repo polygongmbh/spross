@@ -30,6 +30,8 @@ struct QuestionCardView: View {
     var promptLabel: Text?
     /// VoiceOver lands on the replay control as each question goes up, where the prompt is a sound.
     var replayFocus: AccessibilityFocusState<Bool>.Binding?
+    /// Opens the rules sheet at the plural's section; set, the plural line is a link to it.
+    var openRules: (() -> Void)?
 
     @Environment(\.locale) var locale
     @Environment(\.prompt) var prompt

@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- An at-a-glance page puts the rules every word of your language follows in one place, a tap away from a word's plural and beside the alphabet.
+
 ## 10.0.1 — 2026-12-11
 
 Summary: Your music keeps playing while you learn with Spross.

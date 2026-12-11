@@ -14,6 +14,7 @@ enum SessionCoach {
         case .recognize: "session.coach.recognize"
         case .grade: "session.coach.grade"
         case .write: "session.coach.write"
+        case .rules: "session.coach.rules"
         }
     }
 }

@@ -4,6 +4,7 @@ Neighbors: the letter sheets `../alphabet/README.md`, a rule for one word as a n
 
 One file per learned language, `glance/<lang>.json`;
 **file presence is the registry**, as for `alphabet/`, and a file for an undeclared language is never read.
+The apps show it from a row above the alphabet on the letters page and from the reveal's plural line (`../../docs/design.md`).
 
 ```json
 { "sections": [

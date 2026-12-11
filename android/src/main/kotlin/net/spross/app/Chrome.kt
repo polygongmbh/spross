@@ -75,10 +75,12 @@ interface Chrome {
     val sessionOtherWord: String     // %1$s %2$s
     val sessionAnswerPlaceholder: String // %s
     val sessionRatingQuestion: String
-    /** The three the FIRST round teaches itself with, one per moment ([SessionCoach]). */
+    /** The lines the FIRST round teaches itself with, one per moment ([SessionCoach]). */
     val sessionCoachRecognize: String
     val sessionCoachGrade: String
     val sessionCoachWrite: String
+    val sessionCoachRules: String
+    val a11yRulesLink: String
     val sessionRatingHard: String
     val sessionRatingGood: String
     val sessionRatingUnknown: String
@@ -193,6 +195,7 @@ interface Chrome {
     val trainerDrillNumbers: String
     val numbersTitle: String       // %s
     val lettersTitle: String       // %s
+    val rulesTitle: String         // %s
     val trainerOverviewPractice: String
     val trainerOverviewStart: String
     val trainerReferenceTapToHear: String

@@ -10,13 +10,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import net.spross.app.AppModel
 import net.spross.app.SessionCoach
 import net.spross.app.SessionUi
 import net.spross.app.newTurn
+import net.spross.kern.catalog.rulesSection
+import net.spross.kern.catalog.rulesSheet
 import net.spross.kern.session.Coaching
 
 @Composable
@@ -59,6 +64,10 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
     DisposableEffect(flow) { onDispose { model.pronouncer.stop() } }
     // why: keyed on the turn too — a card dealt again straight after itself says both sides afresh.
     key(flow) { QuestionEffects(flow, model) }
+    // The rules sheet section the card's plural line opens; null where the learned language's sheet has none.
+    val stamp = model.box?.joinStamp
+    val rulesAnchor = stamp?.let { model.catalog?.rulesSection(it.target, it.source, flow.question?.closing?.plural) }
+    var rulesOpen by remember(flow) { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -71,14 +80,20 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
                     model.chrome,
                     surface = QuestionSurface.Review,
                     voice = model.cardVoice,
+                    openRules = rulesAnchor?.let { anchor -> { rulesOpen = anchor } },
                 )
             }
         }
         // Recognition is never typed: a reveal, then an honest self-grade — so no schedule is
         // ever graded against a language it was not learned with (contract §3).
-        Coaching.promptLine(model.coachActive, ui.role, flow.answerRevealed)
+        Coaching.promptLine(model.coachActive, ui.role, flow.answerRevealed, linksRules = rulesAnchor != null)
             ?.let { PauseLine(SessionCoach.line(model.chrome, it)) }
         ReviewAnswer(model, ui, flow)
         Spacer(Modifier.height(Theme.spacing.sm))
+    }
+    val open = rulesOpen
+    val sections = stamp?.let { model.catalog?.rulesSheet(it.target, it.source) }
+    if (open != null && stamp != null && sections != null) {
+        RulesSheet(model.chrome.rulesTitle.format(model.languageName(stamp.target)), sections, open) { rulesOpen = null }
     }
 }
