@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- Your music or podcast keeps playing when you open Spross, and only dips while a word is read aloud.
+
 ## 10.0.0 — 2026-12-06
 
 Summary: On iPhone, Spross needs iOS 26 and is a far smaller download, and afternoon reminders look out for your streak.
