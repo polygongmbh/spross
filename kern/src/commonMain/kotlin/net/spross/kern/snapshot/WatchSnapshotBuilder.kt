@@ -205,7 +205,7 @@ object WatchSnapshotBuilder {
     private fun entry(sched: CardScheduling, card: Card, arrived: Boolean): WatchEntryDto {
         val reviewCount = sched.reviewCount
         // The watch plays nothing, so a hear turn falls back to recognition as on a silent phone.
-        val nextRole = presentationRole(card.id, reviewCount, arrived, audible = false)
+        val nextRole = presentationRole(reviewCount, arrived, audible = false)
         val cue = emojiCue(nextRole, arrived)
         return WatchEntryDto(
             cardId = card.id,

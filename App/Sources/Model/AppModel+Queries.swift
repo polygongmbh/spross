@@ -44,8 +44,7 @@ extension AppModel {
     /// A turn on screen keeps the role it began with (`TurnState.role`):
     /// audibility can change under a card.
     func presentationRole(for card: Card) -> PresentationRole {
-        SprossKern.presentationRole(cardId: card.id,
-                                    reviewCount: scheduling(for: card.id)?.reviewCount ?? 0,
+        SprossKern.presentationRole(reviewCount: scheduling(for: card.id)?.reviewCount ?? 0,
                                     arrived: hasArrived(card.id),
                                     audible: isAudible(card))
     }

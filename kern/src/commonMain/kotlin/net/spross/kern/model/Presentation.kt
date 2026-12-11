@@ -53,19 +53,22 @@ val PresentationRole.shape: TurnShape
  * has been seen once, now attempt it (ruling 2026-07-22: "returns the same
  * session as production").
  *
- * Thereafter a word still landing alternates Recognize and Produce; one that has
- * [arrived] ([net.spross.kern.box.GROWING_STABILITY]) cycles Recognize, Produce, Hear —
+ * Thereafter the role follows the count alone, and in both cycles Recognize follows Produce,
+ * so a word missed in Produce is asked next by the easier question with the answer on screen;
+ * the box falls out of step by itself as words are added and lapse at different times.
+ * A word still landing alternates: Recognize on an even count, Produce on an odd one.
+ * One that has [arrived] ([net.spross.kern.box.GROWING_STABILITY]) cycles Produce, Recognize, Hear —
  * asking by ear WITHDRAWS the meaning, which a word still landing cannot spare.
  * [audible] is the device's word (a recording, a voice, and reading aloud switched on);
  * false turns that Hear into Recognize, the same question by sight, so nothing is ever
- * hidden behind a silent phone. A stable per-card phase offset ([fnv1a64] over the card id)
- * keeps the box from turning in sync.
+ * hidden behind a silent phone.
  */
-fun presentationRole(cardId: String, reviewCount: Int, arrived: Boolean, audible: Boolean): PresentationRole {
+fun presentationRole(reviewCount: Int, arrived: Boolean, audible: Boolean): PresentationRole {
     if (reviewCount == 0) return PresentationRole.Recognize
     if (reviewCount == 1) return PresentationRole.Produce
-    val cycle = roleCycle(arrived)
-    val role = CYCLE[(reviewCount + (fnv1a64(cardId) % cycle.toULong()).toInt()) % cycle]
+    if (!arrived) return if (reviewCount % 2 == 0) PresentationRole.Recognize else PresentationRole.Produce
+    // why: counted from the second review, the production every word opens on, so Recognize follows it here too.
+    val role = CYCLE[(reviewCount - 1) % CYCLE.size]
     return if (role == PresentationRole.Hear && !audible) PresentationRole.Recognize else role
 }
 

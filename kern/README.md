@@ -100,7 +100,7 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
   so two roles that share a choice cannot drift apart on it,
   and each side of the card -- the target word, the meaning -- is built once,
   shown and said the same whichever role put it there.
-- **Role resolution** is a pure render-time function of `(cardId, log.count, arrived, audible)`:
+- **Role resolution** is a pure render-time function of `(log.count, arrived, audible)`:
   - First exposure (`count == 0`) is ALWAYS recognition --
     the learner cannot produce a word never seen;
     the target is PROMPTED first, spoken but WITHOUT its emoji (the cue rule above),
@@ -109,11 +109,12 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
     so the word returns at the END of the session as the typed production attempt below.
   - The second review (`count == 1`) is ALWAYS production --
     seen once, now attempt it (ruling 2026-07-22: both hash parities).
-  - From `count == 2` a word still landing alternates Produce and Recognize,
-    and one past the growing bar (section 5) cycles Produce, Recognize, Hear
+  - From `count == 2` a word still landing alternates Recognize (even count) and Produce (odd count),
+    and one past the growing bar (section 5) cycles Produce, Recognize, Hear by count
     (user ruling 2026-11-01) -- asking by ear WITHDRAWS the meaning, which a landing word cannot spare;
     a device that cannot say the word asks that Hear turn as Recognize.
-    The per-card phase offset (FNV-1a-64(cardId)) keeps the box from turning in sync.
+    In both cycles Recognize follows Produce, so a missed Produce is asked next as the easier question
+    (user ruling 2026-12); no per-card offset -- words joining and lapsing at different times keep the box out of step.
 - **Recalled turns** (`turnAnswer`): past the settled bar (`SETTLED_STABILITY`),
   every other produce or hear turn is recalled in the head, revealed and self-graded instead of typed;
   a word under the bar is always typed (`../docs/review.md`).

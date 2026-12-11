@@ -90,7 +90,7 @@ internal fun AppModel.sessionUiFor(active: SessionRunState): SessionUi {
     } else {
         val count = state.scheduling[card.id]?.reviewCount ?: 0
         val arrived = hasArrived(card.id)
-        val role = presentationRole(card.id, count, arrived, audible(card))
+        val role = presentationRole(count, arrived, audible(card))
         val promptForm = turnPrompt(card, role, count, arrived)
         SessionUi(
             card = card,
