@@ -51,6 +51,8 @@ internal data class StoredBoxDto(
     val lastExportAt: Long? = null,
     /** Day key → drill answers that day. */
     val drillDays: Map<String, Int> = emptyMap(),
+    /** cardId → when its suspension last changed, seconds. */
+    val suspensionChangedAt: Map<String, Long> = emptyMap(),
 )
 
 /** Every language in one document — what an export is, and nothing else. */
@@ -116,6 +118,7 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     },
     lastExportAt = box.lastExportAt?.epochSeconds,
     drillDays = box.drillDays,
+    suspensionChangedAt = box.suspensionChangedAt.mapValues { it.value.epochSeconds },
 )
 
 private fun cardEntry(sched: CardScheduling): JsonArray = JsonArray(
@@ -208,6 +211,7 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
         reportedIssues = reportedIssues.associate { it.cardId to it.toDomain(target) },
         lastExportAt = lastExportAt?.let { Instant.fromEpochSeconds(it) },
         drillDays = drillDays,
+        suspensionChangedAt = suspensionChangedAt.mapValues { Instant.fromEpochSeconds(it.value) },
     )
 }
 

@@ -128,7 +128,7 @@ object BoxEngine {
         cardId: String,
         suspended: Boolean,
         nowEpochMillis: Long,
-    ): BoxState = Curation.setSuspended(state, cardId, suspended)
+    ): BoxState = Curation.setSuspended(state, cardId, suspended, stampOf(nowEpochMillis))
 
     /**
      * Apply one answer to a card. Introduction = the card's first answer: creates its

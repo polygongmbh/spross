@@ -35,6 +35,8 @@ data class StoredBox(
     val reportedIssues: Map<String, ReportedIssue> = emptyMap(),
     val lastExportAt: Instant? = null,
     val drillDays: Map<String, Int> = emptyMap(),
+    /** When each card's suspension last changed ([BoxState.suspensionChangedAt]). */
+    val suspensionChangedAt: Map<String, Instant> = emptyMap(),
 ) {
     /**
      * Something the learner did or wrote. A language they only ever opened has a file like
@@ -64,6 +66,7 @@ data class StoredBox(
         reportedIssues = reportedIssues,
         lastExportAt = lastExportAt,
         drillDays = drillDays,
+        suspensionChangedAt = suspensionChangedAt,
     )
 
     companion object {
@@ -75,6 +78,7 @@ data class StoredBox(
             reportedIssues = state.reportedIssues,
             lastExportAt = state.lastExportAt,
             drillDays = state.drillDays,
+            suspensionChangedAt = state.suspensionChangedAt,
         )
     }
 }

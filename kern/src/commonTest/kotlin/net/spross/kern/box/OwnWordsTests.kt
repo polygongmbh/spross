@@ -183,7 +183,7 @@ class OwnWordsTests {
         val suspended = BoxEngine.setSuspended(box(), "w01", true, Box.day1)
         val woken = BoxEngine.setSuspended(suspended, "w01", false, Box.day1)
         assertNull(woken.scheduling["w01"])
-        assertEquals(box(), woken)
+        assertEquals(box(), woken.copy(suspensionChangedAt = emptyMap()))
     }
 
     @Test

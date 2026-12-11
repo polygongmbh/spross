@@ -1,5 +1,6 @@
 package net.spross.kern.box
 
+import kotlin.time.Instant
 import net.spross.kern.model.CardPhase
 import net.spross.kern.model.CardScheduling
 
@@ -94,18 +95,20 @@ internal object Curation {
      * ([Growth.isIntroducible]) — leaving the husk behind would make unsuspending a word the
      * one way to lose it for good. Unknown ids leave the state alone.
      */
-    fun setSuspended(state: BoxState, cardId: String, suspended: Boolean): BoxState {
+    fun setSuspended(state: BoxState, cardId: String, suspended: Boolean, at: Instant): BoxState {
         val sched = state.scheduling[cardId]
+        val changed = state.suspensionChangedAt + (cardId to at)
         if (sched == null) {
             if (!suspended || state.cards[cardId] == null) return state
             val fresh = CardScheduling(cardId = cardId, suspended = true)
-            return state.copy(scheduling = state.scheduling + (cardId to fresh))
+            return state.copy(scheduling = state.scheduling + (cardId to fresh), suspensionChangedAt = changed)
         }
         if (!suspended && sched.reviewCount == 0 && sched.phase == CardPhase.New) {
-            return state.copy(scheduling = state.scheduling - cardId)
+            return state.copy(scheduling = state.scheduling - cardId, suspensionChangedAt = changed)
         }
         return state.copy(
             scheduling = state.scheduling + (cardId to sched.copy(suspended = suspended)),
+            suspensionChangedAt = changed,
         )
     }
 }
