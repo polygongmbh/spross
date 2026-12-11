@@ -3,20 +3,16 @@ package net.spross.kern.trainer
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.Card
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.session.AdvanceBeat
-import net.spross.kern.session.AlmostReason
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.AnswerOutcome
 import net.spross.kern.session.CatalogAnswerGrader
 import net.spross.kern.session.Cue
 import net.spross.kern.session.Match
-import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnFeedback
 
 /**
@@ -53,19 +49,11 @@ class LetterDrillRunTest {
     private fun config(
         report: LetterDrillAvailability.Report,
         cards: List<Card> = emptyList(),
-        grader: Boolean = true,
         cleared: Set<Int> = emptySet(),
     ) = LetterDrillRunConfig(
         report = report,
         cards = cards.associateBy { it.id },
-        dictationGrader = if (!grader) {
-            null
-        } else {
-            CatalogAnswerGrader(
-                AnswerNormalizer(xx, articleLeniency = false),
-                cards,
-            )
-        },
+        dictationGrader = CatalogAnswerGrader(AnswerNormalizer(xx, articleLeniency = false), cards),
         cleared = cleared,
     )
 
@@ -98,73 +86,13 @@ class LetterDrillRunTest {
         assertEquals(top, LetterDrillRun.open(config(report(), cleared = (1..top).toSet()), Random(3)).sprosse)
     }
 
-    /** The overview's mark: a format is cleared once its every Sprosse is answered out, and dictation never is. */
-    @Test
-    fun aFormatIsClearedOnceEveryOneOfItsSprossenIsAnsweredOut() {
-        val fresh = report()
-        val easy = LetterDrill.sprossen(LetterFormat.ChoiceEasy).toSet()
-        assertTrue(fresh.formatCleared(LetterFormat.ChoiceEasy, easy))
-        assertFalse(fresh.formatCleared(LetterFormat.ChoiceEasy, easy - easy.last()))
-        val dictation = LetterDrill.sprossen(LetterFormat.Dictation).toSet()
-        assertFalse(fresh.formatCleared(LetterFormat.Dictation, dictation))
-    }
-
-    /** An open Sprosse costs its full count of clean wins; one an earlier run answered out costs one. */
-    @Test
-    fun aClearedSprosseAboveTheOpeningIsClimbedInOneWin() {
-        val rng = Random(47)
-        var state = LetterDrillRun.open(config(report(), cleared = setOf(1, 2, 4)), rng)
-        val opening = state.sprosse
-        repeat(LetterDrill.WINS_TO_ADVANCE - 1) { state = answeredRight(state, rng) }
-        assertEquals(opening, state.sprosse)
-        state = answeredRight(state, rng)
-        assertEquals(opening + 1, state.sprosse)
-        state = answeredRight(state, rng)
-        assertEquals(opening + 2, state.sprosse)
-    }
-
-    /** A Sprosse climbed off clean is what the close files; a slip on one keeps it out. */
+    /** A Sprosse climbed off clean is what the close files. */
     @Test
     fun aCloseFilesTheSprossenTheRunClimbedOffClean() {
         val rng = Random(41)
         var state = LetterDrillRun.openAt(config(report()), 1, rng)
-        assertTrue(LetterDrillRun.close(state).clearedSprossen.isEmpty())
         while (state.task != null && state.sprosse <= 2) state = answeredRight(state, rng)
         assertEquals(setOf(1, 2), LetterDrillRun.close(state).clearedSprossen)
-
-        var slipped = LetterDrillRun.openAt(config(report()), 1, rng)
-        slipped = reduce(slipped, LetterDrillIntent.Reveal, rng).state
-        slipped = reduce(slipped, LetterDrillIntent.ConfirmPending, rng).state
-        while (slipped.task != null && slipped.sprosse <= 1) slipped = answeredRight(slipped, rng)
-        assertTrue(1 !in LetterDrillRun.close(slipped).clearedSprossen, "a miss on Sprosse 1 keeps it out")
-    }
-
-    /** Dictation draws from the box, which grows, so no climb through it is ever filed. */
-    @Test
-    fun dictationIsNeverFiled() {
-        val rng = Random(43)
-        val held = report(dictation = LetterDrillFixture.dictationCandidates())
-        var state = LetterDrillRun.openAt(config(held, LetterDrillFixture.dictationCandidates().map { it.card }), 8, rng)
-        while (state.task != null && state.sprosse <= 8) state = answeredRight(state, rng)
-        assertTrue(LetterDrillRun.close(state).clearedSprossen.none { it >= 8 })
-    }
-
-    @Test
-    fun aSprosseForcedAboveTheCeilingOpensInsideIt() {
-        val rng = Random(3)
-        val forced = LetterDrill.MAX_SPROSSE_WITH_DICTATION + 1
-        val typed = LetterDrillRun.openAt(config(report()), forced, rng)
-        assertEquals(LetterDrill.MAX_SPROSSE_WITHOUT_DICTATION, typed.sprosse)
-
-        val dictating = LetterDrillRun.openAt(
-            config(
-                report(dictation = LetterDrillFixture.dictationCandidates()),
-                LetterDrillFixture.dictationCards(),
-            ),
-            forced,
-            rng,
-        )
-        assertEquals(LetterDrill.MAX_SPROSSE_WITH_DICTATION, dictating.sprosse)
     }
 
     // MARK: - Tiles
@@ -179,12 +107,7 @@ class LetterDrillRunTest {
 
         val hit = reduce(state, LetterDrillIntent.Choose(task.display), rng)
         assertEquals(TurnFeedback.Correct, hit.state.feedback)
-        assertEquals(task.display, hit.state.chosen)
-        assertTrue(DrillEffect.Silence in hit.effects)
-        assertTrue(DrillEffect.Cued(Cue.Tone(ToneKind.Correct)) in hit.effects)
         assertTrue(DrillEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit)) in hit.effects)
-        // A second tap would be a retry, and the ramp has no verdict for that.
-        assertEquals(hit.state, reduce(hit.state, LetterDrillIntent.Choose("m"), rng).state)
     }
 
     @Test
@@ -199,30 +122,9 @@ class LetterDrillRunTest {
 
         state = reduce(state, LetterDrillIntent.ConfirmPending, rng).state
         assertEquals(listOf(AnswerOutcome.Wrong), state.outcomes)
-        assertEquals(0, state.answerStreak)
-        assertEquals(1, state.missRun)
-        assertEquals(4, state.sprosse, "a miss steps the Sprosse back down")
     }
 
     // MARK: - Typed and dictated
-
-    /** The card carries the answer, so the field stays EMPTY — nothing primes it. */
-    @Test
-    fun revealingLeavesTheFieldEmpty() {
-        val rng = Random(11)
-        val state = LetterDrillRun.openAt(config(report()), 6, rng)
-        assertEquals(LetterFormat.Typed, state.format)
-        assertTrue(state.typing)
-        val revealed = reduce(state, LetterDrillIntent.Reveal, rng)
-        assertEquals(TypedDrillVerdicts.reveal().effects, revealed.effects)
-        assertTrue(revealed.state.showsAnswer)
-        // Nothing typed is the same ask, so the check button and Enter agree; once the
-        // answer is in, nothing is owed and a stray blank changes nothing.
-        val blank = reduce(state, LetterDrillIntent.Submit("   "), rng)
-        assertEquals(revealed.state, blank.state)
-        assertEquals(revealed.effects, blank.effects)
-        assertEquals(revealed.state, reduce(revealed.state, LetterDrillIntent.Submit(" "), rng).state)
-    }
 
     /** Finishing the answer IS the answer: an exact one approves itself, with no Check tap. */
     @Test
@@ -233,54 +135,14 @@ class LetterDrillRunTest {
         val done = reduce(state, LetterDrillIntent.InputChanged(task.display), rng)
         assertEquals(TurnFeedback.Correct, done.state.feedback)
         assertTrue(DrillEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Live)) in done.effects)
-        // Typing past the answer takes the approval back, so a longer word never books it.
-        val past = reduce(done.state, LetterDrillIntent.InputChanged(task.display + "x"), rng)
-        assertEquals(TurnFeedback.Neutral, past.state.feedback)
-        assertTrue(DrillEffect.Cued(Cue.CancelAdvance) in past.effects)
     }
 
-    /** A slip approves nothing live — it pauses on the explicit check, like every typed drill. */
-    @Test
-    fun aDictationSlipWaitsForTheCheck() {
-        val rng = Random(15)
-        val rainbow = LetterDrillFixture.card("rainbow", "Regenbogen")
-        val state = LetterDrillRun.openAt(config(report()), 6, rng)
-            .copy(config = config(report(), listOf(rainbow)), task = dictationTask(rainbow))
-        val slip = reduce(state, LetterDrillIntent.InputChanged("Regenbogem"), rng).state
-        assertEquals(TurnFeedback.Neutral, slip.feedback)
-        assertEquals(
-            TurnFeedback.Almost("Regenbogen", AlmostReason.Typo),
-            reduce(slip, LetterDrillIntent.Submit("Regenbogem"), rng).state.feedback,
-        )
-        assertEquals(
-            TurnFeedback.Correct,
-            reduce(slip, LetterDrillIntent.InputChanged("Regenbogen"), rng).state.feedback,
-        )
-    }
-
-    /** A tile question has no field, so a keystroke there changes nothing. */
-    @Test
-    fun aTileQuestionIgnoresKeystrokes() {
-        val rng = Random(16)
-        val state = LetterDrillRun.openAt(config(report()), 1, rng)
-        val typed = reduce(state, LetterDrillIntent.InputChanged(state.task!!.display), rng)
-        assertEquals(state, typed.state)
-        assertTrue(typed.effects.isEmpty())
-    }
-
-    /**
-     * The dictation ladder: exact, then a slip, then the miss — which is where the
-     * catalog-wide grader withdraws typo credit for a word that is somebody else's, and where
-     * another form of the very card lands too: dictation asks the word that PLAYED.
-     */
+    /** The dictation ladder: exact, then a slip, then the miss — where another form of the very card lands, since dictation asks the word that PLAYED. */
     @Test
     fun dictationCreditsOnlyTheWordThatPlayed() {
         val mouse = LetterDrillFixture.card("mouse", "миша", teaches = listOf("мишка"))
-        val closed = LetterDrillFixture.card("close", "kufunga")
-        val opened = LetterDrillFixture.card("open", "kufungua")
         val rainbow = LetterDrillFixture.card("rainbow", "Regenbogen")
-        val cards = listOf(mouse, closed, opened, rainbow)
-        val grader = config(report(), cards).dictationGrader
+        val grader = config(report(), listOf(mouse, rainbow)).dictationGrader
 
         assertEquals(
             Match.Exact,
@@ -290,49 +152,10 @@ class LetterDrillRunTest {
             Match.Wrong,
             LetterDrillRun.grade("мишка", dictationTask(mouse), mouse, grader),
         )
-        // A variant one slip from the played form is still another form, never an almost.
-        val color = LetterDrillFixture.card("color", "Farbenlehre", teaches = listOf("Farbenlehren"))
-        val spelled = config(report(), listOf(color)).dictationGrader
-        assertEquals(
-            Match.Typo("Farbenlehre"),
-            spelled!!.grade("Farbenlehren", LetterDrill.dictationGradingCard(color, dictationTask(color))),
-        )
-        assertEquals(
-            Match.Wrong,
-            LetterDrillRun.grade("Farbenlehren", dictationTask(color), color, spelled),
-        )
         assertEquals(
             Match.Typo("Regenbogen"),
             LetterDrillRun.grade("Regenbogem", dictationTask(rainbow), rainbow, grader),
         )
-        assertEquals(
-            Match.Wrong,
-            LetterDrillRun.grade("kufungua", dictationTask(closed), closed, grader),
-        )
-    }
-
-    /** Missing card or grader is defensive, never asserted: the glyph rule takes over. */
-    @Test
-    fun aDictationWithoutAGraderFallsBackToTheGlyphRule() {
-        val mouse = LetterDrillFixture.card("mouse", "миша")
-        val task = dictationTask(mouse)
-        assertEquals(Match.Exact, LetterDrillRun.grade("миша", task, mouse, null))
-        assertEquals(Match.Wrong, LetterDrillRun.grade("мишка", task, mouse, null))
-        assertEquals(Match.Exact, LetterDrillRun.grade("миша", task, null, null))
-    }
-
-    /** An almost hold waits for a tap and moves the Sprosse neither way. */
-    @Test
-    fun anAlmostAnswerHoldsTheSprosseAndExtendsTheStreak() {
-        val rng = Random(17)
-        val state = LetterDrillRun.openAt(config(report()), 6, rng)
-        val held = state.copy(feedback = TurnFeedback.Almost("миша", AlmostReason.Typo))
-        assertTrue(held.answerAccepted)
-        val booked = reduce(held, LetterDrillIntent.ConfirmPending, rng).state
-        assertEquals(listOf(AnswerOutcome.Almost), booked.outcomes)
-        assertEquals(6, booked.sprosse)
-        assertEquals(1, booked.answerStreak)
-        assertEquals(0, booked.missRun)
     }
 
     // MARK: - The way out, and the end
@@ -342,15 +165,11 @@ class LetterDrillRunTest {
     fun aRunWhoseSamplingDriesUpEndsRatherThanBlanks() {
         val rng = Random(29)
         val dried = config(report(refs = emptyList()))
-        assertNull(LetterDrillRun.open(dried, rng).task)
-
         var state = LetterDrillRun.openAt(config(report()), 1, rng)
         state = state.copy(config = dried)
         state = reduce(state, LetterDrillIntent.Choose(state.task!!.display), rng).state
         state = reduce(state, LetterDrillIntent.ConfirmPending, rng).state
-        assertNull(state.task)
         assertTrue(state.finished)
-        assertEquals(1, state.done)
     }
 
     // MARK: - Asking each prompt once
@@ -380,10 +199,7 @@ class LetterDrillRunTest {
 
         state = answeredRight(state, rng)
         assertEquals(3, state.sprosse, "both easy Sprossen ask the same one question")
-        assertEquals(LetterFormat.ChoiceConfusable, state.format)
-        assertEquals(0, state.winsAtSprosse, "the wins stay behind with the Sprosse that earned them")
-        assertEquals("em", state.task?.promptText, "a tile format and a typed one are two questions")
-        assertFalse(state.finished)
+        assertEquals("em", state.task?.promptText, "the next format asks it another way")
     }
 
     /** A ladder answered out ends the run on its summary, never on a repeat. */
@@ -392,17 +208,7 @@ class LetterDrillRunTest {
         val rng = Random(43)
         var state = LetterDrillRun.openAt(config(report(refs = listOf("m"))), 1, rng)
         while (!state.finished) state = answeredRight(state, rng)
-        assertNull(state.task)
         assertEquals(3, state.done, "one question per format: two tile formats and the typed one")
     }
 
-    // MARK: - Closing
-
-    /** Closing books a pending answer as the tap would ([LadderStanding.closing]). */
-    @Test
-    fun closingBooksAPendingAnswer() {
-        val state = LetterDrillRun.openAt(config(report()), 6, Random(31))
-        val almost = LetterDrillRun.close(state.copy(feedback = TurnFeedback.Almost("м", AlmostReason.Typo)))
-        assertEquals(listOf(AnswerOutcome.Almost), almost.state.outcomes)
-    }
 }

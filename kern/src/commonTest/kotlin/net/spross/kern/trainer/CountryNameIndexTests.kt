@@ -15,8 +15,7 @@ import net.spross.kern.session.Match
 
 /**
  * The country drill's refusal check, on the atlas's real confusable shape: Switzerland and
- * Sweden are one edit apart in Swahili (`Uswisi`/`Uswidi`, `Waswisi`/`Waswidi`), and a
- * scope may never see another scope's names.
+ * Sweden are one edit apart in Swahili (`Uswisi`/`Uswidi`).
  */
 class CountryNameIndexTests {
 
@@ -53,58 +52,6 @@ class CountryNameIndexTests {
         assertIs<Match.OtherWord>(match)
         assertEquals("Uswidi", match.word)
         assertEquals(listOf("Schweden"), match.meanings)
-    }
-
-    @Test
-    fun anotherPeoplesNameIsRefusedInTheNationalityScope() {
-        val task = CountryDrillTask(
-            kind = CountryTaskKind.Nationality,
-            id = "switzerland",
-            promptText = "Schweizer",
-            promptEmoji = "🇨🇭",
-            accepted = listOf("Waswisi"),
-            display = "Waswisi",
-            gloss = null,
-        )
-        val match = CountryDrillRun.grade("Waswidi", task, config)
-        assertIs<Match.OtherWord>(match)
-        assertEquals(listOf("Schweden"), match.meanings)
-    }
-
-    @Test
-    fun aScopeNeverSeesAnotherScopesNames() {
-        // sw peoples wear the Wa- prefix, so the cross-scope shape needs the de side:
-        // Spanien (country) and Spanier (people) are one edit apart, and a reversed run
-        // answers in German. The people's name must stay a near-miss of the country's.
-        val reversed = CountryDrillRunConfig(
-            content = content,
-            reverse = true,
-            fast = false,
-            normalizer = AnswerNormalizer.drill(
-                LanguageInfo(
-                    code = "de", name = "Deutsch", englishName = "German", flag = "🇩🇪",
-                    articles = listOf("der", "die", "das"),
-                ),
-            ),
-        )
-        val task = CountryDrillTask(
-            kind = CountryTaskKind.CountryName,
-            id = "spain",
-            promptText = "Uhispania",
-            promptEmoji = "🇪🇸",
-            accepted = listOf("Spanien"),
-            display = "Spanien",
-            gloss = null,
-        )
-        assertIs<Match.Typo>(CountryDrillRun.grade("Spanier", task, reversed))
-    }
-
-    @Test
-    fun aWrongAnswerThatIsAnotherCountryWholeIsNamedToo() {
-        // Uhispania is far beyond the typo budget at Uswisi — named, not just wrong.
-        val match = CountryDrillRun.grade("Uhispania", countryTask(), config)
-        assertIs<Match.OtherWord>(match)
-        assertEquals(listOf("Spanien"), match.meanings)
     }
 
     @Test

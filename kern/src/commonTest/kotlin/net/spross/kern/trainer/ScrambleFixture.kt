@@ -19,9 +19,6 @@ internal object ScrambleFixture {
     /** Past the display bar the word scramble reads, and past the growing bar phrase unlock does. */
     const val SETTLED = 30.0
 
-    /** Growing, but short of the display bar — a word this drill may not ask. */
-    const val GROWING = 10.0
-
     val language: LanguageInfo = Fixture.catalog().languages.getValue(TARGET)
 
     val normalizer: AnswerNormalizer = AnswerNormalizer.drill(language)
@@ -71,27 +68,13 @@ internal object ScrambleFixture {
             word("filler-$at", "wort".repeat(letters).take(letters - tag.length) + tag, seed = fromSeed + at)
         }
 
-    /**
-     * A box where every card carries [stability] unless [standing] names another figure for it.
-     * A card listed in [suspended] keeps its schedule and sleeps.
-     */
-    fun box(
-        cards: List<Card>,
-        stability: Double = SETTLED,
-        standing: Map<String, Double> = emptyMap(),
-        suspended: Set<String> = emptySet(),
-    ): BoxState {
+    /** A box where every card is [SETTLED]. */
+    fun box(cards: List<Card>): BoxState {
         var state = Box.state(cards)
         for (card in cards) {
             state = Box.inject(
                 state,
-                Box.sched(
-                    card.id,
-                    stability = standing[card.id] ?: stability,
-                    dueMillis = Box.plusDays(Box.day1, 3.0),
-                    lastReviewMillis = Box.day1,
-                    suspended = card.id in suspended,
-                ),
+                Box.sched(card.id, stability = SETTLED, dueMillis = Box.plusDays(Box.day1, 3.0), lastReviewMillis = Box.day1),
             )
         }
         return state

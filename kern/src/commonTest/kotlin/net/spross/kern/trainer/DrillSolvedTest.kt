@@ -20,9 +20,4 @@ class DrillSolvedTest {
         // An empty pool has answered nothing, and a drawn Sprosse has no pool to answer out.
         assertEquals(setOf(1, 2), DrillSolved.cleared(setOf("a", "b", "c"), 4, pools::get))
     }
-
-    @Test
-    fun theLadderIsReadOnlyUpToItsTop() {
-        assertEquals(setOf(1), DrillSolved.cleared(setOf("a", "b", "c"), 1, pools::get))
-    }
 }

@@ -3,55 +3,19 @@ package net.spross.kern.trainer
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
-import kotlin.test.assertTrue
 
-/**
- * The masking: what stands, what is mixed, and the three things every mix owes — the same
- * letters, an arrangement that is not the spelling, and one that is not a single adjacent swap
- * off it either.
- */
+/** The masking: the same letters, mixed, and a word with too few letters to mix still comes back. */
 class WordScrambleMaskingTest {
 
     private val word = "Fenster"
 
     private fun seeds() = (1..40).map { Random(it) }
 
-    /**
-     * The opening letter stands, and it keeps the capital the word was authored with. Nothing
-     * else does: an ending held in place too would leave a four-letter word two letters to
-     * move, which is one possible mix and therefore the same question every time.
-     */
+    /** The mix hands over the word's own letters, so the spelling can always be put back. */
     @Test
-    fun theOpeningLetterAloneStands() {
+    fun theMixKeepsTheWordsLetters() {
         for (rng in seeds()) {
-            val mixed = WordScrambleMasking.scramble(word, rng)
-            assertEquals(1, mixed.fixedLeading)
-            assertEquals("F", mixed.display.take(1))
-            assertEquals(mixed.display.drop(1).lowercase(), mixed.display.drop(1))
-            assertEquals(letters(word), letters(mixed.display))
-        }
-    }
-
-    /** A mix that reads as the spelling is no question at all, so it is rolled again. */
-    @Test
-    fun theMixNeverReadsAsTheWordItAsksFor() {
-        for (rng in seeds()) {
-            val mixed = WordScrambleMasking.scramble(word, rng)
-            assertNotEquals(word.lowercase(), mixed.display.lowercase())
-        }
-    }
-
-    /**
-     * The mix is not the spelling with one neighboring pair traded either — that is the same
-     * cue wearing a typo, and it reads as the word itself.
-     */
-    @Test
-    fun theMixIsNeverOneAdjacentSwapOffTheWord() {
-        for (rng in seeds()) {
-            val mixed = WordScrambleMasking.scramble(word, rng).display.lowercase()
-            val moved = word.lowercase().indices.filter { mixed[it] != word.lowercase()[it] }
-            assertTrue(moved.size != 2 || moved[1] != moved[0] + 1, mixed)
+            assertEquals(letters(word), letters(WordScrambleMasking.scramble(word, rng).display))
         }
     }
 

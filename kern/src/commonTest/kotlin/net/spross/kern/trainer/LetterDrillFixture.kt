@@ -78,9 +78,6 @@ internal object LetterDrillFixture {
      * The app's own resolver shape: the concept realization wins and carries its
      * slug, `exampleText` steps in without one. An entry holding BOTH — `ch-ich` — falls
      * back to plain text here, which is what stamps it [LetterPromptKind.PlainText].
-     *
-     * One word per row on purpose: the pooled draw has to reproduce the single-example
-     * behavior exactly, which is what the golden sequences pin.
      */
     val example: (AlphabetEntry) -> List<LetterDrill.AlphabetExampleWord> = { entry ->
         listOfNotNull(

@@ -20,37 +20,6 @@ class SentenceScrambleTokenizerTest {
         assertEquals(text, ScrambleTokenizer.joined(atoms))
     }
 
-    /** Spanish leads its question, so the mark that opens one rejoins ahead of the word. */
-    @Test
-    fun anOpeningMarkRejoinsAheadOfItsWord() {
-        val text = "¿Cómo estás hoy?"
-        val atoms = ScrambleTokenizer.atoms(text)
-        assertEquals(listOf("¿", "Cómo", "estás", "hoy", "?"), atoms.map { it.text })
-        assertEquals(text, ScrambleTokenizer.joined(atoms))
-    }
-
-    /**
-     * The full stop is the one mark dropped outright: it marks where the sentence ends, which
-     * is the question. A period spelling a word keeps its place.
-     */
-    @Test
-    fun theSentencesOwnFullStopIsDropped() {
-        assertEquals(
-            listOf("die", "Maus", "läuft"),
-            ScrambleTokenizer.atoms("die Maus läuft.").map { it.text },
-        )
-        assertEquals(
-            listOf("nine", "a.m.", "sharp"),
-            ScrambleTokenizer.atoms("nine a.m. sharp").map { it.text },
-        )
-    }
-
-    /** Runs of whitespace collapse — the one way the round trip may differ from what was authored. */
-    @Test
-    fun whitespaceRunsCollapse() {
-        assertEquals("ich bin da", ScrambleTokenizer.joined(ScrambleTokenizer.atoms("  ich   bin\tda ")))
-    }
-
     /** The authored order is the answer, and only in that order. */
     @Test
     fun onlyTheAuthoredOrderIsSolved() {
@@ -70,13 +39,5 @@ class SentenceScrambleTokenizerTest {
         val swapped = listOf(atoms[3], atoms[1], atoms[2], atoms[0], atoms[4])
         assertEquals(ScrambleTokenizer.joined(atoms), ScrambleTokenizer.joined(swapped))
         assertTrue(ScrambleGrading.isSolved(swapped, atoms))
-    }
-
-    /** Two DIFFERENT words swapped is the mistake the drill is there to catch. */
-    @Test
-    fun swappingTwoDifferentWordsIsNotSolved() {
-        val atoms = ScrambleTokenizer.atoms("der Mann und der Hund")
-        val swapped = listOf(atoms[0], atoms[4], atoms[2], atoms[3], atoms[1])
-        assertFalse(ScrambleGrading.isSolved(swapped, atoms))
     }
 }

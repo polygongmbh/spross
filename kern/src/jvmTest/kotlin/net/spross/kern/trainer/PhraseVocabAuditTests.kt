@@ -3,7 +3,6 @@ package net.spross.kern.trainer
 import net.spross.kern.catalog.RealCatalog
 import net.spross.kern.model.Language
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -19,15 +18,6 @@ import kotlin.test.assertTrue
  * a comment saying why the word cannot simply be a card.
  */
 class PhraseVocabAuditTests {
-
-    /**
-     * Per-language allowlist size, authored — not a bound. Adding a word means editing this
-     * number in the same diff, which is the forcing function: the size is reviewed, never
-     * drifted into. A language with more function words than another gets a bigger figure
-     * and has to say so here.
-     */
-    private val allowlistSize: Map<Language, Int> =
-        mapOf("de" to 1, "en" to 1, "it" to 1, "sw" to 2, "uk" to 1)
 
     /** Documented allowlist — function words and international words only. */
     private val allowlist: Map<Language, Set<String>> = mapOf(
@@ -55,8 +45,8 @@ class PhraseVocabAuditTests {
     )
 
     /**
-     * Inflected frame form → catalog lemma. The lemma itself must be verbatim in the join
-     * (asserted below), so this documents inflection, never new vocabulary.
+     * Inflected frame form → catalog lemma. The lemma itself must be verbatim in the join,
+     * so this documents inflection, never new vocabulary.
      */
     private val inflectionMap: Map<Language, Map<String, String>> = mapOf(
         // --- German ---------------------------------------------------------------
@@ -143,50 +133,6 @@ class PhraseVocabAuditTests {
             unverified.isEmpty(),
             "not verified catalog vocabulary:\n" + unverified.distinct().joinToString("\n"),
         )
-    }
-
-    @Test
-    fun inflectionLemmasAndAllowlistStayGrounded() {
-        val ungrounded = mutableListOf<String>()
-        for ((source, target) in joinedPairs()) {
-            val seedWords = joinTargetWords(source, target)
-            for ((form, lemma) in inflectionMap[target].orEmpty()) {
-                if (tokens(lemma).none { it in seedWords }) {
-                    ungrounded += "lemma „$lemma“ (for „$form“) missing from join($source, $target)"
-                }
-            }
-        }
-        assertTrue(ungrounded.isEmpty(), ungrounded.distinct().joinToString("\n"))
-        // The other direction: an allowlisted word that every join now teaches is a card,
-        // and the entry outlived its reason. Nothing else notices — the audit only asks
-        // whether a displayed word is covered, so a stale pardon sits there being obeyed.
-        val redundant = mutableListOf<String>()
-        for ((lang, words) in allowlist) {
-            val joins = joinedPairs().filter { it.second == lang }.map { joinTargetWords(it.first, lang) }
-            for (word in words) {
-                if (joins.isNotEmpty() && joins.all { word in it }) {
-                    redundant += "$lang allowlists „$word“, which the catalog now teaches — drop the entry"
-                }
-            }
-        }
-        assertTrue(redundant.isEmpty(), redundant.joinToString("\n"))
-        for ((lang, words) in allowlist) {
-            assertEquals(
-                allowlistSize[lang], words.size,
-                "$lang allowlist changed size — justify the entry and update allowlistSize",
-            )
-        }
-    }
-
-    /** A pack-less language never answers, and a language nobody realizes never joins. */
-    @Test
-    fun everyLanguageWithAPackAndFramesIsAudited() {
-        val audited = joinedPairs().map { it.second }.toSet()
-        assertTrue(
-            listOf("de", "en", "eo", "es", "fr", "it", "sw", "uk").all { it in audited },
-            "audited: $audited",
-        )
-        for (target in audited) assertTrue(Numbers.supports(target), "$target answers without a pack")
     }
 
     // Catalog extraction

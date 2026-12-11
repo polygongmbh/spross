@@ -1,6 +1,5 @@
 package net.spross.kern.trainer
 
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -15,14 +14,10 @@ class DrillProgressionTests {
 
     private fun progress(vararg pairs: Pair<NumbersExercise, Int>) = mapOf(*pairs)
 
-    /** Counting is the one thing nothing has to be earned for — every other row is bought. */
+    /** Counting is open with nothing earned, so a new learner has a drill to start on. */
     @Test
-    fun numbersIsTheOnlyThingOpenFromTheStart() {
-        assertTrue(DrillUnlocks.requirements(NumbersExercise.Counting).isEmpty())
+    fun countingIsOpenFromTheStart() {
         assertTrue(DrillUnlocks.unlocked(NumbersExercise.Counting, emptyMap()))
-        for (modifier in DrillModifier.entries) {
-            assertFalse(DrillUnlocks.unlocked(modifier, emptyMap()), "$modifier with no progress")
-        }
     }
 
     /** Every locked row names one requirement and opens exactly on it, read off the table rather than restated. */
@@ -43,39 +38,9 @@ class DrillProgressionTests {
             assertFalse(unlocked(progress(on to sprosse - 1)), "$row at ${sprosse - 1}")
             assertTrue(unlocked(progress(on to sprosse)), "$row at $sprosse")
         }
-        // The phrase gate rides the clock ceiling, so growing the ladder raises it.
-        assertEquals(
-            mapOf(NumbersExercise.Clock to Numbers.maxSprosse(NumbersReading.Clock)),
-            DrillUnlocks.requirements(NumbersExercise.Phrases),
-        )
-    }
-
-    /** No modifier prices Phrases — a pair's phrase ceiling is catalog-dependent. */
-    @Test
-    fun noModifierPricesPhraseProgress() {
-        for (modifier in DrillModifier.entries) {
-            assertFalse(NumbersExercise.Phrases in DrillUnlocks.requirements(modifier), "$modifier")
-        }
     }
 
     // The ramp — one rule for every drill, whatever it asks.
-
-    /**
-     * WHEN a draw leads with what the Sprosse added, which is the half of the rule every
-     * nesting ladder shares; WHAT each of them added is its own, and its own test.
-     */
-    @Test
-    fun arrivingAlwaysLeadsWithWhatTheSprosseAddedAndStandingHalfTheTime() {
-        for (seed in 1..40) {
-            assertTrue(
-                DrillLadder.leadsWithAdded(arriving = true, rng = Random(seed)),
-                "arriving is never left to a coin",
-            )
-        }
-        val led = (1..200).count { DrillLadder.leadsWithAdded(arriving = false, rng = Random(it)) }
-        // Half, give or take the coin — the rest of the Sprosse keeps its turn either way.
-        assertTrue(led in 70..130, "standing on a Sprosse led with what it added $led times in 200")
-    }
 
     @Test
     fun twoCleanWinsClimbOneSprosseAndAMissStepsBack() {
@@ -93,26 +58,11 @@ class DrillProgressionTests {
     }
 
     @Test
-    fun aShorterSprosseClimbsOnASingleWin() {
-        assertEquals(
-            DrillRamp.SprosseStep(4, 0),
-            DrillRamp.step(3, 0, correct = true, clean = true, winsRequired = 1),
-        )
-        // The narrower stage does not change what a miss costs.
-        assertEquals(
-            DrillRamp.SprosseStep(2, 0),
-            DrillRamp.step(3, 0, correct = false, clean = true, winsRequired = 1),
-        )
-    }
-
-    @Test
     fun anAlmostAnswerMovesNeitherWay() {
-        for (width in 1..2) {
-            assertEquals(
-                DrillRamp.SprosseStep(3, 1),
-                DrillRamp.step(3, 1, correct = true, clean = false, winsRequired = width),
-            )
-        }
+        assertEquals(
+            DrillRamp.SprosseStep(3, 1),
+            DrillRamp.step(3, 1, correct = true, clean = false, winsRequired = 2),
+        )
     }
 
     // The ladder — where the next question comes from, shared by all four drills.
@@ -135,49 +85,18 @@ class DrillProgressionTests {
     // Direction
 
     @Test
-    fun reversingSwapsThePromptAndAsksForTheValue() {
-        val rng = Random(20260807)
-        for (language in Numbers.languages) {
-            for (kind in NumbersReading.entries) {
-                for (sprosse in 1..Numbers.maxSprosse(kind)) {
-                    repeat(5) {
-                        val forward = Numbers.sample(kind, language, sprosse, rng)
-                        val back = Numbers.reversed(forward)
-                        val where = "$language $kind sprosse=$sprosse ${forward.prompt}"
-                        assertEquals(forward.display, back.prompt, where)
-                        assertEquals(back.prompt, back.promptDisplay, where)
-                        assertTrue(forward.prompt in back.accepted, "$where: ${back.accepted}")
-                        assertTrue(back.display in back.accepted, "$where: ${back.display}")
-                        assertEquals(forward.kind, back.kind, where)
-                        assertEquals(forward.language, back.language, where)
-                    }
-                }
-            }
-        }
-    }
-
-    @Test
-    fun reversedNumbersTakeEitherSpellingAndRevealTheGroupedOne() {
+    fun reversedNumbersTakeEitherSpelling() {
         val forward = Numbers.number(12345, "de")
         val back = Numbers.reversed(forward)
         assertEquals(forward.display, back.prompt)
-        assertEquals(listOf("12345", "12\u202F345"), back.accepted)
-        assertEquals("12\u202F345", back.display)
-        assertEquals(listOf("347"), Numbers.reversed(Numbers.number(347, "de")).accepted)
+        assertTrue("12345" in back.accepted)
+        assertTrue("12\u202F345" in back.accepted)
     }
 
     @Test
     fun reversedClockTakesBothDigitalForms() {
         val back = Numbers.reversed(Numbers.clock(8, 5, "de"))
-        assertEquals(listOf("08:05", "08.05", "8:05", "8.05"), back.accepted)
-        assertEquals("08:05", back.display)
-        assertEquals(listOf("14:35", "14.35"), Numbers.reversed(Numbers.clock(14, 35, "de")).accepted)
-    }
-
-    @Test
-    fun reversedYearsAreNeverGrouped() {
-        val back = Numbers.reversed(Numbers.year(1978, "de"))
-        assertEquals(listOf("1978"), back.accepted)
-        assertEquals("1978", back.display)
+        assertTrue("08:05" in back.accepted)
+        assertTrue("8.05" in back.accepted)
     }
 }

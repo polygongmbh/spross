@@ -47,36 +47,13 @@ internal object CountryRunFixture {
 
     private val swahili = LanguageInfo(code = "sw", name = "Kiswahili", englishName = "Swahili", flag = "🇹🇿")
 
-    private val german = LanguageInfo(
-        code = "de",
-        name = "Deutsch",
-        englishName = "German",
-        flag = "🇩🇪",
-        articles = listOf("der", "die", "das"),
-    )
-
-    fun config(
-        reverse: Boolean = false,
-        fast: Boolean = false,
-        graded: Boolean = true,
-        cleared: Set<Int> = emptySet(),
-    ) = CountryDrillRunConfig(
+    fun config(fast: Boolean = false) = CountryDrillRunConfig(
         content = content,
-        reverse = reverse,
+        reverse = false,
         fast = fast,
-        normalizer = when {
-            !graded -> null
-            reverse -> AnswerNormalizer.drill(german)
-            else -> AnswerNormalizer.drill(swahili)
-        },
-        cleared = cleared,
+        normalizer = AnswerNormalizer.drill(swahili),
     )
 
-    fun open(
-        reverse: Boolean = false,
-        fast: Boolean = false,
-        graded: Boolean = true,
-        sprosse: Int = 1,
-        cleared: Set<Int> = emptySet(),
-    ) = CountryDrillRun.openAt(config(reverse, fast, graded, cleared), sprosse, Random(7))
+    fun open(fast: Boolean = false, sprosse: Int = 1) =
+        CountryDrillRun.openAt(config(fast), sprosse, Random(7))
 }

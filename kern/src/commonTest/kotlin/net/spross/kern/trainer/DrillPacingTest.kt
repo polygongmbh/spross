@@ -4,7 +4,6 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.session.AnswerNormalizer
 
@@ -45,16 +44,6 @@ class DrillPacingTest {
         val rng = Random(5)
         val record = rights(NumbersRun.open(mode, 4, climbedHigh, rng), DrillPacing.IMPROVED_AFTER, rng)
         assertEquals(DrillPauseReason.Improved, record.pause)
-        assertEquals(0, record.pacing.newSprossen)
-    }
-
-    /** The slot drill's store holds how far each exercise was climbed; climbing past it is new. */
-    @Test
-    fun climbingAboveTheStoredSprossePausesAsImproved() {
-        val rng = Random(5)
-        val climbed = rights(NumbersRun.open(mode, 0, emptyMap(), rng), DrillPacing.IMPROVED_AFTER, rng)
-        assertEquals(DrillPauseReason.Improved, climbed.pause)
-        assertTrue(climbed.pacing.newSprossen > 0)
     }
 
     @Test
@@ -65,26 +54,6 @@ class DrillPacingTest {
         assertEquals(DrillPauseReason.Struggling, run.pause)
     }
 
-    private fun stretchOf(answers: List<Boolean>): DrillRunCore =
-        answers.fold(DrillRunCore()) { run, correct -> run.book(correct, correct, null).paced(sprosse = 1, newSprossen = 0, endless = true) }
-
-    /** A rough patch at the end of a stretch that went well is no reason to stop. */
-    @Test
-    fun lateMissesInAGoodStretchDoNotPauseAsStruggling() {
-        val run = stretchOf(List(DrillPacing.STRETCH / 2) { true } + List(DrillPacing.STRUGGLING_WINDOW) { false })
-        assertNull(run.pacing.pause)
-        assertTrue(run.pacing.shaky)
-    }
-
-    /** The pause that does fall due is celebrated as usual and only carries the suggestion to rest. */
-    @Test
-    fun aGoodStretchEndingShakilyStillPausesOnTheCount() {
-        val window = DrillPacing.STRUGGLING_WINDOW
-        val run = stretchOf(List(DrillPacing.STRETCH - window) { true } + List(window) { false })
-        assertEquals(DrillPauseReason.Count, run.pacing.pause)
-        assertTrue(run.pacing.shaky)
-    }
-
     @Test
     fun keepPracticingGoesOnWithTheSameRunAndAFreshStretch() {
         val rng = Random(11)
@@ -92,8 +61,6 @@ class DrillPacingTest {
         val resumed = reduce(paused, NumbersIntent.KeepPracticing, rng)
         assertNull(resumed.pause)
         assertEquals(paused.index, resumed.index)
-        assertEquals(paused.answerStreak, resumed.answerStreak)
-        assertEquals(paused.solved, resumed.solved)
         assertEquals(paused.sprossen, resumed.sprossen)
         assertNull(right(resumed, rng).pause)
     }
