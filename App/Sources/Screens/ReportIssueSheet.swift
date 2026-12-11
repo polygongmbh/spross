@@ -45,7 +45,7 @@ struct ReportIssueSheet: View {
                         withdraw
                     }
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("report.title")

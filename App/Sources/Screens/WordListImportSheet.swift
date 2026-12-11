@@ -14,7 +14,7 @@ struct WordListImportSheet: View {
         NavigationStack {
             ScrollView {
                 HarvestReview(harvested: harvested, picked: $picked, onKeep: keep)
-                    .padding(Theme.spacing.xl)
+                    .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("import.words.title")

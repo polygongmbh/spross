@@ -35,7 +35,7 @@ struct OwnEntrySheet: View {
                         .font(Theme.typography.caption)
                         .foregroundStyle(Theme.colors.textSecondary)
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("box.own.entry.edit")

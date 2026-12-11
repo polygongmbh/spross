@@ -79,6 +79,47 @@ extension View {
     }
 }
 
+// MARK: - Margins beside the bar
+
+extension View {
+    /// Pads a presentation's content by `length` on `edges`;
+    /// on the side where the system's vertical bar stands, the margin is the system's own, which differs beside the bar.
+    func barAwarePadding(_ edges: Edge.Set, _ length: CGFloat) -> some View {
+        modifier(BarAwarePadding(edges: edges, length: length))
+    }
+
+    func barAwarePadding(_ length: CGFloat) -> some View {
+        barAwarePadding(.all, length)
+    }
+}
+
+private struct BarAwarePadding: ViewModifier {
+    let edges: Edge.Set
+    let length: CGFloat
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27.1, *) {
+            content.modifier(SystemMarginBesideBar(edges: edges, length: length))
+        } else {
+            content.padding(edges, length)
+        }
+    }
+}
+
+@available(iOS 27.1, *)
+private struct SystemMarginBesideBar: ViewModifier {
+    @Environment(\.toolbarVerticalEdge) private var barEdge
+    let edges: Edge.Set
+    let length: CGFloat
+
+    func body(content: Content) -> some View {
+        let barSide = edges.intersection(barEdge == .leading ? .leading : barEdge == .trailing ? .trailing : [])
+        content
+            .padding(edges.subtracting(barSide), length)
+            .contentMargins(for: .container, edges: barSide)
+    }
+}
+
 // MARK: - A presentation's actions
 
 /// Symbols allowed in the system's bar: only those clear without a title.

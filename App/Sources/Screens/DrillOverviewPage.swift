@@ -45,7 +45,7 @@ struct DrillOverviewPage<Sections: View>: View {
                         }
                         sections()
                     }
-                    .padding(Theme.spacing.xl)
+                    .barAwarePadding(Theme.spacing.xl)
                 }
                 // why: a tile inserted ABOVE the content keeps the scroll offset, so
                 // what a run came back with would sit off the top of a page the

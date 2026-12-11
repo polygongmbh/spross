@@ -106,7 +106,7 @@ struct OwnWordFormView: View {
                         .font(Theme.typography.caption)
                         .foregroundStyle(Theme.colors.textSecondary)
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle(isEditing ? "box.own.word.edit" : "box.own.word.title")

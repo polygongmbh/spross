@@ -44,7 +44,7 @@ struct SessionScaffold<Content: View>: View {
                         .padding(.top, Theme.spacing.lg)
                 }
                 .typeScaled(session: true)
-                .padding(Theme.spacing.lg)
+                .barAwarePadding(Theme.spacing.lg)
                 .sessionSystemBar(enabled: inBar, readsAloud: showsMuteButton, onClose: onClose) {
                     VerticalBarReader { vertical in
                         progressBar(vertical: vertical)

@@ -123,6 +123,7 @@ a second component takes a parameter tried and found not to fit.
 - How a window splits into panes and how large its type grows are kern's (`WindowPanes`, `TypeScale`).
 - On a half-open foldable a sheet stands in the trailing half;
   lying flat it keeps the platform's placement, and an alert stays centered.
+- Beside the system's vertical bar a presentation's margin is the system's container margin (`barAwarePadding`), which the system sets apart there.
 - **Only a symbol that says what it does goes into a bar** (`BarSymbol`);
   an action that needs its words, like a summary's Chat about them and Keep practicing, stays a labeled button in the content.
 - **A session's card keeps the whole width.**

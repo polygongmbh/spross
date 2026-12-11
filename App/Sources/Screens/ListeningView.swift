@@ -293,7 +293,7 @@ private struct ListeningScaffold<Trailing: View, Content: View>: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .measuredReadableColumn()
-        .padding(Theme.spacing.lg)
+        .barAwarePadding(Theme.spacing.lg)
         .background(Theme.colors.background.ignoresSafeArea())
     }
 }

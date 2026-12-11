@@ -138,7 +138,7 @@ struct NumberReferenceSheet: View {
         NavigationStack {
             ScrollView {
                 NumberReferenceTable(language: language, voice: voice)
-                    .padding(Theme.spacing.xl)
+                    .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle(Text("numbers.title \(languageName)"))

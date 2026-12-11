@@ -24,7 +24,7 @@ struct CreditsView: View {
                         languageSection(section)
                     }
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("credits.title")

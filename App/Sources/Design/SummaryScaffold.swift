@@ -60,7 +60,7 @@ struct SummaryScaffold<Hero: View>: View {
         GeometryReader { geo in
             ScrollView {
                 content(ceiling: geo.size.height * AreaTree.shared.HERO_SHARE)
-                    .padding(Theme.spacing.xl)
+                    .barAwarePadding(Theme.spacing.xl)
                     .frame(minWidth: geo.size.width, minHeight: geo.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -70,7 +70,7 @@ struct SummaryScaffold<Hero: View>: View {
         // why: the actions stay on the bottom edge however far the results scroll.
         .safeAreaInset(edge: .bottom) {
             SessionExitButtons(onDone: done ? onDone : nil, onTalk: onTalk, onPractice: onPractice)
-                .padding(.horizontal, Theme.spacing.xl)
+                .barAwarePadding(.horizontal, Theme.spacing.xl)
         }
         .measuredReadableColumn()
         .background(Theme.colors.background.ignoresSafeArea())

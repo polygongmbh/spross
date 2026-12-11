@@ -44,7 +44,7 @@ struct BriefingSheet: View {
                         readBack
                     }
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("briefing.title")

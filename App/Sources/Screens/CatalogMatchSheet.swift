@@ -29,7 +29,7 @@ struct CatalogMatchSheet: View {
                         if matches.isEmpty { emptyLine } else { runs(matches); mergeButton }
                     }
                 }
-                .padding(Theme.spacing.xl)
+                .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationTitle("box.own.match.title")

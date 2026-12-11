@@ -27,14 +27,14 @@ struct BoxSearchView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 SearchField(placeholder: "box.search.placeholder", text: $query)
-                    .padding(.horizontal, Theme.spacing.xl)
+                    .barAwarePadding(.horizontal, Theme.spacing.xl)
                     .padding(.bottom, Theme.spacing.lg)
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: Theme.spacing.lg) {
                         content
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Theme.spacing.xl)
+                    .barAwarePadding(.horizontal, Theme.spacing.xl)
                     .padding(.bottom, Theme.spacing.xl)
                 }
             }
