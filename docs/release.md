@@ -23,7 +23,8 @@ These rules follow the shared guidelines' `release-notes.md`, in the learner's w
 - A minor adds something the learner can newly do or learn: a new area, drill, screen or mode.
 - A patch refines what was there, however many learners meet it,
   and a feature reached from one button in a corner is one.
-- Every upload is its own version, written without a zero patch (10.1, not 10.1.0).
+- Every upload is its own version: major.minor, plus the patch only where it is not zero —
+  10.1, 10.1.2, 10.0.1, never 10.1.0.
 
 ## Changelog
 
