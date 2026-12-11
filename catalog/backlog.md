@@ -64,6 +64,7 @@ Neighbors: app and code issues `../docs/backlog.md`.
 - sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
 - uk `the-exam-is-already-corrected` is built on `перевірити` (check) while the `to-correct`
   component it unlocks from is `виправляти` (fix errors) — phrase and gate name different verbs.
+- fr nouns whose plural is not a plain + s carry no plural mark — `celebrations/gift` (cadeaux), `personal-details/zip-code` (codes postaux), `shopping/mall` (centres commerciaux), `grammar/case` and `nature/wood` (no `=`) — so the card cannot be read as "no plural shown means + s" (`glance/fr.json`).
 - uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.
 - Alphabet hints and contexts carry de+en only (`catalog/alphabet/*.json`), so a sw- or
   uk-reading learner — both already selectable as source — meets unhinted rows, and each

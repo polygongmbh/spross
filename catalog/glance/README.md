@@ -33,7 +33,7 @@ One file per learned language, `glance/<lang>.json`;
   each raised by the reveal's plural line (a form, `=`, `only`);
   a topic stands on at most one section, and a sheet without it shows no link.
 - `poster` (on the root, a section or a block) is the poster's layout hint, an object the apps ignore:
-  `col` puts a section in a column, `hint` sets it as the tinted box, `skip` leaves a block off the page.
+  the page's `subtitle`, a section's `col`umn and `hint` for the tinted box.
 - Apostrophes are U+0027 and the space before French `? ! : ;` is a plain one, as in the cards;
   the poster sets its own typography.
 
