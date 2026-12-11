@@ -94,10 +94,10 @@ data class StoredBoxes(val boxes: Map<Language, StoredBox> = emptyMap()) {
         StoredBoxes(boxes + (state.joinStamp.target to StoredBox.of(state)))
 
     /**
-     * A restore: every language [imported] carries replaces the one held here, and a
-     * language it says nothing about is left exactly as it was.
+     * An import or a sync: every language [other] carries is merged into the one held here
+     * ([BoxMerge]), and a language it says nothing about is left exactly as it was.
      */
-    fun restoring(imported: StoredBoxes): StoredBoxes = StoredBoxes(boxes + imported.boxes)
+    fun merging(other: StoredBoxes): StoredBoxes = BoxMerge.merge(this, other)
 
     /**
      * The language answered most recently — where a restore onto a phone with no box yet

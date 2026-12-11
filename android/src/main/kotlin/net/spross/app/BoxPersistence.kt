@@ -40,8 +40,8 @@ fun AppModel.backupJson(only: String? = null): String = BoxBackup.encode(store.e
 fun AppModel.backupLanguages(): List<String> = BoxBackup.carried(store.everyLanguage())
 
 /**
- * Writes the languages a backup restored, then re-opens the pair on screen from the
- * store, so the box drawn is the restored one and not the one it replaced.
+ * Merges the languages a backup carries into the store, then re-opens the pair on screen
+ * from it, so the box drawn is the merged one and not the one held before.
  *
  * The pair it opens is the one the FILE names ([StoredBox.source]): the progress was
  * made under that known language, and re-reading it under this device's would leave

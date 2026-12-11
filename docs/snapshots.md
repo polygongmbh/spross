@@ -10,6 +10,11 @@ Neighbors: the engine contract `../kern/README.md`, what the watch and widgets d
 - Calibration is the BUILD's: the file holds no configuration, and `StoredBox.join` applies `BoxConfig.product()` on every load.
 - The backup carries boxes only;
   the name, the audio choice and the drill Sprossen are device settings and stay behind.
+- **An import merges, it never replaces** (`BoxMerge`, whose KDoc states the rule):
+  every card's answers from both copies are replayed together,
+  so progress made on either phone since the export survives on both, and importing the same file twice changes nothing.
+  The same merge is what a sync runs.
+  Nothing in a merge deletes: a card forgotten, a word removed or a box reset on one copy comes back from the other.
 
 ## The snapshots
 

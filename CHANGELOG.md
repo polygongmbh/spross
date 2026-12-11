@@ -5,6 +5,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 ## Unreleased
 
 - An at-a-glance page puts the rules every word of your language follows in one place, a tap away from a word's plural and beside the alphabet.
+- Importing a backup now combines it with the progress already on the phone, so nothing learned on either phone is lost.
 
 ## 10.0.1 — 2026-12-11
 

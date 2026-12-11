@@ -6478,18 +6478,34 @@
         }
       }
     },
-    "settings.backup.confirm %@" : {
+    "settings.backup.combine" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den Fortschritt für %@ durch den aus dieser Sicherung ersetzen?"
+            "value" : "Zusammenführen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Replace the progress for %@ with the one in this backup?"
+            "value" : "Combine"
+          }
+        }
+      }
+    },
+    "settings.backup.confirm %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Fortschritt für %@ mit dem aus dieser Sicherung zusammenführen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combine the progress for %@ with the one in this backup?"
           }
         }
       }
@@ -6604,22 +6620,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This file is neither a Spross backup nor a word list, or cannot be read."
-          }
-        }
-      }
-    },
-    "settings.backup.replace" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ersetzen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replace"
           }
         }
       }

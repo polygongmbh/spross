@@ -90,14 +90,16 @@ class BoxStore(
     }
 
     /**
-     * A restore: the languages [imported] carries replace the ones held and are written,
-     * the rest stay. A save still waiting goes out first, so the restored box is the one left on disk.
+     * An import or a sync: the languages [imported] carries are merged into the ones held
+     * ([StoredBoxes.merging]) and written, the rest stay. A save still waiting goes out first,
+     * so the merge reads the box as the learner left it.
      */
     fun restore(imported: StoredBoxes) = synchronized(writing) {
         flush()
-        synchronized(this) { boxes = boxes.restoring(imported) }
+        val merged = everyLanguage().merging(imported)
+        synchronized(this) { boxes = merged }
         siblingDays = null
-        imported.boxes.forEach { (target, box) -> files.write(target, StoreCodec.encode(box)) }
+        imported.boxes.keys.forEach { target -> files.write(target, StoreCodec.encode(merged.boxes.getValue(target))) }
     }
 
     /** Writes whatever a save left waiting; nothing waiting is nothing to do. */

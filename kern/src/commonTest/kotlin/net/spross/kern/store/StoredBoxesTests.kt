@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import net.spross.kern.box.Box
 import net.spross.kern.model.JoinStamp
 
-/** The store as a whole: writing one language back, and restoring. */
+/** The store as a whole: writing one language back, and merging another copy in. */
 class StoredBoxesTests {
 
     private val uk = StoreFixture.state()
@@ -21,12 +21,12 @@ class StoredBoxesTests {
     }
 
     @Test
-    fun restoringReplacesWhatItCarriesAndKeepsTheRest() {
-        val held = StoredBoxes.EMPTY.with(uk).with(sw)
-        val imported = StoredBoxes.EMPTY.with(Box.state(listOf(Box.word(2))).copy(joinStamp = uk.joinStamp))
+    fun mergingKeepsWhatEitherSideHolds() {
+        val held = StoredBoxes.EMPTY.with(uk)
+        val imported = StoredBoxes.EMPTY.with(sw)
 
-        val restored = held.restoring(imported)
-        assertEquals(emptyMap(), restored.boxes.getValue("uk").scheduling) // replaced
-        assertEquals(sw.scheduling, restored.boxes.getValue("sw").scheduling) // untouched
+        val merged = held.merging(imported)
+        assertEquals(uk.scheduling, merged.boxes.getValue("uk").scheduling) // untouched
+        assertEquals(sw.scheduling, merged.boxes.getValue("sw").scheduling) // arrived
     }
 }

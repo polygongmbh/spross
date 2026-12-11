@@ -455,7 +455,7 @@ interface Chrome {
     val settingsBackupImport: String
     val settingsBackupHint: String
     val settingsBackupConfirm: String     // %s
-    val settingsBackupReplace: String
+    val settingsBackupCombine: String
     val settingsBackupExportFailed: String
     val settingsBackupImportFailed: String
     val importLarge: String               // %s

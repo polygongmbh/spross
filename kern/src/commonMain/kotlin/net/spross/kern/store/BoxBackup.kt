@@ -9,15 +9,15 @@ import net.spross.kern.model.Language
  * single schema version, minus what belongs to one device alone. Today's crossings stay
  * behind — the box it lands in has its own day.
  *
- * A restore replaces every language the file carries and leaves the rest alone
- * ([StoredBoxes.restoring]); a file with one unreadable box is refused whole, so nothing
- * ever lands half.
+ * An import merges every language the file carries into the box held, and leaves the rest alone
+ * ([StoredBoxes.merging]): progress made on both phones since the export survives on both.
+ * A file with one unreadable box is refused whole, so nothing ever lands half.
  */
 object BoxBackup {
 
     /**
-     * The languages an export would carry, sorted. An untouched box says nothing a restore
-     * could use and would only empty the box it lands in, so it is not carried at all.
+     * The languages an export would carry, sorted. An untouched box says nothing an import
+     * could use, so it is not carried at all.
      */
     fun carried(boxes: StoredBoxes): List<Language> =
         boxes.boxes.filterValues { it.hasContent }.keys.sorted()

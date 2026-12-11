@@ -22,8 +22,8 @@ extension AppModel {
         try await Task.detached { try BoxBackup.shared.decode(json: json) }.value
     }
 
-    /// Writes the restored languages, then re-opens the pair on screen from the store,
-    /// so the box drawn is the restored one and not the one it replaced.
+    /// Merges the imported languages into the store, then re-opens the pair on screen from it,
+    /// so the box drawn is the merged one and not the one held before.
     ///
     /// The pair it opens is the one the FILE names (`StoredBox.source`): the progress was
     /// made under that known language, and re-reading it under this device's would leave
