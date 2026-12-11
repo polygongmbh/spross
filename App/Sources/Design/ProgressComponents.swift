@@ -29,6 +29,9 @@ struct AreaChip: View {
     /// one (the screen's own `queueControl`) and has nothing left for the
     /// counts/bar to say — so they step aside, leaving just the emoji/name.
     var hideProgress: Bool = false
+    /// A pane narrower than a phone's card, like a split window's list:
+    /// the counts stack once a row of them would shrink past reading.
+    var narrow: Bool = false
 
     /// The bar's stretches, fades and fill are kern's (`AreaBar`). No amber stretch —
     /// amber stays a badge-only color, distinguishing Fresh/Shaky from
@@ -57,7 +60,8 @@ struct AreaChip: View {
                 Text(name)
                     .font(Theme.typography.title)
                     .foregroundStyle(Theme.colors.textPrimary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: Theme.spacing.sm)
             }
             if let subtitle {
@@ -100,25 +104,43 @@ struct AreaChip: View {
     /// so the text keeps the coarse split — cleared the bar, or still short of it —
     /// and the bar alone draws the stage between them.
     private var counts: some View {
-        let lockedPhrases = stats?.lockedPhrases ?? 0
-        return HStack(spacing: Theme.spacing.md) {
-            Label("progress.allSettledCount \(stats?.allSettledCards ?? 0)",
-                  // layer-ok: the settled count wears the settled stage's own mark
-                  systemImage: Mark.settled.symbol)
-                .foregroundStyle(Theme.colors.settled)
-            Label("progress.allGrowingCount \(Int(stats?.allGrowing ?? 0))", systemImage: "leaf.fill")
-                .foregroundStyle(Theme.colors.success)
-            if lockedPhrases > 0 {
-                // why: the padlock carries "locked", so the text only has to
-                // name what is locked — three full labels do not fit the card.
-                Label("box.area.phrasesLockedShort \(lockedPhrases)", systemImage: "lock.fill")
+        Group {
+            if narrow {
+                ViewThatFits(in: .horizontal) {
+                    countRow.lineLimit(1)
+                    VStack(alignment: .leading, spacing: Theme.spacing.xs) { countLabels }
+                }
+            } else {
+                countRow
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
-            Spacer(minLength: 0)
         }
         .font(Theme.typography.caption)
         .foregroundStyle(Theme.colors.textSecondary)
-        .lineLimit(1)
-        .minimumScaleFactor(0.75)
+    }
+
+    private var countRow: some View {
+        HStack(spacing: Theme.spacing.md) {
+            countLabels
+            Spacer(minLength: 0)
+        }
+    }
+
+    @ViewBuilder
+    private var countLabels: some View {
+        let lockedPhrases = stats?.lockedPhrases ?? 0
+        Label("progress.allSettledCount \(stats?.allSettledCards ?? 0)",
+              // layer-ok: the settled count wears the settled stage's own mark
+              systemImage: Mark.settled.symbol)
+            .foregroundStyle(Theme.colors.settled)
+        Label("progress.allGrowingCount \(Int(stats?.allGrowing ?? 0))", systemImage: "leaf.fill")
+            .foregroundStyle(Theme.colors.success)
+        if lockedPhrases > 0 {
+            // why: the padlock carries "locked", so the text only has to
+            // name what is locked — three full labels do not fit the card.
+            Label("box.area.phrasesLockedShort \(lockedPhrases)", systemImage: "lock.fill")
+        }
     }
 }
 

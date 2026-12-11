@@ -53,7 +53,8 @@ struct BoxAreaSection: View {
             AreaChip(emoji: model.areaEmoji(area), name: model.areaTitle(area),
                      subtitle: model.areaSubtitle(area),
                      stats: stats,
-                     hideProgress: model.shelfControl(area: area).hidesProgress)
+                     hideProgress: model.shelfControl(area: area).hidesProgress,
+                     narrow: !showsCards)
             FoldChevron(open: expanded)
                 .foregroundStyle(Theme.colors.textSecondary)
                 .padding(.top, Theme.spacing.sm)
