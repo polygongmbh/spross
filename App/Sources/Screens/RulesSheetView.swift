@@ -1,7 +1,7 @@
 import SprossKern
 import SwiftUI
 
-/// The rules sheet of the language being learned (`catalog/glance/<lang>.json`), read from top to bottom
+/// The rules sheet of the language being learned (`catalog/rules/<lang>.json`), read from top to bottom
 /// or opened at the one section a card's mark raised. Reading matter: nothing here is asked or graded.
 ///
 /// Kern resolves the reader's wording and parses the markup (`rulesSheet`); this only draws the spans.

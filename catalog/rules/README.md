@@ -2,7 +2,7 @@
 The per-language sheet of rules that hold for every card ("French at a Glance"): its file shape, the inline markup, reader fallback, topics and lint.
 Neighbors: the letter sheets `../alphabet/README.md`, a rule for one word as a note `../areas/README.md`, the screens and the reveal link `../../docs/design.md`.
 
-One file per learned language, `glance/<lang>.json`;
+One file per learned language, `rules/<lang>.json`;
 **file presence is the registry**, as for `alphabet/`, and a file for an undeclared language is never read.
 The apps show it from a row above the alphabet on the letters page and from the reveal's plural line (`../../docs/design.md`).
 

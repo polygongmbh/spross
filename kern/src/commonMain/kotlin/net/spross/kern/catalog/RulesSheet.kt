@@ -84,7 +84,7 @@ internal class RawRulesSection(
 )
 
 /**
- * One learned language's rules sheet, `catalog/glance/<lang>.json`: what holds for every card.
+ * One learned language's rules sheet, `catalog/rules/<lang>.json`: what holds for every card.
  * File presence is the registry, as for the alphabet.
  */
 internal class RulesSheet(val language: Language, val sections: List<RawRulesSection>) {

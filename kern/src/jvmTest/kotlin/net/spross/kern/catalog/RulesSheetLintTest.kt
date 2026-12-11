@@ -17,8 +17,8 @@ class RulesSheetLintTest {
     fun everySheetBelongsToADeclaredLanguageAndLoads() {
         for (name in sheetFiles()) {
             val lang = name.removeSuffix(".json")
-            assertTrue(lang in catalog.languages, "glance/$name: undeclared language")
-            assertNotNull(catalog.rulesSheets[lang], "glance/$name: declared but never loaded")
+            assertTrue(lang in catalog.languages, "rules/$name: undeclared language")
+            assertNotNull(catalog.rulesSheets[lang], "rules/$name: declared but never loaded")
         }
     }
 
@@ -36,14 +36,14 @@ class RulesSheetLintTest {
                 }
                 for (wording in wordings.filter { it.neutral == null }) {
                     val missing = READERS - wording.byReader.keys
-                    assertTrue(missing.isEmpty(), "glance/$lang.json ${section.id}: no $missing in ${wording.byReader.values.first().plain}")
+                    assertTrue(missing.isEmpty(), "rules/$lang.json ${section.id}: no $missing in ${wording.byReader.values.first().plain}")
                 }
             }
         }
     }
 
     private fun sheetFiles(): List<String> =
-        File(RealCatalog.root, "glance").listFiles().orEmpty().map { it.name }.filter { it.endsWith(".json") }
+        File(RealCatalog.root, "rules").listFiles().orEmpty().map { it.name }.filter { it.endsWith(".json") }
 
     private companion object {
         val READERS = setOf("de", "en")

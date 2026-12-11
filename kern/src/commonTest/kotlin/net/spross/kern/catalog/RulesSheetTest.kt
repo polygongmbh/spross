@@ -22,7 +22,7 @@ class RulesSheetTest {
             "blocks": [ { "kind": "text", "text": { "de": "nur deutsch" } } ] } ] }
     """.trimIndent()
 
-    private fun catalog(text: String = sheet) = Catalog.load(MapCatalogSource(Fixture.files + ("glance/uk.json" to text)))
+    private fun catalog(text: String = sheet) = Catalog.load(MapCatalogSource(Fixture.files + ("rules/uk.json" to text)))
 
     @Test
     fun markupBecomesSpans() {

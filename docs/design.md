@@ -45,7 +45,7 @@ Grade buttons live on that path only.
 - Grammar (plural, article color) renders target-side only; the plural line waits for the reveal on every turn.
 - **The plural line opens the rules behind it**: where the learned language's rules sheet has a section for that mark (`RulesTopic`),
   the line is a link to it, and the first round says so once as an aside (`CoachLine.Rules`).
-  The sheet is reachable beside the alphabet too; it is reading matter, never assigned, scheduled or graded (`../catalog/glance/README.md`).
+  The sheet is reachable beside the alphabet too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
 - Drill cards wear the same face (`drills.md`).
 
 ## Review UX rules

@@ -94,7 +94,7 @@ internal fun loadCatalog(source: CatalogSource): Catalog {
     // why: read through the RAW source, like a frame — a rules sheet never joins a card,
     // so editing one must not restamp a running box.
     val rulesSheets = languages.keys.mapNotNull { lang ->
-        val path = "glance/$lang.json"
+        val path = "rules/$lang.json"
         source.read(path)?.let { lang to RulesSheetParser.parse(path, it, lang, languages.keys) }
     }.toMap()
     return Catalog(

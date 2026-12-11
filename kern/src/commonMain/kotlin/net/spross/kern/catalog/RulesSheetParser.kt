@@ -7,7 +7,7 @@ import net.spross.kern.model.Gender
 import net.spross.kern.model.Language
 
 /**
- * `catalog/glance/<lang>.json` → [RulesSheet], on [CatalogParser]'s conventions: unknown keys
+ * `catalog/rules/<lang>.json` → [RulesSheet], on [CatalogParser]'s conventions: unknown keys
  * rejected, every failure a [CatalogFormatException] naming the file and the place.
  * The inline markup is parsed here once, so no platform parses it.
  */

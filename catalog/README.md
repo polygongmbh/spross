@@ -54,7 +54,7 @@ catalog/
   alphabet/             # the letter sheets the reference screen renders
     README.md
     <lang>.json         # { sections, entries }
-  glance/               # the rules sheet per learned language ("French at a Glance")
+  rules/                # the rules sheet per learned language ("French at a Glance")
     README.md
     <lang>.json         # { sections: [{ id, topics?, title, blocks }] }
   countries/            # the atlas drill's content

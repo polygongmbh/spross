@@ -32,7 +32,7 @@ import net.spross.kern.catalog.RulesLine
 import net.spross.kern.catalog.RulesSection
 
 /**
- * The rules sheet of the language being learned (`catalog/glance/<lang>.json`), raised over the
+ * The rules sheet of the language being learned (`catalog/rules/<lang>.json`), raised over the
  * letters page or the session's card and opened at [anchor]'s section where a card's mark raised one.
  * Reading matter: nothing here is asked or graded. Back dismisses it.
  *
