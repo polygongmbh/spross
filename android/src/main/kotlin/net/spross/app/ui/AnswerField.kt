@@ -79,8 +79,12 @@ fun AnswerField(
     OutlinedTextField(
         value = if (locked) synced.copy(composition = null) else synced,
         onValueChange = {
-            field = it
-            if (it.text != value) onValueChange(it.text)
+            // why: the answer is one line — a hardware Enter in the wrapping field submits
+            // rather than breaking the line.
+            val line = it.text.filter { c -> c != '\n' && c != '\r' }
+            field = if (line == it.text) it else TextFieldValue(line, TextRange(line.length))
+            if (line != value) onValueChange(line)
+            if (line != it.text) onDone()
         },
         readOnly = locked,
         modifier = Modifier
@@ -122,7 +126,10 @@ fun AnswerField(
             imeAction = ImeAction.Done,
         ),
         keyboardActions = KeyboardActions(onDone = { onDone() }),
-        singleLine = true,
+        // why: a long answer wraps instead of scrolling out of sight, so the learner still
+        // sees all they typed once the field locks on it.
+        singleLine = false,
+        maxLines = 4,
     )
 }
 

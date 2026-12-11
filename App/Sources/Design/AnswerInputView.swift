@@ -70,7 +70,10 @@ struct AnswerInputView: View {
             // why: mirrors the checkmark so the answer stays centered under the card
             // when a verdict lands.
             statusIcon.hidden()
-            TextField(placeholder, text: $text)
+            // why: a long answer wraps instead of ending in "…" once the field
+            // stops editing, so the learner still sees all they typed.
+            TextField(placeholder, text: singleLine, axis: .vertical)
+                .lineLimit(1...4)
                 .font(Theme.typography.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.colors.textPrimary)
@@ -104,6 +107,19 @@ struct AnswerInputView: View {
         // alone says nothing to a screen reader (WCAG 1.4.1). The state is
         // spoken instead of drawn.
         .accessibilityValue(statusValue)
+    }
+
+    /// The answer is one line: a return typed into the wrapping field submits
+    /// rather than breaking the line.
+    private var singleLine: Binding<String> {
+        Binding(
+            get: { text },
+            set: { typed in
+                guard typed.contains(where: \.isNewline) else { text = typed; return }
+                text = typed.filter { !$0.isNewline }
+                onSubmit()
+            }
+        )
     }
 
     private var statusValue: Text {
