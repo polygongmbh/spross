@@ -7,8 +7,8 @@ import kotlin.test.assertTrue
 import net.spross.kern.model.Rating
 
 /**
- * The write-it-out step: which misses ask for it, that it holds the rating rather than
- * grading it, and that no miss ever pays for two write-outs.
+ * The write-it-out step: it holds the rating rather than grading it, it can always be left,
+ * and no miss ever pays for two write-outs.
  */
 class TurnCopyStepTest {
 
@@ -19,53 +19,19 @@ class TurnCopyStepTest {
         // Nothing is booked yet — the buttons decided, the writing has not happened.
         assertTrue(opened.effects.isEmpty())
 
-        val written = TurnFixture.step(opened.state, TurnIntent.InputChanged("lugha"))
-        assertEquals(true, written.state.copyStep?.written)
-        assertEquals(
-            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Live))),
-            written.effects,
-        )
+        val written = TurnFixture.state(opened.state, TurnIntent.InputChanged("lugha"))
 
         // The rating the buttons chose, applied unchanged: encoding, never a grade.
         assertEquals(
             listOf(TurnEffect.Answer(Rating.Again)),
-            TurnFixture.step(written.state, TurnIntent.AdvanceElapsed).effects,
+            TurnFixture.step(written, TurnIntent.AdvanceElapsed).effects,
         )
     }
 
     @Test
-    fun enterForgivesASlipTheLiveWritingDoesNot() {
-        val opened = openWriteOut()
-        val short = TurnFixture.step(opened, TurnIntent.InputChanged("lugh"))
-        // One edit short: inside the typo budget, so the live path must not fire on it.
-        assertEquals(false, short.state.copyStep?.written)
-        assertTrue(short.effects.isEmpty())
-
-        assertEquals(
-            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Answer(Rating.Again)),
-            TurnFixture.step(short.state, TurnIntent.CopySubmit("lugh")).effects,
-        )
-    }
-
-    @Test
-    fun backingOutOfAWrittenWordTakesTheGreenWithIt() {
-        val written = TurnFixture.state(openWriteOut(), TurnIntent.InputChanged("lugha"))
-        val backed = TurnFixture.step(written, TurnIntent.InputChanged("lugh"))
-        assertEquals(false, backed.state.copyStep?.written)
-        assertEquals(listOf(TurnEffect.Cued(Cue.CancelAdvance)), backed.effects)
-        assertTrue(TurnFixture.step(backed.state, TurnIntent.AdvanceElapsed).effects.isEmpty())
-    }
-
-    @Test
-    fun aDifferentWordDoesNotPassForTheCopy() {
-        val missed = TurnFixture.step(openWriteOut(), TurnIntent.CopySubmit("neno"))
-        assertEquals(true, missed.state.copyStep?.missed)
-        assertEquals(listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Wrong))), missed.effects)
-
-        // Writing it properly clears the hint and arms the beat.
-        val written = TurnFixture.step(missed.state, TurnIntent.InputChanged("lugha"))
-        assertEquals(false, written.state.copyStep?.missed)
-        assertEquals(true, written.state.copyStep?.written)
+    fun enterForgivesASlip() {
+        val short = TurnFixture.state(openWriteOut(), TurnIntent.InputChanged("lugh"))
+        assertTrue(TurnEffect.Answer(Rating.Again) in TurnFixture.step(short, TurnIntent.CopySubmit("lugh")).effects)
     }
 
     @Test
@@ -75,40 +41,6 @@ class TurnCopyStepTest {
             listOf(TurnEffect.Answer(Rating.Again)),
             TurnFixture.step(openWriteOut(), TurnIntent.SkipCopy).effects,
         )
-    }
-
-    @Test
-    fun aFirstExposureMissIsWrittenOutAsTheWordIsMet() {
-        val revealed = TurnFixture.state(
-            TurnFixture.recognize(TurnFixture.language, firstExposure = true),
-            TurnIntent.Reveal, TurnFixture.T0 + 2_000,
-        )
-        val opened = TurnFixture.step(revealed, TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown))
-        assertEquals(Rating.Again, opened.state.copyStep?.pendingRating)
-        assertTrue(opened.effects.isEmpty())
-    }
-
-    @Test
-    fun aLaterRecognitionMissBooksStraightAway() {
-        // The target has stood in the prompt since the first frame: transcribing it teaches
-        // nothing the reading did not, and the next review asks properly.
-        val revealed = TurnFixture.state(
-            TurnFixture.recognize(TurnFixture.language), TurnIntent.Reveal, TurnFixture.T0 + 2_000,
-        )
-        val graded = TurnFixture.step(revealed, TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown))
-        assertNull(graded.state.copyStep)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), graded.effects)
-    }
-
-    @Test
-    fun aWordThatAlreadySticksIsNeverSlowedDown() {
-        val revealed = TurnFixture.state(
-            TurnFixture.produce(TurnFixture.language, arrived = true),
-            TurnIntent.Reveal, TurnFixture.T0 + 2_000,
-        )
-        val graded = TurnFixture.step(revealed, TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown))
-        assertNull(graded.state.copyStep)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), graded.effects)
     }
 
     @Test

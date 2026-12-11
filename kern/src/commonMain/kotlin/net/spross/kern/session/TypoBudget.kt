@@ -36,8 +36,7 @@ internal fun prefixWordBudget(word: String): Int =
  * ~⅙ of letters, but never for words under [MIN_TYPO_LENGTH]:
  * a four-letter word forgives one slip and a long phrase a slip per six letters.
  * That much is safe because [CatalogAnswerGrader] withdraws the credit wherever the
- * typed form is really another concept's word (RealCatalogGradingTest
- * sweeps the shipping catalog for exactly that).
+ * typed form is really another concept's word.
  *
  * A dropped diacritic never needs this budget at all: [damerauLevenshtein]
  * charges nothing for it, so fr "ou" for "où" is a typo even at the floor

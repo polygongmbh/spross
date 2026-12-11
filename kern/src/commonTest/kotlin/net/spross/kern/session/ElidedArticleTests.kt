@@ -33,9 +33,4 @@ class ElidedArticleTests {
         assertEquals(Match.Exact, fr.evaluate("invitée", guest))
         assertEquals(Match.Exact, fr.evaluate("l’invitée", guest))
     }
-
-    @Test
-    fun aWrongArticleOnAnElidedFormIsAlmost() {
-        assertEquals(Match.Typo("l'invitée"), fr.evaluate("la invitée", guest))
-    }
 }

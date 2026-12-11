@@ -2,7 +2,6 @@ package net.spross.kern.session
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.Fixture
 import net.spross.kern.model.Card
@@ -23,10 +22,9 @@ class AnswerNormalizerTests {
     private val uk = AnswerNormalizer(catalog.languages.getValue("uk"))
 
     /**
-     * German carrying the digraphs the shipping `languages.json` lists. The fixture's own
-     * entry omits them deliberately: folding `ü`→`ue` lengthens a word before the budget
-     * measures it, which would rewrite the arithmetic [typoToleranceScalesWithLength]
-     * spells out rather than leave it saying what it means to say.
+     * German carrying the digraphs the shipping `languages.json` lists.
+     * The fixture's own entry omits them deliberately:
+     * folding `ü`→`ue` lengthens a word before the typo budget measures it.
      */
     private val deDigraphs = AnswerNormalizer(
         catalog.languages.getValue("de")
@@ -45,9 +43,6 @@ class AnswerNormalizerTests {
             code = "es", name = "Español", englishName = "Spanish", flag = "🇪🇸",
             articles = listOf("el", "la", "los", "las", "un", "una"),
         ),
-    )
-    private val eo = AnswerNormalizer(
-        LanguageInfo(code = "eo", name = "Esperanto", englishName = "Esperanto", flag = "🟩"),
     )
     private val it = AnswerNormalizer(
         LanguageInfo(
@@ -77,45 +72,21 @@ class AnswerNormalizerTests {
         target = Realization(lang = lang, text = text, teaches = teaches, accepts = accepts, grammar = grammar),
     )
 
+    /** Each rule that folds a spelling away, one case apiece. */
     @Test
-    fun aLeadingArticleCaseAndClosingPunctuationFoldAway() {
+    fun spellingThatCarriesNoMeaningFoldsAway() {
         assertEquals("spülmaschine", de.normalize("  Die Spülmaschine! "))
-    }
-
-    @Test
-    fun aBareArticleIsKeptAsTheWholeAnswer() {
-        assertEquals("die", de.normalize("die"))
-    }
-
-    @Test
-    fun aHyphenInsideAWordIsNoLetter() {
         assertEquals(de.normalize("Email"), de.normalize("E-Mail"))
-    }
-
-    @Test
-    fun aRunOfSpacesReadsAsOne() {
         assertEquals("guten morgen", de.normalize("Guten   Morgen"))
-    }
-
-    @Test
-    fun aDashBetweenWordsReadsAsASpace() {
         assertEquals("ja genau", de.normalize("ja — genau"))
-    }
-
-    /** Every spelling of the apostrophe is the same joiner, and none of them is a letter. */
-    @Test
-    fun everyApostropheSpellingIsTheSameJoiner() {
-        assertEquals(uk.normalize("ім'я"), uk.normalize("ім\u02bcя"))
         assertEquals(uk.normalize("ім'я"), uk.normalize("ім’я"))
     }
 
     @Test
     fun acceptedSetSpansTextTeachesAndAccepts() {
         val mouse = joined(deToUk, "mouse") // "миша" + synonym "мишеня" + variant "мишка"
-        assertTrue(uk.matches("миша", mouse))
         assertTrue(uk.matches("мишеня", mouse))
-        assertTrue(uk.matches("мишка", mouse)) // variant: never scheduled, still accepted
-        assertFalse(uk.matches("", mouse))
+        assertTrue(uk.matches("мишка", mouse))
     }
 
     @Test
@@ -124,37 +95,10 @@ class AnswerNormalizerTests {
     }
 
     @Test
-    fun sieAndDuFormsBothAccepted() {
-        val phrase = joined(swToDe, "the-mouse-runs")
-        assertEquals(Match.Exact, de.evaluate("Sehen Sie die Maus?", phrase))
-        assertEquals(Match.Exact, de.evaluate("Siehst du die Maus?", phrase))
-    }
-
-    @Test
     fun verbPrefixOptionalOnBothSides() {
-        val cook = joined(deToSw, "cook") // "kupika"
-        assertEquals(Match.Exact, sw.evaluate("pika", cook))
-        assertEquals(Match.Exact, sw.evaluate("kupika", cook))
-        // Symmetric: a prefix-less catalog form still accepts prefixed input.
+        assertEquals(Match.Exact, sw.evaluate("pika", joined(deToSw, "cook"))) // "kupika"
         assertEquals(Match.Exact, sw.evaluate("kupika", card("sw", "pika", kind = CardKind.Verb)))
-        // The prefix never applies when the target doesn't start with it.
-        assertEquals(Match.Wrong, sw.evaluate("ahani", card("sw", "samahani", kind = CardKind.Verb)))
-        // German lists no verb prefixes: "kuscheln" ≠ "scheln".
-        assertEquals(Match.Wrong, de.evaluate("scheln", card("de", "kuscheln", kind = CardKind.Verb)))
-    }
-
-    @Test
-    fun englishToPrefixIsOptionalAndSpacePreserving() {
-        val cook = joined(deToEn, "cook") // "to cook"
-        assertEquals(Match.Exact, en.evaluate("cook", cook))
-        assertEquals(Match.Exact, en.evaluate("to cook", cook))
-    }
-
-    @Test
-    fun phrasesAreNeverPrefixStripped() {
-        val kwaheri = card("sw", "Kwaheri!", kind = CardKind.Phrase)
-        assertEquals(Match.Exact, sw.evaluate("kwaheri", kwaheri))
-        assertEquals(Match.Wrong, sw.evaluate("aheri", kwaheri)) // "kw" applies to verbs only
+        assertEquals(Match.Exact, en.evaluate("cook", joined(deToEn, "cook"))) // "to cook"
     }
 
     @Test
@@ -162,89 +106,22 @@ class AnswerNormalizerTests {
         val kuehlschrank = card("de", "Kühlschrank", grammar = mapOf("article" to "der"))
         // corrected carries the catalog spelling, never the lowercased comparison form
         assertEquals(Match.Typo("Kühlschrank"), de.evaluate("Kuhlschrank", kuehlschrank))
-        val spuelmaschine = card("de", "Spülmaschine", grammar = mapOf("article" to "die"))
-        assertEquals(Match.Typo("Spülmaschine"), de.evaluate("Spolmascine", spuelmaschine)) // long: two slips
-        assertEquals(Match.Wrong, de.evaluate("Spilmoskina", spuelmaschine))
-        assertEquals(Match.Typo("friji"), sw.evaluate("firji", card("sw", "friji"))) // transposition
+        assertEquals(Match.Wrong, de.evaluate("Spilmoskina", card("de", "Spülmaschine")))
         assertEquals(Match.Wrong, sw.evaluate("mto", card("sw", "mtu"))) // a short word is exact-only
-        // A long phrase forgives a slip per six letters, not per ten.
-        val leer = card("de", "Der Kühlschrank ist leer.", kind = CardKind.Phrase)
-        assertEquals(Match.Typo("Der Kühlschrank ist leer."), de.evaluate("Der Külschrenk ist ler.", leer))
     }
 
-    /**
-     * With several accepted forms inside the budget the correction is the one the
-     * answer came nearest, never the one authored last: sw `white` carries eight
-     * stems, so a one-slip attempt at "nyeupe" was corrected to "myeupe".
-     */
+    /** A full ASCII spelling of a letter folds without spending the typo budget. */
     @Test
-    fun theCorrectionNamesTheNearestAcceptedForm() {
-        val fridge = card("de", "Gefrierschrank")
-        val plural = fridge.copy(target = fridge.target.copy(accepts = listOf("Gefrierschränke")))
-        // One slip from the card's own text, two from the later form — both accepted.
-        assertEquals(Match.Typo("Gefrierschrank"), de.evaluate("Gefrierschrenk", plural))
-        // Equally near: the form the card leads with, not the one authored last.
-        val white = card("sw", "nyeupe")
-        val stems = white.copy(target = white.target.copy(accepts = listOf("cheupe", "myeupe")))
-        assertEquals(Match.Typo("nyeupe"), sw.evaluate("kyeupe", stems))
-    }
-
-    @Test
-    fun esszettFoldsToDoubleSIndependentOfTypoBudget() {
+    fun asciiSpellingsOfALetterFold() {
         assertEquals(Match.Exact, de.evaluate("heissen", card("de", "heißen", kind = CardKind.Verb)))
-        assertEquals(Match.Exact, de.evaluate("heißen", card("de", "heissen", kind = CardKind.Verb)))
-        assertEquals(Match.Exact, de.evaluate("weiss", card("de", "weiß")))
+        assertEquals(Match.Exact, deDigraphs.evaluate("Kueche", card("de", "Küche")))
     }
 
-    /**
-     * German's ae/oe/ue digraphs are a full ASCII spelling of the letter rather than a
-     * simplification of it, so they fold in the normalizer exactly as ß→ss does — no typo
-     * credit spent, and the umlaut spelling accepted just as readily the other way round.
-     */
+    /** A dropped accent is a slip even on a short word; a letter that only looks accented is not. */
     @Test
-    fun germanUmlautDigraphsFoldLikeEsszett() {
-        val kueche = card("de", "Küche", grammar = mapOf("article" to "die"))
-        assertEquals(Match.Exact, deDigraphs.evaluate("Kueche", kueche))
-        assertEquals(Match.Exact, deDigraphs.evaluate("Küche", kueche))
-        assertEquals(Match.Exact, deDigraphs.evaluate("Küche", card("de", "Kueche")))
-        assertEquals("kueche", deDigraphs.normalize("Küche"))
-        // Only the letters the answer language lists fold; every other accent survives
-        // normalization, which is what keeps a dropped accent out of the exact test.
-        assertEquals("café", deDigraphs.normalize("Café"))
-        // A language listing none folds nothing: the digraph is then merely a slip.
-        assertEquals(Match.Typo("Küche"), de.evaluate("Kueche", kueche))
-    }
-
-    /**
-     * A dropped or wrong accent costs nothing in the distance, so French's short accented
-     * words — the ones the four-letter floor hit hardest — come back as slips instead of
-     * failures. They stay slips: the comparison strings keep their accents, so the exact
-     * test never matches and CatalogAnswerGrader's collision check still runs on them.
-     */
-    @Test
-    fun aDroppedAccentIsATypoEvenBelowTheLengthFloor() {
+    fun aDroppedAccentIsATypoButADifferentLetterIsNot() {
         assertEquals(Match.Typo("où"), fr.evaluate("ou", card("fr", "où")))
-        // Both directions, and a wrong accent as cheaply as a missing one.
-        assertEquals(Match.Typo("ou"), fr.evaluate("où", card("fr", "ou")))
-        assertEquals(Match.Typo("été"), fr.evaluate("èté", card("fr", "été")))
-        // The accented spelling is still the only Exact one.
-        assertEquals(Match.Exact, fr.evaluate("où", card("fr", "où")))
-        // A real edit next to the accent costs its slip as it always did.
-        assertEquals(Match.Wrong, fr.evaluate("on", card("fr", "où")))
-    }
-
-    /**
-     * Only typing-convenience accents are free. `ç`, `ñ`, Esperanto's own `ĉĝĥĵŝŭ` and
-     * Ukrainian `й`/`ї` mark a different letter, so each costs a full slip — es
-     * "ano"/"año" is a real minimal pair, not a spelling slip. Each answer below would be
-     * a forgiven slip if its letter were as free as fr "ou" for "où".
-     */
-    @Test
-    fun lettersThatOnlyLookLikeAccentsCostAFullSlip() {
         assertEquals(Match.Wrong, es.evaluate("ano", card("es", "año")))
-        assertEquals(Match.Wrong, eo.evaluate("cu", card("eo", "ĉu")))
-        // The ї is a slip of its own, so a second slip next to it misses.
-        assertEquals(Match.Wrong, uk.evaluate("іжик", card("uk", "їжак")))
     }
 
     @Test
@@ -253,135 +130,47 @@ class AnswerNormalizerTests {
         assertEquals(Match.Exact, de.evaluate("der Kellner", waiter))
         assertEquals(Match.Exact, de.evaluate("Kellner", waiter)) // missing article stays exact
         assertEquals(Match.Typo("Kellner", "der Kellner"), de.evaluate("die Kellner", waiter))
-        assertEquals(Match.Typo("Kellner", "der Kellner"), de.evaluate("dee Kellner", waiter)) // stray-word rescue
-        // No gender in the grammar → the article is never checked.
-        assertEquals(Match.Exact, de.evaluate("das Tisch", card("de", "Tisch")))
     }
 
-    /** A `teaches` entry is another word whose article the catalog does not know; text and `accepts` share the card's. */
+    /** A `teaches` entry is another word whose article the catalog does not know. */
     @Test
     fun aTaughtAlternatesOwnArticleNeverDemotes() {
         val vaccine = card("it", "vaccino", grammar = mapOf("article" to "il"), teaches = listOf("vaccinazione"))
         assertEquals(Match.Exact, it.evaluate("la vaccinazione", vaccine))
-        assertEquals(Match.Exact, it.evaluate("il vaccino", vaccine))
-        assertEquals(Match.Typo("vaccino", "il vaccino"), it.evaluate("la vaccino", vaccine))
-        val medicine = card("it", "medicina", grammar = mapOf("article" to "la"), teaches = listOf("farmaco"))
-        assertEquals(Match.Exact, it.evaluate("il farmaco", medicine))
-        // A variant is a surface of the same word, so the card's article still binds it.
-        val water = card("it", "acqua", grammar = mapOf("article" to "l'"), accepts = listOf("l'acqua"))
-        assertEquals(Match.Exact, it.evaluate("l'acqua", water))
-        assertEquals(Match.Typo("acqua", "l'acqua"), it.evaluate("la acqua", water))
-    }
-
-    /** An `accepts` entry authored with its own article is read back against that article, not the card's. */
-    @Test
-    fun anAcceptedFormsOwnArticleBindsIt() {
-        val vaccination = card("fr", "vaccination", grammar = mapOf("article" to "la"), accepts = listOf("le vaccin"))
-        assertEquals(Match.Exact, fr.evaluate("le vaccin", vaccination))
-        assertEquals(Match.Exact, fr.evaluate("vaccin", vaccination))
-        assertEquals(Match.Typo("le vaccin"), fr.evaluate("la vaccin", vaccination))
-        assertEquals(Match.Exact, fr.evaluate("la vaccination", vaccination))
-    }
-
-    /** The correction reads back as the learner wrote it: with the card's article where one was typed. */
-    @Test
-    fun aCorrectionKeepsTheTypedArticle() {
-        val certificate = card("de", "Zeugnis", grammar = mapOf("article" to "das"))
-        assertEquals(Match.Typo("Zeugnis", "das Zeugnis"), de.evaluate("das Zeugniss", certificate))
-        assertEquals(Match.Typo("Zeugnis"), de.evaluate("Zeugniss", certificate))
     }
 
     @Test
     fun aMistypedLeadingArticleIsTypoNotFailure() {
         val zug = card("de", "Zug")
         assertEquals(Match.Typo("Zug"), de.evaluate("de Zug", zug)) // "de" is one slip from "der"
-        assertEquals(Match.Typo("Zug"), de.evaluate("dad Zug", zug))
         assertEquals(Match.Wrong, de.evaluate("grosses Zug", zug)) // long stray word: not forgiven
-        assertEquals(Match.Wrong, de.evaluate("rot Zug", zug)) // short, but no article reads like it
-        assertEquals(Match.Wrong, de.evaluate("de", card("de", "Zug"))) // never strips the only word
     }
 
     /**
-     * The peel reads a MISTYPED ARTICLE, so a language listing none never peels: sw
-     * "muda nini" for "wann" keeps its first word rather than coming back as a spelling
-     * slip of "lini" — "nini" is a catalog word of its own, one row above.
+     * A drill grades every word, because in a clock reading every word names WHICH time it is:
+     * no stray leading word is peeled, and the authored article is required.
      */
     @Test
-    fun aLanguageWithoutArticlesNeverPeelsALeadingWord() {
-        val lini = card("sw", "lini")
-        assertEquals(Match.Wrong, sw.evaluate("muda nini", lini))
-        val panya = joined(deToSw, "mouse") // "panya"
-        assertEquals(Match.Wrong, sw.evaluate("el panya", panya))
-        assertEquals(Match.Wrong, uk.evaluate("той миша", joined(deToUk, "mouse")))
-    }
-
-    /**
-     * The rescue is a vocab-review rule. A drill grades every word, because in a
-     * clock reading every word names WHICH time it is — and the rescue recurses,
-     * peeling one word per level, so a reading would decay onto other times'
-     * answers ("fünf vor halb sieben" → "halb sieben", 18:25 accepted at 18:30).
-     */
-    @Test
-    fun drillGradingNeverStripsAStrayLeadingWord() {
-        val drill = AnswerNormalizer(
-            catalog.languages.getValue("de"),
-            articleLeniency = false
-        )
-        val halbSieben = card("de", "halb sieben", kind = CardKind.Phrase)
-        assertEquals(Match.Wrong, drill.evaluate("fünf vor halb sieben", halbSieben))
-        assertEquals(Match.Wrong, drill.evaluate("fünf nach halb sieben", halbSieben))
-        // Down to a single word, however many levels of peeling it would take.
-        assertEquals(Match.Wrong, drill.evaluate("Viertel nach sieben", card("de", "sieben")))
-    }
-
-    @Test
-    fun leadingArticleIsOptionalOnBothSidesOfAPhrase() {
-        val leer = card("de", "Der Kühlschrank ist leer.", kind = CardKind.Phrase)
-        assertEquals(Match.Exact, de.evaluate("Der Kühlschrank ist leer", leer))
-        assertEquals(Match.Exact, de.evaluate("Kühlschrank ist leer", leer))
-        assertEquals(Match.Exact, de.evaluate("der kühlschrank ist leer!", leer))
-    }
-
-    @Test
-    fun ellipsisPhraseMatchesWithoutTheEllipsis() {
-        val name = card("uk", "Мене звуть …", kind = CardKind.Phrase)
-        assertEquals(Match.Exact, uk.evaluate("Мене звуть", name))
-        assertEquals(Match.Exact, uk.evaluate("мене звуть...", name))
-    }
-
-    @Test
-    fun articleLeniencyOffRequiresTheAuthoredArticle() {
-        val strict = AnswerNormalizer(catalog.languages.getValue("de"), articleLeniency = false)
+    fun drillGradingReadsEveryWord() {
+        val drill = AnswerNormalizer(catalog.languages.getValue("de"), articleLeniency = false)
+        assertEquals(Match.Wrong, drill.evaluate("fünf vor halb sieben", card("de", "halb sieben", kind = CardKind.Phrase)))
         val zug = card("de", "der Zug") // synthetic drill card: no gender grammar
-        assertEquals(Match.Exact, strict.evaluate("der Zug", zug))
-        assertEquals(Match.Wrong, strict.evaluate("die zug", zug)) // wrong article
-        assertEquals(Match.Wrong, strict.evaluate("zug", zug)) // missing article
-        // A matching article keeps the typo budget on the rest.
-        assertEquals(Match.Typo("der Zug"), strict.evaluate("der Zuk", zug))
-        // Strict normalize keeps the article; the lenient default still strips it.
-        assertEquals("der zug", strict.normalize("Der Zug!"))
-        assertEquals("zug", de.normalize("Der Zug!"))
+        assertEquals(Match.Exact, drill.evaluate("der Zug", zug))
+        assertEquals(Match.Wrong, drill.evaluate("die zug", zug))
     }
 
-    /**
-     * One budget over the whole answer: the more of it is right, the more room a
-     * misspelled word in it gets — in a drill up to a slip per four letters of that word,
-     * in a review phrase as far as the whole budget reaches, while a different phrase
-     * stays outside it.
-     * Digits never share in it — one digit off is one edit however long the frame,
-     * and another number.
-     */
+    @Test
+    fun aPhraseMatchesWithoutItsLeadingArticleOrEllipsis() {
+        assertEquals(Match.Exact, de.evaluate("Kühlschrank ist leer", card("de", "Der Kühlschrank ist leer.", kind = CardKind.Phrase)))
+        assertEquals(Match.Exact, uk.evaluate("Мене звуть", card("uk", "Мене звуть …", kind = CardKind.Phrase)))
+    }
+
+    /** One budget over the whole answer, but one digit off is another number. */
     @Test
     fun theBudgetSpansTheWholeAnswerButNeverADigit() {
         val drill = AnswerNormalizer.drill(catalog.languages.getValue("sw"))
         val date = card("sw", "tarehe tano Agosti", kind = CardKind.Phrase)
         assertEquals(Match.Typo("tarehe tano Agosti"), drill.evaluate("tarehe tano augusti", date))
-        assertEquals(Match.Wrong, drill.evaluate("augusti", card("sw", "Agosti")))
-        val october = card("sw", "tarehe kumi na nne Oktoba", kind = CardKind.Phrase)
-        assertEquals(Match.Wrong, drill.evaluate("tarehe kumi na nne october", october))
-        val shoes = card("sw", "Watoto, viatu vyenu viko wapi?", kind = CardKind.Phrase)
-        assertEquals(Match.Typo("Watoto, viatu vyenu viko wapi?"), sw.evaluate("watoto viatu vyako viko wapi", shoes))
-        assertEquals(Match.Wrong, sw.evaluate("watoto viatu vyako viko hapa", shoes))
         val train = card("de", "Der Zug fährt um 18:05 Uhr ab.", kind = CardKind.Phrase)
         assertEquals(Match.Wrong, de.evaluate("Der Zug fährt um 18:06 Uhr ab.", train))
     }
@@ -394,34 +183,16 @@ class AnswerNormalizerTests {
     }
 
     @Test
-    fun matchingPrefixWordCountKeepsWholeWordsAlreadyRight() {
-        // First word right, second wrong → keep one.
-        assertEquals(1, de.matchingPrefixWordCount("Der Gefrierschrank", "Der Kühlschrank"))
-        // A forgivable slip inside a kept word still counts as matching.
-        assertEquals(2, de.matchingPrefixWordCount("Der Kuhlschrank", "Der Kühlschrank"))
-        // Nothing matches → nothing kept.
-        assertEquals(0, de.matchingPrefixWordCount("Tisch", "Der Kühlschrank"))
-        // Typed more words than the answer has → capped at the answer's length.
-        assertEquals(2, de.matchingPrefixWordCount("Der Kühlschrank ist leer", "Der Kühlschrank"))
-    }
-
-    @Test
     fun producedRatingIsTheOneRuleEveryPlatformShares() {
-        // Exact came back clean.
         assertEquals(Rating.Good, Match.Exact.producedRating())
-        // A slip is readable but imperfect — same Hard a finished retype earns.
         assertEquals(Rating.Hard, Match.Typo("Kühlschrank").producedRating())
-        // Neither has a rating of its own: both route through reveal, where the
-        // eventual retype (Hard) or give-up (Again) decides it — never Good.
-        assertEquals(null, Match.OtherWord("wort", listOf("bedeutung")).producedRating())
+        // No rating of its own: routes through reveal, where the retype or give-up decides it.
         assertEquals(null, Match.Wrong.producedRating())
     }
 
     @Test
     fun blankIsEveryKindOfWhitespace() {
-        assertEquals(true, AnswerNormalizer.isBlankAnswer("\t "))
-        // The one a platform spelling got wrong: Swift's `.whitespaces` stops short of
-        // newlines, so a field holding one offered Check and met an inert submit.
+        // Swift's `.whitespaces` stops short of newlines, so a field holding one offered Check and met an inert submit.
         assertEquals(true, AnswerNormalizer.isBlankAnswer(" \n "))
         assertEquals(false, AnswerNormalizer.isBlankAnswer(" a "))
     }

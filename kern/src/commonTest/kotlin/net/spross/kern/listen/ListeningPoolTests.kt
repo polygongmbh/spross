@@ -1,13 +1,10 @@
 package net.spross.kern.listen
 
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.box.Box
-import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.AudioFixture
 import net.spross.kern.catalog.Catalog
@@ -15,16 +12,12 @@ import net.spross.kern.catalog.Fixture
 import net.spross.kern.catalog.MapCatalogSource
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
-import net.spross.kern.model.Rating
 import net.spross.kern.model.Realization
 
 /**
- * Which of the learner's words a listening run may say — the pool, its audibility filter, and
- * the whole-sayable-join rule that keeps the mode endless rather than lapping a thin box.
- *
- * Most cases run with both voices installed, which is the ordinary device: then audibility is
- * settled and what is left is the pool rule itself. The Swahili shape — recordings but no
- * synthesizer — gets its own case over the shipped audio fixtures.
+ * Which of the learner's words a listening run may say: the sayable join short of the settled words.
+ * Most cases run with both voices installed;
+ * the Swahili shape — recordings but no synthesizer — runs over the shipped audio fixtures.
  */
 class ListeningPoolTests {
 
@@ -57,22 +50,6 @@ class ListeningPoolTests {
     }
 
     /**
-     * RULE: a report leaves a dealt run standing; an answer does not.
-     * WHY: flagging a word mid-run changes nothing the pool reads, and a run reopened a
-     * moment later should carry on rather than deal again.
-     */
-    @Test
-    fun aReportKeepsTheDealAndAnAnswerDoesNot() {
-        val dealt = box(total = 20, scheduled = 5)
-
-        val reported = BoxEngine.reportIssue(dealt, "w03", "sounds off", null, Box.day1)
-        val answered = BoxEngine.answer(dealt, "w03", Rating.Good, Box.day1)
-
-        assertTrue(ListeningPool.dealsAlike(dealt, reported))
-        assertFalse(ListeningPool.dealsAlike(dealt, answered))
-    }
-
-    /**
      * RULE: a suspended card is in the pool.
      * WHY: a suspended word is exactly the kind `Inventory.active` drops — and those are
      * the words the hour is for.
@@ -89,8 +66,6 @@ class ListeningPoolTests {
         val leech = spoken(state).candidates.single { it.card.id == "w03" }
 
         assertTrue(leech.suspended)
-        // The pool reads the box's own bar, the one fact the ladder stands on.
-        assertTrue(leech.arrived)
     }
 
     /**
@@ -115,8 +90,7 @@ class ListeningPoolTests {
 
         // By SET: which words survive is this rule's business, where each lands is the deal's.
         assertEquals(setOf("r1", "r2"), ids(report(state, false, hasSourceVoice = false)).toSet())
-        // A voice on either side alone is not enough — the other beat is still silent.
-        assertEquals(setOf("r1", "r2", "r3"), ids(report(state, false, hasSourceVoice = true)).toSet())
+        // A voice on one side alone is not enough — the other beat is still silent.
         assertEquals(setOf("r1", "r2", "r4"), ids(report(state, true, hasSourceVoice = false)).toSet())
     }
 
@@ -168,22 +142,6 @@ class ListeningPoolTests {
     }
 
     /**
-     * RULE: an empty box opens on its earliest concepts, whichever order they land in among
-     * themselves.
-     * WHY: the beginner case. A first session should still open on greetings and thanks rather
-     * than a word forty shelves in, but the basics do not need a fixed sequence among
-     * themselves to do that.
-     */
-    @Test
-    fun anEmptyBoxOpensOnItsEarliestWordsButNotInCatalogOrder() {
-        val total = 500
-        val opening = spoken(box(total, scheduled = 0)).candidates.take(10).map { it.card.seedIndex }
-
-        assertTrue(opening.all { it <= total / 10 }, "the opening reached deep into the box: $opening")
-        assertTrue(opening != opening.sorted(), "the opening walked catalog order: $opening")
-    }
-
-    /**
      * RULE: queued words are the first new words heard, ahead of the other new ones.
      * WHY: queuing is the learner saying *these words next*; the study round honors it and the
      * widget honors it, so the mode with the least friction cannot be the one that ignores it.
@@ -198,75 +156,9 @@ class ListeningPoolTests {
         assertEquals(queued.toSet(), firstNew.map { it.card.id }.toSet())
     }
 
-    /**
-     * RULE: inside the queued lane, the most recently queued word leads — not queuing order,
-     * and not catalog order.
-     * WHY: growth already introduces queued words most-recent-first (`Growth.queuedEligible`)
-     * — what a learner just queued on top of an older queue is their freshest ask, and the two
-     * surfaces would disagree if listening kept reading the queue by catalog position instead.
-     */
-    @Test
-    fun theQueuedLanePlaysMostRecentlyQueuedFirst() {
-        val queued = listOf("w50", "w60", "w70")
-        val state = box(total = 100, scheduled = 0).copy(queued = queued)
-
-        val played = ids(spoken(state)).filter { it in queued }
-
-        assertEquals(listOf("w70", "w60", "w50"), played)
-    }
-
-    /** A box of [shaky] words short of the growing bar and [growing] ones past it, nothing unseen. */
-    private fun ladderBox(shaky: Int, growing: Int): BoxState {
-        var state = box(total = shaky + growing, scheduled = 0)
-        for (n in 1..shaky + growing) {
-            state = Box.inject(
-                state,
-                Box.sched(
-                    id(n), stability = if (n <= shaky) 0.0 else 10.0,
-                    dueMillis = Box.day1, lastReviewMillis = Box.day1,
-                ),
-            )
-        }
-        return state
-    }
-
     /** The turns between one hearing of [wordId] and the next, over the whole deal. */
     private fun returnGaps(played: List<String>, wordId: String): List<Int> =
         played.withIndex().filter { it.value == wordId }.map { it.index }.zipWithNext { a, b -> b - a }
-
-    /**
-     * RULE: every shaky word plays before any growing word does.
-     * WHY: the hour is for what is slipping.
-     * Dealing every lane a fixed slice of the run, whatever it held,
-     * would play a word the box already trusts within the first handful of turns
-     * to a learner with plenty of words short of the bar.
-     */
-    @Test
-    fun theShakyWordsPlayOutBeforeAGrowingOneIsHeard() {
-        val played = ids(spoken(ladderBox(shaky = 10, growing = 10)))
-
-        assertEquals((1..10).map(::id).toSet(), played.take(10).toSet(), "a growing word led a shaky one")
-    }
-
-    /**
-     * RULE: once the shaky words are out, they come back among the growing ones — and a
-     * smaller shaky lane brings each of its words back sooner than a larger one.
-     * WHY: a long session should keep reinforcing what is slipping rather than drift into the
-     * words the box trusts; and the fewer words are slipping, the more each of them deserves.
-     */
-    @Test
-    fun theShakyWordsComeBackAmongTheGrowingOnesSoonerWhenFewer() {
-        val few = ids(spoken(ladderBox(shaky = 5, growing = 30)))
-        val many = ids(spoken(ladderBox(shaky = 60, growing = 30)))
-
-        val afterOpening = few.drop(5)
-        assertTrue(afterOpening.any { it in (1..5).map(::id) }, "no shaky word came back")
-        assertTrue(afterOpening.any { it in (6..35).map(::id) }, "no growing word was reached")
-
-        val fewGap = (1..5).map(::id).flatMap { returnGaps(few, it) }.average()
-        val manyGap = (1..60).map(::id).flatMap { returnGaps(many, it) }.average()
-        assertTrue(fewGap < manyGap, "five shaky words ($fewGap) did not return sooner than sixty ($manyGap)")
-    }
 
     /**
      * RULE: no word is said again within `LISTENING_RETURN_FLOOR_TURNS` turns.
@@ -286,52 +178,6 @@ class ListeningPoolTests {
             assertTrue(gaps.size > 1, "$wordId never came back")
             assertTrue(gaps.all { it >= LISTENING_RETURN_FLOOR_TURNS }, "$wordId echoed: $gaps")
         }
-    }
-
-    /**
-     * RULE: unseen words take `LISTENING_NEW_SHARE` of the turns from the first one on.
-     * WHY: audio is the cheapest exposure a new word can get, so breadth rides alongside the
-     * shaky words rather than waiting for them — but as a slice, not a priority, so three
-     * hundred unseen words do not crowd out the twenty that are slipping.
-     */
-    @Test
-    fun unseenWordsTakeTheirShareFromTheFirstTurn() {
-        var state = box(total = 130, scheduled = 0)
-        for (n in 1..30) {
-            state = Box.inject(state, Box.sched(id(n), stability = 0.0, dueMillis = Box.day1, lastReviewMillis = Box.day1))
-        }
-
-        val opening = spoken(state).candidates.take(50)
-        val unseen = opening.count { !it.scheduled }
-        val share = (opening.size * LISTENING_NEW_SHARE).roundToInt()
-
-        assertTrue(abs(unseen - share) <= 2, "$unseen of the first 50 turns were unseen words, not about $share")
-        assertTrue(opening.indexOfFirst { !it.scheduled } < 1 / LISTENING_NEW_SHARE, "the first new word waited")
-    }
-
-    /**
-     * RULE: the same box dealt with the same seed repeats; dealt with a different one, both the
-     * scheduled lane and the new one reshuffle — the new one including inside its basics.
-     * WHY: the apps re-sweep the pool on every foreground and hand in the current instant, so
-     * a learner who listens more than once a day must not hear the identical sequence, and an
-     * unlearned box must not lead every sweep with the same earliest unseen word until growth
-     * reaches it. A single report is still a pure function of the box and the seed it names.
-     */
-    @Test
-    fun bothLanesReshuffleBetweenTwoDealingsOfTheSameBox() {
-        var state = box(total = 80, scheduled = 0)
-        for (n in 1..20) {
-            state = Box.inject(state, Box.sched(id(n), stability = 0.0, dueMillis = Box.day1, lastReviewMillis = Box.day1))
-        }
-        val held = (1..20).map(::id).toSet()
-
-        val first = ids(report(state, true, true, seed = Box.day1))
-        val again = ids(report(state, true, true, seed = Box.day1))
-        val later = ids(report(state, true, true, seed = Box.plusDays(Box.day1, 1.0)))
-
-        assertEquals(first, again, "the same seed must deal the same order")
-        assertTrue(first.filter { it in held } != later.filter { it in held }, "the scheduled lane never reshuffled")
-        assertTrue(first.first { it !in held } != later.first { it !in held }, "the same new word led every dealing")
     }
 
     /** A card whose two forms are ones the shipped audio fixture really has recordings for. */

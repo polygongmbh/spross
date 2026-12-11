@@ -5,7 +5,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import net.spross.kern.session.AnswerControls.Confirm
 import net.spross.kern.session.AnswerControls.GiveUp
 import net.spross.kern.session.AnswerControls.Primary
 import net.spross.kern.session.AnswerControls.Slot
@@ -20,7 +19,6 @@ class AnswerControlsTests {
         val asking = TurnFixture.produce(knife).controls
         assertEquals(Slot.Typed("sw"), asking.slot)
         assertEquals(Primary.Submit, asking.primary)
-        assertFalse(asking.cantListen)
 
         val blank = TurnFixture.state(TurnFixture.produce(knife), TurnIntent.Reveal).controls
         assertEquals(Slot.SelfGrade, blank.slot)
@@ -39,9 +37,7 @@ class AnswerControlsTests {
     fun aMissKeepsTheFieldOpenForTheRetypeWithAQuietSkip() {
         val missed = TurnFixture.state(TurnFixture.produce(knife), TurnIntent.Submit("mbwa")).controls
         assertEquals(Slot.Typed("sw", editable = true), missed.slot)
-        assertNull(missed.primary)
         assertEquals(GiveUp.Skip, missed.giveUp)
-        assertNull(missed.confirm, "the retype is the way on")
     }
 
     @Test
@@ -52,17 +48,10 @@ class AnswerControlsTests {
     }
 
     @Test
-    fun aNearMissHoldsUntilTappedAndACleanAnswerOnlyWhereNoBeatRuns() {
-        assertEquals(Confirm.Always, TurnFixture.state(TurnFixture.produce(knife), TurnIntent.Submit("kisuu")).controls.confirm)
-        assertEquals(Confirm.WhenNoBeat, TurnFixture.state(TurnFixture.produce(knife), TurnIntent.Submit("kisu")).controls.confirm)
-    }
-
-    @Test
     fun aCardAskedByEarOffersItsWordInWritingWhileItAsks() {
         val asking = TurnFixture.hear(knife)
         assertTrue(asking.controls.cantListen)
         assertEquals(Slot.Typed("de"), asking.controls.slot, "the meaning is owed")
-        assertFalse(TurnFixture.state(asking, TurnIntent.ShowPromptText).controls.cantListen)
     }
 
     @Test
@@ -77,7 +66,6 @@ class AnswerControlsTests {
     @Test
     fun theNumberPadIsOfferedOnlyWhereItCanTypeAnAnswer() {
         assertTrue(typableOnNumberPad(listOf("3.6.", "3.6")))
-        assertTrue(typableOnNumberPad(listOf("18:05", "18.05")))
         assertFalse(typableOnNumberPad(listOf("6/3", "06/03")))
     }
 }

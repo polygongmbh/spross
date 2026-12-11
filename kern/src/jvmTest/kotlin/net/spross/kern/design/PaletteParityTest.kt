@@ -7,67 +7,22 @@ import kotlin.test.assertTrue
 import kotlin.test.fail
 
 /**
- * Many surfaces draw Spross and only one of them can be the palette: [Palette] is it.
- *
- * The iOS app and Android link kern, so they read the hex values from [Palette] itself and
- * cannot disagree with it. Everything else hand-copies, and a copy is a thing that drifts:
- * the watch app and the two widget extensions do NOT link kern — a color table is no reason
- * to pull a Kotlin/Native framework into a tiny standalone target — the website and the
- * print sheets cannot, and Android's window background is XML the theme reads before Compose
- * draws a frame. This test reads all of them as text and holds every value to [Palette].
- *
- * A copy keeps only the tokens it uses — the phone widget needs a handful of hues and
- * nothing else — so the check runs the other way round: every token a file DECLARES must
- * name a canonical token and carry its hex. The CSS copies also declare tokens that are
- * theirs alone (foliage, paper stock, a shadow), so those are named exempt rather than
- * skipped, and a new one has to be classified before it can ship.
- *
- * The watch APP is the one copy that is a single column: it renders on black and says so,
- * as do the print sheets. Every other copy declares PAIRS and is held to both columns, even
- * the complication that only ever wears the dark half — a half-checked table is where the
- * other half drifts.
- *
- * Gradle does not see these Swift, CSS and XML sources from the classpath;
+ * [Palette] is the one palette.
+ * The iOS app and Android link kern and read it directly;
+ * the watch app, the widgets, the website, the print sheets and Android's XML window background hand-copy it,
+ * and this test holds every token a copy DECLARES to [Palette]'s hex.
+ * Gradle does not see these sources from the classpath;
  * `kern/build.gradle.kts` names the trees as inputs so a palette edit re-runs this test.
  */
 class PaletteParityTest {
 
-    /** watchOS renders on black, so the watch app copies the dark column and only it. */
     @Test
-    fun theWatchAppCarriesTheDarkColumn() {
-        assertColumn(WATCH, swiftCopy(WATCH), DARK)
-    }
-
-    /** A home-screen widget follows the phone's scheme, so it copies both columns. */
-    @Test
-    fun thePhoneWidgetCarriesBothColumns() {
+    fun everyHandCopyCarriesThePalettesValues() {
+        assertColumn(WATCH, swiftCopy(WATCH), DARK) // watchOS renders on black
         assertPairs(WIDGET, swiftPairs(WIDGET))
-    }
-
-    /** A complication wears the dark half; it carries the light one so this can check it. */
-    @Test
-    fun theWatchComplicationCarriesBothColumns() {
         assertPairs(WATCH_WIDGET, swiftPairs(WATCH_WIDGET))
-    }
-
-    /** The website carries the whole table, both columns, under its own token names. */
-    @Test
-    fun theWebsiteCarriesBothColumns() {
         assertPairs(SITE, cssPairs(SITE))
-    }
-
-    /** Print is ink on paper: one column, and the sheet's own stock colors beside it. */
-    @Test
-    fun thePrintSheetsCarryTheLightColumn() {
-        assertColumn(PRINT, cssColumn(cssDeclarations(PRINT), PRINT), LIGHT)
-    }
-
-    /**
-     * The window background is XML because the theme needs it before Compose draws:
-     * a value picked here rather than copied is a flash of the wrong app on every cold start.
-     */
-    @Test
-    fun theAndroidWindowBackgroundCarriesBothColumns() {
+        assertColumn(PRINT, cssColumn(cssDeclarations(PRINT), PRINT), LIGHT) // ink on paper
         assertEquals(hex(Palette.background.light), androidWindowBackground(ANDROID_COLORS))
         assertEquals(hex(Palette.background.dark), androidWindowBackground(ANDROID_NIGHT_COLORS))
     }

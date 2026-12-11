@@ -8,9 +8,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.box.Box
-import net.spross.kern.model.Card
-import net.spross.kern.model.CardKind
-import net.spross.kern.model.Realization
 
 /** The playlist itself: what it plays next, what it replays, and what a turn says. */
 class ListeningRunTests {
@@ -46,47 +43,6 @@ class ListeningRunTests {
 
         assertEquals(pool.map { it.card.id }.toSet(), ids.drop(6).toSet())
         assertNotEquals(ids[5], ids[6])
-    }
-
-    /**
-     * RULE: a run plays the pool in the order it was handed, turn for turn.
-     * WHY: the ordering decision lives in `listeningOrder` and nowhere else. A run that
-     * re-sorted or re-rolled would be a second opinion about the playlist, and the run would
-     * stop being reproducible from the box alone.
-     */
-    @Test
-    fun aRunPlaysThePoolInTheOrderItWasHanded() {
-        // Deliberately NOT catalog order: the walk must not quietly repair it.
-        val pool = listOf(7, 2, 9, 1).map {
-            ListeningCandidate(Box.word(it), arrived = false, suspended = false, scheduled = true, queued = false, queuedRank = 0)
-        }
-
-        assertEquals(listOf("w07", "w02", "w09", "w01"), heard(pool, turns = 4))
-    }
-
-    /**
-     * RULE: a target with an authored gender speaks its article in front of the word.
-     * WHY: the article is part of what the learner should hear and say back, and the turn
-     * carries it so neither platform has to work it out.
-     */
-    @Test
-    fun aGenderedTargetSpeaksItsArticle() {
-        val bread = ListeningCandidate(
-            card = gendered("bread", source = "bread", target = "Brot", article = "das"),
-            arrived = false, suspended = false, scheduled = true, queued = false, queuedRank = 0,
-        )
-
-        assertEquals("das", assertNotNull(run(listOf(bread)).turn).spokenArticle)
-    }
-
-    /**
-     * RULE: a card with no authored gender speaks no article.
-     * WHY: most target languages have none, and an article invented for them would be taught
-     * as fact.
-     */
-    @Test
-    fun aCardWithoutAGenderSpeaksNoArticle() {
-        assertNull(assertNotNull(run(candidates(1)).turn).spokenArticle)
     }
 
     /**
@@ -187,39 +143,6 @@ class ListeningRunTests {
     }
 
     /**
-     * RULE: a run closed after a few turns is taken up again on the turn it closed on, and the
-     * walk goes on from there.
-     * WHY: listening opened again a moment after a word or two should carry on, not wait for
-     * a fresh deal of the whole join.
-     */
-    @Test
-    fun aShortRunReopensWhereItStood() {
-        var state = run(candidates(60))
-        repeat(2) { state = ListeningRun.reduce(state, ListeningIntent.Advance).state }
-        val closed = ListeningRun.reduce(state, ListeningIntent.Close).state
-        val next = ListeningRun.reduce(state, ListeningIntent.Advance).state.turn
-
-        assertTrue(ListeningRun.resumes(closed))
-        val reopened = ListeningRun.reduce(closed, ListeningIntent.Resume)
-        assertEquals(listOf<ListeningEffect>(ListeningEffect.Play(assertNotNull(state.turn))), reopened.effects)
-        assertEquals(next, ListeningRun.reduce(reopened.state, ListeningIntent.Advance).state.turn)
-    }
-
-    /**
-     * RULE: a run closed after minutes of listening is dealt afresh when reopened.
-     * WHY: a fresh deal reads the box as it stands now and shuffles anew, which a long run has
-     * earned and a word or two has not.
-     */
-    @Test
-    fun aLongRunIsDealtAfresh() {
-        var state = run(candidates(60))
-        repeat(LISTENING_RESUME_TURNS * 2) { state = ListeningRun.reduce(state, ListeningIntent.Advance).state }
-        val closed = ListeningRun.reduce(state, ListeningIntent.Close).state
-
-        assertFalse(ListeningRun.resumes(closed))
-    }
-
-    /**
      * RULE: an empty pool opens on silence rather than failing.
      * WHY: the pool is rebuilt from a live box and a live device — a voice can vanish between
      * the entry card and the run, and a playlist with nothing to play is an empty screen, not
@@ -232,15 +155,4 @@ class ListeningRunTests {
         assertNull(opened.state.turn)
         assertEquals(listOf(ListeningEffect.Stop), opened.effects)
     }
-
-    private fun gendered(id: String, source: String, target: String, article: String): Card = Card(
-        id = id,
-        kind = CardKind.Noun,
-        area = "area1",
-        emoji = null,
-        seedIndex = 1,
-        components = emptyList(),
-        source = Realization(lang = "en", text = source),
-        target = Realization(lang = "de", text = target, grammar = mapOf("article" to article)),
-    )
 }

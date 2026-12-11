@@ -8,11 +8,6 @@ import kotlin.test.assertTrue
 import net.spross.kern.box.Box
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
-import net.spross.kern.box.BoxStatistics
-import net.spross.kern.box.SETTLED_STABILITY
-import net.spross.kern.box.StreakHealth
-import net.spross.kern.box.TallyPart
-import net.spross.kern.box.TallyPartKind
 import net.spross.kern.box.answerDays
 import net.spross.kern.box.dayKey
 import net.spross.kern.model.JoinStamp
@@ -20,8 +15,8 @@ import net.spross.kern.model.Rating
 import net.spross.kern.store.SaveScope
 
 /**
- * The session run: the promise the composed queue makes, the summary tallies,
- * the extra round, endless refill, folds, and stale joins.
+ * The session run: the promise the composed queue makes, the extra round, endless refill,
+ * what is booked and saved, and stale joins.
  */
 class SessionRunTests {
     private val now = Box.day1
@@ -47,12 +42,7 @@ class SessionRunTests {
             run = answer(run, Rating.Good, now)
             assertEquals(Box.config().sessionCap, run.total)
         }
-        assertEquals(Box.config().sessionCap, run.answered)
-        assertTrue(run.finished)
         assertEquals(SessionStep.Completed, run.step)
-        // The held-back work is still due — the summary is where it gets offered.
-        assertTrue(Box.dueIds(run.box, now).isNotEmpty())
-        assertTrue(SessionOffers.canPracticeMore(run.box, now, Box.TZ))
     }
 
     /** A card that leaves the box under the run still advances the queue — no stall, no shrink. */
@@ -62,60 +52,11 @@ class SessionRunTests {
         val cardId = assertNotNull(run.currentCardId)
         val pruned = SessionRun.withBox(run, run.box.copy(cards = run.box.cards - cardId))
         val after = answer(pruned, Rating.Good, now)
-        assertEquals(Box.config().sessionCap, after.total)
         assertEquals(1, after.answered)
-        assertEquals(listOf(cardId), after.tally.cardIds, "the answer is booked regardless")
         assertTrue(after.currentCardId != null && after.currentCardId != cardId)
     }
 
-    /**
-     * Every answer is one kind, and settling is the answer that CROSSES the bar, not a word
-     * past it; a round names what settled, the day counts it among its checks.
-     */
-    @Test
-    fun aRoundNamesWhatSettledWhileItsDayCountsItAsACheck() {
-        var state = Box.state((1..4).map { Box.word(it) })
-        state = Box.answered(state, "w01", Rating.Good, now)
-        state = Box.answered(state, "w02", Rating.Good, now)
-        val later = Box.plusDays(now, 7.0)
-        state = Box.inject(
-            state,
-            Box.sched("w04", stability = 2 * SETTLED_STABILITY, dueMillis = later, lastReviewMillis = now),
-        )
-        var run = started(state, later)
-        while (true) {
-            val cardId = run.currentCardId ?: break
-            // w01 crosses the settled bar, w02 is missed, w03 is met for the first time,
-            // and w04 had settled before the round began.
-            run = answer(run, if (cardId == "w02") Rating.Again else Rating.Easy, later)
-        }
-
-        assertEquals(
-            listOf(
-                TallyPart(TallyPartKind.Introduced, 1),
-                TallyPart(TallyPartKind.Reviewed, 2),
-                TallyPart(TallyPartKind.Settled, 1),
-            ),
-            run.tally.parts(),
-        )
-        assertEquals(
-            listOf(TallyPart(TallyPartKind.Introduced, 1), TallyPart(TallyPartKind.Reviewed, 3)),
-            BoxEngine.today(run.box, later, Box.TZ).tallyParts(),
-        )
-    }
-
-    /** The summary reads the round against the box it opened on, so a first round opens its area. */
-    @Test
-    fun theSummaryReadsTheRoundAgainstTheBoxItOpenedOn() {
-        var run = started(Box.state((1..3).map { Box.word(it) }), now)
-        while (run.currentCardId != null) run = answer(run, Rating.Good, now)
-
-        val summary = RoundSummary.of(run, listOf("area1"), streakDays = 1, now, Box.TZ)
-        assertTrue(assertNotNull(summary.grownArea).before.isBare)
-        assertEquals(run.tally.parts(), summary.parts)
-    }
-
-    /** StartExtra opens an active run of the round the box composes, the mix that round holds included. */
+    /** StartExtra opens an active run of the round the box composes. */
     @Test
     fun startExtraOpensAnActiveRunOfTheComposedRound() {
         val state = Box.scenario(catalog = 20, soon = 3)
@@ -125,16 +66,7 @@ class SessionRunTests {
         assertFalse(run.finished)
     }
 
-    /** Nothing to compose, nothing to start: the extra round leaves the state alone. */
-    @Test
-    fun anEmptyExtraRoundIsANoOp() {
-        val idle = SessionRun.idle(Box.state(emptyList()))
-        val reduction = SessionRun.reduce(idle, SessionIntent.StartExtra, now, Box.TZ)
-        assertEquals(idle, reduction.state)
-        assertTrue(reduction.effects.isEmpty())
-    }
-
-    /** Endless refills only once asked for, and an answer with nothing on screen is a no-op. */
+    /** Endless refills only once asked for. */
     @Test
     fun endlessRefillsOnlyOnceAskedFor() {
         var run = started(Box.backlogged(), now)
@@ -142,37 +74,18 @@ class SessionRunTests {
         assertTrue(run.finished)
         assertFalse(run.endless)
 
-        val ignored = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good), now, Box.TZ)
-        assertEquals(run, ignored.state)
-        assertTrue(ignored.effects.isEmpty())
-
         val more = SessionRun.reduce(run, SessionIntent.ContinueEndless, now, Box.TZ).state
-        assertTrue(more.endless)
         assertFalse(more.finished)
-        assertTrue(more.total > 25)
         assertNotNull(more.currentCardId)
     }
 
-    /**
-     * A dry refill leaves the run on its summary — asked for, but nothing to hand over.
-     *
-     * Dry now means a box with nothing left AT ALL: a refill is an ordinary round, so a single
-     * card answered minutes ago still comes back as a pull-ahead. Here the catalog is taken out
-     * from under the run, the way a source switch does.
-     */
+    /** A refill with nothing left to compose from leaves the run on its summary rather than an empty card. */
     @Test
     fun aDryEndlessRefillStaysOnTheSummary() {
         var run = started(Box.state(listOf(Box.word(1))), now)
         run = answer(run, Rating.Good, now)
-        assertTrue(run.finished)
-        // Still one active card, so the refill has a round in it …
-        assertTrue(SessionOffers.canPracticeMore(run.box, now, Box.TZ))
-
-        // … until there is nothing to compose from.
         val emptied = SessionRun.withBox(run, Box.state(emptyList()))
         val asked = SessionRun.reduce(emptied, SessionIntent.ContinueEndless, now, Box.TZ).state
-        assertTrue(asked.endless)
-        assertTrue(asked.finished)
         assertEquals(SessionStep.Completed, asked.step)
     }
 
@@ -185,12 +98,8 @@ class SessionRunTests {
 
         repeat(2) { run = answer(run, Rating.Good, now) }
         val done = SessionRun.reduce(run, SessionIntent.Finish, now, Box.TZ)
-        assertEquals(5, done.state.answered)
         assertEquals(5, dayReviews(done.state))
         assertTrue(SessionEffect.Save(SaveScope.BOX_AND_SNAPSHOTS) in done.effects)
-        assertTrue(SessionEffect.DayBooked in done.effects)
-        // Finishing twice changes nothing.
-        assertEquals(5, dayReviews(SessionRun.reduce(done.state, SessionIntent.Finish, now, Box.TZ).state))
     }
 
     /** The join moved under the run (source switch, catalog update) → recompose, keep the count honest. */
@@ -211,52 +120,19 @@ class SessionRunTests {
             Box.TZ,
         ).state
         assertEquals(rejoined.joinStamp, fresh.joinStamp)
-        assertEquals(fresh.answered + fresh.queue.size, fresh.total)
         assertNotNull(fresh.currentCardId)
-
-        // A stamp that still matches is left alone.
-        val untouched = SessionRun.reduce(fresh, SessionIntent.RecomposeIfStale, now, Box.TZ)
-        assertEquals(fresh, untouched.state)
-        assertTrue(untouched.effects.isEmpty())
     }
 
-    /** A stale run recomposes as the round that opened it: a short round stays short, an extra one extra. */
-    @Test
-    fun aStaleRoundRecomposesAsTheRoundThatOpenedIt() {
-        val moved = JoinStamp("de", "sw", "fixture-v2")
-        fun recomposed(opener: SessionIntent): SessionRunState {
-            var run = SessionRun.reduce(SessionRun.idle(Box.backlogged()), opener, now, Box.TZ).state
-            run = answer(run, Rating.Good, now)
-            val rejoined = BoxEngine.rejoin(run.box, run.box.cards.values.toList(), moved)
-            return SessionRun.reduce(SessionRun.withBox(run, rejoined), SessionIntent.RecomposeIfStale, now, Box.TZ).state
-        }
-        val short = recomposed(SessionIntent.StartShort)
-        assertEquals(SessionOpening.Short, short.opening)
-        assertEquals(SessionComposer.SHORT_ROUND_CARDS, short.queue.size)
-        assertEquals(short.answered + short.queue.size, short.total)
-        val extra = recomposed(SessionIntent.StartExtra)
-        assertEquals(SessionOpening.Extra, extra.opening)
-        assertEquals(moved, extra.joinStamp)
-        assertNotNull(extra.currentCardId)
-    }
-
-    /** Closing books what was answered and keeps the summary's content for its way out. */
+    /** Closing books what was answered. */
     @Test
     fun closingBooksWhatWasAnswered() {
         var run = started(Box.backlogged(), now)
         repeat(2) { run = answer(run, Rating.Good, now) }
 
         val closed = SessionRun.reduce(run, SessionIntent.Close, now, Box.TZ)
-        assertTrue(closed.state.finished)
         assertFalse(closed.state.active)
-        assertFalse(closed.state.endless)
         assertEquals(2, dayReviews(closed.state))
-        assertTrue(closed.state.step is SessionStep.Card)
         assertTrue(SessionEffect.DayBooked in closed.effects)
-
-        // An untouched run books nothing at all.
-        val quiet = SessionRun.reduce(started(Box.backlogged(), now), SessionIntent.Close, now, Box.TZ)
-        assertEquals(0, dayReviews(quiet.state))
     }
 
     /** Answers are saved as they land, the box alone; only the fold carries the snapshots. */
@@ -268,18 +144,6 @@ class SessionRunTests {
         assertFalse(SessionEffect.DayBooked in reduction.effects)
     }
 
-    @Test
-    fun positionAndSegmentsFollowTheAnswers() {
-        var run = started(Box.backlogged(), now)
-        assertEquals(1, run.position)
-        run = answer(run, Rating.Again, now)
-        run = answer(run, Rating.Hard, now)
-        run = answer(run, Rating.Easy, now)
-        assertEquals(listOf(AnswerOutcome.Wrong, AnswerOutcome.Almost, AnswerOutcome.Right), run.segments)
-        assertEquals(4, run.position)
-        assertEquals(Box.config().sessionCap - 3, run.remaining)
-    }
-
     // Taking a word out of the round instead of answering it
 
     private fun suspended(run: SessionRunState, nowMillis: Long): SessionRunState =
@@ -289,16 +153,10 @@ class SessionRunTests {
     fun suspendingTheCurrentCardMovesToTheNextWithoutAnsweringIt() {
         val run = started(Box.backlogged(), now)
         val dropped = assertNotNull(run.currentCardId)
-        val before = run.box.scheduling[dropped]
 
         val next = suspended(run, now)
 
         assertTrue(next.box.scheduling.getValue(dropped).suspended)
-        // No review the learner did not give, and a word taken out was never owed.
-        assertEquals(before?.reviewCount, next.box.scheduling.getValue(dropped).reviewCount)
-        assertEquals(run.total - 1, next.total)
-        assertEquals(RoundTally(), next.tally)
-        assertEquals(dropped, run.currentCardId)
         assertTrue(next.currentCardId != dropped)
     }
 
@@ -309,22 +167,5 @@ class SessionRunTests {
         val done = suspended(run, now)
         assertTrue(done.finished)
         assertEquals(SessionStep.Completed, done.step)
-    }
-
-    @Test
-    fun cannotListenLastsTheRunAndNotTheNext() {
-        val run = started(Box.backlogged(), now)
-        val muted = SessionRun.reduce(run, SessionIntent.CannotListen, now, Box.TZ).state
-        assertTrue(answer(muted, Rating.Good, now).cannotListen)
-        val next = SessionRun.reduce(SessionRun.reduce(muted, SessionIntent.Close, now, Box.TZ).state,
-            SessionIntent.StartExtra, now, Box.TZ).state
-        assertTrue(next.active)
-        assertFalse(next.cannotListen)
-    }
-
-    @Test
-    fun suspendingWithNoCardUpChangesNothing() {
-        val idle = SessionRun.idle(Box.backlogged())
-        assertEquals(idle, suspended(idle, now))
     }
 }

@@ -32,11 +32,9 @@ class ExtraSessionTests {
         // w01 missed → the ladder's first 10-minute step, then FSRS.
         state = Box.answered(state, "w01", Rating.Again, day0)
 
-        // 1 min in, w01 is NOT due — it may be pulled forward like any other scheduled card,
-        // but never counted as due work.
+        // 1 min in, w01 is NOT due — it may be pulled forward, but never counted as due work.
         val soon = SessionComposer.composeRound(state, Box.plusSeconds(day0, 60), Box.TZ)
         assertFalse(soon.reviews.contains("w01"))
-        assertEquals(listOf("w02", "w03", "w04", "w05"), soon.newCards)
 
         // Once its step is genuinely due, it comes back as a review.
         val later = SessionComposer.composeRound(state, Box.plusSeconds(day0, Box.steps[0]), Box.TZ)

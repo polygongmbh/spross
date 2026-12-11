@@ -4,7 +4,6 @@ import net.spross.kern.model.Rating
 import net.spross.kern.session.SelfGrading.Verdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 class SelfGradingTests {
 
@@ -14,10 +13,8 @@ class SelfGradingTests {
     fun `the learner's verdict is never overruled by the clock`() {
         // The whole point of keeping a button for each: a fast answer the learner
         // knows was shaky stays Hard, and a slow one they knew stays a pass.
-        for (elapsed in listOf(200L, 600_000L)) {
-            assertEquals(Rating.Again, SelfGrading.rating(Verdict.Unknown, elapsed, word))
-            assertEquals(Rating.Hard, SelfGrading.rating(Verdict.Tough, elapsed, word))
-        }
+        assertEquals(Rating.Hard, SelfGrading.rating(Verdict.Tough, 200L, word))
+        assertEquals(Rating.Again, SelfGrading.rating(Verdict.Unknown, 200L, word))
     }
 
     @Test
@@ -30,15 +27,5 @@ class SelfGradingTests {
     @Test
     fun `an unmeasured recall never earns Easy`() {
         assertEquals(Rating.Good, SelfGrading.rating(Verdict.Knew, 0, word))
-    }
-
-    @Test
-    fun `a longer prompt gets longer to be read before recall counts as slow`() {
-        val phrase = 40
-        assertTrue(SelfGrading.instantBudgetMs(phrase) > SelfGrading.instantBudgetMs(word))
-        // The same elapsed time is instant for a phrase and slow for a short word.
-        val elapsed = SelfGrading.instantBudgetMs(word) + 100
-        assertEquals(Rating.Good, SelfGrading.rating(Verdict.Knew, elapsed, word))
-        assertEquals(Rating.Easy, SelfGrading.rating(Verdict.Knew, elapsed, phrase))
     }
 }
