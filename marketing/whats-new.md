@@ -4,12 +4,10 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• A much smaller download: recordings now come separately, just for the languages you learn.
-• Afternoon reminders cheer your streak on, and nudge you when it's your last chance to save it.
-• Smaller touches to reminders, the trees and your box.
+• Your music keeps playing when you open Spross, and only dips while a word is read aloud.
+• Smaller touches to the first start, the cards and the end of a round.
 
 ## de-DE
 
-• Viel kleinerer Download: Die Aufnahmen kommen jetzt separat, nur für die Sprachen, die du lernst.
-• Erinnerungen am Nachmittag feuern deine Serie an und melden sich, wenn es die letzte Chance ist, sie zu retten.
-• Kleine Verbesserungen an Erinnerungen, Bäumen und deinem Hain.
+• Deine Musik spielt weiter, wenn du Spross öffnest, und wird nur leiser, während ein Wort vorgelesen wird.
+• Kleine Verbesserungen am ersten Start, an den Karten und am Ende einer Runde.

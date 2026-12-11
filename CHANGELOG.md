@@ -4,7 +4,12 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-- Your music or podcast keeps playing when you open Spross, and only dips while a word is read aloud.
+## 10.0.1 — 2026-12-11
+
+Summary: Your music keeps playing while you learn with Spross.
+Zusammenfassung: Deine Musik spielt weiter, während du mit Spross lernst.
+
+- Your music keeps playing when you open Spross, and only dips while a word is read aloud.
 
 ## 10.0.0 — 2026-12-06
 
