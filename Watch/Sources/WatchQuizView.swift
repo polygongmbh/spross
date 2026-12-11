@@ -119,7 +119,7 @@ struct WatchQuizView: View {
     private func promptText(_ entry: WatchSnapshot.Entry) -> Text {
         let line = entry.isRecognize ? targetLine(entry, form: entry.promptForm) : sourceLine(entry)
         guard model.selectedIndex != nil, let picture = revealPicture(entry) else { return line }
-        return Text("\(picture) ") + line
+        return .concat(Text(verbatim: "\(picture) "), line)
     }
 
     /// The card's picture, once the tile has been tapped and it can give nothing
@@ -144,8 +144,8 @@ struct WatchQuizView: View {
         guard let article = entry.article, form == entry.targetText else {
             return Text(form)
         }
-        return Text("\(article) ").foregroundStyle(WatchTheme.colors.textSecondary)
-            + Text(form).foregroundStyle(WatchTheme.genderColor(entry.gender))
+        return .concat(Text(verbatim: "\(article) ").foregroundStyle(WatchTheme.colors.textSecondary),
+                       Text(verbatim: form).foregroundStyle(WatchTheme.genderColor(entry.gender)))
     }
 
     // MARK: - Options
