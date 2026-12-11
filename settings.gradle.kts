@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 include(":kern")
 include(":android")
+include(":server")

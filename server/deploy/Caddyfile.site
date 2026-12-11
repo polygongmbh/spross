@@ -1,0 +1,13 @@
+
+# Spross sync (/srv/spross-sync; deploy: the spross repo's scripts/sync-deploy.sh). No `log` directive: no access log.
+spross-sync.polygon.gmbh {
+  request_body {
+    max_size 5MB
+  }
+  reverse_proxy spross-sync:8080
+  # why: answered here rather than by http_cat, so no error sends a request to a third party.
+  handle_errors {
+    respond "{err.status_code} {err.status_text}" {err.status_code}
+  }
+  tls tls@polygon.gmbh
+}
