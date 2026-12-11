@@ -34,7 +34,8 @@ The apps show it from a row above the alphabet on the letters page and from the 
   each raised by the reveal's plural line (a form, `=`, `only`);
   a topic stands on at most one section, and a sheet without it shows no link.
 - `poster` (on the root, a section or a block) is the poster's layout hint, an object the apps ignore:
-  the page's `subtitle`, a section's `col`umn and `hint` for the tinted box.
+  the page's `subtitle`, a section's `col`umn and `hint` for the tinted box, a table's `first` column width.
+  A sheet keeps to its poster page: the generator prints it on one A4 page, so a line added in one place is a line cut in another.
 - Apostrophes are U+0027 and the space before French `? ! : ;` is a plain one, as in the cards;
   the poster sets its own typography.
 
