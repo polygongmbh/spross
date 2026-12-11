@@ -5,145 +5,45 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.LanguageChoices.Selection
-import net.spross.kern.model.LanguageInfo
 
 /**
- * The picker rules: how a language is named, what the target side offers, and how a tap
- * moves the pair. Catalogs here are generated because the offer turns on the 50-concept
+ * The picker rules: what the target side offers, and how a tap moves the pair.
+ * Catalogs here are generated because the offer turns on the 50-concept
  * coverage threshold — the shared [Fixture] is deliberately below it.
  */
 class LanguageChoicesTest {
 
-    /** A row names the language in its own words and in English — a flag alone is not identifiable. */
+    /** The source joins the target choices as the swap row only while a joinable pair can swap. */
     @Test
-    fun aPickerRowNamesBothWhereTheyDiffer() {
-        val uk = LanguageInfo(code = "uk", name = "Українська", englishName = "Ukrainian", flag = "🇺🇦")
-        val row = LanguageChoices.pickerRow("uk", uk)
-        assertTrue("Українська" in row && "Ukrainian" in row, row)
+    fun targetChoicesOfferTheSourceAsTheSwapRowOnlyWhenItCanSwap() {
+        assertTrue("en" in LanguageChoices.targetChoices(catalog, Selection("en", "de")))
+        assertFalse("en" in LanguageChoices.targetChoices(catalog, Selection("en", null)))
+        // uk teaches nothing back, so there is no swapped pair to offer a row for.
+        assertFalse("en" in LanguageChoices.targetChoices(catalog, Selection("en", "uk")))
     }
 
+    /** Picking the source on the target side swaps; with no target chosen there is nothing to exchange. */
     @Test
-    fun aPickerRowNamesOneWhereTheyAgree() {
-        val en = LanguageInfo(code = "en", name = "English", englishName = "English", flag = "🇬🇧")
-        val row = LanguageChoices.pickerRow("en", en)
-        assertEquals(2, row.split("English").size, row)
+    fun pickingTheSourceAsTargetSwapsThePair() {
+        assertEquals(Selection("de", "en"), LanguageChoices.pickTarget(Selection("en", "de"), "en"))
+        assertEquals(Selection("en", null), LanguageChoices.pickTarget(Selection("en", null), "en"))
     }
 
+    /** A source tap swaps, keeps a still learnable target, or falls to the first learnable one. */
     @Test
-    fun aLanguageTheCatalogDoesNotDeclareIsNamedByItsCode() {
-        assertTrue(LanguageChoices.pickerRow("xx", null).contains("xx", ignoreCase = true))
+    fun aSourceTapNeverLeavesThePairUnlearnable() {
+        assertEquals(Selection("de", "en"), LanguageChoices.pickSource(catalog, Selection("en", "de"), "de"))
+        assertEquals(Selection("de", "sw"), LanguageChoices.pickSource(catalog, Selection("en", "sw"), "de"))
+        // uk is learnable from en but not from sw.
+        assertEquals(Selection("sw", "en"), LanguageChoices.pickSource(catalog, Selection("en", "uk"), "sw"))
+        assertEquals(Selection("en", "de"), LanguageChoices.pickSource(catalog, Selection("en", null), "en"))
     }
 
-    /** A grid tile keeps the one name its own speakers use — the flag carries the rest. */
+    /** `xx` stands for a language no chrome table holds: the app reads English, an immersion subtitle none. */
     @Test
-    fun aPickerTileNamesTheLanguageInItsOwnWords() {
-        val uk = LanguageInfo(code = "uk", name = "Українська", englishName = "Ukrainian", flag = "🇺🇦")
-        val tile = LanguageChoices.tileLabel("uk", uk)
-        assertEquals("🇺🇦 Українська", tile)
-        assertFalse("Ukrainian" in tile, tile)
-    }
-
-    @Test
-    fun aTileForALanguageTheCatalogDoesNotDeclareIsItsCode() {
-        assertEquals("XX", LanguageChoices.tileLabel("xx", null))
-    }
-
-    /** The chosen target's own row stays, and the source joins it as the swap. */
-    @Test
-    fun targetChoicesIncludeTheCurrentSourceAsTheSwapRow() {
-        assertEquals(
-            listOf("de", "en", "sw", "uk"),
-            LanguageChoices.targetChoices(catalog, Selection("en", "de")),
-        )
-    }
-
-    @Test
-    fun targetChoicesOmitTheSourceWhileNoTargetIsChosen() {
-        assertEquals(
-            listOf("de", "sw", "uk"),
-            LanguageChoices.targetChoices(catalog, Selection("en", null)),
-        )
-    }
-
-    /** uk teaches nothing back, so there is no swapped pair to offer a row for. */
-    @Test
-    fun targetChoicesOmitTheSourceWhenTheSwappedPairIsNotJoinable() {
-        assertEquals(
-            listOf("de", "sw", "uk"),
-            LanguageChoices.targetChoices(catalog, Selection("en", "uk")),
-        )
-    }
-
-    @Test
-    fun pickingTheSourceOnTheTargetSideSwaps() {
-        assertEquals(
-            Selection("de", "en"),
-            LanguageChoices.pickTarget(Selection("en", "de"), "en"),
-        )
-    }
-
-    @Test
-    fun pickingAnotherTargetJustRetargets() {
-        assertEquals(
-            Selection("en", "sw"),
-            LanguageChoices.pickTarget(Selection("en", "de"), "sw"),
-        )
-    }
-
-    @Test
-    fun pickingTheTargetOnTheSourceSideSwaps() {
-        assertEquals(
-            Selection("de", "en"),
-            LanguageChoices.pickSource(catalog, Selection("en", "de"), "de"),
-        )
-    }
-
-    @Test
-    fun sourceChangeKeepsAStillLearnableTarget() {
-        assertEquals(
-            Selection("de", "sw"),
-            LanguageChoices.pickSource(catalog, Selection("en", "sw"), "de"),
-        )
-    }
-
-    @Test
-    fun sourceChangeFallsBackToTheFirstTargetWhenThePickTurnsInvalid() {
-        // uk is learnable from en but not from sw → fall back to sw's first target.
-        assertEquals(
-            Selection("sw", "en"),
-            LanguageChoices.pickSource(catalog, Selection("en", "uk"), "sw"),
-        )
-    }
-
-    /** Nothing is chosen yet, so there is nothing to exchange — the tap must not blank the source. */
-    @Test
-    fun swappingWhileNoTargetIsChosenChangesNothing() {
-        assertEquals(
-            Selection("en", null),
-            LanguageChoices.pickTarget(Selection("en", null), "en"),
-        )
-    }
-
-    /** A source tap never leaves the pair half-chosen: the first learnable target fills in. */
-    @Test
-    fun aSourceTapLeavesALearnableTarget() {
-        assertEquals(
-            Selection("en", "de"),
-            LanguageChoices.pickSource(catalog, Selection("en", null), "en"),
-        )
-    }
-
-    /** `xx` stands for a language no chrome table holds. */
-    @Test
-    fun chromeReadsTheKnownLanguageWhereItExistsAndEnglishOtherwise() {
+    fun aLanguageWithoutChromeReadsEnglishButIsNotHandedIt() {
         assertEquals("de", LanguageChoices.chromeLanguage("de"))
         assertEquals("en", LanguageChoices.chromeLanguage("xx"))
-    }
-
-    /** An immersion subtitle asks this and has no fallback: absent means no subtitle, never an English one. */
-    @Test
-    fun aLanguageWithoutChromeIsNotHandedEnglishChrome() {
-        assertTrue(LanguageChoices.hasChrome("de"))
         assertFalse(LanguageChoices.hasChrome("xx"))
     }
 

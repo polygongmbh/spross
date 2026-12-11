@@ -15,34 +15,21 @@ class SoundGateTest {
     @Test
     fun aMutedLearnerHoldsAutoplayButNotATap() {
         assertTrue(PronounceTrigger.Auto.held(muted = true, readsScreenAloud = false))
-        assertFalse(PronounceTrigger.Tap.held(muted = true, readsScreenAloud = true))
-        assertFalse(PronounceTrigger.Essential.held(muted = true, readsScreenAloud = false))
+        assertFalse(PronounceTrigger.Tap.held(muted = true, readsScreenAloud = false))
         assertTrue(PronounceTrigger.Essential.held(muted = false, readsScreenAloud = true))
-        assertFalse(PronounceTrigger.Listening.held(muted = true, readsScreenAloud = true))
     }
 
+    /**
+     * A preferred voice speaks over a recording, otherwise the recording answers and the voice
+     * covers a word none matched; the credits screen plays the file it credits, whatever the preference.
+     */
     @Test
-    fun aPreferredVoiceSpeaksOverARecording() {
-        val branch = soundBranch(prefersSpeech = true, recordingOnly = false, hasVoice = true, hasRecording = true)
-        assertEquals(SoundBranch.Speech, branch)
-    }
-
-    @Test
-    fun otherwiseTheRecordingAnswers() {
-        val branch = soundBranch(prefersSpeech = false, recordingOnly = false, hasVoice = true, hasRecording = true)
-        assertEquals(SoundBranch.Recording, branch)
-    }
-
-    @Test
-    fun theVoiceCoversAWordNoRecordingMatched() {
-        val branch = soundBranch(prefersSpeech = false, recordingOnly = false, hasVoice = true, hasRecording = false)
-        assertEquals(SoundBranch.Speech, branch)
-    }
-
-    /** The credits screen plays the file it credits, whatever the learner prefers. */
-    @Test
-    fun theCreditsRecordingOnlyAskKeepsTheRecording() {
-        val branch = soundBranch(prefersSpeech = true, recordingOnly = true, hasVoice = true, hasRecording = true)
-        assertEquals(SoundBranch.Recording, branch)
+    fun theRecordingAnswersUnlessSpeechIsPreferredOrNothingWasRecorded() {
+        fun branch(prefersSpeech: Boolean, recordingOnly: Boolean = false, hasRecording: Boolean = true) =
+            soundBranch(prefersSpeech = prefersSpeech, recordingOnly = recordingOnly, hasVoice = true, hasRecording = hasRecording)
+        assertEquals(SoundBranch.Speech, branch(prefersSpeech = true))
+        assertEquals(SoundBranch.Recording, branch(prefersSpeech = false))
+        assertEquals(SoundBranch.Speech, branch(prefersSpeech = false, hasRecording = false))
+        assertEquals(SoundBranch.Recording, branch(prefersSpeech = true, recordingOnly = true))
     }
 }

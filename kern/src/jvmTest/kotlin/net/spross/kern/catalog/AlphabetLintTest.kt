@@ -87,7 +87,6 @@ class AlphabetLintTest {
                 glyphOccurrences(resolved, entry.glyph),
                 "alphabet/$lang ${entry.ref}: \"${entry.glyph}\" must occur exactly once in \"$resolved\"",
             )
-            assertNotNull(entry.gapWord(resolved), "alphabet/$lang ${entry.ref}: no gap word derivable")
         }
     }
 

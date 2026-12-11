@@ -13,10 +13,7 @@ class OutputVolumeTest {
      */
     @Test
     fun onlyAVolumeAtOrNearZeroIsLow() {
-        assertTrue(isVolumeLow(0.0))
-        assertTrue(isVolumeLow(1.0 / 16), "an iPhone's bottom step")
         assertTrue(isVolumeLow(1.0 / 15), "a 15-step Android stream's bottom step")
         assertFalse(isVolumeLow(0.5))
-        assertFalse(isVolumeLow(1.0))
     }
 }

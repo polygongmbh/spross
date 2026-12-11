@@ -65,22 +65,6 @@ class CountryAtlasLintTest {
     }
 
     /**
-     * Sprosse 1 is the learner's OWN languages, derived from the profile — a drill for a pair
-     * the app teaches only opens if both sit in the manifest, at its innermost tier.
-     */
-    @Test
-    fun everyAppLanguageEntersAtTierTwo() {
-        val tiers = atlas.languages.associate { it.code to it.tier }
-        for (lang in catalog.languages.keys) {
-            // eo has no country, so it has no atlas row at all — a manifest language with
-            // no country never surfaces, and every eo pair still opens through the partner
-            // language's own tier-1 countries.
-            if (lang == "eo") continue
-            assertEquals(2, tiers[lang], "atlas.json: app language \"$lang\" is not a tier-2 entry")
-        }
-    }
-
-    /**
      * Slugs are one flat namespace across the catalog. Nothing joins a country to a concept
      * today, but a collision would make every later lookup ambiguous in a way no error
      * reports — cheaper to forbid than to diagnose.

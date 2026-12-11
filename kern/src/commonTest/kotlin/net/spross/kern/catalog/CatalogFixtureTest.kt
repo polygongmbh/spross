@@ -1,11 +1,8 @@
 package net.spross.kern.catalog
 
 import net.spross.kern.model.Card
-import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.TaggedForm
-import net.spross.kern.model.emojiFor
-import net.spross.kern.trainer.SwahiliConcord
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -17,265 +14,71 @@ import kotlin.test.assertTrue
 class CatalogFixtureTest {
     private val catalog = Fixture.catalog()
 
-    /** Loading the fixture with [path] replaced by [content] fails, naming [fragment]. */
-    private fun rejects(path: String, content: String, fragment: String) {
-        val error = assertFailsWith<CatalogFormatException> {
-            Catalog.load(MapCatalogSource(Fixture.files + (path to content)))
-        }
-        assertTrue(fragment in error.message.orEmpty(), "message: ${error.message}")
-    }
-
-    private fun rejectsEdit(path: String, old: String, new: String, fragment: String) =
-        rejects(path, Fixture.files.getValue(path).replace(old, new), fragment)
-
-    private companion object {
-        const val GAMMA_DE = "areas/gamma/de.json"
-        const val LEARNING = "Ich lerne {language}."
-    }
-
     private fun List<Card>.byId(id: String): Card =
         firstOrNull { it.id == id } ?: throw AssertionError("card $id not joined: ${map { it.id }}")
 
-    // -- tagged forms -----------------------------------------------------------------
-
-    @Test
-    fun formsJoinWithTheirTag() {
-        val pl = FormTag.parse("pl")!!
-        assertEquals(listOf(TaggedForm(pl, "миші")), catalog.join("de", "uk").byId("mouse").target.forms)
-    }
+    // -- join --------------------------------------------------------------------------
 
     @Test
     fun aFormsAuthoredArticleIsSetApartAtJoin() {
         assertEquals(TaggedForm(FormTag.PLURAL, "Mäuse", article = "die"), catalog.join("uk", "de").byId("mouse").target.forms.single())
     }
 
+    /** de realizes `cook` and sw answers it; uk realizes it on neither side. */
     @Test
-    fun aTaggedFormWearsItsOwnPicture() {
-        val mouse = catalog.join("uk", "de").byId("mouse")
-        assertEquals("🐁🐁", mouse.emojiFor(FormTag.PLURAL))
-        assertEquals("🐭", mouse.emojiFor(null))
-    }
-
-    @Test
-    fun unknownFormTagRejected() =
-        rejectsEdit("areas/alpha/uk.json", "\"pl\": \"миші\"", "\"plural\": \"миші\"", "unknown form tag")
-
-    @Test
-    fun formTagNamesEachDimensionOnce() {
-        assertEquals("f.pl.dat", FormTag.parse("dat.pl.f").toString())
-        assertNull(FormTag.parse("m.f"))
-    }
-
-    // -- coverage skips ----------------------------------------------------------------
-
-    /** de realizes `cook` and sw answers it; uk does not: no answer, no card. */
-    @Test
-    fun aConceptTheTargetDoesNotRealizeJoinsNoCard() {
+    fun aConceptEitherSideDoesNotRealizeJoinsNoCard() {
         catalog.join("de", "sw").byId("cook")
         assertTrue(catalog.join("de", "uk").none { it.id == "cook" })
-    }
-
-    /** sw realizes `cook`, uk does not: no prompt, no card. */
-    @Test
-    fun aConceptTheSourceDoesNotRealizeJoinsNoCard() {
         assertTrue(catalog.join("uk", "sw").none { it.id == "cook" })
     }
-
-    // -- parsing details ---------------------------------------------------------------
 
     /** Skipped concepts keep their place: a card's seed index is the catalog's, whatever its pair skips. */
     @Test
     fun aConceptsSeedIndexIsTheSameInASparsePairAsInAFullOne() {
-        val sparse = catalog.join("uk", "sw")
-        val full = catalog.join("de", "sw")
-        assertTrue(sparse.indexOfFirst { it.id == "door" } < full.indexOfFirst { it.id == "door" })
-        assertEquals(full.byId("door").seedIndex, sparse.byId("door").seedIndex)
-    }
-
-    /** One count runs across every group and area, so no two concepts share an index. */
-    @Test
-    fun seedIndicesRunOnAcrossAreas() {
-        val indices = catalog.join("de", "sw").map { it.seedIndex }
-        assertEquals(indices.distinct().sorted(), indices)
+        assertEquals(catalog.join("de", "sw").byId("door").seedIndex, catalog.join("uk", "sw").byId("door").seedIndex)
     }
 
     /**
-     * The key decides who reads a note: one written FOR this reader wins, and the one
-     * written in the language being explained is what every other reader falls to.
-     * `the-mouse-sprints` carries both, so the German reader and the English reader
-     * each get a different sentence off the same card.
+     * A note written FOR this reader wins, the one written in the card's language catches
+     * every other reader, and a third language's note reaches nobody.
      */
     @Test
-    fun aReaderNoteWinsAndTheSharedWordingCatchesEveryoneElse() {
+    fun aNoteReachesItsReaderThenFallsToTheCardsLanguage() {
         assertEquals("Nur im Fixture.", catalog.join("de", "uk").byId("the-mouse-sprints").target.note)
         assertEquals("Лише у фікстурі.", catalog.join("en", "uk").byId("the-mouse-sprints").target.note)
-    }
-
-    /** A note in a language that is neither the reader's nor the card's reaches nobody. */
-    @Test
-    fun aThirdLanguagesNoteNeverLeaks() {
-        // uk `mouse` is annotated in sw alone: not in uk, and not for the en reader.
-        assertEquals("Panya tu.", catalog.join("sw", "uk").byId("mouse").target.note)
         assertNull(catalog.join("en", "uk").byId("mouse").target.note)
     }
 
     @Test
     fun componentsFilteredToTargetRealized() {
         // uk realizes mouse but not cook: the joined twin keeps only the mouse component.
-        val card = catalog.join("de", "uk").byId("the-mouse-sprints")
-        assertEquals(listOf("mouse"), card.components)
-        assertEquals(CardKind.Phrase, card.kind)
-    }
-
-    @Test
-    fun greetingPhraseHasNoComponents() {
-        assertEquals(emptyList(), catalog.join("de", "sw").byId("hello").components)
-    }
-
-    // -- rotation forms ----------------------------------------------------------------
-
-    @Test
-    fun teachesJoinTheRotationAcceptsDoNot() {
-        val mouse = catalog.join("de", "uk").byId("mouse")
-        assertEquals("миша", mouse.target.text)
-        assertEquals(listOf("мишеня"), mouse.target.teaches)
-        assertEquals(listOf("мишка"), mouse.target.accepts) // grading/display only
-    }
-
-    // -- grammar -----------------------------------------------------------------------
-
-    /**
-     * Authored `grammar` reaches both sides of the card, per language and unmerged.
-     * Pinned against the FIXTURE on purpose: the real catalog's grammar is content
-     * an editor may legitimately change (a Swahili plural landing on a noun is not
-     * a join regression), so the real-catalog side is guarded by lint on the values
-     * instead — see CatalogLintTest.grammarValuesAreBareAndTrimmed.
-     */
-    @Test
-    fun grammarRidesThroughPerSide() {
-        val door = catalog.join("de", "uk").byId("door")
-        assertEquals(mapOf("article" to "die"), door.source.grammar)
-        assertEquals(mapOf("plural" to "only"), door.target.grammar)
-    }
-
-    // -- catalog surface ---------------------------------------------------------------
-
-    /** beta authors no sw file at all. */
-    @Test
-    fun anAreaUntitledInALanguageHasNoTitle() {
-        assertNull(catalog.areaTitle("beta", "sw"))
-        assertEquals("Альфа", catalog.areaTitle("alpha", "uk"))
-    }
-
-    /** Optional and per-language: gamma authors one, alpha authors none at all. */
-    @Test
-    fun areaSubtitleReadsBesideTheTitle() {
-        assertEquals("Alles dreht sich.", catalog.areaSubtitle("gamma", "de"))
-        assertNull(catalog.areaSubtitle("gamma", "en")) // gamma/en.json authors none
-        assertNull(catalog.areaSubtitle("alpha", "de"))
-    }
-
-    @Test
-    fun misspelledAreaHeadingKeyIsRejected() {
-        rejects("areas/gamma/sw.json", """{ "title": "Gamma", "subtitel": "…", "words": {} }""", "subtitel")
-    }
-
-    @Test
-    fun areaEmojiIsLanguageNeutralAndNullForUnknownAreas() {
-        assertEquals("🌀", catalog.areaEmoji("gamma"))
-        assertNull(catalog.areaEmoji("delta"))
-    }
-
-    // -- language names ----------------------------------------------------------------
-
-    /** File presence is the registry, exactly as it is for an alphabet. */
-    @Test
-    fun aLanguageWithoutATableNamesNothingAndIsNamedAnyway() {
-        assertNull(catalog.languageName("en", "de"))
-        assertNull(catalog.languageName("sw", "pt")) // table present, entry absent
-        assertEquals("Portugiesisch", catalog.languageName("de", "pt")?.name)
-    }
-
-    @Test
-    fun languageNameEditsRestampTheFingerprint() {
-        val edited = Fixture.files + mapOf(
-            "language-names/de.json" to Fixture.names.getValue("language-names/de.json")
-                .replace("Suaheli", "Swahili"),
-        )
-        assertTrue(Catalog.load(MapCatalogSource(edited)).fingerprint != catalog.fingerprint)
-    }
-
-    @Test
-    fun anUndeclaredNamedLanguageFailsTheParse() {
-        rejectsEdit("language-names/sw.json", "\"uk\":", "\"xx\":", "undeclared language \"xx\"")
-    }
-
-    @Test
-    fun aLanguageNameWithoutAnInFormFailsTheParse() {
-        rejectsEdit("language-names/de.json", "\"in\": \"auf Suaheli\", ", "", "missing \"in\"")
+        assertEquals(listOf("mouse"), catalog.join("de", "uk").byId("the-mouse-sprints").components)
     }
 
     // -- language markers --------------------------------------------------------------
 
-    /**
-     * The whole rule in one pair: BOTH sides name the TARGET, each out of its own table.
-     * The German prompt therefore says which language is being learned, and the Swahili
-     * answer says the same thing about itself.
-     */
+    /** BOTH sides name the TARGET, each out of its own table. */
     @Test
     fun bothSidesResolveTheMarkerAgainstTheirOwnNameForTheTarget() {
         val card = catalog.join("de", "sw").byId("im-learning")
         assertEquals("Ich lerne Suaheli.", card.source.text)
         assertEquals("Ninajifunza Kiswahili.", card.target.text)
-        val reverse = catalog.join("sw", "de").byId("im-learning")
-        assertEquals("Ninajifunza Kijerumani.", reverse.source.text)
-        assertEquals("Ich lerne Deutsch.", reverse.target.text)
     }
 
     /** Each marker picks its own form, and an unauthored one falls back to the name. */
     @Test
-    fun everyMarkerFormResolvesInTheSentenceThatAsksForIt() {
-        val toUk = catalog.join("de", "uk")
-        assertEquals("Я вчу українську.", toUk.byId("im-learning").target.text)
-        assertEquals("Я трохи розмовляю українською.", toUk.byId("i-speak-a-little").target.text)
-        assertEquals("Як це сказати українською?", toUk.byId("how-do-you-say-this").target.text)
-        assertEquals("Wie sagt man das auf Ukrainisch?", toUk.byId("how-do-you-say-this").source.text)
-        assertEquals(
-            "Hii inasemwaje kwa Kiswahili?",
-            catalog.join("de", "sw").byId("how-do-you-say-this").target.text,
-        )
+    fun aMarkerPicksItsFormAndFallsBackToTheName() {
+        assertEquals("Я трохи розмовляю українською.", catalog.join("de", "uk").byId("i-speak-a-little").target.text)
         // uk names суахілі without a speak form: the citation form stands in.
-        assertEquals(
-            "Я трохи розмовляю суахілі.",
-            catalog.join("uk", "sw").byId("i-speak-a-little").source.text,
-        )
+        assertEquals("Я трохи розмовляю суахілі.", catalog.join("uk", "sw").byId("i-speak-a-little").source.text)
     }
 
     /** No table entry for the target, no sentence: the same honest-out as a missing word. */
     @Test
     fun aSideThatCannotNameTheTargetDropsTheConcept() {
-        // en authors no table at all, so it drops as a target (its own name)…
+        // en authors no table at all.
         assertTrue(catalog.join("de", "en").none { it.id == "im-learning" })
-        // …and as a source (its name for the target).
         assertTrue(catalog.join("en", "sw").none { it.id == "im-learning" })
-        // The unmarked concepts of the same area are untouched.
-        assertEquals("mlango", catalog.join("de", "sw").byId("door").target.text)
-    }
-
-    @Test
-    fun aSecondMarkerInOneStringFailsTheParse() {
-        rejectsEdit(GAMMA_DE, LEARNING, "Ich lerne {language} auf {language}.", "second language marker")
-    }
-
-    @Test
-    fun anUnknownMarkerFormFailsTheParse() {
-        rejectsEdit(GAMMA_DE, LEARNING, "Ich lerne {language-of}.", "unknown language marker")
-    }
-
-    /** Nothing re-capitalizes what a marker inserts, so a sentence may never open with one. */
-    @Test
-    fun aStringInitialMarkerFailsTheParse() {
-        rejectsEdit(GAMMA_DE, LEARNING, "{language} lerne ich.", "language marker opens")
     }
 
     // -- drill frames ------------------------------------------------------------------
@@ -286,14 +89,6 @@ class CatalogFixtureTest {
         val reverse = catalog.phraseTemplates("sw", "de").first { it.id == "bus-arrives-at" }
         assertEquals(forward.sourceTemplate, reverse.targetTemplate)
         assertEquals(forward.targetTemplate, reverse.sourceTemplate)
-        assertEquals(forward.slotKind, reverse.slotKind)
-    }
-
-    @Test
-    fun frameRealizedInOnlyOneLanguageNeverJoins() {
-        // learning-since-year is German-only.
-        assertTrue(catalog.phraseTemplates("de", "sw").none { it.id == "learning-since-year" })
-        assertTrue(catalog.phraseTemplates("de", "uk").none { it.id == "learning-since-year" })
     }
 
     /** count/masculineNumeral/notes belong to the ANSWER realization, never to the pair. */
@@ -303,125 +98,68 @@ class CatalogFixtureTest {
         assertEquals("ключі", forward.countForms?.form(3))
         assertTrue(forward.masculineNumeral)
         assertEquals("Zahlwort-Kongruenz.", forward.note)
-        // Swapping the pair swaps which realization those fields come from — and the uk
-        // agreement follows uk into the PROMPT slot, where the frame still has to render it.
+        // Swapped, the uk agreement follows uk into the PROMPT slot, where the frame still renders it.
         val swapped = catalog.phraseTemplates("uk", "de").first { it.id == "i-have-n-keys" }
         assertNull(swapped.countForms)
         assertEquals("ключі", swapped.sourceCountForms?.form(3))
         assertFalse(swapped.masculineNumeral)
         assertNull(swapped.note)
-        assertEquals(listOf("Ich habe {slot} Schluessel."), swapped.acceptedFrames)
-    }
-
-    /** The counted noun's class is the Swahili realization's, so it rides the answer side too. */
-    @Test
-    fun swahiliNounClassRoundTripsFromTheAnswerRealization() {
-        val forward = catalog.phraseTemplates("de", "sw").first { it.id == "we-have-n-chairs" }
-        assertEquals(SwahiliConcord.NounClass.KI_VI, forward.swahiliNounClass)
-        // Swapped, Swahili is the prompt and German the typed answer: German has no noun
-        // classes, so the field drops rather than following the frame.
-        val swapped = catalog.phraseTemplates("sw", "de").first { it.id == "we-have-n-chairs" }
-        assertNull(swapped.swahiliNounClass)
-        // The N-class frames shipping beside it carry no class at all (SwahiliConcord).
-        assertNull(catalog.phraseTemplates("de", "sw").first { it.id == "i-have-n-keys" }.swahiliNounClass)
-    }
-
-    /** A class the concord table does not carry would render plain — fail the build instead. */
-    @Test
-    fun anUnknownSwahiliNounClassFailsTheParse() {
-        rejectsEdit("phrases/sw.json", "KI_VI", "M_MI", "unknown swahiliNounClass")
     }
 
     /** Only the ANSWER side needs generated number words — a pack-less language still prompts. */
     @Test
     fun targetWithoutATrainerPackHasNoFrames() {
         assertTrue(catalog.phraseTemplates("de", "pt").isEmpty())
-        assertEquals(
-            listOf("O autocarro chega às {slot}."),
-            catalog.phraseTemplates("pt", "sw").map { it.sourceTemplate },
-        )
+        assertTrue(catalog.phraseTemplates("pt", "sw").isNotEmpty())
     }
 
-    /**
-     * A frame resolves its marker exactly as a realization does, and BEFORE the template is
-     * built — so `{slot}` filling never meets one. A side that cannot name the target loses
-     * the frame for that pair and keeps the rest.
-     */
+    /** A frame resolves its marker as a realization does; a side that cannot name the target loses it. */
     @Test
     fun frameMarkersResolvePerSideAndDropWhereTheTableCannotName() {
-        val deSw = catalog.phraseTemplates("de", "sw").first { it.id == "im-learning-since" }
-        assertEquals("Ich lerne seit {slot} Suaheli.", deSw.sourceTemplate)
-        assertEquals("Ninajifunza Kiswahili tangu mwaka {slot}.", deSw.targetTemplate)
         val deUk = catalog.phraseTemplates("de", "uk").first { it.id == "im-learning-since" }
         assertEquals("Ich lerne seit {slot} Ukrainisch.", deUk.sourceTemplate)
         assertEquals("Я вчу українську з {slot}.", deUk.targetTemplate)
-        // pt realizes the frame but names no language at all.
         assertTrue(catalog.phraseTemplates("pt", "sw").none { it.id == "im-learning-since" })
     }
 
-    @Test
-    fun aMalformedMarkerInAFrameFailsTheParse() {
-        rejectsEdit("phrases/sw.json", "{language} tangu", "{language-of} tangu", "unknown language marker")
-    }
-
-    @Test
-    fun absentDrillsFolderIsLegal() {
-        val bare = Catalog.load(MapCatalogSource(Fixture.files - Fixture.drills.keys))
-        assertTrue(bare.phraseTemplates("de", "sw").isEmpty())
-        assertEquals(catalog.join("de", "sw").size, bare.join("de", "sw").size)
-    }
-
-    /**
-     * The prose beside the reference table is content, so it rides the drills file and is
-     * picked by the reader — with an English fallback, unlike a card's note.
-     */
+    /** Picked by the reader, with an English fallback, unlike a card's note. */
     @Test
     fun numberNotesFollowTheReaderAndFallBackToEnglish() {
         assertEquals(listOf("Sechs, sieben und neun sind entlehnt."), catalog.numberNotes("sw", "de"))
-        assertEquals(listOf("Six, seven and nine are loans."), catalog.numberNotes("sw", "en"))
-        // uk authors English only: a reader without their own wording still gets the section.
         assertEquals(listOf("The numeral sets the form."), catalog.numberNotes("uk", "de"))
-        // de authors none, and no other language's prose stands in for it.
         assertTrue(catalog.numberNotes("de", "de").isEmpty())
-        assertTrue(catalog.numberNotes("xx", "de").isEmpty())
     }
 
-    @Test
-    fun blankNumberNoteFailsTheParse() {
-        rejectsEdit("phrases/uk.json", "The numeral sets the form.", " ", "numberNotes.en")
-    }
+    // -- fingerprint -------------------------------------------------------------------
 
+    /** A content edit restamps a running box; frames ride the RAW source and leave it alone. */
     @Test
-    fun malformedFrameFileNamesThePath() {
-        rejects("phrases/uk.json", """{ "frames": { "no-such-frame": { "text": "{slot}." } } }""", "phrases/uk.json")
-    }
-
-    /**
-     * `forms` is not a frame slot kind and must not quietly become one.
-     * A number form has no phrase generator — a fraction or an ordinal needs the frame to
-     * decline around it, and no agreement device runs that way (`docs/backlog.md`).
-     * The parser is the outer seal; `PhraseTemplate`'s init is the inner one.
-     */
-    @Test
-    fun formsIsNotAFrameSlotKind() {
-        rejectsEdit("phrases/frames.json", "\"slot\": \"clock\"", "\"slot\": \"forms\"", "unknown slot \"forms\"")
-    }
-
-    /** Frames ride the RAW source: editing one must not restamp a running box. */
-    @Test
-    fun frameEditsLeaveTheFingerprintAlone() {
-        val edited = Fixture.files + mapOf(
-            "phrases/sw.json" to Fixture.drills.getValue("phrases/sw.json").replace("Basi", "Gari"),
-        )
-        assertEquals(catalog.fingerprint, Catalog.load(MapCatalogSource(edited)).fingerprint)
-    }
-
-    @Test
-    fun fingerprintIsDeterministicAndContentSensitive() {
+    fun theFingerprintFollowsContentButNotFrames() {
+        fun edited(path: String, old: String, new: String) =
+            Catalog.load(MapCatalogSource(Fixture.files + (path to Fixture.files.getValue(path).replace(old, new)))).fingerprint
         assertEquals(Fixture.catalog().fingerprint, catalog.fingerprint)
-        val mutated = Fixture.files.toMutableMap()
-        mutated["areas/gamma/sw.json"] = mutated.getValue("areas/gamma/sw.json").replace("mlango", "mlango2")
-        val other = Catalog.load(MapCatalogSource(mutated))
-        assertTrue(other.fingerprint != catalog.fingerprint)
+        assertTrue(edited("areas/gamma/sw.json", "mlango", "mlango2") != catalog.fingerprint)
+        assertEquals(catalog.fingerprint, edited("phrases/sw.json", "Basi", "Gari"))
+    }
+
+    // -- malformed files ---------------------------------------------------------------
+
+    /** Each edit breaks one parse rule; the load fails naming the problem. */
+    @Test
+    fun aMalformedCatalogFailsTheParseNamingTheProblem() {
+        val cases = listOf(
+            Triple("areas/alpha/uk.json", "\"pl\": \"миші\"" to "\"plural\": \"миші\"", "unknown form tag"),
+            Triple("areas/gamma/sw.json", "\"subtitle\"" to "\"subtitel\"", "subtitel"),
+            Triple("language-names/sw.json", "\"uk\":" to "\"xx\":", "undeclared language \"xx\""),
+            Triple("language-names/de.json", "\"in\": \"auf Suaheli\", " to "", "missing \"in\""),
+            Triple("areas/gamma/de.json", "{language}." to "{language-of}.", "unknown language marker"),
+            Triple("phrases/uk.json", "\"bus-arrives-at\"" to "\"no-such-frame\"", "phrases/uk.json"),
+        )
+        for ((path, edit, fragment) in cases) {
+            val error = assertFailsWith<CatalogFormatException>(path) {
+                Catalog.load(MapCatalogSource(Fixture.files + (path to Fixture.files.getValue(path).replace(edit.first, edit.second))))
+            }
+            assertTrue(fragment in error.message.orEmpty(), "$path: ${error.message}")
+        }
     }
 }

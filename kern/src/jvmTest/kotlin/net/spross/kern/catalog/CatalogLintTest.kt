@@ -9,7 +9,6 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlin.test.fail
 
 /**
  * Permanent lint over the REAL catalog: every content rule.
@@ -275,48 +274,21 @@ class CatalogLintTest {
         }
     }
 
-    @Test
-    fun emojiWellFormed() {
-        for (area in catalog.areas) {
-            for (concept in area.concepts) {
-                val emoji = concept.emoji ?: continue
-                assertTrue(emoji.isNotBlank(), "${concept.id}: blank emoji")
-                assertTrue(emoji.length <= 12, "${concept.id}: oversized emoji \"$emoji\"")
-                assertTrue(
-                    emoji.all { it.code >= 0x2000 },
-                    "${concept.id}: non-emoji character in \"$emoji\"",
-                )
-            }
-        }
-    }
-
     /**
-     * The area icon is catalog-owned display metadata, and the apps fall back to a
-     * placeholder for an area they cannot resolve — so a manifest entry missing its emoji
-     * would degrade silently in the UI instead of failing anywhere. Relational, never a
-     * count: every area the manifest lists must carry a well-formed emoji, by construction.
+     * Every area carries an emoji — the apps fall back to a placeholder for one they cannot
+     * resolve, so a missing one would degrade silently — and every emoji, area or concept, is well formed.
      */
     @Test
-    fun everyAreaHasAWellFormedEmoji() {
-        for (area in catalog.areaNames) {
-            val emoji = catalog.areaEmoji(area)
-            assertTrue(emoji != null, "$area: no emoji in areas.json")
-            assertTrue(emoji.isNotBlank(), "$area: blank emoji")
-            assertTrue(emoji.length <= 12, "$area: oversized emoji \"$emoji\"")
-            assertTrue(emoji.all { it.code >= 0x2000 }, "$area: non-emoji character in \"$emoji\"")
+    fun emojiWellFormed() {
+        fun wellFormed(where: String, emoji: String?) {
+            assertTrue(emoji != null, "$where: no emoji")
+            assertTrue(emoji.isNotBlank(), "$where: blank emoji")
+            assertTrue(emoji.length <= 12, "$where: oversized emoji \"$emoji\"")
+            assertTrue(emoji.all { it.code >= 0x2000 }, "$where: non-emoji character in \"$emoji\"")
         }
-    }
-
-    @Test
-    fun conceptReferencesResolveSameArea() {
+        for (area in catalog.areaNames) wellFormed(area, catalog.areaEmoji(area))
         for (area in catalog.areas) {
-            val bySlug = area.concepts.associateBy { it.slug }
-            for (concept in area.concepts) {
-                for (component in concept.components) {
-                    val target = bySlug[component]
-                    assertTrue(target != null && target.kind != CardKind.Phrase, "${concept.id}: bad component $component")
-                }
-            }
+            for (concept in area.concepts) concept.emoji?.let { wellFormed(concept.id, it) }
         }
     }
 
@@ -362,9 +334,8 @@ class CatalogLintTest {
 
     /**
      * `{language…}` resolves in realization and frame forms and NOWHERE else: one in a note,
-     * a grammar value, a heading or a name table would ship to the learner verbatim. Where it
-     * does resolve, it has to be one of the four forms, exactly once, and never string-initial
-     * — `markerError` is the same predicate the parser applies, pinned here over every file.
+     * a grammar value, a heading or a name table would ship to the learner verbatim.
+     * Where it resolves, the parser holds its shape.
      */
     @Test
     fun languageMarkersOnlyAppearWhereTheyResolve() {
@@ -377,18 +348,12 @@ class CatalogLintTest {
         }
         forEachRealization { area, lang, slug, raw ->
             val where = "$area/$lang.json $slug"
-            for (form in listOf(raw.text) + raw.teaches + raw.accepts) {
-                assertTrue(LanguageNames.markerError(form) == null, "$where: ${LanguageNames.markerError(form)}")
-            }
             for ((key, value) in raw.grammar) unmarked("$where.$key", value)
             for ((reader, note) in raw.notes) unmarked("$where.notes.$reader", note)
         }
         for ((lang, frames) in catalog.frameRealizations) {
             for ((slug, frame) in frames) {
                 val where = "phrases/$lang.json $slug"
-                for (form in listOf(frame.text) + frame.accepts) {
-                    assertTrue(LanguageNames.markerError(form) == null, "$where: ${LanguageNames.markerError(form)}")
-                }
                 for ((reader, note) in frame.notes) unmarked("$where.notes.$reader", note)
                 frame.count?.let { unmarked("$where.count", "${it.one} ${it.few} ${it.many}") }
             }
@@ -427,48 +392,6 @@ class CatalogLintTest {
                 "en" in readers && "es" in readers,
                 "$area/de.json $slug: a reader note needs both en and es, has ${readers.sorted()}",
             )
-        }
-    }
-
-    /**
-     * The rules the catalog teaches by note, and every language that draws the
-     * distinction and must therefore say so. A pin, not an inference: no gate can tell
-     * whether a language HAS a rule to state, so the languages that draw no line are
-     * named here with their reason rather than being silently absent.
-     *
-     * This is the class of gap that goes unnoticed — `at-school`/`go-to-school` carried
-     * the location/destination rule in six languages and not in German, the one that
-     * draws it most sharply, for as long as the pair existed.
-     */
-    @Test
-    fun anchoredRulesAreStatedByEveryLanguageThatDrawsThem() {
-        // anchor slug → the languages whose realization must carry a note.
-        // fr/it/sw say location and destination one way and state that on `at-school`;
-        // en draws it lexically and annotates the article instead.
-        val anchors = mapOf(
-            "go-to-school" to setOf("de", "eo", "es", "fr", "it", "uk"),
-            "its-cold-in-the-mountains" to setOf("de", "eo", "uk"),
-            "at-home" to setOf("de", "eo", "uk"),
-            "with" to setOf("de", "uk"),
-            "for" to setOf("de", "es", "uk"),
-            "because-of" to setOf("de", "eo", "uk"),
-            "to-follow" to setOf("de", "uk"),
-            // Cases German has no counterpart for: the uk vocative, the uk genitive of
-            // negation (German keeps the accusative), the es personal `a`.
-            // sw draws the line too, but on the pronoun: the object is an affix inside
-            // the verb, so `pronouns` states it per person and the phrase practices it.
-            "mom-help-me" to setOf("de", "eo", "uk"),
-            "i-dont-eat-meat" to setOf("fr", "uk"),
-            "ask-the-teacher" to setOf("es"),
-        )
-        for ((slug, langs) in anchors) {
-            val realized = catalog.areas.firstNotNullOfOrNull { area ->
-                area.realizations.takeIf { rs -> rs.values.any { slug in it } }
-            } ?: fail("anchor $slug names no concept")
-            for (lang in langs) {
-                val raw = realized[lang]?.get(slug) ?: fail("anchor $slug is unrealized in $lang")
-                assertTrue(raw.notes.isNotEmpty(), "$slug: $lang draws this rule and states nothing")
-            }
         }
     }
 

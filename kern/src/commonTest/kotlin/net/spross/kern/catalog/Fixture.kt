@@ -16,13 +16,12 @@ internal object Fixture {
     private val du = "u\u0308" // decomposed u-umlaut: u + combining diaeresis
 
     /**
-     * Frame files, kept apart so a test can drop them wholesale and exercise the
-     * absent-`phrases/` case. `learning-since-year` is German-only (never joins), and `pt`
+     * Frame files. `learning-since-year` is German-only (never joins), and `pt`
      * is realized although no trainer pack covers it (the availability gate).
      * `numberNotes` covers all three reader cases: sw authors both readers, uk English
      * only (the fallback), de and pt none at all.
      */
-    val drills: Map<String, String> = mapOf(
+    private val drills: Map<String, String> = mapOf(
         "phrases/frames.json" to """
             [ { "slug": "bus-arrives-at", "slot": "clock" },
               { "slug": "i-have-n-keys", "slot": "numbers" },
@@ -68,11 +67,11 @@ internal object Fixture {
     )
 
     /**
-     * Inflected language names, kept apart like [drills] so a test can drop them. Coverage
-     * is deliberately partial: en and pt author no table at all, sw names no pt, and uk's
-     * sw entry omits `speak` (the fallback to `name`).
+     * Inflected language names.
+     * Coverage is deliberately partial: en and pt author no table at all, sw names no pt,
+     * and uk's sw entry omits `speak` (the fallback to `name`).
      */
-    val names: Map<String, String> = mapOf(
+    private val names: Map<String, String> = mapOf(
         "language-names/de.json" to """
             { "languageNames": {
                 "de": { "name": "Deutsch", "in": "auf Deutsch" },

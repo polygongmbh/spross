@@ -46,33 +46,20 @@ class CatalogArticleAudioLintTest {
     }
 
     /**
-     * One spoken form, one sound — the words' rule, applied inside the section. Two entries
-     * whose article forms collide (de `die Bank`) have no right answer, so the converter
+     * One spoken form, one sound — the words' rule, applied inside the section, for the
+     * articled form and for the bare word inside it, which a bare lookup also answers with.
+     * Two entries colliding on either (de `die Bank`) have no right answer, so the converter
      * resolves them rather than letting the runtime pick.
      */
     @Test
-    fun noTwoArticleEntriesClaimOneSpokenForm() {
+    fun noTwoArticleEntriesClaimOneSpokenFormOrBareWord() {
         for ((lang, manifest) in catalog.audio) {
-            val byKey = manifest.articles.entries.groupBy { speechKey(checkNotNull(it.value.matches)) }
-            for ((key, group) in byKey) {
-                val digests = group.mapTo(mutableSetOf()) { it.value.sha256 }
-                assertEquals(1, digests.size, "audio/$lang: \"$key\" is claimed by ${group.map { it.key }}")
-            }
-        }
-    }
-
-    /**
-     * The word index's half of the collision rule: one file answers a bare lookup for the
-     * word inside it, so two article entries speaking one word have the same no-right-answer
-     * problem the spoken forms do, and the runtime would return neither.
-     */
-    @Test
-    fun noTwoArticleEntriesClaimOneBareWord() {
-        for ((lang, manifest) in catalog.audio) {
-            val byWord = manifest.articles.entries.groupBy { speechKey(checkNotNull(it.value.word)) }
-            for ((word, group) in byWord) {
-                val digests = group.mapTo(mutableSetOf()) { it.value.sha256 }
-                assertEquals(1, digests.size, "audio/$lang: \"$word\" is claimed by ${group.map { it.key }}")
+            for (key in listOf<(AudioRecording) -> String?>({ it.matches }, { it.word })) {
+                val byKey = manifest.articles.entries.groupBy { speechKey(checkNotNull(key(it.value))) }
+                for ((spoken, group) in byKey) {
+                    val digests = group.mapTo(mutableSetOf()) { it.value.sha256 }
+                    assertEquals(1, digests.size, "audio/$lang: \"$spoken\" is claimed by ${group.map { it.key }}")
+                }
             }
         }
     }

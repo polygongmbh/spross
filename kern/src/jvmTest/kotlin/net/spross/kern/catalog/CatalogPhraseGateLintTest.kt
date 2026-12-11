@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
  * a phrase realized in a language whose component card is NOT waits forever on a card
  * that will never exist there — a no-go, silent until this test.
  *
- * [CatalogLintTest.conceptReferencesResolveSameArea] already holds that every component
+ * The parser already holds that every component
  * resolves to a same-area, non-phrase concept, so a component here is always a key into
  * this SAME area's [CatalogArea.realizations].
  */

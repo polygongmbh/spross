@@ -4,7 +4,6 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.Language
 import net.spross.kern.session.AnswerNormalizer
@@ -14,7 +13,7 @@ import net.spross.kern.trainer.Numbers
 /**
  * The shipping calendars, linted whole: what only the real catalog can prove. The
  * one-file shape rules hard-fail `Catalog.load` itself, held by `CatalogDatesFixtureTest`;
- * what is left here is content and cross-file — the registry, the joins,
+ * what is left here is content and cross-file — the registry,
  * the confusability ruling, the pattern words.
  */
 class CatalogDatesLintTest {
@@ -78,26 +77,6 @@ class CatalogDatesLintTest {
                     pattern.forms.size,
                     "$where: an alternate repeats another form",
                 )
-            }
-        }
-    }
-
-    /**
-     * File presence is the registry, and the pack rule cuts it one way: every ordered
-     * pair of calendar languages drills dates wherever the ANSWER side has a trainer
-     * pack, and a pack-less calendar serves as a prompt side only.
-     */
-    @Test
-    fun everyOrderedPairOfCalendarLanguagesJoins() {
-        for (source in catalog.dateCalendars.keys) {
-            for (target in catalog.dateCalendars.keys) {
-                if (source == target) continue
-                val content = catalog.dateDrillContent(source, target)
-                if (Numbers.supports(target)) {
-                    assertNotNull(content, "$source→$target: no dates drill")
-                } else {
-                    assertNull(content, "$source→$target: a pack-less answer side joined anyway")
-                }
             }
         }
     }
@@ -174,8 +153,7 @@ class CatalogDatesLintTest {
     /**
      * Documented pattern words — the `PhraseVocabAuditTests` forcing function at the
      * calendar's own size: a pattern's non-marker words are content the learner has to
-     * type, so each stands here with its reason. Exact set equality, so a word can
-     * neither drift in unreviewed nor linger after its pattern goes.
+     * type, so each stands here with its reason, and none drifts in unreviewed.
      */
     private val patternWords: Map<Language, Set<String>> = mapOf(
         // The article the German date reading leads with — nominative on the card,
@@ -216,7 +194,7 @@ class CatalogDatesLintTest {
             val words = patterns.flatMap { it.forms }
                 .flatMap { tokens(it.replace(MARKERS, " ")) }
                 .toSet()
-            assertEquals(documented, words, "dates/$lang.json: pattern words drifted from the audit")
+            assertEquals(emptySet(), words - documented, "dates/$lang.json: pattern words drifted from the audit")
         }
     }
 

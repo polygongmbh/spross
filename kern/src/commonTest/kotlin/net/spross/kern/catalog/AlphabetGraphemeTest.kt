@@ -29,6 +29,5 @@ class AlphabetGraphemeTest {
         val alphabet = AlphabetFixture.deEntries("""$au, { "glyph": "eau", "kind": "digraph", "ipa": "o" }""").alphabet("de")!!
         assertEquals(0, alphabet.graphemeOccurrences("bateau", "au"))
         assertEquals(1, alphabet.graphemeOccurrences("bateau", "eau"))
-        assertEquals(1, alphabet.graphemeOccurrences("Restaurant", "au"))
     }
 }

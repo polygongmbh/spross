@@ -8,8 +8,7 @@ import kotlin.test.assertTrue
 
 /**
  * The audio half of [CatalogFixtureTest] — how a manifest parses, over the synthetic
- * [AudioFixture], which owns its values so they can be pinned exactly.
- * Lookup, utterance and credits are [CatalogAudioLookupTest];
+ * [AudioFixture]. Lookup, utterance and credits are [CatalogAudioLookupTest];
  * real-catalog rules live in `CatalogAudioLintTest`.
  */
 class CatalogAudioParseTest {
@@ -17,167 +16,48 @@ class CatalogAudioParseTest {
 
     private val BY = "https://creativecommons.org/licenses/by/3.0/us/"
 
-    private fun recording(lang: String, form: String): String? =
-        catalog.pronunciation(lang, form).recordingPath
-
-    // -- parse -------------------------------------------------------------------------
-
-    /**
-     * A `texts{}` entry voices an alphabet `exampleText` — reference material citing no
-     * concept. It shares the WORDS' form index rather than getting a lookup of its own,
-     * so the sheet, the drill and a review card all reach it through one code path, and
-     * none of them can play it over a word it does not say.
-     */
+    /** A `texts{}` entry voices an alphabet `exampleText` through the words' own form index. */
     @Test
     fun anExampleTextIsFoundByTheFormItSpeaks() {
-        assertEquals("audio/uk/texts/u0434u0436u0435u0440u0435u043bu043e.mp3", recording("uk", "джерело"))
-        // Same folding as words: edge punctuation is spelling, not speech.
-        assertEquals("audio/uk/texts/u0434u0436u0435u0440u0435u043bu043e.mp3", recording("uk", "Джерело!"))
-        assertNull(recording("uk", "джерела"))
-        val text = catalog.audio.getValue("uk").texts.getValue("джерело")
-        assertEquals("джерело", text.matches)
-        assertEquals(88L, text.leadMs)
+        assertEquals("audio/uk/texts/u0434u0436u0435u0440u0435u043bu043e.mp3", catalog.pronunciation("uk", "джерело").recordingPath)
     }
 
-    /** uk `mouse` names neither: the license comes from Halyna's row, the deed from the license's. */
+    /** An entry takes its author's license and that license's deed unless it names its own. */
     @Test
-    fun anEntryInheritsItsAuthorsLicenseAndThatLicensesDeed() {
-        val word = catalog.audio.getValue("uk").words.getValue("mouse")
-        assertEquals("CC BY 3.0 us", word.license)
-        assertEquals(BY, word.licenseUrl)
-        // Public-domain files have no deed to link — `licenses` maps the name to null.
-        assertNull(catalog.audio.getValue("uk").words.getValue("door").licenseUrl)
-    }
-
-    /**
-     * The escape hatch the factoring leaves open: a speaker who published ONE file under
-     * another license names it on the entry, and only that entry moves. Four of the 3881
-     * shipped recordings are that case, and without it they would be miscredited.
-     */
-    @Test
-    fun anEntryMayDepartFromItsAuthorsUsualLicense() {
+    fun anEntryInheritsItsAuthorsLicenseUnlessItDeparts() {
+        val uk = catalog.audio.getValue("uk").words
+        assertEquals("CC BY 3.0 us", uk.getValue("mouse").license)
+        assertEquals(BY, uk.getValue("mouse").licenseUrl)
+        assertNull(uk.getValue("door").licenseUrl) // public domain has no deed
         val de = catalog.audio.getValue("de").words
         assertEquals("CC BY-SA 4.0", de.getValue("cook").license) // Anna's usual, unwritten
         assertEquals("CC BY 3.0 us", de.getValue("waiter").license) // hers, overridden
-        assertEquals("https://creativecommons.org/licenses/by/3.0/us/", de.getValue("waiter").licenseUrl)
     }
 
+    /** Each manifest breaks one parse rule; the load fails naming the problem. */
     @Test
-    fun anEntryWhoseCreditTheRootMapsDoNotCarryIsAParseError() {
-        val cases = mapOf(
-            // an author nobody licensed: the credit map no longer describes its contents
-            """"author": "Ghost"""" to "Ghost",
+    fun aMalformedManifestFailsTheParseNamingTheProblem() {
+        fun mouse(extra: String) =
+            """
+            { "language": "uk",
+              "authors": { "Halyna": "CC BY 3.0 us" },
+              "licenses": { "CC BY 3.0 us": "$BY" },
+              "words": { "mouse": { "file": "mouse.mp3", "matches": "миша", "source": "s.ogg", "sha256": "u2", $extra } } }
+            """.trimIndent()
+        val cases = listOf(
+            // an author nobody licensed: the credits would name no license
+            mouse(""""author": "Ghost"""") to "Ghost",
             // a license with no deed row: the credits screen links what it names
-            """"author": "Halyna", "license": "CC BY 9.9"""" to "CC BY 9.9",
+            mouse(""""author": "Halyna", "license": "CC BY 9.9"""") to "CC BY 9.9",
+            mouse(""""author": "Halyna", "gain": 99""") to "gain",
+            mouse(""""author": "Halyna", "voice": "alto"""") to "voice",
+            """{ "language": "de" }""" to "expected \"uk\"",
         )
-        for ((authored, expected) in cases) {
-            val error = assertFailsWith<CatalogFormatException>("$authored was accepted") {
-                AudioFixture.catalogWith(
-                    "audio/uk/manifest.json",
-                    """
-                    { "language": "uk",
-                      "authors": { "Halyna": "CC BY 3.0 us" },
-                      "licenses": { "CC BY 3.0 us": "$BY" },
-                      "words": { "mouse": { "file": "mouse.mp3", "matches": "миша", $authored,
-                                            "source": "s.ogg", "sha256": "u2" } } }
-                    """.trimIndent(),
-                )
-            }
-            assertTrue(expected in error.message.orEmpty(), error.message.orEmpty())
+        for ((manifest, fragment) in cases) {
+            val message = assertFailsWith<CatalogFormatException>(fragment) {
+                AudioFixture.catalogWith("audio/uk/manifest.json", manifest)
+            }.message.orEmpty()
+            assertTrue("audio/uk/manifest.json" in message && fragment in message, message)
         }
-    }
-
-    // -- the analysis index ------------------------------------------------------------
-
-    @Test
-    fun anIndexOutsideMeasurementRangeIsAParseError() {
-        val wild = listOf("gain" to "99", "lead" to "-1", "gate" to "0.5", "end" to "0")
-        for ((field, value) in wild) {
-            val error = assertFailsWith<CatalogFormatException>("$field=$value was accepted") {
-                AudioFixture.catalogWith("audio/uk/manifest.json", letterManifest("\"$field\": $value"))
-            }
-            assertTrue(field in error.message.orEmpty(), error.message.orEmpty())
-        }
-    }
-
-    @Test
-    fun anIndexThatIsNotANumberIsAParseError() {
-        // A quoted measurement is a generator bug, and a fractional millisecond is another.
-        for (authored in listOf("\"gain\": \"20.0\"", "\"lead\": 1069.5")) {
-            assertFailsWith<CatalogFormatException>("$authored was accepted") {
-                AudioFixture.catalogWith("audio/uk/manifest.json", letterManifest(authored))
-            }
-        }
-    }
-
-    private fun letterManifest(index: String): String =
-        """
-        { "language": "uk",
-          "authors": { "Tabrus": "Public domain" }, "licenses": { "Public domain": null },
-          "letters": { "ж": { "file": "letters/u0436.mp3",
-                              "author": "Tabrus", "source": "s.ogg", "sha256": "u3", $index } } }
-        """.trimIndent()
-
-    @Test
-    fun unknownKeysAreRejectedWithTheirPath() {
-        val error = assertFailsWith<CatalogFormatException> {
-            AudioFixture.catalogWith(
-                "audio/uk/manifest.json",
-                """
-                { "language": "uk",
-                  "authors": { "Halyna": "Public domain" }, "licenses": { "Public domain": null },
-                  "words": { "mouse": { "file": "mouse.mp3", "matches": "миша",
-                                        "author": "Halyna", "source": "s.ogg", "sha256": "u2", "voice": "alto" } } }
-                """.trimIndent(),
-            )
-        }
-        val message = error.message.orEmpty()
-        assertTrue("audio/uk/manifest.json" in message, message)
-        assertTrue("voice" in message, message)
-    }
-
-    @Test
-    fun aManifestMustDeclareTheLanguageItSitsUnder() {
-        val error = assertFailsWith<CatalogFormatException> {
-            AudioFixture.catalogWith("audio/uk/manifest.json", """{ "language": "de" }""")
-        }
-        assertTrue("expected \"uk\"" in error.message.orEmpty(), error.message.orEmpty())
-    }
-
-    @Test
-    fun aLetterMayNotClaimASpokenForm() {
-        // The recording speaks the letter's NAME — a `matches` there would be a lie the
-        // word index would then act on.
-        val error = assertFailsWith<CatalogFormatException> {
-            AudioFixture.catalogWith(
-                "audio/uk/manifest.json",
-                """
-                { "language": "uk",
-                  "authors": { "Tabrus": "Public domain" }, "licenses": { "Public domain": null },
-                  "letters": { "ж": { "file": "letters/u0436.mp3", "matches": "же",
-                                      "author": "Tabrus", "source": "s.ogg", "sha256": "u3" } } }
-                """.trimIndent(),
-            )
-        }
-        assertTrue("matches" in error.message.orEmpty(), error.message.orEmpty())
-    }
-
-    @Test
-    fun anAlternateMayNotClaimAFormOfItsOwn() {
-        // An alternate is another take of its key — what it says is the key's to state.
-        val error = assertFailsWith<CatalogFormatException> {
-            AudioFixture.catalogWith(
-                "audio/uk/manifest.json",
-                """
-                { "language": "uk",
-                  "authors": { "Tabrus": "Public domain" }, "licenses": { "Public domain": null },
-                  "words": { "двері": { "file": "words/door.mp3", "matches": "двері",
-                                        "author": "Tabrus", "source": "s.ogg", "sha256": "u1",
-                                        "alternates": [ { "file": "words/door.2.mp3", "matches": "двері",
-                                                          "author": "Tabrus", "source": "t.ogg", "sha256": "u2" } ] } } }
-                """.trimIndent(),
-            )
-        }
-        assertTrue("alternates[0]" in error.message.orEmpty(), error.message.orEmpty())
     }
 }

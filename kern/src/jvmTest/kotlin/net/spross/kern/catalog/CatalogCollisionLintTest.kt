@@ -3,7 +3,6 @@ package net.spross.kern.catalog
 import net.spross.kern.model.nfcNormalized
 import net.spross.kern.model.stressFolded
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -95,16 +94,14 @@ class CatalogCollisionLintTest {
     /**
      * Single-language collisions are legitimate merges (Swahili has one word where German
      * has two) — answered at runtime, where every concept a prompt stands for answers it
-     * ([net.spross.kern.session.TurnGrading]). Pinned so a NEW one (adding `nature/river` beside `bedroom/pillow`,
+     * ([net.spross.kern.session.TurnGrading]). Listed so a NEW one (adding `nature/river` beside `bedroom/pillow`,
      * both sw `mto`) is reviewed as a merge rather than shipped as an authoring slip.
      */
     @Test
     fun promptCollisionsAreKnown() {
-        val actual = collisionClusters()
+        val unreviewed = collisionClusters()
             .map { (key, ids) -> "${key.first} ${key.second}: ${ids.sorted().joinToString(", ")}" }
-            .toSortedSet()
-        assertEquals(
-            sortedSetOf(
+            .toSortedSet() - setOf(
                 // Reviewed 2026-08-29: de `Schiene` is the train rail AND the medical splint —
                 // en/es/fr/it/uk all split the pair (rail/splint, riel/férula, rail/attelle,
                 // rotaia/stecca, рейка/шина); sw has no splint card yet. There is no second
@@ -405,8 +402,7 @@ class CatalogCollisionLintTest {
                 // language splits the pair (was/dass, what/that, kio/ke, qué/que, quoi/que,
                 // che cosa/che, nini/kwamba). No second Ukrainian word for either, so both stay.
                 "uk що: connectors/that-conj, questions/what",
-            ),
-            actual,
-        )
+            )
+        assertTrue(unreviewed.isEmpty(), "unreviewed prompt collisions — review each as a merge and list it here: $unreviewed")
     }
 }

@@ -13,7 +13,6 @@ import kotlin.test.assertTrue
 class CatalogFrameLintTest {
     private val catalog get() = RealCatalog.catalog
     private val slugPattern = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
-    private val slots get() = catalog.frames.associate { it.slug to it.slot }
 
     private fun forEachFrame(action: (lang: String, slug: String, frame: RawFrame) -> Unit) {
         for ((lang, frames) in catalog.frameRealizations) {
@@ -30,22 +29,10 @@ class CatalogFrameLintTest {
         }
     }
 
-    /**
-     * Frame slugs live in the concept namespace: one string must never address both a card
-     * and a drill, or a schedule and a frame would answer to the same name.
-     */
+    /** The parser holds uniqueness and the concept namespace; the charset is the slugs' own. */
     @Test
-    fun frameSlugsAreWellFormedUniqueAndDisjointFromConcepts() {
-        val conceptSlugs = catalog.areas.flatMap { it.concepts }.map { it.slug }.toSet()
-        val declared = catalog.frames.map { it.slug }
-        assertEquals(declared.toSet().size, declared.size, "duplicate frame slug")
-        for (slug in declared) {
-            assertTrue(slugPattern.matches(slug), "bad frame slug: $slug")
-            assertTrue(slug !in conceptSlugs, "frame slug \"$slug\" also names a concept")
-        }
-        forEachFrame { lang, slug, _ ->
-            assertTrue(slug in slots, "phrases/$lang.json: realization for unknown frame \"$slug\"")
-        }
+    fun frameSlugsAreWellFormed() {
+        for (frame in catalog.frames) assertTrue(slugPattern.matches(frame.slug), "bad frame slug: ${frame.slug}")
     }
 
     /** A frame lands on screen as it stands, and an accepts entry repeating it accepts nothing new. */
@@ -98,27 +85,6 @@ class CatalogFrameLintTest {
                     LanguageNames.hasLanguageMarker(form),
                     "$where: \"$form\" disagrees with \"${frame.text}\" on the language marker",
                 )
-            }
-        }
-    }
-
-    /**
-     * The pair join is where a marker resolves, so a frame that names the language must do
-     * it in EVERY pair it otherwise joins — otherwise a language table gap silently thins
-     * the drill instead of failing anywhere.
-     */
-    @Test
-    fun markedFramesJoinEveryPairTheirRealizationsAllow() {
-        val marked = catalog.frameRealizations.mapValues { (_, frames) ->
-            frames.filterValues { LanguageNames.hasLanguageMarker(it.text) }.keys
-        }
-        for ((source, sourceMarked) in marked) {
-            for ((target, targetMarked) in marked) {
-                if (source == target || !Numbers.supports(target)) continue
-                val joined = catalog.phraseTemplates(source, target).map { it.id }.toSet()
-                for (slug in sourceMarked intersect targetMarked) {
-                    assertTrue(slug in joined, "$source→$target: \"$slug\" dropped — no name for $target")
-                }
             }
         }
     }

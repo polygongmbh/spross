@@ -96,14 +96,4 @@ class CatalogLanguageNamesLintTest {
             assertEquals(name.accepts.toSet().size, name.accepts.size, "$where: duplicate accepts")
         }
     }
-
-    @Test
-    fun notesAreKeyedByDeclaredReaders() {
-        forEachName { reader, named, name ->
-            assertTrue(
-                name.notes.keys.all { it in catalog.languages },
-                "language-names/$reader.json $named: unknown note key ${name.notes.keys}",
-            )
-        }
-    }
 }

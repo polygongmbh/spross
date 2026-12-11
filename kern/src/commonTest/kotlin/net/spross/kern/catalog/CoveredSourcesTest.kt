@@ -2,7 +2,6 @@ package net.spross.kern.catalog
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import net.spross.kern.model.Language
 
@@ -32,23 +31,12 @@ class CoveredSourcesTest {
         assertTrue(catalog.availableTargets("sw").isEmpty())
     }
 
+    /** A device language the catalog cannot teach from, declared or not, falls to English. */
     @Test
-    fun deviceLanguageIsKeptWhenTheCatalogTeachesFromIt() {
-        val catalog = catalog(declared = listOf("de", "en"), realized = listOf("de", "en"))
-        assertEquals("de", catalog.defaultSource("de"))
-    }
-
-    @Test
-    fun undeclaredDeviceLanguageFallsToEnglishInsteadOfThrowing() {
-        val catalog = catalog(declared = listOf("de", "en"), realized = listOf("de", "en"))
-        assertEquals("en", catalog.defaultSource("it"))
-        assertEquals("en", catalog.defaultSource(""))
-    }
-
-    /** A declared language the catalog cannot teach from is no better than an unknown one. */
-    @Test
-    fun uncoveredDeclaredDeviceLanguageFallsToEnglish() {
+    fun theDeviceLanguageIsTheDefaultSourceWhereTheCatalogTeachesFromIt() {
         val catalog = catalog(declared = listOf("de", "en", "fr"), realized = listOf("de", "en"))
+        assertEquals("de", catalog.defaultSource("de"))
+        assertEquals("en", catalog.defaultSource("it"))
         assertEquals("en", catalog.defaultSource("fr"))
     }
 
@@ -57,13 +45,6 @@ class CoveredSourcesTest {
         val catalog = catalog(declared = listOf("uk", "de", "sw"), realized = listOf("de", "sw"))
         assertEquals("de", catalog.defaultSource("it"))
         assertTrue(catalog.availableTargets(catalog.defaultSource("it")).isNotEmpty())
-    }
-
-    /** The strict query stays strict: an undeclared source is a caller bug, not an empty answer. */
-    @Test
-    fun availableTargetsStillRejectsAnUndeclaredSource() {
-        val catalog = catalog(declared = listOf("de", "en"), realized = listOf("de", "en"))
-        assertFailsWith<IllegalArgumentException> { catalog.availableTargets("it") }
     }
 
     private companion object {

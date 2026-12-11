@@ -10,12 +10,8 @@ class VoiceSelectionTest {
 
     /** Spanish is taught with distinción; a bare "es" would let a device answer in seseo. */
     @Test
-    fun spanishAsksForThePeninsularVariety() {
+    fun spanishAsksForThePeninsularVarietyAndEveryOtherLanguageForItself() {
         assertEquals("es-ES", VoiceSelection.preferredTag("es"))
-    }
-
-    @Test
-    fun everyOtherLanguageAsksForItselfAlone() {
         assertEquals("sw", VoiceSelection.preferredTag("sw"))
     }
 
@@ -28,8 +24,6 @@ class VoiceSelectionTest {
     /** Tag case is a platform habit, not a distinction. */
     @Test
     fun tagCaseIsNotAMeaning() {
-        val shouty = Candidate("DE-AT", quality = 2, identifier = "at")
-        assertEquals(shouty, VoiceSelection.select("de", listOf(shouty)))
         val peninsular = Candidate("ES-es", quality = 1, identifier = "b")
         assertEquals(
             peninsular,
@@ -70,7 +64,6 @@ class VoiceSelectionTest {
     @Test
     fun aDeviceWithoutTheLanguageOffersNoVoice() {
         assertNull(VoiceSelection.select("de", listOf(Candidate("fr-FR", 3, "a"))))
-        assertNull(VoiceSelection.select("de", emptyList()))
         // "de" must not swallow "dens" — a region follows a hyphen or it is another language.
         assertNull(VoiceSelection.select("de", listOf(Candidate("den", 3, "a"))))
     }

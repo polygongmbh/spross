@@ -59,33 +59,17 @@ class CatalogAudioProvenanceTest {
             }
         }
         for ((lang, manifest) in catalog.audio) {
-            for ((form, recording) in manifest.words) {
-                // why: every section but the letters is keyed by the form it speaks, so a
-                // merge, rename or move of the concept it was fetched for never touches it;
-                // the two disagreeing would index the recording under a word it does not say.
-                assertEquals(form, recording.matches, "audio/$lang word \"$form\": key is not what it speaks")
-            }
-            for ((form, recording) in manifest.articles) {
-                assertEquals(form, recording.matches, "audio/$lang article \"$form\": key is not what it speaks")
-            }
-            for ((glyph, recording) in manifest.letters) {
-                assertEquals(null, recording.matches, "audio/$lang letter \"$glyph\": letters speak a name")
-            }
-            for ((form, recording) in manifest.texts) {
-                // why: the key IS the spoken form for a text entry — it has no slug to be
-                // keyed by, and the two disagreeing would index the recording under a word
-                // it does not say.
-                assertEquals(form, recording.matches, "audio/$lang text \"$form\": key is not what it speaks")
-            }
-            for ((form, recording) in manifest.calendar) {
-                // why: `texts`' rule for `texts`' reason — the key IS the spoken form, there
-                // being no slug for a weekday to be keyed by.
-                assertEquals(form, recording.matches,
-                             "audio/$lang calendar \"$form\": key is not what it speaks")
-            }
-            for ((form, recording) in manifest.countries) {
-                assertEquals(form, recording.matches,
-                             "audio/$lang country \"$form\": key is not what it speaks")
+            // why: every section but the letters is keyed by the form it speaks, so a merge,
+            // rename or move of a concept never touches it; the two disagreeing would index
+            // the recording under a word it does not say.
+            val keyed = mapOf(
+                "word" to manifest.words, "article" to manifest.articles, "text" to manifest.texts,
+                "calendar" to manifest.calendar, "country" to manifest.countries,
+            )
+            for ((section, entries) in keyed) {
+                for ((form, recording) in entries) {
+                    assertEquals(form, recording.matches, "audio/$lang $section \"$form\": key is not what it speaks")
+                }
             }
         }
     }

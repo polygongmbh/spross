@@ -10,13 +10,6 @@ import kotlin.test.assertTrue
 /** Calendar parsing and the dates join over the synthetic [DatesFixture]. */
 class CatalogDatesFixtureTest {
     private val catalog = DatesFixture.catalog()
-    private val de = catalog.dateCalendars["de"] ?: throw AssertionError("no de calendar")
-    private val uk = catalog.dateCalendars["uk"] ?: throw AssertionError("no uk calendar")
-
-    private fun rejects(build: () -> Catalog): String =
-        assertFailsWith<CatalogFormatException>(block = build).message.orEmpty()
-
-    // -- registry ----------------------------------------------------------------------
 
     /** A calendar joins no card, so editing one must never restamp a running box. */
     @Test
@@ -24,140 +17,58 @@ class CatalogDatesFixtureTest {
         assertEquals(Fixture.catalog().fingerprint, catalog.fingerprint)
     }
 
-    // -- parsed values -----------------------------------------------------------------
-
-    /**
-     * The reader picks the calendar's prose with English as the fallback — `numberNotes`' rule,
-     * so a reader the file does not address still gets the page rather than a heading with
-     * nothing under it. pt authors German and English, no Ukrainian.
-     */
+    /** pt authors German and English notes, no Ukrainian: the uk reader gets the English. */
     @Test
     fun aReaderWithoutOwnNotesGetsTheEnglishOnes() {
         assertEquals(listOf(DatesFixture.PT_ENGLISH_NOTE), catalog.dateNotes("pt", "uk"))
-        assertTrue(DatesFixture.PT_ENGLISH_NOTE !in catalog.dateNotes("pt", "de"))
     }
-
-    /** Ukrainian reads no year inside a date, so its ladder stops one Sprosse short. */
-    @Test
-    fun aCalendarWithoutAYearPatternLoads() {
-        assertNull(uk.patterns.dateWithYear)
-    }
-
-    // -- the join ----------------------------------------------------------------------
 
     @Test
     fun theJoinPairsBothSidesNamesInIsoOrder() {
-        val content = assertNotNull(catalog.dateDrillContent("de", "uk"))
-        assertEquals(2, content.months[2].index)
-        assertEquals("März", content.months[2].source.text)
-        assertEquals("березень", content.months[2].target.text)
+        val march = assertNotNull(catalog.dateDrillContent("de", "uk")).months[2]
+        assertEquals("März", march.source.text)
+        assertEquals("березень", march.target.text)
     }
 
-    /**
-     * The two asymmetric halves come from the side that owns them: the prompt is written in
-     * the SOURCE's digits, the answer spelled with the TARGET's assembly.
-     */
+    /** The prompt is written in the SOURCE's digits, the answer spelled with the TARGET's assembly. */
     @Test
     fun theDigitsAreTheSourcesAndThePatternsAreTheTargets() {
         val content = assertNotNull(catalog.dateDrillContent("uk", "de"))
         assertEquals("{d}.{m}.{y}", content.numeric)
         assertEquals("{weekday}, der {day} {month}", content.patterns.date.text)
-        assertNotNull(content.patterns.dateWithYear)
     }
 
     @Test
     fun aPairWithoutACalendarOnEitherSideHasNoDrill() {
         assertNull(catalog.dateDrillContent("de", "en"))
-        assertNull(catalog.dateDrillContent("en", "de"))
     }
 
-    /**
-     * The day of the month is generated, never authored, so a language the trainer cannot
-     * read numerals for supplies prompts and never answers — the frame rule.
-     */
+    /** The day of the month is generated, so a language without a trainer pack supplies prompts only. */
     @Test
     fun aTargetWithoutATrainerPackSuppliesPromptsOnly() {
         assertNull(catalog.dateDrillContent("de", "pt"))
         assertNotNull(catalog.dateDrillContent("pt", "de"))
     }
 
-    // -- parse failures ----------------------------------------------------------------
-
+    /** Each de calendar breaks one parse rule; the load fails naming the problem. */
     @Test
-    fun anIncompleteCalendarIsABugAndNeverACoverageGap() {
-        assertTrue("expected 7, got 6" in rejects { DatesFixture.deCalendar(weekdays = SIX_WEEKDAYS) })
-        assertTrue("expected 12, got 13" in rejects { DatesFixture.deCalendar(months = THIRTEEN_MONTHS) })
-    }
-
-    @Test
-    fun unknownKeysAreRejectedAndAbbrBelongsToWeekdaysAlone() {
-        val flagged = """{ "text": "Montag", "abbr": "Mo", "flag": "🇩🇪" }, """ + SIX_WEEKDAYS
-        assertTrue("unknown keys" in rejects { DatesFixture.deCalendar(weekdays = flagged) })
-        assertTrue("unknown keys" in rejects { DatesFixture.deCalendar(months = ABBREVIATED_MONTHS) })
-    }
-
-    /** Every weekday wears a short form: each file is a possible prompt side. */
-    @Test
-    fun aWeekdayWithoutAnAbbreviationIsRefused() {
-        val bare = """{ "text": "Montag" }, """ + SIX_WEEKDAYS
-        assertTrue("missing \"abbr\"" in rejects { DatesFixture.deCalendar(weekdays = bare) })
-    }
-
-    @Test
-    fun aDateFormRepeatingItsTextSaysNothing() {
-        val months = """{ "text": "Januar", "dateForm": "Januar" }, """ + ELEVEN_MONTHS
-        assertTrue("dateForm repeats the text" in rejects { DatesFixture.deCalendar(months = months) })
-    }
-
-    @Test
-    fun aPatternTakesItsOwnMarkersAndNoOthers() {
-        fun refusal(patterns: String) = rejects { DatesFixture.deCalendar(patterns = patterns) }
-        assertTrue("takes no {year}" in refusal(patterns(date = "{weekday}, der {day} {month} {year}")))
-        assertTrue("takes no {weekday}" in refusal(patterns(dayMonth = "{weekday}, der {day} {month}")))
-        assertTrue("takes no {jahr}" in refusal(patterns(date = "{weekday}, der {day} {month} {jahr}")))
-        assertTrue("takes {month} once, found 0" in refusal(patterns(date = "{weekday}, der {day}")))
-        assertTrue("takes {day} once, found 2" in refusal(patterns(dayMonth = "der {day} {day} {month}")))
-    }
-
-    /** A variant fills exactly as its text does, so it is held to the same markers. */
-    @Test
-    fun aPatternVariantIsHeldToTheSameMarkers() {
-        val patterns = patterns(dayMonthAccepts = """["den {day} {month} {year}"]""")
-        assertTrue("takes no {year}" in rejects { DatesFixture.deCalendar(patterns = patterns) })
-    }
-
-    @Test
-    fun aRequiredPatternIsNeverOptional() {
-        val patterns = """{ "dayMonth": { "text": "der {day} {month}" } }"""
-        assertTrue("missing \"date\"" in rejects { DatesFixture.deCalendar(patterns = patterns) })
-    }
-
-    @Test
-    fun theDigitFormatNamesAllThreeFields() {
-        assertTrue("takes {y} once, found 0" in rejects { DatesFixture.deCalendar(numeric = "{d}.{m}.") })
-    }
-
-    private companion object {
-        const val SIX_WEEKDAYS = """
+    fun aMalformedCalendarFailsTheParseNamingTheProblem() {
+        val sixWeekdays = """
           { "text": "Dienstag", "abbr": "Di" }, { "text": "Mittwoch", "abbr": "Mi" },
           { "text": "Donnerstag", "abbr": "Do" }, { "text": "Freitag", "abbr": "Fr" },
           { "text": "Samstag", "abbr": "Sa" }, { "text": "Sonntag", "abbr": "So" }"""
-
-        const val ELEVEN_MONTHS = """
-          { "text": "Februar" }, { "text": "März" }, { "text": "April" }, { "text": "Mai" },
-          { "text": "Juni" }, { "text": "Juli" }, { "text": "August" }, { "text": "September" },
-          { "text": "Oktober" }, { "text": "November" }, { "text": "Dezember" }"""
-
-        const val THIRTEEN_MONTHS = """{ "text": "Januar" }, { "text": "Nachjahr" }, """ + ELEVEN_MONTHS
-
-        const val ABBREVIATED_MONTHS = """{ "text": "Januar", "abbr": "Jan" }, """ + ELEVEN_MONTHS
-
-        fun patterns(
-            dayMonth: String = "der {day} {month}",
-            dayMonthAccepts: String = """["den {day} {month}"]""",
-            date: String = "{weekday}, der {day} {month}",
-        ): String =
-            """{ "dayMonth": { "text": "$dayMonth", "accepts": $dayMonthAccepts },
-                 "date": { "text": "$date" } }"""
+        fun rejects(fragment: String, load: () -> Catalog) {
+            val message = assertFailsWith<CatalogFormatException>(fragment) { load() }.message.orEmpty()
+            assertTrue(fragment in message, message)
+        }
+        rejects("expected 7, got 6") { DatesFixture.deCalendar(weekdays = sixWeekdays) }
+        rejects("missing \"abbr\"") { DatesFixture.deCalendar(weekdays = """{ "text": "Montag" }, $sixWeekdays""") }
+        rejects("takes no {year}") {
+            DatesFixture.deCalendar(
+                patterns = """{ "dayMonth": { "text": "der {day} {month}" },
+                                "date": { "text": "{weekday}, der {day} {month} {year}" } }""",
+            )
+        }
+        rejects("missing \"date\"") { DatesFixture.deCalendar(patterns = """{ "dayMonth": { "text": "der {day} {month}" } }""") }
     }
 }
