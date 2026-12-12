@@ -14,7 +14,7 @@ with an assessment or just basic judgement and start with a grown orchard."
   Not CEFR: the catalog is curated around situations rather than a syllabus,
   and its order is already the order the box teaches in.
 - The figures are the join's, not the catalog's: coverage differs between pairs, so each pair counts its own words.
-- The floors count single words; phrases are placed along with their words (below).
+- The floors count single words; a placement covers their areas whole (below).
 - The last shelf is never placed, so a placement always leaves something to learn.
 
 ## The check
@@ -53,13 +53,14 @@ An optional short check raises the floor where the learner's words reach further
   the seeded span comes due spread over months rather than in one wave,
   and the frontier — where a placement is likeliest wrong — comes first.
   The difficulty is a first Good's.
-- **A phrase is placed with its words** (owner, 2026-12): once every word it is built from is placed,
-  or — naming no words — once it stands among placed words in the order.
-  It starts at half its weakest word's seed:
+- **A placed area is placed whole** (owner, 2026-12): its phrases and idioms with its words,
+  so the box's count and the area bars read as a learner at that level expects —
+  standalone expressions such as greetings name no words to follow.
+  A phrase in a later area is placed once every word it is built from is.
+  Such a card starts at half the seed it leans on — its weakest word's, or the word's before it in the order:
   the learner knows the words, but nobody has asked the sentence,
-  and following its words spreads the phrases over the same months.
+  and following its words spreads these cards over the same months.
   Otherwise every phrase of the placed shelves would unlock at once and lead the first rounds as new cards, ahead of the next shelf's words.
-  Idioms stay unplaced, since knowing the words says nothing about the figure.
 - A wrong placement corrects itself:
   a placed word's first review is an ordinary turn, and a miss lapses it onto the ordinary ladder.
 - A placed word counts as met and settled everywhere — progress, the area marks, the boards of pairs, the memory game, a brief's known words —
@@ -75,8 +76,8 @@ An optional short check raises the floor where the learner's words reach further
 ## Adjusting
 
 - One call places a new box and adjusts an existing one (`BoxEngine.place`):
-  raising seeds the words up to the new frontier, and their phrases, that the box has not scheduled or queued;
-  lowering takes back the placed words and phrases past it that nobody has answered or suspended.
+  raising seeds the cards of the areas up to the new frontier, and the phrases built from their words, that the box has not scheduled or queued;
+  lowering takes back the placed cards past it that nobody has answered or suspended.
   A word answered since its placement is the learner's own progress and stays.
 - The box records the choice (`BoxPlacement`), so the settings row names a level and a count
   rather than guessing them back from the seeds.

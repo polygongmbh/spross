@@ -14,12 +14,12 @@ class PlacementTests {
 
     /**
      * Four shelves of ten words (w01…w40), an own word, and three phrases:
-     * p1 built from w01 and w02, p2 from w05 and w25, p3 naming no words among the second shelf's.
+     * p1 built from w01 and w02, p2 from w05 and w25 in an area of phrases alone, p3 naming no words on the second shelf.
      */
     private val words = (1..40).map { Box.word(it, area = "area" + ((it - 1) / 10 + 1)) }
     private val phrases = listOf(
         Box.phrase("p1", components = listOf("w01", "w02"), seedIndex = 5),
-        Box.phrase("p2", components = listOf("w05", "w25"), seedIndex = 6),
+        Box.phrase("p2", components = listOf("w05", "w25"), area = "area5", seedIndex = 41),
         Box.phrase("p3", components = emptyList(), area = "area2", seedIndex = 15),
     )
     private val own = Box.word(99, area = OwnWords.AREA)
@@ -58,17 +58,18 @@ class PlacementTests {
         assertTrue(stability("p1") < minOf(stability("w01"), stability("w02")))
     }
 
-    /** A phrase naming no words is placed where it stands among placed words. */
+    /** A placed area is placed whole, its phrases naming no words included; a phrase elsewhere follows its words. */
     @Test
-    fun aPhraseNamingNoWordsFollowsItsPlaceInTheOrder() {
+    fun aPlacedAreaIsPlacedWhole() {
         assertTrue("p3" !in seeded(placed(PlacementLevel.Basics)))
         assertTrue("p3" in seeded(placed(PlacementLevel.GettingBy)))
+        assertTrue("p2" !in seeded(placed(PlacementLevel.GettingBy)))
     }
 
     @Test
     fun theAreasLeftToStartWithFollowTheFrontier() {
-        assertEquals(listOf("area3", "area4"), ladder.areasAfter("area2"))
-        assertEquals(listOf("area1", "area2", "area3", "area4"), ladder.areasAfter(null))
+        assertEquals(listOf("area3", "area4", "area5"), ladder.areasAfter("area2"))
+        assertEquals(listOf("area1", "area2", "area3", "area4", "area5"), ladder.areasAfter(null))
     }
 
     /** The areas picked to start with lead the first rounds in the order picked; one the placement covers is passed over. */

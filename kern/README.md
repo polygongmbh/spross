@@ -184,7 +184,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   Deliberately distinct.
   `MATURED_STABILITY` (120 days) splits the settled words for the tree's fruit and nothing else.
 - **A placed card is the one schedule not replayed from its log alone**:
-  a placement seeds a word, and the phrases built from placed words, in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
+  a placement seeds the cards of the areas it covers, and the phrases built from their words, in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
 - **Weight optimization stays out of scope.**
 
 ## 6. Box / Session semantics

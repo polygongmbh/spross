@@ -26,7 +26,7 @@ enum class PlacementLevel(val share: Double) {
 data class PlacementShelf(val area: String, val words: List<String>)
 
 /**
- * The placement a box was given ([BoxEngine.place]): every single word through [throughArea] was seeded
+ * The placement a box was given ([BoxEngine.place]): every area through [throughArea] was seeded
  * (none where it is null), at [at]. The schedules are the truth; this names the choice,
  * so a settings row and a later adjustment read it rather than guessing it back from the seeds.
  */
@@ -35,7 +35,7 @@ data class BoxPlacement(val throughArea: String?, val at: Instant)
 /**
  * The pair's shelves of single words in seed order, and where each [PlacementLevel]'s floor falls on them.
  *
- * The floors count single words alone; phrases are placed along with their words ([Placing]).
+ * The floors count single words alone; a placement places their areas whole ([Placing]).
  * The learner's own words are theirs to start, never placed.
  * Built from the join, so every pair gets its own figures — coverage is not uniform across pairs.
  */
@@ -96,6 +96,10 @@ class PlacementLadder(cards: Collection<Card>) {
     internal fun seededIds(throughArea: String?): List<String> =
         shelves.take(shelfIndex(throughArea) + 1).flatMap { it.words }
 
+    /** The areas a placement through [throughArea] covers whole, phrase-only ones included. */
+    internal fun placedAreas(throughArea: String?): Set<String> =
+        if (shelfIndex(throughArea) < 0) emptySet() else areas.take(areas.indexOf(throughArea) + 1).toSet()
+
     internal fun shelfIndex(area: String?): Int = shelves.indexOfFirst { it.area == area }
 
     private companion object {
@@ -114,10 +118,11 @@ class PlacementLadder(cards: Collection<Card>) {
  * Its difficulty is a first Good's, neither a word found hard nor one the scheduler would inflate.
  * A wrong placement corrects itself: a miss lapses the word onto the ordinary ladder.
  *
- * A phrase is placed with its words: one built from placed words, or — naming none — standing among them in the order.
- * It starts at [PHRASE_SHARE] of its weakest word's seed: the learner knows the words, but nobody has asked the sentence,
- * and following its words keeps the phrases spread over the same months rather than coming due together.
- * Idioms stay unplaced, since knowing the words says nothing about the figure.
+ * A placed area is placed whole, its phrases and idioms with its words, so its bar reads as known;
+ * a phrase elsewhere is placed once every word it is built from is.
+ * Such a card starts at [PHRASE_SHARE] of the seed it leans on — its weakest word's, or the word before it in the order:
+ * the learner knows the words, but nobody has asked the sentence,
+ * and following its words keeps these cards spread over the same months rather than coming due together.
  */
 internal object Placing {
     const val FIRST_STABILITY: Double = 150.0
@@ -125,7 +130,7 @@ internal object Placing {
     const val PHRASE_SHARE: Double = 0.5
 
     /**
-     * [state] placed through [throughArea]: every single word up to it, and every phrase placed with them,
+     * [state] placed through [throughArea]: every card of the areas up to it, and every phrase built from their words,
      * that the box has not scheduled or queued gains a seed;
      * every placed card past it nobody has answered or suspended loses its seed, recorded as forgotten
      * so another device's copy of it does not bring it back ([BoxState.forgottenAt]).
@@ -135,7 +140,7 @@ internal object Placing {
         val ladder = PlacementLadder(state.cards.values)
         val words = ladder.seededIds(throughArea)
         val wordSeeds = words.withIndex().associate { (index, id) -> id to stability(index, words.size) }
-        val seeds = wordSeeds + phraseSeeds(state, words, wordSeeds)
+        val seeds = if (words.isEmpty()) wordSeeds else wordSeeds + phraseSeeds(state, ladder.placedAreas(throughArea), words, wordSeeds)
         val queued = state.queued.toSet()
         val difficulty = rounded(Fsrs(state.config.fsrsParameters()).initialDifficulty(Rating.Good))
         val added = seeds
@@ -151,19 +156,28 @@ internal object Placing {
         )
     }
 
-    /** Each phrase placed with [words] → its seed, [PHRASE_SHARE] of its weakest word's. */
-    private fun phraseSeeds(state: BoxState, words: List<String>, wordSeeds: Map<String, Double>): Map<String, Double> {
-        val frontier = words.lastOrNull()?.let { state.cards.getValue(it).seedIndex } ?: return emptyMap()
+    /**
+     * Each other card placed with [words] → its seed, [PHRASE_SHARE] of the seed it leans on:
+     * a phrase built from placed words leans on the weakest of them,
+     * any other card of a placed area on the placed word before it in the order.
+     */
+    private fun phraseSeeds(
+        state: BoxState,
+        placedAreas: Set<String>,
+        words: List<String>,
+        wordSeeds: Map<String, Double>,
+    ): Map<String, Double> {
+        val ordered = words.map { state.cards.getValue(it) }
         return state.cards.values
-            .filter { it.kind == CardKind.Phrase && it.area != OwnWords.AREA }
-            .mapNotNull { phrase ->
-                val parts = phrase.components.filter { it in state.cards }
+            .filter { it.id !in wordSeeds && it.area != OwnWords.AREA }
+            .mapNotNull { card ->
+                val parts = card.components.filter { it in state.cards }
                 val leans = when {
-                    parts.isNotEmpty() -> parts.takeIf { part -> part.all { it in wordSeeds } }
-                    phrase.seedIndex > frontier -> null
-                    else -> listOf(words.lastOrNull { state.cards.getValue(it).seedIndex < phrase.seedIndex } ?: words.first())
-                } ?: return@mapNotNull null
-                phrase.id to rounded(leans.minOf { wordSeeds.getValue(it) } * PHRASE_SHARE)
+                    card.kind == CardKind.Phrase && parts.isNotEmpty() && parts.all { it in wordSeeds } -> parts
+                    card.area in placedAreas -> listOf((ordered.lastOrNull { it.seedIndex < card.seedIndex } ?: ordered.first()).id)
+                    else -> return@mapNotNull null
+                }
+                card.id to rounded(leans.minOf { wordSeeds.getValue(it) } * PHRASE_SHARE)
             }
             .toMap()
     }
