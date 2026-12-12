@@ -212,7 +212,7 @@ private fun PrimaryAction(primary: Primary, text: String, chrome: Chrome, onClic
  * over the same word in the language being learned, for the immersion (iOS `ActionLabel`).
  */
 @Composable
-private fun NextButton(chrome: Chrome, subtitle: String?, onClick: () -> Unit) {
+internal fun NextButton(chrome: Chrome, subtitle: String?, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

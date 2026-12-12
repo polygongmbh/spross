@@ -81,6 +81,7 @@ interface Chrome {
     val sessionCoachRules: String
     val a11yRulesLink: String
     val sessionChoiceDontKnow: String
+    val sessionPairsCaption: String
     val sessionDoneTitle: String
     val sessionDoneKeepPracticing: String
     val commonDone: String

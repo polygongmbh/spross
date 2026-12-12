@@ -71,6 +71,11 @@ extension AppModel {
         reduce(SessionIntent.Answer(rating: rating))
     }
 
+    /// Apply a cleared board's answers, one per card in its order, then advance.
+    func answerBoard(_ ratings: [Rating]) {
+        reduce(SessionIntent.AnswerBoard(ratings: ratings))
+    }
+
     /// Take the card on screen out of the round: suspend it and step past it with no
     /// rating at all. Never a grade — the learner is saying it should not be ASKED,
     /// not that they failed it (`SessionIntent.SuspendCurrent`).
@@ -129,9 +134,18 @@ extension AppModel {
         return card
     }
 
-    /// Whether the run is showing its summary rather than a card — the session
+    /// The cards of the pairs board the run stands on, or nil where it stands on a card or its summary.
+    var boardCardIds: [String]? { run?.boardCardIds }
+
+    /// Whether the run is showing its summary rather than a card or a board — the session
     /// screen's one branch. No run at all is not a summary.
-    var sessionCompleted: Bool { run != nil && currentCardId == nil }
+    var sessionCompleted: Bool {
+        guard let run else { return false }
+        #if DEBUG
+        if uitestFinished { return true }
+        #endif
+        return run.completed
+    }
 
     /// 1-based position in the composed plan — fixed for the run.
     var sessionPosition: Int { Int(run?.position ?? 1) }

@@ -40,6 +40,7 @@ object SessionRun {
         SessionIntent.StartExtra -> startExtra(state, nowEpochMillis, tzId)
         SessionIntent.StartShort -> startShort(state, nowEpochMillis, tzId)
         is SessionIntent.Answer -> answer(state, intent.rating, nowEpochMillis, tzId)
+        is SessionIntent.AnswerBoard -> answerBoard(state, intent.ratings, nowEpochMillis, tzId)
         SessionIntent.SuspendCurrent -> suspendCurrent(state, nowEpochMillis, tzId)
         SessionIntent.CannotListen -> unchanged(state.copy(cannotListen = state.active))
         SessionIntent.ContinueEndless -> continueEndless(state, nowEpochMillis, tzId)
@@ -81,6 +82,7 @@ object SessionRun {
             tally = RoundTally(),
             endless = false, finished = false, active = true, joinStamp = plan.joinStamp,
             opening = opening, startBox = state.box, cannotListen = false,
+            boardDueAt = PairsPlacement.FIRST_AFTER,
         ),
         emptyList(),
         nowEpochMillis,
@@ -97,6 +99,31 @@ object SessionRun {
             box = box,
             tally = state.tally + RoundAnswer(cardId, rating, kind),
             queue = state.queue.drop(1),
+        )
+        return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
+    }
+
+    /**
+     * Apply a cleared board's answers, one FSRS review per card in board order, then advance.
+     * The board's cards leave the queue wherever they stood; the next board waits [PairsPlacement.SPACING] answers.
+     */
+    private fun answerBoard(state: SessionRunState, ratings: List<Rating>, nowEpochMillis: Long, tzId: String): SessionReduction {
+        val ids = state.boardCardIds ?: return unchanged(state)
+        if (ratings.size != ids.size) return unchanged(state)
+        var box = state.box
+        var tally = state.tally
+        for ((cardId, rating) in ids.zip(ratings)) {
+            val before = box.scheduling[cardId] ?: CardScheduling(cardId = cardId)
+            box = BoxEngine.answer(box, cardId, rating, nowEpochMillis)
+            val kind = box.scheduling[cardId]?.let { tallyKind(before, it) } ?: TallyPartKind.Reviewed
+            tally += RoundAnswer(cardId, rating, kind)
+        }
+        val board = ids.toSet()
+        val next = state.copy(
+            box = box,
+            tally = tally,
+            queue = state.queue.filterNot { it in board },
+            boardDueAt = tally.answered + PairsPlacement.SPACING,
         )
         return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
     }
@@ -140,7 +167,10 @@ object SessionRun {
         tzId: String,
     ): SessionReduction {
         val next = state.queue.firstOrNull()
-        if (next != null) return SessionReduction(state.copy(step = SessionStep.Card(next)), effects)
+        if (next != null) {
+            val step = PairsPlacement.board(state)?.let { SessionStep.Board(it) } ?: SessionStep.Card(next)
+            return SessionReduction(state.copy(step = step), effects)
+        }
         if (state.endless) {
             refilled(state, nowEpochMillis, tzId)?.let { return SessionReduction(it, effects) }
         }

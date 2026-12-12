@@ -21,7 +21,7 @@ private fun AppModel.begin(intent: SessionIntent) {
     val started = dispatch(intent) ?: return
     // A round that came back empty never took the learner anywhere, and leaves no run
     // behind for the next tap to inherit.
-    if (started.currentCardId == null) {
+    if (started.completed) {
         dropRun()
         return
     }
@@ -34,6 +34,12 @@ fun AppModel.answerCurrent(rating: Rating) {
     // onto the next one, the same cut iOS makes in resetCardState().
     pronouncer.stop()
     dispatch(SessionIntent.Answer(rating))
+}
+
+/** Book a cleared pairs board, one answer per card in its order. */
+fun AppModel.answerBoard(ratings: List<Rating>) {
+    sessionRun ?: return
+    dispatch(SessionIntent.AnswerBoard(ratings))
 }
 
 /**

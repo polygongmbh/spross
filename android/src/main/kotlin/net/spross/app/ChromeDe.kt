@@ -60,6 +60,7 @@ internal object ChromeDe : Chrome {
     override val sessionCoachRules = "Tippe auf den Plural — dahinter steht die Regel."
     override val a11yRulesLink = "Öffnet die Regel dazu"
     override val sessionChoiceDontKnow = "Weiß ich nicht"
+    override val sessionPairsCaption = "Tipp ein Wort und dann seine Bedeutung."
     override val sessionDoneTitle = "Geschafft!"
     override val sessionDoneKeepPracticing = "Weiter üben"
     override val commonDone = "Fertig"

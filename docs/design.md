@@ -46,6 +46,8 @@ A learner who does not want to type checks a blank field, which shows the answer
   the line is a link to it, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).
   The sheet is reachable beside the alphabet too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
 - Drill cards wear the same face (`drills.md`).
+- A board of pairs draws its faces in the choice tiles' verdict skin, two columns, each face read aloud in its own language;
+  a screen reader taps through it like anyone else, the selected face announced as selected, and a Next stands in for the closing beat.
 
 ## Review UX rules
 

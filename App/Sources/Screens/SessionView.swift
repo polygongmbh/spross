@@ -157,6 +157,10 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     private var scaffoldContent: some View {
         if let card = model.currentCard {
             cardContent(card)
+        } else if let board = model.boardCardIds {
+            PairsBoardView(model: model, cardIDs: board)
+                // why: a fresh board deals afresh, never inheriting the last one's taps.
+                .id(board)
         } else {
             ProgressView()
                 .tint(Theme.colors.accent)

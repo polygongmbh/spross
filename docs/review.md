@@ -29,6 +29,13 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   A pick is graded by correctness and latency (`ChoiceGrading`, Easy reachable), never by the learner's own word, which overrates what they know;
   "don't know" is an honest Again and takes the guessing out of a quarter chance;
   the card opens on the answer after every pick — picture, synonyms, notes — which removes most of what a wrong pick would teach.
+- **Now and then a board of pairs stands in for several turns** (`PairsPlacement`, `PairsBoard`):
+  four to six words met at least twice, each beside its meaning in shuffled columns, matched by tapping one and then the other.
+  It mixes words still landing, words lapsed lately and settled ones, since telling a struggling word apart from its company is what solidifies it,
+  and it pulls them forward from the next stretch of the plan, so the round's count stays the one promised.
+  Each card is booked once, when the board is cleared:
+  the first tap of a wrong pair Again (the word that was not known), the face wrongly paired with it Hard, a clean match Good, never Easy —
+  the board's time is shared, so no card's speed can be read off it.
 - **The picture comes up front only on a produce turn of a word still landing** (`emojiCue`), and on the reveal everywhere else:
   beside the options the picture depicts the very concept asked for,
   and a pick read off it reaches the schedule exactly like knowing the word.
@@ -49,8 +56,8 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 
 ## The question on screen
 
-- **One `Question` per card on screen**, a review card and a drill task alike,
-  and one `AnswerControls` under it:
+- **One `Question` per card on screen**, a review card and a drill task alike, and one `AnswerControls` under it
+  (a board of pairs is the one screen that asks several cards at once, and draws only its faces):
   each app draws every card and every answer area from one component,
   and nothing in either is worded or placed.
   A drill's run state declares both with no default, so a new drill cannot ship without ruling on its card.

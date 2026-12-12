@@ -6230,6 +6230,22 @@
         }
       }
     },
+    "session.pairs.caption" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipp ein Wort und dann seine Bedeutung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a word, then its meaning."
+          }
+        }
+      }
+    },
     "session.skip" : {
       "comment" : "Leaving a step that has already decided its rating: the write-out's skip, and giving up on an open retry. One word for both, as on iOS (`session.skip`) — a step you cannot leave is a trap, and neither leaving costs the schedule anything.",
       "localizations" : {

@@ -62,6 +62,7 @@ internal object ChromeEn : Chrome {
     override val sessionCoachRules = "Tap the plural to see the rule behind it."
     override val a11yRulesLink = "Opens the rule behind it"
     override val sessionChoiceDontKnow = "Don't know"
+    override val sessionPairsCaption = "Tap a word, then its meaning."
     override val sessionDoneTitle = "All done!"
     override val sessionDoneKeepPracticing = "Keep practicing"
     override val commonDone = "Done"

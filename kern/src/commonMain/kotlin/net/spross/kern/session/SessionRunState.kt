@@ -9,9 +9,13 @@ import net.spross.kern.model.JoinStamp
 import net.spross.kern.model.Rating
 import net.spross.kern.store.SaveScope
 
-/** Where the run stands: a card to answer, or the summary. */
+/** Where the run stands: a card to answer, a board of pairs standing in for several cards' turns, or the summary. */
 sealed class SessionStep {
     data class Card(val cardId: String) : SessionStep()
+
+    /** A matching-pairs board over [cardIds] ([PairsPlacement], [PairsBoard]); its answers book one per card. */
+    data class Board(val cardIds: List<String>) : SessionStep()
+
     data object Completed : SessionStep()
 }
 
@@ -39,6 +43,9 @@ sealed class SessionIntent {
     /** Today's round taken short — due work alone; a no-op when nothing is due. */
     data object StartShort : SessionIntent()
     data class Answer(val rating: Rating) : SessionIntent()
+
+    /** A cleared board's ratings, one per card in [SessionStep.Board.cardIds] order — each an FSRS review. */
+    data class AnswerBoard(val ratings: List<Rating>) : SessionIntent()
 
     /**
      * The learner wants no more of the card in front of them: suspend it and move on
@@ -110,8 +117,16 @@ data class SessionRunState(
      * ([TurnState.promptInText]). Lasts the run, endless refills included; the next run listens again.
      */
     val cannotListen: Boolean = false,
+    /** The answer count from which a pairs board may stand next ([PairsPlacement]). */
+    val boardDueAt: Int = PairsPlacement.FIRST_AFTER,
 ) {
     val currentCardId: String? get() = (step as? SessionStep.Card)?.cardId
+
+    /** The cards of the board on screen; null where the step is not a board. */
+    val boardCardIds: List<String>? get() = (step as? SessionStep.Board)?.cardIds
+
+    /** The run stands on its summary — neither a card nor a board is up. */
+    val completed: Boolean get() = step == SessionStep.Completed
 
     val answered: Int get() = tally.answered
 

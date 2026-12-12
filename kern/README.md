@@ -194,6 +194,12 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   one table with the watch, so Easy is earned rather than chosen;
   "don't know" is an honest Again, and the card opens on the answer after every pick.
 
+- **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
+  `PairsPlacement` puts one in place of the next card once enough answers have passed,
+  over four to six words answered at least twice from the next stretch of the queue, mixed across struggling, learning and settled;
+  `PairsBoard` grades each card once (cue of a wrong pair Again, its wrong partner Hard, clean Good, never Easy),
+  and `SessionIntent.AnswerBoard` books them and takes them out of the queue.
+
 - **A turn is a machine, not a screen** (`session.TurnMachine`):
   one produce/recognize turn is immutable state plus `reduce(state, intent, nowEpochMillis)`,
   and **the learner's TEXT is never in the state** --
