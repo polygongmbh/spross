@@ -208,7 +208,7 @@ struct OnboardingView: View {
     @ViewBuilder
     private var placementSection: some View {
         if asksLevel, let target {
-            PlacementSection(pair: placementPair, languageName: LanguageNames.display(target, catalog: model.catalog),
+            PlacementSection(pair: placementPair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
                              draft: $placement)
         }
     }

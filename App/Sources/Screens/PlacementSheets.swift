@@ -16,7 +16,7 @@ struct PlacementStartSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                PlacementSection(pair: pair, languageName: LanguageNames.display(target, catalog: model.catalog),
+                PlacementSection(pair: pair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
                                  draft: $draft)
                     .barAwarePadding(Theme.spacing.xl)
             }

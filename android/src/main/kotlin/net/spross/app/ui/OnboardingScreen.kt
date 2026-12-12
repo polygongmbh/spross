@@ -169,7 +169,7 @@ fun OnboardingScreen(model: AppModel) {
                 target?.let {
                     PlacementQuestion(
                         chrome = chrome,
-                        heading = chrome.onboardingLevelQuestion.format(LanguageChoices.name(it, catalog.languages[it])),
+                        heading = chrome.onboardingLevelQuestion.format(LanguageChoices.nameInSentence(catalog, source, it)),
                         catalog = catalog,
                         source = source,
                         target = it,

@@ -72,6 +72,14 @@ object LanguageChoices {
     fun name(code: Language, info: LanguageInfo?): String = info?.name ?: code.uppercase()
 
     /**
+     * [code] named as a word of a chrome sentence read by a [source] learner — "Wie viel Französisch kannst du schon?":
+     * the chrome language's own name for it from the catalog, where a sentence reads wrong with a foreign word as its object;
+     * [name] where the catalog has none.
+     */
+    fun nameInSentence(catalog: Catalog, source: Language, code: Language): String =
+        catalog.languageName(chromeLanguage(source), code)?.name ?: name(code, catalog.languages[code])
+
+    /**
      * A picker ROW: "🇺🇦 Українська · Ukrainian" — the flag, the language's own name, and the English exonym.
      *
      * Both names, because a flag beside a script the reader cannot read is easy to mistake

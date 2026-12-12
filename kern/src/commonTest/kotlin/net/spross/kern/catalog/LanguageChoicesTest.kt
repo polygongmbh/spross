@@ -29,6 +29,13 @@ class LanguageChoicesTest {
         assertEquals(Selection("en", null), LanguageChoices.pickTarget(Selection("en", null), "en"))
     }
 
+    /** A sentence names a language in the reader's chrome, falling back to its own name where the catalog has none. */
+    @Test
+    fun aSentenceNamesTheLanguageInTheReadersOwnWords() {
+        assertEquals("Ukrainian", LanguageChoices.nameInSentence(catalog, "en", "uk"))
+        assertEquals("Deutsch", LanguageChoices.nameInSentence(catalog, "en", "de"))
+    }
+
     /** A source tap swaps, keeps a still learnable target, or falls to the first learnable one. */
     @Test
     fun aSourceTapNeverLeavesThePairUnlearnable() {
