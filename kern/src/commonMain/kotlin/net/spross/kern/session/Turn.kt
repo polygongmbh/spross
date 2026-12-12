@@ -200,7 +200,7 @@ data class TurnState(
 
     /**
      * What the tiles read as picked ([net.spross.kern.design.ChoiceTile.of]): the pick once there is one,
-     * no option after "don't know" with the answer still marked, null while the question is owed.
+     * null while the question is owed.
      */
     val tilesChosen: String?
         get() = if (revealed) chosen ?: "" else null
