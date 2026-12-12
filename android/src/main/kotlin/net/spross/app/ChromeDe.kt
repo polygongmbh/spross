@@ -566,7 +566,7 @@ internal object ChromeDe : Chrome {
     override val placementLevelStarting = "Ganz neu"
     override val placementLevelBasics = "Grundlagen"
     override val placementLevelGettingBy = "Komme zurecht"
-    override val placementLevelComfortable = "Sicher"
+    override val placementLevelComfortable = "Fühle mich wohl"
     override val placementCount = "Rund %1\$s von %2\$s Wörtern stehen dann schon in deinem Hain."
     override val placementCountNone = "Dein Hain beginnt leer und wächst Wort für Wort."
     override val placementCheckOffer = "Unsicher? Prüf es mit ein paar Wörtern"
