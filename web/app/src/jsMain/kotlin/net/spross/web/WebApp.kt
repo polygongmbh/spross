@@ -7,7 +7,7 @@ import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.CatalogSource
 import net.spross.kern.catalog.LanguageChoices
-import net.spross.kern.catalog.Onboarding
+import net.spross.kern.catalog.OnboardingPage
 import net.spross.kern.catalog.OnboardingTourStop
 import net.spross.kern.catalog.audioCredits
 import net.spross.kern.catalog.pronunciation
@@ -73,7 +73,7 @@ class WebApp(
 
     /** The pages in order, each by name (`languages`, `tour`) with its glyph. */
     fun onboardingPages(): Array<String> =
-        generateSequence(Onboarding.openingPage(restart = false)) { it.next }.map { "${it.name.lowercase()} ${it.emoji}" }.toList().toTypedArray()
+        generateSequence(OnboardingPage.Languages) { it.next }.map { "${it.name.lowercase()} ${it.emoji}" }.toList().toTypedArray()
 
     /** The tour's stops by name with their glyphs; the page drops the ones only the phones have. */
     fun tourStops(): Array<String> =
