@@ -56,6 +56,8 @@ struct MemoryBoardView: View {
     @State private var hide: Task<Void, Never>?
     @State private var result: MemoryResult?
     @State private var record = false
+    @State private var viewport: CGSize?
+    @State private var headerHeight: CGFloat = 0
 
     init(model: AppModel, game: MemoryGame, again: @escaping () -> Void) {
         self.model = model
@@ -64,21 +66,52 @@ struct MemoryBoardView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.spacing.lg) {
-                header
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.spacing.sm),
-                                         count: Int(game.setup.size.columns)),
-                          spacing: Theme.spacing.sm) {
-                    ForEach(game.cards.indices, id: \.self) { cell($0) }
+        ScrollViewReader { reader in
+            ScrollView {
+                VStack(spacing: Theme.spacing.lg) {
+                    header
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+                    LazyVGrid(columns: Array(repeating: column, count: Int(game.setup.size.columns)),
+                              spacing: Theme.spacing.sm) {
+                        ForEach(game.cards.indices, id: \.self) { cell($0) }
+                    }
+                    if let result { resultPanel(result).id(Self.resultID) }
                 }
-                if let result { resultPanel(result) }
+                .padding(Theme.spacing.lg)
             }
-            .padding(Theme.spacing.lg)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { viewport = $0 }
+            .onChange(of: result != nil) { _, shown in
+                guard shown else { return }
+                withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(Self.resultID, anchor: .bottom) }
+            }
         }
         .background(Theme.colors.background.ignoresSafeArea())
         .onDisappear { hide?.cancel() }
     }
+
+    // MARK: - Grid
+
+    private static let resultID = "result"
+
+    /// A column as wide as a card that lets the whole grid fit the screen's height as well as its width,
+    /// so no board scrolls while it is played; never narrower than `minimumCard`, where a short window scrolls instead.
+    private var column: GridItem {
+        let columns = CGFloat(game.setup.size.columns)
+        let rows = (CGFloat(game.cards.count) / columns).rounded(.up)
+        let gap = Theme.spacing.sm
+        guard let viewport else { return GridItem(.flexible(), spacing: gap) }
+        let width = viewport.width - 2 * Theme.spacing.lg
+        let height = viewport.height - 2 * Theme.spacing.lg - headerHeight - Theme.spacing.lg
+        let byWidth = (width - gap * (columns - 1)) / columns
+        let byHeight = (height - gap * (rows - 1)) / rows * MemoryBoardView.cardAspect
+        return GridItem(.fixed(max(min(byWidth, byHeight), Self.minimumCard)), spacing: gap)
+    }
+
+    /// A card's width over its height, as `MemoryCardFace` lays it.
+    private static let cardAspect: CGFloat = 3 / 4
+
+    /// The narrowest card a 16-letter face still reads on.
+    private static let minimumCard: CGFloat = 64
 
     // MARK: - Header
 

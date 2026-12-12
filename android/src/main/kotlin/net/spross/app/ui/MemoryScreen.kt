@@ -6,6 +6,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -68,27 +75,36 @@ fun MemoryScreen(model: AppModel) {
     var setup by remember { mutableStateOf(MemorySetup.solo(box)) }
     var game by remember { mutableStateOf<MemoryGame?>(null) }
     var deals by remember { mutableIntStateOf(0) }
+    var titleHeight by remember { mutableIntStateOf(0) }
     BackHandler { model.closeMemory() }
 
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-            RunCloseButton({ model.closeMemory() }, model.chrome.commonClose)
-            Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-        }
-        val dealt = game
-        if (dealt == null) {
-            MemorySetupPane(model, pool, setup, onChange = { setup = it }) {
-                game = pool.deal(setup, model.now())
-                deals += 1
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // The height a board has below the title, so its cards can be sized to fit it.
+        val boardHeight = maxHeight - Theme.spacing.lg * 3 - with(LocalDensity.current) { titleHeight.toDp() }
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
+                modifier = Modifier.onSizeChanged { titleHeight = it.height },
+            ) {
+                RunCloseButton({ model.closeMemory() }, model.chrome.commonClose)
+                Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             }
-        } else {
-            key(deals) {
-                MemoryBoard(model, dealt) {
-                    game = pool.deal(dealt.setup, model.now())
+            val dealt = game
+            if (dealt == null) {
+                MemorySetupPane(model, pool, setup, onChange = { setup = it }) {
+                    game = pool.deal(setup, model.now())
                     deals += 1
+                }
+            } else {
+                key(deals) {
+                    MemoryBoard(model, dealt, boardHeight) {
+                        game = pool.deal(dealt.setup, model.now())
+                        deals += 1
+                    }
                 }
             }
         }
@@ -108,7 +124,7 @@ internal fun memoryTime(ms: Long): String {
 }
 
 @Composable
-private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
+private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: () -> Unit) {
     val chrome = model.chrome
     val view = LocalView.current
     var game by remember { mutableStateOf(dealt) }
@@ -147,20 +163,48 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
         reduce(MemoryIntent.Hide)
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-        MemoryHeader(chrome, game)
-        val columns = game.setup.size.columns
-        for (row in game.cards.indices.chunked(columns)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-                for (index in row) MemoryCell(chrome, game, index, Modifier.weight(1f)) {
-                    reduce(MemoryIntent.Flip(index, model.now()))
+    var headerHeight by remember { mutableIntStateOf(0) }
+    BoxWithConstraints {
+        val card = cardWidth(game, maxWidth, height - Theme.spacing.md - with(LocalDensity.current) { headerHeight.toDp() })
+        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+            Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
+            val columns = game.setup.size.columns
+            for (row in game.cards.indices.chunked(columns)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+                    for (index in row) MemoryCell(chrome, game, index, Modifier.width(card)) {
+                        reduce(MemoryIntent.Flip(index, model.now()))
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.width(card)) }
                 }
-                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+            result?.let {
+                val reveal = remember { BringIntoViewRequester() }
+                // why: a board sized to the screen leaves the result below it; the cleared board scrolls it into view.
+                LaunchedEffect(Unit) { reveal.bringIntoView() }
+                Box(Modifier.bringIntoViewRequester(reveal)) { MemoryResultPanel(chrome, game, it, record, again) }
             }
         }
-        result?.let { MemoryResultPanel(chrome, game, it, record, again) }
     }
 }
+
+/**
+ * A card as wide as lets the whole grid fit [height] as well as [width], so no board scrolls while it is played;
+ * never narrower than [MINIMUM_CARD], where a short window scrolls instead.
+ */
+private fun cardWidth(game: MemoryGame, width: Dp, height: Dp): Dp {
+    val columns = game.setup.size.columns
+    val rows = (game.cards.size + columns - 1) / columns
+    val gap = Theme.spacing.sm
+    val byWidth = (width - gap * (columns - 1)) / columns
+    val byHeight = (height - gap * (rows - 1)) / rows * CARD_ASPECT
+    return maxOf(minOf(byWidth, byHeight), MINIMUM_CARD)
+}
+
+/** A card's width over its height, as [MemoryCell] lays it. */
+private const val CARD_ASPECT = 0.75f
+
+/** The narrowest card a 16-letter face still reads on. */
+private val MINIMUM_CARD = 64.dp // card-parity: a memory card's floor, no reserve
 
 @Composable
 private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
