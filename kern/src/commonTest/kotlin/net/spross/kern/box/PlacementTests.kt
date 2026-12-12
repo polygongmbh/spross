@@ -112,6 +112,14 @@ class PlacementTests {
         assertEquals(placed(PlacementLevel.Basics).scheduling["w03"], box.scheduling["w03"])
     }
 
+    /** A word the learner answered before is booked as any review of it is, a miss as the lapse it was. */
+    @Test
+    fun aMissOnAnAnsweredWordIsALapse() {
+        val answered = Box.answered(fresh, "w15", Rating.Good, Box.day1)
+        val box = BoxEngine.start(answered, ladder.floor(PlacementLevel.Basics), emptyList(), listOf(PlacementAnswer("w15", known = false, day2)), day2)
+        assertEquals(Box.answered(answered, "w15", Rating.Again, day2).scheduling["w15"], box.scheduling["w15"])
+    }
+
     @Test
     fun startingPlacesNothing() {
         assertEquals(fresh.scheduling, placed(PlacementLevel.Starting).scheduling)

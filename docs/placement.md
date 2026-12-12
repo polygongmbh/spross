@@ -49,7 +49,8 @@ with an assessment or just basic judgement and start with a grown orchard."
   a word known past it is answered Good, the strength any new word answered right gets, so it is not met as new later.
   A word known inside keeps its seed, which a Good this soon would only shrink,
   and a word missed past it stays new, since nobody has taught it yet.
-  A skipped check books nothing, and a word the learner has already answered keeps its own record.
+  A word the learner has answered before is booked either way, as any review of it is,
+  and a skipped check books nothing.
 
 ## The seed
 

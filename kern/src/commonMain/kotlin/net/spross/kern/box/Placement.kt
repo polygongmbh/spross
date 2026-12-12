@@ -224,15 +224,15 @@ internal object Placing {
      * a word known past it is answered Good, and is not met as new later.
      * A word known inside keeps its seed, which a Good this soon would only shrink,
      * and a word missed past it stays new, since nobody has taught it yet.
-     * A card the learner has answered or suspended keeps its own record.
+     * A word the learner has answered before is booked as any review of it is, either way; a suspended one is left alone.
      */
     fun book(state: BoxState, throughArea: String?, answers: List<PlacementAnswer>): BoxState {
         val placed = PlacementLadder(state.cards.values, groups = emptyList()).placedAreas(throughArea)
         return answers.fold(state) { box, answer ->
             val card = box.cards[answer.cardId] ?: return@fold box
             val sched = box.scheduling[card.id]
-            val tells = (card.area in placed) != answer.known
-            if (!tells || sched != null && (sched.log.isNotEmpty() || sched.suspended)) return@fold box
+            val tells = (card.area in placed) != answer.known || sched?.log?.isNotEmpty() == true
+            if (!tells || sched?.suspended == true) return@fold box
             Answering.answer(box, card.id, if (answer.known) Rating.Good else Rating.Again, answer.atEpochMillis)
         }
     }
