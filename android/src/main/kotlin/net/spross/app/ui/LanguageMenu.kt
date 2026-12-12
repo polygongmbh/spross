@@ -22,8 +22,8 @@ import net.spross.kern.model.Language
 
 /**
  * One side of the pair, as Material's exposed dropdown: a read-only outlined field whose
- * label is the question it answers. The field carries the flag and the English exonym — it
- * has half a row to live in — while the open menu has room for "🇺🇦 Українська · Ukrainian".
+ * label is the question it answers. The field names the pick as its speakers do ("🇺🇦 Українська"),
+ * while the open menu has room for both names ("🇺🇦 Українська · Ukrainian").
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +39,7 @@ internal fun LanguageMenu(
     var open by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
         OutlinedTextField(
-            value = LanguageChoices.pickerLabel(selected, catalog.languages[selected]),
+            value = LanguageChoices.tileLabel(selected, catalog.languages[selected]),
             onValueChange = {},
             readOnly = true,
             enabled = enabled,

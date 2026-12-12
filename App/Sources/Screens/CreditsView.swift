@@ -58,8 +58,8 @@ struct CreditsView: View {
         .padding(.horizontal, Theme.spacing.xs)
     }
 
-    /// "🇺🇦 Ukrainisch" — the flag from `languages.json`, the name in chrome
-    /// language, like every other language label outside the pickers.
+    /// "🇺🇦 Українська" — the flag and the language's own name from `languages.json`,
+    /// as every language is named (`LanguageChoices.name`).
     private func languageTitle(_ code: String) -> String {
         let name = LanguageNames.display(code, catalog: model.catalog)
         guard let flag = model.languageInfo(code)?.flag else { return name }

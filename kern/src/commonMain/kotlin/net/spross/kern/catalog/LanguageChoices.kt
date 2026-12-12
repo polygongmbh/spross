@@ -72,14 +72,6 @@ object LanguageChoices {
     fun name(code: Language, info: LanguageInfo?): String = info?.name ?: code.uppercase()
 
     /**
-     * [code] named as a word of a chrome sentence read by a [source] learner — "Wie viel Französisch kannst du schon?":
-     * the chrome language's own name for it from the catalog, where a sentence reads wrong with a foreign word as its object;
-     * [name] where the catalog has none.
-     */
-    fun nameInSentence(catalog: Catalog, source: Language, code: Language): String =
-        catalog.languageName(chromeLanguage(source), code)?.name ?: name(code, catalog.languages[code])
-
-    /**
      * A picker ROW: "🇺🇦 Українська · Ukrainian" — the flag, the language's own name, and the English exonym.
      *
      * Both names, because a flag beside a script the reader cannot read is easy to mistake
@@ -94,24 +86,15 @@ object LanguageChoices {
     }
 
     /**
-     * A picker TILE: "🇩🇪 Deutsch" — the flag and the language's own name.
+     * A language as a tile or a closed dropdown names its pick: "🇩🇪 Deutsch" — the flag and the language's own name.
      *
      * A row ([pickerRow]) spells both names out because a list gives it the width;
-     * a grid does not, and the flag already tells a reader where to look,
-     * so a tile keeps the one name the language's own speakers use.
+     * a tile or a collapsed field does not, and the flag already tells a reader where to look,
+     * so it keeps the one name the language's own speakers use, as [name] does everywhere else.
      */
     fun tileLabel(code: Language, info: LanguageInfo?): String {
         val language = info ?: return code.uppercase()
         return "${language.flag} ${language.name}"
-    }
-
-    /**
-     * The collapsed form a dropdown wears as its own label, having half a row to live in:
-     * flag plus English exonym — the shorter of the two names, and the one that stays identifiable to everyone.
-     */
-    fun pickerLabel(code: Language, info: LanguageInfo?): String {
-        val language = info ?: return code.uppercase()
-        return "${language.flag} ${language.englishName}"
     }
 
     /**

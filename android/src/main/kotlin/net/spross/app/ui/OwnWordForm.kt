@@ -29,6 +29,7 @@ import net.spross.app.saveOwnWord
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.DraftKind
 import net.spross.kern.box.OwnWords
+import net.spross.kern.catalog.LanguageChoices
 
 /**
  * Writing down a word the catalog has none of — or rewriting one already written.
@@ -80,7 +81,7 @@ fun OwnWordForm(
     BackHandler { onCancel() }
 
     fun label(code: String): String =
-        chrome.boxOwnWordInLanguage.format(flaggedLanguage(catalog.languages[code], code))
+        chrome.boxOwnWordInLanguage.format(LanguageChoices.tileLabel(code, catalog.languages[code]))
 
     Column(
         modifier = Modifier

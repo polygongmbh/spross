@@ -16,6 +16,7 @@ import androidx.compose.ui.text.input.ImeAction
 import net.spross.app.AppModel
 import net.spross.app.saveOwnEntry
 import net.spross.kern.box.OwnWord
+import net.spross.kern.catalog.LanguageChoices
 
 /**
  * Rewriting an entry the box holds no card for: a suggestion still waiting for its other
@@ -50,7 +51,7 @@ internal fun OwnEntrySheet(model: AppModel, entry: OwnWord, onDismiss: () -> Uni
             if (language != null) {
                 WordField(
                     label = chrome.boxOwnWordInLanguage
-                        .format(flaggedLanguage(catalog.languages[language], language)),
+                        .format(LanguageChoices.tileLabel(language, catalog.languages[language])),
                     value = text,
                     onValueChange = { text = it },
                     imeAction = ImeAction.Next,

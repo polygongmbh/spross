@@ -10,32 +10,21 @@ enum LanguageNames {
         LanguageChoices.shared.name(code: code, info: catalog?.languages[code])
     }
 
-    /// `code` as a word of a chrome sentence a `source` learner reads (`LanguageChoices.nameInSentence`).
-    static func inSentence(_ code: String, source: String, catalog: Catalog?) -> String {
-        guard let catalog else { return display(code, catalog: nil) }
-        return LanguageChoices.shared.nameInSentence(catalog: catalog, source: source, code: code)
-    }
-
     /// Kept as its own name for the sentence chrome that reads better spelling out
     /// what it means; it resolves to the same one word.
     static func native(_ code: String, catalog: Catalog?) -> String {
         display(code, catalog: catalog)
     }
 
-    /// Language PICKER rows ("🇺🇦 Українська · Ukrainian") and the collapsed
-    /// dropdown label. Both forms belong to `LanguageChoices`; all these two do
-    /// is hand it the catalog entry for the code.
+    /// Language PICKER rows ("🇺🇦 Українська · Ukrainian"), and tiles and collapsed
+    /// dropdowns ("🇺🇦 Українська"). Both forms belong to `LanguageChoices`; all these
+    /// do is hand it the catalog entry for the code.
     static func pickerRow(_ code: String, catalog: Catalog?) -> String {
         LanguageChoices.shared.pickerRow(code: code, info: catalog?.languages[code])
     }
 
-    /// A picker tile ("🇩🇪 Deutsch"): the flag and the name its own speakers use.
     static func tile(_ code: String, catalog: Catalog?) -> String {
         LanguageChoices.shared.tileLabel(code: code, info: catalog?.languages[code])
-    }
-
-    static func pickerLabel(_ code: String, catalog: Catalog?) -> String {
-        LanguageChoices.shared.pickerLabel(code: code, info: catalog?.languages[code])
     }
 }
 

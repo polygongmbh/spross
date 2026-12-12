@@ -56,7 +56,7 @@ internal fun PlacementCheckSheet(
     }
     var state by remember(check) { mutableStateOf(check.open(floor, Random.nextLong())) }
     var typed by remember { mutableStateOf("") }
-    val targetName = LanguageChoices.nameInSentence(catalog, source, target)
+    val targetName = LanguageChoices.name(target, catalog.languages[target])
 
     fun submit(text: String) {
         state = check.answer(state, text)

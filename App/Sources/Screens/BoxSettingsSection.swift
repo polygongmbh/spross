@@ -87,9 +87,8 @@ struct BoxSettingsSection: View {
         }
     }
 
-    /// A dropdown per side. The collapsed label carries the English exonym
-    /// alone — it has half a row to live in — while the menu itself has room
-    /// for "🇺🇦 Українська · Ukrainian".
+    /// A dropdown per side. The collapsed label names the pick as its speakers do
+    /// ("🇺🇦 Українська"), while the menu itself has room for "🇺🇦 Українська · Ukrainian".
     private func languageMenu(title: LocalizedStringKey, selection: Binding<String>,
                               choices: [String]) -> some View {
         VStack(alignment: .leading, spacing: Theme.spacing.sm) {
@@ -105,8 +104,8 @@ struct BoxSettingsSection: View {
                 }
             } label: {
                 HStack(spacing: Theme.spacing.xs) {
-                    Text(verbatim: LanguageNames.pickerLabel(selection.wrappedValue,
-                                                             catalog: model.catalog))
+                    Text(verbatim: LanguageNames.tile(selection.wrappedValue,
+                                                      catalog: model.catalog))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     Spacer(minLength: 0)

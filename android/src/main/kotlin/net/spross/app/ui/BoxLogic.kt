@@ -6,7 +6,6 @@ import net.spross.kern.box.OwnWord
 import net.spross.kern.box.OwnWords
 import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.model.Language
-import net.spross.kern.model.LanguageInfo
 
 /**
  * A word being written down, before it is one.
@@ -90,16 +89,6 @@ fun cappedPicture(text: String): String {
     }
     return text.substring(0, end)
 }
-
-/**
- * A language as a field label names it: its flag in front of the name it calls itself by.
- *
- * Composed here rather than taken from `LanguageChoices.pickerLabel`, which gives the
- * ENGLISH exonym — a label reading "German" over a German field would be the one word on
- * the screen not in a language the learner is in.
- */
-fun flaggedLanguage(info: LanguageInfo?, code: Language): String =
-    info?.let { "${it.flag} ${LanguageChoices.name(code, it)}" } ?: code
 
 /**
  * The pair a picker tap lands on, or null when it lands on the pair already in force.

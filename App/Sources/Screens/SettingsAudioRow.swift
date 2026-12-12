@@ -86,9 +86,8 @@ struct SettingsAudioRow: View {
         )
     }
 
-    /// The target named in the CHROME's language, not its own — the voice hint
-    /// is a sentence about the phone's settings, and it reads in the language
-    /// the rest of the block does.
+    /// The target by its own name, as every language is named (`LanguageChoices.name`),
+    /// sentences included — the voice hint is one about the phone's settings.
     private var targetChromeName: String {
         model.targetLanguage.map {
             LanguageNames.display($0, catalog: model.catalog)

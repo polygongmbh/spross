@@ -14,7 +14,7 @@ struct PlacementStartSheet: View {
     @State private var pair: PlacementPair?
     @State private var checking = false
 
-    private var languageName: String { LanguageNames.inSentence(target, source: source, catalog: model.catalog) }
+    private var languageName: String { LanguageNames.display(target, catalog: model.catalog) }
 
     var body: some View {
         NavigationStack {
@@ -91,8 +91,7 @@ struct PlacementSettingsRow: View {
         .paneSheet(isPresented: $adjusting) {
             if let pair {
                 PlacementAdjustSheet(pair: pair,
-                                     languageName: LanguageNames.inSentence(pair.target, source: pair.source,
-                                                                            catalog: pair.catalog),
+                                     languageName: LanguageNames.display(pair.target, catalog: pair.catalog),
                                      current: pair.ladder.level(throughArea: model.box?.placement?.throughArea)) {
                     model.adjustPlacement(throughArea: $0)
                 }

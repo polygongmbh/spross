@@ -18,7 +18,7 @@ extension HomeView {
         }
     }
 
-    /// The language being learned, as the chrome language calls it; nil before a profile
+    /// The language being learned, by its own name (`LanguageChoices.name`); nil before a profile
     /// picks one.
     var targetLanguageName: String? {
         model.targetLanguage.map {
@@ -26,7 +26,7 @@ extension HomeView {
         }
     }
 
-    /// "Habari za asubuhi, Tim!" or "Feierabend auf Suaheli?":
+    /// "Habari za asubuhi, Tim!" or "Feierabend auf Kiswahili?":
     /// a line in the language being learned, or one in the known language about it.
     /// The register, the addressee and the line are kern's (`GreetingPlan`);
     /// the words are the catalog's and the chrome's.

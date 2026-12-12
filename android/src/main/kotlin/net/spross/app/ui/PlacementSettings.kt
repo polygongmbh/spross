@@ -125,7 +125,7 @@ internal fun NewLanguageSheet(
         onDismiss = onDismiss,
         content = {
             Text(
-                chrome.onboardingLevelQuestion.format(LanguageChoices.nameInSentence(catalog, source, target)),
+                chrome.onboardingLevelQuestion.format(LanguageChoices.name(target, catalog.languages[target])),
                 style = MaterialTheme.typography.titleLarge,
             )
             PlacementQuestion(chrome, null, catalog, source, target, placement, draft)

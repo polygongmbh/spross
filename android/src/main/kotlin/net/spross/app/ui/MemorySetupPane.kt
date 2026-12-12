@@ -84,7 +84,10 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         SetupTitle(chrome.memorySetupFaces)
         FacesTiles(chrome, pool, setup) { onChange(setup.copy(faces = it)) }
         if (setup.faces != MemoryFaces.Pictures) {
-            LanguageMenu(chrome.memorySetupTranslation, setup.translation, pool.languages, catalog, { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth())
+            LanguageMenu(
+                chrome.memorySetupTranslation, setup.translation, pool.languages, catalog,
+                { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth(),
+            )
         }
 
         SetupTitle(chrome.memorySetupSize)

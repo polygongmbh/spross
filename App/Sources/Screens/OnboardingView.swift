@@ -195,7 +195,7 @@ struct OnboardingView: View {
     @ViewBuilder
     private var placementSection: some View {
         if let target {
-            PlacementSection(pair: placementPair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
+            PlacementSection(pair: placementPair, languageName: LanguageNames.display(target, catalog: model.catalog),
                              draft: $placement)
         }
     }
@@ -272,7 +272,7 @@ struct OnboardingView: View {
         .disabled(target == nil)
         .padding(.top, Theme.spacing.lg)
         .placementCheck(isPresented: $checkingLevel, pair: placementPair, floor: checkFloor,
-                        languageName: target.map { LanguageNames.inSentence($0, source: source, catalog: model.catalog) } ?? "",
+                        languageName: target.map { LanguageNames.display($0, catalog: model.catalog) } ?? "",
                         onSkip: { turn(to: page.next) }) { reached in
             if let ladder = placementPair?.ladder { placement.checked(through: reached, on: ladder) }
             turn(to: page.next)
