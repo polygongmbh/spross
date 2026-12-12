@@ -1,5 +1,10 @@
 {
- "poster": { "subtitle": { "de": "L'italiano in un colpo d'occhio — Artikel, Plural & Verben" } },
+ "poster": {
+  "subtitle": {
+   "de": "L'italiano in un colpo d'occhio — Artikel, Plural & Verben",
+   "en": "L'italiano in un colpo d'occhio — articles, plural & verbs"
+  }
+ },
  "sections": [
   {
    "id": "gender",
@@ -52,15 +57,18 @@
       ],
       [{ "de": "**-e** → -i", "en": "**-e** → -i" }, "il fiore → i fior**i**"],
       [
-       { "de": "**-ca, -ga, -co, -go** → meist + h", "en": "**-ca, -ga, -co, -go** → mostly + h" },
-       "le ban**che** · i la**ghi**"
+       {
+        "de": "**-ca, -ga** → + h · **-co, -go** oft",
+        "en": "**-ca, -ga** → + h · **-co, -go** often"
+       },
+       "le ban**che** · i la**ghi** · gli ami**ci**"
       ],
       [
        {
-        "de": "**gleich:** Endbetonung, Fremdwörter",
-        "en": "**unchanged:** stressed end, foreign"
+        "de": "**gleich:** Endbetonung, Fremd- & Kurzwörter",
+        "en": "**unchanged:** stressed end, foreign, shortened"
        },
-       "la città · il film"
+       "la città · il film · la moto"
       ],
       [
        { "de": "einige **-o** → **-a**, dann feminin", "en": "some **-o** → **-a**, then feminine" },
@@ -125,7 +133,10 @@
        "**ch**iave · lun**gh**i · **h**o"
       ],
       [
-       { "de": "**ci, gi** + Vokal: das i ist stumm", "en": "**ci, gi** + vowel: the i is silent" },
+       {
+        "de": "**ci, gi** + Vokal: das i meist stumm",
+        "en": "**ci, gi** + vowel: the i mostly silent"
+       },
        "do**cci**a · **gi**acca"
       ],
       [
@@ -144,7 +155,7 @@
       ],
       [
        { "de": "**z** = ts, manchmal ds", "en": "**z** = ts, sometimes dz" },
-       "sta**z**ione · **z**io"
+       "sta**z**ione · **z**ero"
       ],
       [
        { "de": "**Doppelkonsonant** länger halten", "en": "**double consonants** held longer" },
@@ -273,7 +284,7 @@
        "en": "Mostly leave out io, tu …: **Parlo** italiano. = I speak Italian."
       },
       {
-       "de": "Frage = Satz mit Frage-Stimme: Hai fame? (Hast du Hunger?)",
+       "de": "Frage = Satz mit steigender Stimme: Hai fame? (Hast du Hunger?)",
        "en": "A question is the sentence with a rising voice: Hai fame? (Are you hungry?)"
       },
       {
