@@ -1,5 +1,10 @@
 {
- "poster": { "subtitle": { "de": "El español de un vistazo — Artikel, Plural & Verben" } },
+ "poster": {
+  "subtitle": {
+   "de": "El español de un vistazo — Artikel, Plural & Verben",
+   "en": "El español de un vistazo — articles, plural & verbs"
+  }
+ },
  "sections": [
   {
    "id": "gender",
@@ -64,8 +69,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "Das -s **hört man**. **Gleich**: los paraguas, los lavavajillas · **nur Plural**: las vacaciones, los auriculares, los deberes",
-      "en": "You **hear** the -s. **Unchanged**: los paraguas, los lavavajillas · **plural only**: las vacaciones, los auriculares, los deberes"
+      "de": "**Gleich**: los paraguas, los lavavajillas · **nur Plural**: las vacaciones, los auriculares, los deberes",
+      "en": "**Unchanged**: los paraguas, los lavavajillas · **plural only**: las vacaciones, los auriculares, los deberes"
      }
     }
    ]
@@ -113,7 +118,10 @@
        "ma**ñ**ana · du**ch**a"
       ],
       [
-       { "de": "**ll**, **y** = j wie „ja“", "en": "**ll**, **y** = y as in yes" },
+       {
+        "de": "**ll**, **y** vor Vokal = j wie „ja“",
+        "en": "**ll**, **y** before a vowel = y as in yes"
+       },
        "**ll**ave, si**ll**a · **y**a"
       ],
       [
@@ -122,8 +130,8 @@
         "en": "**z**, **c** before e/i = th as in thin"
        },
        {
-        "de": "**z**apato · co**c**ina (Amerika, Kanaren, viel Südspanien: s)",
-        "en": "**z**apato · co**c**ina (Americas, Canaries, much of southern Spain: s)"
+        "de": "**z**apato · co**c**ina (Amerika, Kanaren, Teile Andalusiens: s)",
+        "en": "**z**apato · co**c**ina (Americas, Canaries, parts of Andalusia: s)"
        }
       ],
       [
@@ -132,19 +140,19 @@
       ],
       [
        {
-        "de": "**b** = **v** · **s** immer scharf",
-        "en": "**b** = **v** · **s** always as in sun"
+        "de": "**b** = **v** · **s** scharf, auch zwischen Vokalen",
+        "en": "**b** = **v** · **s** as in sun, even between vowels"
        },
        { "de": "**v**aso = „baso“ · ca**s**a", "en": "**v**aso = “baso” · ca**s**a" }
       ],
       [
        {
-        "de": "**r** getippt · **rr**, **r-** gerollt",
-        "en": "**r** tapped · **rr**, **r-** rolled"
+        "de": "**r** getippt · gerollt: **rr**, **r-**, nach n, l, s",
+        "en": "**r** tapped · rolled: **rr**, **r-**, after n, l, s"
        },
        {
-        "de": "pe**r**o (aber) · pe**rr**o (Hund) · **r**ojo",
-        "en": "pe**r**o (but) · pe**rr**o (dog) · **r**ojo"
+        "de": "pe**r**o (aber) · pe**rr**o (Hund) · **r**ojo · son**r**isa",
+        "en": "pe**r**o (but) · pe**rr**o (dog) · **r**ojo · son**r**isa"
        }
       ]
      ]
@@ -274,8 +282,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — am Imperativ **hängt es dran**: Láva**te** las manos. (+ Akzent; Körperteil mit **Artikel**, nicht „mein“)",
-      "en": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — the imperative **takes it on the end**: Láva**te** las manos. (+ accent; a body part takes **the article**, not “my”)"
+      "de": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — am bejahten Imperativ **hängt es dran**: Láva**te** las manos. (+ Akzent; Körperteil mit **Artikel**, nicht „mein“)",
+      "en": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — the affirmative imperative **takes it on the end**: Láva**te** las manos. (+ accent; a body part takes **the article**, not “my”)"
      }
     }
    ]
@@ -301,8 +309,8 @@
        "en": "**Me gusta** el café. = I like coffee · **Me gustan** las flores."
       },
       {
-       "de": "**usted** = Sie, Verb wie bei „er“ · **ustedes** = Sie (Pl.), Verb wie bei „sie“ · in Amerika auch für „ihr“, vosotros gibt es nicht",
-       "en": "**usted** = formal you, verb as for “he” · **ustedes** = you all, verb as for “they” · the Americas use it for any “you all”, with no vosotros"
+       "de": "**usted** = Sie, Verb wie bei él · **ustedes** = Sie (Pl.), Verb wie bei ellos · in Amerika auch für „ihr“, statt vosotros",
+       "en": "**usted** = formal you, verb as for él · **ustedes** = you all, verb as for ellos · in the Americas every “you all”, in place of vosotros"
       },
       { "de": "Lern jedes Nomen **mit Artikel**.", "en": "Learn every noun **with its article**." }
      ]
