@@ -1,0 +1,169 @@
+package net.spross.kern.memory
+
+import net.spross.kern.model.Language
+import net.spross.kern.session.Cue
+import net.spross.kern.session.ToneKind
+
+/**
+ * A memory game over the owner's words (`MemoryPool.deal`): the cards lie face down, a turn flips two,
+ * and two halves of one word make a pair.
+ *
+ * A found pair stays face up and keeps the turn, the classic rule; a miss stays shown for a moment
+ * ([MISS_SHOWN_MS], or until the next flip) and passes the turn to the next player.
+ * Most pairs wins, a tie is shared; solo, the time from the first flip to the last pair is the score,
+ * and the best one per board size and faces is a record ([MemoryResult.recordKey]).
+ *
+ * The game books no review: a pair is found by where its cards lay, not by knowing the word,
+ * and at a shared board most flips are somebody else's — a schedule fed by position memory would stretch words nobody can recall.
+ * A finished game does count as the day's practice ([MemoryResult.dayAnswers]).
+ */
+data class MemoryGame(
+    /** Every card in grid order, row by row in [MemorySize.columns]. */
+    val cards: List<MemoryCard>,
+    val setup: MemorySetup,
+    /** Whose turn it is, an index into [MemorySetup.players]. */
+    val turn: Int = 0,
+    /** The cards face up and not yet found: one waiting for its partner, or the two of a miss. */
+    val up: List<Int> = emptyList(),
+    /** Found pairs: card id → the player who found it. */
+    val found: Map<String, Int> = emptyMap(),
+    /** Turns taken: each second flip ends one. */
+    val turns: Int = 0,
+    val startedAtMillis: Long? = null,
+    val finishedAtMillis: Long? = null,
+) {
+    val players: List<MemoryPlayer> get() = setup.players
+    val finished: Boolean get() = found.size * 2 == cards.size
+
+    /** Pairs found per player, in [players] order. */
+    val scores: List<Int> get() = players.indices.map { p -> found.values.count { it == p } }
+
+    /** The players holding the most pairs once the board is cleared; several on a tie. */
+    val winners: List<Int>
+        get() {
+            if (!finished) return emptyList()
+            val top = scores.max()
+            return players.indices.filter { scores[it] == top }
+        }
+
+    fun state(index: Int): MemoryCardState = when {
+        cards[index].cardId in found -> MemoryCardState.Found
+        index !in up -> MemoryCardState.Down
+        up.size == 2 -> MemoryCardState.Missed
+        else -> MemoryCardState.Up
+    }
+
+    /** Who found the card at [index]; null while it is not found. */
+    fun foundBy(index: Int): Int? = found[cards[index].cardId]
+
+    /** The card's place as a screen reader names it, both counted from 1. */
+    fun row(index: Int): Int = index / setup.size.columns + 1
+    fun column(index: Int): Int = index % setup.size.columns + 1
+
+    companion object {
+        /** How long a miss stays face up before it turns back where no screen reader runs. */
+        const val MISS_SHOWN_MS: Long = 1_500
+    }
+}
+
+/** How one card lies: face down, face up waiting for its partner, half of a shown miss, or found. */
+enum class MemoryCardState {
+    Down, Up, Missed, Found;
+
+    /** Whether the card shows its face. */
+    val shown: Boolean get() = this != Down
+}
+
+sealed class MemoryIntent {
+    /** A tap on the card at [index]; [atMillis] times the solo score. */
+    data class Flip(val index: Int, val atMillis: Long) : MemoryIntent()
+
+    /** The miss's moment elapsed: its two cards turn back. */
+    data object Hide : MemoryIntent()
+}
+
+sealed class MemoryEffect {
+    /** A face turned up that says a word: the platform speaks it in its language where it can and no screen reader already does. */
+    data class Speak(val text: String, val lang: Language) : MemoryEffect()
+
+    data class Cued(val cue: Cue) : MemoryEffect()
+
+    /** A miss is shown: send [MemoryIntent.Hide] after [delayMs], unless a screen reader runs, where the next flip turns it back. */
+    data class ArmHide(val delayMs: Long) : MemoryEffect()
+
+    /** [player] found the pair of [cardId] — what a screen reader announces with both its halves. */
+    data class Matched(val cardId: String, val player: Int) : MemoryEffect()
+
+    /** The turn passed to [player] — what a screen reader announces. */
+    data class Passed(val player: Int) : MemoryEffect()
+
+    /** Terminal: the board is cleared. */
+    data class Finished(val result: MemoryResult) : MemoryEffect()
+}
+
+data class MemoryReduction(val game: MemoryGame, val effects: List<MemoryEffect>)
+
+/** What a cleared board leaves behind. */
+data class MemoryResult(
+    val elapsedMs: Long,
+    val turns: Int,
+    val scores: List<Int>,
+    val winners: List<Int>,
+    /** The settings key the solo best time for this board size and faces is kept under; null for a shared board, which keeps none. */
+    val recordKey: String?,
+    /** What the game books to today's streak (`BoxEngine.bookDrillAnswers`): one per pair the board held, no review. */
+    val dayAnswers: Int,
+) {
+    /** Whether [elapsedMs] beats [bestMs], the time kept under [recordKey]; a first solo game always does. */
+    fun beats(bestMs: Long?): Boolean = recordKey != null && (bestMs == null || elapsedMs < bestMs)
+}
+
+object MemoryGames {
+
+    /** The settings key the solo best time of [size] boards showing [faces] is kept under. */
+    fun recordKey(size: MemorySize, faces: MemoryFaces): String = "memory.best.${faces.name.lowercase()}.${size.pairs}"
+
+    fun reduce(game: MemoryGame, intent: MemoryIntent): MemoryReduction = when (intent) {
+        is MemoryIntent.Flip -> flip(game, intent.index, intent.atMillis)
+        MemoryIntent.Hide -> MemoryReduction(if (game.up.size == 2) game.copy(up = emptyList()) else game, emptyList())
+    }
+
+    private fun flip(before: MemoryGame, index: Int, at: Long): MemoryReduction {
+        if (before.finished || index !in before.cards.indices) return MemoryReduction(before, emptyList())
+        // A flip while a miss is shown turns the miss back first.
+        val game = if (before.up.size == 2) before.copy(up = emptyList()) else before
+        if (game.state(index) != MemoryCardState.Down) return MemoryReduction(game, emptyList())
+
+        val card = game.cards[index]
+        val speak = listOfNotNull(card.face.text?.let { text -> card.face.lang?.let { MemoryEffect.Speak(text, it) } })
+        val up = game.up + index
+        val started = game.copy(up = up, startedAtMillis = game.startedAtMillis ?: at)
+        if (up.size < 2) return MemoryReduction(started, speak)
+
+        val turns = started.turns + 1
+        val first = game.cards[up[0]]
+        if (first.cardId != card.cardId) {
+            val next = if (game.players.size > 1) (game.turn + 1) % game.players.size else game.turn
+            val passed = if (next != game.turn) listOf(MemoryEffect.Passed(next)) else emptyList()
+            return MemoryReduction(
+                started.copy(turns = turns, turn = next),
+                speak + MemoryEffect.ArmHide(MemoryGame.MISS_SHOWN_MS) + passed,
+            )
+        }
+        val found = started.copy(up = emptyList(), turns = turns, found = game.found + (card.cardId to game.turn))
+        val effects = speak + MemoryEffect.Cued(Cue.Tone(ToneKind.Correct)) + MemoryEffect.Matched(card.cardId, game.turn)
+        if (!found.finished) return MemoryReduction(found, effects)
+
+        val done = found.copy(finishedAtMillis = at)
+        val solo = game.players.size == 1
+        val result = MemoryResult(
+            elapsedMs = at - (done.startedAtMillis ?: at),
+            turns = turns,
+            scores = done.scores,
+            winners = done.winners,
+            recordKey = if (solo) recordKey(game.setup.size, game.setup.faces) else null,
+            dayAnswers = game.cards.size / 2,
+        )
+        return MemoryReduction(done, effects + MemoryEffect.Finished(result))
+    }
+}
