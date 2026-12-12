@@ -128,7 +128,7 @@ struct PlacementAdjustSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.spacing.lg) {
-                    PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair.ladder) }
+                    PlacementLevelGrid(pair: pair, selected: draft.level) { draft.choose($0, on: pair.ladder) }
                     Text("placement.adjust.hint")
                         .font(Theme.typography.caption)
                         .foregroundStyle(Theme.colors.textSecondary)

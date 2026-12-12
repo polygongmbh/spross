@@ -1,9 +1,8 @@
 package net.spross.app.ui
 
+import android.icu.text.ListFormatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,6 +16,9 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import net.spross.app.Chrome
@@ -28,9 +30,14 @@ import net.spross.kern.catalog.AreaGroup
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.model.Card
 
-/** A pair's cards as a level question reads them, with the ladder of single words over them, its levels from [groups]. */
-internal class PlacementCards(val cards: List<Card>, groups: List<AreaGroup>) {
+/** A pair's cards as a level question reads them, with the ladder of single words over them, in [source]. */
+internal class PlacementCards(val cards: List<Card>, groups: List<AreaGroup>, private val source: String) {
     val ladder = PlacementLadder(cards, groups)
+
+    /** The topic groups [level] adds, joined the way [source] lists them; null for none. */
+    fun addedGroups(level: PlacementLevel): String? = ladder.addedGroupTitles(level, source)
+        .takeIf { it.isNotEmpty() }
+        ?.let { ListFormatter.getInstance(Locale.forLanguageTag(source)).format(it) }
 }
 
 /**
@@ -40,7 +47,7 @@ internal class PlacementCards(val cards: List<Card>, groups: List<AreaGroup>) {
 @Composable
 internal fun rememberPlacementCards(catalog: Catalog?, source: String, vararg keys: Any?, cards: () -> List<Card>): PlacementCards? =
     produceState<PlacementCards?>(null, catalog, source, *keys) {
-        value = catalog?.let { withContext(Dispatchers.Default) { PlacementCards(cards(), it.groups) } }
+        value = catalog?.let { withContext(Dispatchers.Default) { PlacementCards(cards(), it.groups, source) } }
     }.value
 
 /**
@@ -130,25 +137,20 @@ internal fun Chrome.placementCountLine(ladder: PlacementLadder, through: String?
 
 /**
  * The four levels as the onboarding page's own tiles, two to a row for the longer labels,
- * and under them what the choice puts in the box.
+ * each naming the topic groups it adds, and under them what the choice puts in the box.
  */
 @Composable
 internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, draft: PlacementDraft) {
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-        val columns = minOf(LEVEL_COLUMNS, gridColumns())
-        PlacementLevel.entries.chunked(columns).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
-            ) {
-                row.forEach { level ->
-                    ChoiceTile(
-                        text = chrome.placementLevelLabel(level),
-                        picked = draft.level == level,
-                        modifier = Modifier.weight(1f),
-                    ) { draft.choose(level, placement?.ladder) }
-                }
-                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+        EvenGrid(columns = minOf(LEVEL_COLUMNS, gridColumns())) {
+            PlacementLevel.entries.forEach { level ->
+                ChoiceTile(
+                    text = chrome.placementLevelLabel(level),
+                    picked = draft.level == level,
+                    modifier = Modifier,
+                    subtitle = placement?.addedGroups(level),
+                    subtitleLines = Int.MAX_VALUE,
+                ) { draft.choose(level, placement?.ladder) }
             }
         }
         placement?.let {
@@ -157,6 +159,24 @@ internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, dr
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+/** [content]'s cells in [columns] equal columns, every cell as tall as the tallest, so a longer subtitle grows the whole grid. */
+@Composable
+private fun EvenGrid(columns: Int, content: @Composable () -> Unit) {
+    val gap = Theme.spacing.sm
+    Layout(content = content, modifier = Modifier.fillMaxWidth()) { cells, constraints ->
+        val gapPx = gap.roundToPx()
+        val width = (constraints.maxWidth - gapPx * (columns - 1)) / columns
+        val height = cells.maxOf { it.maxIntrinsicHeight(width) }
+        val placed = cells.map { it.measure(Constraints.fixed(width, height)) }
+        val rows = (placed.size + columns - 1) / columns
+        layout(constraints.maxWidth, rows * height + (rows - 1) * gapPx) {
+            placed.forEachIndexed { i, cell ->
+                cell.place((i % columns) * (width + gapPx), (i / columns) * (height + gapPx))
+            }
         }
     }
 }

@@ -37,6 +37,15 @@ final class PlacementPair: @unchecked Sendable {
         naming = AreaNaming(catalog: catalog, source: source, ownTitle: "", ownSubtitle: nil)
     }
 
+    /// The topic groups `level` adds, joined the way the known language lists them; nil for none.
+    func addedGroups(_ level: PlacementLevel) -> String? {
+        let titles = ladder.addedGroupTitles(level: level, source: source)
+        guard !titles.isEmpty else { return nil }
+        let formatter = ListFormatter()
+        formatter.locale = Locale(identifier: source)
+        return formatter.string(from: titles)
+    }
+
     /// `areas` under the catalog's group titles, in its order.
     func startSections(areas: [String]) -> [PlacementStartSection] {
         let left = Set(areas)

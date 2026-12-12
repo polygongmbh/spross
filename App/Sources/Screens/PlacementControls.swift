@@ -67,28 +67,65 @@ extension PlacementLevel {
 }
 
 /// The four levels as a two-by-two grid of the language page's tiles: the labels run long in German,
-/// which a segmented control would cut.
+/// which a segmented control would cut. Each names the topic groups it adds, from `pair` once it is built.
 struct PlacementLevelGrid: View {
+    let pair: PlacementPair?
     let selected: PlacementLevel
     let onPick: (PlacementLevel) -> Void
 
-    private let columns = [GridItem(.flexible(), spacing: Theme.spacing.sm),
-                           GridItem(.flexible(), spacing: Theme.spacing.sm)]
-
     var body: some View {
-        LazyVGrid(columns: columns, spacing: Theme.spacing.sm) {
+        EvenGrid(columns: 2, spacing: Theme.spacing.sm) {
             ForEach(PlacementLevel.allCases, id: \.self) { level in
                 Button { onPick(level) } label: {
                     PickTile(picked: selected == level) {
-                        level.label
-                            .multilineTextAlignment(.center)
-                            .minimumScaleFactor(0.8)
+                        VStack(spacing: 0) {
+                            level.label
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                            if let groups = pair?.addedGroups(level) {
+                                Text(verbatim: groups)
+                                    .font(Theme.typography.caption)
+                                    .foregroundStyle(Theme.colors.textSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, Theme.spacing.xs)
+                        .frame(maxHeight: .infinity)
                     }
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected == level ? .isSelected : [])
             }
         }
+    }
+}
+
+/// Cells in `columns` equal columns, every one as tall as the tallest, so a longer subtitle grows the whole grid.
+private struct EvenGrid: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.replacingUnspecifiedDimensions().width
+        let cell = cellSize(width: width, subviews: subviews)
+        let rows = (subviews.count + columns - 1) / columns
+        return CGSize(width: width, height: CGFloat(rows) * cell.height + CGFloat(max(rows - 1, 0)) * spacing)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let cell = cellSize(width: bounds.width, subviews: subviews)
+        for (i, subview) in subviews.enumerated() {
+            let origin = CGPoint(x: bounds.minX + CGFloat(i % columns) * (cell.width + spacing),
+                                 y: bounds.minY + CGFloat(i / columns) * (cell.height + spacing))
+            subview.place(at: origin, proposal: ProposedViewSize(cell))
+        }
+    }
+
+    private func cellSize(width: CGFloat, subviews: Subviews) -> CGSize {
+        let cellWidth = (width - CGFloat(columns - 1) * spacing) / CGFloat(columns)
+        let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }.max() ?? 0
+        return CGSize(width: cellWidth, height: height)
     }
 }
 
@@ -128,7 +165,7 @@ struct PlacementSection: View {
             Text("onboarding.level.question \(languageName)")
                 .font(Theme.typography.headline)
                 .foregroundStyle(Theme.colors.textPrimary)
-            PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
+            PlacementLevelGrid(pair: pair, selected: draft.level) { draft.choose($0, on: pair?.ladder) }
             PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
         }
     }

@@ -291,6 +291,7 @@ internal fun ChoiceTile(
     picked: Boolean,
     modifier: Modifier,
     subtitle: String? = null,
+    subtitleLines: Int = 1,
     onClick: () -> Unit,
 ) {
     val palette = Theme.colors
@@ -305,7 +306,7 @@ internal fun ChoiceTile(
                 shape = MaterialTheme.shapes.medium,
             )
             .selectable(selected = picked, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = Theme.spacing.sm),
+            .padding(horizontal = Theme.spacing.sm, vertical = Theme.spacing.xs),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -322,8 +323,8 @@ internal fun ChoiceTile(
                     it,
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
-                    maxLines = 1,
-                    autoSize = shrinkToFit(MaterialTheme.typography.labelSmall.fontSize),
+                    maxLines = subtitleLines,
+                    autoSize = if (subtitleLines == 1) shrinkToFit(MaterialTheme.typography.labelSmall.fontSize) else null,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
                 )
