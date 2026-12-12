@@ -66,7 +66,7 @@ data class MemoryFace(val text: String?, val lang: Language?, val emoji: String?
 data class MemoryCard(val cardId: String, val face: MemoryFace)
 
 /**
- * The words a memory board can be dealt from: the owner's box, every word met at least once
+ * The words a memory board can be dealt from: the owner's box, every word met at least once or placed as known
  * (the game grades nothing, so a word needs no second answer to stand on it).
  * A board draws a MIX ([WordStanding]) — struggling, learning and settled words in turn — so a shaky word turns up beside held ones.
  *
@@ -79,7 +79,7 @@ class MemoryPool internal constructor(
     private val join: (source: Language, target: Language) -> Map<String, Card>,
 ) {
     private val met: List<String> = Inventory.active(box)
-        .filter { it.reviewCount >= 1 && box.cards.getValue(it.cardId).kind in WORD_KINDS }
+        .filter { (it.reviewCount >= 1 || it.seed != null) && box.cards.getValue(it.cardId).kind in WORD_KINDS }
         .map { it.cardId }
 
     private val joins = mutableMapOf<Pair<Language, Language>, Map<String, Card>>()

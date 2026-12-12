@@ -11,7 +11,7 @@ import net.spross.kern.model.caseFolded
  * so nothing joins or leaves the round — only the order inside the board is no longer the plan's.
  * It draws a MIX ([WordStanding]): struggling words, words still being learned, and settled ones, taken in turn,
  * because telling a struggling word apart from its company is what solidifies it.
- * Only words answered twice stand on a board — a first sight has nothing to recognize,
+ * Only words answered twice, or placed as known, stand on a board — a first sight has nothing to recognize,
  * and the second answer is the production every word opens on — and only words whose two faces fit a cell.
  */
 object PairsPlacement {
@@ -41,7 +41,7 @@ object PairsPlacement {
     private fun eligible(box: BoxState, cardId: String): Boolean {
         val card = box.cards[cardId] ?: return false
         val sched = box.scheduling[cardId] ?: return false
-        return sched.reviewCount >= 2 &&
+        return (sched.reviewCount >= 2 || sched.seed != null) &&
             card.target.text.length <= MAX_FACE_CHARS && card.source.text.length <= MAX_FACE_CHARS
     }
 

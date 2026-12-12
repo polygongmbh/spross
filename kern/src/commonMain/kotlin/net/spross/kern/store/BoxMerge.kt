@@ -3,9 +3,11 @@ package net.spross.kern.store
 import kotlin.time.Instant
 import net.spross.kern.box.answered
 import net.spross.kern.box.fsrsParameters
+import net.spross.kern.box.origin
 import net.spross.kern.fsrs.FsrsScheduler
 import net.spross.kern.model.BoxConfig
 import net.spross.kern.model.CardScheduling
+import net.spross.kern.model.CardSeed
 import net.spross.kern.model.ReviewLogEntry
 
 /**
@@ -39,6 +41,8 @@ object BoxMerge {
      * - a card both answered: the logs' union, an answer equal in date and rating counted once,
      *   replayed in date order — a merged history has no single recorded order.
      *   Where one log already holds the other, that side's schedule stands as recorded.
+     * - a placed card: the later placement, which the answers replay from; an answer older than it wins and drops it.
+     *   A placement at or before the card's cut-off is gone like an answer, which is how a lowered level travels.
      * - a suspension: whichever side changed it later; with no time on either side, suspended.
      * - a card's cut-off — the latest of the box's reset, the card's forgetting and, for an own word,
      *   its removal: every answer and suspension at or before it is gone.
@@ -98,43 +102,39 @@ object BoxMerge {
         cutoff: Instant?,
         scheduler: FsrsScheduler,
     ): CardScheduling? {
-        val mine = local.scheduling[id]?.let { since(it, cutoff, scheduler) }
-        val theirs = remote.scheduling[id]?.let { since(it, cutoff, scheduler) }
+        val sides = listOfNotNull(local.scheduling[id], remote.scheduling[id]).map { since(it, cutoff, scheduler) }
         val suspended = suspended(id, local, remote, cutoff)
-        val answered = when {
-            mine == null || mine.log.isEmpty() -> theirs?.takeIf { it.log.isNotEmpty() }
-            theirs == null || theirs.log.isEmpty() -> mine
-            else -> answered(mine, theirs, scheduler)
+        val answers = sides.flatMap { it.log }.toSet()
+        // why: a placement made without an answer in view yields to it — answers are what the learner did.
+        val seed = sides.mapNotNull { it.seed }
+            .maxWithOrNull(compareBy<CardSeed>({ it.at }, { it.memory.stability }, { it.memory.difficulty }))
+            ?.takeIf { seed -> answers.none { it.date < seed.at } }
+        val merged = if (answers.isEmpty() && seed == null) {
+            null
+        } else {
+            // why: a side that already holds everything stands as recorded; otherwise the due is the one
+            // the last answer sets — neither stored due saw every answer.
+            sides.filter { it.seed == seed && it.log.toSet() == answers }.maxByOrNull { dueOf(it) }
+                ?: replay(id, seed, answers.toList(), scheduler)
         }
         return when {
-            answered != null -> answered.copy(suspended = suspended)
+            merged != null -> merged.copy(suspended = suspended)
             // why: an unanswered schedule is a husk holding a suspension and nothing else.
             suspended -> CardScheduling(cardId = id, suspended = true)
             else -> null
         }
     }
 
-    /** [sched] with only the answers after [cutoff], replayed where any were dropped. */
+    /** [sched] with only the answers and the placement after [cutoff], replayed where any were dropped. */
     private fun since(sched: CardScheduling, cutoff: Instant?, scheduler: FsrsScheduler): CardScheduling {
-        if (cutoff == null || sched.log.all { it.date > cutoff }) return sched
-        return replay(sched.cardId, sched.log.filter { it.date > cutoff }, scheduler)
+        val seed = sched.seed?.takeIf { after(it.at, cutoff) }
+        if (cutoff == null || (seed == sched.seed && sched.log.all { it.date > cutoff })) return sched
+        return replay(sched.cardId, seed, sched.log.filter { it.date > cutoff }, scheduler)
     }
 
-    private fun answered(mine: CardScheduling, theirs: CardScheduling, scheduler: FsrsScheduler): CardScheduling {
-        val myAnswers = mine.log.toSet()
-        val theirAnswers = theirs.log.toSet()
-        return when {
-            myAnswers == theirAnswers -> if (dueOf(theirs) > dueOf(mine)) theirs else mine
-            myAnswers.containsAll(theirAnswers) -> mine
-            theirAnswers.containsAll(myAnswers) -> theirs
-            // why: the due is the one the last answer sets — neither stored due saw every answer.
-            else -> replay(mine.cardId, (myAnswers + theirAnswers).toList(), scheduler)
-        }
-    }
-
-    private fun replay(id: String, entries: List<ReviewLogEntry>, scheduler: FsrsScheduler): CardScheduling =
+    private fun replay(id: String, seed: CardSeed?, entries: List<ReviewLogEntry>, scheduler: FsrsScheduler): CardScheduling =
         entries.sortedWith(compareBy<ReviewLogEntry>({ it.date }, { it.rating.value }))
-            .fold(CardScheduling(cardId = id)) { sched, entry -> sched.answered(entry.rating, entry.date, scheduler) }
+            .fold(origin(id, seed)) { sched, entry -> sched.answered(entry.rating, entry.date, scheduler) }
 
     private fun suspended(id: String, local: StoredBox, remote: StoredBox, cutoff: Instant?): Boolean {
         val mine = local.scheduling[id]?.suspended == true
