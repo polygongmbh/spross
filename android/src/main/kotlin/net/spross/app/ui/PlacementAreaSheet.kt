@@ -46,9 +46,7 @@ internal fun PlacementAreaSheet(
                 catalog.groups.forEach { group ->
                     val shown = group.areas.filter { it in left }
                     if (shown.isEmpty()) return@forEach
-                    // The box browser's fallback for a group the known language has no title for.
-                    val title = group.titles[source] ?: group.titles[Catalog.FALLBACK_SOURCE]
-                        ?: group.id.replaceFirstChar { it.uppercaseChar() }
+                    val title = group.title(source)
                     Text(
                         title,
                         style = MaterialTheme.typography.titleSmall,

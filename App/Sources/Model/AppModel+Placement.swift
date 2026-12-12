@@ -43,10 +43,7 @@ final class PlacementPair: @unchecked Sendable {
         return catalog.groups.compactMap { group in
             let areas = group.areas.filter { left.contains($0) }
             guard !areas.isEmpty else { return nil }
-            // why: `BoxBrowser.sections`' title fallback, which needs the statistics of a box that does not exist yet.
-            let title = group.titles[source] ?? group.titles[Catalog.companion.FALLBACK_SOURCE]
-                ?? group.id.prefix(1).uppercased() + group.id.dropFirst()
-            return PlacementStartSection(title: title, areas: areas)
+            return PlacementStartSection(title: group.title(source: source), areas: areas)
         }
     }
 
