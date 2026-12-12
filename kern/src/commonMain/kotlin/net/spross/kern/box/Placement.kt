@@ -49,6 +49,10 @@ class PlacementLadder(cards: Collection<Card>) {
 
     val wordCount: Int = shelves.sumOf { it.words.size }
 
+    /** Every catalog area of the join in seed order, phrase-only ones included. */
+    private val areas: List<String> = cards.filter { it.area != OwnWords.AREA }
+        .sortedWith(Inventory.seedOrder).map { it.area }.distinct()
+
     /**
      * The last shelf a level seeds, or null where it seeds none:
      * every whole shelf before the shelf boundary nearest [PlacementLevel.share] of the pair's words,
@@ -82,6 +86,12 @@ class PlacementLadder(cards: Collection<Card>) {
 
     /** The shelf after [throughArea] — where learning starts and a check walks from; null past the last. */
     fun entryShelf(throughArea: String?): PlacementShelf? = shelves.getOrNull(shelfIndex(throughArea) + 1)
+
+    /**
+     * The areas a placement through [throughArea] leaves to learn, in seed order — what a learner may pick to start with,
+     * queued through [BoxBrowser.queueableCardIds]. A placed area has only its phrases left, which unlock on their own.
+     */
+    fun areasAfter(throughArea: String?): List<String> = areas.drop(areas.indexOf(throughArea) + 1)
 
     internal fun seededIds(throughArea: String?): List<String> =
         shelves.take(shelfIndex(throughArea) + 1).flatMap { it.words }

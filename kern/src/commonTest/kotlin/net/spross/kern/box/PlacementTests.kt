@@ -43,6 +43,12 @@ class PlacementTests {
     }
 
     @Test
+    fun theAreasLeftToStartWithFollowTheFrontier() {
+        assertEquals(listOf("area3", "area4"), ladder.areasAfter("area2"))
+        assertEquals(listOf("area1", "area2", "area3", "area4"), ladder.areasAfter(null))
+    }
+
+    @Test
     fun startingPlacesNothing() {
         assertEquals(fresh.scheduling, placed(PlacementLevel.Starting).scheduling)
     }
