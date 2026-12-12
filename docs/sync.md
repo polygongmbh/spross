@@ -63,6 +63,21 @@ What a sync hands back goes through the store's import path, which merges it wit
 so an answer given while a sync ran survives it.
 Signing out or deleting the account keeps the box on every device; only the copy on the server goes.
 
+## On the phones
+
+Both apps run the same function from the Sync section in Settings, labelled beta:
+
+- **Triggers**: the app coming to the foreground, the end of a review session, and "Sync now" — no timer, no push channel.
+  A trigger is skipped while a sync runs, and while a session or a drill is on screen, since a merged result re-opens the box.
+- A sync runs off the main thread on every stored box, the one on screen saved first;
+  a merged result goes through the import path and re-opens the box where the learner is.
+- **Errors stay quiet**: offline, busy, a server fault or a lost race leave only the last-synced time, and the next trigger retries;
+  a token that no longer counts signs the device out, keeping its box; the rest each show their line in the section.
+  Nothing opens a dialog on launch or from a background sync.
+- The token is kept in the Keychain (this device only) or in preferences wrapped by an Android Keystore key;
+  address, server, the last version agreed and its time beside the other settings.
+- A device that never signed in makes no request at all.
+
 ## Server
 
 `server/` — Ktor on its CIO engine, files on disk, one container on poly1 behind the shared Caddy.

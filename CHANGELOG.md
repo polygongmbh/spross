@@ -6,6 +6,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 - An at-a-glance page puts the rules every word of your language follows in one place, a tap away from a word's plural and beside the alphabet.
 - Importing a backup now combines it with the progress already on the phone, so nothing learned on either phone is lost.
+- Sync, free while in beta, keeps your progress the same on all your phones: sign in with your email address and add another phone by scanning a code.
 
 ## 10.0.1 — 2026-12-11
 
