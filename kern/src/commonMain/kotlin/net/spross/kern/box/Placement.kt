@@ -89,7 +89,7 @@ class PlacementLadder(cards: Collection<Card>) {
 
     /**
      * The areas a placement through [throughArea] leaves to learn, in seed order — what a learner may pick to start with,
-     * queued through [BoxBrowser.queueableCardIds].
+     * queued by [BoxEngine.start].
      */
     fun areasAfter(throughArea: String?): List<String> = areas.drop(areas.indexOf(throughArea) + 1)
 
@@ -166,6 +166,16 @@ internal object Placing {
                 phrase.id to rounded(leans.minOf { wordSeeds.getValue(it) } * PHRASE_SHARE)
             }
             .toMap()
+    }
+
+    /**
+     * [place], then every card of [startAreas] still to learn queued in the order given, so they lead the first rounds.
+     * An area the placement covers is passed over.
+     */
+    fun start(state: BoxState, throughArea: String?, startAreas: List<String>, at: Instant): BoxState {
+        val placed = place(state, throughArea, at)
+        val open = PlacementLadder(placed.cards.values).areasAfter(throughArea).toSet()
+        return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) })
     }
 
     private fun stability(index: Int, count: Int): Double {

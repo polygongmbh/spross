@@ -71,6 +71,14 @@ class PlacementTests {
         assertEquals(listOf("area1", "area2", "area3", "area4"), ladder.areasAfter(null))
     }
 
+    /** The areas picked to start with lead the first rounds in the order picked; one the placement covers is passed over. */
+    @Test
+    fun thePickedAreasLeadInTheOrderPicked() {
+        val box = BoxEngine.start(fresh, ladder.floor(PlacementLevel.Basics), listOf("area4", "area1", "area3"), Box.day1)
+        val next = Growth.newCandidates(box, budget = 20, capacity = 20).newCards
+        assertEquals((31..40).map { Box.id(it) } + (21..30).map { Box.id(it) }, next)
+    }
+
     @Test
     fun startingPlacesNothing() {
         assertEquals(fresh.scheduling, placed(PlacementLevel.Starting).scheduling)
