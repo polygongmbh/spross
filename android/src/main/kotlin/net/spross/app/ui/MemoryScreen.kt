@@ -1,7 +1,6 @@
 package net.spross.app.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -199,23 +197,22 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
     }
 }
 
-/** One card: its back while face down, its word or picture once turned, flipped about the vertical axis. */
+/** One card: its back while face down, its word or picture once turned ([CardTurn]). */
 @Composable
 private fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
-    // why: Compose scales this by the system's animator setting, so "Remove animations" turns the card at once.
-    val rotation by animateFloatAsState(if (state.shown) 180f else 0f, turnTween(), label = "memoryFlip")
+    val angle = CardTurn.angle(state.shown, label = "memoryFlip")
     val position = chrome.a11yMemoryCell.format(game.row(index), game.column(index))
     val palette = Theme.colors
     Box(
         modifier = modifier
             .aspectRatio(0.75f)
-            .graphicsLayer { rotationY = rotation; cameraDistance = 12 * density }
+            .cardTurn(angle)
             .clip(MaterialTheme.shapes.medium)
             .background(
                 when {
-                    rotation <= 90f -> palette.wash(palette.accent)
+                    !CardTurn.faceShows(angle) -> CardTurn.back
                     state == MemoryCardState.Found -> palette.wash(palette.success)
                     else -> palette.surfaceTint
                 },
@@ -236,11 +233,11 @@ private fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: M
             .clickable(enabled = state == MemoryCardState.Down && !game.finished, role = Role.Button, onClick = onFlip),
         contentAlignment = Alignment.Center,
     ) {
-        if (rotation > 90f) {
+        if (CardTurn.faceShows(angle)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
-                modifier = Modifier.graphicsLayer { rotationY = 180f }.padding(Theme.spacing.xs),
+                modifier = Modifier.padding(Theme.spacing.xs),
             ) {
                 face.emoji?.let {
                     val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall

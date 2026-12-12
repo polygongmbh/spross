@@ -134,7 +134,7 @@ struct MemoryBoardView: View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, state: state, reduceMotion: reduceMotion)
+            MemoryCardFace(face: card.face, state: state)
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
@@ -182,7 +182,7 @@ struct MemoryBoardView: View {
 
     private func reduce(_ intent: MemoryIntent) {
         let reduction = MemoryGames.shared.reduce(game: game, intent: intent)
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { game = reduction.game }
+        withAnimation(reduceMotion ? nil : .cardTurn) { game = reduction.game }
         for effect in reduction.effects {
             switch onEnum(of: effect) {
             case .speak(let speak):
@@ -216,28 +216,14 @@ struct MemoryBoardView: View {
     }
 }
 
-/// One card of the grid: its back while face down, its word or picture once turned.
-/// The turn is a flip about the vertical axis; with Reduce Motion the face simply changes.
+/// One card of the grid: its back while face down, its word or picture once turned (`FlipCard`).
 struct MemoryCardFace: View {
     let face: MemoryFace
     let state: MemoryCardState
-    let reduceMotion: Bool
 
     var body: some View {
-        ZStack {
-            back.opacity(state.shown ? 0 : 1)
-            front
-                .opacity(state.shown ? 1 : 0)
-                .rotation3DEffect(.degrees(reduceMotion ? 0 : 180), axis: (x: 0, y: 1, z: 0))
-        }
-        .aspectRatio(3 / 4, contentMode: .fit)
-        .rotation3DEffect(.degrees(reduceMotion || !state.shown ? 0 : 180), axis: (x: 0, y: 1, z: 0))
-    }
-
-    private var back: some View {
-        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-            .fill(Theme.colors.accent.opacity(Palette.shared.WASH))
-            .overlay(Image(systemName: "leaf").font(.title2).foregroundStyle(Theme.colors.accent))
+        FlipCard(faceUp: state.shown) { front }
+            .aspectRatio(3 / 4, contentMode: .fit)
     }
 
     private var front: some View {
