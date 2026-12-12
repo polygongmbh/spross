@@ -21,6 +21,8 @@ dependencies {
     implementation(libs.ktor.server.cio)
     implementation(libs.ktor.server.cors)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.angus.mail)
+    runtimeOnly(libs.slf4j.simple)
     testImplementation(kotlin("test"))
     testImplementation(libs.ktor.server.test.host)
 }

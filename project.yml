@@ -137,7 +137,7 @@ targets:
         # why: files the app under Education on the App Store and in the
         # device's App Library / Screen Time grouping.
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        # why: no cryptography anywhere in the app (the recording packs download through the system), so the
+        # why: no cryptography of its own anywhere in the app (packs and sync go over the system's HTTPS), so the
         # export-compliance answer is settled — declared here, or App Store Connect
         # asks it by hand on every upload.
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"

@@ -8,7 +8,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Token buckets kept in memory only: an address or a document id is never written down,
+ * Token buckets kept in memory only: a client address or a bucket's key is never written down,
  * and a restart forgets every bucket, which costs nothing a minute of patience does not.
  */
 class RateLimit(private val burst: Int, private val every: Duration, private val clock: Clock = Clock.System) {
@@ -42,18 +42,23 @@ class RateLimit(private val burst: Int, private val every: Duration, private val
 class Limits(
     /** Any request, per client address: a burst of 60, then one every 5 s (720 an hour). */
     val perAddress: RateLimit = RateLimit(60, 5.seconds),
-    /** Writes per document: a burst of 30, then one a minute. */
-    val writesPerDocument: RateLimit = RateLimit(30, 1.minutes),
-    /** New documents per client address: 10, then one every 6 minutes. */
-    val createsPerAddress: RateLimit = RateLimit(10, 6.minutes),
-    /** Above this, new documents are refused (507) and existing ones still sync. */
+    /** Mailed codes per address mailed to: 3, then one every 5 minutes — a mailbox nobody floods. */
+    val codesPerEmail: RateLimit = RateLimit(3, 5.minutes),
+    /** Mailed codes per client address: 10, then one every 6 minutes. */
+    val codesPerAddress: RateLimit = RateLimit(10, 6.minutes),
+    /** Link codes redeemed per client address: 10, then one a minute — 40 bits are not guessed at that pace. */
+    val redeemsPerAddress: RateLimit = RateLimit(10, 1.minutes),
+    /** Link codes minted per account: 10, then one a minute. */
+    val linksPerAccount: RateLimit = RateLimit(10, 1.minutes),
+    /** Writes per account: a burst of 30, then one a minute. */
+    val writesPerAccount: RateLimit = RateLimit(30, 1.minutes),
+    /** Above this, first documents are refused (507) and existing ones still sync. */
     val capacityBytes: Long = 2L * 1024 * 1024 * 1024,
-    /** A document no device has read or written for this long is deleted. */
+    /** An account no device has come from for this long is deleted, its document with it. */
     val retention: Duration = (180 * 24).hours,
 ) {
     fun prune() {
-        perAddress.prune()
-        writesPerDocument.prune()
-        createsPerAddress.prune()
+        listOf(perAddress, codesPerEmail, codesPerAddress, redeemsPerAddress, linksPerAccount, writesPerAccount)
+            .forEach { it.prune() }
     }
 }

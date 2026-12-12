@@ -4,6 +4,8 @@ services:
     build: .
     container_name: spross-sync
     restart: unless-stopped
+    # why: the SMTP settings (docs/sync.md § Server) live on the host only; empty means dev mode.
+    env_file: .env
     ports:
       # Only local (healthcheck from the host); Caddy reaches it via noas-shared.
       - "127.0.0.1:3520:8080"

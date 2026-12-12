@@ -40,7 +40,7 @@ kotlin {
     }
 
     // why: sync (net.spross.kern.sync) runs on the phones and the JVM the server and its
-    // tests build against, never on the web page — "app" keeps its crypto out of the JS bundle.
+    // tests build against, never on the web page — "app" keeps it out of the JS bundle.
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
@@ -61,15 +61,6 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-        }
-        getByName("appMain").dependencies {
-            implementation(libs.cryptography.core)
-        }
-        getByName("jdkMain").dependencies {
-            implementation(libs.cryptography.provider.jdk)
-        }
-        iosMain.dependencies {
-            implementation(libs.cryptography.provider.cryptokit)
         }
     }
 }

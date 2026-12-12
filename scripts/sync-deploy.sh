@@ -6,6 +6,8 @@ Usage: scripts/sync-deploy.sh [options] [HOST]
 Builds the sync server (./gradlew :server:installDist), copies it with server/deploy/
 to HOST:/srv/spross-sync/ (HOST defaults to poly1, an ssh alias), rebuilds and restarts
 that one container, and waits for its health check. Touches no other container.
+The SMTP settings live in HOST:/srv/spross-sync/.env, created empty (the dev mode,
+codes in `docker logs spross-sync`) and never overwritten.
 
   --caddy       also add server/deploy/Caddyfile.site to /srv/Caddyfile if it is not there:
                 dated backup beside it, `caddy validate`, then `caddy reload` in srv-caddy-1
@@ -38,7 +40,8 @@ SITE=spross-sync.polygon.gmbh
 [ "$BUILD" = 1 ] && ./gradlew --console=plain -q :server:installDist
 [ -x server/build/install/server/bin/server ] || { echo "no build in server/build/install — drop --no-build" >&2; exit 1; }
 
-ssh "$HOST" "mkdir -p $DIR/data && chown 10001 $DIR/data"
+# why: the mail settings live in .env on the host alone — created empty (dev mode) and never overwritten.
+ssh "$HOST" "mkdir -p $DIR/data && chown 10001 $DIR/data && touch $DIR/.env && chmod 600 $DIR/.env"
 rsync -a --delete server/build/install/server/ "$HOST:$DIR/server/"
 rsync -a server/deploy/Dockerfile server/deploy/docker-compose.yml "$HOST:$DIR/"
 ssh "$HOST" "cd $DIR && docker compose -p spross-sync up -d --build --remove-orphans spross-sync"
