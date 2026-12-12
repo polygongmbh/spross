@@ -133,7 +133,8 @@ A session ends with at most one simulator or emulator running, the one the owner
   (pre-commit or test, `--fix` and a per-line waiver where it can) and keeps its sentence for the why.
 - A `.md` file opens with three lines — heading, scope and layout, neighbors — that alone describe the file:
   read them before editing, keep them true in the same edit, and put what the scope excludes where the neighbors point.
-- Out-of-scope discoveries go to `docs/backlog.md`, catalog content to `catalog/backlog.md`, with pointers; prune on fix.
+- Out-of-scope discoveries go to `docs/backlog.md`, catalog content to `catalog/backlog.md`, with pointers; prune on fix;
+  an owner question still open once its task moves on goes there too, under § Needs the owner.
 - Plans go into `docs/plans/`, including an audit, triage or sweep result listing work still to do;
   a plan or handoff doc is working state and stays uncommitted until asked, and is deleted once shipped, whoever wrote it.
 - When corrected or after extensive research, tighten or replace the line that should have caught it before adding a new one.

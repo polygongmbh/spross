@@ -4,6 +4,10 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Needs the owner
 
+- Sync's live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
+  the App Store privacy label and Play data-safety form for email address and app activity,
+  the exact name and processing agreement of the host the privacy page names (`web/privacy.html`),
+  and a DNS record for `sync.spross.net` (`server/deploy/Caddyfile.site`).
 - Reconcile the `website` branch (`../app-website` worktree, `docs/plans/website.md`) with `main` and decide what of it ships.
 - CC BY-SA §2(a)(5)(B) vs FairPlay needs a legal read now that the app is on the App Store (`docs/audio-licensing.md` § 6 item 1: 2094 of 3597 files, mitigation on record);
   items 2–3 there are the es accent and Azure S0.
