@@ -62,7 +62,8 @@ data class PlacementCheckState(
  * The first shelf asked is the baseline's last placed shelf, the learner's own estimate.
  * While shelves pass and none has failed, the next lies [FIRST_STRIDE] above and the stride doubles,
  * careful near the estimate yet able to reach the top;
- * once a shelf fails, each next shelf is the middle of what is still open, halving the range —
+ * once a shelf fails, or a stride would reach the shelf before the last,
+ * each next shelf is the middle of what is still open, halving the range —
  * an exponential search, as an adaptive test narrows a bound.
  * Two words a shelf, drawn at random: two known pass it, two missed fail it, one of each asks a third.
  * A shelf of fewer words is decided by the words it has.
@@ -106,11 +107,8 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         if (closed || wordsAsked + MAX_ASKED > MAX_WORDS) {
             return state.copy(probe = null, verdict = verdict, throughArea = through, wordsAsked = wordsAsked, step = step, capped = !closed)
         }
-        val climbing = passed && lowestFailed == ladder.shelves.size - 1
-        val next = when {
-            climbing -> minOf(state.shelf + state.stride, lowestFailed - 1)
-            else -> highestPassed + (lowestFailed - highestPassed) / 2
-        }
+        val climbing = passed && lowestFailed == ladder.shelves.size - 1 && state.shelf + state.stride < lowestFailed - 1
+        val next = if (climbing) state.shelf + state.stride else highestPassed + (lowestFailed - highestPassed) / 2
         val stride = if (climbing) state.stride * 2 else state.stride
         return entering(next, through, step, wordsAsked, verdict, state.seed, highestPassed, lowestFailed, stride)
     }
@@ -172,7 +170,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
 
         /**
          * Words a check asks at most: nine shelves of three,
-         * the most a search of the catalog's 53 shelves takes from any level's baseline (`PlacementCheckRealCatalogTest`).
+         * the most a search of the catalog's 54 shelves takes from any level's baseline (`PlacementCheckRealCatalogTest`).
          */
         const val MAX_WORDS: Int = 27
     }

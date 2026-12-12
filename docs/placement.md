@@ -29,7 +29,7 @@ with an assessment or just basic judgement and start with a grown orchard."
   Learners misjudge what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
   so the chosen level is where the check starts and the answers move it.
 - **It searches from the baseline**: down by bisection, as far as nothing known;
-  up in doubling strides, with no level ceiling
+  up in doubling strides, with no level ceiling, halving instead once a stride would reach the top shelf
   (owner, 2026-12, reversing a ceiling at the next level: "simple and effective without lots of hardcoded constraints" —
   going a bit further up for a learner who knows everything costs little).
   Sampling a few words per band is how vocabulary size tests work
