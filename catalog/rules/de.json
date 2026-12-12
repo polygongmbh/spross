@@ -8,7 +8,7 @@
  "sections": [
   {
    "id": "gender",
-   "title": { "de": "Drei Genus, ein System", "en": "Three genders, one system" },
+   "title": { "de": "Drei Geschlechter, ein System", "en": "Three genders, one system" },
    "poster": { "col": 1 },
    "blocks": [
     {
@@ -22,16 +22,16 @@
      "kind": "bullets",
      "items": [
       {
-       "de": "Plural ist **immer „die“**: die Töpfe, die Betten",
-       "en": "The plural is **always “die”**: die Töpfe, die Betten"
+       "de": "Plural ist **immer „die“** (Nominativ): die Töpfe, die Betten",
+       "en": "The plural is **always “die”** (nominative): die Töpfe, die Betten"
       },
       {
        "de": "Endungen **-ung, -heit, -keit, -schaft, -ion** → fast immer **die**",
        "en": "Endings **-ung, -heit, -keit, -schaft, -ion** → almost always **die**"
       },
       {
-       "de": "**-chen & -lein** → immer **das** (das Mädchen!)",
-       "en": "**-chen & -lein** → always **das** (das Mädchen!)"
+       "de": "Verkleinerung **-chen & -lein** → immer **das** (das Mädchen!)",
+       "en": "Diminutive **-chen & -lein** → always **das** (das Mädchen!)"
       },
       {
        "de": "Geräte/Berufe auf **-er** → oft **der** (der Wecker, der Drucker)",
@@ -171,17 +171,17 @@
       ],
       [
        {
-        "de": "**z** = ts · **w** = v · **v** = f",
-        "en": "**z** = ts · **w** = v · **v** = f",
-        "uk": "**z** = «ц» · **w** = «в» · **v** = «ф»"
+        "de": "**z** = ts · **w** = v · **v** = meist f",
+        "en": "**z** = ts · **w** = v · **v** = mostly f",
+        "uk": "**z** = «ц» · **w** = «в» · **v** = meist «ф»"
        },
        "**Z**immer · **W**asser · **V**ater"
       ],
       [
        {
-        "de": "**j** = y wie engl. yes — nie dsch",
-        "en": "**j** = y as in yes — never j as in jam",
-        "sw": "**j** = y wie in yai — nie dsch wie in jiko",
+        "de": "**j** = y wie engl. yes — fast nie dsch",
+        "en": "**j** = y as in yes — rarely j as in jam",
+        "sw": "**j** = y wie in yai — fast nie dsch wie in jiko",
         "uk": "**j** = «й» · **h** = «г», nicht «н»! · **g** = «ґ»"
        },
        {
@@ -192,9 +192,9 @@
       ],
       [
        {
-        "de": "**ä** = e · **ch** nach a, o, u rau, sonst weich",
-        "en": "**ä** = e as in bed · **ch** after a, o, u as in loch, else as h in huge",
-        "uk": "**ä** = «е» · **ch** nach a, o, u = «х»"
+        "de": "**ä** = e · **ch** nach a, o, u rau, sonst meist weich · **chs** = ks",
+        "en": "**ä** = e as in bed · **ch** after a, o, u as in loch, else mostly as h in huge · **chs** = ks",
+        "uk": "**ä** = «е» · **ch** nach a, o, u = «х» · **chs** = «кс»"
        },
        {
         "de": "K**ä**se · Bu**ch** · i**ch**",
@@ -208,7 +208,7 @@
      "kind": "text",
      "text": {
       "de": "**ö** liegt zwischen o und e, **ü** zwischen u und i: sch**ö**n · T**ü**r",
-      "en": "**ö** = e as in bed, **ü** = ee, both with rounded lips: sch**ö**n · T**ü**r",
+      "en": "**ö** = ay as in day, **ü** = ee, both with rounded lips: sch**ö**n · T**ü**r",
       "uk": "**ö** liegt zwischen «о» und «е», **ü** zwischen «у» und «і»: sch**ö**n · T**ü**r"
      }
     },
@@ -217,7 +217,7 @@
      "text": {
       "de": "**-b, -d, -g am Ende** = p, t, k: Hand = „hant“. Betonung meist **vorn**: KÜ-che.",
       "en": "**-b, -d, -g at the end** = p, t, k: Hand = “hant”. Stress mostly **up front**: KÜ-che.",
-      "sw": "**-b, -d, -g am Ende** = p, t, k: Hand = „hant“. Betonung meist **vorn** (KÜ-che), nicht auf der vorletzten Silbe wie im Kiswahili.",
+      "sw": "**-b, -d, -g am Ende** = p, t, k: Hand = „hant“. Betonung meist **vorn** (AR-bei-ten), nicht auf der vorletzten Silbe wie im Kiswahili.",
       "uk": "**-b, -d, -g am Ende** = п, т, к: Hand = «гант» (im Ukrainischen nicht!). Betonung meist **vorn**: KÜ-che."
      }
     }
@@ -309,8 +309,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "**Perfekt:** ich **habe gegessen** · du/er mit Wechsel: lesen → du liest, schlafen → du schläfst",
-      "en": "**Perfect:** ich **habe gegessen** · du/er change too: lesen → du liest, schlafen → du schläfst"
+      "de": "**Perfekt:** ich **habe gegessen** · Wechsel nur bei du, er/sie/es: lesen → du liest, schlafen → du schläfst",
+      "en": "**Perfect:** ich **habe gegessen** · only du, er/sie/es change: lesen → du liest, schlafen → du schläfst"
      }
     }
    ]
@@ -336,7 +336,7 @@
      "kind": "text",
      "text": {
       "de": "**Perfekt:** ich **bin gegangen** — Ortswechsel & Veränderung meist mit **sein**: gefahren, geflogen, aufgewacht, geblieben(!)",
-      "en": "**Perfect:** ich **bin gegangen** — moving & changing mostly take **sein**: gefahren, geflogen, aufgewacht, geblieben(!)"
+      "en": "**Perfect:** ich **bin gegangen** — a change of place or state mostly takes **sein**: gefahren, geflogen, aufgewacht, geblieben(!)"
      }
     }
    ]
@@ -359,7 +359,7 @@
        "Heute **koche** ich Tee."
       ],
       [
-       { "de": "**Klammer** (Perfekt)", "en": "**Bracket** (perfect)" },
+       { "de": "**Satzklammer** (Perfekt)", "en": "**Verb bracket** (perfect)" },
        "Ich **habe** Tee **gekocht**."
       ],
       [
@@ -371,7 +371,7 @@
         "uk": "…, **weil** (тому що) ich Durst **habe**."
        }
       ],
-      [{ "de": "**trennbare** Verben", "en": "**Separable** verbs" }, "Ich **stehe** um 7 **auf**."]
+      [{ "de": "**Trennbare** Verben", "en": "**Separable** verbs" }, "Ich **stehe** um 7 **auf**."]
      ]
     }
    ]
@@ -386,8 +386,8 @@
      "items": [
       { "de": "Alle Nomen werden **großgeschrieben**.", "en": "Every noun is **capitalized**." },
       {
-       "de": "Perfekt = **haben/sein + ge…t / ge…en** (ans Satzende).",
-       "en": "Perfect = **haben/sein + ge…t / ge…en** (at the end)."
+       "de": "Perfekt = **haben/sein + ge…t / ge…en** am Ende; ohne ge- z. B. bei be-, ver-, -ieren: bezahlt, studiert.",
+       "en": "Perfect = **haben/sein + ge…t / ge…en** at the end; no ge- with e.g. be-, ver-, -ieren: bezahlt, studiert."
       },
       {
        "de": "Lern jedes Nomen **mit Artikel + Plural**.",
