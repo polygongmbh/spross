@@ -216,9 +216,13 @@ which carries every reference along (recordings, shipped and in the audio packs,
 - `title` — the area's plain NAME, nothing appended.
   It doubles as the disambiguating cue on an ambiguous produce prompt,
   where a flavor tail glued on with `·` would turn a label into a sentence.
-- `subtitle` — OPTIONAL flavor clause rendered under the title, one short line.
-  Never the title again and never a fragment of it, and per area it is **all-or-nothing across the declared languages**:
-  a clause only one language carries reads as a hole in every other reader's box.
+- `subtitle` — a flavor line rendered under the title, one short line, in every declared language.
+  It is poetic or playful rather than a definition —
+  a greeting, a set phrase, a proverb (`Here, there and everywhere.`, `Haba na haba hujaza kibaba.`) —
+  because the title already says what the area holds and the subtitle is there to give it a voice;
+  it may use the area's own words.
+  Never the title again and never a fragment of it, and every area carries one in every language:
+  a box where some shelves speak and others stay silent reads as unfinished.
   Lint holds both.
   Unlike a realization it does not mirror:
   each language says what its speakers would say (a room's is a short greeting, `Guten Appetit!` / `Bon appétit !` / `Karibu chakula!`),

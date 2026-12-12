@@ -329,10 +329,9 @@ class CatalogLintTest {
      * which is the shape the whole field exists to retire.
      */
     @Test
-    fun subtitlesAreCompletePerAreaAndDistinctFromTheTitle() {
+    fun everyAreaCarriesASubtitleInEveryLanguageDistinctFromTheTitle() {
         for (area in catalog.areas) {
-            if (area.subtitles.isEmpty()) continue
-            assertEquals(area.titles.keys, area.subtitles.keys, "area ${area.name}: partial subtitles")
+            assertEquals(area.titles.keys, area.subtitles.keys, "area ${area.name}: missing subtitles")
             for ((lang, subtitle) in area.subtitles) {
                 val where = "${area.name}/$lang.json subtitle"
                 assertTrue(subtitle.isNotBlank() && subtitle.trim() == subtitle, "$where: untrimmed \"$subtitle\"")
