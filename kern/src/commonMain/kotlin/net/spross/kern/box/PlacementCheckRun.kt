@@ -1,0 +1,70 @@
+package net.spross.kern.box
+
+import net.spross.kern.model.Card
+import net.spross.kern.model.LanguageInfo
+import net.spross.kern.model.PresentationRole
+import net.spross.kern.model.PromptForm
+import net.spross.kern.session.AnswerNormalizer
+import net.spross.kern.session.CatalogAnswerGrader
+import net.spross.kern.session.ChoicePool
+import net.spross.kern.session.TurnFeedback
+import net.spross.kern.session.TurnMachine
+import net.spross.kern.session.TurnState
+
+/** Where a check asked on the session's card stands: the walk, and the turn its word is asked in; no turn once it is done. */
+data class PlacementCheckStep(val check: PlacementCheckState, val turn: TurnState?) {
+    val finished: Boolean get() = turn == null
+}
+
+/**
+ * The check ([PlacementCheck]) asked through a review's typed produce turn ([TurnMachine]),
+ * so each word stands on the session's own card, graded, inked and revealed as a review shows it,
+ * with the verdict and the asked word on the card before the next word.
+ * When a word's turn ends, the walk takes the learner's first answer;
+ * the rating the turn ends on is read for nothing, so nothing is booked.
+ */
+class PlacementCheckRun(cards: List<Card>, target: LanguageInfo, source: LanguageInfo) {
+
+    private val check = PlacementCheck(cards, target, source)
+    private val byId = cards.associateBy { it.id }
+    private val targetNormalizer = AnswerNormalizer(target)
+
+    /** What reduces every word's turn. */
+    val machine: TurnMachine = TurnMachine(CatalogAnswerGrader(targetNormalizer, cards), targetNormalizer, AnswerNormalizer(source))
+
+    /** A check around [floor] ([PlacementCheck.open]), its first word's turn begun at [nowEpochMillis]. */
+    fun open(floor: String?, seed: Long, nowEpochMillis: Long): PlacementCheckStep = stepOf(check.open(floor, seed), nowEpochMillis)
+
+    /**
+     * The word's [turn] ended ([net.spross.kern.session.TurnEffect.Answer]): the walk takes what the learner first answered —
+     * the refused word after a miss, nothing after a reveal, else [fieldText], the field as it stands —
+     * since a retype with the answer in view is practice, not knowledge; then the next word's turn begins.
+     */
+    fun answered(step: PlacementCheckStep, turn: TurnState, fieldText: String, nowEpochMillis: Long): PlacementCheckStep {
+        if (step.finished) return step
+        val text = if (turn.feedback == TurnFeedback.Revealed) turn.rejectedAnswer.orEmpty() else fieldText
+        return stepOf(check.answer(step.check, text), nowEpochMillis)
+    }
+
+    /** Where the check stands, in words ([PlacementCheck.wordsThrough]). */
+    fun wordsThrough(step: PlacementCheckStep): Int = check.wordsThrough(step.check)
+
+    private fun stepOf(state: PlacementCheckState, nowEpochMillis: Long): PlacementCheckStep {
+        val card = state.probe?.let { byId[it.cardId] } ?: return PlacementCheckStep(state, null)
+        val turn = machine.begin(
+            card = card,
+            role = PresentationRole.Produce, // role-ok: the check asks every word as the typed produce turn
+            promptForm = PromptForm(card.source.text, null),
+            firstExposure = false,
+            arrived = false,
+            nowEpochMillis = nowEpochMillis,
+            pool = TYPED_ONLY,
+        )
+        return PlacementCheckStep(state, turn)
+    }
+
+    private companion object {
+        /** A produce turn is typed, so it draws no options. */
+        val TYPED_ONLY = ChoicePool(emptyList(), emptyMap(), emptySet(), emptyMap())
+    }
+}
