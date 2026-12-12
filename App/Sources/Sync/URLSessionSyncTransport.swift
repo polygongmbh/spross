@@ -5,7 +5,8 @@ import SprossKern
 ///
 /// Blocking, as kern's `SyncClient` is: call the client off the main thread.
 /// The session keeps no cache, so a `304` reaches kern as a `304` rather than a cached `200`.
-final class URLSessionSyncTransport: SyncTransport {
+/// Sendable by hand: its one stored property is a URLSession, which is itself.
+final class URLSessionSyncTransport: SyncTransport, @unchecked Sendable {
     private let session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil

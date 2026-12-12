@@ -123,6 +123,11 @@ actor BoxStore {
         }
     }
 
+    /// Every language's box as stored — what a sync carries up.
+    func storedBoxes() -> StoredBoxes {
+        everyLanguage()
+    }
+
     /// Answers per day in every language but `target` — the cross-language streak's input.
     /// A sibling that cannot be read is skipped: its own load path surfaces the real error
     /// when the learner switches to it.

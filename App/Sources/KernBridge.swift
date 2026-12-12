@@ -40,6 +40,13 @@ extension Catalog: @retroactive @unchecked Sendable {}
 // A language's rules, read from the parsed catalog; the watch snapshot carries them off the actor.
 extension LanguageInfo: @retroactive @unchecked Sendable {}
 extension ListeningPool.Report: @retroactive @unchecked Sendable {}
+// A sync's inputs and answers are data classes kern never edits; they cross to the request's task and back.
+extension SyncAccount: @retroactive @unchecked Sendable {}
+extension SyncMark: @retroactive @unchecked Sendable {}
+extension LinkInput: @retroactive @unchecked Sendable {}
+extension SyncOutcome: @retroactive @unchecked Sendable {}
+extension SignInOutcome: @retroactive @unchecked Sendable {}
+extension LinkOutcome: @retroactive @unchecked Sendable {}
 
 // MARK: - SwiftUI conformances
 

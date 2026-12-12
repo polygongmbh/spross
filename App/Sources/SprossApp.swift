@@ -39,6 +39,10 @@ struct SprossApp: App {
                         model.handleForeground()
                     }
                 }
+                // why: a closed round carries the answers another device has not seen yet.
+                .onChange(of: model.sessionPresented) { _, shown in
+                    if !shown { Task { await model.runSync(.sessionEnd) } }
+                }
         }
     }
 }

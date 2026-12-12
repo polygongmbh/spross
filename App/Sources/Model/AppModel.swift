@@ -169,6 +169,8 @@ final class AppModel {
     private(set) var otherLanguagesAnswerDays: [String: KotlinInt] = [:]
     /// Watch sync bridge (PhoneConnectivity.swift): snapshot down, events up.
     let watchBridge = PhoneConnectivity()
+    /// The sync account and what the Sync section shows (`AppModel+Sync`).
+    let sync = SyncState()
     static let sourceLanguageKey = "sourceLanguage"
     static let targetLanguageKey = "targetLanguage"
 
@@ -327,6 +329,8 @@ final class AppModel {
         Task { await ReminderStanding.shared.refreshAllowed() }
         // why: a pack download that failed earlier is retried each time the app comes back.
         Task { await fetchRecordings() }
+        // why: another device may have moved the box while this one slept; a signed-out device asks nothing.
+        Task { await runSync(.foreground) }
     }
 
     /// Re-posts the practice reminders from the box standing now.
