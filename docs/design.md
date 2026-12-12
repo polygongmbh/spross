@@ -1,5 +1,5 @@
 # Spross — app design
-The app-layer rules both phones answer to: what the app composes, how an answer is asked, graded and shown, the window and the visual language; copy is `../scripts/strings.py`'s, and one screen's layout, element order, sizes, timings and inventories are the code's, not this page's.
+The app-layer rules both phones answer to, and what of them the web app holds: what the app composes, how an answer is asked, graded and shown, the window and the visual language; copy is `../scripts/strings.py`'s, and one screen's layout, element order, sizes, timings and inventories are the code's, not this page's.
 Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the tiles `watch-and-widgets.md`, audio `audio.md`, engine `../kern/README.md`.
 
 ## Persistence
@@ -130,6 +130,18 @@ a second component takes a parameter tried and found not to fit.
   and reopens on the existing report.
   Suspending (`SessionIntent.SuspendCurrent`) asks no rating and shrinks the round total.
 - **Android's Back** mirrors ✕ everywhere; inside a run the reference panel takes Back first.
+
+## The web app
+
+- **A web app a newcomer can start in** (owner, 2026-12), for whoever has no room for an app or will not install one yet:
+  the pair and the tour, the Box's basics (sow or unsow an area, pause and wake a word), the day's round,
+  progress kept in the browser from the first answer with no account, and links to both apps.
+- **The core loop only**: onboarding, the Box's basics, the round and sync;
+  drills, trees, listening and the widgets stay on the phones, so a change to them lands twice, not three times.
+- **The round is the phones' round**, every rule from kern through the web app's facade (`net.spross.web`), none written in JavaScript;
+  the browser keeps the backup document a sync carries, written after every answer and every Box change, and its import merges as the phones' does.
+- Free in beta, English chrome first, on desktop and phone browsers, served beside the sync server (`scripts/web-app.sh`);
+  its sync is `sync.md` § On the web.
 
 ## Wide windows
 

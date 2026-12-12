@@ -18,7 +18,7 @@ chimes as sounds/, and catalog/audio/ — linked, not copied, for a local look:
   --no-build    use the last Gradle build
   -h, --help    this text
 
-What it serves and why: docs/plans/web-companion.md.
+What it serves and why: docs/design.md § The web app.
 EOF
 }
 set -eu

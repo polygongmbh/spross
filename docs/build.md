@@ -18,6 +18,10 @@ Neighbors: the engine contract `../kern/README.md`, what may run when `performan
 - A generic CLASS crosses to Swift typed, a generic FUNCTION arrives opaque,
   so a reducer shared over a type parameter is a class with an object per use (`PairDrillRun`).
 - androidMain's NFC actual mirrors jvmMain, and `:android` consumes the same facades as Swift.
-- The browser sees only the `@JsExport` facade `net.spross.kern.web`:
+- The browser sees only `@JsExport` facades, each its own bundle:
+  the marketing page's `net.spross.kern.web`, kept small, and the web app's `net.spross.web` (`web/app/`, module `:webapp`).
   JS-clean types only, `Long` never crosses,
   and the page grades through the same `AnswerNormalizer` the apps build.
+- The web app's time zone is `"SYSTEM"`, the browser's own:
+  kotlinx-datetime knows no zone by name there without its tz database (~200 KiB).
+- The browser target is Kotlin/JS IR, not Wasm: a Wasm probe reaching less than the facade came out larger (257 KiB gzip against the whole app's 245) and needs WasmGC.

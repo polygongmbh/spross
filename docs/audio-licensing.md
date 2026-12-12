@@ -82,6 +82,7 @@ Per-pack share-alike status:
   A group expands to its recordings, each linking `File:<source>` on Commons
   through a small trailing link of its own, which is what answers the CC 4.0 term to link the licensed material;
   tapping the row itself plays the recording.
+  The web app lists the same credits for every recording the pair can play.
   BY and BY-SA groups are separate rows by construction.
 - **The untouched-transcode gate is a test.**
   `CatalogAudioProvenanceTest.audioFilesMatchTheirManifestHashes` re-hashes every committed mp3
@@ -115,6 +116,8 @@ Consequences:
 
 - The shipped mp3 bytes remain **byte-identical Commons transcodes**,
   so no adaptation is distributed and share-alike is never triggered.
+  The web app applies the numbers in Web Audio and is served the files byte for byte (`scripts/web-app.sh`):
+  nothing on the path may re-encode them, so its proxy compresses text only.
 - The credits' "Recordings shipped unmodified" line stays accurate.
 - The `sha256` gate keeps meaning exactly what it says.
 - A measurement of a file is our own factual data: it carries no license of its own.
@@ -135,6 +138,8 @@ It is synthesized and spoken **at the moment the card asks**, never written to a
   so an unrecorded Swahili word is silent.
 - Android pins Google's engine (`com.google.android.tts`, offline Swahili included)
   and likewise only calls `speak()`.
+- The web app speaks through the browser's `speechSynthesis`;
+  Chrome's "Google" voices synthesize on Google's servers, which the privacy page has to name.
 
 The moment a synthetic voice were ever **bundled** instead of spoken live,
 this posture would change (see section 6.3).
@@ -175,7 +180,8 @@ Notable rejections:
    under the same licenses, in **separate per-language files** --
    the `catalog/audio/<lang>/` split already prepares that shape.
    The app is on the App Store, so this needs a legal read now.
-   The public repository already serves the same files unencrypted, with their manifests;
+   The public repository already serves the same files unencrypted, with their manifests,
+   and the web app, once deployed, serves them at public URLs by language;
    Creative Commons left parallel distribution out of 4.0, so that is a mitigation, not a safe harbor.
 2. **The es accent caveat.**
    The catalog is authored in Peninsular Spanish (distincion);

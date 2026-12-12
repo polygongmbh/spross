@@ -8,6 +8,8 @@ Neighbors: catalog content `../catalog/backlog.md`.
   the App Store privacy label and Play data-safety form for email address and app activity,
   the exact name and processing agreement of the host the privacy page names (`web/privacy.html`),
   and a DNS record for `sync.spross.net` (`server/deploy/Caddyfile.site`).
+- The web app is built but not deployed: look at it locally (`scripts/web-app.sh --help`), deploy with `scripts/web-app.sh --deploy --caddy`,
+  open `https://spross-sync.polygon.gmbh/app/` on a phone and a desktop, then link it from `README.md` and the marketing page (`docs/design.md` § The web app).
 - Reconcile the `website` branch (`../app-website` worktree, `docs/plans/website.md`) with `main` and decide what of it ships.
 - CC BY-SA §2(a)(5)(B) vs FairPlay needs a legal read now that the app is on the App Store (`docs/audio-licensing.md` § 6 item 1: 2094 of 3597 files, mitigation on record);
   items 2–3 there are the es accent and Azure S0.
@@ -61,17 +63,27 @@ Neighbors: catalog content `../catalog/backlog.md`.
 - Paying for hosted sync (`docs/sync.md` § What it serves): a web checkout serves Android and direct installs,
   while iOS generally needs in-app purchase and its link-out rules moved in 2025 and differ by region, to be checked against the current guidelines before any paywall —
   which rails, and is a one-time supporter purchase priced beside the subscription?
+- `web/site.css` and `web/app/src/jsMain/resources/app.css` both restate kern's palette by hand —
+  export `Palette` as CSS variables through a facade so kern is their one source?
 
 ## Ready
 
 
 ### Apps & tooling
+- Before the web app goes public, `web/privacy.html` and the legal page name what stays in the browser, that the box goes to the sync server once signed in,
+  and that Chrome's "Google" voices synthesize on Google's servers (`docs/audio-licensing.md` § 4).
+- The web app's chrome is English only: `scripts/strings.py` could emit a JSON table from the String Catalog for the page to read, then the other chrome languages follow.
+- No browser has shown the web app's pairs board or near-miss hold, since `web/app/check.mjs` walks a fresh box — walk a seeded one;
+  screen readers and keyboard-only use beyond Tab and Enter are unchecked too.
 - The rules sheets' poster switch-over in `sprachposter`: re-measure every page against its A4 page now that the `fix(rules)` commits lengthened de, fr, it and es,
   regenerate every poster with a full `tools/build.sh` (needs WeasyPrint), then delete `templates/grammar/{fr-de,es-de,de-sw,de-uk,sw-de,uk-de}.html` and its README's "stays until" clause.
 - On the iPhone Duo `idb ui` fails on the dark cover display; it needs the lit display picked, as `xsim --shot` does with `simctl io screenshot --display=internal`.
 
 
 ## Revisit when it grows
+
+- The web app as a PWA: a manifest and a service worker caching the page, bundle and catalog, so it opens offline and installs.
+- The web app on a spross.net subdomain: the sync server's CORS list gains that origin (`docs/sync.md` § The wire).
 
 - Nearby play for the memory game (owner, 2026-12: not now): two phones, each its own box, one board of concepts both have arrived, each drawing its own target —
   Nearby Connections reaches both platforms where MultipeerConnectivity reaches Apple only, and sharing which concepts a learner holds draws a privacy line (`MemoryGame`).
