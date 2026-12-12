@@ -9,11 +9,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -62,7 +70,10 @@ fun AnswerArea(
     nextSubtitle: String? = null,
     tiles: @Composable (options: List<String>, answer: String) -> Unit = { _, _ -> },
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+    Column(
+        modifier = Modifier.swallowStaleEnter(controls),
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.md),
+    ) {
         when (val slot = controls.slot) {
             // why: a locked, empty field is not an input — it has nothing of the learner's to
             // show and cannot be typed into, so its placeholder would be an invitation it cannot honor.
@@ -104,6 +115,28 @@ fun AnswerArea(
             }
         }
         Buttons(controls, text, chrome, actions, awaitsConfirm, nextSubtitle)
+    }
+}
+
+/**
+ * A hardware Enter acts once: the field submits on its key down,
+ * and a key up that lands after the controls changed is dropped
+ * rather than pressing the button that replaced the field, which skipped the verdict.
+ */
+@Composable
+private fun Modifier.swallowStaleEnter(controls: AnswerControls): Modifier {
+    val current by rememberUpdatedState(controls)
+    val downOn = remember { arrayOfNulls<AnswerControls>(1) }
+    return onPreviewKeyEvent { event ->
+        if (event.key != Key.Enter && event.key != Key.NumPadEnter) return@onPreviewKeyEvent false
+        when (event.type) {
+            KeyEventType.KeyDown -> {
+                downOn[0] = current
+                false
+            }
+            KeyEventType.KeyUp -> (downOn[0] != null && downOn[0] != current).also { downOn[0] = null }
+            else -> false
+        }
     }
 }
 
