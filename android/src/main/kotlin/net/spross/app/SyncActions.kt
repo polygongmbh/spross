@@ -36,7 +36,7 @@ internal fun AppModel.syncStanding(app: Application): SyncStanding {
 }
 
 /**
- * Whether a sync may run and land here: not while a session, a drill or a listening run is on screen,
+ * Whether a sync may run and land here: not while a session, a drill, a listening run or a memory game is on screen,
  * whose box a merge would re-open under the learner, nor before there is a box.
  */
 internal fun Screen.takesSync(): Boolean = when (this) {
@@ -44,5 +44,5 @@ internal fun Screen.takesSync(): Boolean = when (this) {
     Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates -> true
     Screen.Loading, Screen.Onboarding, Screen.Session, Screen.Listening,
     is Screen.NumbersRun, Screen.LetterDrill, Screen.WordScramble, Screen.SentenceScramble, Screen.Opposites,
-    is Screen.CountryDrill, is Screen.DateDrill -> false
+    is Screen.CountryDrill, is Screen.DateDrill, Screen.Memory -> false
 }
