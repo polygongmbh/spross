@@ -5,10 +5,10 @@ plugins {
 kotlin {
     js {
         browser {
-            commonWebpackConfig { outputFileName = "review-kern.js" }
+            commonWebpackConfig { outputFileName = "spross-web.js" }
         }
-        // why: its own bundle — the session engine weighs four times the numbers drill,
-        // and the marketing page should not load a review round it never runs.
+        // why: its own bundle — the app's reach into kern weighs four times the numbers drill,
+        // and the marketing page should not load an app it never runs.
         binaries.executable()
     }
 

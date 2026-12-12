@@ -19,6 +19,6 @@ include(":kern")
 include(":android")
 include(":server")
 
-// why: the browser review round ships its own bundle (web/review/build.gradle.kts).
-include(":review")
-project(":review").projectDir = file("web/review")
+// why: the web app ships its own bundle (web/app/build.gradle.kts).
+include(":webapp")
+project(":webapp").projectDir = file("web/app")

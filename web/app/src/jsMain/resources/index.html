@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2F1EA">
+  <title>Spross</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav id="nav" hidden>
+    <button type="button" data-screen="home">Today</button>
+    <button type="button" data-screen="box">Orchard</button>
+    <button type="button" data-screen="settings">You</button>
+  </nav>
+  <main>
+    <p id="loading">Loading…</p>
+
+    <!-- First visit: the pair, then the tour (OnboardingPage). -->
+    <section id="onboarding" hidden>
+      <div id="page-languages">
+        <p class="hero" aria-hidden="true"></p>
+        <h1>Welcome to Spross!</h1>
+        <p class="lead">Spross runs right here in your browser, no account and nothing to install. Your progress stays in this browser.</p>
+        <h2>Which language do you speak?</h2>
+        <div id="sources" class="tiles"></div>
+        <h2>Which language are you learning?</h2>
+        <div id="targets" class="tiles"></div>
+        <button id="to-tour" type="button" class="primary">Next</button>
+        <label class="quiet file">Import backup <input id="import-first" type="file" accept=".json,application/json"></label>
+      </div>
+      <div id="page-tour" hidden>
+        <p class="hero" aria-hidden="true"></p>
+        <h1>How Spross Works</h1>
+        <ul id="tour" class="tour"></ul>
+        <h2>Your First Round</h2>
+        <p>You see a word and ask yourself: do you know it? Recall it for a moment, then pick the answer — or “Don't know” — and write it once if you didn't. That decides when it comes back.</p>
+        <p>Everything starts easy, and Spross adds more as you get it right.</p>
+        <div class="row">
+          <button id="tour-back" type="button" class="quiet">Back</button>
+          <button id="start" type="button" class="primary">Let's go!</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="home" hidden>
+      <h1 id="home-title"></h1>
+      <article class="panel lead-card">
+        <p id="home-headline"></p>
+        <p id="home-parts" class="meta"></p>
+        <button id="home-round" type="button" class="primary"></button>
+      </article>
+      <p id="home-streak" class="meta"></p>
+      <aside class="panel apps">
+        <p>Numbers, letters, dates, listening and your growing trees live in the app.</p>
+        <p class="row"><a class="app-ios" target="_blank" rel="noopener">iPhone</a> <a class="app-android" target="_blank" rel="noopener">Android</a></p>
+      </aside>
+    </section>
+
+    <section id="box" hidden>
+      <h1>Your Orchard</h1>
+      <p class="meta">Choose what you learn: tap the plus beside an area, and its words come next. Pick nothing and Spross starts with everyday words.</p>
+      <div id="shelves"></div>
+    </section>
+
+    <section id="round" hidden>
+      <div class="round-head">
+        <button id="round-close" type="button" class="quiet" aria-label="End the round">✕</button>
+        <div id="segments" aria-hidden="true"></div>
+      </div>
+      <div id="turn">
+        <article id="card" class="panel">
+          <div id="emoji" aria-hidden="true"></div>
+          <div id="prompt" class="side"></div>
+          <button id="replay" type="button" class="quiet" hidden>▶︎ Play again</button>
+          <div id="answer" class="side" hidden></div>
+          <p id="correction" hidden></p>
+          <dl id="closing" hidden></dl>
+        </article>
+        <form id="field-form" autocomplete="off">
+          <input id="field" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" hidden>
+        </form>
+        <div id="options" class="options"></div>
+        <div id="controls" class="row center"></div>
+      </div>
+      <div id="pairs" hidden>
+        <p class="meta center">Tap a word, then its meaning.</p>
+        <div class="pairs"><div id="pairs-words"></div><div id="pairs-meanings"></div></div>
+      </div>
+    </section>
+
+    <section id="done" hidden>
+      <p class="hero" aria-hidden="true">🌱</p>
+      <h1>All done!</h1>
+      <p id="done-parts"></p>
+      <div class="row center">
+        <button id="done-more" type="button" class="quiet">Keep practicing</button>
+        <button id="done-home" type="button" class="primary">Done</button>
+      </div>
+    </section>
+
+    <section id="settings" hidden>
+      <h1>You</h1>
+      <article class="panel">
+        <h2>Your progress</h2>
+        <p>It is kept in this browser and nowhere else. Clearing the browser's site data clears it.</p>
+        <p class="row">
+          <button id="export" type="button" class="quiet">Save backup</button>
+          <label class="quiet file">Import backup <input id="import" type="file" accept=".json,application/json"></label>
+        </p>
+      </article>
+      <article class="panel">
+        <h2>Sync</h2>
+        <p>Sign in with your email to keep this progress in step with the app on your phone. Coming soon.</p>
+        <button id="sign-in" type="button" class="quiet" disabled>Sign in</button>
+      </article>
+      <article class="panel">
+        <h2>Languages</h2>
+        <p id="pair-line"></p>
+        <button id="change-pair" type="button" class="quiet">Choose other languages</button>
+      </article>
+      <article class="panel apps">
+        <h2>Get the app</h2>
+        <p>Everything here, plus drills, listening and your growing trees. A backup from here opens in the app.</p>
+        <p class="row"><a class="app-ios" target="_blank" rel="noopener">iPhone</a> <a class="app-android" target="_blank" rel="noopener">Android</a></p>
+      </article>
+      <p class="row"><button id="show-credits" type="button" class="quiet">Recordings and their speakers</button></p>
+      <div id="credits" hidden></div>
+    </section>
+  </main>
+  <script src="spross-web.js"></script>
+  <script src="sound.js"></script>
+  <script src="round.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
