@@ -37,7 +37,7 @@ struct BackupRow: View {
         .confirmationDialog("settings.backup.confirm \(pendingNames)",
                             isPresented: Binding(presenting: $pending), titleVisibility: .visible,
                             presenting: pending) { imported in
-            Button("settings.backup.replace", role: .destructive) {
+            Button("settings.backup.combine") {
                 Task {
                     do { try await model.restore(imported) } catch { failure = "settings.backup.importFailed" }
                 }

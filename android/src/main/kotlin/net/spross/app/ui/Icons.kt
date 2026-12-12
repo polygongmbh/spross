@@ -137,6 +137,14 @@ object SprossIcons {
         moveTo(10f, 13f); lineTo(14f, 13f)
     }
 
+    /** Sync: two arrows chasing each other round a circle. */
+    val Sync = stroked("Sync") {
+        moveTo(5f, 12f); arcTo(7f, 7f, 0f, false, true, 19f, 12f)
+        moveTo(16.5f, 9.5f); lineTo(19f, 12f); lineTo(21.5f, 9.5f)
+        moveTo(19f, 12f); arcTo(7f, 7f, 0f, false, true, 5f, 12f)
+        moveTo(2.5f, 14.5f); lineTo(5f, 12f); lineTo(7.5f, 14.5f)
+    }
+
     /**
      * A word queued for a round: an inbox, and the arrow dropping into its tray. The closed
      * box is what keeps it from reading as [Import]'s download.

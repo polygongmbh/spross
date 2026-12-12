@@ -1,0 +1,25 @@
+# Spross sync on poly1 (/srv/spross-sync), shipped by scripts/sync-deploy.sh.
+services:
+  spross-sync:
+    build: .
+    container_name: spross-sync
+    restart: unless-stopped
+    # why: the SMTP settings (docs/sync.md § Server) live on the host only; empty means dev mode.
+    env_file: .env
+    ports:
+      # Only local (healthcheck from the host); Caddy reaches it via noas-shared.
+      - "127.0.0.1:3520:8080"
+    volumes:
+      # Owned by uid 10001, the container's user.
+      - ./data:/data
+    # why: a shared host — the JVM's heap is capped at 96 MB (server/build.gradle.kts), this caps the rest.
+    mem_limit: 192m
+    cpus: 0.5
+    networks:
+      - default
+      - noas-shared
+
+networks:
+  noas-shared:
+    external: true
+    name: noas-shared

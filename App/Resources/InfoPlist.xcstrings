@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spross nutzt die Kamera, um den Anmeldecode eines deiner anderen Geräte zu scannen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spross uses the camera to scan the sign-in code another of your devices shows."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -58,12 +58,12 @@ fun AppModel.dismissReportedIssue(cardId: String) {
 
 /** Drop one word's progress: back to new, card and report kept ([BoxEngine.forget]). */
 fun AppModel.forgetCard(cardId: String) {
-    updateBox { BoxEngine.forget(it, cardId) }
+    updateBox { BoxEngine.forget(it, cardId, now()) }
 }
 
 /** Take a word the learner wrote back out — the app's only deletion. */
 fun AppModel.removeOwnWord(wordId: String) {
-    updateBox { BoxEngine.removeOwnWord(it, wordId) }
+    updateBox { BoxEngine.removeOwnWord(it, wordId, now()) }
 }
 
 /**
@@ -212,7 +212,7 @@ val AppModel.clearableCount: Int get() = box?.let(Feedback::clearableCount) ?: 0
 
 /** Empty the outbox: every suggestion, every note and every report go, the pairs stay. */
 fun AppModel.clearFeedback() {
-    updateBox(BoxEngine::clearFeedback)
+    updateBox { BoxEngine.clearFeedback(it, now()) }
 }
 
 // The catalog catching up with a word the learner had to write themselves
@@ -236,7 +236,7 @@ fun AppModel.merge(matches: List<CatalogMatch>) {
     if (matches.isEmpty()) return
     updateBox { state ->
         matches.fold(state) { carried, match ->
-            BoxEngine.mergeOwnWord(carried, match.word.id, match.cardId)
+            BoxEngine.mergeOwnWord(carried, match.word.id, match.cardId, now())
         }
     }
 }

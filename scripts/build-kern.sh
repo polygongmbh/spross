@@ -29,7 +29,7 @@ DEST="kern/build/xcode/${CONFIGURATION}"
 # Which slice the staged framework holds — device and simulator share the
 # configuration-neutral path, so the stamp is what makes a skip safe.
 STAMP="$DEST/.slice"
-KERN_INPUTS="kern/src/commonMain kern/src/iosMain kern/build.gradle.kts
+KERN_INPUTS="kern/src/commonMain kern/src/appMain kern/src/iosMain kern/build.gradle.kts
              build.gradle.kts settings.gradle.kts gradle.properties gradle/libs.versions.toml"
 
 # why: the phase runs on every build (basedOnDependencyAnalysis: false), and

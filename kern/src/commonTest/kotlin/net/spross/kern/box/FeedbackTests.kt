@@ -78,7 +78,7 @@ class FeedbackTests {
     fun resetKeepsWhatTheLearnerWroteAndDropsWhatTheBoxComputed() {
         var state = BoxEngine.reportIssue(box(), "w01", "wrong", null, Box.day1)
         state = BoxEngine.answer(state, "w01", Rating.Good, Box.day1)
-        val fresh = BoxEngine.reset(state)
+        val fresh = BoxEngine.reset(state, Box.day1)
         assertEquals(state.reportedIssues, fresh.reportedIssues)
         assertTrue(fresh.scheduling.isEmpty())
     }
@@ -144,7 +144,7 @@ class FeedbackTests {
     fun clearingTheOutboxTakesSuggestionsNotesAndReports() {
         val remark = ownWord("remark", emptyMap()).copy(comment = "the box scrolls back to the top")
         val state = BoxEngine.addOwnWord(outbox(), remark, Box.day1)
-        val cleared = BoxEngine.clearFeedback(state)
+        val cleared = BoxEngine.clearFeedback(state, Box.day1)
         assertEquals(listOf("own:mwavuli"), cleared.ownWords.map { it.id })
         assertTrue(cleared.reportedIssues.isEmpty())
         assertEquals(0, Feedback.clearableCount(cleared))
@@ -154,7 +154,7 @@ class FeedbackTests {
     fun clearingKeepsAStudiedWordWithItsSchedule() {
         var state = outbox()
         state = BoxEngine.answer(state, "own:mwavuli", Rating.Good, Box.day1)
-        val cleared = BoxEngine.clearFeedback(state)
+        val cleared = BoxEngine.clearFeedback(state, Box.day1)
 
         assertEquals(state.scheduling, cleared.scheduling)
     }
@@ -165,6 +165,6 @@ class FeedbackTests {
         val word = ownWord("mwavuli", mapOf("de" to "Regenschirm", "sw" to "mwavuli"))
         val held = BoxEngine.addOwnWord(box(), word, Box.day1)
         val state = BoxEngine.rejoin(held, emptyList(), Box.stamp.copy(source = "en"))
-        assertEquals(listOf("own:mwavuli"), BoxEngine.clearFeedback(state).ownWords.map { it.id })
+        assertEquals(listOf("own:mwavuli"), BoxEngine.clearFeedback(state, Box.day1).ownWords.map { it.id })
     }
 }

@@ -56,6 +56,8 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Revisit when it grows
 
+- A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
+
 - Native iPad (`project.yml` `TARGETED_DEVICE_FAMILY`) once learners ask for it — iPhone compatibility mode covers iPad-only owners meanwhile, the wide-window panes carry over, the cost is iPad screenshots and review per release.
 
 - Watch snapshot entry cap (`WatchSnapshotBuilder.ENTRY_CAP`, 120):

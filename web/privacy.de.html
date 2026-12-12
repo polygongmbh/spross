@@ -30,14 +30,15 @@
 <p class="lang-switch"><a href="privacy.html" hreflang="en" lang="en">This page in English</a></p>
 
 <h1>Datenschutzerklärung</h1>
-<p class="updated">Stand: 28. November 2026</p>
+<p class="updated">Stand: 12. Dezember 2026</p>
 
 <div class="card">
   <p><strong>Die kurze Fassung.</strong>
-    Die Spross-App spricht mit keinem Server von uns;
+    Die Spross-App spricht mit keinem Server von uns, solange du dich nicht für die Synchronisation anmeldest,
+    die deine E-Mail-Adresse und deinen Fortschritt auf unserem Server in Deutschland hält, damit deine anderen Geräte sie bekommen;
     auf dem iPhone kommen die Aufnahmen der gewählten Sprachen aus Apples App Store, wie die App selbst.
-    Nichts, was du lernst, tippst oder beantwortest, verlässt dein Telefon —
-    es gibt kein Konto, keine Analyse, keine Absturzberichte, keine Werbung und kein Tracking-SDK.</p>
+    Sonst verlässt nichts, was du lernst, tippst oder beantwortest, dein Telefon —
+    es gibt keine Analyse, keine Absturzberichte, keine Werbung und kein Tracking-SDK.</p>
   <p>Diese Website ist fast genauso still.
     Sie setzt keine Cookies, misst nichts und lädt nichts von fremden Servern.
     Personenbezogene Daten fallen nur dort an, wo dein Browser unseren Host anfragt,
@@ -67,12 +68,10 @@
 <h2>2. Die App: Alles bleibt auf deinem Telefon</h2>
 
 <p>Spross ist eine Offline-App.
-  Hinter ihr steht kein Server, und der Code, der mit einem sprechen würde, existiert nicht.
+  Der einzige Server von uns, mit dem sie sprechen kann, ist der Synchronisationsserver, und das erst, wenn du dich für die Synchronisation anmeldest (unten).
   Der einzige Download geschieht auf dem iPhone: Die Aufnahmen der Sprachen, die du lernst, lädt iOS aus Apples App Store,
   von denselben Servern wie die App selbst, und die App nennt dabei nichts außer der Sprache.
-  In der watchOS-App kommt keine einzige Netzwerk-API vor,
-  und die Android-App fordert nicht einmal die Berechtigung <code>INTERNET</code> an —
-  das Betriebssystem selbst hindert sie damit daran, eine Verbindung zu öffnen.</p>
+  In der watchOS-App kommt keine einzige Netzwerk-API vor.</p>
 
 <h3>Was gespeichert wird, und wo</h3>
 
@@ -84,20 +83,23 @@
 </ul>
 <p>Wir bekommen davon nichts zu sehen.
   Wer die App löscht, löscht diese Daten mit,
-  und es gibt keine Kopie anderswo, die wir auf Anfrage löschen könnten —
+  und ohne Synchronisation gibt es keine Kopie anderswo, die wir auf Anfrage löschen könnten —
   was zugleich heißt: Die App ist deine einzige Sicherung, solange dein Gerät keine anlegt (siehe unten).</p>
 
 <h3>Was die App nicht tut</h3>
 <ul>
-  <li>keine Benutzerkonten, kein Login, keine E-Mail-Adresse, kein Name;</li>
+  <li>kein Konto, kein Login und keine E-Mail-Adresse, außer du meldest dich für die Synchronisation an (unten), und nie ein Name;</li>
   <li>keine Analyse, keine Nutzungsstatistik, keine Telemetrie;</li>
   <li>keine Absturz- oder Diagnoseberichte an uns;</li>
   <li>keine Werbung, keine Werbe-ID, kein Tracking irgendeiner Art;</li>
   <li>keine Analyse-, Werbe- oder Tracking-SDKs — die App bindet das UI-Toolkit der Plattform ein
     (Jetpack Compose unter Android) und unsere eigene Lern-Engine, und keines von beiden öffnet eine Verbindung;</li>
-  <li>kein Zugriff auf Kamera, Mikrofon, Standort, Kontakte oder Fotos; die einzigen Berechtigungen, die die
-    Android-App anfordert, sind die für „Wörter hören“ — Audio-Einstellungen, ein Vordergrunddienst für
-    Medienwiedergabe, ein Wake Lock und die Benachrichtigung mit den Steuerelementen des Durchlaufs.</li>
+  <li>kein Zugriff auf Mikrofon, Standort, Kontakte oder Fotos, und auf die Kamera nur, während du den
+    Anmeldecode eines anderen Geräts scannst, ausgewertet auf dem Gerät; die einzigen Berechtigungen, die die
+    Android-App anfordert, sind Internetzugang und Kamera für die Synchronisation, die für „Wörter hören“ —
+    Audio-Einstellungen, ein Vordergrunddienst für Medienwiedergabe, ein Wake Lock und die Benachrichtigung
+    mit den Steuerelementen des Durchlaufs — und, für Übungserinnerungen, die du selbst einschaltest,
+    Benachrichtigungen und deren Neuplanung nach einem Neustart.</li>
 </ul>
 
 <h3>Zwischen deinen eigenen zwei Geräten</h3>
@@ -105,6 +107,21 @@
 <p>iPhone und Apple Watch halten sich über Apples WatchConnectivity gegenseitig aktuell.
   Die Daten gehen dabei direkt zwischen den beiden gekoppelten Geräten über Bluetooth oder das lokale Netz.
   Sie laufen nicht über das Internet und erreichen weder einen Server von uns noch einen von Apple.</p>
+
+<h3>Synchronisation zwischen deinen Geräten (Beta)</h3>
+
+<p>Wenn du dich für die Synchronisation anmeldest, speichern wir deine E-Mail-Adresse, deinen Lernfortschritt —
+  den Inhalt einer Sicherungsdatei — und für jedes deiner Geräte einen Anmeldeschlüssel auf unserem Server in Deutschland
+  (Hosting: thernamyte UG (haftungsbeschränkt), Bayreuth), damit deine anderen Geräte denselben Fortschritt bekommen.
+  Zum Anmelden schicken wir dir über unseren E-Mail-Anbieter einen Einmalcode; ein Passwort gibt es nicht.
+  Dein Fortschritt ist auf dem Weg und auf dem Server geschützt und dient nur der Synchronisation.
+  Deine IP-Adresse erreicht den Server wie bei jeder Verbindung;
+  sie wird höchstens einige Stunden im Arbeitsspeicher gehalten, um Missbrauch zu begrenzen, und nie gespeichert.
+  Abmelden entfernt den Schlüssel dieses Geräts.
+  Löschst du dein Konto in der App, verschwinden deine E-Mail-Adresse, dein Fortschritt und alle Schlüssel sofort vom Server,
+  ebenso nach 180 Tagen, in denen keines deiner Geräte synchronisiert hat;
+  der Fortschritt auf jedem Gerät bleibt.
+  Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, die Bereitstellung der von dir gewünschten Funktion.</p>
 
 <h3>Wörter hörbar machen</h3>
 
@@ -235,6 +252,7 @@
 
 <ul>
   <li><strong>App-Daten:</strong> Wir erhalten sie nie; sie liegen auf deinem Gerät, bis du die App löschst.</li>
+  <li><strong>Synchronisation:</strong> deine E-Mail-Adresse, dein Fortschritt und die Schlüssel deiner Geräte, bis du dein Konto in der App löschst, oder 180 Tage nach der letzten Synchronisation eines deiner Geräte.</li>
   <li><strong>Server-Logs:</strong> der kurze technische Zeitraum, den unser Host für Auslieferung und Sicherheit braucht.</li>
   <li><strong>Newsletter:</strong> bis zur Abmeldung.</li>
   <li><strong>Korrespondenz:</strong> bis die Sache erledigt ist, vorbehaltlich gesetzlicher Aufbewahrungsfristen.</li>

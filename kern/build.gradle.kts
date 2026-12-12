@@ -39,6 +39,21 @@ kotlin {
         }
     }
 
+    // why: sync (net.spross.kern.sync) runs on the phones and the JVM the server and its
+    // tests build against, never on the web page — "app" keeps it out of the JS bundle.
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("app") {
+                group("jdk") {
+                    withJvm()
+                    withCompilations { it.platformType == org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType.androidJvm }
+                }
+                group("ios") { withIos() }
+            }
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)

@@ -45,6 +45,8 @@ struct RootView: View {
         }
         .task {
             await model.start()
+            // why: a launch is a coming to the foreground the scene phase reports before the box is open.
+            Task { await model.runSync(.foreground) }
             switch model.uitestScreen {
             case "box": tab = .box
             case "settings": tab = .settings

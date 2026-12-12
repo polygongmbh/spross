@@ -109,15 +109,23 @@ actor BoxStore {
         BoxBackup.shared.carried(boxes: everyLanguage())
     }
 
-    /// A restore: the languages the file carries replace the ones held and are written, the
-    /// rest stay. A save still waiting goes out first, so the restored box is the one left on disk.
+    /// An import or a sync: the languages `imported` carries are merged into the ones held
+    /// (`StoredBoxes.merging`) and written, the rest stay. A save still waiting goes out first,
+    /// so the merge reads the box as the learner left it.
     func restore(_ imported: StoredBoxes) throws {
         try flush()
         siblingDays = nil
-        for (target, box) in imported.boxes {
+        let merged = everyLanguage().merging(other: imported)
+        for target in imported.boxes.keys {
+            guard let box = merged.boxes[target] else { continue }
             held[target] = box
             try write(box, target: target)
         }
+    }
+
+    /// Every language's box as stored — what a sync carries up.
+    func storedBoxes() -> StoredBoxes {
+        everyLanguage()
     }
 
     /// Answers per day in every language but `target` — the cross-language streak's input.

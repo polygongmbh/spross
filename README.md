@@ -96,6 +96,7 @@ how it is signed and published is `docs/distribution.md`.
   catalog bundled by a Gradle sync task.
 - `catalog/` — the in-repo content catalog (format spec: `catalog/README.md`);
   bundled as a folder resource.
+- `server/` — the sync server: email accounts, each holding one box document the devices merge (`docs/sync.md`).
 - `docs/design.md` — the app-layer build contract; read before changing behavior.
 
 ## Build

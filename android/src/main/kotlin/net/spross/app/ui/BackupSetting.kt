@@ -138,7 +138,7 @@ fun BackupSetting(model: AppModel, catalog: Catalog, target: String) {
                 TextButton(onClick = {
                     pending = null
                     model.restoreBoxes(imported)
-                }) { Text(chrome.settingsBackupReplace, color = Theme.colors.wrong) }
+                }) { Text(chrome.settingsBackupCombine) }
             },
             dismissButton = {
                 TextButton(onClick = { pending = null }) { Text(chrome.commonCancel) }

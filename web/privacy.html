@@ -30,14 +30,15 @@
 <p class="lang-switch"><a href="privacy.de.html" hreflang="de" lang="de">Diese Seite auf Deutsch</a></p>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 28 November 2026</p>
+<p class="updated">Last updated: 12 December 2026</p>
 
 <div class="card">
   <p><strong>The short version.</strong>
-    The Spross app talks to no server of ours;
+    The Spross app talks to no server of ours unless you sign in to sync,
+    which keeps your email address and your progress on our server in Germany so your other devices get them;
     on iPhone, the recordings of the languages you pick download from Apple's App Store, as the app itself does.
-    Nothing you learn, type or answer leaves your phone —
-    there is no account, no analytics, no crash reporting, no advertising and no tracking SDK.</p>
+    Otherwise nothing you learn, type or answer leaves your phone —
+    there is no analytics, no crash reporting, no advertising and no tracking SDK.</p>
   <p>This website is almost as quiet.
     It sets no cookies, runs no analytics and loads nothing from other servers.
     The only personal data involved is the request your browser makes to our host,
@@ -67,12 +68,10 @@
 <h2>2. The app: everything stays on your phone</h2>
 
 <p>Spross is an offline app.
-  It has no server behind it, and the code that would talk to one does not exist.
+  The one server of ours it can talk to is the sync server, and only once you sign in to sync (below).
   The one download is on iPhone: iOS fetches the recordings of the languages you learn from Apple's App Store,
   the same servers the app itself comes from, and the app names nothing in that request but the language.
-  The watchOS app contains no network API of any kind,
-  and the Android app does not even declare the <code>INTERNET</code> permission,
-  which means the operating system itself blocks it from opening a connection.</p>
+  The watchOS app contains no network API of any kind.</p>
 
 <h3>What is stored, and where</h3>
 
@@ -84,19 +83,20 @@
 </ul>
 <p>We never see any of it.
   Deleting the app removes this data from the device along with it,
-  and there is no copy anywhere else for us to delete on request —
+  and without sync there is no copy anywhere else for us to delete on request —
   which also means the app itself is your only backup unless your device makes one (see below).</p>
 
 <h3>What the app does not do</h3>
 <ul>
-  <li>no user accounts, no login, no email address, no name;</li>
+  <li>no account, login or email address unless you sign in to sync (below), and never a name;</li>
   <li>no analytics, usage statistics or telemetry;</li>
   <li>no crash or diagnostics reporting to us;</li>
   <li>no advertising, no advertising identifier, no tracking of any kind;</li>
   <li>no analytics, advertising or tracking SDK — the app links the platform UI toolkit
     (Jetpack Compose on Android) and our own learning engine, neither of which opens a connection;</li>
-  <li>no camera, microphone, location, contacts or photo access; the only permissions the Android app
-    declares are the ones "Hear your words" needs — audio settings, a media-playback foreground service,
+  <li>no microphone, location, contacts or photo access, and the camera only while you scan another device's
+    sign-in code, read on the device; the only permissions the Android app declares are internet access and
+    the camera for sync, the ones "Hear your words" needs — audio settings, a media-playback foreground service,
     a wake lock, and the notification that carries the run's controls — plus, for practice reminders
     you turn on yourself, notifications and re-arming them after a restart.</li>
   <li>practice reminders, when you turn them on, are scheduled on your device from your own answer times;
@@ -108,6 +108,21 @@
 <p>iPhone and Apple Watch keep each other up to date through Apple's WatchConnectivity,
   which passes the data directly between the two paired devices over Bluetooth or the local network.
   It does not travel over the internet and it does not reach a server of ours or of Apple's.</p>
+
+<h3>Sync between your devices (beta)</h3>
+
+<p>If you sign in to sync, we keep your email address, your progress — what a backup file holds —
+  and a sign-in key for each of your devices on our server in Germany (hosted by thernamyte UG (haftungsbeschränkt), Bayreuth),
+  so that your other devices get the same progress.
+  To sign you in, we email you a one-time code through our email provider; there is no password.
+  Your progress is protected on the way and on the server, and used for nothing but sync.
+  Your IP address reaches the server with each sync, as with any connection;
+  it is held in memory for a few hours at most to limit abuse, and never stored.
+  Signing out removes that device's key.
+  Deleting your account in the app removes your email address, your progress and every key from the server at once,
+  and so do 180 days in which none of your devices has synced;
+  the progress on each device stays.
+  This is processed to provide the function you asked for, under Art. 6(1)(b) GDPR.</p>
 
 <h3>Saying words out loud</h3>
 
@@ -236,6 +251,7 @@
 
 <ul>
   <li><strong>App data:</strong> we never receive it; it lives on your device until you delete the app.</li>
+  <li><strong>Sync:</strong> your email address, your progress and your devices' keys until you delete your account in the app, or 180 days after any of your devices last synced.</li>
   <li><strong>Server logs:</strong> the short technical period our host needs for delivery and security.</li>
   <li><strong>Mailing list:</strong> until you unsubscribe.</li>
   <li><strong>Correspondence:</strong> until the matter is settled, subject to statutory retention periods.</li>

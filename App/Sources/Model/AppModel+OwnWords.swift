@@ -107,7 +107,7 @@ extension AppModel {
     /// Take one back out, with its schedule and its place in the queue. Reaches
     /// own words only — Kern refuses the rest.
     func removeOwnWord(_ cardID: String) {
-        mutate { $0 = BoxEngine.shared.removeOwnWord(state: $0, wordId: cardID) }
+        mutate { $0 = BoxEngine.shared.removeOwnWord(state: $0, wordId: cardID, nowEpochMillis: Date().epochMillis) }
     }
 
     /// The form's fields as kern takes them, under the profile's two languages.
@@ -149,7 +149,8 @@ extension AppModel {
         mutate { state in
             for match in matches {
                 state = BoxEngine.shared.mergeOwnWord(state: state, wordId: match.word.id,
-                                                      cardId: match.cardId)
+                                                      cardId: match.cardId,
+                                                      nowEpochMillis: Date().epochMillis)
             }
         }
     }

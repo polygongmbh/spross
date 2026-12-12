@@ -45,5 +45,23 @@ data class BoxState(
     val lastExportAt: Instant? = null,
     /** Drill answers per day key ([dayKey]); a drill touches no card, so no log holds them. */
     val drillDays: Map<String, Int> = emptyMap(),
+    /**
+     * When the learner last suspended or revived each card, by card id.
+     * The flag itself rides on the schedule; this is what lets a merge tell a fresh revival
+     * from a stale suspension ([net.spross.kern.store.BoxMerge]), and it outlives a revived
+     * husk the box drops.
+     */
+    val suspensionChangedAt: Map<String, Instant> = emptyMap(),
+    /**
+     * When the learner last dropped each card's answers ([BoxEngine.forget]), by card id.
+     * Like the two below, a deletion record: the box no longer holds what was deleted,
+     * so only this tells a merge that a copy still holding it is out of date
+     * ([net.spross.kern.store.BoxMerge]).
+     */
+    val forgottenAt: Map<String, Instant> = emptyMap(),
+    /** When each own word was taken back out, by its id — removed, merged onto a catalog word, or cleared with the outbox. */
+    val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
+    /** When the learner last reset the box ([BoxEngine.reset]); null where they never have. */
+    val resetAt: Instant? = null,
 )
 
