@@ -106,6 +106,7 @@ fun OnboardingScreen(model: AppModel) {
         target?.let { catalog.join(source, it) }.orEmpty()
     }
     val draft = rememberSaveable(saver = PlacementDraft.saver) { PlacementDraft.fresh() }
+    var checking by rememberSaveable { mutableStateOf(false) }
     val choices = remember(catalog, source, target) {
         LanguageChoices.targetChoices(catalog, LanguageChoices.Selection(source, target))
     }
@@ -180,8 +181,35 @@ fun OnboardingScreen(model: AppModel) {
 
                 NameSection(chrome, name) { name = it }
 
+                // why: the level is the baseline; Next runs the check that refines it before the page turns.
                 OnboardingPrimary(chrome.commonNext, enabled = target != null) {
-                    if (target != null) current.next?.let { page = it }
+                    val ladder = placement?.ladder
+                    when {
+                        target == null -> Unit
+                        ladder != null && draft.checkFloor(ladder) != null -> checking = true
+                        else -> current.next?.let { page = it }
+                    }
+                }
+                val learning = target
+                if (checking && placement != null && learning != null) {
+                    PlacementCheckSheet(
+                        chrome = chrome,
+                        catalog = catalog,
+                        source = source,
+                        target = learning,
+                        placement = placement,
+                        floor = draft.checkFloor(placement.ladder),
+                        onSkip = {
+                            checking = false
+                            current.next?.let { page = it }
+                        },
+                        onDone = {
+                            draft.checked(it, placement.ladder)
+                            checking = false
+                            current.next?.let { page = it }
+                        },
+                        onDismiss = { checking = false },
+                    )
                 }
             }
 

@@ -22,7 +22,7 @@ data class PlacementVerdict(val cardId: String, val known: Boolean, val answer: 
 
 /**
  * Where a check stands: the shelf it is on, the word it asks, and the frontier it has reached.
- * [throughArea] is the last shelf passed — the floor it started from until it passes one —
+ * [throughArea] is the last shelf known — the baseline it started from until a shelf decides otherwise —
  * and what [BoxEngine.place] is handed at the end.
  */
 data class PlacementCheckState(
@@ -35,8 +35,11 @@ data class PlacementCheckState(
     /** The answer before [probe], or null before the first. */
     val verdict: PlacementVerdict?,
     val throughArea: String?,
-    val shelvesWalked: Int,
-    /** The walk stopped at [PlacementCheck.MAX_SHELVES] still passing: the learner knows at least this much. */
+    /** Words answered so far, across shelves. */
+    val wordsAsked: Int,
+    /** The way the walk is heading: 1 up, -1 down, 0 before the first shelf decides. */
+    val step: Int,
+    /** The walk stopped at [PlacementCheck.MAX_WORDS] still climbing: the learner knows at least this much. */
     val capped: Boolean,
     internal val seed: Long,
 ) {
@@ -44,15 +47,16 @@ data class PlacementCheckState(
 }
 
 /**
- * A short check of how far the learner's words reach, shelf by shelf from a level's floor:
+ * A short check that refines the learner's own level, shelf by shelf around its boundary:
  * the meaning on screen, the target typed back, graded as a produce turn grades it ([CatalogAnswerGrader]) —
  * typos, `accepts` and merged prompts alike — and "don't know" an honest miss.
- * No self-grade: learners overrate what they know, and the floor is already their own judgement;
- * the check is where an answer stands in for it, so it only ever raises the floor.
+ * No self-grade: learners misjudge what they know, so the chosen level is the baseline and the answers move it.
  *
- * Two words a shelf, drawn at random: two known pass it, two missed stop the walk, one of each asks a third.
- * A shelf of fewer words is decided by the words it has. The walk stops after [MAX_SHELVES],
- * and never asks the last shelf, which a placement never seeds.
+ * It starts on the baseline's last placed shelf. Two words a shelf, drawn at random:
+ * two known pass it and step up a shelf, two missed fail it and step down, one of each asks a third.
+ * A shelf of fewer words is decided by the words it has.
+ * The walk stops where it turns back, after about [MAX_WORDS] words, at the first shelf, or before the last shelf,
+ * which a placement never seeds; the result is the last shelf passed, none where even the first failed.
  * Nothing it does is booked: no schedule, no log, no day.
  */
 class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source: LanguageInfo) {
@@ -61,11 +65,9 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
     private val byId = cards.associateBy { it.id }
     private val grader = CatalogAnswerGrader(AnswerNormalizer(target), cards)
 
-    /** A check from the shelf after [floor] ([PlacementLadder.floor]), its draws from [seed]. */
-    fun open(floor: String?, seed: Long): PlacementCheckState {
-        val start = ladder.shelfIndex(floor)
-        return entering(start + 1, floor, walked = 0, verdict = null, seed = seed)
-    }
+    /** A check around [floor], the baseline's last placed shelf ([PlacementLadder.floor]), its draws from [seed]. */
+    fun open(floor: String?, seed: Long): PlacementCheckState =
+        entering(maxOf(ladder.shelfIndex(floor), 0), floor, step = 0, wordsAsked = 0, verdict = null, seed = seed)
 
     /** The learner's typed [text] for the word on screen; blank is "don't know". */
     fun answer(state: PlacementCheckState, text: String): PlacementCheckState {
@@ -77,32 +79,36 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         val knownCount = state.known + if (known) 1 else 0
         val size = state.sample.size
         val needed = minOf(PASS, size)
-        val shelf = ladder.shelves[state.shelf]
-        return when {
-            knownCount >= needed -> {
-                val walked = state.shelvesWalked + 1
-                if (walked >= MAX_SHELVES) {
-                    state.copy(probe = null, verdict = verdict, throughArea = shelf.area, shelvesWalked = walked, capped = true)
-                } else {
-                    entering(state.shelf + 1, shelf.area, walked, verdict, state.seed)
-                }
-            }
-            knownCount + (size - asked) < needed ->
-                state.copy(probe = null, verdict = verdict, shelvesWalked = state.shelvesWalked + 1)
-            else -> state.copy(
-                asked = asked,
-                known = knownCount,
-                probe = probe(state.sample[asked]),
-                verdict = verdict,
-            )
+        val wordsAsked = state.wordsAsked + 1
+        val passed = knownCount >= needed
+        if (!passed && knownCount + (size - asked) >= needed) {
+            return state.copy(asked = asked, known = knownCount, probe = probe(state.sample[asked]), verdict = verdict, wordsAsked = wordsAsked)
         }
+        val step = if (passed) 1 else -1
+        val through = if (passed) ladder.shelves[state.shelf].area else ladder.shelves.getOrNull(state.shelf - 1)?.area
+        val next = state.shelf + step
+        val turned = state.step != 0 && step != state.step
+        val outOfWords = wordsAsked >= MAX_WORDS
+        // why: the last shelf is never placed, so passing it would claim what a placement cannot give.
+        val edge = next < 0 || next >= ladder.shelves.size - 1
+        if (turned || outOfWords || edge) {
+            val capped = passed && outOfWords && !turned && !edge
+            return state.copy(probe = null, verdict = verdict, throughArea = through, wordsAsked = wordsAsked, step = step, capped = capped)
+        }
+        return entering(next, through, step, wordsAsked, verdict, state.seed)
     }
 
     /** Where the check started or stands, in words — [PlacementLadder.wordsThrough]. */
     fun wordsThrough(state: PlacementCheckState): Int = ladder.wordsThrough(state.throughArea)
 
-    private fun entering(index: Int, through: String?, walked: Int, verdict: PlacementVerdict?, seed: Long): PlacementCheckState {
-        // why: the last shelf is never placed, so passing it would claim what a placement cannot give.
+    private fun entering(
+        index: Int,
+        through: String?,
+        step: Int,
+        wordsAsked: Int,
+        verdict: PlacementVerdict?,
+        seed: Long,
+    ): PlacementCheckState {
         val shelf = ladder.shelves.getOrNull(index)?.takeIf { index < ladder.shelves.size - 1 }
         val sample = shelf?.words?.shuffled(Random(seed + index))?.take(MAX_ASKED).orEmpty()
         return PlacementCheckState(
@@ -113,7 +119,8 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
             probe = sample.firstOrNull()?.let { probe(it) },
             verdict = verdict,
             throughArea = through,
-            shelvesWalked = walked,
+            wordsAsked = wordsAsked,
+            step = step,
             capped = false,
             seed = seed,
         )
@@ -137,7 +144,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         /** Words a shelf asks at most: a third decides a split. */
         const val MAX_ASKED: Int = 3
 
-        /** Shelves a check walks at most, so a confident learner is not typing fifty words. */
-        const val MAX_SHELVES: Int = 8
+        /** Words a check asks before it stops at the next shelf decided, so nobody types fifty words. */
+        const val MAX_WORDS: Int = 8
     }
 }

@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// A learning language picked in settings that this device holds no box for:
-/// how much of it the learner knows, asked before the switch. Cancel switches nothing.
+/// how much of it the learner knows, refined by the check, asked before the switch. Cancel switches nothing.
 struct PlacementStartSheet: View {
     let model: AppModel
     let source: String
@@ -12,21 +12,27 @@ struct PlacementStartSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft = PlacementDraft()
     @State private var pair: PlacementPair?
+    @State private var checking = false
+
+    private var languageName: String { LanguageNames.inSentence(target, source: source, catalog: model.catalog) }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                PlacementSection(pair: pair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
-                                 draft: $draft)
+                PlacementSection(pair: pair, languageName: languageName, draft: $draft)
                     .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
                                  confirm: BarAction("placement.start", .start, enabled: pair != nil) {
-                                     onStart(draft.pick(on: pair?.ladder))
-                                     dismiss()
+                                     if draft.checkFloor(on: pair?.ladder) == nil { start() } else { checking = true }
                                  })
+        }
+        .placementCheck(isPresented: $checking, pair: pair, floor: draft.checkFloor(on: pair?.ladder),
+                        languageName: languageName, onSkip: start) { reached in
+            if let pair { draft.checked(through: reached, on: pair.ladder) }
+            start()
         }
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
@@ -37,6 +43,11 @@ struct PlacementStartSheet: View {
             draft.rebase(on: built.ladder)
         }
     }
+
+    private func start() {
+        onStart(draft.pick(on: pair?.ladder))
+        dismiss()
+    }
 }
 
 /// Settings' level row: the level the box was placed at and the words that placed, or that none was chosen.
@@ -44,9 +55,11 @@ struct PlacementStartSheet: View {
 struct PlacementSettingsRow: View {
     let model: AppModel
 
-    /// The current box's ladder, built once per join.
-    @State private var ladder: PlacementLadder?
+    /// The current box's pair, built once per join.
+    @State private var pair: PlacementPair?
     @State private var adjusting = false
+
+    private var ladder: PlacementLadder? { pair?.ladder }
     @Environment(\.locale) private var locale
 
     private var joinKey: String {
@@ -72,13 +85,16 @@ struct PlacementSettingsRow: View {
             .disabled(ladder == nil)
         }
         .task(id: joinKey) {
-            guard let box = model.box else { return }
-            ladder = await Task.detached { PlacementLadder(cards: Array(box.cards.values)) }.value
+            guard let catalog = model.catalog, let target = model.targetLanguage else { return }
+            pair = await PlacementPair.build(catalog: catalog, source: model.sourceLanguage, target: target)
         }
         .paneSheet(isPresented: $adjusting) {
-            if let ladder {
-                PlacementAdjustSheet(current: ladder.level(throughArea: model.box?.placement?.throughArea)) { level in
-                    model.adjustPlacement(throughArea: ladder.floor(level: level))
+            if let pair {
+                PlacementAdjustSheet(pair: pair,
+                                     languageName: LanguageNames.inSentence(pair.target, source: pair.source,
+                                                                            catalog: pair.catalog),
+                                     current: pair.ladder.level(throughArea: model.box?.placement?.throughArea)) {
+                    model.adjustPlacement(throughArea: $0)
                 }
             }
         }
@@ -95,13 +111,19 @@ struct PlacementSettingsRow: View {
     }
 }
 
-/// Moving an existing box to another level: raising adds words, lowering takes back placed words nobody answered.
+/// Moving an existing box to another level, refined by the check: raising adds words,
+/// lowering takes back placed words nobody answered. `onApply` gets the area the words are placed through.
 struct PlacementAdjustSheet: View {
+    let pair: PlacementPair
+    let languageName: String
     let current: PlacementLevel
-    let onApply: (PlacementLevel) -> Void
+    let onApply: (String?) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var level: PlacementLevel?
+    @State private var checking = false
+
+    private var floor: String? { pair.ladder.floor(level: level ?? current) }
 
     var body: some View {
         NavigationStack {
@@ -120,11 +142,17 @@ struct PlacementAdjustSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
                                  confirm: BarAction("placement.apply", .done) {
-                                     onApply(level ?? current)
-                                     dismiss()
+                                     if floor == nil { apply(nil) } else { checking = true }
                                  })
         }
+        .placementCheck(isPresented: $checking, pair: pair, floor: floor, languageName: languageName,
+                        onSkip: { apply(floor) }, onDone: apply)
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
+    }
+
+    private func apply(_ throughArea: String?) {
+        onApply(throughArea)
+        dismiss()
     }
 }

@@ -10,7 +10,7 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.Realization
 
-/** The shelf-by-shelf check: what passes a shelf, what stops the walk, and where it ends. */
+/** The shelf-by-shelf check around a baseline: what passes a shelf, which way the walk goes, and where it ends. */
 class PlacementCheckTests {
 
     /** Twelve shelves (s01…s12) of three words, each target spelled out in letters so a slip has room. */
@@ -46,8 +46,8 @@ class PlacementCheckTests {
     private fun knowing(s: PlacementCheckState) = target.getValue(s.probe!!.cardId)
 
     @Test
-    fun theCheckStartsOnTheShelfAfterTheFloor() {
-        assertEquals("s03", check.open("s02", seed = 1).probe!!.area)
+    fun theCheckStartsOnTheBaselinesLastShelf() {
+        assertEquals("s02", check.open("s02", seed = 1).probe!!.area)
     }
 
     @Test
@@ -58,10 +58,25 @@ class PlacementCheckTests {
     }
 
     @Test
-    fun twoMissedWordsStopTheWalkAtTheFloor() {
-        val stopped = walk(check.open("s02", seed = 1)) { "" }
-        assertTrue(stopped.finished)
-        assertEquals("s02", stopped.throughArea)
+    fun aCheckCanRaiseTheBaseline() {
+        val raised = walk(check.open("s04", seed = 1), answer = ::knowing)
+        assertTrue(raised.finished)
+        assertTrue(raised.throughArea!! > "s04")
+    }
+
+    @Test
+    fun aCheckCanLowerTheBaseline() {
+        val lowered = walk(check.open("s06", seed = 1)) { "" }
+        assertTrue(lowered.finished)
+        assertTrue((lowered.throughArea ?: "") < "s06")
+    }
+
+    /** Passing the baseline and then failing the shelf above settles on the baseline. */
+    @Test
+    fun theWalkStopsWhereItTurnsBack() {
+        val settled = walk(check.open("s05", seed = 1)) { if (it.probe!!.area == "s05") knowing(it) else "" }
+        assertTrue(settled.finished)
+        assertEquals("s05", settled.throughArea)
     }
 
     /** One of each asks a third, which decides the shelf. */
@@ -91,10 +106,9 @@ class PlacementCheckTests {
     }
 
     @Test
-    fun theWalkStopsAfterItsLastShelfStillPassing() {
+    fun aWalkOutOfWordsStillClimbingKnowsAtLeastThatMuch() {
         val capped = walk(check.open(null, seed = 1), answer = ::knowing)
-        assertTrue(capped.capped)
-        assertEquals("s" + PlacementCheck.MAX_SHELVES.toString().padStart(2, '0'), capped.throughArea)
+        assertTrue(capped.finished && capped.capped)
     }
 
     /** The last shelf is never placed, so a check from near the end stops before it. */

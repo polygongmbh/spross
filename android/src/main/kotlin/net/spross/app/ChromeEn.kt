@@ -571,7 +571,7 @@ internal object ChromeEn : Chrome {
     override val placementLevelComfortable = "Comfortable"
     override val placementCount = "About %1\$s of %2\$s words will already be in your orchard."
     override val placementCountNone = "Your orchard starts empty and grows word by word."
-    override val placementCheckOffer = "Not sure? Check with a few words"
+    override val placementCheckSkip = "Skip and keep my choice"
     override val placementCheckTitle = "Quick Check"
     override val placementCheckPlaceholder = "In %s"
     override val placementCheckKnown = "Known"

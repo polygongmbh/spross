@@ -38,6 +38,11 @@ struct PlacementDraft: Equatable {
         keepStartArea(on: ladder)
     }
 
+    /// The baseline the check refines once the level is committed; nil asks nothing ("Just starting", or no ladder yet).
+    func checkFloor(on ladder: PlacementLadder?) -> String? {
+        ladder?.floor(level: level)
+    }
+
     /// The same level on another pair's ladder.
     mutating func rebase(on ladder: PlacementLadder) {
         choose(level, on: ladder)
@@ -111,7 +116,7 @@ struct PlacementCountLine: View {
 }
 
 /// The question a new box asks: how much of the learning language the learner knows, and what that places;
-/// a check that can raise it, and an area to start with.
+/// and the areas to start with. Committing the level runs the check first (`placementCheck`).
 struct PlacementSection: View {
     let pair: PlacementPair?
     /// The learning language, as the question names it.
@@ -119,7 +124,6 @@ struct PlacementSection: View {
     @Binding var draft: PlacementDraft
 
     @Environment(\.locale) private var locale
-    @State private var checking = false
     @State private var pickingArea = false
 
     var body: some View {
@@ -130,18 +134,8 @@ struct PlacementSection: View {
                     .foregroundStyle(Theme.colors.textPrimary)
                 PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
                 PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
-                Button("placement.check.offer") { checking = true }
-                    .font(Theme.typography.subheadline)
-                    .disabled(pair == nil)
             }
             startAreaRow
-        }
-        .paneSheet(isPresented: $checking) {
-            if let pair {
-                PlacementCheckSheet(pair: pair, floor: pair.ladder.floor(level: draft.level),
-                                    languageName: languageName) { draft.checked(through: $0, on: pair.ladder) }
-                    .environment(\.locale, locale)
-            }
         }
         .paneSheet(isPresented: $pickingArea) {
             if let pair {

@@ -34,9 +34,9 @@ import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.session.TurnFeedback
 
 /**
- * The quick check: a meaning on screen, the target typed back, shelf by shelf from [floor].
- * Every rule is [PlacementCheck]'s; this renders its state and hands it the text.
- * Done hands back the area the check reached; leaving early changes nothing.
+ * The quick check a committed level runs first: a meaning on screen, the target typed back, shelf by shelf around [floor],
+ * the chosen level's baseline. Every rule is [PlacementCheck]'s; this renders its state and hands it the text.
+ * Done hands back the area the check reached, skip keeps the baseline; dismissing commits nothing.
  */
 @Composable
 internal fun PlacementCheckSheet(
@@ -46,10 +46,11 @@ internal fun PlacementCheckSheet(
     target: String,
     placement: PlacementCards,
     floor: String?,
-    naming: AreaNaming,
+    onSkip: () -> Unit,
     onDone: (String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val naming = remember(catalog, source, chrome) { AreaNaming(catalog, source, chrome.boxOwnShelf, null) }
     val check = remember(placement) {
         PlacementCheck(placement.cards, catalog.languages.getValue(target), catalog.languages.getValue(source))
     }
@@ -86,6 +87,7 @@ internal fun PlacementCheckSheet(
                     chrome = chrome,
                     onDone = { submit(typed) },
                 )
+                TextButton(onClick = onSkip) { Text(chrome.placementCheckSkip) }
             } else {
                 Text(checkResult(chrome, check, state, naming), style = MaterialTheme.typography.bodyLarge)
             }

@@ -1,14 +1,15 @@
 import SwiftUI
 import SprossKern
 
-/// The quick check (`PlacementCheck`): the meaning on screen, the learning language's word typed back,
-/// shelf by shelf from the level's floor. Every rule and the grading are kern's; this shows the state and hands the text in.
-/// Leaving early changes nothing; Done hands back where the check reached.
+/// The quick check (`PlacementCheck`) a committed level runs first: the meaning on screen, the learning language's word typed back,
+/// shelf by shelf around the level's floor. Every rule and the grading are kern's; this shows the state and hands the text in.
+/// Cancel commits nothing, Skip keeps the chosen level, Done hands back where the check reached.
 struct PlacementCheckSheet: View {
     let pair: PlacementPair
-    /// The level's floor the check walks up from.
+    /// The chosen level's floor, the baseline the check refines.
     let floor: String?
     let languageName: String
+    let onSkip: () -> Void
     let onDone: (String?) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -106,6 +107,12 @@ struct PlacementCheckSheet: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
             }
+            Button("placement.check.skip") {
+                onSkip()
+                dismiss()
+            }
+            .font(Theme.typography.subheadline)
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -146,5 +153,42 @@ struct PlacementCheckSheet: View {
         guard let state, state.finished else { return }
         onDone(state.throughArea)
         dismiss()
+    }
+}
+
+extension View {
+    /// The check a level runs before it is committed (`docs/placement.md`), presented while `isPresented` holds:
+    /// `onSkip` keeps the chosen level, `onDone` hands over where the check reached.
+    func placementCheck(isPresented: Binding<Bool>, pair: PlacementPair?, floor: String?, languageName: String,
+                        onSkip: @escaping () -> Void, onDone: @escaping (String?) -> Void) -> some View {
+        modifier(PlacementCheckPresenter(isPresented: isPresented, pair: pair, floor: floor, languageName: languageName,
+                                         onSkip: onSkip, onDone: onDone))
+    }
+}
+
+private struct PlacementCheckPresenter: ViewModifier {
+    @Binding var isPresented: Bool
+    let pair: PlacementPair?
+    let floor: String?
+    let languageName: String
+    let onSkip: () -> Void
+    let onDone: (String?) -> Void
+
+    @Environment(\.locale) private var locale
+    /// What the check ended with, run once its sheet is gone.
+    @State private var outcome: (() -> Void)?
+
+    func body(content: Content) -> some View {
+        // why: the outcome may dismiss the presenting sheet too, which must wait until the check's own sheet has left.
+        content.paneSheet(isPresented: $isPresented, onDismiss: {
+            outcome?()
+            outcome = nil
+        }) {
+            if let pair {
+                PlacementCheckSheet(pair: pair, floor: floor, languageName: languageName,
+                                    onSkip: { outcome = onSkip }, onDone: { reached in outcome = { onDone(reached) } })
+                    .environment(\.locale, locale)
+            }
+        }
     }
 }

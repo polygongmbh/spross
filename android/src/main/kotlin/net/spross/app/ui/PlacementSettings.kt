@@ -59,12 +59,19 @@ internal fun PlacementSetting(model: AppModel, box: BoxState) {
     }
 }
 
-/** The level a box stands at, changed in place: kern adds or takes back placed words ([BoxEngine.place]). */
+/**
+ * The level a box stands at, changed in place and refined by the check: kern adds or takes back placed words ([BoxEngine.place]).
+ */
 @Composable
 private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, current: BoxPlacement?, onDismiss: () -> Unit) {
     val chrome = model.chrome
     val draft = remember {
         PlacementDraft(placement.ladder.level(current?.throughArea), current?.throughArea)
+    }
+    var checking by remember { mutableStateOf(false) }
+    fun apply(through: String?) {
+        model.updateBox { BoxEngine.place(it, through, model.now()) }
+        onDismiss()
     }
     GrowableSheet(
         onDismiss = onDismiss,
@@ -75,11 +82,26 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, cur
         },
         action = {
             SheetPrimary(chrome.placementApply) {
-                model.updateBox { BoxEngine.place(it, draft.through(placement.ladder), model.now()) }
-                onDismiss()
+                if (draft.checkFloor(placement.ladder) == null) apply(draft.through(placement.ladder)) else checking = true
             }
         },
     )
+    val catalog = model.catalog
+    val source = model.profile.source
+    val target = model.profile.target
+    if (checking && catalog != null && source != null && target != null) {
+        PlacementCheckSheet(
+            chrome = chrome,
+            catalog = catalog,
+            source = source,
+            target = target,
+            placement = placement,
+            floor = draft.checkFloor(placement.ladder),
+            onSkip = { apply(draft.through(placement.ladder)) },
+            onDone = { apply(it) },
+            onDismiss = { checking = false },
+        )
+    }
 }
 
 /**
@@ -98,6 +120,7 @@ internal fun NewLanguageSheet(
     val chrome = remember(source) { Chrome.forSource(source) }
     val placement = rememberPlacementCards(catalog, source, target) { catalog.join(source, target) }
     val draft = rememberSaveable(source, target, saver = PlacementDraft.saver) { PlacementDraft.fresh() }
+    var checking by rememberSaveable { mutableStateOf(false) }
     GrowableSheet(
         onDismiss = onDismiss,
         content = {
@@ -109,10 +132,26 @@ internal fun NewLanguageSheet(
         },
         action = {
             SheetPrimary(chrome.placementStart, enabled = placement != null) {
-                placement?.let { onStart(draft.pick(it.ladder)) }
+                placement?.let { if (draft.checkFloor(it.ladder) == null) onStart(draft.pick(it.ladder)) else checking = true }
             }
         },
     )
+    if (checking && placement != null) {
+        PlacementCheckSheet(
+            chrome = chrome,
+            catalog = catalog,
+            source = source,
+            target = target,
+            placement = placement,
+            floor = draft.checkFloor(placement.ladder),
+            onSkip = { onStart(draft.pick(placement.ladder)) },
+            onDone = {
+                draft.checked(it, placement.ladder)
+                onStart(draft.pick(placement.ladder))
+            },
+            onDismiss = { checking = false },
+        )
+    }
 }
 
 /** A sheet's one filled button, under its scrolling half. */

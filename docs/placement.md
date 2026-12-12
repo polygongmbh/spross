@@ -19,26 +19,31 @@ with an assessment or just basic judgement and start with a grown orchard."
 
 ## The check
 
-An optional short check raises the floor where the learner's words reach further (`PlacementCheck`).
+The learner's own level is the baseline, and a short check refines it either way (`PlacementCheck`, owner 2026-12).
+Committing a level — setup, the new-language sheet, the settings row — runs the check first;
+Skip keeps the baseline, and "Just starting" asks nothing.
 
 - **The produce turn, with no self-grade.**
   The meaning stands on screen and the learner types the target,
   graded as a review grades it: typos, `accepts` and merged prompts alike.
   "Don't know" is an honest miss, and a wrong word shows the answer and moves on.
-  Learners overrate what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
+  Learners misjudge what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
   which is why a review has no self-grade either;
-  the floor is already the learner's own judgement, so the check is where an answer stands in for it.
-  Production is the harder test, and that suits a check that only raises:
+  so the chosen level is where the check starts, and the answers move it.
+  Production is the harder test:
   a word that is recognized but not yet produced is met again as a new word, not lost.
-- **Two words a shelf, from the floor up.**
-  Two known pass a shelf, two missed stop the walk, one of each asks a third;
+- **Two words a shelf, around the baseline's boundary.**
+  The walk starts on the baseline's last placed shelf;
+  two known pass a shelf and step up, two missed fail it and step down, one of each asks a third;
   a shelf with fewer words is decided by the words it has.
+  It stops where it turns back, and the result is the last shelf passed — none where even the first failed.
   Sampling a few words per band and stopping where knowledge falls off is how vocabulary size tests work
   (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7));
   here the bands are the shelves, since the catalog's order is the box's progression.
-- **Short.** Eight shelves at most, and never the last shelf, which a placement never seeds.
+- **Short.** About eight words, and never the last shelf, which a placement never seeds.
 - **Nothing is booked**: no schedule, no log, no day.
-  Leaving the check keeps the floor; finishing it sets the level it reached, which the learner can still change.
+  Leaving the check commits nothing; finishing it places the level it reached, which the learner can still change.
+  A check that lowers a box already placed takes back only unanswered words, as lowering in settings does.
 - **A coarse sample is enough** because the seed corrects itself:
   each area's later words come due first, and a miss lapses the word onto the ordinary ladder.
 

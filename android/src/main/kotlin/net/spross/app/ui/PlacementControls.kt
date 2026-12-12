@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -88,6 +87,9 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
         startAreas = emptySet()
     }
 
+    /** The baseline the check refines once the level is committed; null asks nothing ("Just starting"). */
+    fun checkFloor(ladder: PlacementLadder): String? = ladder.floor(level)
+
     /** The area the words are placed through, null for none. */
     fun through(ladder: PlacementLadder): String? = reached ?: ladder.floor(level)
 
@@ -163,7 +165,7 @@ internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, dr
 
 /**
  * What a new language asks — how much of it the learner knows, under [heading] where the page needs one,
- * with the quick check that can raise it — and which area to start with.
+ * and which areas to start with; committing the level runs [PlacementCheckSheet] first.
  */
 @Composable
 internal fun PlacementQuestion(
@@ -175,18 +177,12 @@ internal fun PlacementQuestion(
     placement: PlacementCards?,
     draft: PlacementDraft,
 ) {
-    var checking by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     val naming = remember(catalog, source, chrome) { AreaNaming(catalog, source, chrome.boxOwnShelf, null) }
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
             heading?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
             PlacementLevelPicker(chrome, placement, draft)
-            TextButton(
-                onClick = { checking = true },
-                enabled = placement != null,
-                contentPadding = SETTINGS_BUTTON_PADDING,
-            ) { Text(chrome.placementCheckOffer) }
         }
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
             Text(chrome.placementShelfQuestion, style = MaterialTheme.typography.titleSmall)
@@ -203,22 +199,6 @@ internal fun PlacementQuestion(
                 )
             }
         }
-    }
-    if (checking && placement != null) {
-        PlacementCheckSheet(
-            chrome = chrome,
-            catalog = catalog,
-            source = source,
-            target = target,
-            placement = placement,
-            floor = placement.ladder.floor(draft.level),
-            naming = naming,
-            onDone = {
-                draft.checked(it, placement.ladder)
-                checking = false
-            },
-            onDismiss = { checking = false },
-        )
     }
     if (picking && placement != null) {
         PlacementAreaSheet(

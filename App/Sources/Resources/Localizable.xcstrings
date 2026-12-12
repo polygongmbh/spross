@@ -5556,23 +5556,6 @@
         }
       }
     },
-    "placement.check.offer" : {
-      "comment" : "Opens the quick check from the level choice.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unsicher? Prüf es mit ein paar Wörtern"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not sure? Check with a few words"
-          }
-        }
-      }
-    },
     "placement.check.placeholder %@" : {
       "comment" : "The check's answer field. %@ = the language being learned, named in the known language.",
       "localizations" : {
@@ -5620,6 +5603,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You know words through “%1$@” at least — about %2$@ will be in your orchard."
+          }
+        }
+      }
+    },
+    "placement.check.skip" : {
+      "comment" : "A text button under the quick check that a chosen level runs first: it skips the words and keeps the level the learner chose.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen und meine Wahl behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip and keep my choice"
           }
         }
       }

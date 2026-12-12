@@ -37,6 +37,7 @@ struct OnboardingView: View {
     @State private var placement = PlacementDraft()
     /// The pair's join and ladder, rebuilt when the pair changes.
     @State private var placementPair: PlacementPair?
+    @State private var checkingLevel = false
     /// A restart opens a box that already exists, so it asks for no level.
     private let asksLevel: Bool
 
@@ -221,6 +222,12 @@ struct OnboardingView: View {
         placement.rebase(on: pair.ladder)
     }
 
+    /// The baseline the check refines before the page turns; nil asks nothing.
+    private var checkFloor: String? {
+        guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
+        return placement.checkFloor(on: placementPair?.ladder)
+    }
+
     /// The level asked, where it was asked of the pair being started.
     private var placementPick: PlacementPick? {
         guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
@@ -266,11 +273,11 @@ struct OnboardingView: View {
         }
     }
 
-    /// The pair's own button: it commits nothing, it turns the page.
+    /// The pair's own button: it commits nothing, it turns the page — after the check that refines the level, where one is asked.
     private var nextButton: some View {
         Button {
             guard target != nil else { return }
-            turn(to: page.next)
+            if checkFloor == nil { turn(to: page.next) } else { checkingLevel = true }
         } label: {
             Text("common.next")
                 .frame(maxWidth: .infinity)
@@ -278,6 +285,12 @@ struct OnboardingView: View {
         .buttonStyle(PrimaryButtonStyle())
         .disabled(target == nil)
         .padding(.top, Theme.spacing.lg)
+        .placementCheck(isPresented: $checkingLevel, pair: placementPair, floor: checkFloor,
+                        languageName: target.map { LanguageNames.inSentence($0, source: source, catalog: model.catalog) } ?? "",
+                        onSkip: { turn(to: page.next) }) { reached in
+            if let ladder = placementPair?.ladder { placement.checked(through: reached, on: ladder) }
+            turn(to: page.next)
+        }
     }
 
     /// The one action that commits: it joins the box AND opens the round it was
