@@ -13,6 +13,7 @@ import SprossKern
 /// Both lists stand open as compact grids of tiles: a tile is one line, so the two
 /// questions share the page rather than taking turns on it, and the pair a tap makes
 /// is visible on both sides at once.
+/// Under them, how much of the learning language the learner knows (`PlacementSection`, `docs/placement.md`).
 ///
 /// Two pages: the pair, then where things are and what a round asks of you
 /// (`OnboardingView+Story.swift`). Only the last one commits — the pair merely turns
@@ -33,6 +34,11 @@ struct OnboardingView: View {
     // why: internal, not private — the story pages live in an extension of their own.
     @State var starting = false
     @State var page: Page
+    @State private var placement = PlacementDraft()
+    /// The pair's join and ladder, rebuilt when the pair changes.
+    @State private var placementPair: PlacementPair?
+    /// A restart opens a box that already exists, so it asks for no level.
+    private let asksLevel: Bool
 
     @Environment(\.windowPanes) private var panes
 
@@ -45,6 +51,7 @@ struct OnboardingView: View {
         self.model = model
         _name = State(initialValue: model.learnerName ?? "")
         let restart = skipLanguagePick && model.targetLanguage != nil
+        asksLevel = !restart
         _page = State(initialValue: Onboarding.shared.openingPage(restart: restart))
         if restart, let target = model.targetLanguage {
             _source = State(initialValue: model.sourceLanguage)
@@ -85,6 +92,7 @@ struct OnboardingView: View {
                     paneScroll {
                         sourceSection
                         targetSection
+                        placementSection
                     }
                 }
             } else {
@@ -92,6 +100,7 @@ struct OnboardingView: View {
             }
         }
         .background(Theme.colors.background.ignoresSafeArea())
+        .task(id: "\(source)-\(target ?? "")") { await loadPlacementPair() }
         // why: the OUTERMOST view, above the switch — inside a branch, the story pages
         // would fall back to the persisted profile's locale, empty on a first run.
         .environment(\.locale, AppModel.chromeLocale(source: source))
@@ -141,6 +150,7 @@ struct OnboardingView: View {
             hero
             sourceSection
             targetSection
+            placementSection
             nameSection
             nextButton
         }
@@ -191,6 +201,30 @@ struct OnboardingView: View {
                selected: target) { candidate in
             apply(LanguageChoices.shared.pickTarget(selection: selection, code: candidate))
         }
+    }
+
+    // MARK: - How much you already know
+
+    @ViewBuilder
+    private var placementSection: some View {
+        if asksLevel, let target {
+            PlacementSection(pair: placementPair, languageName: LanguageNames.display(target, catalog: model.catalog),
+                             draft: $placement)
+        }
+    }
+
+    private func loadPlacementPair() async {
+        guard asksLevel, let catalog = model.catalog, let target else { return }
+        let pair = await PlacementPair.build(catalog: catalog, source: source, target: target)
+        guard pair.source == source, pair.target == target else { return }
+        placementPair = pair
+        placement.rebase(on: pair.ladder)
+    }
+
+    /// The level asked, where it was asked of the pair being started.
+    private var placementPick: PlacementPick? {
+        guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
+        return placement.pick
     }
 
     // MARK: - What to call you
@@ -255,7 +289,7 @@ struct OnboardingView: View {
         // A blank field is no name at all, which is what it looked like.
         model.setLearnerName(name)
         Task {
-            await model.completeOnboarding(source: source, target: target)
+            await model.completeOnboarding(source: source, target: target, placement: placementPick)
         }
     }
 }

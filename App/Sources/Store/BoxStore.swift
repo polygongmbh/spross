@@ -67,6 +67,12 @@ actor BoxStore {
         return box
     }
 
+    /// Whether the device holds a box for `target`, written or waiting to be.
+    func holds(target: String) -> Bool {
+        held[target] != nil || waiting[target] != nil
+            || FileManager.default.fileExists(atPath: fileURL(target: target).path)
+    }
+
     /// Hands `state` over to be written behind the caller, with what `scope` carries.
     func save(state: BoxState, scope: SaveScope) {
         hold(state, scope: scope)

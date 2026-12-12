@@ -36,12 +36,24 @@ struct LanguageGrid: View {
     }
 
     private func tile(_ code: String) -> some View {
-        let picked = selected == code
-        return Text(verbatim: title(code))
+        PickTile(picked: selected == code) {
+            Text(verbatim: title(code))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+    }
+}
+
+/// One tile of a single-choice grid: a one-line label on the surface,
+/// the picked one tinted and edged in the accent.
+struct PickTile<Label: View>: View {
+    let picked: Bool
+    @ViewBuilder var label: Label
+
+    var body: some View {
+        label
             .font(Theme.typography.subheadline)
             .foregroundStyle(Theme.colors.textPrimary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
             .padding(.horizontal, Theme.spacing.sm)
             .frame(maxWidth: .infinity, minHeight: 44) // card-parity: a one-line choice's tap floor, not a card reserve
             .background(

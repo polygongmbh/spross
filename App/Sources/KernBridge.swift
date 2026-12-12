@@ -40,6 +40,8 @@ extension Catalog: @retroactive @unchecked Sendable {}
 // A language's rules, read from the parsed catalog; the watch snapshot carries them off the actor.
 extension LanguageInfo: @retroactive @unchecked Sendable {}
 extension ListeningPool.Report: @retroactive @unchecked Sendable {}
+// A pair's word order, built off the actor from a box's cards and only read after.
+extension PlacementLadder: @retroactive @unchecked Sendable {}
 // A sync's inputs and answers are data classes kern never edits; they cross to the request's task and back.
 extension SyncAccount: @retroactive @unchecked Sendable {}
 extension SyncMark: @retroactive @unchecked Sendable {}
