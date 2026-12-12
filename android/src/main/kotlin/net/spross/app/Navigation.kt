@@ -20,6 +20,9 @@ sealed interface Screen {
      */
     data object Listening : Screen
 
+    /** The memory game: its setup, then the board. Nothing to save on the way out, so Back is a plain step home. */
+    data object Memory : Screen
+
     data object Numbers : Screen
 
     data object Letters : Screen
@@ -105,7 +108,7 @@ fun AppModel.closeAbout() {
 fun Screen.back(): Screen? = when (this) {
     is Screen.Box, Screen.Settings -> Screen.Home
     Screen.About -> Screen.Settings
-    Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates -> Screen.Home
+    Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates, Screen.Memory -> Screen.Home
     Screen.Loading, Screen.Onboarding, Screen.Home -> null
     Screen.Session, Screen.Listening -> null
     is Screen.NumbersRun, Screen.LetterDrill, Screen.WordScramble, Screen.SentenceScramble, Screen.Opposites,

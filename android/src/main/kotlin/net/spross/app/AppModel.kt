@@ -77,6 +77,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
      */
     val listening = ListeningDriver(app, this)
 
+    /** The memory game's solo best times, a number on this device rather than box state. */
+    internal val memoryRecords = MemoryRecords(prefs)
+
     /**
      * Whether the listening card stands (kern's `listeningOffered`). Held as state rather than
      * asked per composition because `canSpeak` is an uncached call into the TTS engine on this
