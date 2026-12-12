@@ -4649,13 +4649,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wort und Übersetzung"
+            "value" : "Nur Wörter"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Word and Translation"
+            "value" : "Words Only"
           }
         }
       }

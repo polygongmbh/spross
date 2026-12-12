@@ -1,5 +1,20 @@
 package net.spross.app.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.spross.kern.memory.MemoryFace
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,7 +25,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -63,19 +77,7 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         }
 
         SetupTitle(chrome.memorySetupFaces)
-        Column(Modifier.selectableGroup()) {
-            for (faces in MemoryFaces.entries) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
-                        .selectable(faces == setup.faces, role = Role.RadioButton) { onChange(setup.copy(faces = faces)) }
-                        .padding(vertical = Theme.spacing.xs),
-                ) {
-                    RadioButton(selected = faces == setup.faces, onClick = null)
-                    Text(chrome.facesLabel(faces), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = Theme.spacing.sm))
-                }
-            }
-        }
+        FacesTiles(chrome, pool, setup) { onChange(setup.copy(faces = it)) }
         if (setup.faces != MemoryFaces.Pictures) {
             LanguageMenu(chrome.memorySetupTranslation, setup.translation, pool.languages, catalog, { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth())
         }
@@ -99,6 +101,71 @@ private fun Chrome.facesLabel(faces: MemoryFaces): String = when (faces) {
     MemoryFaces.WordsWithPictures -> memoryFacesWordsWithPictures
     MemoryFaces.Pictures -> memoryFacesPictures
 }
+
+/**
+ * The three faces side by side, each over a pair as it would lie ([MemoryPool.preview]);
+ * stacked once the system's font scale leaves three captions no room in a row.
+ */
+@Composable
+private fun FacesTiles(chrome: Chrome, pool: MemoryPool, setup: MemorySetup, onPick: (MemoryFaces) -> Unit) {
+    val stacked = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+    val tiles: @Composable (Modifier) -> Unit = { modifier ->
+        for (faces in MemoryFaces.entries) {
+            FacesTile(chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(), faces == setup.faces, modifier) { onPick(faces) }
+        }
+    }
+    if (stacked) {
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) { tiles(Modifier.fillMaxWidth()) }
+    } else {
+        Row(Modifier.selectableGroup().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
+            tiles(Modifier.weight(1f).fillMaxHeight())
+        }
+    }
+}
+
+/** One choice of faces, a selectable card: a pair of small cards as the board would show them, over its name. */
+@Composable
+private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolean, modifier: Modifier, onPick: () -> Unit) {
+    val shape = MaterialTheme.shapes.medium
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
+        modifier = modifier
+            .clip(shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) Theme.colors.accent else Theme.colors.separator, shape)
+            .selectable(selected, role = Role.RadioButton, onClick = onPick)
+            .padding(Theme.spacing.sm),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs), modifier = Modifier.clearAndSetSemantics { }) {
+            for (face in preview) MiniCard(face)
+        }
+        Text(
+            title,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) Theme.colors.accent else Theme.colors.textPrimary,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** A card of the preview pair, a few dp wide: its picture over its word, as a turned card lies. */
+@Composable
+private fun MiniCard(face: MemoryFace) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier.size(width = 40.dp, height = 52.dp) // card-parity: a preview card, smaller than any board's
+            .clip(RoundedCornerShape(6.dp)) // card-parity: a preview card, scaled below every token
+            .background(Theme.colors.surfaceTint)
+            .padding(2.dp), // card-parity: a preview card, scaled below every token
+    ) {
+        face.emoji?.let { Text(it, fontSize = if (face.text == null) 20.sp else 13.sp) } // card-parity: the picture is the face
+        face.text?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = Theme.colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    }
+}
+
+/** The font scale from which three captions no longer share a row. */
+private const val LARGE_FONT_SCALE = 1.5f
 
 @Composable
 private fun SetupTitle(text: String) {

@@ -11,6 +11,7 @@ struct MemorySetupView: View {
     let play: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let sizes = pool.sizes(translation: setup.translation, faces: setup.faces)
@@ -26,11 +27,7 @@ struct MemorySetupView: View {
                 }
             }
             Section("memory.setup.faces") {
-                Picker("memory.setup.faces", selection: faces) {
-                    ForEach(MemoryFaces.allCases, id: \.self) { Text(facesKey($0)).tag($0) }
-                }
-                .pickerStyle(.inline)
-                .labelsHidden()
+                facesTiles
                 if setup.faces != .pictures {
                     Picker("memory.setup.translation", selection: translation) {
                         ForEach(pool.languages, id: \.self) { code in
@@ -64,6 +61,24 @@ struct MemorySetupView: View {
             .disabled(!playable)
             .padding(Theme.spacing.lg)
         }
+    }
+
+    // MARK: - Faces
+
+    /// The three faces side by side, each over a pair as it would lie (`MemoryPool.preview`);
+    /// stacked at the accessibility text sizes, where three captions no longer fit a row.
+    private var facesTiles: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.spacing.sm))
+        return layout {
+            ForEach(MemoryFaces.allCases, id: \.self) { option in
+                MemoryFacesTile(title: facesKey(option),
+                                preview: pool.preview(translation: setup.translation, faces: option) ?? [],
+                                selected: option == setup.faces) { faces.wrappedValue = option }
+            }
+        }
+        .padding(.vertical, Theme.spacing.xs)
     }
 
     private func facesKey(_ faces: MemoryFaces) -> LocalizedStringKey {
@@ -106,5 +121,63 @@ struct MemorySetupView: View {
 
     private var size: Binding<MemorySize> {
         Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0) })
+    }
+}
+
+/// One choice of faces: a pair of small cards as the board would show them, over its name.
+/// The preview is the caption's picture, so a screen reader hears the name and whether it is picked.
+private struct MemoryFacesTile: View {
+    let title: LocalizedStringKey
+    let preview: [MemoryFace]
+    let selected: Bool
+    let pick: () -> Void
+
+    var body: some View {
+        Button(action: pick) {
+            VStack(spacing: Theme.spacing.sm) {
+                HStack(spacing: Theme.spacing.xs) {
+                    ForEach(preview.indices, id: \.self) { MiniCard(face: preview[$0]) }
+                }
+                .accessibilityHidden(true)
+                Text(title)
+                    .font(Theme.typography.caption)
+                    .foregroundStyle(selected ? Theme.colors.accent : Theme.colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(Theme.spacing.sm)
+            .frame(maxWidth: .infinity)
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                    .strokeBorder(selected ? Theme.colors.accent : Theme.colors.separator, lineWidth: selected ? 2 : 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// A card of the preview pair, a few points wide: its picture over its word, as a turned card lies.
+private struct MiniCard: View {
+    let face: MemoryFace
+
+    var body: some View {
+        VStack(spacing: 2) { // card-parity: a preview card, scaled below every token
+            if let emoji = face.emoji {
+                Text(verbatim: emoji).font(.system(size: face.text == nil ? 20 : 13)) // card-parity: the picture is the face
+            }
+            if let text = face.text {
+                Text(verbatim: text)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+        }
+        .foregroundStyle(Theme.colors.textPrimary)
+        .padding(2) // card-parity: a preview card, scaled below every token
+        .frame(width: 40, height: 52)
+        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Theme.colors.surfaceTint)) // card-parity: a preview card, scaled below every token
     }
 }

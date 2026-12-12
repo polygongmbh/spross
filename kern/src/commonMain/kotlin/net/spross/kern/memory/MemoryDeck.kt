@@ -16,11 +16,11 @@ data class MemoryPlayer(val name: String?)
 
 /** What the two cards of a pair show; the player picks it per game. */
 enum class MemoryFaces {
-    /** A word in a player's known language and the same word in the language they learn. */
-    Words,
-
-    /** As [Words], each card also wearing the word's picture: a help for shakier words. */
+    /** A learned word and its translation, each card also wearing the word's picture: the game a setup opens on. */
     WordsWithPictures,
+
+    /** As [WordsWithPictures] without the pictures: the harder game, matched by the words alone. */
+    Words,
 
     /** A word in a learned language and its picture alone, only for words whose picture depicts the meaning ([Card.depicts]). */
     Pictures,
@@ -48,9 +48,9 @@ data class MemorySetup(val players: List<MemoryPlayer>, val translation: Languag
     companion object {
         const val MAX_PLAYERS: Int = 4
 
-        /** The game Home opens on: the owner alone, translations in the owner's known language, words on both faces, the smallest board. */
+        /** The game Home opens on: the owner alone, translations in the owner's known language, words with pictures, the smallest board. */
         fun solo(box: BoxState): MemorySetup =
-            MemorySetup(listOf(MemoryPlayer(null)), box.joinStamp.source, MemoryFaces.Words, MemorySize.Small)
+            MemorySetup(listOf(MemoryPlayer(null)), box.joinStamp.source, MemoryFaces.WordsWithPictures, MemorySize.Small)
     }
 }
 
@@ -102,6 +102,24 @@ class MemoryPool internal constructor(
             ?: return null
         val cards = pairs.flatMap { (id, faces) -> faces.map { MemoryCard(id, it) } }.shuffled(random)
         return MemoryGame(cards = cards, setup = setup)
+    }
+
+    /**
+     * One pair as [faces] would show it, for the setup's preview of each choice:
+     * the same word in every preview, the shortest met word whose picture depicts it,
+     * else the shortest with any picture, else the shortest; null where none can stand on a board.
+     */
+    fun preview(translation: Language, faces: MemoryFaces): List<MemoryFace>? {
+        val words = cards(translation).let { cards -> met.mapNotNull { cards[it] } }
+            .filter { fits(it.source) && fits(it.target) }
+            .sortedBy { it.source.text.length + it.target.text.length }
+        val card = words.firstOrNull { it.emoji != null && it.depicts } ?: words.firstOrNull { it.emoji != null } ?: words.firstOrNull()
+            ?: return null
+        return when (faces) {
+            MemoryFaces.WordsWithPictures -> listOf(face(card.target, card.emoji), face(card.source, card.emoji))
+            MemoryFaces.Words -> listOf(face(card.target, null), face(card.source, null))
+            MemoryFaces.Pictures -> listOf(face(card.target, null), MemoryFace(null, null, card.emoji))
+        }
     }
 
     private fun pick(order: List<String>, translation: Language, faces: MemoryFaces, limit: Int): List<Pair<String, List<MemoryFace>>> {
