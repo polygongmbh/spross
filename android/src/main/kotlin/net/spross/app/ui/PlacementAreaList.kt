@@ -23,10 +23,10 @@ import net.spross.kern.catalog.Catalog
 
 /**
  * The areas a placement leaves to learn ([areas], seed order), any number to start with or none ("in order"),
- * under the catalog's group titles; each tap toggles one, and the sheet closes on done.
+ * under the catalog's group titles; each tap toggles one.
  */
 @Composable
-internal fun PlacementAreaSheet(
+internal fun PlacementAreaList(
     chrome: Chrome,
     catalog: Catalog,
     source: String,
@@ -34,33 +34,25 @@ internal fun PlacementAreaSheet(
     naming: AreaNaming,
     picked: Set<String>,
     onToggle: (String?) -> Unit,
-    onDismiss: () -> Unit,
 ) {
     val left = areas.toSet()
-    GrowableSheet(
-        onDismiss = onDismiss,
-        content = {
-            Text(chrome.placementShelfQuestion, style = MaterialTheme.typography.titleLarge)
-            Column {
-                AreaRow(chrome.placementShelfInOrder, picked.none { it in left }) { onToggle(null) }
-                catalog.groups.forEach { group ->
-                    val shown = group.areas.filter { it in left }
-                    if (shown.isEmpty()) return@forEach
-                    Text(
-                        group.title(source),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = Theme.colors.textSecondary,
-                        modifier = Modifier.padding(top = Theme.spacing.md, bottom = Theme.spacing.xs)
-                            .semantics { heading() },
-                    )
-                    shown.forEach { area ->
-                        AreaRow("${naming.emoji(area)} ${naming.title(area)}", area in picked) { onToggle(area) }
-                    }
-                }
+    Column {
+        AreaRow(chrome.placementShelfInOrder, picked.none { it in left }) { onToggle(null) }
+        catalog.groups.forEach { group ->
+            val shown = group.areas.filter { it in left }
+            if (shown.isEmpty()) return@forEach
+            Text(
+                group.title(source),
+                style = MaterialTheme.typography.titleSmall,
+                color = Theme.colors.textSecondary,
+                modifier = Modifier.padding(top = Theme.spacing.md, bottom = Theme.spacing.xs)
+                    .semantics { heading() },
+            )
+            shown.forEach { area ->
+                AreaRow("${naming.emoji(area)} ${naming.title(area)}", area in picked) { onToggle(area) }
             }
-        },
-        action = { SheetPrimary(chrome.commonDone, onClick = onDismiss) },
-    )
+        }
+    }
 }
 
 @Composable

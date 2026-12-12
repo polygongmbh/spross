@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -18,16 +17,13 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import net.spross.app.Chrome
 import net.spross.app.PlacementPick
 import net.spross.app.counted
-import net.spross.kern.box.AreaNaming
 import net.spross.kern.box.PlacementLadder
 import net.spross.kern.box.PlacementLevel
-import net.spross.kern.catalog.Catalog
 import net.spross.kern.model.Card
 
 /** A pair's cards as a level question reads them, with the ladder of single words over them. */
@@ -164,53 +160,14 @@ internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, dr
 }
 
 /**
- * What a new language asks — how much of it the learner knows, under [heading] where the page needs one,
- * and which areas to start with; committing the level runs [PlacementCheckSheet] first.
+ * What a new language asks — how much of it the learner knows, under [heading] where the page needs one;
+ * committing the level runs [PlacementFlowSheet]: the check, then the areas to start with.
  */
 @Composable
-internal fun PlacementQuestion(
-    chrome: Chrome,
-    heading: String?,
-    catalog: Catalog,
-    source: String,
-    target: String,
-    placement: PlacementCards?,
-    draft: PlacementDraft,
-) {
-    var picking by remember { mutableStateOf(false) }
-    val naming = remember(catalog, source, chrome) { AreaNaming(catalog, source, chrome.boxOwnShelf, null) }
-    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-            heading?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
-            PlacementLevelPicker(chrome, placement, draft)
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-            Text(chrome.placementShelfQuestion, style = MaterialTheme.typography.titleSmall)
-            OutlinedButton(onClick = { picking = true }, enabled = placement != null) {
-                val areas = placement?.let { draft.startAreas(it.ladder) }.orEmpty()
-                Text(
-                    if (areas.isEmpty()) {
-                        chrome.placementShelfPick
-                    } else {
-                        areas.joinToString(", ") { "${naming.emoji(it)} ${naming.title(it)}" }
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-    if (picking && placement != null) {
-        PlacementAreaSheet(
-            chrome = chrome,
-            catalog = catalog,
-            source = source,
-            areas = placement.ladder.areasAfter(draft.through(placement.ladder)),
-            naming = naming,
-            picked = draft.startAreas,
-            onToggle = { draft.toggleStart(it) },
-            onDismiss = { picking = false },
-        )
+internal fun PlacementQuestion(chrome: Chrome, heading: String?, placement: PlacementCards?, draft: PlacementDraft) {
+    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
+        heading?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
+        PlacementLevelPicker(chrome, placement, draft)
     }
 }
 

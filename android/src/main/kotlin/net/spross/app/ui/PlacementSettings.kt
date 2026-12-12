@@ -24,7 +24,6 @@ import net.spross.app.Chrome
 import net.spross.app.PlacementPick
 import net.spross.app.counted
 import net.spross.kern.box.BoxEngine
-import net.spross.kern.box.BoxPlacement
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.LanguageChoices
@@ -55,24 +54,21 @@ internal fun PlacementSetting(model: AppModel, box: BoxState) {
         Icon(SprossIcons.ChevronRight, contentDescription = null, tint = Theme.colors.textSecondary)
     }
     if (adjusting && placement != null) {
-        PlacementAdjustSheet(model, placement, box.placement) { adjusting = false }
+        PlacementAdjustSheet(model, placement, box) { adjusting = false }
     }
 }
 
 /**
- * The level a box stands at, changed in place and refined by the check: kern adds or takes back placed words ([BoxEngine.place]).
+ * The level a box stands at, changed in place and refined by the check, then the areas to start with ([PlacementFlowSheet]):
+ * kern adds or takes back placed words and queues the picked areas ([BoxEngine.start]).
  */
 @Composable
-private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, current: BoxPlacement?, onDismiss: () -> Unit) {
+private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box: BoxState, onDismiss: () -> Unit) {
     val chrome = model.chrome
     val draft = remember {
-        PlacementDraft(placement.ladder.level(current?.throughArea), current?.throughArea)
+        PlacementDraft(placement.ladder.level(box.placement?.throughArea), box.placement?.throughArea)
     }
-    var checking by remember { mutableStateOf(false) }
-    fun apply(through: String?) {
-        model.updateBox { BoxEngine.place(it, through, model.now()) }
-        onDismiss()
-    }
+    var committing by remember { mutableStateOf(false) }
     GrowableSheet(
         onDismiss = onDismiss,
         content = {
@@ -80,37 +76,38 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, cur
             PlacementLevelPicker(chrome, placement, draft)
             SettingHint(chrome.placementAdjustHint)
         },
-        action = {
-            SheetPrimary(chrome.placementApply) {
-                if (draft.checkFloor(placement.ladder) == null) apply(draft.through(placement.ladder)) else checking = true
-            }
-        },
+        action = { SheetPrimary(chrome.placementApply) { committing = true } },
     )
     val catalog = model.catalog
-    val source = model.profile.source
-    val target = model.profile.target
-    if (checking && catalog != null && source != null && target != null) {
-        PlacementCheckSheet(
+    val stamp = box.joinStamp
+    if (committing && catalog != null) {
+        PlacementFlowSheet(
+            model = model,
             chrome = chrome,
             catalog = catalog,
-            source = source,
-            target = target,
+            source = stamp.source,
+            target = stamp.target,
             placement = placement,
-            floor = draft.checkFloor(placement.ladder),
-            onSkip = { apply(draft.through(placement.ladder)) },
-            onDone = { apply(it) },
-            onDismiss = { checking = false },
+            draft = draft,
+            box = box,
+            onDone = { pick ->
+                model.updateBox { BoxEngine.start(it, pick.throughArea, pick.startAreas, model.now()) }
+                onDismiss()
+            },
+            onDismiss = { committing = false },
         )
     }
 }
 
 /**
- * A target the device holds no box for, asked about before it opens: how much of it the learner knows.
+ * A target the device holds no box for, asked about before it opens: how much of it the learner knows,
+ * then the check and the areas to start with ([PlacementFlowSheet]).
  * In the chrome of [source], the known language the box will open under.
  * Dismissing it switches nothing.
  */
 @Composable
 internal fun NewLanguageSheet(
+    model: AppModel,
     catalog: Catalog,
     source: String,
     target: String,
@@ -120,7 +117,7 @@ internal fun NewLanguageSheet(
     val chrome = remember(source) { Chrome.forSource(source) }
     val placement = rememberPlacementCards(catalog, source, target) { catalog.join(source, target) }
     val draft = rememberSaveable(source, target, saver = PlacementDraft.saver) { PlacementDraft.fresh() }
-    var checking by rememberSaveable { mutableStateOf(false) }
+    var committing by rememberSaveable { mutableStateOf(false) }
     GrowableSheet(
         onDismiss = onDismiss,
         content = {
@@ -128,28 +125,21 @@ internal fun NewLanguageSheet(
                 chrome.onboardingLevelQuestion.format(LanguageChoices.name(target, catalog.languages[target])),
                 style = MaterialTheme.typography.titleLarge,
             )
-            PlacementQuestion(chrome, null, catalog, source, target, placement, draft)
+            PlacementQuestion(chrome, null, placement, draft)
         },
-        action = {
-            SheetPrimary(chrome.placementStart, enabled = placement != null) {
-                placement?.let { if (draft.checkFloor(it.ladder) == null) onStart(draft.pick(it.ladder)) else checking = true }
-            }
-        },
+        action = { SheetPrimary(chrome.placementStart, enabled = placement != null) { committing = true } },
     )
-    if (checking && placement != null) {
-        PlacementCheckSheet(
+    if (committing && placement != null) {
+        PlacementFlowSheet(
+            model = model,
             chrome = chrome,
             catalog = catalog,
             source = source,
             target = target,
             placement = placement,
-            floor = draft.checkFloor(placement.ladder),
-            onSkip = { onStart(draft.pick(placement.ladder)) },
-            onDone = {
-                draft.checked(it, placement.ladder)
-                onStart(draft.pick(placement.ladder))
-            },
-            onDismiss = { checking = false },
+            draft = draft,
+            onDone = onStart,
+            onDismiss = { committing = false },
         )
     }
 }

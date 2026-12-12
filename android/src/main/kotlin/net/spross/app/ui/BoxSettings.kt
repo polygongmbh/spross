@@ -170,6 +170,7 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
 
     asking?.let { (source, target) ->
         NewLanguageSheet(
+            model = model,
             catalog = catalog,
             source = source,
             target = target,

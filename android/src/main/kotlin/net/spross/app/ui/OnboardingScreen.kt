@@ -173,9 +173,6 @@ fun OnboardingScreen(model: AppModel) {
                     PlacementQuestion(
                         chrome = chrome,
                         heading = chrome.onboardingLevelQuestion.format(LanguageChoices.name(it, catalog.languages[it])),
-                        catalog = catalog,
-                        source = source,
-                        target = it,
                         placement = placement,
                         draft = draft,
                     )
@@ -183,30 +180,22 @@ fun OnboardingScreen(model: AppModel) {
 
                 NameSection(chrome, name) { name = it }
 
-                // why: the level is the baseline; Next runs the check that refines it before the page turns.
-                OnboardingPrimary(chrome.commonNext, enabled = target != null) {
-                    val ladder = placement?.ladder
-                    when {
-                        target == null -> Unit
-                        ladder != null && draft.checkFloor(ladder) != null -> checking = true
-                        else -> current.next?.let { page = it }
-                    }
+                // why: the level is the baseline; Next runs the check that refines it and the areas to start with
+                // before the page turns.
+                OnboardingPrimary(chrome.commonNext, enabled = target != null && placement != null) {
+                    if (target != null && placement != null) checking = true
                 }
                 val learning = target
                 if (checking && placement != null && learning != null) {
-                    PlacementCheckSheet(
+                    PlacementFlowSheet(
+                        model = model,
                         chrome = chrome,
                         catalog = catalog,
                         source = source,
                         target = learning,
                         placement = placement,
-                        floor = draft.checkFloor(placement.ladder),
-                        onSkip = {
-                            checking = false
-                            current.next?.let { page = it }
-                        },
+                        draft = draft,
                         onDone = {
-                            draft.checked(it, placement.ladder)
                             checking = false
                             current.next?.let { page = it }
                         },

@@ -4,7 +4,6 @@ import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
 import net.spross.app.AppModel
-import net.spross.app.SessionUi
 import net.spross.app.TurnFlow
 import net.spross.app.audio.CueSounds
 import net.spross.kern.session.ToneKind
@@ -27,12 +26,6 @@ fun View.cueTone(kind: ToneKind, sounds: CueSounds) {
             HapticFeedbackConstants.LONG_PRESS
         },
     )
-}
-
-/** The target language as the learner's chrome names it — what the write-out asks for. */
-fun AppModel.targetName(ui: SessionUi): String {
-    val lang = ui.card?.target?.lang ?: return ""
-    return languageName(lang)
 }
 
 /**

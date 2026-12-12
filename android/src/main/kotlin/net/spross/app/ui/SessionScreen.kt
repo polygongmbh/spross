@@ -103,7 +103,7 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
             }
         }
         coachLine?.let { PauseLine(SessionCoach.line(model.chrome, it)) }
-        ReviewAnswer(model, ui, flow)
+        ReviewAnswer(model, flow)
         Spacer(Modifier.height(Theme.spacing.sm))
     }
     val open = rulesOpen
