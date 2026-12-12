@@ -24,7 +24,13 @@ class PlacementCheckTests {
             )
         }
         val target = cards.associate { it.id to it.target.text }
-        val ladder = PlacementLadder(cards)
+        /** Groups of three shelves, the first three ending the levels in turn. */
+        val ladder = PlacementLadder(
+            cards,
+            cards.map { it.area }.distinct().chunked(3).mapIndexed { i, areas ->
+                Box.group("g$i", *areas.toTypedArray(), level = PlacementLevel.entries.drop(1).getOrNull(i))
+            },
+        )
         val check = PlacementCheck(
             cards,
             target = LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿"),

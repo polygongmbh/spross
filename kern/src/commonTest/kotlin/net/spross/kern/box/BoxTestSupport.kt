@@ -4,6 +4,7 @@ import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
+import net.spross.kern.catalog.AreaGroup
 import net.spross.kern.model.BoxConfig
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
@@ -36,6 +37,14 @@ internal object Box {
 
     /** The due queue's card ids at [now], in its order. */
     fun dueIds(state: BoxState, now: Long): List<String> = Inventory.due(state, now).map { it.cardId }
+
+    /** A topic group of [areas] titled by its [id] in English, ending [level] where given. */
+    fun group(id: String, vararg areas: String, level: PlacementLevel? = null): AreaGroup =
+        AreaGroup(id, mapOf("en" to id), areas.toList(), emptyMap(), level)
+
+    /** One group per area, the first three ending the three levels in turn. */
+    fun levelGroups(areas: List<String>): List<AreaGroup> =
+        areas.mapIndexed { i, area -> group(area, area, level = PlacementLevel.entries.drop(1).getOrNull(i)) }
 
     fun word(
         n: Int,

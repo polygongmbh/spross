@@ -20,6 +20,7 @@
  },
  {
   "group": "compose",
+  "level": "basics",
   "titles": {
    "en": "Building Blocks",
    "de": "Bausteine",
@@ -136,6 +137,7 @@
  },
  {
   "group": "around",
+  "level": "gettingBy",
   "titles": {
    "en": "Getting Around",
    "de": "Unterwegs",
@@ -173,6 +175,7 @@
  },
  {
   "group": "home",
+  "level": "comfortable",
   "titles": {
    "en": "At Home",
    "de": "Zuhause",

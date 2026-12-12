@@ -2,6 +2,7 @@ package net.spross.kern.catalog
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import net.spross.kern.box.PlacementLevel
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Language
@@ -38,7 +39,7 @@ internal object CatalogParser {
     fun parseAreasManifest(path: String, text: String): List<AreaGroup> {
         val groups = parseJson(path, text).arr(path, "root").mapIndexed { i, el ->
             val o = el.obj(path, "groups[$i]")
-            o.rejectUnknownKeys(path, "groups[$i]", setOf("group", "titles", "areas"))
+            o.rejectUnknownKeys(path, "groups[$i]", setOf("group", "titles", "areas", "level"))
             val id = o.requireString(path, "groups[$i]", "group")
             val entries = o["areas"]?.arr(path, "groups[$i].areas").orEmpty()
             if (entries.isEmpty()) parseError(path, "groups[$i] ($id): empty areas")
@@ -54,11 +55,20 @@ internal object CatalogParser {
                 areas += area
                 emojis[area] = emoji
             }
-            AreaGroup(id, o.stringMap(path, "groups[$i]", "titles"), areas, emojis)
+            AreaGroup(id, o.stringMap(path, "groups[$i]", "titles"), areas, emojis, level(path, "groups[$i] ($id)", o))
         }
         val allAreas = groups.flatMap { it.areas }
         if (allAreas.size != allAreas.toSet().size) parseError(path, "duplicate area across groups")
+        val levels = groups.mapNotNull { it.level }
+        if (levels != levels.distinct().sorted()) parseError(path, "levels must each end one group, in order: $levels")
         return groups
+    }
+
+    /** The level a group ends, named as its enum entry with a lower-case initial (`"gettingBy"`); "starting" ends none. */
+    private fun level(path: String, context: String, o: JsonObject): PlacementLevel? {
+        val name = o["level"]?.let { o.requireString(path, context, "level") } ?: return null
+        return PlacementLevel.entries.drop(1).firstOrNull { it.name.replaceFirstChar(Char::lowercaseChar) == name }
+            ?: parseError(path, "$context: unknown level \"$name\"")
     }
 
     /** Same shape rule the catalog lint applies to concept emoji (`CatalogLintTest`). */

@@ -1,9 +1,10 @@
 package net.spross.kern.box
 
-import kotlin.math.abs
 import kotlin.math.roundToLong
 import kotlin.time.Instant
+import net.spross.kern.catalog.AreaGroup
 import net.spross.kern.fsrs.Fsrs
+import net.spross.kern.model.Language
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.CardSeed
@@ -13,13 +14,13 @@ import net.spross.kern.model.Rating
 /**
  * How much of the target the learner says they already know: a floor in the pair's own word order
  * ([PlacementLadder.floor]), not a CEFR claim — the catalog is curated around situations rather than a syllabus.
- * [share] is the part of the pair's single words the floor lands nearest to.
+ * Each level but [Starting] ends with a topic group, the one `areas.json` marks with its `level` ([AreaGroup.level]).
  */
-enum class PlacementLevel(val share: Double) {
-    Starting(0.0),
-    Basics(0.25),
-    GettingBy(0.5),
-    Comfortable(0.75),
+enum class PlacementLevel {
+    Starting,
+    Basics,
+    GettingBy,
+    Comfortable,
 }
 
 /** One shelf in the pair's word order: an area and its single words, in seed order. */
@@ -33,13 +34,17 @@ data class PlacementShelf(val area: String, val words: List<String>)
 data class BoxPlacement(val throughArea: String?, val at: Instant)
 
 /**
- * The pair's shelves of single words in seed order, and where each [PlacementLevel]'s floor falls on them.
+ * The pair's shelves of single words in seed order, and where each [PlacementLevel]'s floor falls on them,
+ * read from the catalog's [groups].
  *
- * The floors count single words alone; a placement places their areas whole ([Placing]).
+ * The shelves count single words alone; a placement places their areas whole ([Placing]).
  * The learner's own words are theirs to start, never placed.
  * Built from the join, so every pair gets its own figures — coverage is not uniform across pairs.
  */
-class PlacementLadder(cards: Collection<Card>) {
+class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGroup>) {
+
+    /** The shelves alone, for what needs no level — seeding a placement, the check: no level has a floor. */
+    constructor(cards: Collection<Card>) : this(cards, emptyList())
 
     val shelves: List<PlacementShelf> = cards
         .filter { it.kind in WORD_KINDS && it.area != OwnWords.AREA }
@@ -55,29 +60,31 @@ class PlacementLadder(cards: Collection<Card>) {
 
     /**
      * The last shelf a level seeds, or null where it seeds none:
-     * every whole shelf before the shelf boundary nearest [PlacementLevel.share] of the pair's words,
-     * always leaving the last shelf to learn.
+     * the last shelf inside the group that ends the level ([AreaGroup.level]), always leaving the last shelf to learn.
      */
     fun floor(level: PlacementLevel): String? {
-        if (shelves.size < 2) return null
-        val goal = level.share * wordCount
-        var through = 0
-        var count = 0
-        var bestCount = 0
-        for (index in 0 until shelves.size - 1) {
-            count += shelves[index].words.size
-            if (abs(count - goal) < abs(bestCount - goal)) {
-                through = index + 1
-                bestCount = count
-            }
-        }
-        return shelves.getOrNull(through - 1)?.area
+        val end = groups.indexOfFirst { it.level == level }
+        if (end < 0) return null
+        val through = groups.take(end + 1).flatMap { it.areas }.toSet()
+        return shelves.dropLast(1).lastOrNull { it.area in through }?.area
     }
 
     /** The level a placement through [throughArea] stands at: the highest whose floor it reaches. */
     fun level(throughArea: String?): PlacementLevel {
         val reached = shelfIndex(throughArea)
-        return PlacementLevel.entries.last { shelfIndex(floor(it)) <= reached }
+        return PlacementLevel.entries.lastOrNull { level -> floor(level)?.let { shelfIndex(it) <= reached } == true }
+            ?: PlacementLevel.Starting
+    }
+
+    /**
+     * The titles, in [source] ([AreaGroup.title]), of the topic groups [level] covers beyond the level below it —
+     * what a level's choice names under it; none for [PlacementLevel.Starting].
+     */
+    fun addedGroupTitles(level: PlacementLevel, source: Language): List<String> {
+        val end = groups.indexOfFirst { it.level == level }
+        if (end < 0) return emptyList()
+        val below = PlacementLevel.entries.take(level.ordinal).maxOfOrNull { lower -> groups.indexOfFirst { it.level == lower } } ?: -1
+        return groups.subList(below + 1, end + 1).map { it.title(source) }
     }
 
     /** How many single words a placement through [throughArea] seeds. */

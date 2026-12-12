@@ -1,5 +1,6 @@
 package net.spross.kern.catalog
 
+import net.spross.kern.box.PlacementLevel
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Language
@@ -19,6 +20,8 @@ data class AreaGroup(
      * Total over [areas]: the parser requires an emoji on every entry.
      */
     val areaEmojis: Map<String, String>,
+    /** The placement level this group ends, from its `level` key: a level's floor is this group's last word shelf. */
+    val level: PlacementLevel? = null,
 ) {
     /**
      * The heading in [source], then [Catalog.FALLBACK_SOURCE], then the id itself —

@@ -24,7 +24,7 @@ class PlacementTests {
     )
     private val own = Box.word(99, area = OwnWords.AREA)
     private val fresh = Box.state(words + phrases + own)
-    private val ladder = PlacementLadder(fresh.cards.values)
+    private val ladder = PlacementLadder(fresh.cards.values, Box.levelGroups(listOf("area1", "area2", "area3", "area4", "area5")))
 
     private val day2 = Box.plusDays(Box.day1, 1.0)
 
@@ -33,13 +33,18 @@ class PlacementTests {
 
     private fun seeded(state: BoxState) = state.scheduling.values.filter { it.seed != null }.map { it.cardId }.toSet()
 
+    /** A level's floor is the last shelf of the group that ends it, and its choice names the groups it adds over the level below. */
     @Test
-    fun eachLevelsFloorIsTheWholeShelvesNearestItsShare() {
-        assertEquals(
-            listOf(null, "area1", "area2", "area3"),
-            PlacementLevel.entries.map { ladder.floor(it) },
+    fun aLevelEndsWithItsGroup() {
+        val groups = listOf(
+            Box.group("One", "area1"),
+            Box.group("Two", "area2", "area3", level = PlacementLevel.Basics),
+            Box.group("Three", "area4", "area5", level = PlacementLevel.GettingBy),
         )
-        assertEquals(30, ladder.wordsThrough("area3"))
+        val byGroups = PlacementLadder(fresh.cards.values, groups)
+        assertEquals("area3", byGroups.floor(PlacementLevel.Basics))
+        assertEquals(listOf("One", "Two"), byGroups.addedGroupTitles(PlacementLevel.Basics, "en"))
+        assertEquals(listOf("Three"), byGroups.addedGroupTitles(PlacementLevel.GettingBy, "en"))
     }
 
     @Test
