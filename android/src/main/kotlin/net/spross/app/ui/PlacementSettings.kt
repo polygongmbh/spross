@@ -105,11 +105,11 @@ internal fun NewLanguageSheet(
                 chrome.onboardingLevelQuestion.format(LanguageChoices.name(target, catalog.languages[target])),
                 style = MaterialTheme.typography.titleLarge,
             )
-            PlacementQuestion(chrome, heading = null, placement = placement, draft = draft)
+            PlacementQuestion(chrome, null, catalog, source, target, placement, draft)
         },
         action = {
             SheetPrimary(chrome.placementStart, enabled = placement != null) {
-                placement?.let { onStart(PlacementPick(draft.through(it.ladder))) }
+                placement?.let { onStart(draft.pick(it.ladder)) }
             }
         },
     )

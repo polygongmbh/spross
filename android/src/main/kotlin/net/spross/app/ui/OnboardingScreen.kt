@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
-import net.spross.app.PlacementPick
 import net.spross.app.defaultSource
 import net.spross.app.suggestedLearnerName
 import net.spross.kern.catalog.LanguageChoices
@@ -106,12 +105,13 @@ fun OnboardingScreen(model: AppModel) {
     val placement = rememberPlacementCards(catalog, source, target) {
         target?.let { catalog.join(source, it) }.orEmpty()
     }
-    val level = rememberSaveable(saver = PlacementDraft.saver) { PlacementDraft.fresh() }
+    val draft = rememberSaveable(saver = PlacementDraft.saver) { PlacementDraft.fresh() }
     val choices = remember(catalog, source, target) {
         LanguageChoices.targetChoices(catalog, LanguageChoices.Selection(source, target))
     }
 
     fun apply(sel: LanguageChoices.Selection) {
+        if (sel.source != source || sel.target != target) draft.forgetPair()
         source = sel.source
         target = sel.target
     }
@@ -170,8 +170,11 @@ fun OnboardingScreen(model: AppModel) {
                     PlacementQuestion(
                         chrome = chrome,
                         heading = chrome.onboardingLevelQuestion.format(LanguageChoices.name(it, catalog.languages[it])),
+                        catalog = catalog,
+                        source = source,
+                        target = it,
                         placement = placement,
-                        draft = level,
+                        draft = draft,
                     )
                 }
 
@@ -194,7 +197,7 @@ fun OnboardingScreen(model: AppModel) {
                         // A blank field is no name at all, which is what it looked like.
                         model.renameLearner(name)
                         // A restart opened past the question, onto a box a placement leaves untouched.
-                        val pick = placement?.takeIf { joined == null }?.let { cards -> PlacementPick(level.through(cards.ladder)) }
+                        val pick = placement?.takeIf { joined == null }?.let { cards -> draft.pick(cards.ladder) }
                         model.completeOnboarding(source, it, thenPractice = true, placement = pick)
                     }
                 },
