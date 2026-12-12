@@ -149,12 +149,25 @@ extension QuestionCardView {
         )
     }
 
+    /// The plural, and where the learned language's rules sheet explains it, a link to that section:
+    /// tinted with an info mark, so it reads as tappable without becoming a step of the turn.
     @ViewBuilder
     var pluralLine: some View {
         if let plural = question.closing.plural {
-            Text(pluralText(plural))
-                .font(Theme.typography.subheadline)
-                .foregroundStyle(Theme.colors.textSecondary)
+            if let openRules {
+                Button(action: openRules) {
+                    Label(pluralText(plural), systemImage: "info.circle")
+                        .labelStyle(.titleAndIcon)
+                        .font(Theme.typography.subheadline)
+                        .foregroundStyle(Theme.colors.accent)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("a11y.rules.link"))
+            } else {
+                Text(pluralText(plural))
+                    .font(Theme.typography.subheadline)
+                    .foregroundStyle(Theme.colors.textSecondary)
+            }
         }
     }
 

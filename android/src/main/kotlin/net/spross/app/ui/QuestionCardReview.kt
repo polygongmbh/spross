@@ -4,11 +4,17 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -18,6 +24,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import net.spross.kern.session.Question
 
 /**
@@ -105,9 +114,23 @@ internal fun CardContext.HeadwordBlock(side: Question.Side, emphasized: Boolean)
     }
 }
 
+/**
+ * The plural, and where the learned language's rules sheet explains it, a link to that section:
+ * a text button with an info mark, so it reads as tappable without becoming a step of the turn.
+ */
 @Composable
 internal fun CardContext.PluralLine() {
-    question.closing.plural?.let { CardLine(pluralText(it, chrome)) }
+    val plural = question.closing.plural ?: return
+    val open = openRules ?: return CardLine(pluralText(plural, chrome))
+    TextButton(
+        onClick = open,
+        contentPadding = PaddingValues(horizontal = Theme.spacing.sm),
+        modifier = Modifier.semantics { onClick(label = chrome.a11yRulesLink) { open(); true } },
+    ) {
+        Icon(SprossIcons.Info, contentDescription = null, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(Theme.spacing.xs))
+        Text(pluralText(plural, chrome), style = MaterialTheme.typography.bodyMedium)
+    }
 }
 
 /**

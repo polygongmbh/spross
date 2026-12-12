@@ -302,6 +302,23 @@
         }
       }
     },
+    "a11y.rules.link" : {
+      "comment" : "VoiceOver/TalkBack hint on the reveal’s plural line, which opens the rules sheet at its section.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Regel dazu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the rule behind it"
+          }
+        }
+      }
+    },
     "a11y.scramble.arrangement" : {
       "comment" : "the sentence-scramble answer row; its value is the sentence built so far",
       "localizations" : {
@@ -5557,6 +5574,23 @@
         }
       }
     },
+    "rules.title %@" : {
+      "comment" : "The rules sheet of the learned language: its title, and the row on the letters page that opens it. The argument is the language’s name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ auf einen Blick"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at a Glance"
+          }
+        }
+      }
+    },
     "scramble.sentence.hint" : {
       "comment" : "shown in the empty answer row, until the first word is placed",
       "localizations" : {
@@ -5667,6 +5701,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Take a moment. Does it ring a bell?"
+          }
+        }
+      }
+    },
+    "session.coach.rules" : {
+      "comment" : "First round only, over a revealed card whose plural line opens the rules sheet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf den Plural — dahinter steht die Regel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the plural to see the rule behind it."
           }
         }
       }

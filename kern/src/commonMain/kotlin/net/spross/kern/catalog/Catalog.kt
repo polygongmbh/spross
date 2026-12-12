@@ -42,6 +42,8 @@ class Catalog internal constructor(
     internal val dateCalendars: Map<Language, DateCalendar>,
     /** `opposites/pairs.json` in authored order, empty without the folder — the opposites drill's content. */
     val oppositePairs: List<OppositePair> = emptyList(),
+    /** Keyed by learned language, only where `rules/<lang>.json` exists — the rules sheet's registry. */
+    internal val rulesSheets: Map<Language, RulesSheet> = emptyMap(),
 ) {
     /** Flattened default area order (groups top-to-bottom, areas as listed). */
     val areaNames: List<String> = areas.map { it.name }

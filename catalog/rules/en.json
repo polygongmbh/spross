@@ -1,0 +1,266 @@
+{
+ "poster": { "subtitle": { "de": "English at a Glance — Artikel, Plural & Verben" } },
+ "sections": [
+  {
+   "id": "articles",
+   "title": { "de": "Artikel: a, an, the — kein Geschlecht", "en": "Articles: a, an, the — no gender" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**the** = der, die, das — für jedes Nomen, auch im Plural",
+      "en": "**the** goes with every noun, singular and plural"
+     }
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**a** vor Konsonant-Laut, **an** vor Vokal-Laut: a cup, an egg · **an** hour, **a** university",
+       "en": "**a** before a consonant sound, **an** before a vowel sound: a cup, an egg · **an** hour, **a** university"
+      },
+      {
+       "de": "Kein a im Plural und bei Unzählbarem: cups, water — **some** = etwas: some water",
+       "en": "No a in the plural or with things you can't count: cups, water — **some**: some water"
+      },
+      {
+       "de": "Allgemein gemeint meist **ohne the**: I like coffee. · Dogs are smart.",
+       "en": "Speaking in general, mostly **no the**: I like coffee. · Dogs are smart."
+      },
+      {
+       "de": "Dinge sind **it**, Personen **he / she**: The table? **It**'s new.",
+       "en": "Things are **it**, people **he / she**: The table? **It**'s new."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "topics": ["plural", "plural-invariable", "plural-only"],
+   "title": { "de": "Plural: meist + s", "en": "Plural: mostly + s" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "Regel: **+ s**", "en": "Rule: **+ s**" }, "cup → cup**s** · day → day**s**"],
+      [
+       {
+        "de": "Zischlaut **-s, -sh, -ch, -x**, oft **-o** → + es",
+        "en": "hissing **-s, -sh, -ch, -x**, often **-o** → + es"
+       },
+       "bus → bus**es** · potato → potato**es**"
+      ],
+      [{ "de": "Konsonant + **y** → -ies", "en": "consonant + **y** → -ies" }, "city → cit**ies**"],
+      [
+       { "de": "**-f, -fe** → oft -ves", "en": "**-f, -fe** → often -ves" },
+       "knife → kni**ves** · shelf → shel**ves**"
+      ],
+      [
+       { "de": "unregelmäßig", "en": "irregular" },
+       "man → **men** · child → **children** · foot → **feet** · mouse → **mice**"
+      ],
+      [
+       { "de": "gleich wie Singular", "en": "same as singular" },
+       "one sheep → two **sheep** · fish"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nur Plural, mit Verb im Plural: pants, jeans, clothes, stairs — My pants **are** new.",
+      "en": "Plural only, with a plural verb: pants, jeans, clothes, stairs — My pants **are** new."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": { "de": "Aussprache: Faustregeln", "en": "Pronunciation: rules of thumb" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "**th**: Zunge zwischen die Zähne", "en": "**th**: tongue between the teeth" },
+       "**th**en · nor**th** · wi**th**"
+      ],
+      [
+       {
+        "de": "**w** mit runden Lippen · **v** wie deutsches w",
+        "en": "**w**: round lips · **v**: top teeth on the lower lip"
+       },
+       "**w**ater · **v**ery"
+      ],
+      [
+       { "de": "**stumme** Buchstaben", "en": "**silent** letters" },
+       "**k**nife · **w**rite · **h**our"
+      ],
+      [
+       {
+        "de": "**-e** am Ende fast immer stumm, Vokal davor meist lang",
+        "en": "final **-e** almost always silent, the vowel before it mostly long"
+       },
+       "nam**e** · tim**e** · hom**e**"
+      ],
+      [
+       {
+        "de": "**-ed** = t, d oder **id** (nach t, d)",
+        "en": "**-ed** = t, d, or **id** (after t, d)"
+       },
+       "work**ed** · play**ed** · need**ed**"
+      ],
+      [
+       {
+        "de": "**b, d, g** am Ende ≠ p, t, k: Vokal davor länger",
+        "en": "final **b, d, g** ≠ p, t, k: the vowel before is longer"
+       },
+       "be**d** ≠ be**t**"
+      ],
+      [
+       {
+        "de": "**r** nie gerollt, auch am Ende hörbar",
+        "en": "**r** never rolled, also heard at the end"
+       },
+       "**r**ed · ca**r** · wate**r**"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nomen mit zwei Silben meist **vorne** betont: **WA**ter, **TA**ble · die Schreibung täuscht oft",
+      "en": "Two-syllable nouns mostly stress the **first**: **WA**ter, **TA**ble · spelling often misleads"
+     }
+    }
+   ]
+  },
+  {
+   "id": "present",
+   "title": { "de": "Gegenwart: work (arbeiten)", "en": "Present: work" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [["I work", "we work"], ["you work", "you work"], ["he / she / it work**s**", "they work"]]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Nur he / she / it: + s** — she work**s**, he watch**es**, it go**es**",
+      "en": "**Only he / she / it: + s** — she work**s**, he watch**es**, it go**es**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Gerade jetzt:** be + -ing: I'**m** work**ing**. · **Vergangenheit:** + ed, für alle gleich: I / she work**ed**",
+      "en": "**Right now:** be + -ing: I'**m** work**ing**. · **Past:** + ed, the same for all: I / she work**ed**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "be",
+   "title": { "de": "be (sein)", "en": "be" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["I **am**", "we **are**"],
+      ["you **are**", "you **are**"],
+      ["he / she / it **is**", "they **are**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Vergangenheit:** I / he / she / it **was** · you / we / they **were** · kurz: I'm, you're, it's",
+      "en": "**Past:** I / he / she / it **was** · you / we / they **were** · short: I'm, you're, it's"
+     }
+    }
+   ]
+  },
+  {
+   "id": "have-do",
+   "title": { "de": "have (haben) & do (tun)", "en": "have & do" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["I **have** · **do**", "we **have** · **do**"],
+      ["you **have** · **do**", "you **have** · **do**"],
+      ["he / she / it **has** · **does**", "they **have** · **do**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**do** bildet Frage und Verneinung: **Do** you work? · She **doesn't** work. · **Did** you go?",
+      "en": "**do** builds questions and negatives: **Do** you work? · She **doesn't** work. · **Did** you go?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "title": { "de": "go (gehen) & unregelmäßige Vergangenheit", "en": "go and the irregular past" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["go → **went**", "have → **had**"],
+      ["do → **did**", "eat → **ate**"],
+      ["see → **saw**", "buy → **bought**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Zukunft:** be **going to** + Verb: I'm going to cook. · oder **will**: I'll call you.",
+      "en": "**Future:** be **going to** + verb: I'm going to cook. · or **will**: I'll call you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Feste Reihenfolge **Subjekt – Verb – Objekt**: The dog sees the cat.",
+       "en": "Fixed order **subject – verb – object**: The dog sees the cat."
+      },
+      {
+       "de": "Adjektiv **vor** dem Nomen und unveränderlich: a big house, big houses",
+       "en": "Adjectives go **before** the noun and never change: a big house, big houses"
+      },
+      {
+       "de": "**not** nach be und do: I'm **not** tired. · I **don't** know.",
+       "en": "**not** comes after be and do: I'm **not** tired. · I **don't** know."
+      },
+      {
+       "de": "**you** = du, ihr und Sie — höflich klingt es mit please, could: **Could** you help me?",
+       "en": "**you** for one or many, casual or formal — be polite with please, could: **Could** you help me?"
+      },
+      {
+       "de": "Lern jedes Wort **mit seinem Klang**.",
+       "en": "Learn every word **with its sound**."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "poster": {
+  "subtitle": {
+   "sw": "Kijerumani kwa mtazamo mmoja — Artikel, Kasus & Verben",
+   "uk": "Німецька з першого погляду — артиклі, відмінки та дієслова"
+  }
+ },
+ "sections": [
+  {
+   "id": "gender",
+   "title": { "de": "Drei Geschlechter, ein System", "en": "Three genders, one system" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "{m:der} maskulin · {f:die} feminin · {n:das} neutral",
+      "en": "{m:der} masculine · {f:die} feminine · {n:das} neuter"
+     }
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Plural ist **immer „die“** (Nominativ): die Töpfe, die Betten",
+       "en": "The plural is **always “die”** (nominative): die Töpfe, die Betten"
+      },
+      {
+       "de": "Endungen **-ung, -heit, -keit, -schaft, -ion** → fast immer **die**",
+       "en": "Endings **-ung, -heit, -keit, -schaft, -ion** → almost always **die**"
+      },
+      {
+       "de": "Verkleinerung **-chen & -lein** → immer **das** (das Mädchen!)",
+       "en": "Diminutive **-chen & -lein** → always **das** (das Mädchen!)"
+      },
+      {
+       "de": "Geräte/Berufe auf **-er** → oft **der** (der Wecker, der Drucker)",
+       "en": "Devices/jobs in **-er** → often **der** (der Wecker, der Drucker)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": { "de": "Die 4 Fälle (Kasus)", "en": "The 4 cases" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [{ "de": "Fall", "en": "Case" }, "m", "f", "n", { "de": "Pl.", "en": "pl." }],
+     "rows": [
+      [{ "de": "**Nominativ** wer?", "en": "**Nominative** wer?" }, "der", "die", "das", "die"],
+      [{ "de": "**Akkusativ** wen?", "en": "**Accusative** wen?" }, "**den**", "die", "das", "die"],
+      [
+       { "de": "**Dativ** wem?", "en": "**Dative** wem?" },
+       "**dem**",
+       "**der**",
+       "**dem**",
+       "**den**+n"
+      ],
+      [
+       { "de": "**Genitiv** wessen?", "en": "**Genitive** wessen?" },
+       "**des**+s",
+       "der",
+       "**des**+s",
+       "der"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Im Akkusativ wechselt **nur das Maskulinum**: der → den.",
+      "en": "In the accusative **only the masculine** changes: der → den."
+     }
+    }
+   ]
+  },
+  {
+   "id": "prepositions",
+   "title": { "de": "Präpositionen-Merkhilfe", "en": "Preposition cheat sheet" },
+   "poster": { "col": 1, "hint": true },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Immer Akkusativ:** durch, für, gegen, ohne, um",
+      "en": "**Always accusative:** durch, für, gegen, ohne, um"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Immer Dativ:** aus, bei, mit, nach, seit, von, zu",
+      "en": "**Always dative:** aus, bei, mit, nach, seit, von, zu"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Wechsel (wo?=Dativ / wohin?=Akk.):** in, an, auf, über, unter, vor, hinter, neben, zwischen",
+      "en": "**Two-way (wo?=dative / wohin?=acc.):** in, an, auf, über, unter, vor, hinter, neben, zwischen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs-regular",
+   "title": {
+    "de": "Regelmäßige Verben: machen",
+    "en": "Regular verbs: machen (to do, to make)",
+    "sw": "Regelmäßige Verben: machen (kufanya)",
+    "uk": "Regelmäßige Verben: machen (робити)"
+   },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["ich mach**e**", "wir mach**en**"],
+      ["du mach**st**", "ihr mach**t**"],
+      ["er/sie/es mach**t**", "sie/Sie mach**en**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** Mach! · Macht! · Machen Sie!",
+      "en": "**Imperative:** Mach! · Macht! · Machen Sie!"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Präteritum:** ich mach**te** · **Perfekt:** ich **habe** ge**macht**",
+      "en": "**Simple past:** ich mach**te** · **Perfect:** ich **habe** ge**macht**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": {
+    "de": "Aussprache",
+    "en": "Pronunciation",
+    "sw": "Aussprache (matamshi)",
+    "uk": "Aussprache (вимова)"
+   },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       {
+        "de": "**ei** = ai · **eu, äu** = oi · **ie** = langes i",
+        "en": "**ei** = eye · **eu, äu** = oy as in boy · **ie** = ee",
+        "uk": "**ei** = «ай» · **eu, äu** = «ой» · **ie** = langes «і»"
+       },
+       "**ei**n · n**eu** · v**ie**l"
+      ],
+      [
+       {
+        "de": "**sch** = sh · **sp-, st-** = shp-, sht-",
+        "en": "**sch** = sh · **sp-, st-** = shp-, sht-",
+        "sw": "**sch** = sh (shule) · **sp-, st-** = shp-, sht-",
+        "uk": "**sch** = «ш» · **sp-, st-** = «шп-, шт-»"
+       },
+       "**Sch**ule · **St**uhl"
+      ],
+      [
+       {
+        "de": "**z** = ts · **w** = v · **v** = meist f",
+        "en": "**z** = ts · **w** = v · **v** = mostly f",
+        "uk": "**z** = «ц» · **w** = «в» · **v** = meist «ф»"
+       },
+       "**Z**immer · **W**asser · **V**ater"
+      ],
+      [
+       {
+        "de": "**j** = y wie engl. yes — fast nie dsch",
+        "en": "**j** = y as in yes — rarely j as in jam",
+        "sw": "**j** = y wie in yai — fast nie dsch wie in jiko",
+        "uk": "**j** = «й» · **h** = «г», nicht «н»! · **g** = «ґ»"
+       },
+       {
+        "de": "**J**ahr · **j**a",
+        "en": "**J**ahr · **j**a",
+        "uk": "**J**ahr · **H**aus · **g**ut"
+       }
+      ],
+      [
+       {
+        "de": "**ä** = e · **ch** nach a, o, u rau, sonst meist weich · **chs** = ks",
+        "en": "**ä** = e as in bed · **ch** after a, o, u as in loch, else mostly as h in huge · **chs** = ks",
+        "uk": "**ä** = «е» · **ch** nach a, o, u = «х» · **chs** = «кс»"
+       },
+       {
+        "de": "K**ä**se · Bu**ch** · i**ch**",
+        "en": "K**ä**se · Bu**ch** · i**ch**",
+        "uk": "K**ä**se · Bu**ch**"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**ö** liegt zwischen o und e, **ü** zwischen u und i: sch**ö**n · T**ü**r",
+      "en": "**ö** = ay as in day, **ü** = ee, both with rounded lips: sch**ö**n · T**ü**r",
+      "uk": "**ö** liegt zwischen «о» und «е», **ü** zwischen «у» und «і»: sch**ö**n · T**ü**r"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**-b, -d, -g am Ende** = p, t, k: Hand = „hant“. Betonung meist **vorn**: KÜ-che.",
+      "en": "**-b, -d, -g at the end** = p, t, k: Hand = “hant”. Stress mostly **up front**: KÜ-che.",
+      "sw": "**-b, -d, -g am Ende** = p, t, k: Hand = „hant“. Betonung meist **vorn** (AR-bei-ten), nicht auf der vorletzten Silbe wie im Kiswahili.",
+      "uk": "**-b, -d, -g am Ende** = п, т, к: Hand = «гант» (im Ukrainischen nicht!). Betonung meist **vorn**: KÜ-che."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sein",
+   "title": {
+    "de": "Ausnahme Nr. 1: sein",
+    "en": "Exception no. 1: sein (to be)",
+    "sw": "Ausnahme Nr. 1: sein (kuwa)",
+    "uk": "Ausnahme Nr. 1: sein (бути)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["ich **bin**", "wir **sind**"],
+      ["du **bist**", "ihr **seid**"],
+      ["er/sie/es **ist**", "sie/Sie **sind**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** Sei! · Seid! · **Präteritum:** ich **war**",
+      "en": "**Imperative:** Sei! · Seid! · **Simple past:** ich **war**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": { "de": "**Perfekt:** ich **bin gewesen**", "en": "**Perfect:** ich **bin gewesen**" }
+    }
+   ]
+  },
+  {
+   "id": "haben",
+   "title": {
+    "de": "Ausnahme Nr. 2: haben",
+    "en": "Exception no. 2: haben (to have)",
+    "sw": "Ausnahme Nr. 2: haben (kuwa na)",
+    "uk": "Ausnahme Nr. 2: haben (мати)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["ich **habe**", "wir **haben**"],
+      ["du **hast**", "ihr **habt**"],
+      ["er/sie/es **hat**", "sie/Sie **haben**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Präteritum:** ich **hatte** · **Perfekt:** ich **habe gehabt**",
+      "en": "**Simple past:** ich **hatte** · **Perfect:** ich **habe gehabt**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs-vowel-change",
+   "title": {
+    "de": "Vokalwechsler: essen",
+    "en": "Vowel changers: essen (to eat)",
+    "sw": "Vokalwechsler: essen (kula)",
+    "uk": "Vokalwechsler: essen (їсти)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["ich **esse**", "wir **essen**"],
+      ["du **isst**", "ihr **esst**"],
+      ["er/sie/es **isst**", "sie/Sie **essen**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** Iss! (nicht „esse“!) · **Präteritum:** ich **aß**",
+      "en": "**Imperative:** Iss! (not “esse”!) · **Simple past:** ich **aß**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt:** ich **habe gegessen** · Wechsel nur bei du, er/sie/es: lesen → du liest, schlafen → du schläfst",
+      "en": "**Perfect:** ich **habe gegessen** · only du, er/sie/es change: lesen → du liest, schlafen → du schläfst"
+     }
+    }
+   ]
+  },
+  {
+   "id": "perfect-sein",
+   "title": {
+    "de": "Mit „sein“ im Perfekt: gehen",
+    "en": "Perfect with “sein”: gehen (to go)",
+    "sw": "Mit „sein“ im Perfekt: gehen (kwenda)",
+    "uk": "Mit „sein“ im Perfekt: gehen (йти)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "ich gehe, du gehst, er geht … · **Präteritum:** ich **ging**",
+      "en": "ich gehe, du gehst, er geht … · **Simple past:** ich **ging**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt:** ich **bin gegangen** — Ortswechsel & Veränderung meist mit **sein**: gefahren, geflogen, aufgewacht, geblieben(!)",
+      "en": "**Perfect:** ich **bin gegangen** — a change of place or state mostly takes **sein**: gefahren, geflogen, aufgewacht, geblieben(!)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "word-order",
+   "title": {
+    "de": "Wortstellung",
+    "en": "Word order",
+    "sw": "Wortstellung (mpangilio wa maneno)",
+    "uk": "Wortstellung (порядок слів)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "**Verb** auf Position 2", "en": "**Verb** in second place" },
+       "Heute **koche** ich Tee."
+      ],
+      [
+       { "de": "**Satzklammer** (Perfekt)", "en": "**Verb bracket** (perfect)" },
+       "Ich **habe** Tee **gekocht**."
+      ],
+      [
+       { "de": "**Nebensatz**: Verb ans Ende", "en": "**Subclause**: verb to the end" },
+       {
+        "de": "…, **weil** ich Durst **habe**.",
+        "en": "…, **weil** (because) ich Durst **habe**.",
+        "sw": "…, **weil** (kwa sababu) ich Durst **habe**.",
+        "uk": "…, **weil** (тому що) ich Durst **habe**."
+       }
+      ],
+      [{ "de": "**Trennbare** Verben", "en": "**Separable** verbs" }, "Ich **stehe** um 7 **auf**."]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      { "de": "Alle Nomen werden **großgeschrieben**.", "en": "Every noun is **capitalized**." },
+      {
+       "de": "Perfekt = **haben/sein + ge…t / ge…en** am Ende; ohne ge- z. B. bei be-, ver-, -ieren: bezahlt, studiert.",
+       "en": "Perfect = **haben/sein + ge…t / ge…en** at the end; no ge- with e.g. be-, ver-, -ieren: bezahlt, studiert."
+      },
+      {
+       "de": "Lern jedes Nomen **mit Artikel + Plural**.",
+       "en": "Learn every noun **with its article + plural**."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

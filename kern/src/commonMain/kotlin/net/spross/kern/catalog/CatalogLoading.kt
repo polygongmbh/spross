@@ -91,6 +91,12 @@ internal fun loadCatalog(source: CatalogSource): Catalog {
     // editing one must not restamp a running box.
     val oppositePairs = source.read("opposites/pairs.json")
         ?.let { OppositePairParser.parse("opposites/pairs.json", it, conceptSlugs) }.orEmpty()
+    // why: read through the RAW source, like a frame — a rules sheet never joins a card,
+    // so editing one must not restamp a running box.
+    val rulesSheets = languages.keys.mapNotNull { lang ->
+        val path = "rules/$lang.json"
+        source.read(path)?.let { lang to RulesSheetParser.parse(path, it, lang, languages.keys) }
+    }.toMap()
     return Catalog(
         groups, languages, areas, tracked.fingerprint(), audio, alphabets, frames,
         frameRealizations = drills.mapValues { (_, it) -> it.frames },
@@ -100,5 +106,6 @@ internal fun loadCatalog(source: CatalogSource): Catalog {
         countryNames = countryNames,
         dateCalendars = dateCalendars,
         oppositePairs = oppositePairs,
+        rulesSheets = rulesSheets,
     )
 }

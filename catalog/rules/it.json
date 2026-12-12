@@ -1,0 +1,300 @@
+{
+ "poster": {
+  "subtitle": {
+   "de": "L'italiano in un colpo d'occhio — Artikel, Plural & Verben",
+   "en": "L'italiano in un colpo d'occhio — articles, plural & verbs"
+  }
+ },
+ "sections": [
+  {
+   "id": "gender",
+   "title": { "de": "Zwei Geschlechter: il & la", "en": "Two genders: il & la" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "{m:il} maskulin · {f:la} feminin — unbestimmt: **un** / **una**",
+      "en": "{m:il} masculine · {f:la} feminine — indefinite: **un** / **una**"
+     }
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**lo** / **uno** vor s + Konsonant, z, gn, ps: lo specchio, uno zio",
+       "en": "**lo** / **uno** before s + consonant, z, gn, ps: lo specchio, uno zio"
+      },
+      {
+       "de": "Vor Vokal → **l'**: l'amico, l'acqua. Das Genus zeigt dann **un** / **un'**: un amico, un'ora",
+       "en": "Before a vowel → **l'**: l'amico, l'acqua. Then **un** / **un'** shows the gender: un amico, un'ora"
+      },
+      {
+       "de": "Plural: il → **i** · lo, l' (m.) → **gli** · la, l' (f.) → **le**",
+       "en": "Plural: il → **i** · lo, l' (m.) → **gli** · la, l' (f.) → **le**"
+      },
+      {
+       "de": "**-o** → fast immer m. (aber: la mano) · **-a, -zione, -tà** → meist f. (aber: il problema)",
+       "en": "**-o** → almost always m. (but: la mano) · **-a, -zione, -tà** → mostly f. (but: il problema)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "topics": ["plural", "plural-invariable", "plural-only"],
+   "title": { "de": "Plural: der letzte Vokal wechselt", "en": "Plural: the last vowel changes" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "**-o** → -i", "en": "**-o** → -i" }, "il piatto → i piatt**i**"],
+      [
+       { "de": "**-a** → -e (m. -i)", "en": "**-a** → -e (m. -i)" },
+       "le tazz**e** · i problem**i**"
+      ],
+      [{ "de": "**-e** → -i", "en": "**-e** → -i" }, "il fiore → i fior**i**"],
+      [
+       {
+        "de": "**-ca, -ga** → + h · **-co, -go** oft",
+        "en": "**-ca, -ga** → + h · **-co, -go** often"
+       },
+       "le ban**che** · i la**ghi** · gli ami**ci**"
+      ],
+      [
+       {
+        "de": "**gleich:** Endbetonung, Fremd- & Kurzwörter",
+        "en": "**unchanged:** stressed end, foreign, shortened"
+       },
+       "la città · il film · la moto"
+      ],
+      [
+       { "de": "einige **-o** → **-a**, dann feminin", "en": "some **-o** → **-a**, then feminine" },
+       "l'uovo → le uov**a**"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nur Plural: i pantaloni, i soldi, le ferie, le posate.",
+      "en": "Plural only: i pantaloni, i soldi, le ferie, le posate."
+     }
+    }
+   ]
+  },
+  {
+   "id": "contraction",
+   "title": {
+    "de": "di, a, da, in, su + Artikel verschmelzen",
+    "en": "di, a, da, in, su merge with the article"
+   },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": ["+", "il", "lo", "l'", "la", "i", "gli", "le"],
+     "rows": [
+      ["**di**", "del", "dello", "dell'", "della", "dei", "degli", "delle"],
+      ["**a**", "al", "allo", "all'", "alla", "ai", "agli", "alle"],
+      ["**da**", "dal", "dallo", "dall'", "dalla", "dai", "dagli", "dalle"],
+      ["**in**", "nel", "nello", "nell'", "nella", "nei", "negli", "nelle"],
+      ["**su**", "sul", "sullo", "sull'", "sulla", "sui", "sugli", "sulle"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**del, della** … = „etwas“: Vorrei **dell'**acqua.",
+      "en": "**del, della** … = “some”: Vorrei **dell'**acqua."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": { "de": "Aussprache", "en": "Pronunciation" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       {
+        "de": "**c, g** vor e/i = tsch, dsch",
+        "en": "**c, g** before e/i = ch, j as in church, jam"
+       },
+       "**c**ena · **g**iovane"
+      ],
+      [
+       { "de": "**ch, gh** = k, g · **h** stumm", "en": "**ch, gh** = k, hard g · **h** silent" },
+       "**ch**iave · lun**gh**i · **h**o"
+      ],
+      [
+       {
+        "de": "**ci, gi** + Vokal: das i meist stumm",
+        "en": "**ci, gi** + vowel: the i mostly silent"
+       },
+       "do**cci**a · **gi**acca"
+      ],
+      [
+       {
+        "de": "**gn** = nj · **gli** = etwa lj",
+        "en": "**gn** = ny as in canyon · **gli** = about lli as in million"
+       },
+       "ba**gn**o · fami**gli**a"
+      ],
+      [
+       {
+        "de": "**sc** vor e/i = sch · **sch** = sk",
+        "en": "**sc** before e/i = sh · **sch** = sk"
+       },
+       "pe**sc**e · **sch**iena"
+      ],
+      [
+       { "de": "**z** = ts, manchmal ds", "en": "**z** = ts, sometimes dz" },
+       "sta**z**ione · **z**ero"
+      ],
+      [
+       { "de": "**Doppelkonsonant** länger halten", "en": "**double consonants** held longer" },
+       "nonno ≠ nono · sete ≠ sette"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Betont meist die **vorletzte** Silbe: cu**ci**na · Akzent = letzte: citt**à**",
+      "en": "Stress mostly **second-to-last**: cu**ci**na · an accent marks the last: citt**à**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs-are",
+   "title": { "de": "Verben auf -are: parlare (sprechen)", "en": "Verbs in -are: parlare (to speak)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["io parl**o**", "noi parl**iamo**"],
+      ["tu parl**i**", "voi parl**ate**"],
+      ["lui / lei parl**a**", "loro parl**ano**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**-ere / -ire** wie parlare, nur: lui prend**e**, voi prend**ete** / dorm**ite**, loro prend**ono**",
+      "en": "**-ere / -ire** as parlare, except: lui prend**e**, voi prend**ete** / dorm**ite**, loro prend**ono**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt:** ho parl**ato**, ho vend**uto**, ho dorm**ito** · viele auf -ire: cap**isc**o (ich verstehe)",
+      "en": "**Past:** ho parl**ato**, ho vend**uto**, ho dorm**ito** · many in -ire: cap**isc**o (I understand)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "essere",
+   "title": { "de": "essere (sein)", "en": "essere (to be)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["io **sono**", "noi **siamo**"],
+      ["tu **sei**", "voi **siete**"],
+      ["lui / lei **è**", "loro **sono**"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "avere",
+   "title": { "de": "avere (haben)", "en": "avere (to have)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["io **ho**", "noi **abbiamo**"],
+      ["tu **hai**", "voi **avete**"],
+      ["lui / lei **ha**", "loro **hanno**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Hunger, Durst, Alter **hat** man: ho fame, ho sete, ho vent'anni",
+      "en": "Hunger, thirst and age you **have**: ho fame, ho sete, ho vent'anni"
+     }
+    }
+   ]
+  },
+  {
+   "id": "andare-fare",
+   "title": { "de": "andare (gehen) & fare (machen)", "en": "andare (to go) & fare (to do, make)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["io **vado** · **faccio**", "noi **andiamo** · **facciamo**"],
+      ["tu **vai** · **fai**", "voi **andate** · **fate**"],
+      ["lui / lei **va** · **fa**", "loro **vanno** · **fanno**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt mit essere:** sono andat**o** / andat**a** — ebenso venire, partire, arrivare, restare, uscire",
+      "en": "**Past with essere:** sono andat**o** / andat**a** — likewise venire, partire, arrivare, restare, uscire"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**fare** für vieles: fa freddo = es ist kalt",
+      "en": "**fare** for many things: fa freddo = it's cold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**non** vor das Verb: **Non** parlo inglese. · **Non** ho fame.",
+       "en": "**non** before the verb: **Non** parlo inglese. · **Non** ho fame."
+      },
+      {
+       "de": "io, tu … meist weglassen: **Parlo** italiano. = Ich spreche Italienisch.",
+       "en": "Mostly leave out io, tu …: **Parlo** italiano. = I speak Italian."
+      },
+      {
+       "de": "Frage = Satz mit steigender Stimme: Hai fame? (Hast du Hunger?)",
+       "en": "A question is the sentence with a rising voice: Hai fame? (Are you hungry?)"
+      },
+      {
+       "de": "**Lei** = Sie, Verb wie bei „lei“: **Parla** inglese? · **voi** = ihr",
+       "en": "**Lei** is the polite “you”, with the verb as for lei: **Parla** inglese? · **voi** = you all"
+      },
+      { "de": "Lern jedes Nomen **mit Artikel**.", "en": "Learn every noun **with its article**." }
+     ]
+    }
+   ]
+  }
+ ]
+}

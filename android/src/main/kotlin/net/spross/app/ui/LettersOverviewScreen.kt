@@ -1,15 +1,21 @@
 package net.spross.app.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -18,6 +24,8 @@ import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.name
 import net.spross.app.startLetterDrill
+import net.spross.kern.catalog.Catalog
+import net.spross.kern.catalog.rulesSheet
 import net.spross.kern.trainer.DrillUnlockMark
 import net.spross.kern.trainer.LetterDrillAvailability
 import net.spross.kern.trainer.LetterDrillRunState
@@ -68,8 +76,25 @@ fun LettersOverviewScreen(model: AppModel) {
         OverviewStartButton(chrome, available) { model.startLetterDrill() }
         if (!available) OverviewNote(chrome.lettersUnavailable)
 
+        RulesRow(model, language)
         AlphabetSection(model, language, chrome)
     }
+}
+
+/** The same language's rules sheet, raised from a row above its alphabet where one is written. */
+@Composable
+private fun RulesRow(model: AppModel, language: String) {
+    val reader = model.box?.joinStamp?.source ?: Catalog.FALLBACK_SOURCE
+    val sections = model.catalog?.rulesSheet(language, reader) ?: return
+    val title = model.chrome.rulesTitle.format(model.languageName(language))
+    var open by remember { mutableStateOf(false) }
+    Panel(Modifier.clickable(role = Role.Button) { open = true }) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Icon(SprossIcons.ChevronRight, contentDescription = null, tint = Theme.colors.textSecondary)
+        }
+    }
+    if (open) RulesSheet(title, sections, anchor = null) { open = false }
 }
 
 /**

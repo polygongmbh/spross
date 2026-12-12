@@ -1,0 +1,321 @@
+{
+ "poster": {
+  "subtitle": {
+   "de": "El español de un vistazo — Artikel, Plural & Verben",
+   "en": "El español de un vistazo — articles, plural & verbs"
+  }
+ },
+ "sections": [
+  {
+   "id": "gender",
+   "title": { "de": "Zwei Geschlechter: el & la", "en": "Two genders: el & la" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "{m:el} maskulin · {f:la} feminin — unbestimmt: **un** / **una**",
+      "en": "{m:el} masculine · {f:la} feminine — indefinite: **un** / **una**"
+     }
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Plural: **los** / **las** — **unos** / **unas** = „ein paar“",
+       "en": "Plural: **los** / **las** — **unos** / **unas** = “some”"
+      },
+      {
+       "de": "**-o** → meist **el**: el plato · **-a** → meist **la**: la taza (aber: el día, la mano)",
+       "en": "**-o** → mostly **el**: el plato · **-a** → mostly **la**: la taza (but: el día, la mano)"
+      },
+      {
+       "de": "**-ción, -dad** → **la** · **-or** → meist **el**: el tenedor (aber: la flor)",
+       "en": "**-ción, -dad** → **la** · **-or** → mostly **el**: el tenedor (but: la flor)"
+      },
+      {
+       "de": "**Feminin, aber „el“:** vor betontem **a-/ha-**: el agua, el aula, el hambre — sonst feminin: el agua **fría** (das kalte Wasser), **mucha** agua, **las** aguas",
+       "en": "**Feminine, but “el”:** before stressed **a-/ha-**: el agua, el aula, el hambre — otherwise feminine: el agua **fría** (the cold water), **mucha** agua, **las** aguas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "topics": ["plural", "plural-invariable", "plural-only"],
+   "title": { "de": "Plural: + s oder + es", "en": "Plural: + s or + es" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "Vokal: **+ s**", "en": "Vowel: **+ s**" },
+       "la taza → las taza**s** · el sofá → los sofá**s**"
+      ],
+      [
+       { "de": "Konsonant: **+ es**", "en": "Consonant: **+ es**" },
+       "el tren → los tren**es** · la flor → las flor**es**"
+      ],
+      ["**-z** → **-ces**", "la luz → las lu**ces** · el lápiz → los lápi**ces**"],
+      [
+       { "de": "Akzent fällt weg", "en": "Accent drops" },
+       "el colchón → los colch**ones** · el autobús → los autob**uses**"
+      ],
+      [{ "de": "Akzent kommt dazu", "en": "Accent appears" }, "el examen → los **exá**menes"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Gleich**: los paraguas, los lavavajillas · **nur Plural**: las vacaciones, los auriculares, los deberes",
+      "en": "**Unchanged**: los paraguas, los lavavajillas · **plural only**: las vacaciones, los auriculares, los deberes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "contraction",
+   "title": { "de": "a / de + el verschmelzen", "en": "a / de merge with el" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["a + el = **al**", "Vamos **al** aula. · Pregunta **al** profesor."],
+      ["de + el = **del**", "la puerta **del** pasillo"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nur diese zwei — a la, de los … bleiben getrennt. · **a** auch vor Personen: Llamo **a** mi madre. (Ich rufe meine Mutter an.)",
+      "en": "Only these two — a la, de los … stay apart. · **a** also before people: Llamo **a** mi madre. (I'm calling my mother.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": { "de": "Aussprache", "en": "Pronunciation" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "poster": { "first": "47%" },
+     "rows": [
+      [{ "de": "**h** ist stumm", "en": "**h** is silent" }, "**h**orno, **h**oy"],
+      [
+       {
+        "de": "**j**, **g** vor e/i = ch wie „Bach“",
+        "en": "**j**, **g** before e/i = ch as in loch"
+       },
+       "**j**abón · cole**g**io"
+      ],
+      [
+       { "de": "**ñ** = nj · **ch** = tsch", "en": "**ñ** = ny as in canyon · **ch** as in chair" },
+       "ma**ñ**ana · du**ch**a"
+      ],
+      [
+       {
+        "de": "**ll**, **y** vor Vokal = j wie „ja“",
+        "en": "**ll**, **y** before a vowel = y as in yes"
+       },
+       "**ll**ave, si**ll**a · **y**a"
+      ],
+      [
+       {
+        "de": "**z**, **c** vor e/i = engl. „th“",
+        "en": "**z**, **c** before e/i = th as in thin"
+       },
+       {
+        "de": "**z**apato · co**c**ina (Amerika, Kanaren, Teile Andalusiens: s)",
+        "en": "**z**apato · co**c**ina (Americas, Canaries, parts of Andalusia: s)"
+       }
+      ],
+      [
+       { "de": "**qu** = k · **gu** vor e/i = g", "en": "**qu** = k · **gu** before e/i = g" },
+       "**qu**eso, a**qu**í · se**gu**ir"
+      ],
+      [
+       {
+        "de": "**b** = **v** · **s** scharf, auch zwischen Vokalen",
+        "en": "**b** = **v** · **s** as in sun, even between vowels"
+       },
+       { "de": "**v**aso = „baso“ · ca**s**a", "en": "**v**aso = “baso” · ca**s**a" }
+      ],
+      [
+       {
+        "de": "**r** getippt · gerollt: **rr**, **r-**, nach n, l, s",
+        "en": "**r** tapped · rolled: **rr**, **r-**, after n, l, s"
+       },
+       {
+        "de": "pe**r**o (aber) · pe**rr**o (Hund) · **r**ojo · son**r**isa",
+        "en": "pe**r**o (but) · pe**rr**o (dog) · **r**ojo · son**r**isa"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Betonung:** auf Vokal, -n, -s die **vorletzte** Silbe (co**ci**na), sonst die **letzte** (tene**dor**) — der Akzent zeigt die Ausnahmen: so**fá**, **lám**para, col**chón**. Er unterscheidet auch Wörter: **tú** du / **tu** dein · **él** er / **el** der · **qué** was / **que** dass",
+      "en": "**Stress:** after a final vowel, -n, -s on the **next-to-last** syllable (co**ci**na), else the **last** (tene**dor**) — the accent marks the exceptions: so**fá**, **lám**para, col**chón**. It also tells words apart: **tú** you / **tu** your · **él** he / **el** the · **qué** what / **que** that"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs-regular",
+   "title": { "de": "Regelmäßige Verben: -ar · -er · -ir", "en": "Regular verbs: -ar · -er · -ir" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "header": [{ "de": "Person", "en": "Person" }, "hablar", "comer", "vivir"],
+     "rows": [
+      ["yo", "habl**o**", "com**o**", "viv**o**"],
+      ["tú", "habl**as**", "com**es**", "viv**es**"],
+      ["él / ella", "habl**a**", "com**e**", "viv**e**"],
+      ["nosotros", "habl**amos**", "com**emos**", "viv**imos**"],
+      ["vosotros", "habl**áis**", "com**éis**", "viv**ís**"],
+      ["ellos / ellas", "habl**an**", "com**en**", "viv**en**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "sprechen, essen, leben/wohnen · ohne yo: **Hablo** = ich spreche",
+      "en": "to speak, to eat, to live · no yo needed: **Hablo** = I speak"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt:** he, has, ha … + **-ado / -ido**: El autobús ya **ha salido**.",
+      "en": "**Perfect:** he, has, ha … + **-ado / -ido**: El autobús ya **ha salido**."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** du = er-Form: ¡Mira! (Schau!) · ¡Come! (Iss!) · ihr: -r → -d: ¡Buscad! (Sucht!) · verneint anders: ¡No mires!",
+      "en": "**Imperative:** tú = the él form: ¡Mira! (Look!) · ¡Come! (Eat!) · vosotros: -r → -d: ¡Buscad! (Search!) · negated differs: ¡No mires!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ser-estar",
+   "title": { "de": "ser & estar — zweimal „sein“", "en": "ser & estar — two kinds of “to be”" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["yo **soy** · **estoy**", "nosotros **somos** · **estamos**"],
+      ["tú **eres** · **estás**", "vosotros **sois** · **estáis**"],
+      ["él / ella **es** · **está**", "ellos / ellas **son** · **están**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**ser** = was es **ist**: El sofá **es** muy cómodo.",
+      "en": "**ser** = what it **is**: El sofá **es** muy cómodo."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**estar** = **wo**, **wie gerade**: La olla **está** en el fuego. · **Estoy** cansado.",
+      "en": "**estar** = **where**, **how right now**: La olla **está** en el fuego. · **Estoy** cansado."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**estar + -ando / -iendo** = gerade dabei: **Está lloviendo.**",
+      "en": "**estar + -ando / -iendo** = going on now: **Está lloviendo.**"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tener-ir",
+   "title": { "de": "tener (haben) & ir (gehen)", "en": "tener (to have) & ir (to go)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["yo **tengo** · **voy**", "nosotros **tenemos** · **vamos**"],
+      ["tú **tienes** · **vas**", "vosotros **tenéis** · **vais**"],
+      ["él / ella **tiene** · **va**", "ellos / ellas **tienen** · **van**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Hunger und Durst **hat** man: tengo hambre, tengo sed",
+      "en": "Hunger and thirst you **have**: tengo hambre, tengo sed"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Zukunft: ir a** + Infinitiv: **Voy a** cocinar. = Ich werde kochen.",
+      "en": "**Future: ir a** + infinitive: **Voy a** cocinar. = I'm going to cook."
+     }
+    }
+   ]
+  },
+  {
+   "id": "reflexive",
+   "title": {
+    "de": "Reflexive Verben: ducharse (sich duschen)",
+    "en": "Reflexive verbs: ducharse (to shower)"
+   },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — am bejahten Imperativ **hängt es dran**: Láva**te** las manos. (+ Akzent; Körperteil mit **Artikel**, nicht „mein“)",
+      "en": "**me** ducho · **te** duchas · **se** ducha · **nos** duchamos · **os** ducháis · **se** duchan — the affirmative imperative **takes it on the end**: Láva**te** las manos. (+ accent; a body part takes **the article**, not “my”)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**no** vor dem Verb: **No** funciona. · **hay** = es gibt: **No hay** jabón.",
+       "en": "**no** before the verb: **No** funciona. · **hay** = there is: **No hay** jabón."
+      },
+      {
+       "de": "**¿…?** und **¡…!** auch vorne: ¿Cocinas arroz hoy?",
+       "en": "**¿…?** and **¡…!** open the sentence too: ¿Cocinas arroz hoy?"
+      },
+      {
+       "de": "**Me gusta** el café. = Ich mag Kaffee · **Me gustan** las flores.",
+       "en": "**Me gusta** el café. = I like coffee · **Me gustan** las flores."
+      },
+      {
+       "de": "**usted** = Sie, Verb wie bei él · **ustedes** = Sie (Pl.), Verb wie bei ellos · in Amerika auch für „ihr“, statt vosotros",
+       "en": "**usted** = formal you, verb as for él · **ustedes** = you all, verb as for ellos · in the Americas every “you all”, in place of vosotros"
+      },
+      { "de": "Lern jedes Nomen **mit Artikel**.", "en": "Learn every noun **with its article**." }
+     ]
+    }
+   ]
+  }
+ ]
+}

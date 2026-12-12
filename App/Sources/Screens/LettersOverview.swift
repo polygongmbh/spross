@@ -44,6 +44,7 @@ struct LettersOverview: View {
                           start: start,
                           scrollAnchor: DrillUITest.anchor(["alphabet": .bottom])) {
             practiceSection
+            rulesRow
             alphabetSection
         }
         .onAppear { refreshAvailability() }
@@ -88,6 +89,33 @@ struct LettersOverview: View {
         UnlockMark.announce(priced.filter { marked.contains(DrillUnlockMark.shared.row(format: $0)) }
                                 .map { ChromeStrings.string(Self.titleName($0), locale: locale) },
                             locale: locale)
+    }
+
+    // MARK: - The rules sheet
+
+    /// The same language's rules sheet, pushed from a row above its alphabet where one is written.
+    @ViewBuilder
+    private var rulesRow: some View {
+        if let sections = model.catalog?.rulesSheet(learned: language, reader: model.sourceLanguage) {
+            NavigationLink {
+                RulesSheetView(sections: sections)
+                    .navigationTitle(Text("rules.title \(languageName)"))
+                    .navigationBarTitleDisplayMode(.inline)
+            } label: {
+                HStack {
+                    Text("rules.title \(languageName)")
+                        .font(Theme.typography.headline)
+                        .foregroundStyle(Theme.colors.textPrimary)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(Theme.typography.caption)
+                        .foregroundStyle(Theme.colors.textSecondary)
+                        .accessibilityHidden(true)
+                }
+                .panelSurface()
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     // MARK: - Chrome

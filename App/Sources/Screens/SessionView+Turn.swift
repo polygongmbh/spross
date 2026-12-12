@@ -69,6 +69,7 @@ extension SessionView {
     /// A card goes on screen: a fresh turn, and the machine that grades it.
     /// The recall clock starts with it.
     private func beginTurn() {
+        rulesAsideHere = false
         guard let card = model.currentCard,
               let normalizer = model.answerNormalizer,
               // A card asked by ear is typed in the SOURCE language, so kern grades

@@ -1,0 +1,309 @@
+{
+ "poster": {
+  "subtitle": {
+   "de": "Le français en un coup d'œil — Artikel, Plural & Verben",
+   "en": "Le français en un coup d'œil — articles, plural & verbs"
+  }
+ },
+ "sections": [
+  {
+   "id": "gender",
+   "title": { "de": "Zwei Geschlechter: le & la", "en": "Two genders: le & la" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "text",
+     "text": {
+      "de": "{m:le} maskulin · {f:la} feminin — unbestimmt: **un** / **une**",
+      "en": "{m:le} masculine · {f:la} feminine — indefinite: **un** / **une**"
+     }
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "Vor Vokal und meist vor h → **l'**: l'assiette, l'hôpital (aber le haricot). Das Genus zeigt dann **un** / **une**.",
+       "en": "Before a vowel and mostly before h → **l'**: l'assiette, l'hôpital (but le haricot). Then **un** / **une** shows the gender."
+      },
+      {
+       "de": "Plural **immer les**, unbestimmt **des**",
+       "en": "Plural **always les**, indefinite **des**"
+      },
+      {
+       "de": "**-tion, -sion, -té, -ette, -ure** → fast immer **la** (aber: l'été, le côté)",
+       "en": "**-tion, -sion, -té, -ette, -ure** → almost always **la** (but: l'été, le côté)"
+      },
+      {
+       "de": "**-age, -ment, -eau, -isme** → fast immer **le** (aber: la plage, l'image, l'eau (f.))",
+       "en": "**-age, -ment, -eau, -isme** → almost always **le** (but: la plage, l'image, l'eau (f.))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "topics": ["plural", "plural-invariable", "plural-only"],
+   "title": { "de": "Plural: meist + s — und stumm", "en": "Plural: mostly + s — and silent" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [{ "de": "Regel: **+ s**", "en": "Rule: **+ s**" }, "la tasse → les tasse**s**"],
+      [
+       { "de": "**-eau, -eu** → meist + x", "en": "**-eau, -eu** → mostly + x" },
+       "le couteau → les couteau**x**"
+      ],
+      [
+       { "de": "**-al** → meist -aux", "en": "**-al** → mostly -aux" },
+       "l'animal → les anim**aux**"
+      ],
+      [
+       { "de": "**-s, -x, -z** bleiben", "en": "**-s, -x, -z** stay" },
+       "le tapis · la souris · le bus"
+      ],
+      [
+       { "de": "Mit à / de: nur das erste Nomen", "en": "With à / de: only the first noun" },
+       "la machine à laver → les machine**s** à laver"
+      ],
+      [
+       { "de": "unregelmäßig", "en": "irregular" },
+       "l'œil → les **yeux** · le travail → les trav**aux**"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Das -s hört man nicht: **der Artikel verrät den Plural**.",
+      "en": "You can't hear the -s: **the article gives the plural away**."
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Nur Plural: les toilettes, les écouteurs, les devoirs.",
+      "en": "Plural only: les toilettes, les écouteurs, les devoirs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "contraction",
+   "title": { "de": "à / de + Artikel verschmelzen", "en": "à / de merge with the article" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "à + le = **au**",
+       { "de": "au marché · aber: à la, à l'", "en": "au marché · but: à la, à l'" }
+      ],
+      ["à + les = **aux**", "aux toilettes"],
+      [
+       "de + le = **du**",
+       { "de": "du riz · aber: de la soupe, de l'eau", "en": "du riz · but: de la soupe, de l'eau" }
+      ],
+      ["de + les = **des**", "des pommes"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**du / de la / de l'** = „etwas“: Tu cuisines **du** riz ? = Kochst du Reis?",
+      "en": "**du / de la / de l'** = “some”: Tu cuisines **du** riz ? = Are you cooking rice?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pronunciation",
+   "title": { "de": "Aussprache", "en": "Pronunciation" },
+   "poster": { "col": 1 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       { "de": "Ende meist **stumm**", "en": "Endings mostly **silent**" },
+       "peti**t**, gran**d**, tass**e**, ils parl**ent**"
+      ],
+      [
+       {
+        "de": "**ou** = u · **u** = ü",
+        "en": "**ou** = oo as in food · **u** = ee with rounded lips"
+       },
+       "c**ou**teau · t**u**"
+      ],
+      [
+       { "de": "**au, eau** = o · **oi** = oa", "en": "**au, eau** = oh · **oi** = wa" },
+       "cout**eau** · b**oi**re"
+      ],
+      [
+       {
+        "de": "**ai, è, ê** = ä · **é** = e wie in Tee",
+        "en": "**ai, è, ê** = e as in bed · **é** = ay as in say, but short"
+       },
+       "m**ai**s, m**è**re, **ê**tre · caf**é**"
+      ],
+      [
+       { "de": "**an/en, on, in** nasal, ohne n", "en": "**an/en, on, in** nasal, no n" },
+       "enf**an**t · b**on** · p**ain**"
+      ],
+      [
+       {
+        "de": "**ch** = sch · **j, ge** = j in „Journal“",
+        "en": "**ch** = sh · **j, ge** = s as in measure"
+       },
+       "**ch**aise · **j**e, man**ge**r"
+      ],
+      [
+       {
+        "de": "**h** stumm · **gn** = nj · **qu** = k",
+        "en": "**h** silent · **gn** = ny as in canyon · **qu** = k"
+       },
+       "**h**ôpital · campa**gn**e · **qu**i"
+      ],
+      [
+       { "de": "**c** vor e/i und **ç** = ß", "en": "**c** before e/i and **ç** = s" },
+       "**c**inéma · fran**ç**ais"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Betont wird die **letzte Silbe** · vor Vokal **gebunden**: les amis = „le-sami“",
+      "en": "Stress falls on the **last syllable** · linked before a vowel: les amis = “lay-zah-mee”"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verbs-er",
+   "title": { "de": "Verben auf -er: parler (sprechen)", "en": "Verbs in -er: parler (to speak)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["je parl**e**", "nous parl**ons**"],
+      ["tu parl**es**", "vous parl**ez**"],
+      ["il / elle / on parl**e**", "ils / elles parl**ent**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "parle, parles, parlent **klingen gleich**! · **Perfekt:** j'**ai** parl**é**",
+      "en": "parle, parles, parlent **sound the same**! · **Past:** j'**ai** parl**é**"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Imperativ:** Parle ! · Parlez ! — so gehen fast alle Verben auf -er",
+      "en": "**Imperative:** Parle ! · Parlez ! — almost every verb in -er goes this way"
+     }
+    }
+   ]
+  },
+  {
+   "id": "etre",
+   "title": { "de": "être (sein)", "en": "être (to be)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["je **suis**", "nous **sommes**"],
+      ["tu **es**", "vous **êtes**"],
+      ["il / elle **est**", "ils / elles **sont**"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "avoir",
+   "title": { "de": "avoir (haben)", "en": "avoir (to have)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["j'**ai**", "nous **avons**"],
+      ["tu **as**", "vous **avez**"],
+      ["il / elle **a**", "ils / elles **ont**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "Hunger, Durst, Alter **hat** man: j'ai faim, j'ai soif, j'ai vingt ans",
+      "en": "Hunger, thirst and age you **have**: j'ai faim, j'ai soif, j'ai vingt ans"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aller",
+   "title": { "de": "aller (gehen)", "en": "aller (to go)" },
+   "poster": { "col": 2 },
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      ["je **vais**", "nous **allons**"],
+      ["tu **vas**", "vous **allez**"],
+      ["il / elle **va**", "ils / elles **vont**"]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Zukunft ganz einfach:** je vais manger = ich werde essen",
+      "en": "**The easy future:** je vais manger = I'm going to eat"
+     }
+    },
+    {
+     "kind": "text",
+     "text": {
+      "de": "**Perfekt mit être:** je **suis** allé(e) — ebenso venir, partir, arriver, rester, entrer, sortir",
+      "en": "**Past with être:** je **suis** allé(e) — likewise venir, partir, arriver, rester, entrer, sortir"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-rules",
+   "title": { "de": "Goldene Regeln", "en": "Golden rules" },
+   "poster": { "col": 2, "hint": true },
+   "blocks": [
+    {
+     "kind": "bullets",
+     "items": [
+      {
+       "de": "**ne … pas** umschließt das Verb: Je **ne** mange **pas**. · Je **n'**ai **pas** faim.",
+       "en": "**ne … pas** wraps around the verb: Je **ne** mange **pas**. · Je **n'**ai **pas** faim."
+      },
+      {
+       "de": "un / du / des werden dabei meist zu **de**: Je n'ai pas **de** riz.",
+       "en": "un / du / des usually turn into **de** there: Je n'ai pas **de** riz."
+      },
+      {
+       "de": "Frage = Satz mit steigender Stimme: Tu manges ? — oder **Est-ce que** tu manges ?",
+       "en": "A question is the sentence with a rising voice: Tu manges ? — or **Est-ce que** tu manges ?"
+      },
+      {
+       "de": "**vous** ist „Sie“ und „ihr“ · **on** heißt „man“ und oft „wir“.",
+       "en": "**vous** is the polite “you” and the plural “you” · **on** means “one” and often “we”."
+      },
+      { "de": "Lern jedes Nomen **mit Artikel**.", "en": "Learn every noun **with its article**." }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+import SprossKern
+import SwiftUI
+
+/// The rules sheet of the language being learned (`catalog/rules/<lang>.json`), read from top to bottom
+/// or opened at the one section a card's mark raised. Reading matter: nothing here is asked or graded.
+///
+/// Kern resolves the reader's wording and parses the markup (`rulesSheet`); this only draws the spans.
+struct RulesSheetView: View {
+    let sections: [RulesSection]
+    /// The section to open at; nil opens at the top.
+    var anchor: String?
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.spacing.xl) {
+                    ForEach(sections, id: \.id) { section in
+                        sectionView(section).id(section.id)
+                    }
+                }
+                .padding(Theme.spacing.xl)
+            }
+            .onAppear {
+                if let anchor { scroll.scrollTo(anchor, anchor: .top) }
+            }
+        }
+        .background(Theme.colors.background.ignoresSafeArea())
+    }
+
+    private func sectionView(_ section: RulesSection) -> some View {
+        VStack(alignment: .leading, spacing: Theme.spacing.md) {
+            Text(verbatim: section.title)
+                .font(Theme.typography.title)
+                .foregroundStyle(Theme.colors.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(Array(section.blocks.enumerated()), id: \.offset) { _, block in
+                blockView(block)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func blockView(_ block: RulesBlock) -> some View {
+        switch onEnum(of: block) {
+        case .text(let text):
+            Self.text(text.line)
+                .font(Theme.typography.body)
+                .fixedSize(horizontal: false, vertical: true)
+        case .bullets(let bullets):
+            VStack(alignment: .leading, spacing: Theme.spacing.sm) {
+                ForEach(Array(bullets.items.enumerated()), id: \.offset) { _, item in
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.spacing.sm) {
+                        Text(verbatim: "•").accessibilityHidden(true)
+                        Self.text(item).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .font(Theme.typography.body)
+                }
+            }
+        case .table(let table):
+            Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: Theme.spacing.lg,
+                 verticalSpacing: Theme.spacing.sm) {
+                if !table.header.isEmpty {
+                    GridRow { cells(table.header).foregroundStyle(Theme.colors.textSecondary) }
+                }
+                ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
+                    // why: one row is one VoiceOver stop — a rule and its example belong together.
+                    GridRow { cells(row) }
+                        .accessibilityElement(children: .combine)
+                }
+            }
+            .font(Theme.typography.body)
+            .panelSurface()
+        }
+    }
+
+    private func cells(_ row: [RulesLine]) -> some View {
+        ForEach(Array(row.enumerated()), id: \.offset) { _, cell in
+            Self.text(cell).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// A line's spans as one run of text: bold as bold, an article chip in its gender's hue,
+    /// set bold so it reads as a mark by its label as well as its color.
+    static func text(_ line: RulesLine) -> Text {
+        line.spans.reduce(Text(verbatim: "")) { text, span in
+            let piece = Text(verbatim: span.text)
+            if let gender = span.gender {
+                return .concat(text, piece.bold().foregroundStyle(Theme.genderColor(gender)))
+            }
+            return .concat(text, (span.bold ? piece.bold() : piece).foregroundStyle(Theme.colors.textPrimary))
+        }
+    }
+}
+
+/// The section a link opens the sheet at, as a sheet's item.
+struct RulesAnchor: Identifiable {
+    let id: String
+}
+
+/// The sheet raised over a screen that is not a page of its own — the session's card —
+/// with its own close, under the sheet's name.
+struct RulesSheetCover: View {
+    let title: Text
+    let sections: [RulesSection]
+    let anchor: String?
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            RulesSheetView(sections: sections, anchor: anchor)
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                .presentationActions(close: BarAction("common.close", .close) { dismiss() }, closeAsIcon: true)
+        }
+        .tint(Theme.colors.accent)
+    }
+}
