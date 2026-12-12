@@ -28,8 +28,8 @@ struct DrillChoiceGrid: View {
     /// What a screen reader hears in place of the bare text, where the bare
     /// text is not a word. nil ⇒ the text reads as itself.
     var label: ((String) -> Text)?
-    /// The prompt still stands alone for its recall pause: the tiles keep their place, blank,
-    /// and a tap on one asks for the options early (`AnswerControls.Slot.Choices.held`).
+    /// The prompt still stands alone for its recall pause: the tiles keep their place face down,
+    /// turn over when it ends, and a tap on one asks for the options early (`AnswerControls.Slot.Choices.held`).
     var held = false
     var showOptions: () -> Void = {}
     /// Options that are words and phrases wrap over lines rather than shrink.
@@ -54,21 +54,22 @@ struct DrillChoiceGrid: View {
         return Button {
             if held { showOptions() } else { pick(option) }
         } label: {
-            Text(verbatim: option)
-                .font(font(prompt))
-                .foregroundStyle(Theme.colors.textPrimary)
-                .multilineTextAlignment(.center)
-                .lineLimit(wraps ? nil : 1)
-                .minimumScaleFactor(wraps ? 1 : 0.4)
-                // why: the tile keeps its place through the pause, so nothing reflows when the options come up.
-                .opacity(held ? 0 : 1)
-                .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
-                .padding(Theme.spacing.md)
-                .background(
-                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                        .fill(fill(state))
-                )
-                .overlay(alignment: .topTrailing) { mark(state) }
+            // why: the face keeps its size through the pause, so nothing reflows when the options come up.
+            FlipCard(faceUp: !held) {
+                Text(verbatim: option)
+                    .font(font(prompt))
+                    .foregroundStyle(Theme.colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(wraps ? nil : 1)
+                    .minimumScaleFactor(wraps ? 1 : 0.4)
+                    .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
+                    .padding(Theme.spacing.md)
+                    .background(
+                        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                            .fill(fill(state))
+                    )
+                    .overlay(alignment: .topTrailing) { mark(state) }
+            }
         }
         .buttonStyle(ChipButtonStyle())
         .disabled(state != .open)

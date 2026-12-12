@@ -61,8 +61,9 @@ fun DrillChoiceGrid(
     /** What a screen reader hears in place of the bare text, where it is not a word. */
     describe: (String) -> String? = { null },
     /**
-     * The prompt still stands alone for its recall pause: the tiles keep their place, blank,
-     * and a tap on one asks for the options early (`AnswerControls.Slot.Choices.held`).
+     * The prompt still stands alone for its recall pause: the tiles keep their place face down,
+     * turn over when it ends ([CardTurn]), and a tap on one asks for the options early
+     * (`AnswerControls.Slot.Choices.held`).
      */
     held: Boolean = false,
     onShowOptions: () -> Unit = {},
@@ -112,12 +113,15 @@ private fun Tile(
     val fill by animateColorAsState(target, turnTween(), label = "tileFill")
     // why: the mark fades in rather than snapping alongside the fill.
     val markAlpha by animateFloatAsState(if (mark != null) 1f else 0f, turnTween(), label = "tileMark")
+    val angle = CardTurn.angle(faceUp = !held, label = "tileFlip")
+    val faceShows = CardTurn.faceShows(angle)
+    val container = if (faceShows) fill else CardTurn.back
     OutlinedButton(
         onClick = onClick,
         enabled = state == ChoiceTile.Open,
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(0.dp),
-        modifier = modifier.heightIn(min = Theme.reserve.tile).semantics {
+        modifier = modifier.cardTurn(angle).heightIn(min = Theme.reserve.tile).semantics {
             // why: TalkBack never meets the pause (the options come up at once), so a held tile says nothing.
             if (held) hideFromAccessibility()
             described?.let { contentDescription = it }
@@ -128,14 +132,14 @@ private fun Tile(
             }
         },
         colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = fill,
-            disabledContainerColor = fill,
+            containerColor = container,
+            disabledContainerColor = container,
             disabledContentColor = MaterialTheme.colorScheme.onSurface,
         ),
     ) {
         Box(Modifier.fillMaxSize().padding(Theme.spacing.sm), contentAlignment = Alignment.Center) {
-            // why: the tile keeps its place through the pause, so nothing reflows when the options come up.
-            Text(option, style = optionStyle, textAlign = TextAlign.Center, modifier = Modifier.alpha(if (held) 0f else 1f))
+            // why: the face keeps its size through the pause, so nothing reflows when the options come up.
+            Text(option, style = optionStyle, textAlign = TextAlign.Center, modifier = Modifier.alpha(if (faceShows) 1f else 0f))
             // why: pinned to the tile's corner rather than appended after the word, and
             // faded in rather than snapping in alongside the fill.
             mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).size(20.dp).alpha(markAlpha)) }

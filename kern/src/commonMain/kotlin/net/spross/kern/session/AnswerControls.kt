@@ -41,7 +41,7 @@ data class AnswerControls(
 
         /**
          * Tiles the answer is picked off, in kern's own order; [answer] is the one the verdict marks right.
-         * [held]: the prompt still stands alone for its recall pause — the tiles keep their place, blank,
+         * [held]: the prompt still stands alone for its recall pause — the tiles keep their place, face down,
          * and a tap on one asks for the options early.
          */
         data class Choices(val options: List<String>, val answer: String, val held: Boolean = false) : Slot

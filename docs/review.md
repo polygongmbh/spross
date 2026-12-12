@@ -24,7 +24,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   and the breadth goal is better served by more words per minute.
 - **Every turn that is not typed is multiple choice, as on the watch** (`TurnAnswer.Chosen`) —
   recognition always, the first exposure included, and a settled word's untyped produce or hear turn.
-  The prompt stands alone for a recall pause, so the answer is recalled before it can be spotted (a tap on the blank tiles brings them early, a screen reader gets them at once);
+  The prompt stands alone for a recall pause, so the answer is recalled before it can be spotted (the tiles lie face down until it ends; a tap on one brings them early, a screen reader gets them at once);
   then the answer and three words the learner has met, ranked so that only meaning tells them apart (`MultipleChoice`), in the language the answer is in.
   A pick is graded by correctness and latency (`ChoiceGrading`, Easy reachable), never by the learner's own word, which overrates what they know;
   a pick is the only way on, with no "don't know" (owner ruling 2026-12): a guess adds some fun where more buttons would daunt,

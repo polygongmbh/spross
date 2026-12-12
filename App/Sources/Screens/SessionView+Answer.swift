@@ -22,7 +22,7 @@ extension SessionView {
         }
     }
 
-    /// The choice turn's tiles, held blank for the recall pause; what each pick earns is kern's.
+    /// The choice turn's tiles, face down for the recall pause; what each pick earns is kern's.
     private func choiceTiles(_ options: [String], answer: String) -> some View {
         DrillChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen,
                         font: { _ in Theme.typography.headline },
