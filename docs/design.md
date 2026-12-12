@@ -104,7 +104,7 @@ a second component takes a parameter tried and found not to fit.
   Nothing moves; a screen reader hears each area's name and figures, and blossom differs from leaf in shape before color.
 - **Settings** groups its rows by what they act on (owner, 2026-12):
   first the language in force — the pair, the level, read-aloud and the reset of that language's box;
-  then what holds across languages — reminders, the learner's name, sync; then backup.
+  then what holds across languages — reminders, the learner's name, sync with the backup beneath it.
   Onboarding is a first run only, with no way to restart it from here.
 - **Box**: browse by area, queue words, unqueue, revive suspended.
   The area is the unit for queuing and unqueuing

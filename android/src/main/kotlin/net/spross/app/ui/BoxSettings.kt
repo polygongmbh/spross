@@ -49,7 +49,8 @@ import net.spross.kern.store.BoxBackup
 
 /**
  * What the settings hold: which pair is being learned, whether words are read aloud,
- * sync, the backup, and the one destructive door — plus the way to who spoke the recordings.
+ * the one destructive door, reminders, name and sync with the backup beneath it —
+ * plus the way to who spoke the recordings.
  *
  * Neither picker hides the other's pick: choosing the language the OTHER side holds SWAPS
  * them wherever that swapped pair is one the catalog can teach ([LanguageChoices]), so a
@@ -162,8 +163,8 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
             ReminderSetting(model)
             LearnerNameSetting(model)
             SyncSetting(model)
+            BackupSetting(model, catalog, box.joinStamp.target)
         }
-        Panel { BackupSetting(model, catalog, box.joinStamp.target) }
         AboutFooter(model)
     }
 
