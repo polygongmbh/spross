@@ -44,7 +44,7 @@ A session ends with at most one simulator or emulator running, the one the owner
   commit your own changes as soon as they are green.
 - **Every commit green**: run the narrowest gate that covers the diff.
   A Kotlin/Swift change → a build; a behavior change → a test;
-  UI added or rearranged → a screenshot or `/verify`; a removal the compilers cover is green once they are.
+  a new screen or a layout whose fit is in question → one screenshot or `/verify`, while a reordering of existing controls needs neither screenshot nor test, since a wrong order breaks nothing; a removal the compilers cover is green once they are.
   Red in a file you didn't touch → someone else's break: leave it as it stands, commit `--only` your paths, move on.
   Red in a file nobody touched → stale Kotlin cache; `rm -rf kern/build/kotlin`, rebuild.
   Dirty tree, unsure whether the red is yours, and a change that could realistically break → worktree.

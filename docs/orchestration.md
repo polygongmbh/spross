@@ -35,7 +35,7 @@ How a multi-agent wave is launched and conducted; single-agent sessions do not n
   and an agent never creates a simulator.
   An assessment launches the app once and walks it with `idb ui` (`describe-all`, `tap`, `swipe`, `text`);
   a relaunch is only for a clean state, never to reach the next screen.
-  A builder verifies on screen once, after its last step, on one booted simulator;
+  A builder that needs an on-screen check takes it once, after its last step, on one booted simulator;
   that pass saves its captures for the store when a release is near.
 - `dup-scan` (dotfiles) ranks duplicated Swift/Kotlin code (never a gate; `--why` lists repeated `// why:` comments) — the report to hand a cleanup wave.
 - `scripts/catalog-format.py --fix` rewrites the WHOLE repo — only the conductor runs it,
@@ -47,5 +47,7 @@ How a multi-agent wave is launched and conducted; single-agent sessions do not n
 - Quiet output: `gradle --console=plain -q`, `xcodebuild -quiet`, pipe long logs to a file.
 - Full gates run once in the conductor, not per builder.
   In-flight checks target only the tests covering the change (`--tests 'Pattern'`).
+- An on-screen check is proportionate (`CLAUDE.md` § Commit & release rules): one screenshot of a new screen or a doubtful fit,
+  never a walk through every entry point; the owner's own device look catches the rest.
 - `catalog/audio/**` is excluded from `:kern:jvmTest`'s input set (`kern/build.gradle.kts`):
   an audio edit reports UP-TO-DATE and needs `--rerun-tasks`.
