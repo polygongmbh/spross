@@ -44,24 +44,26 @@ data class PlacementCheckState(
     internal val seed: Long,
     /** The highest shelf passed, -1 before any. */
     internal val highestPassed: Int,
-    /** The lowest shelf failed, or the shelf past the check's ceiling ([PlacementLadder.ceiling]). */
+    /** The lowest shelf failed, or the last shelf, which no placement covers. */
     internal val lowestFailed: Int,
+    /** How far the next shelf lies above a pass while no shelf has failed. */
+    internal val stride: Int,
 ) {
     val finished: Boolean get() = probe == null
 }
 
 /**
- * A short check that refines the learner's own level by bisecting the ladder below the next level:
+ * A short check that refines the learner's own level by searching the ladder from it:
  * the meaning on screen, the target typed back, graded as a produce turn grades it ([CatalogAnswerGrader]) —
  * typos, `accepts` and merged prompts alike — and "don't know" an honest miss.
  * No self-grade: learners misjudge what they know, so the chosen level is the baseline and the answers move it.
  *
- * The range runs from nothing known up to the next level's floor ([PlacementLadder.ceiling]),
- * or for the highest level to the shelf before the last, which a placement never covers:
- * an estimate may be too high by any amount, but a few lucky words far above it would place whole sections still to learn.
- * The first shelf asked is the baseline's last placed shelf, the learner's own estimate;
- * every later one is the middle of what is still open, so each decision halves the range,
- * as a vocabulary size test or an adaptive test narrows a bound.
+ * The range runs from nothing known to the shelf before the last, which a placement never covers.
+ * The first shelf asked is the baseline's last placed shelf, the learner's own estimate.
+ * While shelves pass and none has failed, the next lies [FIRST_STRIDE] above and the stride doubles,
+ * careful near the estimate yet able to reach the top;
+ * once a shelf fails, each next shelf is the middle of what is still open, halving the range —
+ * an exponential search, as an adaptive test narrows a bound.
  * Two words a shelf, drawn at random: two known pass it, two missed fail it, one of each asks a third.
  * A shelf of fewer words is decided by the words it has.
  * The check stops once the range closes, or before a shelf whose words would pass [MAX_WORDS];
@@ -78,7 +80,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
     fun open(floor: String?, seed: Long): PlacementCheckState =
         entering(
             maxOf(ladder.shelfIndex(floor), 0), floor, step = 0, wordsAsked = 0, verdict = null, seed = seed,
-            highestPassed = -1, lowestFailed = ladder.ceiling(floor) + 1,
+            highestPassed = -1, lowestFailed = ladder.shelves.size - 1, stride = FIRST_STRIDE,
         )
 
     /** The learner's typed [text] for the word on screen; blank is "don't know". */
@@ -104,8 +106,13 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         if (closed || wordsAsked + MAX_ASKED > MAX_WORDS) {
             return state.copy(probe = null, verdict = verdict, throughArea = through, wordsAsked = wordsAsked, step = step, capped = !closed)
         }
-        val middle = highestPassed + (lowestFailed - highestPassed) / 2
-        return entering(middle, through, step, wordsAsked, verdict, state.seed, highestPassed, lowestFailed)
+        val climbing = passed && lowestFailed == ladder.shelves.size - 1
+        val next = when {
+            climbing -> minOf(state.shelf + state.stride, lowestFailed - 1)
+            else -> highestPassed + (lowestFailed - highestPassed) / 2
+        }
+        val stride = if (climbing) state.stride * 2 else state.stride
+        return entering(next, through, step, wordsAsked, verdict, state.seed, highestPassed, lowestFailed, stride)
     }
 
     /** Where the check started or stands, in words — [PlacementLadder.wordsThrough]. */
@@ -120,6 +127,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         seed: Long,
         highestPassed: Int,
         lowestFailed: Int,
+        stride: Int,
     ): PlacementCheckState {
         val shelf = ladder.shelves.getOrNull(index)?.takeIf { index < ladder.shelves.size - 1 }
         val sample = shelf?.words?.shuffled(Random(seed + index))?.take(MAX_ASKED).orEmpty()
@@ -137,6 +145,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
             seed = seed,
             highestPassed = highestPassed,
             lowestFailed = lowestFailed,
+            stride = stride,
         )
     }
 
@@ -158,10 +167,13 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         /** Words a shelf asks at most: a third decides a split. */
         const val MAX_ASKED: Int = 3
 
+        /** Shelves a check first climbs above a pass. */
+        const val FIRST_STRIDE: Int = 2
+
         /**
-         * Words a check asks at most: seven shelves of three,
-         * the most a bisection of the catalog's 53 shelves takes from any level, down from "comfortable" (`PlacementCheckRealCatalogTest`).
+         * Words a check asks at most: nine shelves of three,
+         * the most a search of the catalog's 53 shelves takes from any level's baseline (`PlacementCheckRealCatalogTest`).
          */
-        const val MAX_WORDS: Int = 21
+        const val MAX_WORDS: Int = 27
     }
 }

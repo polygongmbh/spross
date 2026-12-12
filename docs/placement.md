@@ -32,25 +32,23 @@ Skip keeps the baseline, and "Just starting" asks nothing.
   so the chosen level is where the check starts, and the answers move it.
   Production is the harder test:
   a word that is recognized but not yet produced is met again as a new word, not lost.
-- **Two words a shelf, bisecting the ladder from the baseline up to the next level.**
-  The range runs down to nothing known, and up to the next level's baseline —
-  for "comfortable", to the shelf before the last (owner, 2026-12):
-  an estimate may be too high by any amount,
-  but a few lucky words far above it would place whole sections the learner still has to learn.
-  the first shelf asked is the baseline's last placed shelf, the learner's own estimate,
-  and every later one the middle of what is still open, so each decision halves the range.
+- **Two words a shelf, searching the ladder from the baseline.**
+  The range is the whole ladder, from nothing known to the shelf before the last;
+  the first shelf asked is the baseline's last placed shelf, the learner's own estimate.
+  While shelves pass, the next lies two shelves up and the stride doubles (+2, +4, +8, …),
+  careful near the estimate yet able to reach the top (owner, 2026-12: going a bit further up for a learner who knows everything costs little);
+  once a shelf fails — the baseline included — every next shelf is the middle of what is still open.
   Two known pass a shelf, two missed fail it, one of each asks a third;
   a shelf with fewer words is decided by the words it has.
   It stops once the range closes, and the result is the highest shelf passed — none where none was.
   Sampling a few words per band is how vocabulary size tests work
   (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7)),
-  and halving the range with each answer is how an adaptive test narrows a bound;
+  and a doubling stride closed by halving is the exponential search an adaptive test narrows a bound with;
   here the bands are the shelves, since the catalog's order is the box's progression.
-  A walk one shelf at a time could not reach the bottom from a high baseline in a few words;
-  a bisection reaches either end of its range from any baseline.
-- **Short.** At most 21 words, seven shelves of three,
-  which a bisection down from "comfortable" across the 42 shelves below it needs at most;
-  most checks take 8 to 14.
+  A walk one shelf at a time could not reach the bottom from a high baseline in a few words.
+- **Short.** At most 27 words, nine shelves of three,
+  the most a search of the 53 shelves needs from any baseline with every shelf split;
+  most checks take 6 to 18.
   Never the last shelf, which a placement never seeds.
   A check that reaches the cap first keeps what it passed, as "at least".
 - **Nothing is booked**: no schedule, no log, no day.

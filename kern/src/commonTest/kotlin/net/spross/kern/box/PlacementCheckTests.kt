@@ -10,7 +10,7 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.Realization
 
-/** The check that bisects the ladder from a baseline up to the next level: what passes a shelf, where the check lands, and where it stops. */
+/** The check that searches the ladder from a baseline: what passes a shelf, where the check lands, and where it stops. */
 class PlacementCheckTests {
 
     /** [shelves] shelves (s001, s002, …) of three words, each target spelled out in letters so a slip has room. */
@@ -59,15 +59,12 @@ class PlacementCheckTests {
         assertNull(missed.throughArea)
     }
 
-    /** A check climbs at most to the next level's baseline; from the highest level, to the shelf before the last, never placed. */
+    /** The last shelf is never placed, so the check climbs to the one before it. */
     @Test
-    fun everyAnswerKnownClimbsToTheNextLevelsBaseline() {
-        val ceilings = mapOf(PlacementLevel.Basics to twelve.ladder.floor(PlacementLevel.GettingBy), PlacementLevel.Comfortable to "s011")
-        for ((level, ceiling) in ceilings) {
-            val known = twelve.walk(check.open(twelve.ladder.floor(level), seed = 1), answer = twelve::knowing)
-            assertTrue(known.finished && !known.capped)
-            assertEquals(ceiling, known.throughArea, "from $level")
-        }
+    fun everyAnswerKnownClimbsToTheLastPlaceableShelf() {
+        val known = twelve.walk(check.open(basics, seed = 1), answer = twelve::knowing)
+        assertTrue(known.finished && !known.capped)
+        assertEquals("s011", known.throughArea)
     }
 
     /** From below or above, the check lands on the last shelf the learner knows. */
@@ -91,12 +88,12 @@ class PlacementCheckTests {
         assertEquals("s001", s.throughArea)
     }
 
-    /** A range too long to bisect within the cap stops at the cap, knowing at least what it passed. */
+    /** A ladder too long to search within the cap stops at the cap, knowing at least what it passed. */
     @Test
     fun aCheckOutOfWordsKnowsAtLeastWhatItPassed() {
-        val long = Ladder(1 shl (PlacementCheck.MAX_WORDS / PlacementCheck.MAX_ASKED + 3))
+        val long = Ladder(1 shl (PlacementCheck.MAX_WORDS / PlacementCheck.MAX_ASKED + 1))
         val splitting = { s: PlacementCheckState -> if (s.asked == 1) "" else long.knowing(s) }
-        val capped = long.walk(long.check.open(long.ladder.floor(PlacementLevel.Basics), seed = 1), answer = splitting)
+        val capped = long.walk(long.check.open(null, seed = 1), answer = splitting)
         assertTrue(capped.finished && capped.capped)
         assertTrue(capped.wordsAsked <= PlacementCheck.MAX_WORDS)
         assertTrue(capped.throughArea != null)
