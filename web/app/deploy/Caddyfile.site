@@ -1,0 +1,25 @@
+
+# Spross web app under the sync server's name (/srv/spross-web; deploy: the spross repo's scripts/web-app.sh). No access log.
+spross-sync.polygon.gmbh/app* {
+  redir /app /app/ 308
+  uri strip_prefix /app
+  header {
+    Content-Security-Policy "default-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"
+    Referrer-Policy no-referrer
+    X-Content-Type-Options nosniff
+  }
+  # why: matched before the prefix is stripped; the recordings never change under one path, the page and its bundle do with every deploy.
+  header /app/catalog/audio/* Cache-Control "public, max-age=2592000, immutable"
+  header /app/*.js Cache-Control "no-cache"
+  header /app/*.html Cache-Control "no-cache"
+  encode zstd gzip
+  reverse_proxy spross-web:8080
+  tls tls@polygon.gmbh
+}
+
+# A phone's QR (<server>/signin#CODE) opened by a camera without the app: the web app signs in with the code, which the browser carries over.
+spross-sync.polygon.gmbh/signin {
+  # why: a bare first argument starting with / is read as a path matcher, so the target needs `*` before it.
+  redir * /app/ 302
+  tls tls@polygon.gmbh
+}

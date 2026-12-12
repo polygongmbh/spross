@@ -39,8 +39,9 @@ kotlin {
         }
     }
 
-    // why: sync (net.spross.kern.sync) runs on the phones and the JVM the server and its
-    // tests build against, never on the web page — "app" keeps it out of the JS bundle.
+    // why: the sync client (net.spross.kern.sync, blocking on its transport) runs on the phones and the JVM
+    // the server and its tests build against — "app" keeps it out of the JS bundle.
+    // The wire's constants and input reading (SyncProtocol, SyncInput) are common: the web page speaks the same wire.
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
