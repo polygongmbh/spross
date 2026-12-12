@@ -48,8 +48,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "Viele Lehnwörter (friji, laptop, shampuu) landen in der **N-Klasse**: Singular = Plural. Easy!",
-      "en": "Many loanwords (friji, laptop, shampuu) land in the **N class**: singular = plural. Easy!"
+      "de": "Viele Lehnwörter (friji, baiskeli, shampuu) landen in der **N-Klasse**: Singular = Plural. Easy!",
+      "en": "Many loanwords (friji, baiskeli, shampuu) land in the **N class**: singular = plural. Easy!"
      }
     }
    ]
@@ -104,15 +104,15 @@
     {
      "kind": "text",
      "text": {
-      "de": "Verneint mit u…e: **Usipike!** = Koch nicht!",
-      "en": "Negative with u…e: **Usipike!** = Don't cook!"
+      "de": "Verneint mit usi…e: **Usipike!** = Koch nicht!",
+      "en": "Negative with usi…e: **Usipike!** = Don't cook!"
      }
     },
     {
      "kind": "text",
      "text": {
-      "de": "Höflicher mit -e: **Tafadhali upike** … = Bitte koch …",
-      "en": "Politer with -e: **Tafadhali upike** … = Please cook …"
+      "de": "Höflicher mit u…e: **Tafadhali upike** … = Bitte koch …",
+      "en": "Politer with u…e: **Tafadhali upike** … = Please cook …"
      }
     }
    ]
@@ -145,7 +145,7 @@
       ],
       [{ "de": "**MU** drinnen", "en": "**MU** inside" }, "**humu**", "**humo**", "**mle**"],
       [
-       { "de": "**Dinge** (N-Klasse)", "en": "**Things** (N class)" },
+       { "de": "**dies …** (N-Klasse Sg.)", "en": "**this …** (N class sg.)" },
        "**hii**",
        "**hiyo**",
        "**ile**"
@@ -156,7 +156,7 @@
      "kind": "text",
      "text": {
       "de": "Bauplan: h + Echo-Vokal + Silbe (h-a-**pa**) · da **-o** · dort **-le**. Im Alltag: **Niko hapa!** = Ich bin hier.",
-      "en": "Pattern: h + echo vowel + syllable (h-a-**pa**) · there **-o** · over there **-le**. Every day: **Niko hapa!** = I'm here."
+      "en": "Pattern: h + echo vowel + syllable (h-a-**pa**) · there **-o** · over there **-le**. In daily life: **Niko hapa!** = I'm here."
      }
     }
    ]
