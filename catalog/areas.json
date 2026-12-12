@@ -74,6 +74,7 @@
    { "area": "personal-details", "emoji": "🪪" },
    { "area": "people", "emoji": "👪" },
    { "area": "relatives", "emoji": "🌳" },
+   { "area": "celebrations", "emoji": "🎉" },
    { "area": "life-death", "emoji": "🕯️" }
   ]
  },
@@ -151,7 +152,8 @@
   "areas": [
    { "area": "directions", "emoji": "↗️" },
    { "area": "transport", "emoji": "🚌" },
-   { "area": "city", "emoji": "🏙️" }
+   { "area": "city", "emoji": "🏙️" },
+   { "area": "holidays", "emoji": "🏖️" }
   ]
  },
  {
@@ -207,12 +209,7 @@
    "sw": "Muda wa mapumziko",
    "uk": "Дозвілля"
   },
-  "areas": [
-   { "area": "holidays", "emoji": "🏖️" },
-   { "area": "celebrations", "emoji": "🎉" },
-   { "area": "sounds", "emoji": "🔊" },
-   { "area": "practice", "emoji": "🏅" }
-  ]
+  "areas": [{ "area": "sounds", "emoji": "🔊" }, { "area": "practice", "emoji": "🏅" }]
  },
  {
   "group": "official",
