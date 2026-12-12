@@ -20,13 +20,15 @@ with an assessment or just basic judgement and start with a grown orchard."
 ## The check
 
 The learner's own level is the baseline, and a short check refines it either way (`PlacementCheck`, owner 2026-12).
-Committing a level — setup, the new-language sheet, the settings row — runs the check first;
-Skip keeps the baseline, and "Just starting" asks nothing.
+Committing a level — setup, the new-language sheet, the settings row — runs one flow (`PlacementFlow`):
+the check, then the areas to start with; Skip keeps the baseline, and "Just starting" asks no check.
 
 - **The produce turn, with no self-grade.**
-  The meaning stands on screen and the learner types the target,
-  graded as a review grades it: typos, `accepts` and merged prompts alike.
-  "Don't know" is an honest miss, and a wrong word shows the answer and moves on.
+  Each word is a review's own typed produce turn on the session's card (`PlacementCheckRun`):
+  the meaning stands on it and the learner types the target,
+  graded, inked and revealed as a review does it: typos, `accepts` and merged prompts alike.
+  A blank check ("don't know") is an honest miss, and a wrong word opens the card on the answer with the retype a round offers;
+  the walk takes the first answer, so a retype is practice, never a pass.
   Learners misjudge what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
   which is why a review has no self-grade either;
   so the chosen level is where the check starts, and the answers move it.
@@ -87,7 +89,9 @@ Skip keeps the baseline, and "Just starting" asks nothing.
 
 ## Areas to start with
 
-- Setup offers the areas past the frontier, any number of them or none (`BoxEngine.start`):
+- After the check, every place that asks a level offers the areas past the frontier,
+  in a box already learning only those with a card still to queue (`PlacementFlow.startAreas`),
+  any number of them or none (`BoxEngine.start`):
   the picked ones are queued in the list's order and lead the first rounds,
   and none takes the areas in the box's own order.
 - A level raised past a picked area drops just that one, since its words are placed.

@@ -79,7 +79,6 @@ interface Chrome {
     val sessionCoachWrite: String
     val sessionCoachRules: String
     val a11yRulesLink: String
-    val sessionChoiceDontKnow: String
     val sessionPairsCaption: String
     val sessionDoneTitle: String
     val sessionDoneKeepPracticing: String
@@ -625,9 +624,6 @@ interface Chrome {
     val placementCountNone: String
     val placementCheckSkip: String
     val placementCheckTitle: String
-    val placementCheckPlaceholder: String // %s = the language being learned
-    val placementCheckKnown: String
-    val placementCheckMissed: String     // %s
     val placementCheckResult: String     // %1$s area %2$s [counted]
     val placementCheckResultCapped: String // %1$s area %2$s [counted]
     val placementShelfQuestion: String

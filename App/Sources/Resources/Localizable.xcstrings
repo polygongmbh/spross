@@ -5507,57 +5507,6 @@
         }
       }
     },
-    "placement.check.known" : {
-      "comment" : "The check's verdict on a word typed right.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gewusst"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Known"
-          }
-        }
-      }
-    },
-    "placement.check.missed %@" : {
-      "comment" : "The check's verdict on a miss or a don't-know. %@ = the word in the language being learned.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Wort ist %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The word is %@"
-          }
-        }
-      }
-    },
-    "placement.check.placeholder %@" : {
-      "comment" : "The check's answer field. %@ = the language being learned, named in the known language.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In %@"
-          }
-        }
-      }
-    },
     "placement.check.result %@ %@" : {
       "comment" : "The check's result. %1$@ = the last area passed, %2$@ = words placed, pre-formatted.",
       "localizations" : {
@@ -6445,22 +6394,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %@ …"
-          }
-        }
-      }
-    },
-    "session.choice.dontKnow" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weiß ich nicht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don't know"
           }
         }
       }

@@ -53,21 +53,9 @@ extension SessionView {
             fieldAppeared: { focusAnswerField() })
     }
 
-    /// Enter in the answer field. Which intent it IS depends on what the field
-    /// currently stands for — kern grades each of the three differently, and
-    /// only the platform knows which one is on screen.
     private func submitFromField() {
-        if retryApproved {
-            // why: the retype already stands — Enter only skips the beat the
-            // timer is waiting out, it does not re-grade it.
-            dispatch(TurnIntent.ConfirmPending.shared)
-        } else if feedback is TurnFeedbackRevealed {
-            // why: a hardware keyboard still needs a way to give up
-            // without finishing the retype.
-            dispatch(TurnIntent.GiveUp.shared)
-        } else {
-            dispatch(TurnIntent.Submit(text: input))
-        }
+        guard let current = ensureTurn() else { return }
+        dispatch(current.enterIntent(field: input))
     }
 
     /// The language the field asks for, named. Kern's answer side decides which
@@ -95,5 +83,24 @@ extension SessionView {
 
     private func correctionIsPlaying(_ form: String) -> Bool {
         answerIsMeaning ? false : isPronouncing(form)
+    }
+}
+
+extension TurnState {
+    /// Enter in the answer field. Which intent it IS depends on what the field
+    /// currently stands for — kern grades each of the three differently, and
+    /// only the platform knows which one is on screen.
+    func enterIntent(field: String) -> TurnIntent {
+        if retryApproved {
+            // why: the retype already stands — Enter only skips the beat the
+            // timer is waiting out, it does not re-grade it.
+            return TurnIntent.ConfirmPending.shared
+        }
+        if feedback is TurnFeedbackRevealed {
+            // why: a hardware keyboard still needs a way to give up
+            // without finishing the retype.
+            return TurnIntent.GiveUp.shared
+        }
+        return TurnIntent.Submit(text: field)
     }
 }

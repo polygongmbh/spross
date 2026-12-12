@@ -35,7 +35,7 @@ struct OnboardingView: View {
     @State private var placement = PlacementDraft()
     /// The pair's join and ladder, rebuilt when the pair changes.
     @State private var placementPair: PlacementPair?
-    @State private var checkingLevel = false
+    @State private var committingLevel = false
 
     @Environment(\.windowPanes) private var panes
 
@@ -208,10 +208,10 @@ struct OnboardingView: View {
         placement.rebase(on: pair.ladder)
     }
 
-    /// The baseline the check refines before the page turns; nil asks nothing.
-    private var checkFloor: String? {
+    /// The pair's join, where it is the pair being started.
+    private var currentPair: PlacementPair? {
         guard placementPair?.source == source, placementPair?.target == target else { return nil }
-        return placement.checkFloor(on: placementPair?.ladder)
+        return placementPair
     }
 
     /// The level asked, where it was asked of the pair being started.
@@ -266,22 +266,22 @@ struct OnboardingView: View {
         }
     }
 
-    /// The pair's own button: it commits nothing, it turns the page — after the check that refines the level, where one is asked.
+    /// The pair's own button: it commits nothing, it turns the page —
+    /// after the check that refines the level and the areas to start with (`placementFlow`).
     private var nextButton: some View {
         Button {
-            guard target != nil else { return }
-            if checkFloor == nil { turn(to: page.next) } else { checkingLevel = true }
+            guard target != nil, currentPair != nil else { return }
+            committingLevel = true
         } label: {
             Text("common.next")
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(PrimaryButtonStyle())
-        .disabled(target == nil)
+        .disabled(target == nil || currentPair == nil)
         .padding(.top, Theme.spacing.lg)
-        .placementCheck(isPresented: $checkingLevel, pair: placementPair, floor: checkFloor,
-                        languageName: target.map { LanguageNames.display($0, catalog: model.catalog) } ?? "",
-                        onSkip: { turn(to: page.next) }) { reached in
-            if let ladder = placementPair?.ladder { placement.checked(through: reached, on: ladder) }
+        .placementFlow(isPresented: $committingLevel, pair: currentPair,
+                       languageName: target.map { LanguageNames.display($0, catalog: model.catalog) } ?? "",
+                       draft: $placement) { _ in
             turn(to: page.next)
         }
     }

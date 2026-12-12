@@ -2,7 +2,8 @@ import SwiftUI
 import SprossKern
 
 /// A learning language picked in settings that this device holds no box for:
-/// how much of it the learner knows, refined by the check, asked before the switch. Cancel switches nothing.
+/// how much of it the learner knows, then the check and the areas to start with (`placementFlow`), asked before the switch.
+/// Cancel switches nothing.
 struct PlacementStartSheet: View {
     let model: AppModel
     let source: String
@@ -12,7 +13,7 @@ struct PlacementStartSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft = PlacementDraft()
     @State private var pair: PlacementPair?
-    @State private var checking = false
+    @State private var committing = false
 
     private var languageName: String { LanguageNames.display(target, catalog: model.catalog) }
 
@@ -25,14 +26,11 @@ struct PlacementStartSheet: View {
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
-                                 confirm: BarAction("placement.start", .start, enabled: pair != nil) {
-                                     if draft.checkFloor(on: pair?.ladder) == nil { start() } else { checking = true }
-                                 })
+                                 confirm: BarAction("placement.start", .start, enabled: pair != nil) { committing = true })
         }
-        .placementCheck(isPresented: $checking, pair: pair, floor: draft.checkFloor(on: pair?.ladder),
-                        languageName: languageName, onSkip: start) { reached in
-            if let pair { draft.checked(through: reached, on: pair.ladder) }
-            start()
+        .placementFlow(isPresented: $committing, pair: pair, languageName: languageName, draft: $draft) { pick in
+            onStart(pick)
+            dismiss()
         }
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
@@ -44,10 +42,6 @@ struct PlacementStartSheet: View {
         }
     }
 
-    private func start() {
-        onStart(draft.pick(on: pair?.ladder))
-        dismiss()
-    }
 }
 
 /// Settings' level row: the level the box was placed at and the words that placed, or that none was chosen.
@@ -90,10 +84,9 @@ struct PlacementSettingsRow: View {
         }
         .paneSheet(isPresented: $adjusting) {
             if let pair {
-                PlacementAdjustSheet(pair: pair,
-                                     languageName: LanguageNames.display(pair.target, catalog: pair.catalog),
-                                     current: pair.ladder.level(throughArea: model.box?.placement?.throughArea)) {
-                    model.adjustPlacement(throughArea: $0)
+                PlacementAdjustSheet(pair: pair, box: model.box,
+                                     languageName: LanguageNames.display(pair.target, catalog: pair.catalog)) {
+                    model.adjustPlacement($0)
                 }
             }
         }
@@ -110,25 +103,32 @@ struct PlacementSettingsRow: View {
     }
 }
 
-/// Moving an existing box to another level, refined by the check: raising adds words,
-/// lowering takes back placed words nobody answered. `onApply` gets the area the words are placed through.
+/// Moving an existing box to another level, refined by the check, then the areas to start with (`placementFlow`):
+/// raising adds words, lowering takes back placed words nobody answered. `onApply` gets the pick.
 struct PlacementAdjustSheet: View {
     let pair: PlacementPair
+    let box: BoxState?
     let languageName: String
-    let current: PlacementLevel
-    let onApply: (String?) -> Void
+    let onApply: (PlacementPick) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var level: PlacementLevel?
-    @State private var checking = false
+    @State private var draft: PlacementDraft
+    @State private var committing = false
 
-    private var floor: String? { pair.ladder.floor(level: level ?? current) }
+    init(pair: PlacementPair, box: BoxState?, languageName: String, onApply: @escaping (PlacementPick) -> Void) {
+        self.pair = pair
+        self.box = box
+        self.languageName = languageName
+        self.onApply = onApply
+        let through = box?.placement?.throughArea
+        _draft = State(initialValue: PlacementDraft(level: pair.ladder.level(throughArea: through), throughArea: through))
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.spacing.lg) {
-                    PlacementLevelGrid(selected: level ?? current) { level = $0 }
+                    PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair.ladder) }
                     Text("placement.adjust.hint")
                         .font(Theme.typography.caption)
                         .foregroundStyle(Theme.colors.textSecondary)
@@ -140,18 +140,13 @@ struct PlacementAdjustSheet: View {
             .navigationTitle("placement.settings.title")
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
-                                 confirm: BarAction("placement.apply", .done) {
-                                     if floor == nil { apply(nil) } else { checking = true }
-                                 })
+                                 confirm: BarAction("placement.apply", .done) { committing = true })
         }
-        .placementCheck(isPresented: $checking, pair: pair, floor: floor, languageName: languageName,
-                        onSkip: { apply(floor) }, onDone: apply)
+        .placementFlow(isPresented: $committing, pair: pair, box: box, languageName: languageName, draft: $draft) { pick in
+            onApply(pick)
+            dismiss()
+        }
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
-    }
-
-    private func apply(_ throughArea: String?) {
-        onApply(throughArea)
-        dismiss()
     }
 }

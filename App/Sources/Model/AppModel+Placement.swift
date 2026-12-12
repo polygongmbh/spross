@@ -37,9 +37,9 @@ final class PlacementPair: @unchecked Sendable {
         naming = AreaNaming(catalog: catalog, source: source, ownTitle: "", ownSubtitle: nil)
     }
 
-    /// The areas a placement through `throughArea` leaves, under the catalog's group titles.
-    func startSections(after throughArea: String?) -> [PlacementStartSection] {
-        let left = Set(ladder.areasAfter(throughArea: throughArea))
+    /// `areas` under the catalog's group titles, in its order.
+    func startSections(areas: [String]) -> [PlacementStartSection] {
+        let left = Set(areas)
         return catalog.groups.compactMap { group in
             let areas = group.areas.filter { left.contains($0) }
             guard !areas.isEmpty else { return nil }
@@ -67,8 +67,9 @@ extension AppModel {
         await store.holds(target: target)
     }
 
-    /// The settings row's adjustment: raising seeds, lowering takes back unanswered placed words (`BoxEngine.place`).
-    func adjustPlacement(throughArea: String?) {
-        mutate { $0 = BoxEngine.shared.place(state: $0, throughArea: throughArea, nowEpochMillis: Date().epochMillis) }
+    /// The settings row's adjustment: raising seeds, lowering takes back unanswered placed words,
+    /// and the picked areas are queued (`BoxEngine.start`).
+    func adjustPlacement(_ pick: PlacementPick) {
+        mutate { $0 = AppModel.placed($0, pick) }
     }
 }

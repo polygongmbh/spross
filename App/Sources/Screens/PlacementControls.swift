@@ -115,68 +115,21 @@ struct PlacementCountLine: View {
     }
 }
 
-/// The question a new box asks: how much of the learning language the learner knows, and what that places;
-/// and the areas to start with. Committing the level runs the check first (`placementCheck`).
+/// The question a new box asks: how much of the learning language the learner knows, and what that places.
+/// Committing the level runs the check and then the areas to start with (`placementFlow`).
 struct PlacementSection: View {
     let pair: PlacementPair?
     /// The learning language, as the question names it.
     let languageName: String
     @Binding var draft: PlacementDraft
 
-    @Environment(\.locale) private var locale
-    @State private var pickingArea = false
-
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.md) {
-            VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-                Text("onboarding.level.question \(languageName)")
-                    .font(Theme.typography.headline)
-                    .foregroundStyle(Theme.colors.textPrimary)
-                PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
-                PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
-            }
-            startAreaRow
-        }
-        .paneSheet(isPresented: $pickingArea) {
-            if let pair {
-                PlacementAreaPicker(pair: pair, throughArea: draft.throughArea, selected: draft.startAreas) {
-                    draft.toggleStart($0)
-                }
-                .environment(\.locale, locale)
-            }
-        }
-    }
-
-    private var startAreaRow: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-            Text("placement.shelf.question")
+            Text("onboarding.level.question \(languageName)")
                 .font(Theme.typography.headline)
                 .foregroundStyle(Theme.colors.textPrimary)
-            Button { pickingArea = true } label: {
-                HStack(spacing: Theme.spacing.xs) {
-                    let areas = draft.orderedStartAreas(on: pair?.ladder)
-                    if let pair, !areas.isEmpty {
-                        Text(verbatim: areas.map { "\(pair.naming.emoji(area: $0)) \(pair.naming.title(area: $0))" }
-                            .joined(separator: ", "))
-                            .lineLimit(1)
-                    } else {
-                        Text("placement.shelf.pick")
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
-                }
-                .font(Theme.typography.subheadline)
-                .foregroundStyle(Theme.colors.textPrimary)
-                .padding(.vertical, Theme.spacing.sm)
-                .padding(.horizontal, Theme.spacing.md)
-                .frame(minHeight: 44)
-                .background(
-                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                        .fill(Theme.colors.surfaceTint)
-                )
-            }
-            .buttonStyle(.plain)
-            .disabled(pair == nil)
+            PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
+            PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
         }
     }
 }
