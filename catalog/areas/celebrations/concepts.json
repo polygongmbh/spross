@@ -3,7 +3,7 @@
  { "slug": "to-celebrate", "kind": "verb", "emoji": "🥂" },
  { "slug": "birthday", "kind": "noun", "emoji": "🎂" },
  { "slug": "birthday-party", "kind": "noun", "emoji": "🥳" },
- { "slug": "gift", "kind": "noun", "emoji": "🎁" },
+ { "slug": "gift", "kind": "noun", "emoji": "🎁", "depicts": true },
  { "slug": "to-give-a-present", "kind": "verb" },
  { "slug": "to-congratulate", "kind": "verb", "emoji": "👏" },
  { "slug": "wedding", "kind": "noun", "emoji": "💒" },

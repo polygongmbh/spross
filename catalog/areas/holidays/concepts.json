@@ -1,8 +1,8 @@
 [
- { "slug": "beach", "kind": "noun", "emoji": "🏖️" },
+ { "slug": "beach", "kind": "noun", "emoji": "🏖️", "depicts": true },
  { "slug": "to-sunbathe", "kind": "verb", "emoji": "🌞" },
  { "slug": "hotel", "kind": "noun", "emoji": "🏨" },
- { "slug": "luggage", "kind": "noun", "emoji": "🧳" },
+ { "slug": "luggage", "kind": "noun", "emoji": "🧳", "depicts": true },
  { "slug": "to-travel", "kind": "verb", "emoji": "🌍" },
  { "slug": "journey", "kind": "noun", "emoji": "🗺️" },
  { "slug": "vacation", "kind": "noun", "emoji": "🏖️" },

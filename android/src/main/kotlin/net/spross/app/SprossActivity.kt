@@ -60,6 +60,7 @@ import net.spross.app.ui.MeasuresWindowPanes
 import net.spross.app.ui.MeasuresWindowType
 import net.spross.app.ui.LettersOverviewScreen
 import net.spross.app.ui.ListeningScreen
+import net.spross.app.ui.MemoryScreen
 import net.spross.app.ui.NumbersOverviewScreen
 import net.spross.app.ui.OnboardingScreen
 import net.spross.app.ui.OppositesScreen
@@ -226,6 +227,7 @@ private fun RowScope.RootScaffold(model: AppModel, screens: ScreenTransition, ta
                         Screen.Home -> HomeScreen(model)
                         Screen.Session -> SessionScreen(model)
                         Screen.Listening -> ListeningScreen(model)
+                        Screen.Memory -> MemoryScreen(model)
                         Screen.About -> AboutScreen(model)
                         Screen.Numbers -> NumbersOverviewScreen(model)
                         Screen.Letters -> LettersOverviewScreen(model)

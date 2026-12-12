@@ -593,6 +593,32 @@ interface Chrome {
     val commonDayOne: String
     val commonDayOther: String
 
+    // ── Memory game ─────────────────────────────────────────────────────────────
+    val memoryTitle: String
+    val memorySubtitle: String
+    val memorySetupPlayers: String
+    val memorySetupFaces: String
+    val memoryFacesWords: String
+    val memoryFacesWordsWithPictures: String
+    val memoryFacesPictures: String
+    val memorySetupSize: String
+    val memorySizePairs: String          // %d
+    val memoryPlayerDefault: String      // %d
+    val memoryPlayerKnown: String
+    val memoryPlayerLearning: String
+    val memorySetupPlay: String
+    val memorySetupShort: String
+    val memorySetupBest: String          // %s
+    val memoryTurn: String               // %s
+    val memoryResultCleared: String      // %s
+    val memoryResultRecord: String
+    val memoryResultWinner: String       // %s
+    val memoryResultTie: String          // %s
+    val memoryAgain: String
+    val a11yMemoryCell: String           // %1$d %2$d
+    val a11yMemoryDown: String
+    val a11yMemoryFound: String          // %s
+
     // ── Home-screen widget ──────────────────────────────────────────────────────
     val widgetAwaitingTitle: String
     val widgetAwaitingBody: String

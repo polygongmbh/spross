@@ -38,6 +38,8 @@ Nothing wears a prefix one scope wider than what it serves.
   and the hub offers only languages with authored content.
 - **Listening earns no chip**: it asks nothing, grades nothing and has no Sprosse to reach,
   so it is a card of its own on Home (`design.md`) rather than a peer of counting and spelling.
+- **The memory game earns no chip either**: a pair is found by where its cards lay, so it grades nothing and has no Sprosse;
+  it is a card of its own beside listening, played solo or passed around one phone (`MemoryGame`).
 - **A step of the ladder is a Sprosse in EVERY interface language**, plural Sprossen:
   it is the brand word,
   so English chrome says "Sprosse 5".

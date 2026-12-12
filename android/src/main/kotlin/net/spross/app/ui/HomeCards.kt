@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,9 +29,11 @@ import net.spross.app.countLine
 import net.spross.app.hasBriefing
 import net.spross.app.startExtraSession
 import net.spross.app.startListening
+import net.spross.app.startMemory
 import net.spross.app.startSession
 import net.spross.app.startShortSession
 import net.spross.kern.box.StreakHealth
+import net.spross.kern.memory.MemoryPool
 import net.spross.kern.session.DayMark as DayMarkRule
 import net.spross.kern.session.HomeStanding
 
@@ -192,6 +195,18 @@ fun DoneCard(model: AppModel, standing: HomeStanding, streak: Int, health: Strea
 fun ListenCard(model: AppModel) {
     if (!model.listeningOffered) return
     WayInCard("🎧", model.chrome.listenTitle, model.chrome.listenSubtitle) { model.startListening() }
+}
+
+/**
+ * The memory game, beside listening: a game over the learner's own words that grades nothing,
+ * so it earns no hub chip (`docs/drills.md`). It stands once the box can deal the smallest board.
+ */
+@Composable
+fun MemoryCard(model: AppModel) {
+    val box = model.box ?: return
+    val offered = remember(box) { MemoryPool.offered(box) }
+    if (!offered) return
+    WayInCard("🃏", model.chrome.memoryTitle, model.chrome.memorySubtitle) { model.startMemory() }
 }
 
 /**

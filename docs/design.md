@@ -48,6 +48,9 @@ A learner who does not want to type checks a blank field, which shows the answer
 - Drill cards wear the same face (`drills.md`).
 - A board of pairs draws its faces in the choice tiles' verdict skin, two columns, each face read aloud in its own language;
   a screen reader taps through it like anyone else, the selected face announced as selected, and a Next stands in for the closing beat.
+- **The memory grid is playable by ear**: each card is named by its row and column, a turned card speaks its face in its own language,
+  a found pair and a passed turn are announced, and under a screen reader a miss stays up until the next flip rather than on a timer.
+  With the system's animations off a card changes face without the flip.
 
 ## Review UX rules
 

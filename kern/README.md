@@ -323,6 +323,11 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
   `ListeningRun` holds no `BoxState` at all, so a run books no review, moves no streak and can be closed at any moment.
   It asks nothing, so it has no end screen and laps until closed.
   The pool, the ladder, the deal, the beats and the bedtime fade are the KDoc in `net.spross.kern.listen`.
+- **The memory game plays the owner's words face down** (`net.spross.kern.memory`) --
+  solo or pass-and-play, each player with their own known and learned language.
+  A pair is found by where its cards lay, so a game books no review;
+  a finished one books its pairs to the day as drill answers, so it renews the streak.
+  The deal, the mix, the faces and the turn rules are the KDoc on `MemoryPool` and `MemoryGame`.
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --
   at the learner's set times or the times they habitually start practicing, several a day where they practice several times;
   a reminder already answered is dropped, and ignored ones thin out and then stop.

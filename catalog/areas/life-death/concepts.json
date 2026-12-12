@@ -11,7 +11,7 @@
  { "slug": "to-get-old", "kind": "verb", "emoji": "🧓" },
  { "slug": "dead", "kind": "adjective" },
  { "slug": "funeral", "kind": "noun" },
- { "slug": "grave", "kind": "noun", "emoji": "🪦" },
+ { "slug": "grave", "kind": "noun", "emoji": "🪦", "depicts": true },
  { "slug": "cemetery", "kind": "noun" },
  { "slug": "to-bury", "kind": "verb" },
  { "slug": "my-condolences", "kind": "phrase", "components": [] },

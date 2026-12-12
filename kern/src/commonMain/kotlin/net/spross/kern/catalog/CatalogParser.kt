@@ -147,7 +147,7 @@ internal object CatalogParser {
     fun parseConcepts(area: String, path: String, text: String, firstSeedIndex: Int): List<CatalogConcept> {
         val concepts = parseJson(path, text).arr(path, "root").mapIndexed { i, el ->
             val o = el.obj(path, "[$i]")
-            o.rejectUnknownKeys(path, "[$i]", setOf("slug", "kind", "emoji", "formEmoji", "components"))
+            o.rejectUnknownKeys(path, "[$i]", setOf("slug", "kind", "emoji", "depicts", "formEmoji", "components"))
             val slug = o.requireString(path, "[$i]", "slug")
             if (slug.isEmpty() || '|' in slug || '/' in slug) parseError(path, "[$i]: bad slug \"$slug\"")
             val kind = when (val raw = o.requireString(path, slug, "kind")) {
@@ -164,11 +164,16 @@ internal object CatalogParser {
             if (kind == CardKind.Idiom && ("emoji" in o.keys || "formEmoji" in o.keys)) {
                 parseError(path, "$slug: idioms use the fixed idiom emoji, not a per-concept one")
             }
+            val depicts = o.optionalBoolean(path, slug, "depicts") ?: false
+            if ("depicts" in o.keys && !depicts) parseError(path, "$slug: depicts is true or absent")
+            if (depicts && "emoji" !in o.keys) parseError(path, "$slug: depicts without an emoji")
+            if (depicts && kind == CardKind.Phrase) parseError(path, "$slug: a phrase takes its topic's picture, which depicts no phrase")
             CatalogConcept(
                 area = area,
                 slug = slug,
                 kind = kind,
                 emoji = o.optionalString(path, slug, "emoji"),
+                depicts = depicts,
                 formEmoji = o.stringMap(path, slug, "formEmoji").mapKeys { (tag, _) ->
                     FormTag.parse(tag) ?: parseError(path, "$slug: unknown form tag \"$tag\" in formEmoji")
                 },

@@ -10,6 +10,7 @@ struct HomeView: View {
     @Environment(\.windowPanes) private var panes
 
     @State private var listeningPresented = false
+    @State private var memoryPresented = false
     /// The conversation the app does not host (`BriefingSheet`).
     @State private var briefingPresented = false
     /// What the hub has open; held here so the day's card can open a drill too.
@@ -48,6 +49,10 @@ struct HomeView: View {
             ListeningView(model: model)
                 .environment(\.locale, model.knownLocale)
         }
+        .fullScreenCover(isPresented: $memoryPresented) {
+            MemoryGameView(model: model)
+                .environment(\.locale, model.knownLocale)
+        }
         .paneSheet(isPresented: $briefingPresented) {
             BriefingSheet(model: model)
         }
@@ -71,10 +76,10 @@ struct HomeView: View {
         case .voiceUpgrade: voiceUpgradeBanner
         case .day: day(offer: offer, hub: hub, pick: pick, lead: lead)
         case .listening: listeningCard
+        case .memory: memoryCard
         case .drills: hub
         case .conversation: briefingCard
         case .trees: trees()
-        default: EmptyView()
         }
     }
 
@@ -157,6 +162,19 @@ struct HomeView: View {
         if model.listeningOffered {
             Button { listeningPresented = true } label: {
                 WayInCard(emoji: "🎧", title: Text("listen.title"), subtitle: Text("listen.subtitle"))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: - Memory game
+
+    /// A game over the learner's own words, beside listening: it grades nothing, so it earns no hub chip (`docs/drills.md`).
+    @ViewBuilder
+    private var memoryCard: some View {
+        if model.memoryOffered {
+            Button { memoryPresented = true } label: {
+                WayInCard(emoji: "🃏", title: Text("memory.title"), subtitle: Text("memory.subtitle"))
             }
             .buttonStyle(.plain)
         }

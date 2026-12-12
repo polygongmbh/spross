@@ -3,7 +3,7 @@
  { "slug": "mall", "kind": "noun", "emoji": "🏬" },
  { "slug": "checkout", "kind": "noun", "emoji": "🧾" },
  { "slug": "shop-assistant", "kind": "noun", "emoji": "🧑‍💼", "formEmoji": { "f": "👩‍💼" } },
- { "slug": "shopping-cart", "kind": "noun", "emoji": "🛒" },
+ { "slug": "shopping-cart", "kind": "noun", "emoji": "🛒", "depicts": true },
  { "slug": "offer", "kind": "noun" },
  { "slug": "size", "kind": "noun" },
  { "slug": "to-shop", "kind": "verb", "emoji": "🛍️" },

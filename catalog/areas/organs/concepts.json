@@ -1,5 +1,5 @@
 [
- { "slug": "lung", "kind": "noun", "emoji": "🫁" },
+ { "slug": "lung", "kind": "noun", "emoji": "🫁", "depicts": true },
  { "slug": "liver", "kind": "noun" },
  { "slug": "kidney", "kind": "noun" },
  { "slug": "intestine", "kind": "noun" },

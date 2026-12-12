@@ -292,6 +292,17 @@ class CatalogLintTest {
         }
     }
 
+    /**
+     * A picture that stands in for its word names one word in the whole catalog:
+     * a memory board draws across areas, so two depicted concepts sharing a picture would match two ways.
+     */
+    @Test
+    fun aDepictingPictureNamesOneConcept() {
+        val depicted = catalog.areas.flatMap { it.concepts }.filter { it.depicts }
+        val shared = depicted.groupBy { it.emoji }.filterValues { it.size > 1 }
+        assertTrue(shared.isEmpty(), "pictures depicting several concepts: ${shared.mapValues { (_, c) -> c.map { it.slug } }}")
+    }
+
     /** A group past six areas is a shelf too long to scan folded open; split it where its topic does. */
     @Test
     fun everyGroupHoldsAtMostSixAreas() {

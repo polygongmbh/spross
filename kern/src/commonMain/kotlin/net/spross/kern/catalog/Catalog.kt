@@ -150,6 +150,7 @@ class Catalog internal constructor(
                     // why: idiom emoji is a kind marker, not a per-concept picture —
                     // see IDIOM_EMOJI — applied here so every consumer sees it, never null.
                     emoji = if (concept.kind == CardKind.Idiom) IDIOM_EMOJI else concept.emoji,
+                    depicts = concept.depicts,
                     formEmoji = concept.formEmoji,
                     seedIndex = concept.seedIndex,
                     // why: components without a target realization can never be studied —

@@ -112,6 +112,7 @@ fun HomeScreen(model: AppModel) {
                             }
                         }
                         HomeSection.Listening -> ListenCard(model)
+                        HomeSection.Memory -> MemoryCard(model)
                         HomeSection.Drills -> TrainerHubCard(model)
                         HomeSection.Conversation -> TalkCard(model) { briefingOpen = true }
                         HomeSection.Trees -> TreesAndDays(model, stats?.streak ?: 0, health, locale)

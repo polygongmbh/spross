@@ -14,6 +14,7 @@ enum class HomeSection(val role: PaneRole) {
     VoiceUpgrade(PaneRole.Secondary),
     Day(PaneRole.Primary),
     Listening(PaneRole.Secondary),
+    Memory(PaneRole.Secondary),
     Drills(PaneRole.Primary),
     Conversation(PaneRole.Primary),
     Trees(PaneRole.Secondary),

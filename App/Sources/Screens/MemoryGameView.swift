@@ -1,0 +1,271 @@
+import SwiftUI
+import SprossKern
+
+/// The memory game, opened from its Home card: the setup first, then the board, then the board again.
+/// Which words lie on it, what a flip does and who wins are kern's (`MemoryPool`, `MemoryGames`);
+/// this draws the setup form, the grid and the flips, and books what a cleared board leaves (`AppModel.finishMemory`).
+struct MemoryGameView: View {
+    let model: AppModel
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var pool: MemoryPool?
+    @State private var setup: MemorySetup?
+    @State private var game: MemoryGame?
+    /// Bumped per deal, so a new board starts with a fresh view.
+    @State private var deals = 0
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let pool, let game {
+                    MemoryBoardView(model: model, game: game, again: {
+                        self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
+                        deals += 1
+                    })
+                    .id(deals)
+                } else if let pool, let setup {
+                    MemorySetupView(model: model, pool: pool, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
+                        game = pool.deal(setup: setup, seed: Date().epochMillis)
+                    }
+                }
+            }
+            .navigationTitle(Text("memory.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close) { dismiss() }
+                }
+            }
+        }
+        .onAppear {
+            guard pool == nil, let box = model.box else { return }
+            pool = model.memoryPool()
+            setup = MemorySetup.companion.solo(box: box)
+        }
+    }
+}
+
+/// One board in play, and its result once cleared.
+struct MemoryBoardView: View {
+    let model: AppModel
+    let again: () -> Void
+
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var game: MemoryGame
+    @State private var hide: Task<Void, Never>?
+    @State private var result: MemoryResult?
+    @State private var record = false
+
+    init(model: AppModel, game: MemoryGame, again: @escaping () -> Void) {
+        self.model = model
+        self.again = again
+        _game = State(initialValue: game)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: Theme.spacing.lg) {
+                header
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.spacing.sm),
+                                         count: Int(game.setup.size.columns)),
+                          spacing: Theme.spacing.sm) {
+                    ForEach(game.cards.indices, id: \.self) { cell($0) }
+                }
+                if let result { resultPanel(result) }
+            }
+            .padding(Theme.spacing.lg)
+        }
+        .background(Theme.colors.background.ignoresSafeArea())
+        .onDisappear { hide?.cancel() }
+    }
+
+    // MARK: - Header
+
+    @ViewBuilder
+    private var header: some View {
+        if game.players.count == 1 {
+            Text(verbatim: "\(game.scores.first?.intValue ?? 0) / \(game.cards.count / 2)")
+                .font(Theme.typography.headline)
+                .foregroundStyle(Theme.colors.textSecondary)
+                .accessibilityHidden(true)
+        } else {
+            VStack(spacing: Theme.spacing.sm) {
+                HStack(spacing: Theme.spacing.sm) {
+                    ForEach(game.players.indices, id: \.self) { playerChip($0) }
+                }
+                if !game.finished {
+                    Text("memory.turn \(name(Int(game.turn)))")
+                        .font(Theme.typography.headline)
+                        .foregroundStyle(Theme.colors.textPrimary)
+                }
+            }
+        }
+    }
+
+    private func playerChip(_ index: Int) -> some View {
+        let current = index == Int(game.turn) && !game.finished
+        return VStack(spacing: Theme.spacing.xs) {
+            Text(verbatim: name(index))
+                .font(Theme.typography.caption)
+                .lineLimit(1)
+            Text(verbatim: "\(game.scores[index].intValue)")
+                .font(Theme.typography.headline)
+        }
+        .foregroundStyle(current ? Theme.colors.accent : Theme.colors.textSecondary)
+        .padding(.vertical, Theme.spacing.xs)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                .strokeBorder(Theme.colors.accent, lineWidth: current ? 2 : 0)
+        )
+        .accessibilityElement(children: .combine)
+    }
+
+    /// A player's typed name, or "Player 2".
+    private func name(_ index: Int) -> String {
+        if let typed = game.players[index].name, !typed.isEmpty { return typed }
+        return String(format: ChromeStrings.string("memory.player.default %lld", locale: locale), index + 1)
+    }
+
+    // MARK: - Cells
+
+    private func cell(_ index: Int) -> some View {
+        let card = game.cards[index]
+        let state = game.state(index: Int32(index))
+        return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
+            MemoryCardFace(face: card.face, state: state, reduceMotion: reduceMotion)
+        }
+        .buttonStyle(.plain)
+        .disabled(state == .found || game.finished)
+        .accessibilityLabel(Text("a11y.memory.cell \(Int(game.row(index: Int32(index)))) \(Int(game.column(index: Int32(index))))"))
+        .accessibilityValue(value(card.face, state))
+    }
+
+    private func value(_ face: MemoryFace, _ state: MemoryCardState) -> Text {
+        guard state.shown else { return Text("a11y.memory.down") }
+        let said = faceText(face)
+        return state == .found ? Text("a11y.memory.found \(said)") : (Text.spoken(said, language: face.lang) ?? Text(verbatim: said))
+    }
+
+    private func faceText(_ face: MemoryFace) -> String { face.text ?? face.emoji ?? "" }
+
+    // MARK: - Result
+
+    private func resultPanel(_ result: MemoryResult) -> some View {
+        VStack(spacing: Theme.spacing.md) {
+            Text(headline(result))
+                .font(Theme.typography.title)
+                .foregroundStyle(Theme.colors.textPrimary)
+                .multilineTextAlignment(.center)
+            if record {
+                Text("memory.result.record")
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(Theme.colors.accent)
+            }
+            Button(action: again) {
+                ActionLabel(key: "memory.again", targetLocale: model.targetChromeLocale)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+        }
+        .homeCard()
+    }
+
+    private func headline(_ result: MemoryResult) -> LocalizedStringKey {
+        if result.recordKey != nil { return "memory.result.cleared \(MemoryTime.text(result.elapsedMs))" }
+        let names = result.winners.map { name($0.intValue) }
+        if names.count == 1 { return "memory.result.winner \(names[0])" }
+        return "memory.result.tie \(names.formatted(.list(type: .and)))"
+    }
+
+    // MARK: - Playing
+
+    private func reduce(_ intent: MemoryIntent) {
+        let reduction = MemoryGames.shared.reduce(game: game, intent: intent)
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { game = reduction.game }
+        for effect in reduction.effects {
+            switch onEnum(of: effect) {
+            case .speak(let speak):
+                model.pronounceAloud(speak.text, lang: speak.lang)
+            case .cued(let cued):
+                if case .tone(let tone) = onEnum(of: cued.cue) { Sound.play(tone.kind) }
+            case .armHide(let arm):
+                hide?.cancel()
+                guard !AutoAdvance.screenReaderOn else { break }
+                hide = Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(arm.delayMs))
+                    guard !Task.isCancelled else { return }
+                    reduce(MemoryIntent.Hide.shared)
+                }
+            case .matched(let matched):
+                let halves = game.cards.filter { $0.cardId == matched.cardId }.map { faceText($0.face) }
+                AccessibilityNotification.Announcement(
+                    String(format: ChromeStrings.string("a11y.memory.found %@", locale: locale),
+                           halves.joined(separator: ", "))
+                ).post()
+            case .passed(let passed):
+                AccessibilityNotification.Announcement(
+                    String(format: ChromeStrings.string("memory.turn %@", locale: locale), name(Int(passed.player)))
+                ).post()
+            case .finished(let finished):
+                hide?.cancel()
+                record = model.finishMemory(finished.result)
+                result = finished.result
+            }
+        }
+    }
+}
+
+/// One card of the grid: its back while face down, its word or picture once turned.
+/// The turn is a flip about the vertical axis; with Reduce Motion the face simply changes.
+struct MemoryCardFace: View {
+    let face: MemoryFace
+    let state: MemoryCardState
+    let reduceMotion: Bool
+
+    var body: some View {
+        ZStack {
+            back.opacity(state.shown ? 0 : 1)
+            front
+                .opacity(state.shown ? 1 : 0)
+                .rotation3DEffect(.degrees(reduceMotion ? 0 : 180), axis: (x: 0, y: 1, z: 0))
+        }
+        .aspectRatio(3 / 4, contentMode: .fit)
+        .rotation3DEffect(.degrees(reduceMotion || !state.shown ? 0 : 180), axis: (x: 0, y: 1, z: 0))
+    }
+
+    private var back: some View {
+        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+            .fill(Theme.colors.accent.opacity(Palette.shared.WASH))
+            .overlay(Image(systemName: "leaf").font(.title2).foregroundStyle(Theme.colors.accent))
+    }
+
+    private var front: some View {
+        VStack(spacing: Theme.spacing.xs) {
+            if let emoji = face.emoji {
+                Text(verbatim: emoji).font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+            }
+            if let text = face.text {
+                Text(verbatim: text)
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(Theme.colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(2)
+            }
+        }
+        .padding(Theme.spacing.xs)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                .fill(state == .found ? Theme.colors.success.opacity(Palette.shared.WASH) : Theme.colors.surfaceTint)
+        )
+    }
+}
+
+/// A board's time as "1:23".
+enum MemoryTime {
+    static func text(_ ms: Int64) -> String {
+        Duration.milliseconds(ms).formatted(.time(pattern: .minuteSecond))
+    }
+}

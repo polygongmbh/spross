@@ -9,6 +9,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 - Words you recognize are now answered by picking the meaning after a moment's thought, as on the watch, so a round asks for no judging of yourself and moves faster.
 - Now and then a round lays out a few words beside their meanings to match up, mixing the ones you are struggling with in among the ones you know.
 - Sync, free while in beta, keeps your progress the same on all your phones: sign in with your email address and add another phone by scanning a code.
+- A memory game turns your own words face down, to play alone against the clock or pass around one phone with friends, each learning their own language.
 
 ## 10.0.1 — 2026-12-11
 

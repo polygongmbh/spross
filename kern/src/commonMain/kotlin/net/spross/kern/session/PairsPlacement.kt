@@ -1,8 +1,7 @@
 package net.spross.kern.session
 
 import net.spross.kern.box.BoxState
-import net.spross.kern.box.Statistics
-import net.spross.kern.model.Rating
+import net.spross.kern.box.WordStanding
 import net.spross.kern.model.caseFolded
 
 /**
@@ -10,7 +9,7 @@ import net.spross.kern.model.caseFolded
  *
  * A board takes the place of the next turn and pulls up to [MAX_PAIRS] − 1 more words forward from the next [WINDOW] of the plan,
  * so nothing joins or leaves the round — only the order inside the board is no longer the plan's.
- * It draws a MIX: struggling words (an Again among their last answers), words still being learned, and settled ones, taken in turn,
+ * It draws a MIX ([WordStanding]): struggling words, words still being learned, and settled ones, taken in turn,
  * because telling a struggling word apart from its company is what solidifies it.
  * Only words answered twice stand on a board — a first sight has nothing to recognize,
  * and the second answer is the production every word opens on — and only words whose two faces fit a cell.
@@ -28,9 +27,6 @@ object PairsPlacement {
 
     /** Letters a face may hold and still read in a cell of a two-column board. */
     const val MAX_FACE_CHARS: Int = 24
-
-    /** How many of a word's latest answers an Again counts as recent in. */
-    private const val RECENT: Int = 3
 
     /** The cards of the board that stands next, or null where the next step is a card. */
     fun board(state: SessionRunState): List<String>? {
@@ -60,25 +56,6 @@ object PairsPlacement {
     }
 
     /** Struggling, learning and settled words taken in turn, each group in plan order, the head card first. */
-    private fun mix(box: BoxState, ids: List<String>): List<String> {
-        val head = ids.first()
-        val groups = ids.drop(1).groupBy { group(box, it) }
-        val lanes = Group.entries.map { groups[it].orEmpty().toMutableList() }
-        val mixed = mutableListOf(head)
-        while (lanes.any { it.isNotEmpty() }) {
-            for (lane in lanes) if (lane.isNotEmpty()) mixed += lane.removeAt(0)
-        }
-        return mixed
-    }
-
-    private enum class Group { Struggling, Learning, Settled }
-
-    private fun group(box: BoxState, cardId: String): Group {
-        val sched = box.scheduling.getValue(cardId)
-        return when {
-            sched.log.takeLast(RECENT).any { it.rating == Rating.Again } -> Group.Struggling
-            Statistics.hasSettled(sched) -> Group.Settled
-            else -> Group.Learning
-        }
-    }
+    private fun mix(box: BoxState, ids: List<String>): List<String> =
+        listOf(ids.first()) + WordStanding.interleaved(box, ids.drop(1))
 }
