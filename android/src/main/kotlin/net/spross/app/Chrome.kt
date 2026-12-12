@@ -619,6 +619,31 @@ interface Chrome {
     val a11yMemoryDown: String
     val a11yMemoryFound: String          // %s
 
+    // ── Placement ───────────────────────────────────────────────────────────────
+    val onboardingLevelQuestion: String  // %s = the language being learned
+    val placementLevelStarting: String
+    val placementLevelBasics: String
+    val placementLevelGettingBy: String
+    val placementLevelComfortable: String
+    val placementCount: String           // %1$s %2$s, both [counted]
+    val placementCountNone: String
+    val placementCheckOffer: String
+    val placementCheckTitle: String
+    val placementCheckPlaceholder: String // %s = the language being learned
+    val placementCheckKnown: String
+    val placementCheckMissed: String     // %s
+    val placementCheckResult: String     // %1$s area %2$s [counted]
+    val placementCheckResultCapped: String // %1$s area %2$s [counted]
+    val placementShelfQuestion: String
+    val placementShelfPick: String
+    val placementShelfInOrder: String
+    val placementSettingsTitle: String
+    val placementSettingsValue: String   // %1$s level %2$s [counted]
+    val placementSettingsUnset: String
+    val placementAdjustHint: String
+    val placementApply: String
+    val placementStart: String
+
     // ── Home-screen widget ──────────────────────────────────────────────────────
     val widgetAwaitingTitle: String
     val widgetAwaitingBody: String

@@ -5303,6 +5303,23 @@
         }
       }
     },
+    "onboarding.level.question %@" : {
+      "comment" : "The level question under the learning-language picker, and the title of the level sheet for a new language. %@ = the language being learned, named in the known language.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie viel %@ kannst du schon?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much %@ do you know?"
+          }
+        }
+      }
+    },
     "onboarding.name.question" : {
       "comment" : "The third question of the first page.",
       "localizations" : {
@@ -5467,6 +5484,380 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Welcome to Spross!"
+          }
+        }
+      }
+    },
+    "placement.adjust.hint" : {
+      "comment" : "Under the level choice when changing it in settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhere Vorkenntnisse setzen Wörter in deinen Hain, niedrigere nehmen gesetzte Wörter zurück, die du noch nicht beantwortet hast. Wörter, die du schon wiederholt hast, bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A higher level adds words to your orchard; a lower one takes back placed words you have not answered yet. Words you have reviewed stay."
+          }
+        }
+      }
+    },
+    "placement.apply" : {
+      "comment" : "Applies a changed level in settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übernehmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
+          }
+        }
+      }
+    },
+    "placement.check.known" : {
+      "comment" : "The check's verdict on a word typed right.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewusst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known"
+          }
+        }
+      }
+    },
+    "placement.check.missed %@" : {
+      "comment" : "The check's verdict on a miss or a don't-know. %@ = the word in the language being learned.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wort ist %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The word is %@"
+          }
+        }
+      }
+    },
+    "placement.check.offer" : {
+      "comment" : "Opens the quick check from the level choice.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsicher? Prüf es mit ein paar Wörtern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sure? Check with a few words"
+          }
+        }
+      }
+    },
+    "placement.check.placeholder %@" : {
+      "comment" : "The check's answer field. %@ = the language being learned, named in the known language.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@"
+          }
+        }
+      }
+    },
+    "placement.check.result %@ %@" : {
+      "comment" : "The check's result. %1$@ = the last area passed, %2$@ = words placed, pre-formatted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst Wörter bis %1$@ – rund %2$@ stehen dann in deinem Hain."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You know words through %1$@ — about %2$@ will be in your orchard."
+          }
+        }
+      }
+    },
+    "placement.check.resultCapped %@ %@" : {
+      "comment" : "The check's result when it stopped after its last area still passing. %1$@ = that area, %2$@ = words placed, pre-formatted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst Wörter mindestens bis %1$@ – rund %2$@ stehen dann in deinem Hain."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You know words through %1$@ at least — about %2$@ will be in your orchard."
+          }
+        }
+      }
+    },
+    "placement.check.title" : {
+      "comment" : "Title of the sheet that asks two words per area to find the learner's level.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzer Check"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Check"
+          }
+        }
+      }
+    },
+    "placement.count %@ %@" : {
+      "comment" : "Under the level choice. %1$@ = words the level places, %2$@ = the pair's words, both pre-formatted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rund %1$@ von %2$@ Wörtern stehen dann schon in deinem Hain."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %1$@ of %2$@ words will already be in your orchard."
+          }
+        }
+      }
+    },
+    "placement.count.none" : {
+      "comment" : "Under the level choice when nothing is placed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Hain beginnt leer und wächst Wort für Wort."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your orchard starts empty and grows word by word."
+          }
+        }
+      }
+    },
+    "placement.level.basics" : {
+      "comment" : "Level choice: about a quarter of the pair's words placed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grundlagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The basics"
+          }
+        }
+      }
+    },
+    "placement.level.comfortable" : {
+      "comment" : "Level choice: about three quarters of the pair's words placed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicher"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comfortable"
+          }
+        }
+      }
+    },
+    "placement.level.gettingBy" : {
+      "comment" : "Level choice: about half of the pair's words placed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komme zurecht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting by"
+          }
+        }
+      }
+    },
+    "placement.level.starting" : {
+      "comment" : "Level choice: nothing placed, the orchard starts empty.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganz neu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just starting"
+          }
+        }
+      }
+    },
+    "placement.settings.title" : {
+      "comment" : "Box settings row naming how much of the language the learner said they knew.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorkenntnisse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        }
+      }
+    },
+    "placement.settings.unset" : {
+      "comment" : "Value of the level row for a box never placed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
+    "placement.settings.value %@ %@" : {
+      "comment" : "Value of the level row. %1$@ = the level, %2$@ = words it places, pre-formatted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ Wörter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ words"
+          }
+        }
+      }
+    },
+    "placement.shelf.inOrder" : {
+      "comment" : "The no-area choice in the list of areas to start with: words come in the usual order.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Reihe nach"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In order"
+          }
+        }
+      }
+    },
+    "placement.shelf.pick" : {
+      "comment" : "Opens the list of areas to start with.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an area"
+          }
+        }
+      }
+    },
+    "placement.shelf.question" : {
+      "comment" : "Optional question during setup: an area whose words come first.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Womit willst du anfangen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anything you want to start with?"
+          }
+        }
+      }
+    },
+    "placement.start" : {
+      "comment" : "Opens a new language with the chosen level, from the level sheet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
           }
         }
       }
