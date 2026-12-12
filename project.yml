@@ -108,6 +108,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIBackgroundModes: [audio]
+        # why: the sync screen scans another device's sign-in QR; German in App/Resources/InfoPlist.xcstrings.
+        NSCameraUsageDescription: Spross uses the camera to scan the sign-in code another of your devices shows.
         # why: the recordings arrive as Apple-hosted asset packs, one per language
         # (`RecordingPacks`); the downloader extension shares the app group to hand them over.
         BAAppGroupID: $(APP_GROUP_ID)

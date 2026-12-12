@@ -458,6 +458,42 @@ interface Chrome {
     val settingsBackupCombine: String
     val settingsBackupExportFailed: String
     val settingsBackupImportFailed: String
+    val settingsSyncTitle: String
+    val settingsSyncBeta: String
+    val settingsSyncHint: String
+    val settingsSyncEmail: String
+    val settingsSyncSendCode: String
+    val settingsSyncCodeSent: String      // %s
+    val settingsSyncCode: String
+    val settingsSyncSignIn: String
+    val settingsSyncResend: String
+    val settingsSyncOtherAddress: String
+    val settingsSyncWithDevice: String
+    val settingsSyncWithDeviceHint: String
+    val settingsSyncLinkCode: String
+    val settingsSyncScan: String
+    val settingsSyncSignedIn: String      // %s
+    val settingsSyncLastSynced: String    // %s
+    val settingsSyncNotYet: String
+    val settingsSyncSyncing: String
+    val settingsSyncNow: String
+    val settingsSyncAddDevice: String
+    val settingsSyncAddDeviceHint: String
+    val settingsSyncSignOut: String
+    val settingsSyncSignOutConfirm: String
+    val settingsSyncDelete: String
+    val settingsSyncDeleteConfirm: String
+    val settingsSyncDeleteButton: String
+    val settingsSyncErrorOffline: String
+    val settingsSyncErrorBusy: String
+    val settingsSyncErrorServer: String
+    val settingsSyncErrorWrongCode: String
+    val settingsSyncErrorSignedOut: String
+    val settingsSyncErrorTooLarge: String
+    val settingsSyncErrorNewerApp: String
+    val settingsSyncErrorUnreadable: String
+    val settingsSyncErrorCamera: String
+    val a11ySyncQr: String
     val importLarge: String               // %s
     val importLargeRead: String
     val importWordsTitle: String
