@@ -170,6 +170,10 @@ A verb slug carries `to-` and nothing else does (lint-enforced), so `help`/`to-h
 - `emoji` — optional on EVERY kind, not just nouns.
   It is the engine's meaning cue, shown upfront on a first exposure and on an unsettled produce prompt (`../kern/README.md` §3).
   Which concepts get one, and which must not, is `areas/README.md`.
+- `depicts` — `true` or absent, on a word with an `emoji`:
+  the picture shows the meaning itself, plainly enough to stand in for the word (the memory game's picture faces).
+  Which pictures earn it is `areas/README.md`; the parser rejects it on a phrase or without an emoji,
+  and lint keeps each depicting picture to one concept.
 - `formEmoji` —
   optional, a picture per form tag (`{ "f": "👩‍🏫" }`), which a prompt in that form shows instead of `emoji`.
 - `components` (phrases only) — same-area word slugs the phrase is built from;

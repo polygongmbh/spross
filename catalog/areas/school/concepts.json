@@ -1,7 +1,7 @@
 [
  { "slug": "school", "kind": "noun", "emoji": "🏫" },
- { "slug": "teacher", "kind": "noun", "emoji": "🧑‍🏫", "formEmoji": { "f": "👩‍🏫" } },
- { "slug": "book", "kind": "noun", "emoji": "📖" },
+ { "slug": "teacher", "kind": "noun", "emoji": "🧑‍🏫", "depicts": true, "formEmoji": { "f": "👩‍🏫" } },
+ { "slug": "book", "kind": "noun", "emoji": "📖", "depicts": true },
  { "slug": "pupil", "kind": "noun", "emoji": "🧑‍🎓", "formEmoji": { "f": "👩‍🎓" } },
  { "slug": "classroom", "kind": "noun" },
  { "slug": "lesson", "kind": "noun", "emoji": "🎒" },

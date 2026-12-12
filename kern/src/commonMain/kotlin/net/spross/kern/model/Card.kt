@@ -77,6 +77,12 @@ data class Card(
     val kind: CardKind,
     val area: String,
     val emoji: String?,
+    /**
+     * [emoji] depicts the meaning itself, plainly enough to stand in for the word (🍎 apple, 🐕 dog):
+     * what a face showing the picture alone needs (the memory game's picture deck).
+     * False wherever the picture is only a cue or an anchor (`catalog/areas/README.md`).
+     */
+    val depicts: Boolean = false,
     /** The picture a tagged form wears instead of [emoji] (`f` → 👩‍🏫). */
     val formEmoji: Map<FormTag, String> = emptyMap(),
     /** Global catalog position (groups → areas → concepts), join-independent. */

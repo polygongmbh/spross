@@ -41,6 +41,14 @@ so sharing one with the word it is built from is expected;
 two distinct WORDS in one area sharing a picture is not,
 unless one names the other (`Zähne putzen` may wear the toothbrush's).
 
+**`depicts` marks a picture that IS the word**, one a player could name without the card:
+a concrete thing with an unambiguous picture (🍎 apple, 🐕 dog, 🚲 bicycle),
+where the picture alone stands for the word on a memory face with nothing else to read.
+A loose anchor, an abstract meaning, a picture that also reads as a neighbor
+(🌀 washing machine, ❤️ love, 🐾 animal)
+or one a culture would read differently stays untagged;
+when in doubt, leave it off, because a picture face that misleads is a match nobody can make.
+
 **A card that has not earned its slot moves back; it is deleted only on request.**
 Content is keyed by slug and recordings by the form they speak,
 so a move to a later shelf preserves every realization and every recording,

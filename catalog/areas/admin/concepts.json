@@ -5,7 +5,7 @@
  { "slug": "to-sign", "kind": "verb", "emoji": "🖊️" },
  { "slug": "to-apply-for", "kind": "verb", "emoji": "📮" },
  { "slug": "application", "kind": "noun", "emoji": "📝" },
- { "slug": "id-card", "kind": "noun", "emoji": "🪪" },
+ { "slug": "id-card", "kind": "noun", "emoji": "🪪", "depicts": true },
  { "slug": "passport", "kind": "noun", "emoji": "📘" },
  { "slug": "residence-permit", "kind": "noun", "emoji": "🛂" },
  { "slug": "to-submit", "kind": "verb", "emoji": "📤" },

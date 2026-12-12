@@ -34,6 +34,8 @@ internal data class CatalogConcept(
     val slug: String,
     val kind: CardKind,
     val emoji: String?,
+    /** [emoji] shows the meaning itself, so the picture alone can stand for the word ([net.spross.kern.model.Card.depicts]). */
+    val depicts: Boolean = false,
     /** The picture a tagged form wears instead of [emoji] (`f` → 👩‍🏫). */
     val formEmoji: Map<FormTag, String>,
     /** Same-area word slugs (phrases only). */
