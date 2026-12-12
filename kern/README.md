@@ -183,8 +183,8 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the words a brief hands over as known, and the word scramble's pool.
   Deliberately distinct.
   `MATURED_STABILITY` (120 days) splits the settled words for the tree's fruit and nothing else.
-- **A placed word is the one schedule not replayed from its log alone**:
-  a placement seeds it in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
+- **A placed card is the one schedule not replayed from its log alone**:
+  a placement seeds a word, and the phrases built from placed words, in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
 - **Weight optimization stays out of scope.**
 
 ## 6. Box / Session semantics

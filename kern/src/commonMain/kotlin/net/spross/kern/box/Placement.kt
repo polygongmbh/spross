@@ -35,8 +35,8 @@ data class BoxPlacement(val throughArea: String?, val at: Instant)
 /**
  * The pair's shelves of single words in seed order, and where each [PlacementLevel]'s floor falls on them.
  *
- * Single words alone: a phrase's lesson is the sentence, so phrases stay unscheduled
- * and unlock from their seeded words through the usual gate. The learner's own words are theirs to start, never placed.
+ * The floors count single words alone; phrases are placed along with their words ([Placing]).
+ * The learner's own words are theirs to start, never placed.
  * Built from the join, so every pair gets its own figures — coverage is not uniform across pairs.
  */
 class PlacementLadder(cards: Collection<Card>) {
@@ -89,7 +89,7 @@ class PlacementLadder(cards: Collection<Card>) {
 
     /**
      * The areas a placement through [throughArea] leaves to learn, in seed order — what a learner may pick to start with,
-     * queued through [BoxBrowser.queueableCardIds]. A placed area has only its phrases left, which unlock on their own.
+     * queued through [BoxBrowser.queueableCardIds].
      */
     fun areasAfter(throughArea: String?): List<String> = areas.drop(areas.indexOf(throughArea) + 1)
 
@@ -113,37 +113,59 @@ class PlacementLadder(cards: Collection<Card>) {
  * and the frontier, where a placement is likeliest wrong, comes first.
  * Its difficulty is a first Good's, neither a word found hard nor one the scheduler would inflate.
  * A wrong placement corrects itself: a miss lapses the word onto the ordinary ladder.
+ *
+ * A phrase is placed with its words: one built from placed words, or — naming none — standing among them in the order.
+ * It starts at [PHRASE_SHARE] of its weakest word's seed: the learner knows the words, but nobody has asked the sentence,
+ * and following its words keeps the phrases spread over the same months rather than coming due together.
+ * Idioms stay unplaced, since knowing the words says nothing about the figure.
  */
 internal object Placing {
     const val FIRST_STABILITY: Double = 150.0
     const val LAST_STABILITY: Double = 45.0
+    const val PHRASE_SHARE: Double = 0.5
 
     /**
-     * [state] placed through [throughArea]: every single word up to it that the box has not scheduled or queued gains a seed,
-     * and every placed word past it nobody has answered or suspended loses its seed, recorded as forgotten
+     * [state] placed through [throughArea]: every single word up to it, and every phrase placed with them,
+     * that the box has not scheduled or queued gains a seed;
+     * every placed card past it nobody has answered or suspended loses its seed, recorded as forgotten
      * so another device's copy of it does not bring it back ([BoxState.forgottenAt]).
-     * Reviewed, queued and suspended words and phrases stay as they are.
+     * Reviewed, queued and suspended cards stay as they are.
      */
     fun place(state: BoxState, throughArea: String?, at: Instant): BoxState {
         val ladder = PlacementLadder(state.cards.values)
-        val seeded = ladder.seededIds(throughArea)
-        val keep = seeded.toSet()
-        val words = ladder.shelves.flatMapTo(mutableSetOf()) { it.words }
+        val words = ladder.seededIds(throughArea)
+        val wordSeeds = words.withIndex().associate { (index, id) -> id to stability(index, words.size) }
+        val seeds = wordSeeds + phraseSeeds(state, words, wordSeeds)
         val queued = state.queued.toSet()
         val difficulty = rounded(Fsrs(state.config.fsrsParameters()).initialDifficulty(Rating.Good))
-        val added = seeded.withIndex()
-            .filter { (_, id) -> state.scheduling[id] == null && id !in queued }
-            .associate { (index, id) ->
-                id to origin(id, CardSeed(at, MemoryState(stability(index, seeded.size), difficulty)))
-            }
+        val added = seeds
+            .filterKeys { id -> state.scheduling[id] == null && id !in queued }
+            .mapValues { (id, stability) -> origin(id, CardSeed(at, MemoryState(stability, difficulty))) }
         val dropped = state.scheduling.values
-            .filter { it.seed != null && it.log.isEmpty() && !it.suspended && it.cardId in words && it.cardId !in keep }
+            .filter { it.seed != null && it.log.isEmpty() && !it.suspended && it.cardId in state.cards && it.cardId !in seeds }
             .map { it.cardId }
         return state.copy(
             scheduling = state.scheduling - dropped.toSet() + added,
             forgottenAt = state.forgottenAt + dropped.associateWith { at },
             placement = BoxPlacement(throughArea?.takeIf { ladder.shelfIndex(it) >= 0 }, at),
         )
+    }
+
+    /** Each phrase placed with [words] → its seed, [PHRASE_SHARE] of its weakest word's. */
+    private fun phraseSeeds(state: BoxState, words: List<String>, wordSeeds: Map<String, Double>): Map<String, Double> {
+        val frontier = words.lastOrNull()?.let { state.cards.getValue(it).seedIndex } ?: return emptyMap()
+        return state.cards.values
+            .filter { it.kind == CardKind.Phrase && it.area != OwnWords.AREA }
+            .mapNotNull { phrase ->
+                val parts = phrase.components.filter { it in state.cards }
+                val leans = when {
+                    parts.isNotEmpty() -> parts.takeIf { part -> part.all { it in wordSeeds } }
+                    phrase.seedIndex > frontier -> null
+                    else -> listOf(words.lastOrNull { state.cards.getValue(it).seedIndex < phrase.seedIndex } ?: words.first())
+                } ?: return@mapNotNull null
+                phrase.id to rounded(leans.minOf { wordSeeds.getValue(it) } * PHRASE_SHARE)
+            }
+            .toMap()
     }
 
     private fun stability(index: Int, count: Int): Double {

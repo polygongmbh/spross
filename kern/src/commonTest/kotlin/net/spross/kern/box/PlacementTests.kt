@@ -12,11 +12,18 @@ import net.spross.kern.store.StoredBox
 /** Starting a box grown: where each level's floor falls, what a placement seeds, and how it is adjusted and travels. */
 class PlacementTests {
 
-    /** Four shelves of ten words (w01…w40), a phrase on the first and an own word. */
+    /**
+     * Four shelves of ten words (w01…w40), an own word, and three phrases:
+     * p1 built from w01 and w02, p2 from w05 and w25, p3 naming no words among the second shelf's.
+     */
     private val words = (1..40).map { Box.word(it, area = "area" + ((it - 1) / 10 + 1)) }
-    private val phrase = Box.phrase("p1", components = listOf("w01", "w02"), seedIndex = 5)
+    private val phrases = listOf(
+        Box.phrase("p1", components = listOf("w01", "w02"), seedIndex = 5),
+        Box.phrase("p2", components = listOf("w05", "w25"), seedIndex = 6),
+        Box.phrase("p3", components = emptyList(), area = "area2", seedIndex = 15),
+    )
     private val own = Box.word(99, area = OwnWords.AREA)
-    private val fresh = Box.state(words + phrase + own)
+    private val fresh = Box.state(words + phrases + own)
     private val ladder = PlacementLadder(fresh.cards.values)
 
     private val day2 = Box.plusDays(Box.day1, 1.0)
@@ -36,10 +43,26 @@ class PlacementTests {
     }
 
     @Test
-    fun onlySingleCatalogWordsArePlaced() {
+    fun theWordsAndThePhrasesBuiltFromThemArePlaced() {
         assertEquals(40, ladder.wordCount)
         val box = placed(PlacementLevel.Comfortable)
-        assertEquals((1..30).map { Box.id(it) }.toSet(), seeded(box))
+        assertEquals((1..30).map { Box.id(it) }.toSet() + listOf("p1", "p2", "p3"), seeded(box))
+    }
+
+    /** A phrase follows its words: placed once they all are, below the weakest of them. */
+    @Test
+    fun aPhraseStartsPlacedBelowItsWordsOnceTheyAllAre() {
+        val box = placed(PlacementLevel.Basics)
+        assertEquals((1..10).map { Box.id(it) }.toSet() + "p1", seeded(box))
+        val stability = { id: String -> box.scheduling.getValue(id).memory!!.stability }
+        assertTrue(stability("p1") < minOf(stability("w01"), stability("w02")))
+    }
+
+    /** A phrase naming no words is placed where it stands among placed words. */
+    @Test
+    fun aPhraseNamingNoWordsFollowsItsPlaceInTheOrder() {
+        assertTrue("p3" !in seeded(placed(PlacementLevel.Basics)))
+        assertTrue("p3" in seeded(placed(PlacementLevel.GettingBy)))
     }
 
     @Test
@@ -69,7 +92,7 @@ class PlacementTests {
         assertTrue(stabilities.first() >= MATURED_STABILITY)
         assertTrue(stabilities.last() >= SETTLED_STABILITY && stabilities.last() < MATURED_STABILITY)
         assertEquals(stabilities.sortedDescending(), stabilities)
-        assertEquals(0, BoxEngine.dueCount(box, Box.plusDays(Box.day1, 30.0)))
+        assertEquals(0, BoxEngine.dueCount(box, Box.plusDays(Box.day1, 15.0)))
     }
 
     @Test
@@ -81,16 +104,16 @@ class PlacementTests {
     @Test
     fun theNextNewWordIsTheFirstOfTheEntryShelf() {
         val box = placed(PlacementLevel.GettingBy)
-        val next = Growth.newCandidates(box, budget = 2, capacity = 2).newCards
-        assertEquals(listOf("w21"), next)
+        val next = Growth.newCandidates(box, budget = 1, capacity = 1)
+        assertEquals(listOf("w21"), next.newCards + next.unlockedPhrases)
     }
 
-    /** Lowering takes back the placed words past the new floor nobody answered; a word answered since stays. */
+    /** Lowering takes back the placed words and phrases past the new floor nobody answered; a word answered since stays. */
     @Test
     fun loweringKeepsWhatWasAnswered() {
         val answered = Box.answered(placed(PlacementLevel.Comfortable), "w25", Rating.Good, day2)
         val lowered = placed(PlacementLevel.Basics, answered, day2)
-        assertEquals((1..10).map { Box.id(it) }.toSet() + "w25", seeded(lowered))
+        assertEquals((1..10).map { Box.id(it) }.toSet() + "w25" + "p1", seeded(lowered))
     }
 
     @Test
