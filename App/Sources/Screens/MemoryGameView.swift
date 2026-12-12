@@ -37,6 +37,7 @@ struct MemoryGameView: View {
                 }
             }
         }
+        .measuresWindowPanes()
         .onAppear {
             guard pool == nil, let box = model.box else { return }
             pool = model.memoryPool()

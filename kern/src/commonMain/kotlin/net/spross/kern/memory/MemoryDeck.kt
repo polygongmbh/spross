@@ -26,11 +26,22 @@ enum class MemoryFaces {
     Pictures,
 }
 
-/** How many pairs a board holds, and the columns its grid stands in — what a screen reader names a card's place by. */
-enum class MemorySize(val pairs: Int, val columns: Int) {
+/**
+ * How many pairs a board holds, and the columns its grid stands in — what a screen reader names a card's place by.
+ * The [wide] boards are offered only where the window is wide ([offered]): on a phone held upright their cards would not read.
+ */
+enum class MemorySize(val pairs: Int, val columns: Int, val wide: Boolean = false) {
     Small(6, 3),
     Medium(8, 4),
     Large(10, 4),
+    ExtraLarge(12, 6, wide = true),
+    Huge(15, 6, wide = true),
+    ;
+
+    companion object {
+        /** The sizes a window offers: [wide] is the platform's reading of kern's `WindowPanes.split`. */
+        fun offered(wide: Boolean): List<MemorySize> = entries.filter { wide || !it.wide }
+    }
 }
 
 /**
@@ -43,6 +54,12 @@ data class MemorySetup(val players: List<MemoryPlayer>, val translation: Languag
     fun seating(count: Int): MemorySetup {
         val seated = count.coerceIn(1, MAX_PLAYERS)
         return copy(players = players.take(seated) + List((seated - players.size).coerceAtLeast(0)) { MemoryPlayer(null) })
+    }
+
+    /** The setup in a window that is [wide] or not: a board the window no longer offers steps down to the largest it does. */
+    fun within(wide: Boolean): MemorySetup {
+        val offered = MemorySize.offered(wide)
+        return if (size in offered) this else copy(size = offered.last())
     }
 
     companion object {
@@ -85,10 +102,10 @@ class MemoryPool internal constructor(
     fun capacity(translation: Language, faces: MemoryFaces): Int =
         pick(WordStanding.interleaved(box, met), translation, faces, Int.MAX_VALUE).size
 
-    /** The board sizes that can be dealt showing [faces], translated into [translation]. */
-    fun sizes(translation: Language, faces: MemoryFaces): List<MemorySize> {
+    /** The board sizes a window ([MemorySize.offered]) can be dealt showing [faces], translated into [translation]. */
+    fun sizes(translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
         val capacity = capacity(translation, faces)
-        return MemorySize.entries.filter { it.pairs <= capacity }
+        return MemorySize.offered(wide).filter { it.pairs <= capacity }
     }
 
     /** A fresh board for [setup], its words and its layout drawn from [seed]; null where the pool cannot fill it. */

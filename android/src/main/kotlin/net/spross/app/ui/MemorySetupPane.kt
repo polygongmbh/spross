@@ -30,6 +30,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -55,7 +56,11 @@ import net.spross.kern.memory.MemorySize
 internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySetup, onChange: (MemorySetup) -> Unit, play: () -> Unit) {
     val chrome = model.chrome
     val catalog = model.catalog ?: return
-    val playable = setup.size in pool.sizes(setup.translation, setup.faces)
+    // Whether the window offers the wide boards: kern's two-pane reading of its width.
+    val wide = splitWindow()
+    val playable = setup.size in pool.sizes(setup.translation, setup.faces, wide)
+    // why: a foldable closing under a wide-only board would leave no segment picked; it steps down to one offered.
+    LaunchedEffect(wide) { setup.within(wide).takeIf { it != setup }?.let(onChange) }
 
     fun update(index: Int, player: MemoryPlayer) =
         onChange(setup.copy(players = setup.players.toMutableList().also { it[index] = player }))
@@ -83,7 +88,7 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         }
 
         SetupTitle(chrome.memorySetupSize)
-        Segments(MemorySize.entries, setup.size, { chrome.memorySizePairs.format(it.pairs) }) { onChange(setup.copy(size = it)) }
+        Segments(MemorySize.offered(wide), setup.size, { chrome.memorySizePairs.format(it.pairs) }) { onChange(setup.copy(size = it)) }
         val best = model.memoryRecords.best(MemoryGames.recordKey(setup.size, setup.faces))
         val note = when {
             !playable -> chrome.memorySetupShort

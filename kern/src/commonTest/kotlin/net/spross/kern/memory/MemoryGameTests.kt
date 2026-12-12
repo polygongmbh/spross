@@ -75,7 +75,7 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
         assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
-        assertEquals(listOf(MemorySize.Small), pool.sizes("de", MemoryFaces.Pictures))
+        assertEquals(listOf(MemorySize.Small), pool.sizes("de", MemoryFaces.Pictures, wide = false))
     }
 
     /** A German owner's table reading English: every pair is the Swahili word and its English translation. */
@@ -86,6 +86,15 @@ class MemoryGameTests {
         val game = assertNotNull(pool.deal(setup(translation = "en"), seed = 5))
         val pairs = game.cards.groupBy { it.cardId }.values.map { cards -> cards.map { it.face.lang }.toSet() }
         assertTrue(pairs.all { it == setOf("sw", "en") })
+    }
+
+    @Test
+    fun aWideWindowOffersBiggerBoards() {
+        val pool = MemoryPool.of(null, box(words = 40))
+        val narrow = pool.sizes("de", MemoryFaces.Words, wide = false)
+        val wide = pool.sizes("de", MemoryFaces.Words, wide = true)
+        assertTrue(wide.containsAll(narrow))
+        assertTrue(wide.maxOf { it.pairs } > narrow.maxOf { it.pairs })
     }
 
     @Test

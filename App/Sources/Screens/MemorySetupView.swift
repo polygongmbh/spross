@@ -12,9 +12,10 @@ struct MemorySetupView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.windowPanes) private var panes
 
     var body: some View {
-        let sizes = pool.sizes(translation: setup.translation, faces: setup.faces)
+        let sizes = pool.sizes(translation: setup.translation, faces: setup.faces, wide: wide)
         let playable = sizes.contains(setup.size)
         Form {
             Section("memory.setup.players") {
@@ -39,7 +40,7 @@ struct MemorySetupView: View {
             }
             Section {
                 Picker("memory.setup.size", selection: size) {
-                    ForEach(MemorySize.allCases, id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
+                    ForEach(MemorySize.companion.offered(wide: wide), id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
                 }
                 .pickerStyle(.segmented)
             } header: {
@@ -53,6 +54,8 @@ struct MemorySetupView: View {
                 }
             }
         }
+        // why: a foldable closing under a wide-only board would leave no segment picked; it steps down to one offered.
+        .onChange(of: wide, initial: true) { _, wide in setup = setup.within(wide: wide) }
         .safeAreaInset(edge: .bottom) {
             Button(action: play) {
                 ActionLabel(key: "memory.setup.play", targetLocale: model.targetChromeLocale)
@@ -62,6 +65,9 @@ struct MemorySetupView: View {
             .padding(Theme.spacing.lg)
         }
     }
+
+    /// Whether the window offers the wide boards: kern's two-pane reading of its width.
+    private var wide: Bool { panes?.split ?? false }
 
     // MARK: - Faces
 
