@@ -18,7 +18,9 @@ Neighbors: the snapshots they decode `snapshots.md`, the review card on the phon
 - Watch: one graded **multiple-choice** loop —
   the watch never types, and the options arrive ranked from kern so that nothing but meaning tells the answer from its company:
   (`MultipleChoice`).
-  No self-grading: correctness and response time derive the rating.
+  No self-grading: correctness and response time derive the rating (`ChoiceGrading`, the phones' own table):
+  an answer travels as its facts and the phone's kern books the rating,
+  while the wrist reads kern's figures off the snapshot for its pause and its instant feedback.
   Every question shows its prompt alone first, for as long as the Good window gives the prompt's own characters,
   so the answer is recalled before options can be spotted; a tap shows them early, the response clock starts when they appear,
   and VoiceOver skips the pause.

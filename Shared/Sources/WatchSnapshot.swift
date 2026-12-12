@@ -45,7 +45,7 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
     }
 
     /// The one version this build reads (kern `WatchSnapshotBuilder.SCHEMA_VERSION`).
-    static let currentSchemaVersion = 8
+    static let currentSchemaVersion = 9
 
     var schemaVersion: Int
     /// The language the watch's and the complication's chrome is written in,
@@ -56,22 +56,25 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
     /// Epoch milliseconds of the build.
     var generated: Int64
     var entries: [Entry]
+    /// Kern's `ChoiceGrading` figures — what the pause and the rating's preview read.
+    var grading: WatchGrading
     /// The last rating the watch gave each card answered against THIS snapshot
     /// (queued as events, removed from the local due list) — what practice
     /// reads until the phone's reschedule arrives. Absent in phone-built JSON.
     var answers: [String: WatchRating] = [:]
 
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, chromeLanguage, pair, generated, entries, answers
+        case schemaVersion, chromeLanguage, pair, generated, entries, grading, answers
     }
 
     init(schemaVersion: Int, chromeLanguage: String, pair: String, generated: Int64, entries: [Entry],
-         answers: [String: WatchRating] = [:]) {
+         grading: WatchGrading, answers: [String: WatchRating] = [:]) {
         self.schemaVersion = schemaVersion
         self.chromeLanguage = chromeLanguage
         self.pair = pair
         self.generated = generated
         self.entries = entries
+        self.grading = grading
         self.answers = answers
     }
 
@@ -89,6 +92,7 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
         pair = try container.decode(String.self, forKey: .pair)
         generated = try container.decode(Int64.self, forKey: .generated)
         entries = try container.decode([Entry].self, forKey: .entries)
+        grading = try container.decode(WatchGrading.self, forKey: .grading)
         answers = try container.decodeIfPresent([String: WatchRating].self,
                                                 forKey: .answers) ?? [:]
     }

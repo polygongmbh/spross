@@ -37,7 +37,7 @@ final class WatchModel {
     /// the quiz marks a quick one's speed, never names it (`WatchFeedback`).
     private(set) var lastRating: WatchRating?
     /// False while a prompt stands alone for its recall pause
-    /// (`WatchGrading.recallPauseMs`); a tap or the pause running out shows the options.
+    /// (kern `ChoiceGrading.recallPauseMs`); a tap or the pause running out shows the options.
     private(set) var optionsShown = true
     /// Raised for a moment after a wrong pick; the quiz washes the screen red.
     private(set) var wrongFlash = false
@@ -189,7 +189,7 @@ final class WatchModel {
 
         let elapsedMs = Int(Date().timeIntervalSince(questionShownAt) * 1000)
         let optionChars = question.options.joined().count
-        let rating = WatchGrading.rating(correct: correct, elapsedMs: elapsedMs,
+        let rating = snap.grading.rating(correct: correct, elapsedMs: elapsedMs,
                                          optionChars: optionChars)
         lastRating = rating
         // why: every answer answers back, and in the shape of the rating it
@@ -197,7 +197,8 @@ final class WatchModel {
         WKInterfaceDevice.current().play(WatchFeedback.haptic(forRating: rating))
         if !correct { raiseWrongFlash() }
 
-        connectivity.send(WatchAnswerEvent(cardId: id, rating: rating, date: Date()))
+        connectivity.send(WatchAnswerEvent(cardId: id, rating: rating, date: Date(), correct: correct,
+                                           elapsedMs: elapsedMs, optionChars: optionChars))
         // Every answer is an FSRS review, second lap included; locally only the
         // latest rating stays — the due count skips the card, practice orders by it.
         snap.answers[id] = rating
@@ -312,7 +313,7 @@ final class WatchModel {
         }
         optionsShown = false
         let prompt = entry.isRecognize ? entry.promptForm : entry.sourceText
-        let pause = WatchGrading.recallPauseMs(promptChars: prompt.count)
+        let pause = snapshot?.grading.recallPauseMs(promptChars: prompt.count) ?? 0
         // why: the pause running out shows the options and starts the response clock.
         recallPause = Task { @MainActor [weak self] in
             try? await Task.sleep(for: .milliseconds(pause))

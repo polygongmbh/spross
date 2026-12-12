@@ -5,43 +5,28 @@ enum WatchRating: String, Codable, Sendable {
     case again, hard, good, easy
 }
 
-/// Response-time → FSRS rating for the watch's multiple-choice practice.
-/// The watch has no keyboard, so it grades by RECOGNITION latency:
-/// a fast right tap earns a higher rating, a slow one less, and a wrong one Again.
-///
-/// Policy: breadth of exposure over perfect single-word retention — Easy is a
-/// deliberate, reachable rating, so effortless words stretch out fast and make
-/// room for new material.
-///
-/// Differs from the phone's kern `SelfGrading` on purpose: picking one of four
-/// options is recognition, not recall, and a slow right tap may be a guess, so
-/// the clock here grades down to Hard as well as up to Easy.
-enum WatchGrading {
+/// Kern's `ChoiceGrading` figures as the snapshot ships them (`WatchSnapshot.grading`).
+/// The rating the schedule books is the phone's kern's, from the facts the answer event carries
+/// (`WatchAnswerEvent`); the wrist reads the same figures for its recall pause
+/// and for the haptic and speed mark it answers with at once.
+struct WatchGrading: Codable, Sendable, Equatable {
+    var baseMs: Int
+    var perCharMs: Int
+    var easyFactor: Double
 
-    // Field-calibratable — reading four options costs time, more for long
-    // words, so the "fast" budget scales with the total option text length.
-    static let baseMs = 1800       // fixed reading/react floor
-    static let perCharMs = 15      // per displayed option character
-    static let easyFactor = 0.5    // Easy window is the inner half of Good
+    /// The Good window over `chars` characters.
+    private func budgetMs(chars: Int) -> Int { baseMs + perCharMs * chars }
 
-    /// The time it takes to read `chars` characters and act on them — the Good window.
-    static func budgetMs(chars: Int) -> Int { baseMs + perCharMs * chars }
+    /// How long a prompt stands alone before its options appear (`ChoiceGrading.recallPauseMs`).
+    func recallPauseMs(promptChars: Int) -> Int { budgetMs(chars: promptChars) }
 
-    /// How long a prompt stands alone before its options appear:
-    /// the Good window over the PROMPT, so recall gets as long as the word takes to read.
-    /// Trying to recall before the options can do the recalling for you is what makes
-    /// a multiple-choice question practice rather than a spotting game.
-    static func recallPauseMs(promptChars: Int) -> Int { budgetMs(chars: promptChars) }
-
-    /// Again when wrong; else Easy very fast, Good fast, Hard slow —
-    /// thresholds scaled by the total option characters, timed from when the options appear.
-    static func rating(correct: Bool, elapsedMs: Int, optionChars: Int) -> WatchRating {
+    /// The rating kern books for this answer (`ChoiceGrading.rating`), for the wrist's own feedback.
+    func rating(correct: Bool, elapsedMs: Int, optionChars: Int) -> WatchRating {
         guard correct else { return .again }
-        let goodBudget = Double(budgetMs(chars: optionChars))
-        let easyBudget = goodBudget * easyFactor
+        let good = Double(budgetMs(chars: optionChars))
         let elapsed = Double(elapsedMs)
-        if elapsed <= easyBudget { return .easy }
-        if elapsed <= goodBudget { return .good }
+        if elapsed <= good * easyFactor { return .easy }
+        if elapsed <= good { return .good }
         return .hard
     }
 }
