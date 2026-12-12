@@ -22,8 +22,8 @@ import net.spross.kern.repoRoot
  * > A type kern MINTS is a type kern decides. A type kern only ever READS is an INPUT, and a
  * > platform is exactly where an input should be born.
  *
- * That is what keeps `SelfGrading.Verdict` out of it: kern only ever reads a Verdict, because
- * the learner is the one who presses it. The shape scanned for is the enum, which is what the
+ * That is what keeps an input such as `PresentationRole` out of it: kern reads it back, but a platform
+ * hands it in. The shape scanned for is the enum, which is what the
  * repo's decisions are spelled as; a sealed hierarchy carries its own payload and is read
  * through `is`, which this cannot tell apart from minting.
  *

@@ -18,7 +18,6 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Needs a decision
 
-- Research on the early role balance (2026-11-01) suggests a failed Produce be followed by Recognize rather than another Produce, which the count-based role cycle cannot see (`model/Presentation.kt` `presentationRole`) — worth reading the last answer for it?
 - A missed letter-name tile question opens its card although the tiles already mark the answer (`DrillRunProgress.showsAnswer`) —
   keep it closed there, as iOS once did?
 - The repo grants nobody anything —
@@ -28,7 +27,6 @@ Neighbors: catalog content `../catalog/backlog.md`.
   since `fb7668f4` dropped the lap jitter —
   should words of similar standing reorder again, and does kern or Swift decide it?
   (`WatchModel.practiceLap`)
-- Phone recognition could ask by multiple choice after the watch's recall pause instead of self-grading, with time-based ratings moved into kern so iOS, Android and the watch grade alike (`WatchGrading`, `review.md`).
 - `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
   port it to the catalog join or delete it.
 - Android ships every recording: the APK carries all of `catalog/audio/` (207 MB), and per-language Play asset packs wait on a Play listing (`plans/audio-delivery.md`).

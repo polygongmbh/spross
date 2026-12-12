@@ -1,5 +1,5 @@
 # Review — how a card asks for a word and what an answer does
-Which form a prompt shows, by sight or by ear, typed or recalled, when the picture appears, what each answer earns, and the one card every question is drawn from; each rule's mechanics are the KDoc on the kern type it names.
+Which form a prompt shows, by sight or by ear, typed or picked, when the picture appears, what each answer earns, and the one card every question is drawn from; each rule's mechanics are the KDoc on the kern type it names.
 Neighbors: the evidence behind the schedule `scheduling.md`, what a card says aloud `audio.md`, the screens around it `design.md`.
 
 ## What a prompt shows
@@ -18,13 +18,27 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   A miss reveals both and is never retyped,
   and the reveal never NAMES another concept's target word, since that would teach in the language being learned.
   "Can't listen right now?" puts the word on the card for the rest of the run and changes nothing the answer is worth (`SessionRunState.cannotListen`).
-- **A settled word's produce turn is typed every other time** (`turnAnswer`):
+- **A settled word's produce turn is typed every other time** (`turnAnswer`), and picked off options in between:
   writing is the strongest recall and the one that teaches spelling,
   but once a word has settled, typing every turn mostly buys time spent typing,
   and the breadth goal is better served by more words per minute.
+- **Every turn that is not typed is multiple choice, as on the watch** (`TurnAnswer.Chosen`) —
+  recognition always, the first exposure included, and a settled word's untyped produce or hear turn.
+  The prompt stands alone for a recall pause, so the answer is recalled before it can be spotted (a tap on the blank tiles brings them early, a screen reader gets them at once);
+  then the answer and three words the learner has met, ranked so that only meaning tells them apart (`MultipleChoice`), in the language the answer is in.
+  A pick is graded by correctness and latency (`ChoiceGrading`, Easy reachable), never by the learner's own word, which overrates what they know;
+  "don't know" is an honest Again and takes the guessing out of a quarter chance;
+  the card opens on the answer after every pick — picture, synonyms, notes — which removes most of what a wrong pick would teach.
+- **Now and then a board of pairs stands in for several turns** (`PairsPlacement`, `PairsBoard`):
+  four to six words met at least twice, each beside its meaning in shuffled columns, matched by tapping one and then the other.
+  It mixes words still landing, words lapsed lately and settled ones, since telling a struggling word apart from its company is what solidifies it,
+  and it pulls them forward from the next stretch of the plan, so the round's count stays the one promised.
+  Each card is booked once, when the board is cleared:
+  the first tap of a wrong pair Again (the word that was not known), the face wrongly paired with it Hard, a clean match Good, never Easy —
+  the board's time is shared, so no card's speed can be read off it.
 - **The picture comes up front only on a produce turn of a word still landing** (`emojiCue`), and on the reveal everywhere else:
-  on a self-graded card the picture depicts the very concept asked for,
-  and "the emoji was obvious" reaches the button exactly like "I knew the word".
+  beside the options the picture depicts the very concept asked for,
+  and a pick read off it reaches the schedule exactly like knowing the word.
 
 ## The turn
 
@@ -34,7 +48,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   and that an explicit button replaces a beat where no timer may run, is kern's.
 - What each branch earns:
   a clean answer its exact rating, a typo or a borrowed meaning an almost held until the owed form has been seen,
-  a finished retype after a miss Hard, a given-up retype an honest Again, a self-grade `SelfGrading`'s.
+  a finished retype after a miss Hard, a given-up retype or a blank check an honest Again, a pick `ChoiceGrading`'s.
 - **A miss keeps the field open**, primed to the words already right,
   and keeps the refused word whole for a report (`TurnState.rejectedAnswer`).
 - **A missed word that has not settled is written out once with the answer in view** (`CopyStep`):
@@ -42,8 +56,8 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 
 ## The question on screen
 
-- **One `Question` per card on screen**, a review card and a drill task alike,
-  and one `AnswerControls` under it:
+- **One `Question` per card on screen**, a review card and a drill task alike, and one `AnswerControls` under it
+  (a board of pairs is the one screen that asks several cards at once, and draws only its faces):
   each app draws every card and every answer area from one component,
   and nothing in either is worded or placed.
   A drill's run state declares both with no default, so a new drill cannot ship without ruling on its card.
@@ -56,6 +70,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 
 - A recall made in the head practices about as well as one given aloud (Smith, Roediger & Karpicke 2013, *JEP: LMC* 39(6)) — the settled word's untyped produce turn.
 - A miss is learned from once the answer is shown (Pashler et al. 2005, *JEP: LMC* 31(1)) — the write-out.
-- Learners overrate what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)), and response time has driven an adaptive scheduler well (Mettler, Massey & Kellman 2016, *JEP: General* 145(7)) — Easy earned by the clock.
+- Learners overrate what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)), and response time has driven an adaptive scheduler well (Mettler, Massey & Kellman 2016, *JEP: General* 145(7)) — a pick instead of a self-grade, Easy earned by the clock.
+- Competitive, plausible lures make multiple choice retrieval practice (Little, Bjork, Bjork & Angello 2012, *Psychological Science*), holding the options back while the learner tries to recall improves delayed retention (van den Broek et al. 2023, *Journal of Educational Psychology*), and feedback after the pick removes most of what a chosen lure would teach (Butler & Roediger 2008, *Memory & Cognition* 36(3)).
 - The picture up front is a fading cue, support while a word is weak and withdrawn once it lands, which helps where plain retrieval fails (Fiechter & Benjamin 2018, *Psychonomic Bulletin & Review* 25; Finley et al. 2011, *JML*).
 - On the reveal once the word has landed: pictures that help retrieve the answer lower recall days later, the same pictures after the attempt do not (van den Broek et al. 2021, "Images that reveal the answer reduce vocabulary learning", *Journal of Educational Psychology* 113(8)).

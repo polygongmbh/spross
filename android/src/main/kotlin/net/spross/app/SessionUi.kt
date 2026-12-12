@@ -19,7 +19,7 @@ import net.spross.kern.session.SessionRun
 import net.spross.kern.session.SessionRunState
 
 data class SessionUi(
-    val card: Card?,               // null ⇒ drained: show the summary
+    val card: Card?,               // null ⇒ a board or, drained, the summary
     val role: PresentationRole?,
     val promptForm: PromptForm?,   // the form the turn asks with (`turnPrompt`)
     /** Whether a produce or hear turn is typed or recalled; [TurnAnswer.Typed] elsewhere. */
@@ -39,6 +39,8 @@ data class SessionUi(
     val canPracticeMore: Boolean,
     /** What the finished round's summary says; null while a card is up. */
     val summary: RoundSummary? = null,
+    /** The cards of the pairs board on screen; null where the step is a card or the summary. */
+    val board: List<String>? = null,
 )
 
 private fun AppModel.hasArrived(cardId: String): Boolean =
@@ -65,6 +67,13 @@ private fun AppModel.audible(card: Card): Boolean {
 internal fun AppModel.sessionUiFor(active: SessionRunState): SessionUi {
     val state = active.box
     val card = active.currentCardId?.let { state.cards[it] }
+    active.boardCardIds?.let { board ->
+        return SessionUi(
+            card = null, role = null, promptForm = null, emojiCue = null,
+            segments = active.segments, remaining = active.remaining,
+            canPracticeMore = false, board = board,
+        )
+    }
     return if (card == null) {
         // why: the day is folded and the numbers refreshed before this runs
         // (`DayBooked` precedes it in [dispatch]), so the finish names the streak
@@ -90,7 +99,7 @@ internal fun AppModel.sessionUiFor(active: SessionRunState): SessionUi {
     } else {
         val count = state.scheduling[card.id]?.reviewCount ?: 0
         val arrived = hasArrived(card.id)
-        val role = presentationRole(card.id, count, arrived, audible(card))
+        val role = presentationRole(count, arrived, audible(card))
         val promptForm = turnPrompt(card, role, count, arrived)
         SessionUi(
             card = card,

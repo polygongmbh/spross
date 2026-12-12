@@ -32,7 +32,7 @@ fun SessionScreen(model: AppModel) {
     BackHandler { model.finishSession() }
 
     RunFrame(Theme.spacing.lg) {
-        if (ui.card == null) {
+        if (ui.card == null && ui.board == null) {
             SessionSummary(model, ui)
             return@RunFrame
         }
@@ -43,7 +43,8 @@ fun SessionScreen(model: AppModel) {
             // learner a way to silence them here.
             showsMuteButton = true,
         )
-        TurnCard(model, ui)
+        val board = ui.board
+        if (board != null) PairsBoardScreen(model, board) else TurnCard(model, ui)
     }
 }
 

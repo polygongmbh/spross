@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -32,7 +34,7 @@ import androidx.compose.foundation.layout.size
 
 /**
  * The 2×2 a multiple-choice question is answered off, wherever one is asked:
- * the letters ladder's opening stages and the calendar's warm-up Sprosse.
+ * a review card's choice turn, the letters ladder's opening stages and the calendar's warm-up Sprosse.
  *
  * What is shared is the VERDICT skin — the fill an answered tile takes, the mark that
  * carries correctness for anyone who cannot tell the two tints apart, the tile going dead
@@ -58,14 +60,20 @@ fun DrillChoiceGrid(
     chrome: Chrome,
     /** What a screen reader hears in place of the bare text, where it is not a word. */
     describe: (String) -> String? = { null },
+    /**
+     * The prompt still stands alone for its recall pause: the tiles keep their place, blank,
+     * and a tap on one asks for the options early (`AnswerControls.Slot.Choices.held`).
+     */
+    held: Boolean = false,
+    onShowOptions: () -> Unit = {},
     onPick: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
         for (row in options.chunked(2)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
                 for (option in row) {
-                    Tile(option, answer, chosen, optionStyle, chrome, describe(option),
-                        Modifier.weight(1f)) { onPick(option) }
+                    Tile(option, answer, chosen, optionStyle, chrome, describe(option), held,
+                        Modifier.weight(1f)) { if (held) onShowOptions() else onPick(option) }
                 }
                 // why: an odd last row keeps the grid's column width instead of stretching
                 // one tile across the screen.
@@ -83,6 +91,7 @@ private fun Tile(
     optionStyle: TextStyle,
     chrome: Chrome,
     described: String?,
+    held: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -109,6 +118,8 @@ private fun Tile(
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(0.dp),
         modifier = modifier.heightIn(min = Theme.reserve.tile).semantics {
+            // why: TalkBack never meets the pause (the options come up at once), so a held tile says nothing.
+            if (held) hideFromAccessibility()
             described?.let { contentDescription = it }
             when (state.verdict) {
                 ChoiceVerdict.Correct -> stateDescription = chrome.a11yVerdictCorrect
@@ -123,7 +134,8 @@ private fun Tile(
         ),
     ) {
         Box(Modifier.fillMaxSize().padding(Theme.spacing.sm), contentAlignment = Alignment.Center) {
-            Text(option, style = optionStyle)
+            // why: the tile keeps its place through the pause, so nothing reflows when the options come up.
+            Text(option, style = optionStyle, textAlign = TextAlign.Center, modifier = Modifier.alpha(if (held) 0f else 1f))
             // why: pinned to the tile's corner rather than appended after the word, and
             // faded in rather than snapping in alongside the fill.
             mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).size(20.dp).alpha(markAlpha)) }

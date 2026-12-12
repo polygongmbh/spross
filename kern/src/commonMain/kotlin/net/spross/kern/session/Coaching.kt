@@ -18,7 +18,7 @@ enum class CoachLine {
     /** Give the word a moment — over a recognition prompt. */
     Recognize,
 
-    /** Answer honestly — under the self-grade row, in place of its standing question. */
+    /** Answer honestly, "don't know" rather than a guess — under the choice tiles while they are owed. */
     Grade,
 
     /** Write the one you missed — under the write-out field. */
@@ -53,9 +53,7 @@ object Coaching {
 
     /**
      * The line under the answer controls: the write-out's while one stands, else the grade's,
-     * which REPLACES the self-grade row's standing question rather than joining it —
-     * two quiet lines in one slot is one more than anybody reads.
-     * Null where the controls keep their own caption.
+     * which stands under a choice turn's tiles. Null where the controls keep no caption.
      */
     fun controlsLine(coaching: Boolean, writing: Boolean): CoachLine? = when {
         !coaching -> null

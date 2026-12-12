@@ -130,5 +130,10 @@
     }
   ],
   "generated": 1782907200000,
-  "schemaVersion": 8
+  "grading": {
+    "baseMs": 1800,
+    "easyFactor": 0.5,
+    "perCharMs": 15
+  },
+  "schemaVersion": 9
 }

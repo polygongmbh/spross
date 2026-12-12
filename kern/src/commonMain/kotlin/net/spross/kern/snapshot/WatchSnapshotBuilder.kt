@@ -13,12 +13,12 @@ import net.spross.kern.model.Language
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.PromptSide
 import net.spross.kern.model.shape
-import net.spross.kern.model.Realization
 import net.spross.kern.model.article
 import net.spross.kern.model.emojiCue
 import net.spross.kern.model.presentationRole
 import net.spross.kern.model.recognitionPromptForm
-import net.spross.kern.model.rotatedForm
+import net.spross.kern.session.ChoiceGrading
+import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.MultipleChoice
 import net.spross.kern.session.SharedForms
 import net.spross.kern.store.StoreJson
@@ -37,7 +37,7 @@ import net.spross.kern.trainer.letters
  * cannot hold.
  */
 object WatchSnapshotBuilder {
-    const val SCHEMA_VERSION: Int = 8
+    const val SCHEMA_VERSION: Int = 9
     const val ENTRY_CAP: Int = 120
 
     /**
@@ -106,49 +106,15 @@ object WatchSnapshotBuilder {
         val shared = SharedForms.printed(languages[target] ?: LanguageInfo(target, target, target, flag = ""), pool)
         val fresh = ranked.filterNot { Statistics.hasArrived(it.sched) }.map { it.sched.cardId }.toSet()
         val reviewCounts = ranked.associate { it.sched.cardId to it.sched.reviewCount }
-        val options = OptionPool(pool, reviewCounts, fresh, citationPrefixes)
+        val options = ChoicePool(pool, reviewCounts, fresh, citationPrefixes)
         return WatchSnapshotDoc(
             schemaVersion = SCHEMA_VERSION,
             chromeLanguage = chromeLanguage(state),
             pair = "${state.joinStamp.source}-${state.joinStamp.target}",
             generated = nowEpochMillis,
             entries = entries.map { offer(it, state, options, shared) },
+            grading = WatchGradingDto(ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR),
         )
-    }
-
-    /**
-     * Every pool card as it can be offered, both sides resolved once — each in one of
-     * its [MultipleChoice.offeredForms], rotating with the card's own review count.
-     */
-    private class OptionPool(
-        pool: List<Card>,
-        private val reviewCounts: Map<String, Int>,
-        private val fresh: Set<String>,
-        private val citationPrefixes: Map<Language, List<String>>,
-    ) {
-        private val produce = pool.map { it.id to option(it, it.target) }
-        private val recognize = pool.map { it.id to option(it, it.source) }
-
-        /** The pool on [role]'s side, minus the entry itself and anything it would also answer. */
-        fun candidates(role: String, cardId: String, alsoRight: Set<String>): List<MultipleChoice.Option> =
-            (if (role == RECOGNIZE) recognize else produce)
-                .mapNotNull { (id, offered) -> offered.takeIf { id != cardId && id !in alsoRight } }
-
-        /** [card]'s own answer, on the side a question in [role] asks for. */
-        fun own(role: String, card: Card): MultipleChoice.Option =
-            option(card, if (role == RECOGNIZE) card.source else card.target)
-
-        /** [card] as it can be offered, read on [side]. */
-        private fun option(card: Card, side: Realization): MultipleChoice.Option {
-            val forms = MultipleChoice.offeredForms(side.text, side.teaches)
-            val form = rotatedForm(card.id, forms, reviewCounts[card.id] ?: 0)
-            return MultipleChoice.Option(
-                text = MultipleChoice.optionForm(form, card.kind, citationPrefixes[side.lang].orEmpty()),
-                kind = card.kind,
-                area = card.area,
-                fresh = card.id in fresh,
-            )
-        }
     }
 
     /**
@@ -174,12 +140,12 @@ object WatchSnapshotBuilder {
     private fun offer(
         entry: WatchEntryDto,
         state: BoxState,
-        options: OptionPool,
+        options: ChoicePool,
         shared: SharedForms,
     ): WatchEntryDto {
         val role = entry.nextRole
         val card = state.cards.getValue(entry.cardId)
-        val answer = options.own(role, card)
+        val answer = options.own(role == RECOGNIZE, card)
         // why: the tiles of a recognize question are MEANINGS, and a concept that prints the
         // prompted form means it too — offered as the wrong one, it marks a right answer
         // wrong. Recognize only: asked FROM the meaning, the other concept's target word is
@@ -193,7 +159,7 @@ object WatchSnapshotBuilder {
             optionForm = answer.text.takeIf { it != sideText(entry, role) },
             distractors = MultipleChoice.distractors(
                 answer = answer,
-                candidates = options.candidates(role, entry.cardId, alsoRight),
+                candidates = options.candidates(role == RECOGNIZE, entry.cardId, alsoRight),
             ),
         )
     }
@@ -205,7 +171,7 @@ object WatchSnapshotBuilder {
     private fun entry(sched: CardScheduling, card: Card, arrived: Boolean): WatchEntryDto {
         val reviewCount = sched.reviewCount
         // The watch plays nothing, so a hear turn falls back to recognition as on a silent phone.
-        val nextRole = presentationRole(card.id, reviewCount, arrived, audible = false)
+        val nextRole = presentationRole(reviewCount, arrived, audible = false)
         val cue = emojiCue(nextRole, arrived)
         return WatchEntryDto(
             cardId = card.id,
@@ -235,7 +201,15 @@ internal data class WatchSnapshotDoc(
     val pair: String,
     val generated: Long,
     val entries: List<WatchEntryDto>,
+    val grading: WatchGradingDto,
 )
+
+/**
+ * [ChoiceGrading]'s figures, so the wrist's pause, haptic and speed mark read kern's numbers;
+ * the rating the schedule books is the phone's, from the facts the answer event carries.
+ */
+@Serializable
+internal data class WatchGradingDto(val baseMs: Long, val perCharMs: Long, val easyFactor: Double)
 
 /**
  * One drainable card with both sides. [nextRole] "produce": prompt [sourceText],

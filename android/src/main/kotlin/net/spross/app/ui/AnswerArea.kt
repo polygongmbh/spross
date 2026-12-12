@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,14 +32,13 @@ import net.spross.kern.session.AnswerControls.Primary
 import net.spross.kern.session.AnswerControls.Slot
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.FieldVerdict
-import net.spross.kern.session.SelfGrading
 import net.spross.kern.session.TurnFeedback
 
 /**
  * What stands under a question card, review and drill alike: kern's [AnswerControls] drawn.
  * Which controls stand is kern's call; this only draws them and hands each tap to [actions].
- * The field, the correction box, the self-grade row and every button are drawn here once;
- * the one input a drill brings of its own — the tiles — plugs in as [tiles].
+ * The field, the correction box and every button are drawn here once;
+ * the one input a surface brings of its own — the tiles — plugs in as [tiles].
  * An arrangement's bank is the card itself, so its slot draws nothing here
  * (iOS `AnswerArea`).
  */
@@ -57,7 +57,7 @@ fun AnswerArea(
     awaitsConfirm: Boolean = false,
     /** The correction box's speaker; null where the surface has nothing to say it with. */
     correctionVoice: CorrectionVoice? = null,
-    /** The line under the slot: the self-grade's question, or the write-out's coaching. */
+    /** The line under the slot: the coaching under the write-out or under open tiles. */
     caption: String? = null,
     /** The Next button's line in the language being learned ([targetChrome]); null drops it. */
     nextSubtitle: String? = null,
@@ -89,9 +89,11 @@ fun AnswerArea(
                     )
                 }
             }
-            is Slot.Choices -> tiles(slot.options, slot.answer)
+            is Slot.Choices -> {
+                tiles(slot.options, slot.answer)
+                if (controls.giveUp == GiveUp.DontKnow) caption?.let { PauseLine(it) }
+            }
             Slot.Arrangement, null -> {}
-            Slot.SelfGrade -> VerdictButtons(chrome, actions.selfGrade, caption = caption ?: chrome.sessionRatingQuestion)
         }
         if (controls.slot is Slot.Typed || controls.slot is Slot.WriteOut) {
             (controls.fieldFeedback as? TurnFeedback.Almost)?.let { almost ->
@@ -172,6 +174,13 @@ private fun Buttons(
         ) {
             Text(chrome.sessionSkip, style = MaterialTheme.typography.bodyMedium)
         }
+        GiveUp.DontKnow -> OutlinedButton(
+            onClick = actions.dontKnow,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            shape = MaterialTheme.shapes.small,
+        ) {
+            Text(chrome.sessionChoiceDontKnow)
+        }
         null -> {}
     }
 }
@@ -203,7 +212,7 @@ private fun PrimaryAction(primary: Primary, text: String, chrome: Chrome, onClic
  * over the same word in the language being learned, for the immersion (iOS `ActionLabel`).
  */
 @Composable
-private fun NextButton(chrome: Chrome, subtitle: String?, onClick: () -> Unit) {
+internal fun NextButton(chrome: Chrome, subtitle: String?, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -249,7 +258,8 @@ class AnswerActions(
     val confirm: () -> Unit = {},
     val giveUp: () -> Unit = {},
     val stop: () -> Unit = {},
-    val selfGrade: (SelfGrading.Verdict) -> Unit = {},
+    /** "Don't know" on a question picked off tiles. */
+    val dontKnow: () -> Unit = {},
     val cantListen: () -> Unit = {},
 )
 

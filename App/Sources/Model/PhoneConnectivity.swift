@@ -130,7 +130,7 @@ extension AppModel {
 
         for event in events.sorted(by: { ($0.date, $0.cardId) < ($1.date, $1.cardId) }) {
             state = BoxEngine.shared.answer(state: state, cardId: event.cardId,
-                                            rating: event.rating.kernRating,
+                                            rating: event.kernRating,
                                             nowEpochMillis: event.date.epochMillis)
         }
 
@@ -139,6 +139,15 @@ extension AppModel {
         // here only built the same document twice.
         save(state, BoxChange.changed.saveScope)
         refreshStats()
+    }
+}
+
+private extension WatchAnswerEvent {
+    /// Kern grades the answer from its facts; an event queued before they traveled books the wrist's rating.
+    var kernRating: Rating {
+        guard let correct, let elapsedMs, let optionChars else { return rating.kernRating }
+        return ChoiceGrading.shared.rating(correct: correct, elapsedMs: Int64(elapsedMs),
+                                           optionChars: Int32(optionChars))
     }
 }
 

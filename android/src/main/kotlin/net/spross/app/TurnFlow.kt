@@ -11,7 +11,7 @@ import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.CopyStep
 import net.spross.kern.session.Question
 import net.spross.kern.session.Reading
-import net.spross.kern.session.SelfGrading
+import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnEffect
 import net.spross.kern.session.TurnFeedback
@@ -42,7 +42,7 @@ class TurnFlow(
     onTone: (ToneKind) -> Unit = {},
     onReleaseFocus: () -> Unit = {},
     /** Whether a screen reader is reading the screen ([DrillBeat]). */
-    screenReaderOn: () -> Boolean = { false },
+    private val screenReaderOn: () -> Boolean = { false },
     /** The learner cannot listen: the run keeps it for every later card asked by ear. */
     private val onCannotListen: () -> Unit = {},
 ) : QuestionDriver {
@@ -127,9 +127,18 @@ class TurnFlow(
      */
     fun primary() = dispatch(TurnIntent.Submit(input))
 
-    fun reveal() = dispatch(TurnIntent.Reveal)
+    /**
+     * How long a choice turn's options wait for recall before [showOptions] — none under a screen
+     * reader, since tiles held back cannot be found.
+     */
+    val recallPauseMs: Long get() = if (screenReaderOn()) 0 else state.recallPauseMs
 
-    fun selfGrade(verdict: SelfGrading.Verdict) = dispatch(TurnIntent.SelfGrade(verdict))
+    /** The recall pause ran out, or a held tile was tapped: the options come up and kern's clock starts. */
+    fun showOptions() = dispatch(TurnIntent.ShowOptions)
+
+    fun choose(option: String) = dispatch(TurnIntent.Choose(option))
+
+    fun dontKnow() = dispatch(TurnIntent.DontKnow)
 
     /** The tap that stands in for a beat: an amber hold's Weiter, and the a11y one. */
     fun confirm() = dispatch(TurnIntent.ConfirmPending)
@@ -165,12 +174,11 @@ class TurnFlow(
         return AnswerActions(
             submit = { if (writing) submitCopy() else enter() },
             type = { if (writing) writeCopy(it) else type(it) },
-            reveal = ::reveal,
             confirm = ::confirm,
             // why: giving up on a retype ends the card — that field already is the one
             // write-out the word gets, so nothing hands it a second.
             giveUp = { if (writing) skipCopy() else giveUp() },
-            selfGrade = ::selfGrade,
+            dontKnow = ::dontKnow,
             cantListen = ::showPromptText,
         )
     }
@@ -215,6 +223,7 @@ fun AppModel.newTurn(
     val role = ui.role ?: return null
     val pair = grading ?: return null
     val state = box ?: return null
+    val languages = catalog?.languages ?: return null
     // The card asked by ear is typed in the SOURCE language, so kern grades it with that
     // language's own rules rather than the target's (`docs/review.md`).
     val machine = TurnMachine(pair.produceGrader(state), pair.words, pair.meanings)
@@ -227,6 +236,7 @@ fun AppModel.newTurn(
             firstExposure = ui.firstExposure,
             arrived = ui.arrived,
             nowEpochMillis = System.currentTimeMillis(),
+            pool = ChoicePool.of(state, languages),
             answer = ui.turnAnswer,
             cannotListen = ui.cannotListen,
         ),

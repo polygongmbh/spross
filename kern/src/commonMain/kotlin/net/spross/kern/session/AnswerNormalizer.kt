@@ -10,7 +10,7 @@ import net.spross.kern.model.articledForm
 
 /**
  * Typed-answer grading for PRODUCE units, configured per ANSWER language (the
- * profile's target) from `languages.json` — recognize units are self-graded and
+ * profile's target) from `languages.json` — recognize units are picked off options and
  * never pass through here.
  *
  * Pipeline (both sides symmetric): NFC, stress marks dropped, lowercase, ß→ss, the answer

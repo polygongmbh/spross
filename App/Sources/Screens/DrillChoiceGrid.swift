@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// The 2×2 a multiple-choice question is answered off, wherever one is asked:
-/// the letters ladder's opening stages and the calendar's warm-up Sprosse.
+/// a review card's choice turn, the letters ladder's opening stages and the calendar's warm-up Sprosse.
 ///
 /// What is shared is the VERDICT skin — the tints an answered tile takes, the
 /// mark that carries correctness for anyone who cannot tell those tints apart,
@@ -28,6 +28,12 @@ struct DrillChoiceGrid: View {
     /// What a screen reader hears in place of the bare text, where the bare
     /// text is not a word. nil ⇒ the text reads as itself.
     var label: ((String) -> Text)?
+    /// The prompt still stands alone for its recall pause: the tiles keep their place, blank,
+    /// and a tap on one asks for the options early (`AnswerControls.Slot.Choices.held`).
+    var held = false
+    var showOptions: () -> Void = {}
+    /// Options that are words and phrases wrap over lines rather than shrink.
+    var wraps = false
     let pick: (String) -> Void
     @Environment(\.prompt) private var prompt
 
@@ -46,13 +52,16 @@ struct DrillChoiceGrid: View {
         // The tile's state and what it announces are kern's (`ChoiceTile`).
         let state = ChoiceTile.companion.of(option: option, answer: answer, chosen: chosen)
         return Button {
-            pick(option)
+            if held { showOptions() } else { pick(option) }
         } label: {
             Text(verbatim: option)
                 .font(font(prompt))
                 .foregroundStyle(Theme.colors.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.4)
+                .multilineTextAlignment(.center)
+                .lineLimit(wraps ? nil : 1)
+                .minimumScaleFactor(wraps ? 1 : 0.4)
+                // why: the tile keeps its place through the pause, so nothing reflows when the options come up.
+                .opacity(held ? 0 : 1)
                 .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
                 .padding(Theme.spacing.md)
                 .background(
@@ -65,6 +74,8 @@ struct DrillChoiceGrid: View {
         .disabled(state != .open)
         .accessibilityLabel(label?(option) ?? Text(verbatim: option))
         .accessibilityValue(spoken(state.verdict))
+        // why: VoiceOver never meets the pause (the options come up at once), so a held tile is no stop of its own.
+        .accessibilityHidden(held)
     }
 
     private func fill(_ state: ChoiceTile) -> Color {

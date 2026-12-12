@@ -5026,13 +5026,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du siehst ein Wort. Kennst du es? Deck es auf, sag ehrlich, wie gut du es wusstest, und schreib es einmal ab, wenn nicht. Das entscheidet, wann es wiederkommt."
+            "value" : "Du siehst ein Wort. Kennst du es? Erinnere dich kurz, dann wähl die Antwort — oder „Weiß ich nicht“ — und schreib es einmal ab, wenn nicht. Das entscheidet, wann es wiederkommt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You see a word and ask yourself: do you know it? Reveal it, say honestly how well you knew it, and write it once if you didn't. That decides when it comes back."
+            "value" : "You see a word and ask yourself: do you know it? Recall it for a moment, then pick the answer — or “Don't know” — and write it once if you didn't. That decides when it comes back."
           }
         }
       }
@@ -5689,18 +5689,34 @@
         }
       }
     },
-    "session.coach.grade" : {
+    "session.choice.dontKnow" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ehrlich antworten — das entscheidet, wann du es wiedersiehst."
+            "value" : "Weiß ich nicht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Answer honestly — it decides when you see it again."
+            "value" : "Don't know"
+          }
+        }
+      }
+    },
+    "session.coach.grade" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsicher? Tipp lieber auf „Weiß ich nicht“, statt zu raten — das entscheidet, wann du es wiedersiehst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sure? Tap “Don't know” rather than guess — it decides when you see it again."
           }
         }
       }
@@ -6214,68 +6230,18 @@
         }
       }
     },
-    "session.rating.good" : {
+    "session.pairs.caption" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wusste ich"
+            "value" : "Tipp ein Wort und dann seine Bedeutung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Knew it"
-          }
-        }
-      }
-    },
-    "session.rating.hard" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wackelig"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shaky"
-          }
-        }
-      }
-    },
-    "session.rating.question" : {
-      "comment" : "The question the three verdicts answer, standing under them.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wie gut wusstest du es?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How well did you know it?"
-          }
-        }
-      }
-    },
-    "session.rating.unknown" : {
-      "comment" : "the third verdict — a judgment, not an instruction",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gar nicht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not at all"
+            "value" : "Tap a word, then its meaning."
           }
         }
       }

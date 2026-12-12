@@ -8,12 +8,12 @@ enum class PresentationRole {
     /** Source prompt → typed target answer. */
     Produce,
 
-    /** Target prompt in writing → flip + self-grade (never typed). */
+    /** Target prompt in writing → its meaning picked off options (never typed). */
     Recognize,
 
     /**
      * The target word SPOKEN, and nothing on screen: the learner gives what it MEANS,
-     * typed in the source language or recalled ([turnAnswer]). Writing back the word that played
+     * typed in the source language or picked off options ([turnAnswer]). Writing back the word that played
      * would prove the ear worked and nothing else — understanding it is what the turn asks.
      */
     Hear,
@@ -32,7 +32,7 @@ data class TurnShape(
     val asks: PromptSide,
     /** The prompt plays as a sound, and the word stands written only once nothing is left to withhold. */
     val byEar: Boolean,
-    /** The answer may be typed ([turnAnswer]); otherwise every turn is recalled and self-graded. */
+    /** The answer may be typed ([turnAnswer]); otherwise every turn is picked off options. */
     val typable: Boolean,
 )
 
@@ -48,24 +48,27 @@ val PresentationRole.shape: TurnShape
  *
  * FIRST exposure (count 0) is ALWAYS recognition — the learner cannot produce a
  * word never seen; the target is prompted first (a learner who already knows it
- * gets the moment to recall), and the reveal teaches the meaning and shows its picture, self-graded.
+ * gets the moment to recall), and the reveal after the pick teaches the meaning and shows its picture.
  * The SECOND review (count 1) is ALWAYS production — the word
  * has been seen once, now attempt it (ruling 2026-07-22: "returns the same
  * session as production").
  *
- * Thereafter a word still landing alternates Recognize and Produce; one that has
- * [arrived] ([net.spross.kern.box.GROWING_STABILITY]) cycles Recognize, Produce, Hear —
+ * Thereafter the role follows the count alone, and in both cycles Recognize follows Produce,
+ * so a word missed in Produce is asked next by the easier question with the answer on screen;
+ * the box falls out of step by itself as words are added and lapse at different times.
+ * A word still landing alternates: Recognize on an even count, Produce on an odd one.
+ * One that has [arrived] ([net.spross.kern.box.GROWING_STABILITY]) cycles Produce, Recognize, Hear —
  * asking by ear WITHDRAWS the meaning, which a word still landing cannot spare.
  * [audible] is the device's word (a recording, a voice, and reading aloud switched on);
  * false turns that Hear into Recognize, the same question by sight, so nothing is ever
- * hidden behind a silent phone. A stable per-card phase offset ([fnv1a64] over the card id)
- * keeps the box from turning in sync.
+ * hidden behind a silent phone.
  */
-fun presentationRole(cardId: String, reviewCount: Int, arrived: Boolean, audible: Boolean): PresentationRole {
+fun presentationRole(reviewCount: Int, arrived: Boolean, audible: Boolean): PresentationRole {
     if (reviewCount == 0) return PresentationRole.Recognize
     if (reviewCount == 1) return PresentationRole.Produce
-    val cycle = roleCycle(arrived)
-    val role = CYCLE[(reviewCount + (fnv1a64(cardId) % cycle.toULong()).toInt()) % cycle]
+    if (!arrived) return if (reviewCount % 2 == 0) PresentationRole.Recognize else PresentationRole.Produce
+    // why: counted from the second review, the production every word opens on, so Recognize follows it here too.
+    val role = CYCLE[(reviewCount - 1) % CYCLE.size]
     return if (role == PresentationRole.Hear && !audible) PresentationRole.Recognize else role
 }
 
@@ -74,13 +77,16 @@ private val CYCLE = listOf(PresentationRole.Produce, PresentationRole.Recognize,
 /** How many reviews one turn of the role cycle spans: two while the word lands, three once it has. */
 internal fun roleCycle(arrived: Boolean): Int = if (arrived) 3 else 2
 
-/** How a typed-or-recalled turn — production, hearing — is ANSWERED; the question it asks is the same either way. */
+/** How a turn is ANSWERED; the question it asks is the same either way. */
 enum class TurnAnswer {
     /** Written out in the field and graded. */
     Typed,
 
-    /** Recalled in the head, then revealed and self-graded: no field. */
-    Recalled,
+    /**
+     * Picked off options once the prompt has stood alone for a recall pause, graded by
+     * correctness and latency (`ChoiceGrading`); "don't know" is an honest Again. No field.
+     */
+    Chosen,
 }
 
 /**
@@ -88,7 +94,7 @@ enum class TurnAnswer {
  *
  * A word that has not [settled] ([net.spross.kern.box.SETTLED_STABILITY]) is always typed:
  * writing it is the strongest recall the box has, and the one that teaches the spelling.
- * Past that bar every other such turn is recalled instead, so a word the learner has
+ * Past that bar every other such turn is picked off options instead, so a word the learner has
  * long known costs a glance rather than a sentence of typing, and still gets written
  * often enough to keep its spelling. A lapse drops it under the bar, back to typing.
  *
@@ -98,7 +104,7 @@ enum class TurnAnswer {
 fun turnAnswer(cardId: String, reviewCount: Int, settled: Boolean): TurnAnswer {
     if (!settled) return TurnAnswer.Typed
     val offset = (fnv1a64("$cardId|recall") % 2uL).toInt()
-    return if ((reviewCount / roleCycle(arrived = true) + offset) % 2 == 0) TurnAnswer.Recalled else TurnAnswer.Typed
+    return if ((reviewCount / roleCycle(arrived = true) + offset) % 2 == 0) TurnAnswer.Chosen else TurnAnswer.Typed
 }
 
 /**
@@ -152,8 +158,8 @@ fun emojiCue(givesAnswerAway: Boolean): EmojiCue =
  * exactly what a word still matched on novelty needs.
  *
  * A RECOGNITION prompt never carries it, the first exposure included. There the
- * picture depicts the very thing being asked for, so on a self-graded card it is not
- * a cue but the answer — and "the emoji was obvious" is a verdict about the picture
+ * picture depicts the very thing being asked for, so beside its options it is not
+ * a cue but the answer — and a pick bought off an obvious picture is a verdict about the picture
  * that the schedule cannot tell apart from one about the word. First exposure is
  * where that costs most: it is the answer that decides how long the word goes away
  * for, and a Good bought off an obvious picture buys the same interval a real recall

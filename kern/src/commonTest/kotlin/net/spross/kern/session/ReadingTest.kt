@@ -14,7 +14,7 @@ class ReadingTest {
     fun recognitionSaysTheWordThenItsMeaning() {
         val asking = TurnFixture.recognize(knife)
         assertEquals(Saying("kisu", "sw"), asking.reading(null, hasTargetVoice = true).prompt)
-        val revealed = TurnFixture.state(asking, TurnIntent.Reveal)
+        val revealed = TurnFixture.opened(asking)
         assertEquals(Saying("Messer", "de"), revealed.reading(null, hasTargetVoice = true).answer)
     }
 

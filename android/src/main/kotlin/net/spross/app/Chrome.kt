@@ -74,16 +74,14 @@ interface Chrome {
     val sessionMeansAlso: String                // %s
     val sessionOtherWord: String     // %1$s %2$s
     val sessionAnswerPlaceholder: String // %s
-    val sessionRatingQuestion: String
     /** The lines the FIRST round teaches itself with, one per moment ([SessionCoach]). */
     val sessionCoachRecognize: String
     val sessionCoachGrade: String
     val sessionCoachWrite: String
     val sessionCoachRules: String
     val a11yRulesLink: String
-    val sessionRatingHard: String
-    val sessionRatingGood: String
-    val sessionRatingUnknown: String
+    val sessionChoiceDontKnow: String
+    val sessionPairsCaption: String
     val sessionDoneTitle: String
     val sessionDoneKeepPracticing: String
     val commonDone: String

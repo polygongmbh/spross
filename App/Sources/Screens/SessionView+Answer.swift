@@ -17,7 +17,19 @@ extension SessionView {
                                           isPlaying: { correctionIsPlaying($0) }),
                    nextLocale: model.targetChromeLocale,
                    caption: Coaching.shared.controlsLine(coaching: model.coachActive, writing: writing)
-                       .map(SessionCoach.key))
+                       .map(SessionCoach.key)) { options, answer in
+            choiceTiles(options, answer: answer)
+        }
+    }
+
+    /// The choice turn's tiles, held blank for the recall pause; what each pick earns is kern's.
+    private func choiceTiles(_ options: [String], answer: String) -> some View {
+        DrillChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen,
+                        font: { _ in Theme.typography.headline },
+                        held: turn?.optionsHeld ?? false,
+                        showOptions: { dispatch(TurnIntent.ShowOptions.shared) },
+                        wraps: true,
+                        pick: { dispatch(TurnIntent.Choose(option: $0)) })
     }
 
     /// The write-out step stands: its field, not the answer's, is the one on screen.
@@ -30,12 +42,11 @@ extension SessionView {
         return AnswerActions(
             submit: { writing ? dispatch(TurnIntent.CopySubmit(text: copyInput)) : submitFromField() },
             type: { dispatch(TurnIntent.InputChanged(text: $0)) },
-            reveal: { dispatch(TurnIntent.Reveal.shared) },
             confirm: { dispatch(TurnIntent.ConfirmPending.shared) },
             // why: giving up on a retype ends the card — that field already is the one
             // write-out the word gets, so nothing hands it a second.
             giveUp: { dispatch(writing ? TurnIntent.SkipCopy.shared : TurnIntent.GiveUp.shared) },
-            selfGrade: { dispatch(TurnIntent.SelfGrade(verdict: $0)) },
+            dontKnow: { dispatch(TurnIntent.DontKnow.shared) },
             cantListen: {
                 dispatch(TurnIntent.ShowPromptText.shared)
                 model.cannotListen()

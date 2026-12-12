@@ -3,7 +3,6 @@ package net.spross.app
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.Card
@@ -13,14 +12,12 @@ import net.spross.kern.model.PresentationRole
 import net.spross.kern.model.turnPrompt
 import net.spross.kern.model.Rating
 import net.spross.kern.model.Realization
-import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.CatalogAnswerGrader
-import net.spross.kern.session.SelfGrading
+import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnFeedback
 import net.spross.kern.session.TurnMachine
-import net.spross.kern.session.controls
 
 /**
  * What the APP does with kern's turn — which intent each affordance sends, what the screen
@@ -69,8 +66,9 @@ class TurnWiringTest {
         platform: Platform = Platform(),
     ): Pair<TurnFlow, Platform> {
         val normalizer = AnswerNormalizer(sw)
+        val cards = listOf(knife, language, car, swahili)
         val machine = TurnMachine(
-            CatalogAnswerGrader(normalizer, listOf(knife, language, car, swahili)),
+            CatalogAnswerGrader(normalizer, cards),
             normalizer,
             // A card asked by ear is typed in the SOURCE language, and graded under its rules.
             AnswerNormalizer(de),
@@ -82,6 +80,7 @@ class TurnWiringTest {
             firstExposure = firstExposure,
             arrived = arrived,
             nowEpochMillis = T0,
+            pool = ChoicePool.of(cards),
         )
         var now = T0
         val flow = TurnFlow(
@@ -114,15 +113,26 @@ class TurnWiringTest {
      */
     @Test
     fun theOneProduceButtonRevealsWhileTheFieldIsEmptyAndChecksOnceItIsNot() {
-        val (blank, _) = turn(language)
+        val (blank, asked) = turn(language)
         blank.primary()
-        assertEquals(AnswerControls.Slot.SelfGrade, blank.state.controls.slot)
+        assertEquals(listOf(ToneKind.Reveal), asked.tones)
 
-        val (typed, _) = turn(language)
+        val (typed, checked) = turn(language)
         typed.type("neno")
         typed.primary()
-        assertEquals(TurnFeedback.Revealed, typed.feedback)
-        assertNotEquals(AnswerControls.Slot.SelfGrade, typed.state.controls.slot)
+        assertEquals(listOf(ToneKind.Wrong), checked.tones)
+    }
+
+    /** A tile picked once the options are up books on the beat, like a finished word. */
+    @Test
+    fun aPickedTileBooksOnceTheBeatElapses() {
+        val (flow, platform) = turn(knife, role = PresentationRole.Recognize)
+        flow.choose("Messer")
+        assertTrue(platform.booked.isEmpty(), "no pick lands while the options are held back")
+        flow.showOptions()
+        flow.choose("Messer")
+        flow.advanceElapsed()
+        assertEquals(1, platform.booked.size)
     }
 
     /**
@@ -175,8 +185,8 @@ class TurnWiringTest {
     @Test
     fun theWriteOutStepOpensAnEmptyFieldOfItsOwn() {
         val (flow, platform) = turn(language, role = PresentationRole.Recognize, firstExposure = true)
-        flow.reveal()
-        flow.selfGrade(SelfGrading.Verdict.Unknown)
+        flow.dontKnow()
+        flow.giveUp()
 
         assertEquals("", flow.copyInput)
         assertTrue(platform.booked.isEmpty(), "the rating is held until the word is written")
@@ -190,8 +200,8 @@ class TurnWiringTest {
     @Test
     fun theWriteOutCanAlwaysBeLeft() {
         val (flow, platform) = turn(language, role = PresentationRole.Recognize, firstExposure = true)
-        flow.reveal()
-        flow.selfGrade(SelfGrading.Verdict.Unknown)
+        flow.dontKnow()
+        flow.giveUp()
         flow.skipCopy()
         assertEquals(listOf(Rating.Again), platform.booked)
     }
@@ -199,7 +209,7 @@ class TurnWiringTest {
     private companion object {
         const val T0 = 1_700_000_000_000L
 
-        /** Every read of the clock moves it, so a reveal measures a real span. */
+        /** Every read of the clock moves it, so a pick measures a real span. */
         const val TICK_MS = 1_000L
     }
 }
