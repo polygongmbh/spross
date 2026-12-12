@@ -4,13 +4,16 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-- An at-a-glance page puts the rules every word of your language follows in one place, a tap away from a word's plural and beside the alphabet.
-- Importing a backup now combines it with the progress already on the phone, so nothing learned on either phone is lost.
-- Words you recognize are now answered by picking the meaning after a moment's thought, as on the watch, so a round asks for no judging of yourself and moves faster.
-- Now and then a round lays out a few words beside their meanings to match up, mixing the ones you are struggling with in among the ones you know.
-- Sync, free while in beta, keeps your progress the same on all your phones: sign in with your email address and add another phone by scanning a code.
-- A memory game turns your own words face down, to play alone against the clock or pass around one phone with friends, the translations in a language everyone at the table reads.
-- A new language can start at your level: say how much of it you already know, fine-tune it with a few quick words, and your orchard opens already grown.
+Summary: Rounds move faster with meanings to pick and pairs to match, a new language can start at your level, and a memory game and sync join in.
+Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren zum Zuordnen, eine neue Sprache kann auf deinem Niveau beginnen, und ein Memory-Spiel und Sync kommen dazu.
+
+- Words you recognize are now answered by picking their meaning from a few cards that turn over after a moment's thought.
+- Now and then a round lays out a few words beside their meanings to match up.
+- A new language can start at your level: say how much you already know and of which topics, answer a few quick words, and your orchard opens already grown.
+- An at-a-glance page puts the rules every word of your language follows in one place, beside the alphabet.
+- A memory game lays your own words face down with their pictures, to play alone against the clock or pass one phone around with friends.
+- Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address.
+- Importing a backup now adds it to the progress already on your phone instead of replacing it.
 
 ## 10.0.1 — 2026-12-11
 

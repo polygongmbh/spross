@@ -4,10 +4,18 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• Your music keeps playing when you open Spross, and only dips while a word is read aloud.
-• Smaller touches to the first start, the cards and the end of a round.
+• Pick the meaning from a few cards, and now and then match up pairs.
+• Start a new language at your level, with your orchard already grown.
+• Every rule of your language on one page.
+• A memory game with your own words, alone or with friends.
+• Sync keeps your progress the same on all your phones, free during the beta.
+• Smaller touches to Settings and the language picker.
 
 ## de-DE
 
-• Deine Musik spielt weiter, wenn du Spross öffnest, und wird nur leiser, während ein Wort vorgelesen wird.
-• Kleine Verbesserungen am ersten Start, an den Karten und am Ende einer Runde.
+• Tippe die Bedeutung unter ein paar Karten an, und ab und zu ordnest du Paare zu.
+• Beginne eine neue Sprache auf deinem Niveau, mit schon gewachsenem Hain.
+• Alle Regeln deiner Sprache auf einer Seite.
+• Ein Memory-Spiel mit deinen eigenen Wörtern, allein oder mit Freunden.
+• Sync hält deinen Fortschritt auf all deinen Handys gleich, kostenlos während der Beta.
+• Kleine Verbesserungen an den Einstellungen und der Sprachauswahl.
