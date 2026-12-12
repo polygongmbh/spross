@@ -4,11 +4,11 @@ import SprossKern
 // Placement: a new box starting grown, and the settings row that adjusts it (`docs/placement.md`).
 
 /// What the learner chose for a box that does not exist yet: placed through `throughArea`
-/// (none where nil), then `startArea` queued (none where nil).
+/// (none where nil), then `startAreas` queued in the list's order (none where empty).
 /// Nil as a whole means nobody asked — a launch, a restart, an import, a sync.
 struct PlacementPick: Equatable {
     var throughArea: String?
-    var startArea: String?
+    var startAreas: [String] = []
 }
 
 /// One catalog group's areas a placement leaves to start with.
@@ -55,13 +55,10 @@ final class PlacementPair: @unchecked Sendable {
 
 extension AppModel {
 
-    /// `state`, freshly opened, with the learner's pick applied: placed, then the area to start with queued.
+    /// `state`, freshly opened, with the learner's pick applied: placed, then the areas to start with queued (`BoxEngine.start`).
     static func placed(_ state: BoxState, _ pick: PlacementPick) -> BoxState {
-        let placed = BoxEngine.shared.place(state: state, throughArea: pick.throughArea,
-                                            nowEpochMillis: Date().epochMillis)
-        guard let area = pick.startArea else { return placed }
-        return BoxEngine.shared.queue(state: placed,
-                                      cardIds: BoxBrowser.shared.queueableCardIds(state: placed, area: area))
+        BoxEngine.shared.start(state: state, throughArea: pick.throughArea, startAreas: pick.startAreas,
+                               nowEpochMillis: Date().epochMillis)
     }
 
     /// Whether this device already holds a box for `target` — a target that has one switches as it always did,

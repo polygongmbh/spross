@@ -24,7 +24,7 @@ struct PlacementStartSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
                                  confirm: BarAction("placement.start", .start, enabled: pair != nil) {
-                                     onStart(draft.pick)
+                                     onStart(draft.pick(on: pair?.ladder))
                                      dismiss()
                                  })
         }

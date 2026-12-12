@@ -65,6 +65,13 @@ An optional short check raises the floor where the learner's words reach further
 - A placed word counts as met and settled everywhere — progress, the area marks, the boards of pairs, the memory game, a brief's known words —
   which is the point of a grown orchard; its first answer is a review, not an introduction.
 
+## Areas to start with
+
+- Setup offers the areas past the frontier, any number of them or none (`BoxEngine.start`):
+  the picked ones are queued in the list's order and lead the first rounds,
+  and none takes the areas in the box's own order.
+- A level raised past a picked area drops just that one, since its words are placed.
+
 ## Adjusting
 
 - One call places a new box and adjusts an existing one (`BoxEngine.place`):

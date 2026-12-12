@@ -48,16 +48,16 @@ internal fun rememberPlacementCards(vararg keys: Any?, cards: () -> List<Card>):
 
 /**
  * A level question's answer: a level, the area its words reach where that stands in for the level's floor —
- * a check's result, or the placement a box already has — until a level is tapped, and an area to start with.
+ * a check's result, or the placement a box already has — until a level is tapped, and the areas to start with.
  */
 @Stable
-internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea: String? = null) {
+internal class PlacementDraft(level: PlacementLevel, reached: String?, startAreas: Set<String> = emptySet()) {
     var level by mutableStateOf(level)
         private set
     private var reached by mutableStateOf(reached)
 
-    /** The area to queue first, null for the box's own order. */
-    var startArea by mutableStateOf(startArea)
+    /** The areas to queue first, none for the box's own order. */
+    var startAreas by mutableStateOf(startAreas)
         private set
 
     fun choose(level: PlacementLevel, ladder: PlacementLadder?) {
@@ -73,31 +73,42 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
         keepStart(ladder)
     }
 
-    fun start(area: String?) {
-        startArea = area
+    /** [area] picked or unpicked; null picks none, the box's own order. */
+    fun toggleStart(area: String?) {
+        startAreas = when (area) {
+            null -> emptySet()
+            in startAreas -> startAreas - area
+            else -> startAreas + area
+        }
     }
 
     /** Another pair: its check and its areas are not this one's. */
     fun forgetPair() {
         reached = null
-        startArea = null
+        startAreas = emptySet()
     }
 
     /** The area the words are placed through, null for none. */
     fun through(ladder: PlacementLadder): String? = reached ?: ladder.floor(level)
 
-    fun pick(ladder: PlacementLadder): PlacementPick = PlacementPick(through(ladder), startArea)
+    /** The picked areas in the list's order. */
+    fun startAreas(ladder: PlacementLadder): List<String> = ladder.areasAfter(through(ladder)).filter { it in startAreas }
+
+    fun pick(ladder: PlacementLadder): PlacementPick = PlacementPick(through(ladder), startAreas(ladder))
 
     private fun keepStart(ladder: PlacementLadder?) {
-        startArea = startArea?.takeIf { ladder != null && it in ladder.areasAfter(through(ladder)) }
+        startAreas = ladder?.let { startAreas(it).toSet() }.orEmpty()
     }
 
     companion object {
         fun fresh() = PlacementDraft(PlacementLevel.entries.first(), null)
 
         val saver: Saver<PlacementDraft, Any> = listSaver(
-            save = { listOf(it.level.name, it.reached, it.startArea) },
-            restore = { PlacementDraft(PlacementLevel.valueOf(it[0] as String), it[1] as String?, it[2] as String?) },
+            save = { listOf(it.level.name, it.reached, ArrayList(it.startAreas)) },
+            restore = {
+                @Suppress("UNCHECKED_CAST")
+                PlacementDraft(PlacementLevel.valueOf(it[0] as String), it[1] as String?, (it[2] as List<String>).toSet())
+            },
         )
     }
 }
@@ -180,9 +191,13 @@ internal fun PlacementQuestion(
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
             Text(chrome.placementShelfQuestion, style = MaterialTheme.typography.titleSmall)
             OutlinedButton(onClick = { picking = true }, enabled = placement != null) {
-                val area = draft.startArea
+                val areas = placement?.let { draft.startAreas(it.ladder) }.orEmpty()
                 Text(
-                    if (area == null) chrome.placementShelfPick else "${naming.emoji(area)} ${naming.title(area)}",
+                    if (areas.isEmpty()) {
+                        chrome.placementShelfPick
+                    } else {
+                        areas.joinToString(", ") { "${naming.emoji(it)} ${naming.title(it)}" }
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -212,11 +227,8 @@ internal fun PlacementQuestion(
             source = source,
             areas = placement.ladder.areasAfter(draft.through(placement.ladder)),
             naming = naming,
-            picked = draft.startArea,
-            onPick = {
-                draft.start(it)
-                picking = false
-            },
+            picked = draft.startAreas,
+            onToggle = { draft.toggleStart(it) },
             onDismiss = { picking = false },
         )
     }
