@@ -19,6 +19,7 @@ spross-sync.polygon.gmbh/app* {
 
 # A phone's QR (<server>/signin#CODE) opened by a camera without the app: the web app signs in with the code, which the browser carries over.
 spross-sync.polygon.gmbh/signin {
-  redir /app/ 302
+  # why: a bare first argument starting with / is read as a path matcher, so the target needs `*` before it.
+  redir * /app/ 302
   tls tls@polygon.gmbh
 }
