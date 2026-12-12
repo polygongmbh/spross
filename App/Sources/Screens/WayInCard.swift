@@ -11,7 +11,7 @@ struct WayInCard: View {
     var body: some View {
         HStack(alignment: .top, spacing: Theme.spacing.md) {
             Text(verbatim: emoji)
-                .font(.title2)
+                .font(.system(size: 30)) // card-parity: the size of the meadow chips' glyphs, not a card prompt
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.spacing.xs) {
                 title

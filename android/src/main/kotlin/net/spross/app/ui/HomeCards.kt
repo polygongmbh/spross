@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.countLine
@@ -239,11 +240,7 @@ internal fun WayInCard(glyph: String, title: String, subtitle: String, onOpen: (
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
     ) {
-        Text(
-            glyph,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.clearAndSetSemantics { },
-        )
+        Text(glyph, fontSize = 30.sp, modifier = Modifier.clearAndSetSemantics { }) // card-parity: the meadow tiles' glyph size, not a card prompt
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
