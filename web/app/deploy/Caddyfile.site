@@ -16,3 +16,9 @@ spross-sync.polygon.gmbh/app* {
   reverse_proxy spross-web:8080
   tls tls@polygon.gmbh
 }
+
+# A phone's QR (<server>/signin#CODE) opened by a camera without the app: the web app signs in with the code, which the browser carries over.
+spross-sync.polygon.gmbh/signin {
+  redir /app/ 302
+  tls tls@polygon.gmbh
+}

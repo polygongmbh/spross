@@ -14,7 +14,7 @@ chimes as sounds/, and catalog/audio/ — linked, not copied, for a local look:
                 spross-web from web/app/deploy/. Touches no other container.
   --caddy       with --deploy: add web/app/deploy/Caddyfile.site to /srv/Caddyfile if it is not there —
                 dated backup beside it, `caddy validate`, then `caddy reload` in srv-caddy-1 —
-                which serves the app at https://spross-sync.polygon.gmbh/app/
+                which serves the app at https://spross-sync.polygon.gmbh/app/ and sends /signin (a phone's QR) to it
   --no-build    use the last Gradle build
   -h, --help    this text
 

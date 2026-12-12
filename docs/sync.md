@@ -1,6 +1,6 @@
 # Sync — the account, the wire and the server
 One learner's boxes on several devices through an email account on our server: why it is an account, what a client in any language implements, the server's limits, and how it is deployed.
-Neighbors: the document a sync carries and the merge every sync runs `snapshots.md`, the client and its errors in KDoc (`kern/src/appMain/…/sync`), the server in KDoc (`server/`), the screens `design.md`.
+Neighbors: the document a sync carries and the merge every sync runs `snapshots.md`, the client and its errors in KDoc (`kern/src/appMain/…/sync`, the wire's constants and input reading in `commonMain`), the server in KDoc (`server/`), the screens `design.md`.
 
 The server keeps, per account, an email address, its devices' tokens and one box document with the version it is at.
 It never merges: the devices merge with `BoxMerge` and push the result.
@@ -54,7 +54,7 @@ exactly what an export writes (`BoxBackup`, fields in the KDoc on `StoreDocument
 
 ## A sync
 
-`SyncClient` is the one implementation, run by both apps:
+`SyncClient` is the implementation both apps run, and the web app the one restatement (On the web):
 read (with `If-None-Match` once it has a version), merge into the boxes held, push if the merge differs from what the server holds,
 and on `412` read, merge and push again, up to four times.
 The first sync after a sign-in reads with no version, and an account with no document yet gets this device's boxes.
@@ -77,6 +77,18 @@ Both apps run the same function from the Sync section in Settings, labelled beta
 - The token is kept in the Keychain (this device only) or in preferences wrapped by an Android Keystore key;
   address, server, the last version agreed and its time beside the other settings.
 - A device that never signed in makes no request at all.
+
+## On the web
+
+The web app (`web/app/`) runs the same step from the page with `fetch` (`sync.js`), since `SyncClient` blocks on its transport;
+the merge is still `BoxMerge`, through the page's kern facade, and the document the same one the browser keeps.
+
+- **Triggers** as on the phones: loading the page, the tab coming back, a round's end, and "Sync now"; skipped while a round is on screen.
+- Signing in works from the first page too, before a pair is chosen, and the account's last-studied pair opens.
+- `/signin` on the server's host redirects to the web app, which signs in with the code the browser carries in the fragment —
+  a phone's QR scanned by a camera without the app.
+- Token, address and the last version agreed live in `localStorage` beside the box document.
+- It is served from the server's own host (`/app`), so it needs no CORS.
 
 ## Server
 

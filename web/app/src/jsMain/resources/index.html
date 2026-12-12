@@ -28,7 +28,11 @@
         <h2>Which language are you learning?</h2>
         <div id="targets" class="tiles"></div>
         <button id="to-tour" type="button" class="primary">Next</button>
-        <label class="quiet file">Import backup <input id="import-first" type="file" accept=".json,application/json"></label>
+        <p class="row">
+          <button id="sign-in-first" type="button" class="quiet">Learning with Spross already? Sign in</button>
+          <label class="quiet file">Import backup <input id="import-first" type="file" accept=".json,application/json"></label>
+        </p>
+        <div id="sync-first"></div>
       </div>
       <div id="page-tour" hidden>
         <p class="hero" aria-hidden="true"></p>
@@ -110,11 +114,44 @@
           <label class="quiet file">Import backup <input id="import" type="file" accept=".json,application/json"></label>
         </p>
       </article>
-      <article class="panel">
-        <h2>Sync</h2>
-        <p>Sign in with your email to keep this progress in step with the app on your phone. Coming soon.</p>
-        <button id="sign-in" type="button" class="quiet" disabled>Sign in</button>
+      <div id="sync-pane">
+      <article class="panel" id="sync">
+        <h2>Sync <small class="meta">beta</small></h2>
+        <div id="sync-out">
+          <p>Sign in with your email to keep this progress in step with the app on your phone. No password: we mail you a code.</p>
+          <form id="sync-email-form" class="row">
+            <input id="sync-email" type="email" autocomplete="email" placeholder="you@example.com">
+            <button id="sync-send" type="submit" class="primary" disabled>Send code</button>
+          </form>
+          <form id="sync-code-form" class="row" hidden>
+            <input id="sync-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+            <button id="sync-verify" type="submit" class="primary" disabled>Sign in</button>
+          </form>
+          <details>
+            <summary class="meta">Signed in on your phone already?</summary>
+            <p class="meta">In the app's Sync section, show a code for another device, and type it here.</p>
+            <form id="sync-link-form" class="row">
+              <input id="sync-link" autocomplete="off" autocapitalize="characters" placeholder="ABCD-EFGH">
+              <button id="sync-redeem" type="submit" class="quiet">Sign in</button>
+            </form>
+          </details>
+        </div>
+        <div id="sync-in" hidden>
+          <p>Signed in as <strong id="sync-who"></strong>.</p>
+          <p id="sync-when" class="meta"></p>
+          <p class="row">
+            <button id="sync-now" type="button" class="quiet">Sync now</button>
+            <button id="sync-show-link" type="button" class="quiet">Sign in another device</button>
+          </p>
+          <p id="sync-link-shown" hidden></p>
+          <p class="row">
+            <button id="sync-sign-out" type="button" class="quiet">Sign out</button>
+            <button id="sync-delete" type="button" class="quiet danger">Delete account</button>
+          </p>
+        </div>
+        <p id="sync-error" class="error" role="status"></p>
       </article>
+      </div>
       <article class="panel">
         <h2>Languages</h2>
         <p id="pair-line"></p>
@@ -122,7 +159,7 @@
       </article>
       <article class="panel apps">
         <h2>Get the app</h2>
-        <p>Everything here, plus drills, listening and your growing trees. A backup from here opens in the app.</p>
+        <p>Everything here, plus drills, listening and your growing trees. Sign in with the same email there, and your progress comes along.</p>
         <p class="row"><a class="app-ios" target="_blank" rel="noopener">iPhone</a> <a class="app-android" target="_blank" rel="noopener">Android</a></p>
       </article>
       <p class="row"><button id="show-credits" type="button" class="quiet">Recordings and their speakers</button></p>
@@ -134,5 +171,7 @@
   <script src="round.js"></script>
   <script src="sync.js"></script>
   <script src="app.js"></script>
+  <script src="box.js"></script>
+  <script src="account.js"></script>
 </body>
 </html>

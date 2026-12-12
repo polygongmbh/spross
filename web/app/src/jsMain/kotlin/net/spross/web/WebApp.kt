@@ -106,7 +106,7 @@ class WebApp(
     }
 
     /**
-     * Merges [other] (a backup file, later what a sync fetched) into the boxes held, as the phones' import does,
+     * Merges [other] (a backup file, or what a sync read) into the boxes held, as the phones' import does,
      * and re-opens the pair on the result. Throws on a document kern cannot read.
      */
     fun merge(other: String) {
