@@ -73,7 +73,7 @@ data class PlacementCheckState(
  */
 class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source: LanguageInfo) {
 
-    private val ladder = PlacementLadder(cards)
+    private val ladder = PlacementLadder(cards, groups = emptyList())
     private val byId = cards.associateBy { it.id }
     private val grader = CatalogAnswerGrader(AnswerNormalizer(target), cards)
 

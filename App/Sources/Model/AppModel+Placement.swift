@@ -33,7 +33,7 @@ final class PlacementPair: @unchecked Sendable {
         self.target = target
         self.catalog = catalog
         cards = catalog.join(source: source, target: target)
-        ladder = PlacementLadder(cards: cards)
+        ladder = PlacementLadder(cards: cards, groups: catalog.groups)
         naming = AreaNaming(catalog: catalog, source: source, ownTitle: "", ownSubtitle: nil)
     }
 

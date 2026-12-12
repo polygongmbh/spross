@@ -40,11 +40,9 @@ data class BoxPlacement(val throughArea: String?, val at: Instant)
  * The shelves count single words alone; a placement places their areas whole ([Placing]).
  * The learner's own words are theirs to start, never placed.
  * Built from the join, so every pair gets its own figures — coverage is not uniform across pairs.
+ * What needs the shelves alone (seeding, the check) passes no [groups], so no level has a floor.
  */
 class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGroup>) {
-
-    /** The shelves alone, for what needs no level — seeding a placement, the check: no level has a floor. */
-    constructor(cards: Collection<Card>) : this(cards, emptyList())
 
     val shelves: List<PlacementShelf> = cards
         .filter { it.kind in WORD_KINDS && it.area != OwnWords.AREA }
@@ -144,7 +142,7 @@ internal object Placing {
      * Reviewed, queued and suspended cards stay as they are.
      */
     fun place(state: BoxState, throughArea: String?, at: Instant): BoxState {
-        val ladder = PlacementLadder(state.cards.values)
+        val ladder = PlacementLadder(state.cards.values, groups = emptyList())
         val words = ladder.seededIds(throughArea)
         val wordSeeds = wordSeeds(ladder.shelves.take(ladder.shelfIndex(throughArea) + 1))
         val seeds = if (words.isEmpty()) wordSeeds else wordSeeds + phraseSeeds(state, ladder.placedAreas(throughArea), words, wordSeeds)
@@ -207,7 +205,7 @@ internal object Placing {
      */
     fun start(state: BoxState, throughArea: String?, startAreas: List<String>, at: Instant): BoxState {
         val placed = place(state, throughArea, at)
-        val open = PlacementLadder(placed.cards.values).areasAfter(throughArea).toSet()
+        val open = PlacementLadder(placed.cards.values, groups = emptyList()).areasAfter(throughArea).toSet()
         return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) })
     }
 

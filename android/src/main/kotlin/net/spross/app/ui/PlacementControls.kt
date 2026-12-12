@@ -24,21 +24,23 @@ import net.spross.app.PlacementPick
 import net.spross.app.counted
 import net.spross.kern.box.PlacementLadder
 import net.spross.kern.box.PlacementLevel
+import net.spross.kern.catalog.AreaGroup
+import net.spross.kern.catalog.Catalog
 import net.spross.kern.model.Card
 
-/** A pair's cards as a level question reads them, with the ladder of single words over them. */
-internal class PlacementCards(val cards: List<Card>) {
-    val ladder = PlacementLadder(cards)
+/** A pair's cards as a level question reads them, with the ladder of single words over them, its levels from [groups]. */
+internal class PlacementCards(val cards: List<Card>, groups: List<AreaGroup>) {
+    val ladder = PlacementLadder(cards, groups)
 }
 
 /**
- * [cards] as a level question reads them, built off the main thread once per change of [keys]:
- * the join and the ladder's sort walk every card of the pair. Null until the first build lands.
+ * [cards] as a level question reads them, built off the main thread once per change of [catalog], [source] or [keys]:
+ * the join and the ladder's sort walk every card of the pair. Null until the first build lands, or while there is no catalog.
  */
 @Composable
-internal fun rememberPlacementCards(vararg keys: Any?, cards: () -> List<Card>): PlacementCards? =
-    produceState<PlacementCards?>(null, *keys) {
-        value = withContext(Dispatchers.Default) { PlacementCards(cards()) }
+internal fun rememberPlacementCards(catalog: Catalog?, source: String, vararg keys: Any?, cards: () -> List<Card>): PlacementCards? =
+    produceState<PlacementCards?>(null, catalog, source, *keys) {
+        value = catalog?.let { withContext(Dispatchers.Default) { PlacementCards(cards(), it.groups) } }
     }.value
 
 /**

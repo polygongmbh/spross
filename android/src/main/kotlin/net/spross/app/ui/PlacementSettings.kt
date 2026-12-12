@@ -32,7 +32,7 @@ import net.spross.kern.catalog.LanguageChoices
 @Composable
 internal fun PlacementSetting(model: AppModel, box: BoxState) {
     val chrome = model.chrome
-    val placement = rememberPlacementCards(box.joinStamp) { box.cards.values.toList() }
+    val placement = rememberPlacementCards(model.catalog, box.joinStamp.source, box.joinStamp) { box.cards.values.toList() }
     var adjusting by remember { mutableStateOf(false) }
     val value = box.placement?.let { placed ->
         placement?.ladder?.let {
