@@ -2,21 +2,37 @@ import SwiftUI
 import SprossKern
 
 /// The level being chosen for a new box, before anything is placed.
-/// `throughArea` follows the level's floor; where the level is not loaded yet it waits for `rebase`.
+/// `throughArea` follows the level's floor, or where a check reached; where the ladder is not loaded yet it waits for `rebase`.
 struct PlacementDraft: Equatable {
     var level: PlacementLevel = .starting
     var throughArea: String?
+    /// The area to start with; nil takes the areas in order.
+    var startArea: String?
 
-    var pick: PlacementPick { PlacementPick(throughArea: throughArea) }
+    var pick: PlacementPick { PlacementPick(throughArea: throughArea, startArea: startArea) }
 
+    /// A level tapped: its floor, discarding any check.
     mutating func choose(_ level: PlacementLevel, on ladder: PlacementLadder?) {
         self.level = level
         throughArea = ladder?.floor(level: level)
+        keepStartArea(on: ladder)
+    }
+
+    /// A finished check: where it reached, and the level that stands at.
+    mutating func checked(through area: String?, on ladder: PlacementLadder) {
+        throughArea = area
+        level = ladder.level(throughArea: area)
+        keepStartArea(on: ladder)
     }
 
     /// The same level on another pair's ladder.
     mutating func rebase(on ladder: PlacementLadder) {
         choose(level, on: ladder)
+    }
+
+    private mutating func keepStartArea(on ladder: PlacementLadder?) {
+        guard let startArea, let ladder else { return }
+        if !ladder.areasAfter(throughArea: throughArea).contains(startArea) { self.startArea = nil }
     }
 }
 
@@ -81,20 +97,76 @@ struct PlacementCountLine: View {
     }
 }
 
-/// The question a new box asks: how much of the learning language the learner knows, and what that places.
+/// The question a new box asks: how much of the learning language the learner knows, and what that places;
+/// a check that can raise it, and an area to start with.
 struct PlacementSection: View {
     let pair: PlacementPair?
     /// The learning language, as the question names it.
     let languageName: String
     @Binding var draft: PlacementDraft
 
+    @Environment(\.locale) private var locale
+    @State private var checking = false
+    @State private var pickingArea = false
+
     var body: some View {
+        VStack(alignment: .leading, spacing: Theme.spacing.md) {
+            VStack(alignment: .leading, spacing: Theme.spacing.sm) {
+                Text("onboarding.level.question \(languageName)")
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(Theme.colors.textPrimary)
+                PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
+                PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
+                Button("placement.check.offer") { checking = true }
+                    .font(Theme.typography.subheadline)
+                    .disabled(pair == nil)
+            }
+            startAreaRow
+        }
+        .paneSheet(isPresented: $checking) {
+            if let pair {
+                PlacementCheckSheet(pair: pair, floor: pair.ladder.floor(level: draft.level),
+                                    languageName: languageName) { draft.checked(through: $0, on: pair.ladder) }
+                    .environment(\.locale, locale)
+            }
+        }
+        .paneSheet(isPresented: $pickingArea) {
+            if let pair {
+                PlacementAreaPicker(pair: pair, throughArea: draft.throughArea, selected: draft.startArea) {
+                    draft.startArea = $0
+                }
+                .environment(\.locale, locale)
+            }
+        }
+    }
+
+    private var startAreaRow: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-            Text("onboarding.level.question \(languageName)")
+            Text("placement.shelf.question")
                 .font(Theme.typography.headline)
                 .foregroundStyle(Theme.colors.textPrimary)
-            PlacementLevelGrid(selected: draft.level) { draft.choose($0, on: pair?.ladder) }
-            PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
+            Button { pickingArea = true } label: {
+                HStack(spacing: Theme.spacing.xs) {
+                    if let area = draft.startArea, let pair {
+                        Text(verbatim: "\(pair.naming.emoji(area: area)) \(pair.naming.title(area: area))")
+                    } else {
+                        Text("placement.shelf.pick")
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                }
+                .font(Theme.typography.subheadline)
+                .foregroundStyle(Theme.colors.textPrimary)
+                .padding(.vertical, Theme.spacing.sm)
+                .padding(.horizontal, Theme.spacing.md)
+                .frame(minHeight: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                        .fill(Theme.colors.surfaceTint)
+                )
+            }
+            .buttonStyle(.plain)
+            .disabled(pair == nil)
         }
     }
 }
