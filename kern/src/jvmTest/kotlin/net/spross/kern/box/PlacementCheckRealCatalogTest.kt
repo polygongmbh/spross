@@ -31,7 +31,7 @@ class PlacementCheckRealCatalogTest {
                 // why: "just starting" has no baseline and asks no check.
                 for (floor in PlacementLevel.entries.drop(1).map { assertNotNull(ladder.floor(it), "$source→$target $it") }) {
                     var s = check.open(floor, seed = 1)
-                    while (!s.finished) s = check.answer(s, learner(s))
+                    while (!s.finished) s = check.answer(s, learner(s), Box.day1)
                     assertFalse(s.capped, "$source→$target from $floor, knowing through shelf $frontier")
                     assertEquals(ladder.shelves.getOrNull(frontier)?.area, s.throughArea, "$source→$target from $floor")
                 }

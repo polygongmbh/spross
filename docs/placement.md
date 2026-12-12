@@ -43,12 +43,19 @@ with an assessment or just basic judgement and start with a grown orchard."
   A review has no self-grade either, and a retype with the answer in view is practice, not knowledge.
 - **A coarse sample is enough** because the seed corrects itself:
   a misplaced word's first review is an ordinary turn, and a miss lapses it onto the ordinary ladder.
-- Nothing is booked: no schedule, no log, no day.
+- **Its answers are booked as the reviews they were** (owner, 2026-12, reversing "nothing is booked"),
+  each at its own time through the session's own path, so the day, the heatmap and a sync count them:
+  a word missed inside the placement is answered Again rather than seeded, so it comes back in the first rounds;
+  a word known past it is answered Good, the strength any new word answered right gets, so it is not met as new later.
+  A word known inside keeps its seed, which a Good this soon would only shrink,
+  and a word missed past it stays new, since nobody has taught it yet.
+  A skipped check books nothing, and a word the learner has already answered keeps its own record.
 
 ## The seed
 
 - **A seed, not a history**: a placed card starts in Review at a seeded memory rather than from answers nobody gave,
-  so the streak, the day tallies, the heatmap and the retention figures see nothing of it.
+  so the streak, the day tallies, the heatmap and the retention figures see nothing of it;
+  only the check's own answers count.
 - **Seeds fall from 150 to 45 days across each area, and the areas interleave** (owner, 2026-12):
   every area spans fruit to settled blossom,
   the seeded span comes due spread over months rather than in one wave,

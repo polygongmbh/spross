@@ -75,9 +75,18 @@ object BoxEngine {
     fun place(state: BoxState, throughArea: String?, nowEpochMillis: Long): BoxState =
         Placing.place(state, throughArea, stampOf(nowEpochMillis))
 
-    /** A new box as setup opens it: [place]d, and the areas picked to start with queued in order; see [Placing.start]. */
-    fun start(state: BoxState, throughArea: String?, startAreas: List<String>, nowEpochMillis: Long): BoxState =
-        Placing.start(state, throughArea, startAreas, stampOf(nowEpochMillis))
+    /**
+     * A level committed, at setup or in settings: the check's [answers] booked as the reviews they were
+     * (none where the check was skipped or not asked), [place]d, and the areas picked to start with queued in order;
+     * see [Placing.start].
+     */
+    fun start(
+        state: BoxState,
+        throughArea: String?,
+        startAreas: List<String>,
+        answers: List<PlacementAnswer>,
+        nowEpochMillis: Long,
+    ): BoxState = Placing.start(state, throughArea, startAreas, answers, stampOf(nowEpochMillis))
 
     /** Take in and queue a word the learner wrote; see [LearnerContent.addWord]. */
     fun addOwnWord(state: BoxState, word: OwnWord, nowEpochMillis: Long): BoxState =

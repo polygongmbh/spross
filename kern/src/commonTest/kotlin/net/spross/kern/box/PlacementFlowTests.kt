@@ -64,7 +64,7 @@ class PlacementFlowTests {
         assertEquals(AnswerControls.GiveUp.Next, missed.controls.giveUp)
         assertNull(missed.controls.slot)
         val ended = turn(missed, TurnIntent.GiveUp)
-        assertEquals(walk.answer(step.check, "zzzz"), run.answered(step, ended, "", Box.day1).check)
+        assertEquals(walk.answer(step.check, "zzzz", Box.day1), run.answered(step, ended, "", Box.day1).check)
     }
 
     @Test
@@ -73,7 +73,7 @@ class PlacementFlowTests {
         val answer = words.first { it.id == step.check.probe!!.cardId }.target.text
         val ended = turn(step.turn!!, TurnIntent.InputChanged(answer), TurnIntent.AdvanceElapsed)
         val next = run.answered(step, ended, answer, Box.day1)
-        assertEquals(walk.answer(step.check, answer), next.check)
+        assertEquals(walk.answer(step.check, answer, Box.day1), next.check)
     }
 
     @Test

@@ -42,7 +42,7 @@ class PlacementCheckTests {
         /** Answers every word the check asks with [answer] until it finishes or [limit] answers are given. */
         fun walk(state: PlacementCheckState, limit: Int = 100, answer: (PlacementCheckState) -> String): PlacementCheckState {
             var s = state
-            repeat(limit) { if (!s.finished) s = check.answer(s, answer(s)) }
+            repeat(limit) { if (!s.finished) s = check.answer(s, answer(s), Box.day1) }
             return s
         }
 
@@ -87,10 +87,10 @@ class PlacementCheckTests {
     @Test
     fun aSplitAsksAThirdWord() {
         var s = check.open(null, seed = 1)
-        s = check.answer(s, twelve.knowing(s))
-        s = check.answer(s, "")
+        s = check.answer(s, twelve.knowing(s), Box.day1)
+        s = check.answer(s, "", Box.day1)
         assertEquals("s001", s.probe!!.area)
-        s = check.answer(s, twelve.knowing(s))
+        s = check.answer(s, twelve.knowing(s), Box.day1)
         assertEquals("s001", s.throughArea)
     }
 
@@ -105,17 +105,25 @@ class PlacementCheckTests {
         assertTrue(capped.throughArea != null)
     }
 
+    /** Every first answer is kept across shelves, for the placement to book. */
+    @Test
+    fun theCheckKeepsEveryAnswer() {
+        val walked = twelve.walk(check.open(basics, seed = 1), answer = twelve::knowing)
+        assertEquals(walked.wordsAsked, walked.answers.size)
+        assertTrue(walked.answers.all { it.known })
+    }
+
     @Test
     fun aForgivenSlipIsKnown() {
         val s = check.open(null, seed = 1)
-        val slipped = check.answer(s, twelve.knowing(s).replaceFirst("kitabu", "kitaabu"))
+        val slipped = check.answer(s, twelve.knowing(s).replaceFirst("kitabu", "kitaabu"), Box.day1)
         assertTrue(slipped.verdict!!.known)
     }
 
     @Test
     fun aWrongWordIsAMissShowingTheAnswer() {
         val s = check.open(null, seed = 1)
-        val missed = check.answer(s, "nyumba")
+        val missed = check.answer(s, "nyumba", Box.day1)
         assertFalse(missed.verdict!!.known)
         assertEquals(twelve.knowing(s), missed.verdict.answer)
     }
@@ -125,7 +133,7 @@ class PlacementCheckTests {
         val asked = { seed: Long ->
             var s = check.open(null, seed)
             val ids = mutableListOf<String>()
-            repeat(6) { ids += s.probe!!.cardId; s = check.answer(s, if (ids.size % 3 == 2) "" else twelve.knowing(s)) }
+            repeat(6) { ids += s.probe!!.cardId; s = check.answer(s, if (ids.size % 3 == 2) "" else twelve.knowing(s), Box.day1) }
             ids
         }
         assertEquals(asked(7), asked(7))

@@ -80,9 +80,36 @@ class PlacementTests {
     /** The areas picked to start with lead the first rounds in the order picked; one the placement covers is passed over. */
     @Test
     fun thePickedAreasLeadInTheOrderPicked() {
-        val box = BoxEngine.start(fresh, ladder.floor(PlacementLevel.Basics), listOf("area4", "area1", "area3"), Box.day1)
+        val box = BoxEngine.start(fresh, ladder.floor(PlacementLevel.Basics), listOf("area4", "area1", "area3"), emptyList(), Box.day1)
         val next = Growth.newCandidates(box, budget = 20, capacity = 20).newCards
         assertEquals((31..40).map { Box.id(it) } + (21..30).map { Box.id(it) }, next)
+    }
+
+    // The check's answers, booked by a placement through area1
+
+    private fun checked(vararg answers: PlacementAnswer) =
+        BoxEngine.start(fresh, ladder.floor(PlacementLevel.Basics), emptyList(), answers.toList(), Box.day1)
+
+    /** A word the check missed inside the placement is not seeded but booked as the miss it was, so it comes back in the first rounds. */
+    @Test
+    fun aWordMissedInsideComesBackSoon() {
+        val box = checked(PlacementAnswer("w03", known = false, Box.day1))
+        assertNull(box.scheduling.getValue("w03").seed)
+        assertEquals(listOf("w03"), Box.dueIds(box, day2))
+    }
+
+    /** A word the check knew past the placement is booked as the first Good a round would give it, a review of the day. */
+    @Test
+    fun aWordKnownPastThePlacementIsAFirstGood() {
+        val box = checked(PlacementAnswer("w15", known = true, Box.day1))
+        assertEquals(Box.answered(fresh, "w15", Rating.Good, Box.day1).scheduling["w15"], box.scheduling["w15"])
+        assertEquals(1, BoxEngine.today(box, Box.day1, Box.TZ).answers)
+    }
+
+    @Test
+    fun aWordKnownInsideKeepsItsSeed() {
+        val box = checked(PlacementAnswer("w03", known = true, Box.day1))
+        assertEquals(placed(PlacementLevel.Basics).scheduling["w03"], box.scheduling["w03"])
     }
 
     @Test

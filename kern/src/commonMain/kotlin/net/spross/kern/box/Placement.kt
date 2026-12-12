@@ -123,6 +123,7 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
  * rather than going through one area after another, and within an area the later words, where a placement is likelier wrong, come first.
  * Its difficulty is a first Good's, neither a word found hard nor one the scheduler would inflate.
  * A wrong placement corrects itself: a miss lapses the word onto the ordinary ladder.
+ * What the check saw is no guess, so [start] books its answers as the reviews they were ([book]).
  *
  * A placed area is placed whole, its phrases and idioms with its words, so its bar reads as known;
  * a phrase elsewhere is placed once every word it is built from is.
@@ -200,13 +201,33 @@ internal object Placing {
     }
 
     /**
-     * [place], then every card of [startAreas] still to learn queued in the order given, so they lead the first rounds.
-     * An area the placement covers is passed over.
+     * The check's [answers] [book]ed and [place]d, then every card of [startAreas] still to learn queued in the order given,
+     * so they lead the first rounds. An area the placement covers is passed over.
      */
-    fun start(state: BoxState, throughArea: String?, startAreas: List<String>, at: Instant): BoxState {
-        val placed = place(state, throughArea, at)
+    fun start(state: BoxState, throughArea: String?, startAreas: List<String>, answers: List<PlacementAnswer>, at: Instant): BoxState {
+        val placed = place(book(state, throughArea, answers), throughArea, at)
         val open = PlacementLadder(placed.cards.values, groups = emptyList()).areasAfter(throughArea).toSet()
         return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) })
+    }
+
+    /**
+     * The check's [answers] where they tell more than a placement through [throughArea] would,
+     * each booked at its own time as a session books an answer ([Answering]), so the day, the log and a sync see a review:
+     * a word missed inside the placement is answered Again rather than seeded, and comes back in the first rounds;
+     * a word known past it is answered Good, and is not met as new later.
+     * A word known inside keeps its seed, which a Good this soon would only shrink,
+     * and a word missed past it stays new, since nobody has taught it yet.
+     * A card the learner has answered or suspended keeps its own record.
+     */
+    fun book(state: BoxState, throughArea: String?, answers: List<PlacementAnswer>): BoxState {
+        val placed = PlacementLadder(state.cards.values, groups = emptyList()).placedAreas(throughArea)
+        return answers.fold(state) { box, answer ->
+            val card = box.cards[answer.cardId] ?: return@fold box
+            val sched = box.scheduling[card.id]
+            val tells = (card.area in placed) != answer.known
+            if (!tells || sched != null && (sched.log.isNotEmpty() || sched.suspended)) return@fold box
+            Answering.answer(box, card.id, if (answer.known) Rating.Good else Rating.Again, answer.atEpochMillis)
+        }
     }
 
     /** Hundredths, so the seed the store writes is the seed the box holds. */

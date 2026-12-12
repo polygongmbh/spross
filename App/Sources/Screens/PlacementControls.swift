@@ -8,6 +8,8 @@ struct PlacementDraft: Equatable {
     var throughArea: String?
     /// The areas to start with; none takes the areas in order.
     var startAreas: Set<String> = []
+    /// The check's first answers, which the placement books; none until a check ends.
+    var answers: [PlacementAnswer] = []
 
     /// The picked areas in the list's order.
     func orderedStartAreas(on ladder: PlacementLadder?) -> [String] {
@@ -15,7 +17,7 @@ struct PlacementDraft: Equatable {
     }
 
     func pick(on ladder: PlacementLadder?) -> PlacementPick {
-        PlacementPick(throughArea: throughArea, startAreas: orderedStartAreas(on: ladder))
+        PlacementPick(throughArea: throughArea, startAreas: orderedStartAreas(on: ladder), answers: answers)
     }
 
     /// `area` picked or unpicked; nil picks none, the areas in order.
@@ -28,12 +30,14 @@ struct PlacementDraft: Equatable {
     mutating func choose(_ level: PlacementLevel, on ladder: PlacementLadder?) {
         self.level = level
         throughArea = ladder?.floor(level: level)
+        answers = []
         keepStartArea(on: ladder)
     }
 
-    /// A finished check: where it reached, and the level that stands at.
-    mutating func checked(through area: String?, on ladder: PlacementLadder) {
+    /// A finished check: where it reached, the level that stands at, and its answers.
+    mutating func checked(through area: String?, answers: [PlacementAnswer], on ladder: PlacementLadder) {
         throughArea = area
+        self.answers = answers
         level = ladder.level(throughArea: area)
         keepStartArea(on: ladder)
     }

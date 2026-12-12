@@ -91,7 +91,7 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
             draft = draft,
             box = box,
             onDone = { pick ->
-                model.updateBox { BoxEngine.start(it, pick.throughArea, pick.startAreas, model.now()) }
+                model.updateBox { BoxEngine.start(it, pick.throughArea, pick.startAreas, pick.answers, model.now()) }
                 onDismiss()
             },
             onDismiss = { committing = false },

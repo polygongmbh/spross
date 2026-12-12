@@ -21,8 +21,8 @@ data class PlacementCheckStep(val check: PlacementCheckState, val turn: TurnStat
  * so each word stands on the session's own card, graded, inked and revealed as a review shows it,
  * with the verdict and the asked word on the card before the next word.
  * A miss reveals the answer and goes on with Next, asking no retype ([TurnState.retypeAsked]).
- * When a word's turn ends, the walk takes the learner's first answer;
- * the rating the turn ends on is read for nothing, so nothing is booked.
+ * When a word's turn ends, the walk takes the learner's first answer, which the placement books ([PlacementCheckState.answers]);
+ * the rating the turn ends on is read for nothing.
  */
 class PlacementCheckRun(cards: List<Card>, target: LanguageInfo, source: LanguageInfo) {
 
@@ -44,7 +44,7 @@ class PlacementCheckRun(cards: List<Card>, target: LanguageInfo, source: Languag
     fun answered(step: PlacementCheckStep, turn: TurnState, fieldText: String, nowEpochMillis: Long): PlacementCheckStep {
         if (step.finished) return step
         val text = if (turn.feedback == TurnFeedback.Revealed) turn.rejectedAnswer.orEmpty() else fieldText
-        return stepOf(check.answer(step.check, text), nowEpochMillis)
+        return stepOf(check.answer(step.check, text, nowEpochMillis), nowEpochMillis)
     }
 
     /** Where the check stands, in words ([PlacementCheck.wordsThrough]). */

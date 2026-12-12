@@ -28,7 +28,7 @@ struct PlacementFlowSheet: View {
                     if let run {
                         PlacementCheckTurns(run: run, floor: draft.checkFloor(on: pair.ladder), target: pair.target,
                                             languageName: languageName, onSkip: { settle(draft.throughArea) }) { ended in
-                            draft.checked(through: ended.check.throughArea, on: pair.ladder)
+                            draft.checked(through: ended.check.throughArea, answers: ended.check.answers, on: pair.ladder)
                             checked = ended
                             settle(ended.check.throughArea)
                         }
@@ -92,7 +92,7 @@ struct PlacementFlowSheet: View {
 /// with the verdict standing on the card before the next word.
 /// A miss reveals the answer and goes on with Next, asking no retype (kern's `TurnState.retypeAsked`).
 /// Where it differs it says so here:
-/// nothing is booked — a turn's end hands the walk the answer (`PlacementCheckRun.answered`) —
+/// a turn's end hands the walk the answer (`PlacementCheckRun.answered`), booked only once the level is committed —
 /// no round bar and no summary, and no voice, since the language may have no box or voice yet.
 struct PlacementCheckTurns: View, QuestionDriving {
     let run: PlacementCheckRun
@@ -173,7 +173,7 @@ struct PlacementCheckTurns: View, QuestionDriving {
         for effect in reduction.effects {
             switch onEnum(of: effect) {
             case .answer:
-                // why: nothing is booked — the walk takes the answer, and the next word's turn begins.
+                // why: the walk takes the answer, booked once the level is committed, and the next word's turn begins.
                 autoAdvance?.cancel()
                 let next = run.answered(step: step, turn: reduction.state, fieldText: input,
                                         nowEpochMillis: Date().epochMillis)

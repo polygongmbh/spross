@@ -20,6 +20,9 @@ data class PlacementProbe(
 /** What one answer came to, and the word it asked for, shown before the next one. */
 data class PlacementVerdict(val cardId: String, val known: Boolean, val answer: String)
 
+/** A word the check asked, whether the learner's first answer knew it, and when: what [BoxEngine.start] books as the review it was. */
+data class PlacementAnswer(val cardId: String, val known: Boolean, val atEpochMillis: Long)
+
 /**
  * Where a check stands: the shelf it is on, the word it asks, and the frontier it has reached.
  * [throughArea] is the last shelf passed — the baseline it started from until a shelf decides otherwise —
@@ -37,6 +40,8 @@ data class PlacementCheckState(
     val throughArea: String?,
     /** Words answered so far, across shelves. */
     val wordsAsked: Int,
+    /** Every first answer so far, across shelves, in the order given. */
+    val answers: List<PlacementAnswer>,
     /** The last shelf's decision: 1 passed, -1 failed, 0 before the first. */
     val step: Int,
     /** The check stopped at [PlacementCheck.MAX_WORDS] before its range closed: the learner knows at least this much. */
@@ -69,7 +74,7 @@ data class PlacementCheckState(
  * A shelf of fewer words is decided by the words it has.
  * The check stops once the range closes, or before a shelf whose words would pass [MAX_WORDS];
  * the result is the highest shelf passed, none where none was.
- * Nothing it does is booked: no schedule, no log, no day.
+ * It keeps every first answer ([PlacementCheckState.answers]) for the placement to book as the review it was ([BoxEngine.start]).
  */
 class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source: LanguageInfo) {
 
@@ -80,12 +85,12 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
     /** A check around [floor], the baseline's last placed shelf ([PlacementLadder.floor]), its draws from [seed]. */
     fun open(floor: String?, seed: Long): PlacementCheckState =
         entering(
-            maxOf(ladder.shelfIndex(floor), 0), floor, step = 0, wordsAsked = 0, verdict = null, seed = seed,
+            maxOf(ladder.shelfIndex(floor), 0), floor, step = 0, wordsAsked = 0, answers = emptyList(), verdict = null, seed = seed,
             highestPassed = -1, lowestFailed = ladder.shelves.size - 1, stride = FIRST_STRIDE,
         )
 
-    /** The learner's typed [text] for the word on screen; blank is "don't know". */
-    fun answer(state: PlacementCheckState, text: String): PlacementCheckState {
+    /** The learner's typed [text] for the word on screen at [nowEpochMillis]; blank is "don't know". */
+    fun answer(state: PlacementCheckState, text: String, nowEpochMillis: Long): PlacementCheckState {
         val probe = state.probe ?: return state
         val card = byId.getValue(probe.cardId)
         val known = text.isNotBlank() && knows(text.trim(), card)
@@ -95,9 +100,12 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         val size = state.sample.size
         val needed = minOf(PASS, size)
         val wordsAsked = state.wordsAsked + 1
+        val answers = state.answers + PlacementAnswer(card.id, known, nowEpochMillis)
         val passed = knownCount >= needed
         if (!passed && knownCount + (size - asked) >= needed) {
-            return state.copy(asked = asked, known = knownCount, probe = probe(state.sample[asked]), verdict = verdict, wordsAsked = wordsAsked)
+            return state.copy(
+                asked = asked, known = knownCount, probe = probe(state.sample[asked]), verdict = verdict, wordsAsked = wordsAsked, answers = answers,
+            )
         }
         val step = if (passed) 1 else -1
         val highestPassed = if (passed) state.shelf else state.highestPassed
@@ -105,12 +113,14 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         val through = ladder.shelves.getOrNull(highestPassed)?.area
         val closed = lowestFailed - highestPassed <= 1
         if (closed || wordsAsked + MAX_ASKED > MAX_WORDS) {
-            return state.copy(probe = null, verdict = verdict, throughArea = through, wordsAsked = wordsAsked, step = step, capped = !closed)
+            return state.copy(
+                probe = null, verdict = verdict, throughArea = through, wordsAsked = wordsAsked, answers = answers, step = step, capped = !closed,
+            )
         }
         val climbing = passed && lowestFailed == ladder.shelves.size - 1 && state.shelf + state.stride < lowestFailed - 1
         val next = if (climbing) state.shelf + state.stride else highestPassed + (lowestFailed - highestPassed) / 2
         val stride = if (climbing) state.stride * 2 else state.stride
-        return entering(next, through, step, wordsAsked, verdict, state.seed, highestPassed, lowestFailed, stride)
+        return entering(next, through, step, wordsAsked, answers, verdict, state.seed, highestPassed, lowestFailed, stride)
     }
 
     /** Where the check started or stands, in words — [PlacementLadder.wordsThrough]. */
@@ -121,6 +131,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
         through: String?,
         step: Int,
         wordsAsked: Int,
+        answers: List<PlacementAnswer>,
         verdict: PlacementVerdict?,
         seed: Long,
         highestPassed: Int,
@@ -138,6 +149,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
             verdict = verdict,
             throughArea = through,
             wordsAsked = wordsAsked,
+            answers = answers,
             step = step,
             capped = false,
             seed = seed,

@@ -68,7 +68,7 @@ internal fun PlacementFlowSheet(
                 PlacementStep.Check -> {
                     Text(chrome.placementCheckTitle, style = MaterialTheme.typography.titleLarge)
                     PlacementCheckTurns(model, chrome, run, draft.checkFloor(ladder), target) { ended ->
-                        draft.checked(ended.check.throughArea, ladder)
+                        draft.checked(ended.check.throughArea, ended.check.answers, ladder)
                         checked = ended
                         step = flow.afterCheck(ended.check.throughArea)
                     }
@@ -106,7 +106,7 @@ internal fun PlacementFlowSheet(
  * The check's words, each a typed produce turn on the review's own card and answer area ([TurnFlow], [ReviewAnswer]):
  * the same face, field, verdict ink and reveal as a round, with the verdict standing on the card before the next word.
  * A miss reveals the answer and goes on with Next, asking no retype (kern's `TurnState.retypeAsked`).
- * Where it differs it says so by parameter: nothing is booked — a turn's end hands the walk the answer —
+ * Where it differs it says so by parameter: a turn's end hands the walk the answer, booked only once the level is committed —
  * no round bar and no summary, and no voice, since the language may have no box or voice yet.
  */
 @Composable

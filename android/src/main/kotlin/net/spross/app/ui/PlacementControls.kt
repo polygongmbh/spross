@@ -24,6 +24,7 @@ import kotlinx.coroutines.withContext
 import net.spross.app.Chrome
 import net.spross.app.PlacementPick
 import net.spross.app.counted
+import net.spross.kern.box.PlacementAnswer
 import net.spross.kern.box.PlacementLadder
 import net.spross.kern.box.PlacementLevel
 import net.spross.kern.catalog.AreaGroup
@@ -52,10 +53,16 @@ internal fun rememberPlacementCards(catalog: Catalog?, source: String, vararg ke
 
 /**
  * A level question's answer: a level, the area its words reach where that stands in for the level's floor —
- * a check's result, or the placement a box already has — until a level is tapped, and the areas to start with.
+ * a check's result, or the placement a box already has — until a level is tapped, the check's answers with it,
+ * and the areas to start with.
  */
 @Stable
-internal class PlacementDraft(level: PlacementLevel, reached: String?, startAreas: Set<String> = emptySet()) {
+internal class PlacementDraft(
+    level: PlacementLevel,
+    reached: String?,
+    startAreas: Set<String> = emptySet(),
+    answers: List<PlacementAnswer> = emptyList(),
+) {
     var level by mutableStateOf(level)
         private set
     private var reached by mutableStateOf(reached)
@@ -64,16 +71,21 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
     var startAreas by mutableStateOf(startAreas)
         private set
 
+    /** The check's first answers, which the placement books. */
+    private var answers by mutableStateOf(answers)
+
     fun choose(level: PlacementLevel, ladder: PlacementLadder?) {
         this.level = level
         reached = null
+        answers = emptyList()
         keepStart(ladder)
     }
 
-    /** A finished check's frontier, which names its level and stands in for that level's floor. */
-    fun checked(throughArea: String?, ladder: PlacementLadder) {
+    /** A finished check's frontier, which names its level and stands in for that level's floor, and its [answers]. */
+    fun checked(throughArea: String?, answers: List<PlacementAnswer>, ladder: PlacementLadder) {
         level = ladder.level(throughArea)
         reached = throughArea
+        this.answers = answers
         keepStart(ladder)
     }
 
@@ -89,6 +101,7 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
     /** Another pair: its check and its areas are not this one's. */
     fun forgetPair() {
         reached = null
+        answers = emptyList()
         startAreas = emptySet()
     }
 
@@ -101,7 +114,7 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
     /** The picked areas in the list's order. */
     fun startAreas(ladder: PlacementLadder): List<String> = ladder.areasAfter(through(ladder)).filter { it in startAreas }
 
-    fun pick(ladder: PlacementLadder): PlacementPick = PlacementPick(through(ladder), startAreas(ladder))
+    fun pick(ladder: PlacementLadder): PlacementPick = PlacementPick(through(ladder), startAreas(ladder), answers)
 
     private fun keepStart(ladder: PlacementLadder?) {
         startAreas = ladder?.let { startAreas(it).toSet() }.orEmpty()
@@ -111,10 +124,22 @@ internal class PlacementDraft(level: PlacementLevel, reached: String?, startArea
         fun fresh() = PlacementDraft(PlacementLevel.entries.first(), null)
 
         val saver: Saver<PlacementDraft, Any> = listSaver(
-            save = { listOf(it.level.name, it.reached, ArrayList(it.startAreas)) },
+            save = { draft ->
+                val answers = draft.answers
+                listOf(
+                    draft.level.name, draft.reached, ArrayList(draft.startAreas),
+                    ArrayList(answers.map { it.cardId }), answers.map { it.known }.toBooleanArray(), answers.map { it.atEpochMillis }.toLongArray(),
+                )
+            },
             restore = {
                 @Suppress("UNCHECKED_CAST")
-                PlacementDraft(PlacementLevel.valueOf(it[0] as String), it[1] as String?, (it[2] as List<String>).toSet())
+                val ids = it[3] as List<String>
+                val known = it[4] as BooleanArray
+                val at = it[5] as LongArray
+                PlacementDraft(
+                    PlacementLevel.valueOf(it[0] as String), it[1] as String?, (it[2] as List<String>).toSet(),
+                    ids.indices.map { i -> PlacementAnswer(ids[i], known[i], at[i]) },
+                )
             },
         )
     }
