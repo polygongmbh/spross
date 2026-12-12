@@ -1,7 +1,9 @@
 package net.spross.kern.session
 
+import kotlin.random.Random
 import net.spross.kern.model.Card
 import net.spross.kern.model.PresentationRole
+import net.spross.kern.model.PromptSide
 import net.spross.kern.model.TurnAnswer
 import net.spross.kern.model.PromptForm
 import net.spross.kern.model.Rating
@@ -39,6 +41,7 @@ class TurnMachine(
 
     /**
      * A card goes on screen: nothing answered, and the recall attempt starts now.
+     * A turn that cannot be typed is picked off options, drawn from [pool].
      * [cannotListen] is the run's word that the learner cannot listen: a card asked by ear starts in writing.
      */
     fun begin(
@@ -48,12 +51,38 @@ class TurnMachine(
         firstExposure: Boolean,
         arrived: Boolean,
         nowEpochMillis: Long,
+        pool: ChoicePool,
         answer: TurnAnswer = TurnAnswer.Typed,
         cannotListen: Boolean = false,
+    ): TurnState {
+        val resolved = if (role.shape.typable) answer else TurnAnswer.Chosen
+        val choices = if (resolved == TurnAnswer.Chosen) {
+            pool.question(
+                card,
+                meaningSide = role.shape.asks == PromptSide.Target,
+                alsoRight = grading.alsoRight(card, role.shape, promptForm.text),
+                random = Random(nowEpochMillis),
+            )
+        } else {
+            null
+        }
+        return opened(card, role, resolved, promptForm, firstExposure, arrived, nowEpochMillis, cannotListen, choices)
+    }
+
+    private fun opened(
+        card: Card,
+        role: PresentationRole,
+        answer: TurnAnswer,
+        promptForm: PromptForm,
+        firstExposure: Boolean,
+        arrived: Boolean,
+        nowEpochMillis: Long,
+        cannotListen: Boolean,
+        choices: TurnChoices?,
     ): TurnState = TurnState(
         card = card,
         role = role,
-        answer = if (role.shape.typable) answer else TurnAnswer.Recalled,
+        answer = answer,
         promptForm = promptForm.text,
         promptTag = promptForm.tag,
         firstExposure = firstExposure,
@@ -67,7 +96,7 @@ class TurnMachine(
         copyStep = null,
         promptInText = cannotListen && role.shape.byEar,
         promptShownAtMillis = nowEpochMillis,
-        recallMs = 0,
+        choices = choices,
     )
 
     fun reduce(state: TurnState, intent: TurnIntent, nowEpochMillis: Long): TurnReduction {
@@ -75,9 +104,10 @@ class TurnMachine(
         if (copying != null) return writeOut.reduce(state, copying, intent)
         return when (intent) {
             is TurnIntent.InputChanged -> typed(state, intent.text)
-            is TurnIntent.Submit -> submit(state, intent.text, nowEpochMillis)
-            TurnIntent.Reveal -> reveal(state, nowEpochMillis)
-            is TurnIntent.SelfGrade -> selfGrade(state, intent.verdict)
+            is TurnIntent.Submit -> submit(state, intent.text)
+            TurnIntent.ShowOptions -> showOptions(state, nowEpochMillis)
+            is TurnIntent.Choose -> choose(state, intent.option, nowEpochMillis)
+            TurnIntent.DontKnow -> dontKnow(state, nowEpochMillis)
             TurnIntent.ConfirmPending -> confirmPending(state)
             TurnIntent.AdvanceElapsed -> advanceElapsed(state)
             TurnIntent.GiveUp -> giveUp(state)
@@ -89,10 +119,8 @@ class TurnMachine(
     // MARK: - Typing
 
     private fun typed(state: TurnState, text: String): TurnReduction = when {
-        // A recalled turn has no field; the write-out is the one it can carry, and that is reduced before this.
-        state.answer == TurnAnswer.Recalled -> unchanged(state)
-        // The blank reveal handed the turn to the self-grade buttons; there is no field left.
-        state.revealed -> unchanged(state)
+        // A choice turn has no field; the write-out is the one it can carry, and that is reduced before this.
+        state.answer == TurnAnswer.Chosen -> unchanged(state)
         state.retypes -> approveRetry(state, text)
         // A miss by ear has no field: the reveal is the whole of it.
         state.feedback == TurnFeedback.Revealed -> unchanged(state)
@@ -128,7 +156,7 @@ class TurnMachine(
     }
 
     /**
-     * Finishing the retype after a miss IS the self-grade: reaching the exact answer with the
+     * Finishing the retype after a miss IS the grade: reaching the exact answer with the
      * reveal in view is recalled-with-help, so it earns [RETRY_RATING] rather than the blind
      * Again a bare give-up would. The card keeps its reveal while the field turns right —
      * the two deliberately say different things at that moment.
@@ -151,16 +179,15 @@ class TurnMachine(
 
     /**
      * An explicit Check/Enter, graded once. A submit with nothing typed IS the ask to see the
-     * answer ([reveal]) — the surface has ONE primary action, and its two triggers may not
-     * disagree on what a press means. Inert unless the turn is still open: a doubled Enter
-     * during the beat that follows an answer books nothing extra, and a turn already handed
-     * to the self-grade buttons neither re-grades nor re-reveals.
+     * answer — the surface has ONE primary action, and its two triggers may not disagree on
+     * what a press means — and nothing produced is a miss like any other ([unanswered]).
+     * Inert unless the turn is still open: a doubled Enter during the beat that follows an
+     * answer books nothing extra.
      */
-    private fun submit(state: TurnState, text: String, nowEpochMillis: Long): TurnReduction {
+    private fun submit(state: TurnState, text: String): TurnReduction {
         val trimmed = text.trim()
-        if (state.revealed || state.feedback != TurnFeedback.Neutral) return unchanged(state)
-        // A recalled turn has no field, so its one action can only ever ask for the answer.
-        if (trimmed.isEmpty() || state.answer == TurnAnswer.Recalled) return reveal(state, nowEpochMillis)
+        if (state.answer == TurnAnswer.Chosen || state.feedback != TurnFeedback.Neutral) return unchanged(state)
+        if (trimmed.isEmpty()) return unanswered(state)
         val graded = grading.grade(state, trimmed)
         // why: an answer borrowed from the concept next door, or its family's other word, books
         // what it earned, but the word this card teaches has still not been said — so it holds on it (§3).
@@ -207,6 +234,16 @@ class TurnMachine(
     )
 
     /**
+     * The answer asked for without one typed: the card carries it, a word owed in the target
+     * keeps its field open for the retype, and a meaning goes on with one Next — the miss's
+     * own ways on, so not knowing a word earns what a wrong one does.
+     */
+    private fun unanswered(state: TurnState): TurnReduction = TurnReduction(
+        state.copy(feedback = TurnFeedback.Revealed),
+        listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Reveal))),
+    )
+
+    /**
      * The word goes on screen because the learner cannot listen: same question, same answer,
      * same rating — only the channel it arrives through moves, so nothing here touches the
      * grade. Idempotent, and inert on a card that was never asked by ear.
@@ -216,26 +253,50 @@ class TurnMachine(
         return TurnReduction(state.copy(promptInText = true), emptyList())
     }
 
-    // MARK: - Reveal and self-grade
+    // MARK: - Choosing
 
-    /**
-     * The recall attempt is prompt-on-screen until the learner asks to see the answer;
-     * choosing a button afterwards is thumb travel and stays out of it. Asked once —
-     * a second ask neither restarts nor re-closes the span, and a typed answer never
-     * reaches it at all.
-     */
-    private fun reveal(state: TurnState, nowEpochMillis: Long): TurnReduction {
-        if (state.revealed || state.feedback != TurnFeedback.Neutral) return unchanged(state)
-        return TurnReduction(
-            state.copy(revealed = true, recallMs = nowEpochMillis - state.promptShownAtMillis),
-            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Reveal))),
-        )
+    /** The options come up once, and [ChoiceGrading]'s clock starts with them. */
+    private fun showOptions(state: TurnState, nowEpochMillis: Long): TurnReduction {
+        if (state.choices == null || state.optionsShownAtMillis != null || state.revealed) return unchanged(state)
+        return TurnReduction(state.copy(optionsShownAtMillis = nowEpochMillis), emptyList())
     }
 
-    /** The three buttons only ever stand where nothing was produced. */
-    private fun selfGrade(state: TurnState, verdict: SelfGrading.Verdict): TurnReduction {
-        if (!state.revealed || state.feedback != TurnFeedback.Neutral) return unchanged(state)
-        return rate(state, SelfGrading.rating(verdict, state.recallMs, state.promptChars))
+    /**
+     * A pick is graded on the spot by correctness and latency, and the card opens on the answer either way:
+     * a right pick holds its rating for the beat, a wrong one waits on Next, so the reveal is seen before the card goes.
+     */
+    private fun choose(state: TurnState, option: String, nowEpochMillis: Long): TurnReduction {
+        val choices = state.choices ?: return unchanged(state)
+        val shownAt = state.optionsShownAtMillis ?: return unchanged(state)
+        if (state.revealed || option !in choices.options) return unchanged(state)
+        val correct = option == choices.answer
+        val rating = ChoiceGrading.rating(correct, nowEpochMillis - shownAt, choices.optionChars)
+        val answered = state.copy(
+            chosen = option,
+            revealed = true,
+            feedback = if (correct) TurnFeedback.Correct else TurnFeedback.Revealed,
+            pendingRating = rating,
+        )
+        val cues = if (correct) {
+            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit)))
+        } else {
+            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Wrong)))
+        }
+        return TurnReduction(answered, cues)
+    }
+
+    /** "Don't know" takes the guessing out of a pick: an honest Again, the answer on the card, during the pause too. */
+    private fun dontKnow(state: TurnState, nowEpochMillis: Long): TurnReduction {
+        if (state.choices == null || state.revealed) return unchanged(state)
+        return TurnReduction(
+            state.copy(
+                revealed = true,
+                feedback = TurnFeedback.Revealed,
+                pendingRating = Rating.Again,
+                optionsShownAtMillis = state.optionsShownAtMillis ?: nowEpochMillis,
+            ),
+            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Reveal))),
+        )
     }
 
     // MARK: - Leaving the turn
@@ -250,9 +311,9 @@ class TurnMachine(
         return advanceElapsed(state)
     }
 
-    /** Only the state that armed the beat may book on it; a stray one books nothing. */
+    /** Only the state that armed the beat may book on it; a stray one books nothing. A right pick books its own rating. */
     private fun advanceElapsed(state: TurnState): TurnReduction = when {
-        state.feedback == TurnFeedback.Correct -> rate(state, Match.Exact.producedRating() ?: Rating.Good)
+        state.feedback == TurnFeedback.Correct -> rate(state, state.pendingRating ?: Match.Exact.producedRating() ?: Rating.Good)
         state.feedback == TurnFeedback.Revealed && state.retryApproved -> rate(state, RETRY_RATING)
         else -> unchanged(state)
     }
@@ -260,9 +321,11 @@ class TurnMachine(
     /**
      * Giving up on an open retry is an honest Again, booked DIRECT: that field already was the
      * one write-out the word gets, so nothing may hand it a second one.
+     * A missed pick has had no field, so its Again may still ask for the write-out.
      */
     private fun giveUp(state: TurnState): TurnReduction {
         if (state.feedback != TurnFeedback.Revealed) return unchanged(state)
+        if (state.choices != null) return rate(state, Rating.Again)
         return TurnReduction(state, listOf(TurnEffect.Answer(Rating.Again)))
     }
 

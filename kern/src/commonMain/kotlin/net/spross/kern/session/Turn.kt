@@ -88,8 +88,8 @@ enum class AdvanceBeat(val delayMs: Long) {
  * The write-it-out step: a word you MISSED gets typed once with the answer in view
  * before the turn ends — the bit of encoding a reveal plus a single tap never gives.
  *
- * It is encoding, never a grade. [pendingRating] was already chosen and is applied
- * unchanged, so self-grading still owns the schedule (README §6).
+ * It is encoding, never a grade. [pendingRating] was already decided and is applied
+ * unchanged (README §6).
  */
 data class CopyStep(
     /** Held, never changed. */
@@ -114,7 +114,7 @@ data class TurnState(
     val card: Card,
     /** How the turn was asked; every rule reads it as its [shape]. */
     val role: PresentationRole,
-    /** [TurnAnswer.Recalled] puts no field on the turn: reveal and self-grade only. */
+    /** [TurnAnswer.Chosen] puts no field on the turn: its answer is picked off [choices]. */
     val answer: TurnAnswer,
     /** The form the prompt stands on, in the language [TurnShape.asks] names. */
     val promptForm: String,
@@ -125,7 +125,7 @@ data class TurnState(
     /** A word past the growing bar is never slowed down by a write-out. */
     val arrived: Boolean,
     val feedback: TurnFeedback,
-    /** The learner asked to see the answer without producing it — the self-grade path. */
+    /** The card carries the answer: a choice turn was answered, or the write-out stands. */
     val revealed: Boolean,
     /** What an [TurnFeedback.Almost] hold already earned, applied when it is confirmed. */
     val pendingRating: Rating?,
@@ -156,8 +156,15 @@ data class TurnState(
      */
     val promptInText: Boolean,
     val promptShownAtMillis: Long,
-    /** The recall attempt in ms; 0 means unmeasured and never earns Easy. */
-    val recallMs: Long,
+    /** The tiles of a [TurnAnswer.Chosen] turn; null on a typed one. */
+    val choices: TurnChoices? = null,
+    /**
+     * When the options came up, which starts [ChoiceGrading]'s clock;
+     * null while the prompt still stands alone for its recall pause ([recallPauseMs]).
+     */
+    val optionsShownAtMillis: Long? = null,
+    /** The option picked; null before a pick and after "don't know". */
+    val chosen: String? = null,
 ) {
     /** What [role] means, and the only thing any turn rule reads of it. */
     val shape: TurnShape
@@ -178,6 +185,25 @@ data class TurnState(
     /** The turn asks for the word in writing — what mounts the answer field. */
     val typesAnswer: Boolean
         get() = answer == TurnAnswer.Typed
+
+    /**
+     * How long the prompt stands alone before the options come up, so the answer is recalled
+     * before it can be spotted. The platform runs the timer and hands [TurnIntent.ShowOptions] in;
+     * where a screen reader runs it shows them at once, since hidden tiles cannot be found.
+     */
+    val recallPauseMs: Long
+        get() = ChoiceGrading.recallPauseMs(promptChars)
+
+    /** The options are still held back for the recall pause. */
+    val optionsHeld: Boolean
+        get() = choices != null && optionsShownAtMillis == null && !revealed
+
+    /**
+     * What the tiles read as picked ([net.spross.kern.design.ChoiceTile.of]): the pick once there is one,
+     * no option after "don't know" with the answer still marked, null while the question is owed.
+     */
+    val tilesChosen: String?
+        get() = if (revealed) chosen ?: "" else null
 
     /**
      * The word the card owes back is on screen and the turn is waiting on the learner:
@@ -220,7 +246,7 @@ data class TurnState(
      * the reveal stands alone and the one way on is [TurnIntent.GiveUp], an honest Again.
      */
     val retypes: Boolean
-        get() = feedback == TurnFeedback.Revealed && answersInTarget
+        get() = feedback == TurnFeedback.Revealed && answersInTarget && typesAnswer
 
     /**
      * The answer a report filed from this turn carries, given the [fieldText] standing now:
@@ -242,11 +268,14 @@ sealed class TurnIntent {
     /** Check/Enter with text standing. */
     data class Submit(val text: String) : TurnIntent()
 
-    /** "Aufdecken" — the ask that closes the recall attempt. */
-    data object Reveal : TurnIntent()
+    /** The recall pause ran out, or the learner tapped for the options early: they come up and the clock starts. */
+    data object ShowOptions : TurnIntent()
 
-    /** One of the three self-grade buttons; the clock and the prompt length refine it. */
-    data class SelfGrade(val verdict: SelfGrading.Verdict) : TurnIntent()
+    /** One of the options, picked. */
+    data class Choose(val option: String) : TurnIntent()
+
+    /** "Don't know": an honest Again, and the answer goes on the card. */
+    data object DontKnow : TurnIntent()
 
     /**
      * The explicit tap that stands in for a beat: an [TurnFeedback.Almost] hold's "Weiter",
@@ -257,7 +286,7 @@ sealed class TurnIntent {
     /** The platform's armed beat elapsed. */
     data object AdvanceElapsed : TurnIntent()
 
-    /** Give up on an open retry. */
+    /** Give up on an open retry, or go on past a miss nothing retypes. */
     data object GiveUp : TurnIntent()
 
     /** Enter in the write-out field. */

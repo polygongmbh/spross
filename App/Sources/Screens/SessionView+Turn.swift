@@ -80,6 +80,11 @@ extension SessionView {
             turn = nil
             return
         }
+        guard let box = model.box else {
+            machine = nil
+            turn = nil
+            return
+        }
         let machine = TurnMachine(grader: grader, normalizer: normalizer,
                                   meaningNormalizer: meanings)
         let role = model.presentationRole(for: card)
@@ -90,12 +95,29 @@ extension SessionView {
                              firstExposure: model.isFirstExposure(card.id),
                              arrived: model.hasArrived(card.id),
                              nowEpochMillis: Date().epochMillis,
+                             pool: ChoicePool.companion.of(state: box, languages: model.catalog?.languages ?? [:]),
                              answer: model.turnAnswer(for: card.id),
                              cannotListen: model.sessionCannotListen)
+        startRecallPause()
+    }
+
+    /// A choice turn's options wait out kern's recall pause; under a screen reader they come up at once,
+    /// since tiles held back cannot be found.
+    private func startRecallPause() {
+        recallPause?.cancel()
+        guard let turn, turn.optionsHeld else { return }
+        let pause = screenReaderOn ? 0 : turn.recallPauseMs
+        // why: the pause running out shows the options and starts kern's clock.
+        recallPause = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(pause))
+            guard !Task.isCancelled else { return }
+            dispatch(TurnIntent.ShowOptions.shared)
+        }
     }
 
     func resetCardState() {
         autoAdvance?.cancel()
+        recallPause?.cancel()
         // why: the word in the air belongs to the card that is leaving — the
         // one place playback is stopped, together with .onDisappear.
         reader.hush()
@@ -120,7 +142,7 @@ extension SessionView {
 
     var feedback: TurnFeedback { turn?.feedback ?? TurnFeedbackNeutral.shared }
 
-    var revealed: Bool { turn?.revealed ?? false }
+    var revealed: Bool { turn?.answerRevealed ?? false }
 
     var retryApproved: Bool { turn?.retryApproved ?? false }
 

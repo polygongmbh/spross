@@ -72,6 +72,9 @@ class ChoicePool internal constructor(
     }
 
     companion object {
+        /** A pool of [cards], every one met once — for a caller that holds cards but no box. */
+        fun of(cards: List<Card>): ChoicePool = ChoicePool(cards, emptyMap(), emptySet(), emptyMap())
+
         /**
          * The phone's pool: every active card in the box the learner has answered,
          * and behind it the whole join, for a box too new to fill four tiles.

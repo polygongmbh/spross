@@ -14,14 +14,14 @@ class TurnCopyStepTest {
 
     @Test
     fun aMissedWordIsWrittenOutBeforeTheTurnEnds() {
-        val opened = TurnFixture.step(revealedLanguage(), TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown))
+        val opened = TurnFixture.step(unknownLanguage(), TurnIntent.GiveUp)
         assertEquals(CopyStep(Rating.Again, missed = false, written = false), opened.state.copyStep)
-        // Nothing is booked yet — the buttons decided, the writing has not happened.
+        // Nothing is booked yet — the answer decided, the writing has not happened.
         assertTrue(opened.effects.isEmpty())
 
         val written = TurnFixture.state(opened.state, TurnIntent.InputChanged("lugha"))
 
-        // The rating the buttons chose, applied unchanged: encoding, never a grade.
+        // The rating the answer earned, applied unchanged: encoding, never a grade.
         assertEquals(
             listOf(TurnEffect.Answer(Rating.Again)),
             TurnFixture.step(written, TurnIntent.AdvanceElapsed).effects,
@@ -53,11 +53,9 @@ class TurnCopyStepTest {
         assertEquals(listOf(TurnEffect.Answer(Rating.Again)), gone.effects)
     }
 
-    /** A produce card revealed without typing: the self-grade path, 3 s of recall spent. */
-    private fun revealedLanguage(): TurnState = TurnFixture.state(
-        TurnFixture.produce(TurnFixture.language), TurnIntent.Reveal, TurnFixture.T0 + 3_000,
-    )
+    /** A word met for the first time, and not known. */
+    private fun unknownLanguage(): TurnState =
+        TurnFixture.state(TurnFixture.recognize(TurnFixture.language, firstExposure = true), TurnIntent.DontKnow)
 
-    private fun openWriteOut(): TurnState =
-        TurnFixture.state(revealedLanguage(), TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown))
+    private fun openWriteOut(): TurnState = TurnFixture.state(unknownLanguage(), TurnIntent.GiveUp)
 }

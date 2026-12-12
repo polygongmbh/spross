@@ -38,6 +38,20 @@ internal class TurnGrading(
     }
 
     /**
+     * The other concepts a choice turn's option would ALSO rightly answer, by id — never offered as wrong:
+     * asked what a target form means, every concept that prints it ([alsoMeans]'s);
+     * asked for the word, every concept whose source shows the same prompt (de `gehen` is to go AND to walk).
+     */
+    fun alsoRight(card: Card, shape: TurnShape, promptForm: String): Set<String> {
+        val sharers = if (shape.asks == PromptSide.Source) {
+            grader.promptSharers(card, meaningNormalizer.answerLanguage)
+        } else {
+            grader.conceptsSharing(promptForm, card)
+        }
+        return sharers.map { it.id }.toSet()
+    }
+
+    /**
      * Keep the leading WHOLE words that were already right and drop the wrong tail, so the
      * retype picks up where the slip started instead of from scratch. Nothing kept clears it.
      * A kept word is written as the ANSWER spells it — a forgiven slip is not left for the

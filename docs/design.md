@@ -30,14 +30,13 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 
 **Practice means typing.**
 Writing the word is the recall the box schedules;
-revealing is the way out for four cases:
-a first exposure, a recognition turn, a settled word's recalled produce turn (no field at all),
-or a learner who does not want to type.
-Grade buttons live on that path only.
+picking off options is the way for three cases:
+a first exposure, a recognition turn, a settled word's untyped produce or hear turn (no field at all).
+A learner who does not want to type checks a blank field, which shows the answer and counts as a miss.
 
 - Which turn a card asks, and what it earns, is `review.md`'s.
-- Self-grading has three outcomes; Easy is earned by answering fast, never picked.
-  Buttons name what the learner knows, never FSRS rating names.
+- A choice turn draws the drills' choice tiles with "don't know" under them; Easy is earned by picking fast, never named.
+  Nothing on screen wears an FSRS rating's name.
 - A card's text stays centered whatever else it carries.
   A picture's slot is held whether or not the picture is in it, so a reveal never reflows the words.
   A picture that would answer the question is withheld until the reveal (`CardEmoji.Cue`).

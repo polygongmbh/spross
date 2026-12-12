@@ -16,7 +16,7 @@ class QuestionTests {
     @Test
     fun recognitionAsksWithTheTargetAndOpensOntoTheMeaning() {
         assertEquals("kisu", TurnFixture.recognize(knife).question.prompt.text)
-        val revealed = TurnFixture.state(TurnFixture.recognize(knife), TurnIntent.Reveal).question
+        val revealed = TurnFixture.opened(TurnFixture.recognize(knife)).question
         assertTrue(revealed.opens)
         assertEquals("Messer", revealed.answer.text)
     }
@@ -25,7 +25,7 @@ class QuestionTests {
     @Test
     fun aRecognitionCardClosesOnThePlural() {
         val knives = knife.copy(target = knife.target.copy(forms = listOf(TaggedForm(FormTag.PLURAL, "visu"))))
-        val revealed = TurnFixture.state(TurnFixture.recognize(knives), TurnIntent.Reveal).question
+        val revealed = TurnFixture.opened(TurnFixture.recognize(knives)).question
         assertEquals(PluralForm.Form("visu"), revealed.closing.plural)
     }
 
@@ -34,7 +34,7 @@ class QuestionTests {
     fun eachSideReadsTheSameWhicheverRoleAskedIt() {
         val (produced, recognized, heard) = listOf(
             TurnFixture.produce(knife), TurnFixture.recognize(knife), TurnFixture.hear(knife),
-        ).map { TurnFixture.state(it, TurnIntent.Reveal).question }
+        ).map { TurnFixture.opened(it).question }
         assertEquals(produced.prompt, recognized.answer)
         assertEquals(recognized.answer, heard.answer)
         assertEquals(produced.answer, recognized.prompt)

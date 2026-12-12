@@ -15,22 +15,22 @@ class AnswerControlsTests {
     private val knife = TurnFixture.knife
 
     @Test
-    fun productionIsTypedWithOneSubmitAndABlankRevealHandsOverToTheVerdicts() {
+    fun productionIsTypedWithOneSubmit() {
         val asking = TurnFixture.produce(knife).controls
         assertEquals(Slot.Typed("sw"), asking.slot)
         assertEquals(Primary.Submit, asking.primary)
-
-        val blank = TurnFixture.state(TurnFixture.produce(knife), TurnIntent.Reveal).controls
-        assertEquals(Slot.SelfGrade, blank.slot)
-        assertNull(blank.primary)
     }
 
+    /** Recognition is picked off tiles, held blank for the recall pause, with "don't know" beside them from the start. */
     @Test
-    fun recognitionIsNeverTyped() {
-        val asking = TurnFixture.recognize(knife).controls
-        assertNull(asking.slot)
-        assertEquals(Primary.Reveal, asking.primary)
-        assertEquals(Slot.SelfGrade, TurnFixture.state(TurnFixture.recognize(knife), TurnIntent.Reveal).controls.slot)
+    fun recognitionIsPickedOffTilesHeldForThePause() {
+        val asking = TurnFixture.recognize(knife)
+        assertTrue((asking.controls.slot as Slot.Choices).held)
+        assertEquals(GiveUp.DontKnow, asking.controls.giveUp)
+        assertNull(asking.controls.primary)
+        val shown = TurnFixture.state(asking, TurnIntent.ShowOptions).controls.slot as Slot.Choices
+        assertFalse(shown.held)
+        assertTrue("Messer" in shown.options)
     }
 
     @Test
@@ -56,8 +56,8 @@ class AnswerControlsTests {
 
     @Test
     fun theWriteOutOwnsTheTurn() {
-        val missed = TurnFixture.state(TurnFixture.recognize(knife, firstExposure = true), TurnIntent.Reveal)
-        val step = TurnFixture.state(missed, TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown)).controls
+        val missed = TurnFixture.state(TurnFixture.recognize(knife, firstExposure = true), TurnIntent.DontKnow)
+        val step = TurnFixture.state(missed, TurnIntent.GiveUp).controls
         assertEquals(Slot.WriteOut("sw", missed = false), step.slot)
         assertEquals(GiveUp.Skip, step.giveUp)
     }

@@ -8,8 +8,8 @@ import net.spross.kern.session.AnswerControls.Slot
 /**
  * What stands under the review card:
  * - the write-out owns the turn while it is open;
- * - a recalled turn is never typed: one reveal, then the three verdicts;
- * - a typed turn's blank reveal hands the turn to the verdicts too;
+ * - a choice turn is never typed: its tiles, held back for the recall pause, with "don't know" beside them;
+ *   once answered they stay, marked, with Next after a miss;
  * - a miss keeps the field open for the retype, with a quiet skip beside it —
  *   except a missed meaning, which retypes nothing and goes on with one Next;
  * - a near miss holds on its correction until tapped, a clean answer and a finished retype
@@ -26,12 +26,13 @@ val TurnState.controls: AnswerControls
                 fieldFeedback = if (step.written) TurnFeedback.Correct else TurnFeedback.Neutral,
                 primary = null, confirm = null, giveUp = GiveUp.Skip,
             )
-            revealed && feedback == TurnFeedback.Neutral -> AnswerControls(
-                slot = Slot.SelfGrade, fieldFeedback = feedback, primary = null, confirm = null, giveUp = null,
-            )
-            !typesAnswer -> AnswerControls(
-                slot = null, fieldFeedback = feedback, primary = Primary.Reveal, confirm = null, giveUp = null,
-                cantListen = shape.byEar && !promptInText,
+            choices != null -> AnswerControls(
+                slot = Slot.Choices(choices.options, choices.answer, held = optionsHeld),
+                fieldFeedback = feedback,
+                primary = null,
+                confirm = Confirm.WhenNoBeat.takeIf { feedback == TurnFeedback.Correct },
+                giveUp = if (!revealed) GiveUp.DontKnow else GiveUp.Next.takeIf { feedback == TurnFeedback.Revealed },
+                cantListen = shape.byEar && !promptInText && !revealed,
             )
             feedback == TurnFeedback.Revealed && !retypes -> AnswerControls(
                 slot = null, fieldFeedback = feedback, primary = null, confirm = null, giveUp = GiveUp.Next,

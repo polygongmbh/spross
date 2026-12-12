@@ -60,11 +60,12 @@ internal object TurnFixture {
     val go = card("go", "gehen", "kwenda", CardKind.Verb, seedIndex = 7)
     val walk = card("walk", "gehen", "kutembea", CardKind.Verb, seedIndex = 8)
 
-    private val machine = TurnMachine(
-        CatalogAnswerGrader(normalizer, listOf(knife, language, car, leave, quit, go, walk)),
-        normalizer,
-        meaningNormalizer,
-    )
+    private val cards = listOf(knife, language, car, leave, quit, go, walk)
+
+    private val machine = TurnMachine(CatalogAnswerGrader(normalizer, cards), normalizer, meaningNormalizer)
+
+    /** Every fixture card met once: what a choice turn draws its wrong options from. */
+    val pool = ChoicePool(cards, reviewCounts = emptyMap(), fresh = emptySet(), citationPrefixes = emptyMap())
 
     fun produce(
         card: Card,
@@ -74,14 +75,14 @@ internal object TurnFixture {
     ): TurnState = machine.begin(
         card, PresentationRole.Produce,
         turnPrompt(card, PresentationRole.Produce, reviewCount = 0, arrived = arrived),
-        firstExposure, arrived, T0, answer,
+        firstExposure, arrived, T0, pool, answer,
     )
 
     /** A hear turn: only an arrived word is ever asked by ear. */
     fun hear(card: Card, answer: TurnAnswer = TurnAnswer.Typed, cannotListen: Boolean = false): TurnState = machine.begin(
         card, PresentationRole.Hear,
         turnPrompt(card, PresentationRole.Hear, reviewCount = 0, arrived = true),
-        firstExposure = false, arrived = true, nowEpochMillis = T0, answer = answer, cannotListen = cannotListen,
+        firstExposure = false, arrived = true, nowEpochMillis = T0, pool = pool, answer = answer, cannotListen = cannotListen,
     )
 
     fun recognize(
@@ -90,11 +91,19 @@ internal object TurnFixture {
         arrived: Boolean = false,
     ): TurnState = machine.begin(
         card, PresentationRole.Recognize, PromptForm(card.target.text, null),
-        firstExposure, arrived, T0,
+        firstExposure, arrived, T0, pool,
     )
 
     fun step(state: TurnState, intent: TurnIntent, nowMillis: Long = T0): TurnReduction =
         machine.reduce(state, intent, nowMillis)
+
+    /** The answer asked for without being given — "don't know" on tiles, a blank submit in a field: the card opens. */
+    fun opened(state: TurnState): TurnState =
+        state(state, if (state.choices != null) TurnIntent.DontKnow else TurnIntent.Submit(""))
+
+    /** A choice turn with its options up since [T0], then [option] picked [afterMs] later. */
+    fun pick(state: TurnState, option: String, afterMs: Long): TurnReduction =
+        step(state(state, TurnIntent.ShowOptions), TurnIntent.Choose(option), T0 + afterMs)
 
     /** [step] where only the next state matters. */
     fun state(state: TurnState, intent: TurnIntent, nowMillis: Long = T0): TurnState =

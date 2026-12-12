@@ -7,7 +7,7 @@ import net.spross.kern.model.Rating
  *
  * A word you MISSED gets typed once with the answer in view before the turn ends — the bit
  * of encoding a reveal followed by a single tap never gives. It is encoding, never a grade:
- * the rating the self-grade already chose is held and applied unchanged (README §6).
+ * the rating the answer already earned is held and applied unchanged (README §6).
  *
  * Split from [TurnMachine] because it is a phase of its own: while it is open it owns every
  * intent, and the rules it runs on (exact-only live approval, a forgiving Enter) are its own.

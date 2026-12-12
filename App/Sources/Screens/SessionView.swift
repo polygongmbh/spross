@@ -45,6 +45,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     @State var input = ""
     @State var copyInput = ""
     @State var autoAdvance: Task<Void, Never>?
+    /// The choice turn's recall pause, until it shows the options.
+    @State var recallPause: Task<Void, Never>?
     /// Says the card's prompt and its answer, and is what the advance beat waits out.
     @State var reader = Reader()
     /// The card whose report sheet is up, with the answer as it stood when the
@@ -121,6 +123,7 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         }
         .onDisappear {
             autoAdvance?.cancel()
+            recallPause?.cancel()
             focusRetry?.cancel()
             reader.hush()
         }
@@ -131,10 +134,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         .onAppear {
             let defaults = UserDefaults.standard
             if defaults.bool(forKey: "uitest-reveal") {
-                // why: revealed at the prompt's own timestamp — a card up
-                // revealed measured no recall, and an unmeasured span must
-                // not be the one that earns Easy.
-                dispatch(TurnIntent.Reveal.shared, at: ensureTurn()?.promptShownAtMillis)
+                // why: the card opens the way not knowing it opens it — "don't know" on tiles, a blank check in a field.
+                dispatch(ensureTurn()?.choices != nil ? TurnIntent.DontKnow.shared : TurnIntent.Submit(text: ""))
             }
             if defaults.bool(forKey: "uitest-sound") {
                 Sound.uitestProbe()

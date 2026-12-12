@@ -248,7 +248,6 @@ extension View {
                 emoji: "🥄", emojiCue: .upfront, emojiIsQuestion: false, hint: nil,
                 opens: true, growsNote: false, closing: .init(plural: PluralForm.Form(text: "Löffel"), alternates: [], note: nil), otherWord: nil
             ), surface: .review)
-            RatingButtonsView { _ in }
             Spacer(minLength: 0)
         }
     }

@@ -91,9 +91,9 @@ production, recognition and hearing are PRESENTATIONS of the same memory,
 all feeding the one schedule ("every answer event is an FSRS review" holds).
 
 - **PRODUCE**: prompt = source text (+ female badge when marked), typed answer in target.
-- **RECOGNIZE**: prompt = one target form, **reveal + self-grade** (section 6) -- never typed.
-  Phrases alternate too: self-graded sentence recognition is legitimate comprehension practice.
-- **HEAR**: prompt = the target spoken, nothing on screen; the answer is the meaning, typed in the source or recalled.
+- **RECOGNIZE**: prompt = one target form, its meaning **picked off options** (section 6) -- never typed.
+  Phrases alternate too: sentence recognition by choice is legitimate comprehension practice.
+- **HEAR**: prompt = the target spoken, nothing on screen; the answer is the meaning, typed in the source or picked off options.
 - **A role is read only as its shape** (`TurnShape`):
   which language the prompt stands in, whether it plays by ear, whether it may be typed.
   Every turn rule reads those three choices, never the role (`RoleShapeTest`),
@@ -104,7 +104,7 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
   - First exposure (`count == 0`) is ALWAYS recognition --
     the learner cannot produce a word never seen;
     the target is PROMPTED first, spoken but WITHOUT its emoji (the cue rule above),
-    and the reveal teaches the meaning, self-graded.
+    and the reveal after the pick -- or after "don't know" -- teaches the meaning.
     An honest Again lands in the single learning step (section 5),
     so the word returns at the END of the session as the typed production attempt below.
   - The second review (`count == 1`) is ALWAYS production --
@@ -115,9 +115,10 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
     a device that cannot say the word asks that Hear turn as Recognize.
     In both cycles Recognize follows Produce, so a missed Produce is asked next as the easier question
     (user ruling 2026-12); no per-card offset -- words joining and lapsing at different times keep the box out of step.
-- **Recalled turns** (`turnAnswer`): past the settled bar (`SETTLED_STABILITY`),
-  every other produce or hear turn is recalled in the head, revealed and self-graded instead of typed;
+- **Choice turns** (`TurnAnswer.Chosen`): recognition always, and past the settled bar (`SETTLED_STABILITY`)
+  every other produce or hear turn (`turnAnswer`), are picked off options instead of typed;
   a word under the bar is always typed (`../docs/review.md`).
+  The options are in the language the answer is in -- target words for a produce turn, meanings otherwise.
 - **Form rotation** on recognize and produce prompts; a hear turn plays the citation (`../docs/review.md`).
 - **The target is spoken with its article; the source is not** (user ruling 2026-08-21).
 - **Emoji cue**: `emojiCue(role, growing)` answers WHEN the picture appears,
@@ -185,14 +186,13 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
 
 ## 6. Box / Session semantics
 
-- **Self-grading takes a verdict and a clock** (`SelfGrading`),
-  and **the verdict is never overruled** --
-  a fast answer the learner knows was shaky stays Hard,
-  a slow one they knew stays a pass.
-  The clock can only ever UPGRADE a Knew to Easy,
-  so Easy is earned rather than chosen --
-  which takes away the incentive to grade a session shorter than it was.
-  The span measured is the recall attempt (prompt shown -> answer asked for).
+- **A turn that is not typed is picked, never self-graded** (user ruling 2026-12):
+  the prompt stands alone for a recall pause (`ChoiceGrading.recallPauseMs`), then four tiles come up --
+  the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
+  never a word that would answer the prompt too.
+  `ChoiceGrading` books Again for a wrong pick and Easy, Good or Hard for a right one by the clock from the tiles' arrival,
+  one table with the watch, so Easy is earned rather than chosen;
+  "don't know" is an honest Again, and the card opens on the answer after every pick.
 
 - **A turn is a machine, not a screen** (`session.TurnMachine`):
   one produce/recognize turn is immutable state plus `reduce(state, intent, nowEpochMillis)`,
@@ -424,7 +424,7 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
 Roads not taken -- never built, so there is no diff to find them in.
 What was built and later removed is git's to remember.
 
-- **Typed recognition** (user ruling 2026-07-22): self-grade only.
+- **Typed recognition** (user ruling 2026-07-22): recognition is picked off options, never typed.
   Phrases alternate too.
 - **Homonym disambiguation as content**: a per-realization `sense`/`gloss` string and a
   concept-level `homonymOf`/`disambiguator` link.

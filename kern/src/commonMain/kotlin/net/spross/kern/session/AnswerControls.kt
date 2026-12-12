@@ -39,14 +39,15 @@ data class AnswerControls(
             val editable: Boolean = true,
         ) : Slot
 
-        /** Tiles the answer is picked off, in kern's own order; [answer] is the one the verdict marks right. */
-        data class Choices(val options: List<String>, val answer: String) : Slot
+        /**
+         * Tiles the answer is picked off, in kern's own order; [answer] is the one the verdict marks right.
+         * [held]: the prompt still stands alone for its recall pause — the tiles keep their place, blank,
+         * and a tap on one asks for the options early.
+         */
+        data class Choices(val options: List<String>, val answer: String, val held: Boolean = false) : Slot
 
         /** The question's own pieces, put in order; placing the last one is the answer. */
         data object Arrangement : Slot
-
-        /** The three verdicts a learner gives on a word they asked to see. */
-        data object SelfGrade : Slot
 
         /** The write-out: the word typed once in [lang] with the answer in view; [missed] says the copy was another word. */
         data class WriteOut(val lang: Language, val missed: Boolean) : Slot
@@ -56,7 +57,7 @@ data class AnswerControls(
         /** Check what stands, or reveal on a blank field ([TurnIntent.Submit]). */
         Submit,
 
-        /** Show the answer; nothing is typed ([TurnIntent.Reveal]). */
+        /** Show the answer; nothing is typed. */
         Reveal,
 
         /** Check what stands, or skip on a blank field: a race books the miss and shows no answer. */
@@ -77,6 +78,9 @@ data class AnswerControls(
 
         /** The one way on, where nothing is left to type. */
         Next,
+
+        /** The honest answer to a question picked off tiles: books Again and shows the answer ([TurnIntent.DontKnow]). */
+        DontKnow,
     }
 }
 

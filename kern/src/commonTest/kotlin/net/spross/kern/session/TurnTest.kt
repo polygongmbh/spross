@@ -13,15 +13,45 @@ import net.spross.kern.model.TurnAnswer
  */
 class TurnTest {
 
+    /** A quick right pick books what ChoiceGrading's clock says, after the beat that shows the reveal. */
     @Test
-    fun aRecalledTurnOnlyRevealsAndSelfGrades() {
-        val recalled = TurnFixture.produce(TurnFixture.knife, arrived = true, answer = TurnAnswer.Recalled)
-        val revealed = TurnFixture.state(recalled, TurnIntent.Submit("kisu"), nowMillis = TurnFixture.T0 + 2_000)
-        assertTrue(revealed.revealed)
-        assertEquals(
-            listOf(TurnEffect.Answer(Rating.Again)),
-            TurnFixture.step(revealed, TurnIntent.SelfGrade(SelfGrading.Verdict.Unknown)).effects,
-        )
+    fun aRightPickBooksItsClocksRating() {
+        val picked = TurnFixture.pick(TurnFixture.recognize(TurnFixture.knife), "Messer", afterMs = 300)
+        assertEquals(TurnFeedback.Correct, picked.state.feedback)
+        assertTrue(picked.state.question.opens, "the reveal follows the pick")
+        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(picked.state, TurnIntent.AdvanceElapsed).effects)
+    }
+
+    @Test
+    fun aWrongPickBooksAgainOnNext() {
+        val asking = TurnFixture.recognize(TurnFixture.knife)
+        val wrong = asking.choices!!.options.first { it != "Messer" }
+        val picked = TurnFixture.pick(asking, wrong, afterMs = 300).state
+        assertEquals(TurnFeedback.Revealed, picked.feedback)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(picked, TurnIntent.GiveUp).effects)
+    }
+
+    /** "Don't know" is the honest way past a question, before its options have come up too. */
+    @Test
+    fun dontKnowIsAnHonestAgain() {
+        val unknown = TurnFixture.state(TurnFixture.produce(TurnFixture.knife, arrived = true, answer = TurnAnswer.Chosen), TurnIntent.DontKnow)
+        assertTrue(unknown.question.opens)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(unknown, TurnIntent.GiveUp).effects)
+    }
+
+    /** The options wait out the recall pause, so the answer is recalled before it can be spotted. */
+    @Test
+    fun noPickLandsBeforeTheOptionsAreUp() {
+        val asking = TurnFixture.recognize(TurnFixture.knife)
+        assertEquals(asking, TurnFixture.state(asking, TurnIntent.Choose("Messer")))
+    }
+
+    /** de gehen is to go AND to walk: asked for the word by choice, the other is never offered as wrong. */
+    @Test
+    fun anOptionThatAlsoAnswersIsNeverOffered() {
+        val asking = TurnFixture.produce(TurnFixture.walk, arrived = true, answer = TurnAnswer.Chosen)
+        assertTrue("kutembea" in asking.choices!!.options)
+        assertTrue("kwenda" !in asking.choices!!.options)
     }
 
     @Test
@@ -63,18 +93,6 @@ class TurnTest {
         assertEquals(listOf(TurnEffect.Answer(Rating.Hard)), TurnFixture.step(retyped, TurnIntent.AdvanceElapsed).effects)
     }
 
-    @Test
-    fun aWordThatCameInstantlyEarnsEasy() {
-        val revealed = TurnFixture.state(
-            TurnFixture.recognize(TurnFixture.knife), TurnIntent.Reveal,
-            TurnFixture.T0 + SelfGrading.instantBudgetMs(promptChars = 0) / 2,
-        )
-        assertEquals(
-            listOf(TurnEffect.Answer(Rating.Easy)),
-            TurnFixture.step(revealed, TurnIntent.SelfGrade(SelfGrading.Verdict.Knew)).effects,
-        )
-    }
-
     /** "gari" played: the card asks what it means, and the source side's synonym means it too. */
     @Test
     fun aCardAskedByEarIsAnsweredWithTheMeaning() {
@@ -110,14 +128,12 @@ class TurnTest {
         assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(held, TurnIntent.ConfirmPending).effects)
     }
 
-    /** ONE primary action: with nothing typed the press IS the reveal, so the button and the Enter key agree. */
+    /** ONE primary action: with nothing typed the press shows the answer, and not knowing books what a miss does. */
     @Test
-    fun aBlankSubmitIsTheAskToSeeTheAnswer() {
-        val start = TurnFixture.produce(TurnFixture.language)
-        val blank = TurnFixture.step(start, TurnIntent.Submit("   "), TurnFixture.T0 + 3_000)
-        val asked = TurnFixture.step(start, TurnIntent.Reveal, TurnFixture.T0 + 3_000)
-        assertEquals(asked.state, blank.state)
-        assertEquals(asked.effects, blank.effects)
+    fun nothingTypedIsAMiss() {
+        val blank = TurnFixture.state(TurnFixture.produce(TurnFixture.language), TurnIntent.Submit("   "))
+        assertEquals(TurnFeedback.Revealed, blank.feedback)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(blank, TurnIntent.GiveUp).effects)
     }
 
     @Test
@@ -126,12 +142,12 @@ class TurnTest {
         assertTrue(TurnFixture.step(green, TurnIntent.Submit("kisu")).effects.isEmpty())
     }
 
-    /** A recalled turn is self-graded, recognition always: its one action is the reveal, whatever reaches the field. */
+    /** Recognition is never typed: whatever reaches a field, a choice turn takes nothing from it. */
     @Test
-    fun aRecalledTurnAnswersSubmitWithTheReveal() {
+    fun aChoiceTurnTakesNoTyping() {
         val start = TurnFixture.recognize(TurnFixture.knife)
-        assertEquals(start, TurnFixture.state(start, TurnIntent.InputChanged("kisu")))
-        assertEquals(TurnFixture.state(start, TurnIntent.Reveal), TurnFixture.state(start, TurnIntent.Submit("kisu")))
+        assertEquals(start, TurnFixture.state(start, TurnIntent.InputChanged("Messer")))
+        assertEquals(start, TurnFixture.state(start, TurnIntent.Submit("Messer")))
     }
 
     /** The sound-prompted produce turn: "gari" played, nothing on screen. */
