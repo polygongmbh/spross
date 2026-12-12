@@ -1,5 +1,10 @@
 {
- "poster": { "subtitle": { "de": "Esperanto per unu rigardo — Endungen, Plural & Verben" } },
+ "poster": {
+  "subtitle": {
+   "de": "Esperanto per unu rigardo — Endungen, Plural & Verben",
+   "en": "Esperanto per unu rigardo — endings, plural & verbs"
+  }
+ },
  "sections": [
   {
    "id": "endings",
@@ -112,7 +117,7 @@
       ],
       [
        {
-        "de": "**j** = j wie in ja · **ŭ** = kurzes u",
+        "de": "**j** = j wie in ja · **ŭ** = u wie in Haus",
         "en": "**j** = y as in yes · **ŭ** = w as in how"
        },
        "**j**es · a**ŭ**to"
@@ -182,7 +187,7 @@
       { "de": "ki- w-?", "en": "ki- wh-?" },
       { "de": "ti- da", "en": "ti- that" },
       { "de": "i- irgend", "en": "i- some" },
-      { "de": "ĉi- jed", "en": "ĉi- every" },
+      { "de": "ĉi- jed-", "en": "ĉi- every" },
       { "de": "neni- kein", "en": "neni- no" }
      ],
      "rows": [
@@ -216,8 +221,11 @@
       [{ "de": "**-il-** Werkzeug", "en": "**-il-** tool" }, "tranĉi → tranĉ**il**o"],
       [{ "de": "**-ist-** Beruf", "en": "**-ist-** profession" }, "dento → dent**ist**o"],
       [
-       { "de": "**-et-** klein · **-eg-** groß", "en": "**-et-** small · **-eg-** big" },
-       "bel**et**a · varm**eg**a"
+       {
+        "de": "**-et-** klein, etwas · **-eg-** groß, sehr",
+        "en": "**-et-** small, a bit · **-eg-** big, very"
+       },
+       "dom**et**o · varm**eg**a"
       ]
      ]
     }
@@ -232,7 +240,7 @@
      "kind": "bullets",
      "items": [
       {
-       "de": "**ne** vor das Verb: Mi **ne** komprenas.",
+       "de": "**ne** vor dem Verb: Mi **ne** komprenas.",
        "en": "**ne** before the verb: Mi **ne** komprenas."
       },
       {
