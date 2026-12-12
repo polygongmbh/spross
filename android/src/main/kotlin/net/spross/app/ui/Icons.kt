@@ -103,13 +103,6 @@ object SprossIcons {
         moveTo(8f, 8f); lineTo(12f, 4f); lineTo(16f, 8f)
     }
 
-    /** An open book: the tutorial. */
-    val Book = stroked("Book") {
-        moveTo(12f, 7f); lineTo(12f, 19f)
-        moveTo(12f, 7f); quadTo(8f, 4.5f, 3f, 5.5f); lineTo(3f, 17.5f); quadTo(8f, 16.5f, 12f, 19f)
-        moveTo(12f, 7f); quadTo(16f, 4.5f, 21f, 5.5f); lineTo(21f, 17.5f); quadTo(16f, 16.5f, 12f, 19f)
-    }
-
     /** Back to the start: a counterclockwise turn, for a reset. */
     val Reset = stroked("Reset") {
         moveTo(12f, 4f); arcTo(8f, 8f, 0f, true, true, 4f, 12f)

@@ -17,7 +17,7 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 - The pair's page also asks how much of the target the learner already knows (`../docs/placement.md`):
   four levels with the words each places, and any areas to start with; going on runs a quick check that refines the level, which the learner may skip.
   The choice rides into the tour's commit; a target with no box asks the same in a sheet before it opens,
-  and the box's settings adjust it later. A tour restart, a backup import and a sync ask nothing.
+  and the box's settings adjust it later. A backup import and a sync ask nothing.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.
@@ -102,6 +102,10 @@ a second component takes a parameter tried and found not to fit.
 - **The trees**: one per area, showing the box's shape and which areas are untouched — the unit is the area, not the word.
   Growth and drawing are kern's (`TreePicture`).
   Nothing moves; a screen reader hears each area's name and figures, and blossom differs from leaf in shape before color.
+- **Settings** groups its rows by what they act on (owner, 2026-12):
+  first the language in force — the pair, the level, read-aloud and the reset of that language's box;
+  then what holds across languages — reminders, the learner's name, sync; then backup.
+  Onboarding is a first run only, with no way to restart it from here.
 - **Box**: browse by area, queue words, unqueue, revive suspended.
   The area is the unit for queuing and unqueuing
   (`../kern/README.md` §6 owns the mechanics).

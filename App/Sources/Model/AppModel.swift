@@ -250,14 +250,6 @@ final class AppModel {
         }
     }
 
-    /// Re-open the onboarding sheet on demand (Box settings' "restart tutorial"
-    /// row) — the pair and the box itself are untouched, only the story pages
-    /// show again. `OnboardingView` reads the still-active pair to skip the
-    /// language pick this time (`RootView`).
-    func restartOnboarding() {
-        phase = .onboarding
-    }
-
     /// Load the target's box from disk and open it on the catalog join
     /// (`BoxEngine.open`). A `placement` seeds a box the device did not hold; an existing box opens untouched.
     func activate(source: String, target: String, placement: PlacementPick? = nil) async {

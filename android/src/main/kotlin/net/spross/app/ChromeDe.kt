@@ -382,8 +382,6 @@ internal object ChromeDe : Chrome {
     override val settingsNameTitle = "Dein Name"
     override val settingsNamePlaceholder = "Name oder Spitzname"
     override val settingsProfileSwitching = "Wird gewechselt …"
-    override val settingsRestartTutorialButton = "Tutorial neu starten"
-    override val settingsRestartTutorialHint = "Dein Fortschritt bleibt erhalten."
     override val settingsResetButton = "%s zurücksetzen …"
     override val settingsResetHint = "Löscht deinen Fortschritt in dieser Sprache. Eigene Wörter und andere Sprachen sind nicht betroffen."
     override val settingsResetConfirm = "Alle Lernfortschritte für %s löschen und neu mit den ersten Wörtern beginnen?"

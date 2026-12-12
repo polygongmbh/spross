@@ -41,7 +41,6 @@ import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.audioSources
 import net.spross.app.holdsBox
-import net.spross.app.restartOnboarding
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
@@ -133,28 +132,13 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
                     SettingHint(chrome.settingsProfileSwitching)
                 }
             }
-        }
-        Panel { PlacementSetting(model, box) }
-        Panel { LearnerNameSetting(model) }
-        // why: nothing can say this language — a row whose every option is silence is not a
-        // choice, and the two "on" segments would both promise a sound that cannot be made.
-        if (!audioSources.silent) {
-            Panel { ReadAloudSetting(model, box.joinStamp.target, targetName) }
-        } else if (model.hasVoiceGap(box.joinStamp.target)) {
-            Panel { VoiceGapLink(model, box.joinStamp.target, targetName) }
-        }
-        Panel { ReminderSetting(model) }
-        Panel { SyncSetting(model) }
-        Panel {
-            BackupSetting(model, catalog, box.joinStamp.target)
-            Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-                TextButton(
-                    onClick = { model.restartOnboarding() },
-                    contentPadding = SETTINGS_BUTTON_PADDING,
-                ) {
-                    SettingButtonLabel(SprossIcons.Book, chrome.settingsRestartTutorialButton)
-                }
-                SettingHint(chrome.settingsRestartTutorialHint)
+            PlacementSetting(model, box)
+            // why: nothing can say this language — a row whose every option is silence is not a
+            // choice, and the two "on" segments would both promise a sound that cannot be made.
+            if (!audioSources.silent) {
+                ReadAloudSetting(model, box.joinStamp.target, targetName)
+            } else if (model.hasVoiceGap(box.joinStamp.target)) {
+                VoiceGapLink(model, box.joinStamp.target, targetName)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
                 TextButton(
@@ -174,6 +158,12 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
                 SettingHint(chrome.settingsResetHint.format(targetName))
             }
         }
+        Panel {
+            ReminderSetting(model)
+            LearnerNameSetting(model)
+            SyncSetting(model)
+        }
+        Panel { BackupSetting(model, catalog, box.joinStamp.target) }
         AboutFooter(model)
     }
 

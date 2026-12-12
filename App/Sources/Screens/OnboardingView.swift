@@ -18,10 +18,8 @@ import SprossKern
 /// Two pages: the pair, then where things are and what a round asks of you
 /// (`OnboardingView+Story.swift`). Only the last one commits — the pair merely turns
 /// the page — so the box is joined once, behind something worth reading.
-/// This view opens on `phase == .onboarding` (`RootView`), either the first run
-/// or a deliberate restart (Box settings' "restart tutorial" row,
-/// `AppModel.restartOnboarding`); a later language change alone is the box's
-/// own settings, and takes none of the pages.
+/// This view opens on `phase == .onboarding` (`RootView`), the first run;
+/// a later language change is the box's own settings, and takes none of the pages.
 struct OnboardingView: View {
     let model: AppModel
 
@@ -38,31 +36,20 @@ struct OnboardingView: View {
     /// The pair's join and ladder, rebuilt when the pair changes.
     @State private var placementPair: PlacementPair?
     @State private var checkingLevel = false
-    /// A restart opens a box that already exists, so it asks for no level.
-    private let asksLevel: Bool
 
     @Environment(\.windowPanes) private var panes
 
     /// The head of the shared scroll, so a page turn opens on the new page's first line.
     private let topAnchor = "onboarding.top"
 
-    /// `skipLanguagePick` starts past the pair's own page — a restart of an
-    /// already-made pair (`RootView`) has nothing left for it to ask there.
-    init(model: AppModel, skipLanguagePick: Bool = false) {
+    init(model: AppModel) {
         self.model = model
         _name = State(initialValue: model.learnerName ?? "")
-        let restart = skipLanguagePick && model.targetLanguage != nil
-        asksLevel = !restart
-        _page = State(initialValue: Onboarding.shared.openingPage(restart: restart))
-        if restart, let target = model.targetLanguage {
-            _source = State(initialValue: model.sourceLanguage)
-            _target = State(initialValue: target)
-        } else {
-            let source = model.defaultSource
-            _source = State(initialValue: source)
-            _target = State(initialValue: model.catalog?
-                .availableTargets(source: source).first?.code)
-        }
+        _page = State(initialValue: .languages)
+        let source = model.defaultSource
+        _source = State(initialValue: source)
+        _target = State(initialValue: model.catalog?
+            .availableTargets(source: source).first?.code)
     }
 
     private var sources: [String] {
@@ -159,8 +146,7 @@ struct OnboardingView: View {
 
     private var hero: some View {
         OnboardingHero(emoji: page.emoji, title: "onboarding.welcome") {
-            // why: a first run only — a restart already has a box the file would replace.
-            if model.targetLanguage == nil { OnboardingImport(model: model, source: source) }
+            OnboardingImport(model: model, source: source)
         }
     }
 
@@ -208,14 +194,14 @@ struct OnboardingView: View {
 
     @ViewBuilder
     private var placementSection: some View {
-        if asksLevel, let target {
+        if let target {
             PlacementSection(pair: placementPair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
                              draft: $placement)
         }
     }
 
     private func loadPlacementPair() async {
-        guard asksLevel, let catalog = model.catalog, let target else { return }
+        guard let catalog = model.catalog, let target else { return }
         let pair = await PlacementPair.build(catalog: catalog, source: source, target: target)
         guard pair.source == source, pair.target == target else { return }
         placementPair = pair
@@ -224,13 +210,13 @@ struct OnboardingView: View {
 
     /// The baseline the check refines before the page turns; nil asks nothing.
     private var checkFloor: String? {
-        guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
+        guard placementPair?.source == source, placementPair?.target == target else { return nil }
         return placement.checkFloor(on: placementPair?.ladder)
     }
 
     /// The level asked, where it was asked of the pair being started.
     private var placementPick: PlacementPick? {
-        guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
+        guard placementPair?.source == source, placementPair?.target == target else { return nil }
         return placement.pick(on: placementPair?.ladder)
     }
 

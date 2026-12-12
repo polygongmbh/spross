@@ -70,9 +70,7 @@ internal fun gridColumns(): Int {
  * Coverage-driven: sources are languages with at least one learnable target, and neither
  * side hides the other's pick — choosing it swaps the two selections ([LanguageChoices]).
  *
- * It is reached on a device with no profile yet, or through the box settings' own
- * "restart tutorial" row ([net.spross.app.AppModel.restartOnboarding]) — that one opens
- * past the pair, which is already made. A learner who wants ANOTHER pair changes it in the
+ * It is reached on a device with no profile yet. A learner who wants ANOTHER pair changes it in the
  * box's own settings, where the pickers stand beside everything else the box is configured
  * by, and takes none of these pages.
  *
@@ -83,14 +81,11 @@ internal fun gridColumns(): Int {
 @Composable
 fun OnboardingScreen(model: AppModel) {
     val catalog = model.catalog ?: return
-    // A standing join means this is a RESTART (`AppModel.restartOnboarding`), so the pair
-    // is the one in force and the page that asks for it has nothing left to ask.
-    val joined = model.box?.joinStamp
-    val initialSource = joined?.source ?: model.defaultSource(catalog)
-    var page by rememberSaveable { mutableStateOf(Onboarding.openingPage(restart = joined != null)) }
+    val initialSource = model.defaultSource(catalog)
+    var page by rememberSaveable { mutableStateOf(OnboardingPage.Languages) }
     var source by rememberSaveable { mutableStateOf(initialSource) }
     var target by rememberSaveable {
-        mutableStateOf(joined?.target ?: catalog.availableTargets(initialSource).firstOrNull()?.code)
+        mutableStateOf(catalog.availableTargets(initialSource).firstOrNull()?.code)
     }
     // The name already saved, else the device's own guess where it is named after somebody
     // ([DeviceName]) — offered filled in, and worth nothing until the last page commits it.
@@ -137,9 +132,8 @@ fun OnboardingScreen(model: AppModel) {
     ) { current ->
         when (current) {
             OnboardingPage.Languages -> OnboardingStoryPage {
-                // why: a first run only — a restart already has a box the file would replace.
                 OnboardingHero(current.emoji, chrome.onboardingWelcome) {
-                    if (joined == null) OnboardingImport(model, chrome, source)
+                    OnboardingImport(model, chrome, source)
                 }
 
                 PickerSection(
@@ -224,8 +218,7 @@ fun OnboardingScreen(model: AppModel) {
                         starting = true
                         // A blank field is no name at all, which is what it looked like.
                         model.renameLearner(name)
-                        // A restart opened past the question, onto a box a placement leaves untouched.
-                        val pick = placement?.takeIf { joined == null }?.let { cards -> draft.pick(cards.ladder) }
+                        val pick = placement?.let { cards -> draft.pick(cards.ladder) }
                         model.completeOnboarding(source, it, thenPractice = true, placement = pick)
                     }
                 },

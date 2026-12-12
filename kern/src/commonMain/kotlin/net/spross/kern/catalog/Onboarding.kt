@@ -51,7 +51,4 @@ enum class OnboardingTourStop {
 object Onboarding {
     /** Long enough to read as a page turn, short enough that the tap still feels answered. */
     const val PAGE_FADE_MS: Int = 200
-
-    /** Where the pages open: a restart of a pair already made has nothing left to ask on the pair's own page. */
-    fun openingPage(restart: Boolean): OnboardingPage = if (restart) OnboardingPage.Tour else OnboardingPage.Languages
 }

@@ -79,15 +79,6 @@ fun Screen.asTab(): Tab? = when (this) {
     else -> null
 }
 
-/**
- * The story pages again, on demand (the box settings' own row). The pair and the box
- * are untouched — [net.spross.app.ui.OnboardingScreen] reads the standing join and
- * opens past the language pick, which has nothing left to ask.
- */
-fun AppModel.restartOnboarding() {
-    navigate(Screen.Onboarding)
-}
-
 fun AppModel.openAbout() {
     navigate(Screen.About)
 }

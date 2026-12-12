@@ -1,10 +1,10 @@
 import SwiftUI
 import SprossKern
 
-/// What the settings hold: known language (source),
-/// learning language (target, one box each), the level the box was placed at (`PlacementSettingsRow`), learner name,
-/// read-aloud source (`SettingsAudioRow`, only where the language has a sound),
-/// practice reminders (`SettingsRemindersRow`), sync (`SyncRow`), backup, restart tutorial, reset.
+/// What the settings hold, in three blocks: the language — known language (source),
+/// learning language (target, one box each), the level the box was placed at (`PlacementSettingsRow`),
+/// read-aloud source (`SettingsAudioRow`, only where the language has a sound), and the reset of this language's box;
+/// then practice reminders (`SettingsRemindersRow`), learner name and sync (`SyncRow`); then backup.
 /// The profile persists in UserDefaults + the box document.
 struct BoxSettingsSection: View {
     let model: AppModel
@@ -24,8 +24,6 @@ struct BoxSettingsSection: View {
                 profileRow
                 Divider().overlay(Theme.colors.separator)
                 PlacementSettingsRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                LearnerNameRow(model: model)
                 // why: nothing can say this language — a row whose every option is silence
                 // is not a choice, and both "on" segments would promise a sound that
                 // cannot be made.
@@ -34,15 +32,7 @@ struct BoxSettingsSection: View {
                     SettingsAudioRow(model: model)
                 }
                 Divider().overlay(Theme.colors.separator)
-                SettingsRemindersRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                SyncRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                VStack(alignment: .leading, spacing: Theme.spacing.md) {
-                    BackupRow(model: model)
-                    restartTutorialRow
-                    resetRow
-                }
+                resetRow
             }
             .panelSurface()
             .paneSheet(item: $pendingTarget) { pending in
@@ -50,6 +40,18 @@ struct BoxSettingsSection: View {
                     switchPair(to: pending.next, placement: pick)
                 }
             }
+
+            VStack(alignment: .leading, spacing: Theme.spacing.lg) {
+                SettingsRemindersRow(model: model)
+                Divider().overlay(Theme.colors.separator)
+                LearnerNameRow(model: model)
+                Divider().overlay(Theme.colors.separator)
+                SyncRow(model: model)
+            }
+            .panelSurface()
+
+            BackupRow(model: model)
+                .panelSurface()
 
             SettingsAboutFooter(model: model)
         }
@@ -123,22 +125,6 @@ struct BoxSettingsSection: View {
             .accessibilityLabel(Text(title))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// Shows the onboarding pages again, the pair already made — nothing here
-    /// touches progress (`resetRow` is the destructive row).
-    private var restartTutorialRow: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-            Button {
-                model.restartOnboarding()
-            } label: {
-                LinkLabel("settings.restartTutorial.button", icon: "book", font: Theme.typography.subheadline)
-            }
-            .buttonStyle(.plain)
-            Text("settings.restartTutorial.hint")
-                .font(Theme.typography.caption)
-                .foregroundStyle(Theme.colors.textSecondary)
-        }
     }
 
     /// Fresh start with the CURRENT catalog content.

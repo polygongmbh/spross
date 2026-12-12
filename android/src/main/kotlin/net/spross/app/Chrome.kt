@@ -441,8 +441,6 @@ interface Chrome {
     val settingsNameTitle: String
     val settingsNamePlaceholder: String
     val settingsProfileSwitching: String
-    val settingsRestartTutorialButton: String
-    val settingsRestartTutorialHint: String
     val settingsResetButton: String       // %s
     val settingsResetHint: String
     val settingsResetConfirm: String      // %s

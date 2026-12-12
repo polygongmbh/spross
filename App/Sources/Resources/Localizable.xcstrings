@@ -7682,39 +7682,6 @@
         }
       }
     },
-    "settings.restartTutorial.button" : {
-      "comment" : "The way back into the story pages, long after the first run. Nothing here touches the box — the pair is made, so the restart opens on what Spross is for and the hint says as much, standing beside the one row that IS destructive.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial neu starten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restart tutorial"
-          }
-        }
-      }
-    },
-    "settings.restartTutorial.hint" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Fortschritt bleibt erhalten."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your progress isn't affected."
-          }
-        }
-      }
-    },
     "settings.sync.addDevice" : {
       "localizations" : {
         "de" : {
