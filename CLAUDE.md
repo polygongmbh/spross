@@ -80,6 +80,8 @@ A session ends with at most one simulator or emulator running, the one the owner
   anything both platforms would compute that changes what the learner can do, sees or learns —
   a value, threshold, timeline or drawn content such as the trees (`net.spross.kern.design`) — lives in kern once;
   a platform holds only what needs its own API and converts kern's units.
+- **Every surface that asks for an answer asks through the session's card** — a check, drill, game or test reuses it with a parameter, never a screen of its own (`docs/design.md` § Review UX rules);
+  a look worth having goes into that card, for every surface at once.
 - The phones match in function, not in look: spacing, shadows, corners, type and motion follow each platform's own design,
   from the system's defaults where it has one, in that platform's theme rather than kern.
 - Simplicity over Perfection: get behavior right for the cases that occur, in the simplest code that does.
