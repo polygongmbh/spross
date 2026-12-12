@@ -1,6 +1,7 @@
 package net.spross.kern.store
 
 import kotlin.time.Instant
+import net.spross.kern.box.BoxPlacement
 import net.spross.kern.box.answered
 import net.spross.kern.box.fsrsParameters
 import net.spross.kern.box.origin
@@ -50,6 +51,7 @@ object BoxMerge {
      * - the queue: [local]'s order, then what only [remote] queued, minus every card now answered;
      *   a copy that has not seen the latest reset brings no queue and no drill days.
      * - own words by id and reports by card, the later `addedAt` / `reportedAt` winning a clash.
+     * - the placement: the later one, unless a reset came after it.
      * - drill days: the larger count of a day — the two counts overlap, so a sum would count
      *   the drills both copies already carried twice.
      */
@@ -91,6 +93,8 @@ object BoxMerge {
             forgottenAt = forgottenAt,
             ownWordsRemovedAt = removedAt,
             resetAt = resetAt,
+            placement = listOfNotNull(local.placement, remote.placement).filter { after(it.at, resetAt) }
+                .maxWithOrNull(compareBy<BoxPlacement>({ it.at }, { it.throughArea.orEmpty() })),
         )
     }
 

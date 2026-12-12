@@ -1,6 +1,7 @@
 package net.spross.kern.store
 
 import kotlin.time.Instant
+import net.spross.kern.box.BoxPlacement
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.OwnWord
 import net.spross.kern.box.OwnWords
@@ -41,6 +42,8 @@ data class StoredBox(
     val forgottenAt: Map<String, Instant> = emptyMap(),
     val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
     val resetAt: Instant? = null,
+    /** The placement the box was given ([BoxState.placement]). */
+    val placement: BoxPlacement? = null,
 ) {
     /**
      * Something the learner did or wrote. A language they only ever opened has a file like
@@ -76,6 +79,7 @@ data class StoredBox(
         forgottenAt = forgottenAt,
         ownWordsRemovedAt = ownWordsRemovedAt,
         resetAt = resetAt,
+        placement = placement,
     )
 
     companion object {
@@ -91,6 +95,7 @@ data class StoredBox(
             forgottenAt = state.forgottenAt,
             ownWordsRemovedAt = state.ownWordsRemovedAt,
             resetAt = state.resetAt,
+            placement = state.placement,
         )
     }
 }

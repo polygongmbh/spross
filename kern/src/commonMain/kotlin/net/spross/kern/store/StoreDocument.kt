@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+import net.spross.kern.box.BoxPlacement
 import net.spross.kern.box.OwnWord
 import net.spross.kern.box.OwnWords
 import net.spross.kern.box.ReportedIssue
@@ -68,6 +69,8 @@ internal data class StoredBoxDto(
     val ownWordsRemovedAt: Map<String, Long> = emptyMap(),
     /** When the box was last reset, seconds. */
     val resetAt: Long? = null,
+    /** The placement the box was given; absent where it never was. */
+    val placement: StoredPlacementDto? = null,
 )
 
 /** Every language in one document — what an export is, and nothing else. */
@@ -75,6 +78,13 @@ internal data class StoredBoxDto(
 internal data class StoreDocument(
     val schemaVersion: Int,
     val boxes: Map<String, StoredBoxDto> = emptyMap(),
+)
+
+/** `{through, at}`: the last area a placement seeded (absent for none) and when, seconds. */
+@Serializable
+internal data class StoredPlacementDto(
+    val through: String? = null,
+    val at: Long,
 )
 
 @Serializable
@@ -138,6 +148,7 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     forgottenAt = box.forgottenAt.mapValues { it.value.epochSeconds },
     ownWordsRemovedAt = box.ownWordsRemovedAt.mapValues { it.value.epochSeconds },
     resetAt = box.resetAt?.epochSeconds,
+    placement = box.placement?.let { StoredPlacementDto(it.throughArea, it.at.epochSeconds) },
 )
 
 private fun cardEntry(sched: CardScheduling): JsonArray = JsonArray(
@@ -250,6 +261,7 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
         forgottenAt = forgottenAt.mapValues { Instant.fromEpochSeconds(it.value) },
         ownWordsRemovedAt = ownWordsRemovedAt.mapValues { Instant.fromEpochSeconds(it.value) },
         resetAt = resetAt?.let { Instant.fromEpochSeconds(it) },
+        placement = placement?.let { BoxPlacement(it.through, Instant.fromEpochSeconds(it.at)) },
     )
 }
 
