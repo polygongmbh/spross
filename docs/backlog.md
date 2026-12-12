@@ -28,7 +28,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 - A missed letter-name tile question opens its card although the tiles already mark the answer (`DrillRunProgress.showsAnswer`) —
   keep it closed there, as iOS once did?
 - The repo grants nobody anything —
-  there is no `LICENSE` file, while `docs/plans/sync.md` plans a paid service around a free and open app;
+  there is no `LICENSE` file, while `docs/sync.md` plans a paid service around a free and open app;
   the options and what constrains them are `docs/source-license.md`, and the decision is the owner's.
 - Watch practice laps repeat one order within each part (unasked, misses, right) until the next snapshot,
   since `fb7668f4` dropped the lap jitter —
@@ -58,6 +58,9 @@ Neighbors: catalog content `../catalog/backlog.md`.
   add an `m.` / `f.` chip beside an `l'` headword, fixing the color-only cue and carrying the link (topics `genus-marker` and `elision` in `RulesTopic`)?
 - German's rules sheet has no plural section, so its always-present plural line links nothing —
   add a short one that still fits the de-sw and de-uk poster pages? (`catalog/rules/de.json`)
+- Paying for hosted sync (`docs/sync.md` § What it serves): a web checkout serves Android and direct installs,
+  while iOS generally needs in-app purchase and its link-out rules moved in 2025 and differ by region, to be checked against the current guidelines before any paywall —
+  which rails, and is a one-time supporter purchase priced beside the subscription?
 
 ## Ready
 
@@ -69,6 +72,12 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 
 ## Revisit when it grows
+
+- A file transport for sync: the backup document in a folder Syncthing, Nextcloud or WebDAV keeps in step,
+  free, with no server of ours, and working without Play services (`docs/sync.md`).
+- iCloud as an extra, Apple-only sync transport (CloudKit private database) for learners whose devices are all Apple —
+  never the foundation, since it serves none of the Android half (`docs/sync.md`).
+- The sign-in mail could carry a link that opens the app (universal link / app link), once the domain serves the association files (`docs/sync.md` § Signing in).
 
 - Example audio on the rules sheets, where a recording exists (`catalog/rules/README.md`).
 

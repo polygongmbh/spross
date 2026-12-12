@@ -1,9 +1,23 @@
 # Sync — the account, the wire and the server
-One learner's boxes on several devices through an email account on our server: why it is an account, what a client in any language implements, the server's limits, and how it is deployed.
+One learner's boxes on several devices through an email account on our server: what it serves, why it is an account, what a client in any language implements, and how the server runs and is deployed.
 Neighbors: the document a sync carries and the merge every sync runs `snapshots.md`, the client and its errors in KDoc (`kern/src/appMain/…/sync`, the wire's constants and input reading in `commonMain`), the server in KDoc (`server/`), the screens `design.md`.
 
 The server keeps, per account, an email address, its devices' tokens and one box document with the version it is at.
 It never merges: the devices merge with `BoxMerge` and push the result.
+
+## What it serves
+
+- **Two phones, one box**: an iPhone and an Android phone without Play services,
+  so neither iCloud (no Android client) nor Firebase (no push without Play services) can carry it,
+  and a sync runs on triggers rather than a push channel.
+- **The devices merge, the server stores**: an import and a sync run the one rule in kern,
+  so the server needs no copy of it and never reads the document.
+- **Hosted sync is the paid convenience, never the language**:
+  the app, the catalog and self-hosting stay free;
+  charging for language packs would sell the breadth the app is built on, and an open repo makes a content paywall forkable anyway.
+  Sync is free and labelled beta until then; an account's `entitlement` is where a subscription attaches.
+- Out of scope: server-side merging, per-answer live sync, and anything across learners —
+  though the account is what a second learner would one day be reached through.
 
 ## Why an email account (owner's ruling, 2026-12-12)
 
@@ -24,9 +38,8 @@ A proposal to encrypt the document end to end reopens this ruling rather than fo
   and shows it as a QR of `<server>/signin#<code>` and as the code in two groups of four.
   The other device scans or types it and gets its own token, no mail round trip.
   A bare code signs in on `SyncProtocol.DEFAULT_BASE_URL`; a link to plain `http` is refused but for loopback and an emulator's host.
-- A **device token** is `<account id>.<43 base64url characters>`, long-lived until that device signs out or the account goes.
-  The server keeps only its SHA-256; the account id is a hash of the address, so neither needs an index.
-- An account carries an `entitlement` field, null while sync is free (beta); a subscription attaches there.
+- A **device token** is `<account id>.<43 base64url characters>`, long-lived until that device signs out or the account goes;
+  how the server finds and keeps it is `AccountStore`'s KDoc.
 
 ## The wire
 
@@ -93,23 +106,15 @@ the merge is still `BoxMerge`, through the page's kern facade, and the document 
 ## Server
 
 `server/` — Ktor on its CIO engine, files on disk, one container on poly1 behind the shared Caddy.
-Limits, each sized against a learner's devices syncing on every foreground and every session end (`Limits`):
-
-- a document of at most 4 MiB — a heavy learner's box is a tenth of that;
-- per client address, a burst of 60 requests, then one every 5 s;
-- mailed codes: per address mailed to, 3, then one every 5 minutes; per client address, 10, then one every 6 minutes;
-- link codes: per account, 10 minted, then one a minute; per client address, 10 redeemed, then one a minute;
-- per account, a burst of 30 writes, then one a minute;
-- first documents refused once all documents together pass 2 GiB, while existing ones keep syncing;
-- **retention**: an account none of whose devices has come for 180 days is deleted with its document.
-  The boxes stay on the devices; signing in again starts the account afresh from them.
+Its limits are the KDoc on `Limits`, each sized against one learner's devices syncing on every foreground and every session end;
+a document's cap (`SyncProtocol.MAX_DOCUMENT_BYTES`) is ten times a heavy learner's box.
+An idle account is deleted with its document: the boxes stay on the devices, and signing in again starts the account afresh from them.
 
 No access log at the proxy, rate-limit buckets and pending codes in memory only, no client address written to disk.
 The host is in Germany (Optitrust GmbH, Bamberg).
 
-**Mail**: `SMTP_HOST`, `SMTP_PORT` (587 with STARTTLS, 465 with TLS), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
-in `/srv/spross-sync/.env` on the host, which the container reads.
-Without `SMTP_HOST` the server runs in dev mode and writes every code to its log (`docker logs spross-sync`) instead of mailing it.
+**Mail**: the SMTP settings `Mailer` reads go in `/srv/spross-sync/.env` on the host, which the container reads;
+without `SMTP_HOST` the server runs in dev mode and writes every code to its log (`docker logs spross-sync`) instead of mailing it.
 
 Deploy: `scripts/sync-deploy.sh` (`--help`), which builds, ships, restarts the one container and waits for its health check;
 `--caddy` adds `server/deploy/Caddyfile.site` to the host's Caddyfile once, behind a dated backup and `caddy validate`.
