@@ -98,6 +98,21 @@ object LanguageChoices {
     }
 
     /**
+     * The second line under a picker TILE: the language's name in the [reader]'s language — "Ukrainisch" under "🇺🇦 Українська" in a German UI.
+     *
+     * Every tile carries one, as the system language pickers do,
+     * so a learner who cannot read a script finds a language by the name they know it under.
+     * The name comes from the reader's `language-names/` table, the English name where that has none;
+     * null where it repeats the own name ("English" in an English UI, "Esperanto"),
+     * and for a language the catalog does not know.
+     */
+    fun tileSubtitle(catalog: Catalog, code: Language, reader: Language): String? {
+        val info = catalog.languages[code] ?: return null
+        val name = catalog.languageName(reader, code)?.name ?: info.englishName
+        return name.takeIf { it != info.name }
+    }
+
+    /**
      * The chrome a profile whose KNOWN language is [source] reads: itself where chrome exists for it, else English.
      *
      * Onboarding asks this too — with no box yet the known language is the device's,

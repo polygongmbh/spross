@@ -254,6 +254,13 @@ struct OnboardingView: View {
             LanguageGrid(codes: options,
                          selected: selected,
                          title: languageName,
+                         subtitle: { code in
+                             model.catalog.flatMap {
+                                 LanguageChoices.shared.tileSubtitle(
+                                     catalog: $0, code: code,
+                                     reader: LanguageChoices.shared.chromeLanguage(source: source))
+                             }
+                         },
                          spoken: spokenName,
                          onPick: onPick)
         }

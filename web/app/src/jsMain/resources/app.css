@@ -45,6 +45,7 @@ nav button[aria-current="true"] { color: var(--accent); font-weight: 600; }
 .tile { background: var(--surface); border: 2px solid transparent; text-align: center; }
 .tiles .tile { text-align: left; }
 .tile[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.tile .subtitle { display: block; font-size: .8rem; font-weight: 400; color: var(--text-2); }
 #to-tour, #start { margin-top: 1.25rem; }
 .tour { padding-left: 0; list-style: none; }
 .tour li { margin: .6rem 0; }

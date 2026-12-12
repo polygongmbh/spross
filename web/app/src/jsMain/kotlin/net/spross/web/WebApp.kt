@@ -79,7 +79,12 @@ class WebApp(
     fun tourStops(): Array<String> =
         OnboardingTourStop.entries.map { "${it.name.lowercase()} ${it.emoji}" }.toTypedArray()
 
-    private fun language(code: String) = WebLanguage(code, LanguageChoices.tileLabel(code, catalog.languages[code]))
+    // The page reads English (index.html), so a tile's second line does too.
+    private fun language(code: String) = WebLanguage(
+        code,
+        LanguageChoices.tileLabel(code, catalog.languages[code]),
+        LanguageChoices.tileSubtitle(catalog, code, reader = "en"),
+    )
 
     // MARK: - The pair
 

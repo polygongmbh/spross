@@ -120,6 +120,12 @@ function tiles(host, languages, picked, onPick) {
     b.type = "button";
     b.className = "tile";
     b.textContent = l.label;
+    if (l.subtitle) {
+      const sub = document.createElement("small");
+      sub.className = "subtitle";
+      sub.textContent = l.subtitle;
+      b.append(sub);
+    }
     b.setAttribute("aria-pressed", String(l.code === picked));
     b.addEventListener("click", () => onPick(l.code));
     host.append(b);

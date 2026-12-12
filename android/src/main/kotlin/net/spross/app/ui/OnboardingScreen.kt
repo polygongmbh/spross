@@ -11,12 +11,16 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
@@ -113,6 +118,7 @@ fun OnboardingScreen(model: AppModel) {
     }
 
     val label: (String) -> String = { LanguageChoices.tileLabel(it, catalog.languages[it]) }
+    val subtitle: (String) -> String? = { LanguageChoices.tileSubtitle(catalog, it, LanguageChoices.chromeLanguage(source)) }
 
     // why: without a handler, back on the reading page finishes the activity and throws the
     // language pick away. Page one keeps the default — leaving a first-run screen with no
@@ -141,6 +147,7 @@ fun OnboardingScreen(model: AppModel) {
                     options = catalog.coveredSources(),
                     selected = source,
                     label = label,
+                    subtitle = subtitle,
                 ) { code ->
                     apply(
                         LanguageChoices.pickSource(
@@ -156,6 +163,7 @@ fun OnboardingScreen(model: AppModel) {
                     options = choices,
                     selected = target,
                     label = label,
+                    subtitle = subtitle,
                 ) { code ->
                     val picked = LanguageChoices.Selection(source, target)
                     apply(LanguageChoices.pickTarget(picked, code))
@@ -253,6 +261,7 @@ private fun PickerSection(
     options: List<String>,
     selected: String?,
     label: (String) -> String,
+    subtitle: (String) -> String?,
     onPick: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
@@ -260,15 +269,18 @@ private fun PickerSection(
         val columns = gridColumns()
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             options.chunked(columns).forEach { row ->
+                // why: where a large font pushes a second line past the tap floor, the whole row grows with it,
+                // a tile whose name needs no second line included.
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
                 ) {
                     row.forEach { code ->
                         ChoiceTile(
                             text = label(code),
                             picked = selected == code,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                            subtitle = subtitle(code),
                         ) { onPick(code) }
                     }
                     // why: a short last row keeps the other rows' column width instead of stretching.
@@ -282,9 +294,16 @@ private fun PickerSection(
 /**
  * One tile of a single choice — a language's flag and own name, or a level — the picked one tinted and edged
  * in the accent. The tint and the edge ARE the choice — no second control stands beside it.
+ * A [subtitle] sits under the text, smaller and secondary, within the tile's tap floor at the default font size.
  */
 @Composable
-internal fun ChoiceTile(text: String, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun ChoiceTile(
+    text: String,
+    picked: Boolean,
+    modifier: Modifier,
+    subtitle: String? = null,
+    onClick: () -> Unit,
+) {
     val palette = Theme.colors
     Box(
         modifier = modifier
@@ -300,12 +319,29 @@ internal fun ChoiceTile(text: String, picked: Boolean, modifier: Modifier, onCli
             .padding(horizontal = Theme.spacing.sm),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text,
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                autoSize = shrinkToFit(MaterialTheme.typography.labelLarge.fontSize),
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            subtitle?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    autoSize = shrinkToFit(MaterialTheme.typography.labelSmall.fontSize),
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
     }
 }
+
+/** A tile's line shrinks to 60% before it ends in "…", as iOS's minimumScaleFactor(0.6) does: "🇺🇦 Українська" on a 360 dp phone. */
+private fun shrinkToFit(size: TextUnit): TextAutoSize = TextAutoSize.StepBased(minFontSize = size * 0.6f, maxFontSize = size)

@@ -7,9 +7,12 @@ package net.spross.web
  * Nothing here is worded — the page labels every control from its own copy.
  */
 
-/** A language as the onboarding's pickers list it: its code and its tile label (flag and own name). */
+/**
+ * A language as the onboarding's pickers list it: its code, its tile label (flag and own name),
+ * and the second line under it — its name in the page's language, English.
+ */
 @JsExport
-class WebLanguage internal constructor(val code: String, val label: String)
+class WebLanguage internal constructor(val code: String, val label: String, val subtitle: String?)
 
 /** What today's round holds; [kind] is a [net.spross.kern.session.SessionOfferKind] by name. */
 @JsExport

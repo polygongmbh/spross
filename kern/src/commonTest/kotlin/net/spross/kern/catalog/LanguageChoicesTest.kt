@@ -3,6 +3,7 @@ package net.spross.kern.catalog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.catalog.LanguageChoices.Selection
 
@@ -37,6 +38,14 @@ class LanguageChoicesTest {
         // uk is learnable from en but not from sw.
         assertEquals(Selection("sw", "en"), LanguageChoices.pickSource(catalog, Selection("en", "uk"), "sw"))
         assertEquals(Selection("en", "de"), LanguageChoices.pickSource(catalog, Selection("en", null), "en"))
+    }
+
+    /** A tile adds the language's name as the reader says it, the English one where the reader's table has none, nothing where it repeats the own name. */
+    @Test
+    fun aTileAddsTheReadersNameForTheLanguage() {
+        assertEquals("Ukrainisch", LanguageChoices.tileSubtitle(catalog, "uk", reader = "de"))
+        assertEquals("Swahili", LanguageChoices.tileSubtitle(catalog, "sw", reader = "en"))
+        assertNull(LanguageChoices.tileSubtitle(catalog, "de", reader = "de"))
     }
 
     /** `xx` stands for a language no chrome table holds: the app reads English, an immersion subtitle none. */
@@ -76,6 +85,11 @@ class LanguageChoicesTest {
                         """.trimIndent(),
                         "language-names/en.json" to
                             """{ "languageNames": { "uk": { "name": "Ukrainian", "in": "in Ukrainian" } } }""",
+                        "language-names/de.json" to """
+                            { "languageNames": {
+                             "de": { "name": "Deutsch", "in": "auf Deutsch" },
+                             "uk": { "name": "Ukrainisch", "in": "auf Ukrainisch" } } }
+                        """.trimIndent(),
                         "areas/core/concepts.json" to concepts.joinToString(",", "[", "]"),
                         "areas/core/en.json" to words(
                             "en",
