@@ -6,7 +6,10 @@ import kotlin.test.assertFalse
 import net.spross.kern.catalog.RealCatalog
 import net.spross.kern.model.articledForm
 
-/** The real ladder against [PlacementCheck.MAX_WORDS]: a bisection closes within it from every level, every shelf split. */
+/**
+ * The real ladder against [PlacementCheck.MAX_WORDS]: a bisection closes within it from every level, every shelf split,
+ * on the learner's frontier, or on the next level's baseline where the frontier lies above it.
+ */
 class PlacementCheckRealCatalogTest {
 
     @Test
@@ -28,10 +31,12 @@ class PlacementCheckRealCatalogTest {
                     if (knows) articledForm(card.target.grammar["article"], card.target.text) else ""
                 }
                 for (level in PlacementLevel.entries) {
-                    var s = check.open(ladder.floor(level), seed = 1)
+                    val floor = ladder.floor(level)
+                    var s = check.open(floor, seed = 1)
                     while (!s.finished) s = check.answer(s, learner(s))
                     assertFalse(s.capped, "$source→$target from $level, knowing through shelf $frontier")
-                    assertEquals(ladder.shelves.getOrNull(frontier)?.area, s.throughArea, "$source→$target from $level")
+                    val placed = minOf(frontier, ladder.ceiling(floor))
+                    assertEquals(ladder.shelves.getOrNull(placed)?.area, s.throughArea, "$source→$target from $level")
                 }
             }
         }

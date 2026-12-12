@@ -100,6 +100,16 @@ class PlacementLadder(cards: Collection<Card>) {
     internal fun placedAreas(throughArea: String?): Set<String> =
         if (shelfIndex(throughArea) < 0) emptySet() else areas.take(areas.indexOf(throughArea) + 1).toSet()
 
+    /**
+     * The highest shelf a check from [floor] may place: the next level's floor above it,
+     * or the shelf before the last past the highest floor.
+     * A learner who says they know the basics is asked up to "getting by", not the whole ladder.
+     */
+    internal fun ceiling(floor: String?): Int {
+        val from = shelfIndex(floor)
+        return PlacementLevel.entries.map { shelfIndex(floor(it)) }.filter { it > from }.minOrNull() ?: (shelves.size - 2)
+    }
+
     internal fun shelfIndex(area: String?): Int = shelves.indexOfFirst { it.area == area }
 
     private companion object {

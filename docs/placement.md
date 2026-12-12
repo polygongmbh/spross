@@ -32,8 +32,11 @@ Skip keeps the baseline, and "Just starting" asks nothing.
   so the chosen level is where the check starts, and the answers move it.
   Production is the harder test:
   a word that is recognized but not yet produced is met again as a new word, not lost.
-- **Two words a shelf, bisecting the ladder from the baseline.**
-  The range is the whole ladder, from nothing known to the shelf before the last;
+- **Two words a shelf, bisecting the ladder from the baseline up to the next level.**
+  The range runs down to nothing known, and up to the next level's baseline —
+  for "comfortable", to the shelf before the last (owner, 2026-12):
+  an estimate may be too high by any amount,
+  but a few lucky words far above it would place whole sections the learner still has to learn.
   the first shelf asked is the baseline's last placed shelf, the learner's own estimate,
   and every later one the middle of what is still open, so each decision halves the range.
   Two known pass a shelf, two missed fail it, one of each asks a third;
@@ -44,9 +47,10 @@ Skip keeps the baseline, and "Just starting" asks nothing.
   and halving the range with each answer is how an adaptive test narrows a bound;
   here the bands are the shelves, since the catalog's order is the box's progression.
   A walk one shelf at a time could not reach the bottom from a high baseline in a few words;
-  a bisection reaches either end of the ladder from any baseline.
-- **Short.** At most 21 words, seven shelves of three, which a bisection of the ladder's 53 shelves needs at most;
-  most checks take 8 to 16.
+  a bisection reaches either end of its range from any baseline.
+- **Short.** At most 21 words, seven shelves of three,
+  which a bisection down from "comfortable" across the 42 shelves below it needs at most;
+  most checks take 8 to 14.
   Never the last shelf, which a placement never seeds.
   A check that reaches the cap first keeps what it passed, as "at least".
 - **Nothing is booked**: no schedule, no log, no day.

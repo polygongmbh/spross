@@ -44,19 +44,21 @@ data class PlacementCheckState(
     internal val seed: Long,
     /** The highest shelf passed, -1 before any. */
     internal val highestPassed: Int,
-    /** The lowest shelf failed, or the last shelf, which no placement covers. */
+    /** The lowest shelf failed, or the shelf past the check's ceiling ([PlacementLadder.ceiling]). */
     internal val lowestFailed: Int,
 ) {
     val finished: Boolean get() = probe == null
 }
 
 /**
- * A short check that refines the learner's own level by bisecting the ladder:
+ * A short check that refines the learner's own level by bisecting the ladder below the next level:
  * the meaning on screen, the target typed back, graded as a produce turn grades it ([CatalogAnswerGrader]) —
  * typos, `accepts` and merged prompts alike — and "don't know" an honest miss.
  * No self-grade: learners misjudge what they know, so the chosen level is the baseline and the answers move it.
  *
- * The range is the whole ladder, from nothing known to the shelf before the last, which a placement never covers.
+ * The range runs from nothing known up to the next level's floor ([PlacementLadder.ceiling]),
+ * or for the highest level to the shelf before the last, which a placement never covers:
+ * an estimate may be too high by any amount, but a few lucky words far above it would place whole sections still to learn.
  * The first shelf asked is the baseline's last placed shelf, the learner's own estimate;
  * every later one is the middle of what is still open, so each decision halves the range,
  * as a vocabulary size test or an adaptive test narrows a bound.
@@ -76,7 +78,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
     fun open(floor: String?, seed: Long): PlacementCheckState =
         entering(
             maxOf(ladder.shelfIndex(floor), 0), floor, step = 0, wordsAsked = 0, verdict = null, seed = seed,
-            highestPassed = -1, lowestFailed = ladder.shelves.size - 1,
+            highestPassed = -1, lowestFailed = ladder.ceiling(floor) + 1,
         )
 
     /** The learner's typed [text] for the word on screen; blank is "don't know". */
@@ -158,7 +160,7 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
 
         /**
          * Words a check asks at most: seven shelves of three,
-         * the most a bisection of the catalog's 53 shelves takes from any baseline (`PlacementCheckRealCatalogTest`).
+         * the most a bisection of the catalog's 53 shelves takes from any level, down from "comfortable" (`PlacementCheckRealCatalogTest`).
          */
         const val MAX_WORDS: Int = 21
     }
