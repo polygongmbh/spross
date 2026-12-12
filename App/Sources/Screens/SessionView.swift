@@ -52,6 +52,9 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     @State private var reporting: ReportedCard?
     /// The rules sheet section the card's plural line opened, while its sheet is up.
     @State private var rulesOpen: RulesAnchor?
+    /// Whether this card carries the round's one rules aside — it keeps it until it leaves.
+    // why: internal, not private — `beginTurn` (SessionView+Turn) clears it with each card.
+    @State var rulesAsideHere = false
     /// The conversation offer taken from the completion screen (`BriefingSheet`).
     @State private var briefing = false
     /// Owned here (not in AnswerInputView) so whichever field is on screen —
@@ -175,8 +178,16 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                 .contextMenu { if answerOut { cardMenu(card) } }
         } area: { controls in
             if let line = Coaching.shared.promptLine(coaching: model.coachActive, role: turn?.role,
-                                                     revealed: revealed, linksRules: rulesAnchor != nil) {
+                                                     revealed: revealed, linksRules: rulesAnchor != nil,
+                                                     rulesOwed: model.coachRulesOwed || rulesAsideHere) {
                 Text(SessionCoach.key(line)).pauseLine()
+                    // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
+                    .task(id: line) {
+                        if line == .rules {
+                            rulesAsideHere = true
+                            model.coachRulesOwed = false
+                        }
+                    }
             }
             answerArea(controls)
         }

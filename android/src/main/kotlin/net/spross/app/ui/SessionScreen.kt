@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +23,7 @@ import net.spross.app.SessionUi
 import net.spross.app.newTurn
 import net.spross.kern.catalog.rulesSection
 import net.spross.kern.catalog.rulesSheet
+import net.spross.kern.session.CoachLine
 import net.spross.kern.session.Coaching
 
 @Composable
@@ -68,6 +70,8 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
     val stamp = model.box?.joinStamp
     val rulesAnchor = stamp?.let { model.catalog?.rulesSection(it.target, it.source, flow.question?.closing?.plural) }
     var rulesOpen by remember(flow) { mutableStateOf<String?>(null) }
+    // Whether this card carries the round's one rules aside — it keeps it until it leaves.
+    var rulesAsideHere by remember(flow) { mutableStateOf(false) }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -86,8 +90,18 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
         }
         // Recognition is never typed: a reveal, then an honest self-grade — so no schedule is
         // ever graded against a language it was not learned with (contract §3).
-        Coaching.promptLine(model.coachActive, ui.role, flow.answerRevealed, linksRules = rulesAnchor != null)
-            ?.let { PauseLine(SessionCoach.line(model.chrome, it)) }
+        val coachLine = Coaching.promptLine(
+            model.coachActive, ui.role, flow.answerRevealed,
+            linksRules = rulesAnchor != null, rulesOwed = model.coachRulesOwed || rulesAsideHere,
+        )
+        // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
+        LaunchedEffect(coachLine) {
+            if (coachLine == CoachLine.Rules) {
+                rulesAsideHere = true
+                model.spendRulesAside()
+            }
+        }
+        coachLine?.let { PauseLine(SessionCoach.line(model.chrome, it)) }
         ReviewAnswer(model, ui, flow)
         Spacer(Modifier.height(Theme.spacing.sm))
     }

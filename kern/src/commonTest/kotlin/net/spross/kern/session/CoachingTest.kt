@@ -8,13 +8,18 @@ import kotlin.test.assertNull
 class CoachingTest {
     @Test
     fun aRevealedCardPointsAtTheRulesOnlyWhereItsPluralLinksThem() {
-        assertEquals(CoachLine.Rules, Coaching.promptLine(true, PresentationRole.Produce, revealed = true, linksRules = true))
-        assertNull(Coaching.promptLine(true, PresentationRole.Produce, revealed = true, linksRules = false))
-        assertNull(Coaching.promptLine(false, PresentationRole.Produce, revealed = true, linksRules = true))
+        assertEquals(CoachLine.Rules, Coaching.promptLine(true, PresentationRole.Produce, revealed = true, linksRules = true, rulesOwed = true))
+        assertNull(Coaching.promptLine(true, PresentationRole.Produce, revealed = true, linksRules = false, rulesOwed = true))
+        assertNull(Coaching.promptLine(false, PresentationRole.Produce, revealed = true, linksRules = true, rulesOwed = true))
+    }
+
+    @Test
+    fun theRulesAsideStandsOnceARound() {
+        assertNull(Coaching.promptLine(true, PresentationRole.Produce, revealed = true, linksRules = true, rulesOwed = false))
     }
 
     @Test
     fun aHiddenRecognitionPromptStillAsksForAMoment() {
-        assertEquals(CoachLine.Recognize, Coaching.promptLine(true, PresentationRole.Recognize, revealed = false, linksRules = true))
+        assertEquals(CoachLine.Recognize, Coaching.promptLine(true, PresentationRole.Recognize, revealed = false, linksRules = true, rulesOwed = true))
     }
 }

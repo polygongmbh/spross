@@ -167,6 +167,14 @@ class AppModel(app: Application) : AndroidViewModel(app) {
      */
     var coachActive by mutableStateOf(false)
         private set
+
+    /** Whether that round still owes its one rules aside ([Coaching.promptLine]) — armed with the coaching, spent by the first card that carries it. */
+    var coachRulesOwed by mutableStateOf(false)
+        private set
+
+    fun spendRulesAside() {
+        coachRulesOwed = false
+    }
     var sessionUi by mutableStateOf<SessionUi?>(null)
         private set
     var chrome by mutableStateOf(Chrome.forSource("en"))
@@ -242,6 +250,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             // nothing to practice yet must not carry it into some later round.
             if (numbers.homeStanding?.offer?.hasRound == true) {
                 coachActive = true
+                coachRulesOwed = true
                 startSession()
             }
         }

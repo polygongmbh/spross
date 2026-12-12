@@ -24,7 +24,7 @@ enum class CoachLine {
     /** Write the one you missed — under the write-out field. */
     Write,
 
-    /** The plural opens the rules behind it — over a revealed card whose plural line links the rules sheet. */
+    /** The plural opens the rules behind it — over the first revealed card whose plural line links the rules sheet. */
     Rules,
 }
 
@@ -35,14 +35,17 @@ object Coaching {
      * The line the prompt owes — over a word written in the target, the recognition it asks for,
      * and only while the answer is still hidden: a prompt in the source says what it
      * wants with a field and a keyboard, and a revealed card is past the moment this describes.
-     * Once revealed, the slot points at the rules sheet where the card's plural line [linksRules] —
-     * an aside, so a learner meets the sheet once without anything asking them to read it.
+     * Once revealed, the slot points at the rules sheet where the card's plural line [linksRules]
+     * and the round still owes that aside ([rulesOwed]) —
+     * once, so a learner meets the sheet without anything asking them to read it.
+     * A platform holds [rulesOwed] true from the moment coaching arms until a card has carried the line,
+     * and keeps it true for that card while it stays on screen.
      */
-    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean, linksRules: Boolean): CoachLine? {
+    fun promptLine(coaching: Boolean, role: PresentationRole?, revealed: Boolean, linksRules: Boolean, rulesOwed: Boolean): CoachLine? {
         val shape = role?.shape ?: return null
         return when {
             !coaching -> null
-            revealed -> CoachLine.Rules.takeIf { linksRules }
+            revealed -> CoachLine.Rules.takeIf { linksRules && rulesOwed }
             shape.asks == PromptSide.Target && !shape.byEar -> CoachLine.Recognize
             else -> null
         }

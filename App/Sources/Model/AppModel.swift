@@ -136,6 +136,9 @@ final class AppModel {
     /// (`SessionCoach`). Armed when onboarding opens that round, cleared when it closes,
     /// and in memory only — an app killed in between is simply back without the coaching.
     var coachPending = false
+    /// Whether that round still owes its one rules aside (`Coaching.promptLine`) —
+    /// armed with the coaching, spent by the first card that carries it.
+    var coachRulesOwed = false
     /// A challenge code a link opened the app with, until the numbers page takes it.
     var pendingChallengeCode: String?
     private(set) var autostartSession = false
@@ -239,6 +242,7 @@ final class AppModel {
         // the coaching arms with that round, never ahead of a round nothing can open.
         if hasRound {
             coachPending = true
+            coachRulesOwed = true
             startSession()
         }
     }
