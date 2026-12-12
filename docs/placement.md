@@ -32,15 +32,23 @@ Skip keeps the baseline, and "Just starting" asks nothing.
   so the chosen level is where the check starts, and the answers move it.
   Production is the harder test:
   a word that is recognized but not yet produced is met again as a new word, not lost.
-- **Two words a shelf, around the baseline's boundary.**
-  The walk starts on the baseline's last placed shelf;
-  two known pass a shelf and step up, two missed fail it and step down, one of each asks a third;
+- **Two words a shelf, bisecting the ladder from the baseline.**
+  The range is the whole ladder, from nothing known to the shelf before the last;
+  the first shelf asked is the baseline's last placed shelf, the learner's own estimate,
+  and every later one the middle of what is still open, so each decision halves the range.
+  Two known pass a shelf, two missed fail it, one of each asks a third;
   a shelf with fewer words is decided by the words it has.
-  It stops where it turns back, and the result is the last shelf passed — none where even the first failed.
-  Sampling a few words per band and stopping where knowledge falls off is how vocabulary size tests work
-  (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7));
+  It stops once the range closes, and the result is the highest shelf passed — none where none was.
+  Sampling a few words per band is how vocabulary size tests work
+  (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7)),
+  and halving the range with each answer is how an adaptive test narrows a bound;
   here the bands are the shelves, since the catalog's order is the box's progression.
-- **Short.** About eight words, and never the last shelf, which a placement never seeds.
+  A walk one shelf at a time could not reach the bottom from a high baseline in a few words;
+  a bisection reaches either end of the ladder from any baseline.
+- **Short.** At most 21 words, seven shelves of three, which a bisection of the ladder's 53 shelves needs at most;
+  most checks take 8 to 16.
+  Never the last shelf, which a placement never seeds.
+  A check that reaches the cap first keeps what it passed, as "at least".
 - **Nothing is booked**: no schedule, no log, no day.
   Leaving the check commits nothing; finishing it places the level it reached, which the learner can still change.
   A check that lowers a box already placed takes back only unanswered words, as lowering in settings does.

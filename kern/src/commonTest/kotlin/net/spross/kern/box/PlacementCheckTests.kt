@@ -10,90 +10,99 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.Realization
 
-/** The shelf-by-shelf check around a baseline: what passes a shelf, which way the walk goes, and where it ends. */
+/** The check that bisects the ladder from a baseline: what passes a shelf, where the check lands, and where it stops. */
 class PlacementCheckTests {
 
-    /** Twelve shelves (s01…s12) of three words, each target spelled out in letters so a slip has room. */
-    private val cards: List<Card> = (0 until 36).map { n ->
-        Card(
-            id = "c$n", kind = CardKind.Noun, area = "s" + (n / 3 + 1).toString().padStart(2, '0'),
-            emoji = null, seedIndex = n, components = emptyList(),
-            source = Realization("de", "bedeutung" + letters(n)),
-            target = Realization("sw", "kitabu" + letters(n)),
+    /** [shelves] shelves (s001, s002, …) of three words, each target spelled out in letters so a slip has room. */
+    private class Ladder(shelves: Int) {
+        val cards: List<Card> = (0 until shelves * 3).map { n ->
+            Card(
+                id = "c$n", kind = CardKind.Noun, area = "s" + (n / 3 + 1).toString().padStart(3, '0'),
+                emoji = null, seedIndex = n, components = emptyList(),
+                source = Realization("de", "bedeutung" + letters(n)),
+                target = Realization("sw", "kitabu" + letters(n)),
+            )
+        }
+        val target = cards.associate { it.id to it.target.text }
+        val ladder = PlacementLadder(cards)
+        val check = PlacementCheck(
+            cards,
+            target = LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿"),
+            source = LanguageInfo("de", "Deutsch", "German", "🇩🇪"),
         )
-    }
-    private val target = cards.associate { it.id to it.target.text }
 
-    private val check = PlacementCheck(
-        cards,
-        target = LanguageInfo("sw", "Kiswahili", "Swahili", "🇹🇿"),
-        source = LanguageInfo("de", "Deutsch", "German", "🇩🇪"),
-    )
+        fun knowing(s: PlacementCheckState) = target.getValue(s.probe!!.cardId)
 
-    private fun letters(n: Int): String = "${'a' + n / 26}${'a' + n % 26}"
+        /** Answers every word the check asks with [answer] until it finishes or [limit] answers are given. */
+        fun walk(state: PlacementCheckState, limit: Int = 100, answer: (PlacementCheckState) -> String): PlacementCheckState {
+            var s = state
+            repeat(limit) { if (!s.finished) s = check.answer(s, answer(s)) }
+            return s
+        }
 
-    /** Answers every word the check asks with [answer] until it finishes or [limit] answers are given. */
-    private fun walk(
-        state: PlacementCheckState,
-        limit: Int = 100,
-        answer: (PlacementCheckState) -> String,
-    ): PlacementCheckState {
-        var s = state
-        repeat(limit) { if (!s.finished) s = check.answer(s, answer(s)) }
-        return s
+        private fun letters(n: Int): String = "${'a' + n / 676}${'a' + n / 26 % 26}${'a' + n % 26}"
     }
 
-    private fun knowing(s: PlacementCheckState) = target.getValue(s.probe!!.cardId)
+    private val twelve = Ladder(12)
+    private val check = twelve.check
+    private val basics = twelve.ladder.floor(PlacementLevel.Basics)
 
     @Test
     fun theCheckStartsOnTheBaselinesLastShelf() {
-        assertEquals("s02", check.open("s02", seed = 1).probe!!.area)
+        assertEquals(basics, check.open(basics, seed = 1).probe!!.area)
     }
 
     @Test
-    fun twoKnownWordsPassAShelf() {
-        val passed = walk(check.open(null, seed = 1), limit = 2, answer = ::knowing)
-        assertEquals("s01", passed.throughArea)
-        assertEquals("s02", passed.probe!!.area)
+    fun everyAnswerMissedPlacesNothing() {
+        val missed = twelve.walk(check.open(basics, seed = 1)) { "" }
+        assertTrue(missed.finished && !missed.capped)
+        assertNull(missed.throughArea)
     }
 
+    /** The last shelf is never placed, so the check climbs to the one before it. */
     @Test
-    fun aCheckCanRaiseTheBaseline() {
-        val raised = walk(check.open("s04", seed = 1), answer = ::knowing)
-        assertTrue(raised.finished)
-        assertTrue(raised.throughArea!! > "s04")
+    fun everyAnswerKnownClimbsToTheLastPlaceableShelf() {
+        val known = twelve.walk(check.open(basics, seed = 1), answer = twelve::knowing)
+        assertTrue(known.finished && !known.capped)
+        assertEquals("s011", known.throughArea)
     }
 
+    /** From below or above, the check lands on the last shelf the learner knows. */
     @Test
-    fun aCheckCanLowerTheBaseline() {
-        val lowered = walk(check.open("s06", seed = 1)) { "" }
-        assertTrue(lowered.finished)
-        assertTrue((lowered.throughArea ?: "") < "s06")
-    }
-
-    /** Passing the baseline and then failing the shelf above settles on the baseline. */
-    @Test
-    fun theWalkStopsWhereItTurnsBack() {
-        val settled = walk(check.open("s05", seed = 1)) { if (it.probe!!.area == "s05") knowing(it) else "" }
-        assertTrue(settled.finished)
-        assertEquals("s05", settled.throughArea)
+    fun aLearnerIsPlacedWhereTheirKnowledgeEnds() {
+        val learner = { s: PlacementCheckState -> if (s.probe!!.area <= "s004") twelve.knowing(s) else "" }
+        for (level in listOf(PlacementLevel.Basics, PlacementLevel.Comfortable)) {
+            val placed = twelve.walk(check.open(twelve.ladder.floor(level), seed = 1), answer = learner)
+            assertEquals("s004", placed.throughArea, "from $level")
+        }
     }
 
     /** One of each asks a third, which decides the shelf. */
     @Test
     fun aSplitAsksAThirdWord() {
         var s = check.open(null, seed = 1)
-        s = check.answer(s, knowing(s))
+        s = check.answer(s, twelve.knowing(s))
         s = check.answer(s, "")
-        assertEquals("s01", s.probe!!.area)
-        s = check.answer(s, knowing(s))
-        assertEquals("s01", s.throughArea)
+        assertEquals("s001", s.probe!!.area)
+        s = check.answer(s, twelve.knowing(s))
+        assertEquals("s001", s.throughArea)
+    }
+
+    /** A ladder too long to bisect within the cap stops at the cap, knowing at least what it passed. */
+    @Test
+    fun aCheckOutOfWordsKnowsAtLeastWhatItPassed() {
+        val long = Ladder(1 shl (PlacementCheck.MAX_WORDS / PlacementCheck.MAX_ASKED + 1))
+        val splitting = { s: PlacementCheckState -> if (s.asked == 1) "" else long.knowing(s) }
+        val capped = long.walk(long.check.open(null, seed = 1), answer = splitting)
+        assertTrue(capped.finished && capped.capped)
+        assertTrue(capped.wordsAsked <= PlacementCheck.MAX_WORDS)
+        assertTrue(capped.throughArea != null)
     }
 
     @Test
     fun aForgivenSlipIsKnown() {
         val s = check.open(null, seed = 1)
-        val slipped = check.answer(s, knowing(s).replaceFirst("kitabu", "kitaabu"))
+        val slipped = check.answer(s, twelve.knowing(s).replaceFirst("kitabu", "kitaabu"))
         assertTrue(slipped.verdict!!.known)
     }
 
@@ -102,21 +111,7 @@ class PlacementCheckTests {
         val s = check.open(null, seed = 1)
         val missed = check.answer(s, "nyumba")
         assertFalse(missed.verdict!!.known)
-        assertEquals(knowing(s), missed.verdict!!.answer)
-    }
-
-    @Test
-    fun aWalkOutOfWordsStillClimbingKnowsAtLeastThatMuch() {
-        val capped = walk(check.open(null, seed = 1), answer = ::knowing)
-        assertTrue(capped.finished && capped.capped)
-    }
-
-    /** The last shelf is never placed, so a check from near the end stops before it. */
-    @Test
-    fun theLastShelfIsNeverAsked() {
-        val ended = walk(check.open("s10", seed = 1), answer = ::knowing)
-        assertEquals("s11", ended.throughArea)
-        assertNull(ended.probe)
+        assertEquals(twelve.knowing(s), missed.verdict.answer)
     }
 
     @Test
@@ -124,7 +119,7 @@ class PlacementCheckTests {
         val asked = { seed: Long ->
             var s = check.open(null, seed)
             val ids = mutableListOf<String>()
-            repeat(6) { ids += s.probe!!.cardId; s = check.answer(s, if (ids.size % 3 == 2) "" else knowing(s)) }
+            repeat(6) { ids += s.probe!!.cardId; s = check.answer(s, if (ids.size % 3 == 2) "" else twelve.knowing(s)) }
             ids
         }
         assertEquals(asked(7), asked(7))
