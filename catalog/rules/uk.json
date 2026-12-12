@@ -105,7 +105,7 @@
        "**Б б** = b",
        { "de": "**В в** = w", "en": "**В в** = v/w" },
        "**Д д** = d",
-       "**Е е** = e"
+       { "de": "**Е е** = e", "en": "**Е е** = eh" }
       ],
       [
        { "de": "**Є є** = je", "en": "**Є є** = ye" },
@@ -135,7 +135,7 @@
     {
      "kind": "text",
      "text": {
-      "de": "**Г г** = h wie „Haus“ (nicht g!) — **Ґ ґ** ist das echte g",
+      "de": "**Г г** = h wie in „aha“ (nicht g!) — **Ґ ґ** ist das echte g",
       "en": "**Г г** = h as in “ahead” (not g!) — **Ґ ґ** is the real g"
      }
     },
@@ -156,8 +156,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "**Х х** = ch wie „Bach“ · **Щ щ** = schtsch (борщ!)",
-      "en": "**Х х** = ch as in Scottish “loch” · **Щ щ** = shch (борщ!)"
+      "de": "**Х х** = ch wie „Bach“ · **Щ щ** = sch + tsch (борщ!)",
+      "en": "**Х х** = ch as in Scottish “loch” · **Щ щ** = sh + ch (борщ!)"
      }
     },
     {
@@ -170,8 +170,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "**'** Apostroph = kleine Pause: п'ять = „p-jat“",
-      "en": "**'** apostrophe = a small break: п'ять = “p-yat”"
+      "de": "**'** Apostroph = j abgesetzt: п'ять = „p-jat“",
+      "en": "**'** apostrophe = a separate y: п'ять = “p-yat”"
      }
     }
    ]
@@ -221,10 +221,7 @@
   },
   {
    "id": "aspect",
-   "title": {
-    "de": "Aspekt — fast jedes Verb hat einen Zwilling",
-    "en": "Aspect — almost every verb has a twin"
-   },
+   "title": { "de": "Aspekt — Verben kommen meist als Paar", "en": "Aspect — verbs mostly come in pairs" },
    "poster": { "col": 2 },
    "blocks": [
     {
@@ -273,7 +270,7 @@
   },
   {
    "id": "have",
-   "title": { "de": "„Haben“ heißt meist „bei mir ist“", "en": "“Have” is mostly “at me is”" },
+   "title": { "de": "„Haben“ heißt oft „bei mir ist“", "en": "“Have” is often “at me is”" },
    "poster": { "col": 2 },
    "blocks": [
     {

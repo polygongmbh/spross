@@ -65,6 +65,7 @@ Neighbors: app and code issues `../docs/backlog.md`.
 - uk `the-exam-is-already-corrected` is built on `перевірити` (check) while the `to-correct`
   component it unlocks from is `виправляти` (fix errors) — phrase and gate name different verbs.
 - fr nouns whose plural is not a plain + s carry no plural mark — `celebrations/gift` (cadeaux), `personal-details/zip-code` (codes postaux), `shopping/mall` (centres commerciaux), `grammar/case` and `nature/wood` (no `=`) — so the card cannot be read as "no plural shown means + s" (`rules/fr.json`).
+- Plural marks the rules sheets' check found missing: it `doctor/doctor` (medici) and `transport/tire` (pneumatici) carry no `forms.pl`; fr `admin/office-hours` and `working-hours` (`les horaires`) and en `clothes/underpants` and `market/scales` carry no `plural "only"`; en consonant + y nouns (`living/story`, `place/country`, `organs/artery`, `personal-details/nationality`, `admin/authority`, `emotions/worry`) carry no `forms.pl`; sw `sounds/radio` (`redio`) carries no `plural "="`.
 - uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.
 - Alphabet hints and contexts carry de+en only (`catalog/alphabet/*.json`), so a sw- or
   uk-reading learner — both already selectable as source — meets unhinted rows, and each
@@ -87,6 +88,13 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 ## Waits on a native speaker
 
+- The rules sheets' open questions (`catalog/rules/*.json`):
+  is each subtitle's "at a glance" idiomatic — sw `kwa mtazamo mmoja` (also on de's sw subtitle), uk `з першого погляду` (reads as "at first sight"; also on de's uk subtitle), it `in un colpo d'occhio` (Treccani lists only `a colpo d'occhio`), eo `per unu rigardo` (Zamenhof's `per unu ekrigardo`)?
+  it: is word-initial z mostly [dz] in today's standard, so that "z = ts, sometimes dz" runs backwards, and is `transport/tire` `il` or `lo pneumatico`?
+  uk: should the -ння/-тя neuters stand beside "-а/-я feminine" as the exception the cards lean on?
+  es: does ll/y = "y as in yes" want a Río de la Plata hedge, and is "plural only" right for vacaciones, deberes, auriculares?
+  fr: do "é = ay as in say, but short" and "les amis = lay-zah-mee" read right to an American ear?
+  de: are the sw and uk glosses (verb names, `kwa sababu`, `matamshi`, `тому що`, `вимова`, Hand = «гант») right, and does German prose with embedded sw/uk read for those learners?
 - 20 Ukrainian words stay unstressed on 25 cards, mostly standard doublets (за́вжди/завжди́, до́говір/догові́р) and unlisted loans (імейл, угалі), plus north and midnight both read пі́вніч: pick one stress each (`data/review/2026-10-09-uk-stress-open.tsv`, external workspace).
 - The es review queue — 20 lowest-confidence picks (`admin/office`, `work/leave`,
   `kitchen/reheat`, `bedroom/cuddle` lead it), ~24 medium flags, 49 per-area disputes, the
