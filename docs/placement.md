@@ -1,5 +1,5 @@
 # Placement — starting a box grown
-How a learner who already knows some of the target starts with those words in the orchard: the levels, what a placement seeds, how it is adjusted and how it travels between devices; the mechanics are the KDoc on `PlacementLadder` and `Placing`.
+How a learner who already knows some of the target starts with those words in the orchard: the levels, the check, what a placement seeds, how it is adjusted and how it travels between devices; the mechanics are the KDoc on `PlacementLadder`, `PlacementCheck` and `Placing`.
 Neighbors: the stability bars `../kern/README.md` §5, the box document `snapshots.md`, the screens that ask `design.md` § Profile & onboarding.
 
 ## The ask (owner, 2026-12)
@@ -19,6 +19,31 @@ with an assessment or just basic judgement and start with a grown orchard."
   and unlock from their seeded words through the usual gate;
   the first rounds after a high placement bring those phrases in before the next shelf's words.
 - The last shelf is never placed, so a placement always leaves something to learn.
+
+## The check
+
+An optional short check raises the floor where the learner's words reach further (`PlacementCheck`).
+
+- **The produce turn, with no self-grade.**
+  The meaning stands on screen and the learner types the target,
+  graded as a review grades it: typos, `accepts` and merged prompts alike.
+  "Don't know" is an honest miss, and a wrong word shows the answer and moves on.
+  Learners overrate what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
+  which is why a review has no self-grade either;
+  the floor is already the learner's own judgement, so the check is where an answer stands in for it.
+  Production is the harder test, and that suits a check that only raises:
+  a word that is recognized but not yet produced is met again as a new word, not lost.
+- **Two words a shelf, from the floor up.**
+  Two known pass a shelf, two missed stop the walk, one of each asks a third;
+  a shelf with fewer words is decided by the words it has.
+  Sampling a few words per band and stopping where knowledge falls off is how vocabulary size tests work
+  (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7));
+  here the bands are the shelves, since the catalog's order is the box's progression.
+- **Short.** Eight shelves at most, and never the last shelf, which a placement never seeds.
+- **Nothing is booked**: no schedule, no log, no day.
+  Leaving the check keeps the floor; finishing it sets the level it reached, which the learner can still change.
+- **A coarse sample is enough** because the seed corrects itself:
+  the frontier comes due first, and a miss there lapses the word onto the ordinary ladder.
 
 ## A seed, not a history
 

@@ -69,7 +69,7 @@ object BoxEngine {
 
     /**
      * Start the box grown: every single word through [throughArea] seeded as known — a level's
-     * [PlacementLadder.floor], or where a check stopped — and the placed words past it nobody answered taken back.
+     * [PlacementLadder.floor], or where a [PlacementCheck] stopped — and the placed words past it nobody answered taken back.
      * The same call places a new box and adjusts an existing one; see [Placing.place].
      */
     fun place(state: BoxState, throughArea: String?, nowEpochMillis: Long): BoxState =
