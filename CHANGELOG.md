@@ -13,6 +13,7 @@ Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren 
 - An at-a-glance page puts the rules every word of your language follows in one place, beside the alphabet.
 - A memory game lays your own words face down with their pictures, to play alone against the clock or pass one phone around with friends.
 - Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address.
+- The orchard is easier to find your way around: food splits into groceries and meals, and a new Free Time shelf gathers holidays, celebrations, music and practice.
 - Importing a backup now adds it to the progress already on your phone instead of replacing it.
 
 ## 10.0.1 — 2026-12-11

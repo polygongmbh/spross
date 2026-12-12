@@ -34,8 +34,7 @@
    { "area": "pronouns", "emoji": "🙋" },
    { "area": "connectors", "emoji": "🔗" },
    { "area": "verbs", "emoji": "🏃" },
-   { "area": "colors", "emoji": "🎨" },
-   { "area": "practice", "emoji": "🏅" }
+   { "area": "colors", "emoji": "🎨" }
   ]
  },
  {
@@ -52,10 +51,9 @@
   },
   "areas": [
    { "area": "place", "emoji": "📍" },
-   { "area": "qualities", "emoji": "📏" },
-   { "area": "sounds", "emoji": "🔊" },
-   { "area": "degree", "emoji": "📊" },
    { "area": "time", "emoji": "🕒" },
+   { "area": "qualities", "emoji": "📏" },
+   { "area": "degree", "emoji": "📊" },
    { "area": "comparison", "emoji": "⚖️" }
   ]
  },
@@ -74,7 +72,6 @@
   "areas": [
    { "area": "personal-details", "emoji": "🪪" },
    { "area": "people", "emoji": "👪" },
-   { "area": "celebrations", "emoji": "🎉" },
    { "area": "relatives", "emoji": "🌳" },
    { "area": "life-death", "emoji": "🕯️" }
   ]
@@ -101,24 +98,40 @@
   ]
  },
  {
-  "group": "errands",
+  "group": "food",
   "titles": {
-   "en": "Food & Shopping",
-   "de": "Essen & Einkaufen",
-   "eo": "Manĝaĵoj kaj aĉetado",
-   "es": "Comida y compras",
-   "fr": "Nourriture et courses",
-   "it": "Cibo e spesa",
-   "sw": "Chakula na ununuzi",
-   "uk": "Їжа та покупки"
+   "en": "Food & Drink",
+   "de": "Essen & Trinken",
+   "eo": "Manĝaĵoj kaj trinkaĵoj",
+   "es": "Comida y bebida",
+   "fr": "Manger et boire",
+   "it": "Cibo e bevande",
+   "sw": "Chakula na vinywaji",
+   "uk": "Їжа та напої"
   },
   "areas": [
-   { "area": "money", "emoji": "💶" },
-   { "area": "shopping", "emoji": "🛒" },
-   { "area": "market", "emoji": "🧺" },
-   { "area": "restaurant", "emoji": "🍽️" },
+   { "area": "eating", "emoji": "🍲" },
+   { "area": "food", "emoji": "🥖" },
    { "area": "kitchen", "emoji": "🍳" },
-   { "area": "food", "emoji": "🥖" }
+   { "area": "restaurant", "emoji": "🍽️" }
+  ]
+ },
+ {
+  "group": "errands",
+  "titles": {
+   "en": "Shopping & Money",
+   "de": "Einkaufen & Geld",
+   "eo": "Aĉetado kaj mono",
+   "es": "Compras y dinero",
+   "fr": "Courses et argent",
+   "it": "Acquisti e soldi",
+   "sw": "Ununuzi na pesa",
+   "uk": "Покупки та гроші"
+  },
+  "areas": [
+   { "area": "market", "emoji": "🧺" },
+   { "area": "shopping", "emoji": "🛒" },
+   { "area": "money", "emoji": "💶" }
   ]
  },
  {
@@ -136,8 +149,7 @@
   "areas": [
    { "area": "directions", "emoji": "↗️" },
    { "area": "transport", "emoji": "🚌" },
-   { "area": "city", "emoji": "🏙️" },
-   { "area": "holidays", "emoji": "🏖️" }
+   { "area": "city", "emoji": "🏙️" }
   ]
  },
  {
@@ -178,6 +190,25 @@
    { "area": "clothes", "emoji": "👕" },
    { "area": "desk", "emoji": "✏️" },
    { "area": "hall", "emoji": "🚪" }
+  ]
+ },
+ {
+  "group": "leisure",
+  "titles": {
+   "en": "Free Time",
+   "de": "Freizeit",
+   "eo": "Libera tempo",
+   "es": "Tiempo libre",
+   "fr": "Temps libre",
+   "it": "Tempo libero",
+   "sw": "Muda wa mapumziko",
+   "uk": "Дозвілля"
+  },
+  "areas": [
+   { "area": "holidays", "emoji": "🏖️" },
+   { "area": "celebrations", "emoji": "🎉" },
+   { "area": "sounds", "emoji": "🔊" },
+   { "area": "practice", "emoji": "🏅" }
   ]
  },
  {

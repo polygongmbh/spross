@@ -1,0 +1,24 @@
+{
+ "title": "Mezani",
+ "subtitle": "Tule pamoja!",
+ "words": {
+  "to-eat": { "text": "kula" },
+  "to-drink": { "text": "kunywa" },
+  "food": { "text": "chakula", "forms": { "pl": "vyakula" } },
+  "water": { "text": "maji", "grammar": { "plural": "only" } },
+  "hunger": { "text": "njaa" },
+  "thirst": { "text": "kiu" },
+  "breakfast": { "text": "kifungua kinywa", "teaches": ["kiamsha kinywa"] },
+  "dinner": { "text": "chakula cha jioni" },
+  "soup": { "text": "supu", "grammar": { "plural": "=" } },
+  "sauce": { "text": "mchuzi", "forms": { "pl": "michuzi" } },
+  "cooked-rice": { "text": "wali" },
+  "porridge": { "text": "uji", "grammar": { "plural": "=" } },
+  "ugali": { "text": "ugali" },
+  "im-hungry": { "text": "Nina njaa." },
+  "whats-for-dinner": { "text": "Chakula cha jioni ni nini?" },
+  "i-eat-rice-with-sauce": { "text": "Ninakula wali na mchuzi." },
+  "the-food-is-ready": { "text": "Chakula kiko tayari!" },
+  "enjoy-your-meal": { "text": "Karibu chakula!", "accepts": ["Karibuni chakula!"] }
+ }
+}

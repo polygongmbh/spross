@@ -1,0 +1,23 @@
+{
+ "title": "Ĉe la tablo",
+ "subtitle": "Ni manĝu kune!",
+ "words": {
+  "to-eat": { "text": "manĝi" },
+  "to-drink": { "text": "trinki" },
+  "food": { "text": "manĝaĵo", "accepts": ["nutraĵo"] },
+  "water": { "text": "akvo" },
+  "hunger": { "text": "malsato", "notes": { "eo": "Mi malsatas estas pli ofta ol Mi havas malsaton." } },
+  "thirst": { "text": "soifo" },
+  "breakfast": { "text": "matenmanĝo" },
+  "dinner": { "text": "vespermanĝo" },
+  "soup": { "text": "supo" },
+  "sauce": { "text": "saŭco" },
+  "cooked-rice": { "text": "kuirita rizo" },
+  "porridge": { "text": "kaĉo" },
+  "im-hungry": { "text": "Mi malsatas.", "accepts": ["Mi estas malsata."] },
+  "whats-for-dinner": { "text": "Kio estas por vespermanĝo?", "accepts": ["Kio estas por la vespermanĝo?"] },
+  "i-eat-rice-with-sauce": { "text": "Mi manĝas rizon kun saŭco.", "orders": ["Rizon kun saŭco mi manĝas."] },
+  "the-food-is-ready": { "text": "La manĝaĵo estas preta!", "accepts": ["La manĝo estas preta!"] },
+  "enjoy-your-meal": { "text": "Bonan apetiton!" }
+ }
+}

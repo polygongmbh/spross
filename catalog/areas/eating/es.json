@@ -1,0 +1,31 @@
+{
+ "title": "En la mesa",
+ "subtitle": "¡A comer!",
+ "words": {
+  "to-eat": { "text": "comer" },
+  "to-drink": { "text": "beber" },
+  "food": { "text": "comida", "grammar": { "article": "la" } },
+  "water": {
+   "text": "agua",
+   "grammar": { "article": "el", "gender": "f" },
+   "notes": { "es": "Femenino con el en singular: el agua fría · plural, las aguas." }
+  },
+  "hunger": {
+   "text": "hambre",
+   "grammar": { "article": "el", "gender": "f" },
+   "notes": { "es": "Femenino con el en singular: el hambre, pero mucha hambre · tener hambre." }
+  },
+  "thirst": { "text": "sed", "grammar": { "article": "la" } },
+  "breakfast": { "text": "desayuno", "grammar": { "article": "el" } },
+  "dinner": { "text": "cena", "grammar": { "article": "la" } },
+  "soup": { "text": "sopa", "grammar": { "article": "la" } },
+  "sauce": { "text": "salsa", "grammar": { "article": "la" } },
+  "cooked-rice": { "text": "arroz cocido" },
+  "porridge": { "text": "gachas", "grammar": { "article": "las" } },
+  "im-hungry": { "text": "Tengo hambre." },
+  "whats-for-dinner": { "text": "¿Qué hay para cenar?" },
+  "i-eat-rice-with-sauce": { "text": "Como arroz con salsa." },
+  "the-food-is-ready": { "text": "¡La comida está lista!", "orders": ["¡Está lista la comida!"] },
+  "enjoy-your-meal": { "text": "¡Buen provecho!", "accepts": ["¡Que aproveche!", "¡Provecho!"] }
+ }
+}

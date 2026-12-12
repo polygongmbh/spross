@@ -1,0 +1,42 @@
+{
+ "title": "À table",
+ "subtitle": "Ça sent bon !",
+ "words": {
+  "to-eat": { "text": "manger" },
+  "to-drink": { "text": "boire" },
+  "food": { "text": "nourriture", "grammar": { "article": "la" } },
+  "water": { "text": "eau", "accepts": ["l'eau"], "grammar": { "article": "l'", "gender": "f" } },
+  "hunger": {
+   "text": "faim",
+   "grammar": { "article": "la" },
+   "notes": { "fr": "avoir faim, sans article : j'ai faim, tu as faim." }
+  },
+  "thirst": { "text": "soif", "grammar": { "article": "la" } },
+  "breakfast": {
+   "text": "petit-déjeuner",
+   "accepts": ["petit déjeuner"],
+   "forms": { "pl": "les petits-déjeuners" },
+   "grammar": { "article": "le" }
+  },
+  "dinner": { "text": "dîner", "accepts": ["souper"], "grammar": { "article": "le" } },
+  "soup": { "text": "soupe", "grammar": { "article": "la" } },
+  "sauce": { "text": "sauce", "grammar": { "article": "la" } },
+  "cooked-rice": { "text": "riz cuit" },
+  "porridge": { "text": "bouillie", "grammar": { "article": "la" } },
+  "im-hungry": { "text": "J'ai faim." },
+  "whats-for-dinner": {
+   "text": "Qu'est-ce qu'il y a pour le dîner ?",
+   "accepts": ["Qu'y a-t-il pour le dîner ?", "Qu'est-ce qu'on mange ce soir ?"]
+  },
+  "i-eat-rice-with-sauce": { "text": "Je mange du riz avec de la sauce." },
+  "the-food-is-ready": {
+   "text": "Le repas est prêt !",
+   "accepts": ["C'est prêt !", "À table !"],
+   "notes": {
+    "fr": "c'est le repas qui est prêt · pour appeler : À table !",
+    "de": "Fertig ist le repas (die Mahlzeit), nicht la nourriture; am Tisch ruft man À table !"
+   }
+  },
+  "enjoy-your-meal": { "text": "Bon appétit !" }
+ }
+}

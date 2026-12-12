@@ -1,0 +1,34 @@
+{
+ "title": "Am Tisch",
+ "subtitle": "Lasst es euch schmecken!",
+ "words": {
+  "to-eat": { "text": "essen" },
+  "to-drink": { "text": "trinken" },
+  "food": { "text": "Essen", "grammar": { "article": "das" } },
+  "water": { "text": "Wasser", "grammar": { "article": "das" } },
+  "hunger": { "text": "Hunger", "grammar": { "article": "der" } },
+  "thirst": { "text": "Durst", "grammar": { "article": "der" } },
+  "breakfast": { "text": "Frühstück", "forms": { "pl": "die Frühstücke" }, "grammar": { "article": "das" } },
+  "dinner": { "text": "Abendessen", "grammar": { "article": "das", "plural": "=" } },
+  "soup": { "text": "Suppe", "forms": { "pl": "die Suppen" }, "grammar": { "article": "die" } },
+  "sauce": {
+   "text": "Soße",
+   "accepts": ["Sauce"],
+   "forms": { "pl": "die Soßen" },
+   "grammar": { "article": "die" }
+  },
+  "cooked-rice": { "text": "gekochter Reis" },
+  "porridge": {
+   "text": "Haferbrei",
+   "accepts": ["Porridge"],
+   "forms": { "pl": "die Haferbreie" },
+   "grammar": { "article": "der" }
+  },
+  "ugali": { "text": "Maisbrei", "grammar": { "article": "der" } },
+  "im-hungry": { "text": "Ich habe Hunger." },
+  "whats-for-dinner": { "text": "Was gibt es zum Abendessen?", "accepts": ["Was gibt's zum Abendessen?"] },
+  "i-eat-rice-with-sauce": { "text": "Ich esse Reis mit Soße." },
+  "the-food-is-ready": { "text": "Das Essen ist fertig!" },
+  "enjoy-your-meal": { "text": "Guten Appetit!" }
+ }
+}

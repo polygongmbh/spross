@@ -1,6 +1,6 @@
 {
- "title": "La comida",
- "subtitle": "Lo que llega a la mesa.",
+ "title": "Los alimentos",
+ "subtitle": "Lo que llena la despensa.",
  "words": {
   "bread": { "text": "pan", "grammar": { "article": "el" } },
   "milk": { "text": "leche", "grammar": { "article": "la" } },
@@ -11,13 +11,6 @@
   "salt": { "text": "sal", "grammar": { "article": "la" } },
   "sugar": { "text": "azúcar", "grammar": { "article": "el" } },
   "rice": { "text": "arroz", "grammar": { "article": "el" } },
-  "hunger": {
-   "text": "hambre",
-   "grammar": { "article": "el", "gender": "f" },
-   "notes": { "es": "Femenino con el en singular: el hambre, pero mucha hambre · tener hambre." }
-  },
-  "thirst": { "text": "sed", "grammar": { "article": "la" } },
-  "food": { "text": "comida", "grammar": { "article": "la" } },
   "meat": { "text": "carne", "grammar": { "article": "la" } },
   "fish": { "text": "pescado", "grammar": { "article": "el" } },
   "chicken": { "text": "pollo", "grammar": { "article": "el" } },
@@ -31,10 +24,7 @@
   "oil": { "text": "aceite", "grammar": { "article": "el" } },
   "flour": { "text": "harina", "grammar": { "article": "la" } },
   "butter": { "text": "mantequilla", "grammar": { "article": "la" } },
-  "soup": { "text": "sopa", "grammar": { "article": "la" } },
-  "sauce": { "text": "salsa", "grammar": { "article": "la" } },
   "juice": { "text": "zumo", "teaches": ["jugo"], "grammar": { "article": "el" } },
-  "cooked-rice": { "text": "arroz cocido" },
   "cassava": { "text": "yuca", "teaches": ["mandioca"], "grammar": { "article": "la" } },
   "bean": {
    "text": "frijol",
@@ -45,22 +35,7 @@
   "garlic": { "text": "ajo", "grammar": { "article": "el" } },
   "carrot": { "text": "zanahoria", "grammar": { "article": "la" } },
   "cabbage": { "text": "col", "teaches": ["repollo"], "grammar": { "article": "la" } },
-  "porridge": { "text": "gachas", "grammar": { "article": "las" } },
-  "breakfast": { "text": "desayuno", "grammar": { "article": "el" } },
-  "dinner": { "text": "cena", "grammar": { "article": "la" } },
-  "water": {
-   "text": "agua",
-   "grammar": { "article": "el", "gender": "f" },
-   "notes": { "es": "Femenino con el en singular: el agua fría · plural, las aguas." }
-  },
-  "to-eat": { "text": "comer" },
-  "to-drink": { "text": "beber" },
-  "im-hungry": { "text": "Tengo hambre." },
-  "whats-for-dinner": { "text": "¿Qué hay para cenar?" },
   "i-dont-eat-meat": { "text": "No como carne." },
-  "i-eat-rice-with-sauce": { "text": "Como arroz con salsa." },
-  "the-food-is-ready": { "text": "¡La comida está lista!", "orders": ["¡Está lista la comida!"] },
-  "enjoy-your-meal": { "text": "¡Buen provecho!", "accepts": ["¡Que aproveche!", "¡Provecho!"] },
   "fruit-such-as-mangoes": { "text": "fruta, como por ejemplo mangos" }
  }
 }

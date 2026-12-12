@@ -1,6 +1,6 @@
 {
- "title": "La manĝaĵo",
- "subtitle": "Kio venas sur la tablon.",
+ "title": "Nutraĵoj",
+ "subtitle": "Kio plenigas la provizejon.",
  "words": {
   "bread": { "text": "pano" },
   "milk": { "text": "lakto" },
@@ -11,9 +11,6 @@
   "salt": { "text": "salo" },
   "sugar": { "text": "sukero" },
   "rice": { "text": "rizo" },
-  "hunger": { "text": "malsato", "notes": { "eo": "Mi malsatas estas pli ofta ol Mi havas malsaton." } },
-  "thirst": { "text": "soifo" },
-  "food": { "text": "manĝaĵo", "accepts": ["nutraĵo"] },
   "meat": { "text": "viando" },
   "fish": { "text": "fiŝo" },
   "chicken": {
@@ -31,26 +28,12 @@
   "oil": { "text": "oleo" },
   "flour": { "text": "faruno" },
   "butter": { "text": "butero" },
-  "soup": { "text": "supo" },
-  "sauce": { "text": "saŭco" },
   "juice": { "text": "suko" },
-  "cooked-rice": { "text": "kuirita rizo" },
   "bean": { "text": "fabo" },
   "garlic": { "text": "ajlo" },
   "carrot": { "text": "karoto" },
   "cabbage": { "text": "brasiko" },
-  "porridge": { "text": "kaĉo" },
-  "breakfast": { "text": "matenmanĝo" },
-  "dinner": { "text": "vespermanĝo" },
-  "water": { "text": "akvo" },
-  "to-eat": { "text": "manĝi" },
-  "to-drink": { "text": "trinki" },
-  "im-hungry": { "text": "Mi malsatas.", "accepts": ["Mi estas malsata."] },
-  "whats-for-dinner": { "text": "Kio estas por vespermanĝo?", "accepts": ["Kio estas por la vespermanĝo?"] },
   "i-dont-eat-meat": { "text": "Mi ne manĝas viandon.", "orders": ["Viandon mi ne manĝas."] },
-  "i-eat-rice-with-sauce": { "text": "Mi manĝas rizon kun saŭco.", "orders": ["Rizon kun saŭco mi manĝas."] },
-  "the-food-is-ready": { "text": "La manĝaĵo estas preta!", "accepts": ["La manĝo estas preta!"] },
-  "enjoy-your-meal": { "text": "Bonan apetiton!" },
   "fruit-such-as-mangoes": { "text": "fruktoj, kiel ekzemple mangoj" }
  }
 }

@@ -1,6 +1,6 @@
 {
- "title": "La nourriture",
- "subtitle": "Ce qui arrive sur la table.",
+ "title": "Les aliments",
+ "subtitle": "Ce qui remplit le panier.",
  "words": {
   "bread": { "text": "pain", "grammar": { "article": "le" } },
   "milk": { "text": "lait", "grammar": { "article": "le" } },
@@ -16,13 +16,6 @@
   "salt": { "text": "sel", "grammar": { "article": "le" } },
   "sugar": { "text": "sucre", "grammar": { "article": "le" } },
   "rice": { "text": "riz", "grammar": { "article": "le" } },
-  "hunger": {
-   "text": "faim",
-   "grammar": { "article": "la" },
-   "notes": { "fr": "avoir faim, sans article : j'ai faim, tu as faim." }
-  },
-  "thirst": { "text": "soif", "grammar": { "article": "la" } },
-  "food": { "text": "nourriture", "grammar": { "article": "la" } },
   "meat": { "text": "viande", "grammar": { "article": "la" } },
   "fish": {
    "text": "poisson",
@@ -45,45 +38,16 @@
   "oil": { "text": "huile", "accepts": ["l'huile"], "grammar": { "article": "l'", "gender": "f" } },
   "flour": { "text": "farine", "grammar": { "article": "la" } },
   "butter": { "text": "beurre", "grammar": { "article": "le" } },
-  "soup": { "text": "soupe", "grammar": { "article": "la" } },
-  "sauce": { "text": "sauce", "grammar": { "article": "la" } },
   "juice": { "text": "jus", "grammar": { "article": "le", "plural": "=" } },
-  "cooked-rice": { "text": "riz cuit" },
   "cassava": { "text": "manioc", "grammar": { "article": "le" } },
   "bean": { "text": "haricot", "grammar": { "article": "le" } },
   "garlic": { "text": "ail", "accepts": ["l'ail"], "grammar": { "article": "l'", "gender": "m" } },
   "carrot": { "text": "carotte", "grammar": { "article": "la" } },
   "cabbage": { "text": "chou", "forms": { "pl": "les choux" }, "grammar": { "article": "le" } },
-  "porridge": { "text": "bouillie", "grammar": { "article": "la" } },
-  "breakfast": {
-   "text": "petit-déjeuner",
-   "accepts": ["petit déjeuner"],
-   "forms": { "pl": "les petits-déjeuners" },
-   "grammar": { "article": "le" }
-  },
-  "dinner": { "text": "dîner", "accepts": ["souper"], "grammar": { "article": "le" } },
-  "water": { "text": "eau", "accepts": ["l'eau"], "grammar": { "article": "l'", "gender": "f" } },
-  "to-eat": { "text": "manger" },
-  "to-drink": { "text": "boire" },
-  "im-hungry": { "text": "J'ai faim." },
-  "whats-for-dinner": {
-   "text": "Qu'est-ce qu'il y a pour le dîner ?",
-   "accepts": ["Qu'y a-t-il pour le dîner ?", "Qu'est-ce qu'on mange ce soir ?"]
-  },
   "i-dont-eat-meat": {
    "text": "Je ne mange pas de viande.",
    "notes": { "fr": "après la négation, du et de la deviennent de : je ne bois pas de lait." }
   },
-  "i-eat-rice-with-sauce": { "text": "Je mange du riz avec de la sauce." },
-  "the-food-is-ready": {
-   "text": "Le repas est prêt !",
-   "accepts": ["C'est prêt !", "À table !"],
-   "notes": {
-    "fr": "c'est le repas qui est prêt · pour appeler : À table !",
-    "de": "Fertig ist le repas (die Mahlzeit), nicht la nourriture; am Tisch ruft man À table !"
-   }
-  },
-  "enjoy-your-meal": { "text": "Bon appétit !" },
   "fruit-such-as-mangoes": { "text": "des fruits, comme par exemple des mangues" }
  }
 }

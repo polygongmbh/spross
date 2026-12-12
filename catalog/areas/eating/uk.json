@@ -1,0 +1,23 @@
+{
+ "title": "За столом",
+ "subtitle": "Сідаймо їсти!",
+ "words": {
+  "to-eat": { "text": "ї́сти" },
+  "to-drink": { "text": "пи́ти" },
+  "food": { "text": "ї́жа" },
+  "water": { "text": "вода́" },
+  "hunger": { "text": "го́лод" },
+  "thirst": { "text": "спра́га" },
+  "breakfast": { "text": "сніда́нок", "forms": { "pl": "сніда́нки" } },
+  "dinner": { "text": "вече́ря" },
+  "soup": { "text": "суп" },
+  "sauce": { "text": "со́ус" },
+  "cooked-rice": { "text": "варе́ний рис" },
+  "porridge": { "text": "ка́ша" },
+  "im-hungry": { "text": "Я голо́дний.", "forms": { "f": "Я голо́дна." } },
+  "whats-for-dinner": { "text": "Що на вече́рю?" },
+  "i-eat-rice-with-sauce": { "text": "Я їм рис із со́усом." },
+  "the-food-is-ready": { "text": "Ї́жа гото́ва!" },
+  "enjoy-your-meal": { "text": "Смачно́го!" }
+ }
+}

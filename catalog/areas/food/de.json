@@ -1,6 +1,6 @@
 {
- "title": "Das Essen",
- "subtitle": "Was auf den Tisch kommt.",
+ "title": "Lebensmittel",
+ "subtitle": "Was in den Einkaufskorb kommt.",
  "words": {
   "bread": { "text": "Brot", "forms": { "pl": "die Brote" }, "grammar": { "article": "das" } },
   "milk": { "text": "Milch", "grammar": { "article": "die" } },
@@ -11,9 +11,6 @@
   "salt": { "text": "Salz", "grammar": { "article": "das" } },
   "sugar": { "text": "Zucker", "grammar": { "article": "der" } },
   "rice": { "text": "Reis", "grammar": { "article": "der" } },
-  "hunger": { "text": "Hunger", "grammar": { "article": "der" } },
-  "thirst": { "text": "Durst", "grammar": { "article": "der" } },
-  "food": { "text": "Essen", "grammar": { "article": "das" } },
   "meat": { "text": "Fleisch", "grammar": { "article": "das" } },
   "fish": { "text": "Fisch", "forms": { "pl": "die Fische" }, "grammar": { "article": "der" } },
   "chicken": { "text": "Hähnchen", "grammar": { "article": "das", "plural": "=" } },
@@ -27,16 +24,7 @@
   "oil": { "text": "Öl", "forms": { "pl": "die Öle" }, "grammar": { "article": "das" } },
   "flour": { "text": "Mehl", "grammar": { "article": "das" } },
   "butter": { "text": "Butter", "grammar": { "article": "die" } },
-  "soup": { "text": "Suppe", "forms": { "pl": "die Suppen" }, "grammar": { "article": "die" } },
-  "sauce": {
-   "text": "Soße",
-   "accepts": ["Sauce"],
-   "forms": { "pl": "die Soßen" },
-   "grammar": { "article": "die" }
-  },
   "juice": { "text": "Saft", "forms": { "pl": "die Säfte" }, "grammar": { "article": "der" } },
-  "cooked-rice": { "text": "gekochter Reis" },
-  "ugali": { "text": "Maisbrei", "grammar": { "article": "der" } },
   "bean": { "text": "Bohne", "forms": { "pl": "die Bohnen" }, "grammar": { "article": "die" } },
   "garlic": { "text": "Knoblauch", "grammar": { "article": "der" } },
   "carrot": {
@@ -46,23 +34,7 @@
    "grammar": { "article": "die" }
   },
   "cabbage": { "text": "Kohl", "accepts": ["Weißkohl"], "grammar": { "article": "der" } },
-  "porridge": {
-   "text": "Haferbrei",
-   "accepts": ["Porridge"],
-   "forms": { "pl": "die Haferbreie" },
-   "grammar": { "article": "der" }
-  },
-  "breakfast": { "text": "Frühstück", "forms": { "pl": "die Frühstücke" }, "grammar": { "article": "das" } },
-  "dinner": { "text": "Abendessen", "grammar": { "article": "das", "plural": "=" } },
-  "water": { "text": "Wasser", "grammar": { "article": "das" } },
-  "to-eat": { "text": "essen" },
-  "to-drink": { "text": "trinken" },
-  "im-hungry": { "text": "Ich habe Hunger." },
-  "whats-for-dinner": { "text": "Was gibt es zum Abendessen?", "accepts": ["Was gibt's zum Abendessen?"] },
   "i-dont-eat-meat": { "text": "Ich esse kein Fleisch." },
-  "i-eat-rice-with-sauce": { "text": "Ich esse Reis mit Soße." },
-  "the-food-is-ready": { "text": "Das Essen ist fertig!" },
-  "enjoy-your-meal": { "text": "Guten Appetit!" },
   "fruit-such-as-mangoes": { "text": "Obst, wie etwa Mangos" }
  }
 }

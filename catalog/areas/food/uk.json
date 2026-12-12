@@ -1,6 +1,6 @@
 {
- "title": "Їжа",
- "subtitle": "Те, що подають на стіл.",
+ "title": "Продукти",
+ "subtitle": "Те, що кладуть у кошик.",
  "words": {
   "bread": { "text": "хліб" },
   "milk": { "text": "молоко́" },
@@ -11,9 +11,6 @@
   "salt": { "text": "сіль" },
   "sugar": { "text": "цу́кор" },
   "rice": { "text": "рис" },
-  "hunger": { "text": "го́лод" },
-  "thirst": { "text": "спра́га" },
-  "food": { "text": "ї́жа" },
   "meat": { "text": "м'я́со" },
   "fish": { "text": "ри́ба" },
   "chicken": { "text": "ку́рка" },
@@ -27,30 +24,16 @@
   "oil": { "text": "олі́я" },
   "flour": { "text": "бо́рошно" },
   "butter": { "text": "ма́сло" },
-  "soup": { "text": "суп" },
-  "sauce": { "text": "со́ус" },
   "juice": { "text": "сік", "forms": { "pl": "соки́" } },
-  "cooked-rice": { "text": "варе́ний рис" },
   "bean": { "text": "квасо́ля" },
   "garlic": { "text": "часни́к" },
   "carrot": { "text": "мо́рква" },
   "cabbage": { "text": "капу́ста" },
-  "porridge": { "text": "ка́ша" },
-  "breakfast": { "text": "сніда́нок", "forms": { "pl": "сніда́нки" } },
-  "dinner": { "text": "вече́ря" },
-  "water": { "text": "вода́" },
-  "to-eat": { "text": "ї́сти" },
-  "to-drink": { "text": "пи́ти" },
-  "im-hungry": { "text": "Я голо́дний.", "forms": { "f": "Я голо́дна." } },
-  "whats-for-dinner": { "text": "Що на вече́рю?" },
   "i-dont-eat-meat": {
    "text": "Я не їм м'я́са.",
    "notes": { "uk": "Після «не» слово міняється: п'ю воду, але не п'ю води." },
    "orders": ["М'яса я не їм."]
   },
-  "i-eat-rice-with-sauce": { "text": "Я їм рис із со́усом." },
-  "the-food-is-ready": { "text": "Ї́жа гото́ва!" },
-  "enjoy-your-meal": { "text": "Смачно́го!" },
   "fruit-such-as-mangoes": { "text": "фру́кти, як-от ма́нго" }
  }
 }

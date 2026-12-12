@@ -1,6 +1,6 @@
 {
- "title": "Il cibo",
- "subtitle": "Quello che arriva in tavola.",
+ "title": "Gli alimenti",
+ "subtitle": "Quello che riempie la dispensa.",
  "words": {
   "bread": { "text": "pane", "grammar": { "article": "il" } },
   "milk": { "text": "latte", "grammar": { "article": "il" } },
@@ -17,13 +17,6 @@
   "salt": { "text": "sale", "grammar": { "article": "il" } },
   "sugar": { "text": "zucchero", "grammar": { "article": "lo" } },
   "rice": { "text": "riso", "grammar": { "article": "il" } },
-  "hunger": {
-   "text": "fame",
-   "grammar": { "article": "la" },
-   "notes": { "it": "la fame va con avere: ho fame." }
-  },
-  "thirst": { "text": "sete", "grammar": { "article": "la" } },
-  "food": { "text": "cibo", "grammar": { "article": "il" } },
   "meat": { "text": "carne", "grammar": { "article": "la" } },
   "fish": { "text": "pesce", "grammar": { "article": "il" } },
   "chicken": { "text": "pollo", "grammar": { "article": "il" } },
@@ -46,42 +39,12 @@
   },
   "flour": { "text": "farina", "grammar": { "article": "la" } },
   "butter": { "text": "burro", "grammar": { "article": "il" } },
-  "soup": { "text": "zuppa", "accepts": ["minestra"], "grammar": { "article": "la" } },
-  "sauce": {
-   "text": "salsa",
-   "teaches": ["sugo"],
-   "grammar": { "article": "la" },
-   "notes": { "it": "il sugo è quello della pasta · la salsa è tutto il resto." }
-  },
   "juice": { "text": "succo", "forms": { "pl": "i succhi" }, "grammar": { "article": "il" } },
-  "cooked-rice": { "text": "riso cotto", "accepts": ["riso bollito"] },
   "bean": { "text": "fagiolo", "grammar": { "article": "il" } },
   "garlic": { "text": "aglio", "accepts": ["l'aglio"], "grammar": { "article": "l'", "gender": "m" } },
   "carrot": { "text": "carota", "grammar": { "article": "la" } },
   "cabbage": { "text": "cavolo", "grammar": { "article": "il" } },
-  "porridge": { "text": "pappa", "grammar": { "article": "la" } },
-  "breakfast": { "text": "colazione", "accepts": ["prima colazione"], "grammar": { "article": "la" } },
-  "dinner": { "text": "cena", "grammar": { "article": "la" } },
-  "water": {
-   "text": "acqua",
-   "accepts": ["l'acqua", "un'acqua"],
-   "grammar": { "article": "l'", "gender": "f" }
-  },
-  "to-eat": { "text": "mangiare" },
-  "to-drink": { "text": "bere" },
-  "im-hungry": { "text": "Ho fame." },
-  "whats-for-dinner": { "text": "Cosa c'è per cena?", "accepts": ["Che cosa c'è per cena?", "Cosa si mangia stasera?"] },
   "i-dont-eat-meat": { "text": "Non mangio carne.", "accepts": ["Non mangio la carne."] },
-  "i-eat-rice-with-sauce": {
-   "text": "Mangio il riso con la salsa.",
-   "accepts": ["Mangio riso con la salsa.", "Mangio il riso con il sugo."]
-  },
-  "the-food-is-ready": {
-   "text": "È pronto!",
-   "accepts": ["Il cibo è pronto!", "È pronto in tavola!", "A tavola!"],
-   "notes": { "it": "a tavola si dice È pronto! oppure A tavola!" }
-  },
-  "enjoy-your-meal": { "text": "Buon appetito!" },
   "fruit-such-as-mangoes": { "text": "frutta, come ad esempio i manghi" }
  }
 }

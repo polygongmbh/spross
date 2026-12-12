@@ -1,0 +1,25 @@
+[
+ { "slug": "to-eat", "kind": "verb", "emoji": "🍽️" },
+ { "slug": "to-drink", "kind": "verb", "emoji": "🥤" },
+ { "slug": "food", "kind": "noun", "emoji": "🍴" },
+ { "slug": "water", "kind": "noun", "emoji": "💧" },
+ { "slug": "hunger", "kind": "noun", "emoji": "🤤" },
+ { "slug": "thirst", "kind": "noun" },
+ { "slug": "breakfast", "kind": "noun", "emoji": "🍳" },
+ { "slug": "dinner", "kind": "noun", "emoji": "🌆" },
+ { "slug": "soup", "kind": "noun", "emoji": "🍲" },
+ { "slug": "sauce", "kind": "noun" },
+ { "slug": "cooked-rice", "kind": "noun", "emoji": "🍚", "depicts": true },
+ { "slug": "porridge", "kind": "noun", "emoji": "🥣" },
+ { "slug": "ugali", "kind": "noun" },
+ { "slug": "im-hungry", "kind": "phrase", "emoji": "🤤", "components": ["hunger"] },
+ { "slug": "whats-for-dinner", "kind": "phrase", "components": ["dinner"], "emoji": "🌆" },
+ {
+  "slug": "i-eat-rice-with-sauce",
+  "kind": "phrase",
+  "emoji": "🍚",
+  "components": ["cooked-rice", "sauce"]
+ },
+ { "slug": "the-food-is-ready", "kind": "phrase", "emoji": "🍲", "components": ["to-eat"] },
+ { "slug": "enjoy-your-meal", "kind": "phrase", "emoji": "🍽️" }
+]
