@@ -1,6 +1,6 @@
 {
  "title": "Il luogo",
- "subtitle": "La risposta alla domanda «dove?».",
+ "subtitle": "Di qua, di là e dappertutto.",
  "words": {
   "here": { "text": "qui", "accepts": ["qua"] },
   "there": { "text": "lì", "accepts": ["là"] },

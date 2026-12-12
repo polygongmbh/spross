@@ -1,5 +1,6 @@
 {
  "title": "Práctica y metas",
+ "subtitle": "Poco a poco se va lejos.",
  "words": {
   "to-practice": { "text": "practicar", "accepts": ["hacer ejercicios"] },
   "to-try": { "text": "intentar", "accepts": ["probar"] },

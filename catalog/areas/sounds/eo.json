@@ -1,5 +1,6 @@
 {
- "title": "Sonoj kaj aŭdo",
+ "title": "Muziko kaj sono",
+ "subtitle": "Malfermu la orelojn!",
  "words": {
   "loud": { "text": "laŭta", "accepts": ["laŭte"] },
   "quiet": {

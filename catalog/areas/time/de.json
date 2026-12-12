@@ -1,6 +1,6 @@
 {
  "title": "Zeit und Datum",
- "subtitle": "Wann etwas passiert und wie lange es dauert.",
+ "subtitle": "Jeder Augenblick zählt.",
  "words": {
   "time": { "text": "Zeit", "forms": { "pl": "die Zeiten" }, "grammar": { "article": "die" } },
   "day": { "text": "Tag", "forms": { "pl": "die Tage" }, "grammar": { "article": "der" } },

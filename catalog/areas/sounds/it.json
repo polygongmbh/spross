@@ -1,5 +1,6 @@
 {
- "title": "Suoni e udito",
+ "title": "Musica e suoni",
+ "subtitle": "Apri bene le orecchie!",
  "words": {
   "loud": { "text": "forte", "accepts": ["alto"], "notes": { "it": "parla più forte! · forte = robusto." } },
   "quiet": {

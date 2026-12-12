@@ -1,5 +1,6 @@
 {
  "title": "Esercizio e obiettivi",
+ "subtitle": "Chi la dura la vince.",
  "words": {
   "to-practice": { "text": "esercitarsi", "accepts": ["fare esercizi", "fare pratica"] },
   "to-try": { "text": "provare", "accepts": ["tentare"] },

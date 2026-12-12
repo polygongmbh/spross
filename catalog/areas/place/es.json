@@ -1,6 +1,6 @@
 {
  "title": "El lugar",
- "subtitle": "La respuesta a la pregunta «¿dónde?».",
+ "subtitle": "Aquí, allá y en todas partes.",
  "words": {
   "here": { "text": "aquí", "accepts": ["acá"] },
   "there": { "text": "ahí" },
