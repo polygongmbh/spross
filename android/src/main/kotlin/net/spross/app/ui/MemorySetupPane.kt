@@ -33,15 +33,15 @@ import net.spross.kern.memory.MemorySetup
 import net.spross.kern.memory.MemorySize
 
 /**
- * What a memory game is played with: how many players, each one's name and languages, the faces and the board size.
- * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as is a new player's default pair ([MemorySetup.seating]).
+ * What a memory game is played with: how many players and their names, the faces,
+ * the one language the board's translations are in, and the board size.
+ * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as are the translation languages ([MemoryPool.languages]).
  */
 @Composable
 internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySetup, onChange: (MemorySetup) -> Unit, play: () -> Unit) {
     val chrome = model.chrome
     val catalog = model.catalog ?: return
-    val playable = setup.size in pool.sizes(setup.players, setup.faces)
-    val languages = catalog.languages.keys.sorted()
+    val playable = setup.size in pool.sizes(setup.translation, setup.faces)
 
     fun update(index: Int, player: MemoryPlayer) =
         onChange(setup.copy(players = setup.players.toMutableList().also { it[index] = player }))
@@ -51,20 +51,14 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         Segments((1..MemorySetup.MAX_PLAYERS).toList(), setup.players.size, { "$it" }) { onChange(setup.seating(it)) }
         if (setup.players.size > 1) {
             setup.players.forEachIndexed { index, player ->
-                Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-                    OutlinedTextField(
-                        value = player.name.orEmpty(),
-                        onValueChange = { update(index, player.copy(name = it)) },
-                        label = { Text(chrome.memoryPlayerDefault.format(index + 1)) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-                        LanguageMenu(chrome.memoryPlayerKnown, player.source, languages, catalog, { update(index, player.copy(source = it)) }, Modifier.weight(1f))
-                        LanguageMenu(chrome.memoryPlayerLearning, player.target, languages, catalog, { update(index, player.copy(target = it)) }, Modifier.weight(1f))
-                    }
-                }
+                OutlinedTextField(
+                    value = player.name.orEmpty(),
+                    onValueChange = { update(index, player.copy(name = it)) },
+                    label = { Text(chrome.memoryPlayerDefault.format(index + 1)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
 
@@ -81,6 +75,9 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
                     Text(chrome.facesLabel(faces), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = Theme.spacing.sm))
                 }
             }
+        }
+        if (setup.faces != MemoryFaces.Pictures) {
+            LanguageMenu(chrome.memorySetupTranslation, setup.translation, pool.languages, catalog, { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth())
         }
 
         SetupTitle(chrome.memorySetupSize)

@@ -1,9 +1,9 @@
 import SwiftUI
 import SprossKern
 
-/// What a memory game is played with: how many players, each one's name and languages,
-/// the faces and the board size. Which sizes the words can fill is kern's (`MemoryPool.sizes`),
-/// as is a new player's default pair (`MemorySetup.seating`).
+/// What a memory game is played with: how many players and their names, the faces,
+/// the one language the board's translations are in, and the board size.
+/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the translation languages (`MemoryPool.languages`).
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
@@ -13,7 +13,7 @@ struct MemorySetupView: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let sizes = pool.sizes(players: setup.players, faces: setup.faces)
+        let sizes = pool.sizes(translation: setup.translation, faces: setup.faces)
         let playable = sizes.contains(setup.size)
         Form {
             Section("memory.setup.players") {
@@ -22,7 +22,7 @@ struct MemorySetupView: View {
                 }
                 .pickerStyle(.segmented)
                 if setup.players.count > 1 {
-                    ForEach(setup.players.indices, id: \.self) { playerRows($0) }
+                    ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
             }
             Section("memory.setup.faces") {
@@ -31,6 +31,14 @@ struct MemorySetupView: View {
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
+                if setup.faces != .pictures {
+                    Picker("memory.setup.translation", selection: translation) {
+                        ForEach(pool.languages, id: \.self) { code in
+                            Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                }
             }
             Section {
                 Picker("memory.setup.size", selection: size) {
@@ -68,42 +76,17 @@ struct MemorySetupView: View {
 
     // MARK: - Players
 
-    @ViewBuilder
-    private func playerRows(_ index: Int) -> some View {
-        let player = setup.players[index]
+    private func playerRow(_ index: Int) -> some View {
         let placeholder = String(format: ChromeStrings.string("memory.player.default %lld", locale: locale), index + 1)
-        TextField(placeholder, text: Binding(
-            get: { player.name ?? "" },
-            set: { update(index, name: $0, source: player.source, target: player.target) }
+        return TextField(placeholder, text: Binding(
+            get: { setup.players[index].name ?? "" },
+            set: { name in
+                var players = setup.players
+                players[index] = MemoryPlayer(name: name)
+                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size)
+            }
         ))
         .textInputAutocapitalization(.words)
-        languagePicker("memory.player.known", selection: Binding(
-            get: { player.source },
-            set: { update(index, name: player.name, source: $0, target: player.target) }
-        ))
-        languagePicker("memory.player.learning", selection: Binding(
-            get: { player.target },
-            set: { update(index, name: player.name, source: player.source, target: $0) }
-        ))
-    }
-
-    private func languagePicker(_ title: LocalizedStringKey, selection: Binding<String>) -> some View {
-        Picker(title, selection: selection) {
-            ForEach(languages, id: \.self) { code in
-                Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
-            }
-        }
-        .pickerStyle(.menu)
-    }
-
-    private var languages: [String] {
-        (model.catalog?.languages.keys).map { Array($0).sorted() } ?? []
-    }
-
-    private func update(_ index: Int, name: String?, source: String, target: String) {
-        var players = setup.players
-        players[index] = MemoryPlayer(name: name, source: source, target: target)
-        setup = setup.doCopy(players: players, faces: setup.faces, size: setup.size)
     }
 
     // MARK: - Bindings
@@ -113,10 +96,15 @@ struct MemorySetupView: View {
     }
 
     private var faces: Binding<MemoryFaces> {
-        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, faces: $0, size: setup.size) })
+        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size) })
+    }
+
+    private var translation: Binding<String> {
+        Binding(get: { setup.translation },
+                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size) })
     }
 
     private var size: Binding<MemorySize> {
-        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, faces: setup.faces, size: $0) })
+        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0) })
     }
 }
