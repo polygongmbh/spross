@@ -6403,18 +6403,6 @@
       "sha256": "1bfb47f3d0c3ce725a79df6aed246a3f98b55201d3c68e5ab208730129bd695e",
       "source": "Uk-малий.ogg"
     },
-    "маніо́к": {
-      "author": "Po ukraińsku (Andriana)",
-      "file": "words/u043cu0430u043du0456u043eu0301u043a.mp3",
-      "gain": 8.6,
-      "gate": -75.3,
-      "lead": 200,
-      "matches": "маніо́к",
-      "mos": 2.69,
-      "pesq": 1.72,
-      "sha256": "4785eb092c00863fd38ec902d9239ee19384946e361d3637c8eba337bc7d1f84",
-      "source": "LL-Q8798 (ukr)-Po ukraińsku (Andriana)-маніок.wav"
-    },
     "матра́ц": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043cu0430u0442u0440u0430u0301u0446.mp3",

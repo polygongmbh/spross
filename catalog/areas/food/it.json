@@ -55,13 +55,11 @@
   },
   "juice": { "text": "succo", "forms": { "pl": "i succhi" }, "grammar": { "article": "il" } },
   "cooked-rice": { "text": "riso cotto", "accepts": ["riso bollito"] },
-  "cassava": { "text": "manioca", "grammar": { "article": "la" } },
   "bean": { "text": "fagiolo", "grammar": { "article": "il" } },
   "garlic": { "text": "aglio", "accepts": ["l'aglio"], "grammar": { "article": "l'", "gender": "m" } },
   "carrot": { "text": "carota", "grammar": { "article": "la" } },
   "cabbage": { "text": "cavolo", "grammar": { "article": "il" } },
   "porridge": { "text": "pappa", "grammar": { "article": "la" } },
-  "samosa": { "text": "samosa", "grammar": { "article": "la" } },
   "breakfast": { "text": "colazione", "accepts": ["prima colazione"], "grammar": { "article": "la" } },
   "dinner": { "text": "cena", "grammar": { "article": "la" } },
   "water": {

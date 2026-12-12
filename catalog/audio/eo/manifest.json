@@ -7535,18 +7535,6 @@
       "sha256": "642c5e159365319ca4988331d1c2d24360063a76bbcb41950e859fe505a251f9",
       "source": "LL-Q143 (epo)-Lepticed7-mamzono.wav"
     },
-    "manioko": {
-      "author": "Lepticed7",
-      "file": "words/manioko.mp3",
-      "gain": 0.3,
-      "gate": -79.4,
-      "lead": 170,
-      "matches": "manioko",
-      "mos": 3.33,
-      "pesq": 2.93,
-      "sha256": "c7f52d58726be70449e2606d423ed8d4764f6b8e06e6e232b835a8f0867affc3",
-      "source": "LL-Q143 (epo)-Lepticed7-manioko.wav"
-    },
     "mano": {
       "author": "Lepticed7",
       "file": "words/mano.mp3",

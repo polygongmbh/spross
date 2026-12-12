@@ -37,7 +37,6 @@
   "carrot": { "text": "carrot" },
   "cabbage": { "text": "cabbage", "forms": { "pl": "cabbages" } },
   "porridge": { "text": "porridge" },
-  "samosa": { "text": "samosa" },
   "breakfast": { "text": "breakfast" },
   "dinner": { "text": "dinner" },
   "water": { "text": "water" },

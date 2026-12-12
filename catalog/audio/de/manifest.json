@@ -15135,18 +15135,6 @@
       "sha256": "71a84255be3d4ae85151973f2b1d96522b7865f0e1f893630669b3c8a15761c0",
       "source": "De-manchmal.ogg"
     },
-    "maniok": {
-      "author": "Jeuwre",
-      "end": 1490,
-      "file": "words/maniok.mp3",
-      "gain": -6.9,
-      "lead": 440,
-      "matches": "maniok",
-      "mos": 3.05,
-      "pesq": 4.31,
-      "sha256": "198ec102b4e50595ebfaf109d1cda9fea159c79fa4d946e89187c6e241b6d021",
-      "source": "De-Maniok.ogg"
-    },
     "mann": {
       "author": "Jeuwre",
       "end": 1360,

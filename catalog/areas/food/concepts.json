@@ -40,7 +40,6 @@
  { "slug": "carrot", "kind": "noun", "emoji": "🥕", "depicts": true },
  { "slug": "cabbage", "kind": "noun", "emoji": "🥬" },
  { "slug": "porridge", "kind": "noun", "emoji": "🥣" },
- { "slug": "samosa", "kind": "noun", "emoji": "🥟" },
  { "slug": "im-hungry", "kind": "phrase", "emoji": "🤤", "components": ["hunger"] },
  { "slug": "whats-for-dinner", "kind": "phrase", "components": ["dinner"], "emoji": "🌆" },
  { "slug": "i-dont-eat-meat", "kind": "phrase", "emoji": "🥩", "components": ["meat"] },

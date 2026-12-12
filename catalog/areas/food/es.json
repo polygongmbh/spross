@@ -46,7 +46,6 @@
   "carrot": { "text": "zanahoria", "grammar": { "article": "la" } },
   "cabbage": { "text": "col", "teaches": ["repollo"], "grammar": { "article": "la" } },
   "porridge": { "text": "gachas", "grammar": { "article": "las" } },
-  "samosa": { "text": "samosa", "grammar": { "article": "la" } },
   "breakfast": { "text": "desayuno", "grammar": { "article": "el" } },
   "dinner": { "text": "cena", "grammar": { "article": "la" } },
   "water": {

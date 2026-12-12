@@ -12230,17 +12230,6 @@
       "sha256": "fd8e725a037bb342dd1554ad89ea30872dc17f90e57836f5b3d4a41fd15d47ae",
       "source": "LL-Q150 (fra)-XANA000-salut.wav"
     },
-    "samoussa": {
-      "author": "Bananax47",
-      "file": "words/samoussa.mp3",
-      "gain": 2.0,
-      "lead": 170,
-      "matches": "samoussa",
-      "mos": 2.06,
-      "pesq": 2.77,
-      "sha256": "c57088347742fa42e5399baaaf0a46b191a2d6e425959c63d79999d790b1bfe9",
-      "source": "LL-Q150 (fra)-Bananax47-samoussa.wav"
-    },
     "sandale": {
       "author": "ProjetSamantha",
       "file": "words/sandale.mp3",

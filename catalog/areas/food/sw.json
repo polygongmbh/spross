@@ -42,7 +42,6 @@
   "carrot": { "text": "karoti", "grammar": { "plural": "=" } },
   "cabbage": { "text": "kabichi", "grammar": { "plural": "=" } },
   "porridge": { "text": "uji", "grammar": { "plural": "=" } },
-  "samosa": { "text": "sambusa", "grammar": { "plural": "=" } },
   "breakfast": { "text": "kifungua kinywa", "teaches": ["kiamsha kinywa"] },
   "dinner": { "text": "chakula cha jioni" },
   "water": { "text": "maji", "grammar": { "plural": "only" } },

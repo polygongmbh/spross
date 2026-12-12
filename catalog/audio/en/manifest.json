@@ -9517,18 +9517,6 @@
       "sha256": "cbb8259965aa0500f3200039166395d8d1741a4feefa5c14384d59dbeff4dac6",
       "source": "En-us-same.ogg"
     },
-    "samosa": {
-      "author": "Wodencafe",
-      "file": "words/samosa.mp3",
-      "gain": 10.0,
-      "gate": -71.6,
-      "lead": 140,
-      "matches": "samosa",
-      "mos": 3.04,
-      "pesq": 2.99,
-      "sha256": "9317d36f6eca571a61027a89efb95b68d5dceaaca78b00d539a7c42c4f72b913",
-      "source": "LL-Q1860 (eng)-Wodencafe-samosa.wav"
-    },
     "sandal": {
       "author": "Berrely",
       "file": "words/sandal.mp3",

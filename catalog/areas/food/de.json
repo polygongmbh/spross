@@ -36,7 +36,6 @@
   },
   "juice": { "text": "Saft", "forms": { "pl": "die Säfte" }, "grammar": { "article": "der" } },
   "cooked-rice": { "text": "gekochter Reis" },
-  "cassava": { "text": "Maniok", "grammar": { "article": "der" } },
   "ugali": { "text": "Maisbrei", "grammar": { "article": "der" } },
   "bean": { "text": "Bohne", "forms": { "pl": "die Bohnen" }, "grammar": { "article": "die" } },
   "garlic": { "text": "Knoblauch", "grammar": { "article": "der" } },
@@ -53,7 +52,6 @@
    "forms": { "pl": "die Haferbreie" },
    "grammar": { "article": "der" }
   },
-  "samosa": { "text": "Samosa", "forms": { "pl": "die Samosas" }, "grammar": { "article": "die" } },
   "breakfast": { "text": "Frühstück", "forms": { "pl": "die Frühstücke" }, "grammar": { "article": "das" } },
   "dinner": { "text": "Abendessen", "grammar": { "article": "das", "plural": "=" } },
   "water": { "text": "Wasser", "grammar": { "article": "das" } },

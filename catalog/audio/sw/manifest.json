@@ -10857,18 +10857,6 @@
       "sha256": "4d9a49d522fe4bb625d40687d3b6e1f974d1bb62ff2a7cdc5ccc9b6ae92ac9d1",
       "source": "Sw-ke-samani.flac"
     },
-    "sambusa": {
-      "author": "Waithera Were",
-      "file": "words/sambusa.mp3",
-      "gain": -4.7,
-      "gate": -65.1,
-      "lead": 10,
-      "matches": "sambusa",
-      "mos": 2.65,
-      "pesq": 3.67,
-      "sha256": "9e4fe89cc1ac4757589150279a2dce0ea385366e79cf8563c1df1c0c840d59e4",
-      "source": "Sw-ke-sambusa.flac"
-    },
     "sana": {
       "author": "Waithera Were",
       "file": "words/sana.mp3",

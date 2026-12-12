@@ -55,7 +55,6 @@
   "carrot": { "text": "carotte", "grammar": { "article": "la" } },
   "cabbage": { "text": "chou", "forms": { "pl": "les choux" }, "grammar": { "article": "le" } },
   "porridge": { "text": "bouillie", "grammar": { "article": "la" } },
-  "samosa": { "text": "samoussa", "grammar": { "article": "le" } },
   "breakfast": {
    "text": "petit-déjeuner",
    "accepts": ["petit déjeuner"],
