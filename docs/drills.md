@@ -40,6 +40,8 @@ Nothing wears a prefix one scope wider than what it serves.
   so it is a card of its own on Home (`design.md`) rather than a peer of counting and spelling.
 - **The memory game earns no chip either**: a pair is found by where its cards lay, so it grades nothing and has no Sprosse;
   it is a card of its own beside listening, played solo or passed around one phone (`MemoryGame`).
+  Being a spatial game, where children match adults (Baker-Ward & Ornstein 1988, *Bulletin of the Psychonomic Society* 26(4)), it lets players at any level share the owner's box,
+  and every face speaks its word on flip, so a guest's turn is exposure too.
 - **A step of the ladder is a Sprosse in EVERY interface language**, plural Sprossen:
   it is the brand word,
   so English chrome says "Sprosse 5".

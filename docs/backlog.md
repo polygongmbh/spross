@@ -73,6 +73,10 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Revisit when it grows
 
+- Nearby play for the memory game (owner, 2026-12: not now): two phones, each its own box, one board of concepts both have arrived, each drawing its own target —
+  Nearby Connections reaches both platforms where MultipeerConnectivity reaches Apple only, and sharing which concepts a learner holds draws a privacy line (`MemoryGame`).
+- The memory game has no on-screen clock, no celebration of a new record and no way to change the setup after a game; add them if players ask (`MemoryGame`, `MemoryResult`).
+
 - A file transport for sync: the backup document in a folder Syncthing, Nextcloud or WebDAV keeps in step,
   free, with no server of ours, and working without Play services (`docs/sync.md`).
 - iCloud as an extra, Apple-only sync transport (CloudKit private database) for learners whose devices are all Apple —
