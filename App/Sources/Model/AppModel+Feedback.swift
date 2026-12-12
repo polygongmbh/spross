@@ -148,6 +148,6 @@ extension AppModel {
 
     /// Empty the outbox: every suggestion, every note and every report go, the pairs stay.
     func clearFeedback() {
-        mutate { $0 = BoxEngine.shared.clearFeedback(state: $0) }
+        mutate { $0 = BoxEngine.shared.clearFeedback(state: $0, nowEpochMillis: Date().epochMillis) }
     }
 }

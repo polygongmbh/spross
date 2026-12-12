@@ -53,6 +53,12 @@ internal data class StoredBoxDto(
     val drillDays: Map<String, Int> = emptyMap(),
     /** cardId → when its suspension last changed, seconds. */
     val suspensionChangedAt: Map<String, Long> = emptyMap(),
+    /** cardId → when its answers were last dropped, seconds. */
+    val forgottenAt: Map<String, Long> = emptyMap(),
+    /** Own word id → when it was taken out, seconds. */
+    val ownWordsRemovedAt: Map<String, Long> = emptyMap(),
+    /** When the box was last reset, seconds. */
+    val resetAt: Long? = null,
 )
 
 /** Every language in one document — what an export is, and nothing else. */
@@ -119,6 +125,9 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     lastExportAt = box.lastExportAt?.epochSeconds,
     drillDays = box.drillDays,
     suspensionChangedAt = box.suspensionChangedAt.mapValues { it.value.epochSeconds },
+    forgottenAt = box.forgottenAt.mapValues { it.value.epochSeconds },
+    ownWordsRemovedAt = box.ownWordsRemovedAt.mapValues { it.value.epochSeconds },
+    resetAt = box.resetAt?.epochSeconds,
 )
 
 private fun cardEntry(sched: CardScheduling): JsonArray = JsonArray(
@@ -212,6 +221,9 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
         lastExportAt = lastExportAt?.let { Instant.fromEpochSeconds(it) },
         drillDays = drillDays,
         suspensionChangedAt = suspensionChangedAt.mapValues { Instant.fromEpochSeconds(it.value) },
+        forgottenAt = forgottenAt.mapValues { Instant.fromEpochSeconds(it.value) },
+        ownWordsRemovedAt = ownWordsRemovedAt.mapValues { Instant.fromEpochSeconds(it.value) },
+        resetAt = resetAt?.let { Instant.fromEpochSeconds(it) },
     )
 }
 

@@ -52,5 +52,16 @@ data class BoxState(
      * husk the box drops.
      */
     val suspensionChangedAt: Map<String, Instant> = emptyMap(),
+    /**
+     * When the learner last dropped each card's answers ([BoxEngine.forget]), by card id.
+     * Like the two below, a deletion record: the box no longer holds what was deleted,
+     * so only this tells a merge that a copy still holding it is out of date
+     * ([net.spross.kern.store.BoxMerge]).
+     */
+    val forgottenAt: Map<String, Instant> = emptyMap(),
+    /** When each own word was taken back out, by its id — removed, merged onto a catalog word, or cleared with the outbox. */
+    val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
+    /** When the learner last reset the box ([BoxEngine.reset]); null where they never have. */
+    val resetAt: Instant? = null,
 )
 

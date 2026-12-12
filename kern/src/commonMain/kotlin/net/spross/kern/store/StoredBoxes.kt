@@ -37,15 +37,21 @@ data class StoredBox(
     val drillDays: Map<String, Int> = emptyMap(),
     /** When each card's suspension last changed ([BoxState.suspensionChangedAt]). */
     val suspensionChangedAt: Map<String, Instant> = emptyMap(),
+    /** The deletion records ([BoxState.forgottenAt], [BoxState.ownWordsRemovedAt], [BoxState.resetAt]). */
+    val forgottenAt: Map<String, Instant> = emptyMap(),
+    val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
+    val resetAt: Instant? = null,
 ) {
     /**
      * Something the learner did or wrote. A language they only ever opened has a file like
      * any other, and [BoxBackup] leaves it out rather than carry an emptiness that would
      * overwrite a real box on the phone the file lands on.
+     * A deletion record is content: left behind, the copy it deleted from would come back.
      */
     val hasContent: Boolean
         get() = scheduling.isNotEmpty() || queued.isNotEmpty() ||
-            ownWords.isNotEmpty() || reportedIssues.isNotEmpty() || drillDays.isNotEmpty()
+            ownWords.isNotEmpty() || reportedIssues.isNotEmpty() || drillDays.isNotEmpty() ||
+            forgottenAt.isNotEmpty() || ownWordsRemovedAt.isNotEmpty() || resetAt != null
 
     /**
      * Attach a fresh catalog join to obtain a live [BoxState]. Calibration belongs to the
@@ -67,6 +73,9 @@ data class StoredBox(
         lastExportAt = lastExportAt,
         drillDays = drillDays,
         suspensionChangedAt = suspensionChangedAt,
+        forgottenAt = forgottenAt,
+        ownWordsRemovedAt = ownWordsRemovedAt,
+        resetAt = resetAt,
     )
 
     companion object {
@@ -79,6 +88,9 @@ data class StoredBox(
             lastExportAt = state.lastExportAt,
             drillDays = state.drillDays,
             suspensionChangedAt = state.suspensionChangedAt,
+            forgottenAt = state.forgottenAt,
+            ownWordsRemovedAt = state.ownWordsRemovedAt,
+            resetAt = state.resetAt,
         )
     }
 }

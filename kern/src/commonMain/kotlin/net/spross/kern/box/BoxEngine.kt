@@ -52,14 +52,19 @@ object BoxEngine {
      * the configuration and the learner's own words stay. Their words are content
      * they authored, not progress — clearing what the box KNOWS must never delete
      * what it HOLDS.
+     *
+     * The reset itself is recorded ([BoxState.resetAt]), so a copy on another device that still
+     * holds the old progress gives it up on the next merge rather than bringing it back.
      */
-    fun reset(state: BoxState): BoxState = BoxState(
+    fun reset(state: BoxState, nowEpochMillis: Long): BoxState = BoxState(
         config = state.config,
         cards = state.cards,
         joinStamp = state.joinStamp,
         ownWords = state.ownWords,
         reportedIssues = state.reportedIssues,
         lastExportAt = state.lastExportAt,
+        ownWordsRemovedAt = state.ownWordsRemovedAt,
+        resetAt = stampOf(nowEpochMillis),
     )
 
     /** Take in and queue a word the learner wrote; see [LearnerContent.addWord]. */
@@ -74,14 +79,16 @@ object BoxEngine {
     fun updateOwnWord(state: BoxState, word: OwnWord): BoxState = LearnerContent.updateWord(state, word)
 
     /** Take a word the learner wrote back out, schedule and all; see [LearnerContent.removeWord]. */
-    fun removeOwnWord(state: BoxState, wordId: String): BoxState = LearnerContent.removeWord(state, wordId)
+    fun removeOwnWord(state: BoxState, wordId: String, nowEpochMillis: Long): BoxState =
+        LearnerContent.removeWord(state, wordId, stampOf(nowEpochMillis))
 
     /** Move a word the learner wrote onto the catalog word that caught up; see [LearnerContent.mergeWord]. */
-    fun mergeOwnWord(state: BoxState, wordId: String, cardId: String): BoxState =
-        LearnerContent.mergeWord(state, wordId, cardId)
+    fun mergeOwnWord(state: BoxState, wordId: String, cardId: String, nowEpochMillis: Long): BoxState =
+        LearnerContent.mergeWord(state, wordId, cardId, stampOf(nowEpochMillis))
 
     /** Empty the outbox, never a studiable word; see [LearnerContent.clearOutbox]. */
-    fun clearFeedback(state: BoxState): BoxState = LearnerContent.clearOutbox(state)
+    fun clearFeedback(state: BoxState, nowEpochMillis: Long): BoxState =
+        LearnerContent.clearOutbox(state, stampOf(nowEpochMillis))
 
     /** File a content problem against ONE card; see [LearnerContent.report]. */
     fun reportIssue(
@@ -120,7 +127,8 @@ object BoxEngine {
     fun unqueueArea(state: BoxState, area: String): BoxState = Curation.unqueueArea(state, area)
 
     /** Drop ONE card's schedule, back to New; see [Curation.forget]. */
-    fun forget(state: BoxState, cardId: String): BoxState = Curation.forget(state, cardId)
+    fun forget(state: BoxState, cardId: String, nowEpochMillis: Long): BoxState =
+        Curation.forget(state, cardId, stampOf(nowEpochMillis))
 
     /** Suspend or revive ONE card, asked or not; see [Curation.setSuspended]. */
     fun setSuspended(

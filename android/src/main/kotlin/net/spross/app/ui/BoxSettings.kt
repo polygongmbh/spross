@@ -183,7 +183,7 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
                     // Which of the box's contents survive is the ENGINE's ruling: schedules
                     // and tallies go, the join, the configuration and the learner's own
                     // words stay.
-                    model.updateBox { BoxEngine.reset(it) }
+                    model.updateBox { BoxEngine.reset(it, model.now()) }
                 }) { Text(chrome.commonReset, color = Theme.colors.wrong) }
             },
             dismissButton = {

@@ -25,7 +25,7 @@ extension AppModel {
     /// Drop ONE card's schedule, keeping the card and anything filed against it —
     /// the single-word answer to a reset (`BoxEngine.forget`).
     func forget(cardID: String) {
-        mutate { $0 = BoxEngine.shared.forget(state: $0, cardId: cardID) }
+        mutate { $0 = BoxEngine.shared.forget(state: $0, cardId: cardID, nowEpochMillis: Date().epochMillis) }
     }
 
     /// Take a queued word back out of the queue by name — the opposite of `queueCard`,
@@ -46,7 +46,7 @@ extension AppModel {
     /// keeps is the engine's ruling, not this layer's.
     func resetBox() async {
         guard let old = box else { return }
-        let fresh = BoxEngine.shared.reset(state: old)
+        let fresh = BoxEngine.shared.reset(state: old, nowEpochMillis: Date().epochMillis)
         box = fresh
         do {
             try await store.saveNow(state: fresh, scope: BoxChange.changed.saveScope)

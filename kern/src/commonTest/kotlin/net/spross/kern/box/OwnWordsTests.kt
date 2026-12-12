@@ -62,7 +62,7 @@ class OwnWordsTests {
         state = Box.answered(state, umbrella.id, Rating.Good, Box.day1)
         assertTrue(state.scheduling.containsKey(umbrella.id))
 
-        val removed = BoxEngine.removeOwnWord(state, umbrella.id)
+        val removed = BoxEngine.removeOwnWord(state, umbrella.id, Box.day1)
         assertNull(removed.cards[umbrella.id])
         assertNull(removed.scheduling[umbrella.id])
         assertTrue(removed.ownWords.isEmpty())
@@ -76,7 +76,7 @@ class OwnWordsTests {
         var state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
         state = Box.answered(state, umbrella.id, Rating.Good, Box.day1)
 
-        val fresh = BoxEngine.reset(state)
+        val fresh = BoxEngine.reset(state, Box.day1)
         assertTrue(fresh.scheduling.isEmpty())
         assertTrue(fresh.queued.isEmpty())
         assertEquals(listOf(umbrella.id), fresh.ownWords.map { it.id })
@@ -161,7 +161,7 @@ class OwnWordsTests {
         var state = BoxEngine.addOwnWord(box(), umbrella, Box.day1)
         state = Box.answered(state, umbrella.id, Rating.Good, Box.day1)
 
-        val forgotten = BoxEngine.forget(state, umbrella.id)
+        val forgotten = BoxEngine.forget(state, umbrella.id, Box.day1)
         assertNull(forgotten.scheduling[umbrella.id])
         assertEquals("mwavuli", forgotten.cards.getValue(umbrella.id).target.text)
         assertEquals(1, forgotten.ownWords.size)
@@ -206,7 +206,7 @@ class OwnWordsTests {
 
     @Test
     fun mergingMovesTheWordsProgressOntoTheCatalogCardAndTakesTheWordOut() {
-        val merged = BoxEngine.mergeOwnWord(written(answers = 2), umbrella.id, "w01")
+        val merged = BoxEngine.mergeOwnWord(written(answers = 2), umbrella.id, "w01", Box.day1)
         assertEquals(2, merged.scheduling.getValue("w01").reviewCount)
         assertEquals("w01", merged.scheduling.getValue("w01").cardId)
         assertNull(merged.scheduling[umbrella.id])
@@ -222,11 +222,11 @@ class OwnWordsTests {
     fun theLongerHistoryWinsWhicheverSideItIsOn() {
         var state = written(answers = 3)
         state = Box.answered(state, "w01", Rating.Good, Box.day1)
-        assertEquals(3, BoxEngine.mergeOwnWord(state, umbrella.id, "w01").scheduling.getValue("w01").reviewCount)
+        assertEquals(3, BoxEngine.mergeOwnWord(state, umbrella.id, "w01", Box.day1).scheduling.getValue("w01").reviewCount)
 
         var other = written(answers = 1)
         repeat(4) { other = Box.answered(other, "w01", Rating.Good, Box.plusDays(Box.day1, it + 1.0)) }
-        assertEquals(4, BoxEngine.mergeOwnWord(other, umbrella.id, "w01").scheduling.getValue("w01").reviewCount)
+        assertEquals(4, BoxEngine.mergeOwnWord(other, umbrella.id, "w01", Box.day1).scheduling.getValue("w01").reviewCount)
     }
 
     /** Merging a suggestion is the catalog answering what it was written for. */
@@ -235,7 +235,7 @@ class OwnWordsTests {
         val half = OwnWord(id = "own:sonne", kind = OwnWords.DEFAULT_KIND, emoji = null,
                            texts = mapOf("de" to "Sonne"))
         val state = BoxEngine.addOwnWord(box(), half, Box.day1)
-        val merged = BoxEngine.mergeOwnWord(state, half.id, "w01")
+        val merged = BoxEngine.mergeOwnWord(state, half.id, "w01", Box.day1)
         assertEquals(listOf("w01"), merged.queued)
         assertTrue(merged.ownWords.isEmpty())
     }

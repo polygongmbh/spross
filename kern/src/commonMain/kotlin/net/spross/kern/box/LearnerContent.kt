@@ -1,5 +1,6 @@
 package net.spross.kern.box
 
+import kotlin.time.Instant
 import net.spross.kern.model.Card
 import net.spross.kern.model.Language
 
@@ -65,8 +66,9 @@ internal object LearnerContent {
      * Take a word the learner wrote back out, with its schedule and its place in the
      * queue. Catalog words are never removable this way — a word the box did not get
      * from the learner is not theirs to delete, only to suspend ([BoxEngine.setSuspended]).
+     * [at] is kept ([BoxState.ownWordsRemovedAt]), as it is by every verb that takes an own word out.
      */
-    fun removeWord(state: BoxState, wordId: String): BoxState {
+    fun removeWord(state: BoxState, wordId: String, at: Instant): BoxState {
         if (state.ownWords.none { it.id == wordId }) return state
         val words = state.ownWords.filterNot { it.id == wordId }
         return state.copy(
@@ -75,6 +77,7 @@ internal object LearnerContent {
             scheduling = state.scheduling - wordId,
             queued = state.queued.filterNot { it == wordId },
             reportedIssues = state.reportedIssues - wordId,
+            ownWordsRemovedAt = state.ownWordsRemovedAt + (wordId to at),
         )
     }
 
@@ -97,7 +100,7 @@ internal object LearnerContent {
      * ([OwnWords.owns] guards the source), and nothing merges into a card this profile does
      * not hold.
      */
-    fun mergeWord(state: BoxState, wordId: String, cardId: String): BoxState {
+    fun mergeWord(state: BoxState, wordId: String, cardId: String, at: Instant): BoxState {
         if (!OwnWords.owns(wordId) || state.ownWords.none { it.id == wordId }) return state
         if (OwnWords.owns(cardId) || state.cards[cardId] == null) return state
         val own = state.scheduling[wordId]
@@ -121,6 +124,7 @@ internal object LearnerContent {
                 if (cardId in filed) filed - wordId
                 else filed - wordId + (cardId to moved.copy(cardId = cardId))
             },
+            ownWordsRemovedAt = state.ownWordsRemovedAt + (wordId to at),
         )
         return Curation.queue(merged, listOf(cardId))
     }
@@ -140,13 +144,15 @@ internal object LearnerContent {
      * [BoxState.lastExportAt] stays: it records that a copy was taken, which emptying
      * the outbox does not undo.
      */
-    fun clearOutbox(state: BoxState): BoxState {
+    fun clearOutbox(state: BoxState, at: Instant): BoxState {
         val kept = state.ownWords.filter { it.isPair }
         if (kept.size == state.ownWords.size && state.reportedIssues.isEmpty()) return state
         return state.copy(
             ownWords = kept,
             cards = rebuilt(state, kept),
             reportedIssues = emptyMap(),
+            ownWordsRemovedAt = state.ownWordsRemovedAt +
+                state.ownWords.filterNot { it.isPair }.associate { it.id to at },
         )
     }
 

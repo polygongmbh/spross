@@ -3,9 +3,13 @@ package net.spross.kern.store
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import net.spross.kern.box.Box
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
+import net.spross.kern.box.OwnWord
+import net.spross.kern.box.OwnWords
 import net.spross.kern.model.Rating
 
 /** Two copies of one box, each changed on its own, made one again. */
@@ -86,5 +90,43 @@ class BoxMergeTests {
 
         val merged = BoxMerge.merge(stored(morning), stored(evening))
         assertEquals(evening.drillDays, merged.drillDays)
+    }
+
+    /** Forgotten on the phone, still answered on the tablet's older copy: forgotten either way round. */
+    @Test
+    fun aForgottenCardStaysForgottenButAnAnswerAfterItStands() {
+        val forgotten = BoxEngine.forget(phone, "w01", day4)
+        assertNull(BoxMerge.merge(stored(forgotten), stored(origin)).scheduling["w01"])
+        assertNull(BoxMerge.merge(stored(origin), stored(forgotten)).scheduling["w01"])
+
+        val answeredAfter = Box.answered(origin, "w01", Rating.Good, Box.plusDays(day4, 1.0))
+        val merged = BoxMerge.merge(stored(forgotten), stored(answeredAfter)).scheduling.getValue("w01")
+        assertEquals(1, merged.log.size)
+    }
+
+    @Test
+    fun anOwnWordRemovedOnOneSideStaysRemoved() {
+        val umbrella = OwnWord(
+            id = "own:regenschirm", kind = OwnWords.DEFAULT_KIND, emoji = null,
+            texts = mapOf("de" to "Regenschirm", "sw" to "mwavuli"),
+        )
+        val written = BoxEngine.addOwnWord(origin, umbrella, Box.day1)
+        val removed = BoxEngine.removeOwnWord(written, umbrella.id, day3)
+
+        val merged = BoxMerge.merge(stored(written), stored(removed))
+        assertTrue(merged.ownWords.none { it.id == umbrella.id })
+        assertFalse(umbrella.id in merged.queued)
+    }
+
+    /** The tablet resets; the phone's older copy gives up its progress, and what the phone answers afterwards stays. */
+    @Test
+    fun aResetBeatsOlderProgressAndKeepsWhatCameAfter() {
+        val reset = BoxEngine.reset(tablet, day4)
+        val later = Box.answered(phone, "w04", Rating.Good, Box.plusDays(day4, 1.0))
+
+        val merged = BoxMerge.merge(stored(later), stored(reset))
+        assertEquals(setOf("w04"), merged.scheduling.keys)
+        assertEquals(emptyList(), merged.queued)
+        assertEquals(merged, BoxMerge.merge(stored(reset), stored(later)))
     }
 }

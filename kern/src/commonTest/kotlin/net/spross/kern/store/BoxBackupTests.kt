@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import net.spross.kern.box.Box
+import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.model.JoinStamp
 import net.spross.kern.model.Rating
@@ -47,6 +48,14 @@ class BoxBackupTests {
         val held = StoredBoxes(boxes.boxes + ("sw" to StoredBox()))
 
         assertEquals(setOf("uk"), BoxBackup.decode(BoxBackup.encode(held)).boxes.keys)
+    }
+
+    /** Emptied by a reset, the box still travels: the reset is what the other copy has to hear. */
+    @Test
+    fun aResetBoxIsCarriedWithItsReset() {
+        val reset = StoredBox.of(BoxEngine.reset(swahili(), Box.day1))
+
+        assertEquals(reset, BoxBackup.decode(BoxBackup.encode(StoredBoxes(mapOf("sw" to reset)))).boxes["sw"])
     }
 
     @Test

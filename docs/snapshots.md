@@ -14,7 +14,9 @@ Neighbors: the engine contract `../kern/README.md`, what the watch and widgets d
   every card's answers from both copies are replayed together,
   so progress made on either phone since the export survives on both, and importing the same file twice changes nothing.
   The same merge is what a sync runs.
-  Nothing in a merge deletes: a card forgotten, a word removed or a box reset on one copy comes back from the other.
+  A deletion travels as a record of when it happened — a card forgotten, an own word taken out, the box reset —
+  so it beats whatever older progress the other copy still holds, and an answer given after it stands.
+  The records are optional fields, so a file written before them still loads and the schema stayed at its number.
 
 ## The snapshots
 

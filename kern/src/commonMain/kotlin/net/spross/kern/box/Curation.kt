@@ -77,10 +77,11 @@ internal object Curation {
      * The day loses this card's answers with it: the days are counted off the logs, so a
      * word started over takes its history along. A streak shifting by a word is the price
      * of the box keeping no tally of its own. No-op when the id has no schedule.
+     * [at] is kept ([BoxState.forgottenAt]), so another device's copy of the answers does not bring them back.
      */
-    fun forget(state: BoxState, cardId: String): BoxState {
+    fun forget(state: BoxState, cardId: String, at: Instant): BoxState {
         if (state.scheduling[cardId] == null) return state
-        return state.copy(scheduling = state.scheduling - cardId)
+        return state.copy(scheduling = state.scheduling - cardId, forgottenAt = state.forgottenAt + (cardId to at))
     }
 
     /**
