@@ -4649,13 +4649,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wort und Übersetzung"
+            "value" : "Nur Wörter"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Word and Translation"
+            "value" : "Words Only"
           }
         }
       }
@@ -4688,38 +4688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Player %lld"
-          }
-        }
-      }
-    },
-    "memory.player.known" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kann"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Knows"
-          }
-        }
-      }
-    },
-    "memory.player.learning" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lernt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Learns"
           }
         }
       }
@@ -4880,6 +4848,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Board"
+          }
+        }
+      }
+    },
+    "memory.setup.translation" : {
+      "comment" : "Memory game setup: the menu picking the one language every translation on the board is in.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzung"
           }
         }
       }

@@ -31,9 +31,10 @@ class MemoryGameTests {
         return state
     }
 
-    private val solo = listOf(MemoryPlayer(null, "de", "sw"))
-    private fun setup(players: List<MemoryPlayer> = solo, faces: MemoryFaces = MemoryFaces.Words) =
-        MemorySetup(players, faces, MemorySize.Small)
+    private val solo = listOf(MemoryPlayer(null))
+    private val pair = solo + MemoryPlayer(null)
+    private fun setup(players: List<MemoryPlayer> = solo, translation: String = "de", faces: MemoryFaces = MemoryFaces.Words) =
+        MemorySetup(players, translation, faces, MemorySize.Small)
 
     private fun game(players: List<MemoryPlayer> = solo): MemoryGame =
         assertNotNull(MemoryPool.of(null, box()).deal(setup(players), seed = 7))
@@ -74,24 +75,26 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
         assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
-        assertEquals(listOf(MemorySize.Small), pool.sizes(solo, MemoryFaces.Pictures))
+        assertEquals(listOf(MemorySize.Small), pool.sizes("de", MemoryFaces.Pictures, wide = false))
     }
 
-    /** A German learning Swahili and a Swahili speaker learning German play one board in de and sw. */
+    /** A German owner's table reading English: every pair is the Swahili word and its English translation. */
     @Test
-    fun playersLearningEachOthersLanguagesShareTheirPair() {
-        val mirrored = listOf(MemoryPlayer("Anna", "de", "sw"), MemoryPlayer("Baraka", "sw", "de"))
-        val game = assertNotNull(MemoryPool.of(null, box()).deal(setup(mirrored), seed = 4))
-        assertEquals(setOf("de", "sw"), game.cards.map { it.face.lang }.toSet())
-    }
-
-    /** A player whose languages the box does not hold draws from the catalog's pair for them. */
-    @Test
-    fun aPlayerWithOtherLanguagesGetsWordsInThem() {
+    fun everyPairIsTranslatedIntoTheTablesLanguage() {
         val english = (1..20).associate { n -> Box.id(n) to Box.word(n).copy(source = Realization("en", "e$n")) }
         val pool = MemoryPool(box()) { source, target -> if (source == "en" && target == "sw") english else emptyMap() }
-        val game = assertNotNull(pool.deal(setup(solo + MemoryPlayer(null, "en", "sw")), seed = 5))
-        assertEquals(setOf("de", "en", "sw"), game.cards.map { it.face.lang }.toSet())
+        val game = assertNotNull(pool.deal(setup(translation = "en"), seed = 5))
+        val pairs = game.cards.groupBy { it.cardId }.values.map { cards -> cards.map { it.face.lang }.toSet() }
+        assertTrue(pairs.all { it == setOf("sw", "en") })
+    }
+
+    @Test
+    fun aWideWindowOffersBiggerBoards() {
+        val pool = MemoryPool.of(null, box(words = 40))
+        val narrow = pool.sizes("de", MemoryFaces.Words, wide = false)
+        val wide = pool.sizes("de", MemoryFaces.Words, wide = true)
+        assertTrue(wide.containsAll(narrow))
+        assertTrue(wide.maxOf { it.pairs } > narrow.maxOf { it.pairs })
     }
 
     @Test
@@ -102,7 +105,7 @@ class MemoryGameTests {
 
     @Test
     fun aFoundPairKeepsTheTurn() {
-        val game = game(listOf(MemoryPlayer(null, "de", "sw"), MemoryPlayer(null, "sw", "de")))
+        val game = game(pair)
         val played = flip(game, 0, game.partnerOf(0)).game
         assertEquals(0, played.turn)
         assertEquals(listOf(1, 0), played.scores)
@@ -111,7 +114,7 @@ class MemoryGameTests {
 
     @Test
     fun aMissPassesTheTurnAndTurnsBackOnTheNextFlip() {
-        val game = game(listOf(MemoryPlayer(null, "de", "sw"), MemoryPlayer(null, "sw", "de")))
+        val game = game(pair)
         val stranger = game.strangerOf(0)
         val missed = flip(game, 0, stranger)
         assertEquals(1, missed.game.turn)
@@ -145,7 +148,7 @@ class MemoryGameTests {
 
     @Test
     fun aSharedBoardKeepsNoRecordAndATieIsShared() {
-        var game = game(listOf(MemoryPlayer(null, "de", "sw"), MemoryPlayer(null, "sw", "de")))
+        var game = game(pair)
         // Player 1 finds three pairs, misses once, and player 2 finds the other three.
         var found = 0
         for (i in game.cards.indices) {

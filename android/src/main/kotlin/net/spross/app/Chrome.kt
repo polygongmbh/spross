@@ -601,8 +601,7 @@ interface Chrome {
     val memorySetupSize: String
     val memorySizePairs: String          // %d
     val memoryPlayerDefault: String      // %d
-    val memoryPlayerKnown: String
-    val memoryPlayerLearning: String
+    val memorySetupTranslation: String
     val memorySetupPlay: String
     val memorySetupShort: String
     val memorySetupBest: String          // %s
