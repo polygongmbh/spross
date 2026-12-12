@@ -165,6 +165,11 @@ data class TurnState(
     val optionsShownAtMillis: Long? = null,
     /** The option picked; null before a pick and after "don't know". */
     val chosen: String? = null,
+    /**
+     * A miss asks for the word typed again ([retypes]); false where the turn only reveals it and goes on —
+     * the placement check, whose walk counts the first answer alone.
+     */
+    val retypeAsked: Boolean = true,
 ) {
     /** What [role] means, and the only thing any turn rule reads of it. */
     val shape: TurnShape
@@ -246,7 +251,7 @@ data class TurnState(
      * the reveal stands alone and the one way on is [TurnIntent.GiveUp], an honest Again.
      */
     val retypes: Boolean
-        get() = feedback == TurnFeedback.Revealed && answersInTarget && typesAnswer
+        get() = feedback == TurnFeedback.Revealed && answersInTarget && typesAnswer && retypeAsked
 
     /**
      * The answer a report filed from this turn carries, given the [fieldText] standing now:

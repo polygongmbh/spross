@@ -89,7 +89,9 @@ struct PlacementFlowSheet: View {
 
 /// The check's words, each a typed produce turn on the review's own card and answer area
 /// (`questionPage`, `QuestionCardView` at `.review`, `AnswerArea`): the same face, field, verdict ink and reveal as a round,
-/// with the verdict standing on the card before the next word. Where it differs it says so here:
+/// with the verdict standing on the card before the next word.
+/// A miss reveals the answer and goes on with Next, asking no retype (kern's `TurnState.retypeAsked`).
+/// Where it differs it says so here:
 /// nothing is booked — a turn's end hands the walk the answer (`PlacementCheckRun.answered`) —
 /// no round bar and no summary, and no voice, since the language may have no box or voice yet.
 struct PlacementCheckTurns: View, QuestionDriving {

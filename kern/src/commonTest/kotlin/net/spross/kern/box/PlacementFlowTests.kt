@@ -5,7 +5,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.LanguageInfo
+import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.TurnEffect
+import net.spross.kern.session.controls
+import net.spross.kern.session.question
 import net.spross.kern.session.TurnIntent
 import net.spross.kern.session.TurnState
 
@@ -14,7 +17,7 @@ class PlacementFlowTests {
 
     /** Four shelves of three words (w01…w12, area1…area4). */
     private val words = (1..12).map { Box.word(it, area = "area" + ((it - 1) / 3 + 1)) }
-    private val ladder = PlacementLadder(words)
+    private val ladder = PlacementLadder(words, Box.levelGroups(listOf("area1", "area2", "area3", "area4")))
     private val basics = ladder.floor(PlacementLevel.Basics)
 
     @Test
@@ -54,17 +57,14 @@ class PlacementFlowTests {
     }
 
     @Test
-    fun aWordRetypedAfterAMissCountsAsTheMiss() {
+    fun aMissRevealsTheAnswerAndGoesOnWithNoRetype() {
         val step = run.open(basics, seed = 1, nowEpochMillis = Box.day1)
-        val answer = words.first { it.id == step.check.probe!!.cardId }.target.text
-        val ended = turn(
-            step.turn!!,
-            TurnIntent.Submit("zzzz"),
-            TurnIntent.InputChanged(answer),
-            TurnIntent.AdvanceElapsed,
-        )
-        val next = run.answered(step, ended, answer, Box.day1)
-        assertEquals(walk.answer(step.check, "zzzz"), next.check)
+        val missed = run.machine.reduce(step.turn!!, TurnIntent.Submit("zzzz"), Box.day1).state
+        assertTrue(missed.question.opens)
+        assertEquals(AnswerControls.GiveUp.Next, missed.controls.giveUp)
+        assertNull(missed.controls.slot)
+        val ended = turn(missed, TurnIntent.GiveUp)
+        assertEquals(walk.answer(step.check, "zzzz"), run.answered(step, ended, "", Box.day1).check)
     }
 
     @Test
