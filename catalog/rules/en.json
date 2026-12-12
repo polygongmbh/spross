@@ -1,5 +1,5 @@
 {
- "poster": { "subtitle": { "de": "English at a glance — Artikel, Plural & Verben" } },
+ "poster": { "subtitle": { "de": "English at a Glance — Artikel, Plural & Verben" } },
  "sections": [
   {
    "id": "articles",
@@ -48,8 +48,8 @@
       [{ "de": "Regel: **+ s**", "en": "Rule: **+ s**" }, "cup → cup**s** · day → day**s**"],
       [
        {
-        "de": "**-s, -sh, -ch, -x**, oft **-o** → + es",
-        "en": "**-s, -sh, -ch, -x**, often **-o** → + es"
+        "de": "Zischlaut **-s, -sh, -ch, -x**, oft **-o** → + es",
+        "en": "hissing **-s, -sh, -ch, -x**, often **-o** → + es"
        },
        "bus → bus**es** · potato → potato**es**"
       ],
@@ -102,8 +102,8 @@
       ],
       [
        {
-        "de": "**-e** am Ende stumm, Vokal davor meist lang",
-        "en": "final **-e** silent, the vowel before it mostly long"
+        "de": "**-e** am Ende fast immer stumm, Vokal davor meist lang",
+        "en": "final **-e** almost always silent, the vowel before it mostly long"
        },
        "nam**e** · tim**e** · hom**e**"
       ],
@@ -115,7 +115,10 @@
        "work**ed** · play**ed** · need**ed**"
       ],
       [
-       { "de": "**b, d, g** am Ende stimmhaft", "en": "**b, d, g** stay voiced at the end" },
+       {
+        "de": "**b, d, g** am Ende ≠ p, t, k: Vokal davor länger",
+        "en": "final **b, d, g** ≠ p, t, k: the vowel before is longer"
+       },
        "be**d** ≠ be**t**"
       ],
       [
@@ -130,8 +133,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "Nomen mit zwei Silben meist **vorne** betont: **WA**ter, **TA**ble · die Schreibung täuscht oft — **jedes Wort mit Klang lernen**",
-      "en": "Two-syllable nouns mostly stress the **first**: **WA**ter, **TA**ble · spelling often misleads — **learn each word with its sound**"
+      "de": "Nomen mit zwei Silben meist **vorne** betont: **WA**ter, **TA**ble · die Schreibung täuscht oft",
+      "en": "Two-syllable nouns mostly stress the **first**: **WA**ter, **TA**ble · spelling often misleads"
      }
     }
    ]
@@ -199,7 +202,7 @@
     {
      "kind": "text",
      "text": {
-      "de": "**do** baut Frage und Verneinung: **Do** you work? · She **doesn't** work. · **Did** you go?",
+      "de": "**do** bildet Frage und Verneinung: **Do** you work? · She **doesn't** work. · **Did** you go?",
       "en": "**do** builds questions and negatives: **Do** you work? · She **doesn't** work. · **Did** you go?"
      }
     }
@@ -248,8 +251,8 @@
        "en": "**not** comes after be and do: I'm **not** tired. · I **don't** know."
       },
       {
-       "de": "**you** = du, ihr und Sie — höflich wird es mit please, could: **Could** you help me?",
-       "en": "**you** is every “you” — be polite with please, could: **Could** you help me?"
+       "de": "**you** = du, ihr und Sie — höflich klingt es mit please, could: **Could** you help me?",
+       "en": "**you** for one or many, casual or formal — be polite with please, could: **Could** you help me?"
       },
       {
        "de": "Lern jedes Wort **mit seinem Klang**.",
