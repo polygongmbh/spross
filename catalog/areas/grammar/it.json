@@ -1,6 +1,6 @@
 {
  "title": "Grammatica",
- "subtitle": "Classi di parole e tempi verbali, nominati.",
+ "subtitle": "L'eccezione conferma la regola.",
  "words": {
   "verb": { "text": "verbo", "grammar": { "article": "il" } },
   "noun": { "text": "sostantivo", "grammar": { "article": "il" } },

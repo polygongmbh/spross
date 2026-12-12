@@ -1,6 +1,6 @@
 {
  "title": "Dinero y precios",
- "subtitle": "Lo que cuesta algo y cómo se paga.",
+ "subtitle": "¡Quédese con el cambio!",
  "words": {
   "price": { "text": "precio", "grammar": { "article": "el" } },
   "to-cost": { "text": "costar", "notes": { "es": "o → ue: cuesta, cuestan." } },

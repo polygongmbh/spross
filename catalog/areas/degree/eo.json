@@ -1,6 +1,6 @@
 {
  "title": "Grado kaj ofteco",
- "subtitle": "Kiom, kiel malproksime, kiel ofte.",
+ "subtitle": "Malpli estas pli.",
  "words": {
   "higher": { "text": "pli alte", "accepts": ["pli alta"] },
   "lower": { "text": "pli malalte", "accepts": ["pli malalta"] },

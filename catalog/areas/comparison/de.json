@@ -1,6 +1,6 @@
 {
  "title": "Vergleich",
- "subtitle": "Gleich, anders, dafür oder dagegen.",
+ "subtitle": "Wie ein Ei dem anderen.",
  "words": {
   "different": { "text": "anders", "teaches": ["verschieden"], "accepts": ["unterschiedlich"] },
   "difference": { "text": "Unterschied", "forms": { "pl": "die Unterschiede" }, "grammar": { "article": "der" } },

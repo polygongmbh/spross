@@ -1,6 +1,6 @@
 {
  "title": "Grammaire",
- "subtitle": "Classes de mots et temps verbaux, nommés.",
+ "subtitle": "L'exception confirme la règle.",
  "words": {
   "verb": { "text": "verbe", "grammar": { "article": "le" } },
   "noun": { "text": "substantif", "grammar": { "article": "le" } },

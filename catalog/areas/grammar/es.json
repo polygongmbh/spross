@@ -1,6 +1,6 @@
 {
  "title": "Gramática",
- "subtitle": "Clases de palabras y tiempos verbales, nombrados.",
+ "subtitle": "La excepción confirma la regla.",
  "words": {
   "verb": { "text": "verbo", "grammar": { "article": "el" } },
   "noun": { "text": "sustantivo", "grammar": { "article": "el" } },

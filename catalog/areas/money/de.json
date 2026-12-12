@@ -1,6 +1,6 @@
 {
  "title": "Geld und Preise",
- "subtitle": "Was etwas kostet und wie man es bezahlt.",
+ "subtitle": "Stimmt so!",
  "words": {
   "price": { "text": "Preis", "forms": { "pl": "die Preise" }, "grammar": { "article": "der" } },
   "to-cost": { "text": "kosten" },

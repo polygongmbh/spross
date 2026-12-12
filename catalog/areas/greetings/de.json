@@ -1,6 +1,6 @@
 {
  "title": "Grüße und Höflichkeit",
- "subtitle": "Was man sagt, wenn man sich begegnet.",
+ "subtitle": "Freut mich!",
  "words": {
   "to-thank": { "text": "danken" },
   "name": { "text": "Name", "forms": { "pl": "die Namen" }, "grammar": { "article": "der" } },

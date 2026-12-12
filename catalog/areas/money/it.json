@@ -1,6 +1,6 @@
 {
  "title": "Soldi e prezzi",
- "subtitle": "Quanto costa una cosa e come si paga.",
+ "subtitle": "Tenga il resto!",
  "words": {
   "price": { "text": "prezzo", "grammar": { "article": "il" } },
   "to-cost": { "text": "costare" },

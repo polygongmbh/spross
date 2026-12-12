@@ -1,6 +1,6 @@
 {
  "title": "Trovare la strada",
- "subtitle": "La risposta alla domanda «come ci arrivo?».",
+ "subtitle": "Sempre dritto!",
  "words": {
   "straight-ahead": { "text": "dritto", "accepts": ["diritto", "sempre dritto"] },
   "to-turn": { "text": "girare", "teaches": ["svoltare"] },

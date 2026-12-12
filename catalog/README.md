@@ -226,8 +226,8 @@ which carries every reference along (recordings, shipped and in the audio packs,
   Never the title again and never a fragment of it, and every area carries one in every language:
   a box where some shelves speak and others stay silent reads as unfinished.
   Lint holds both.
-  Unlike a realization it does not mirror:
-  each language says what its speakers would say (a room's is a short greeting, `Guten Appetit!` / `Bon appétit !` / `Karibu chakula!`),
+  Unlike a realization it does not mirror, nor need it relate across languages:
+  each language says what its speakers would say, its own idiom on its own terms,
   while the posters keep a longer sentence per room in `../../sprachposter/templates/subtitles.toml`.
 
 Realization fields — only `text` is required:

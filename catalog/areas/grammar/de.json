@@ -1,6 +1,6 @@
 {
  "title": "Grammatik",
- "subtitle": "Wortarten und Zeitformen benannt.",
+ "subtitle": "Ausnahmen bestätigen die Regel.",
  "words": {
   "verb": { "text": "Verb", "forms": { "pl": "die Verben" }, "grammar": { "article": "das" } },
   "noun": { "text": "Nomen", "teaches": ["Substantiv"], "grammar": { "article": "das", "plural": "=" } },

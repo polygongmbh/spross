@@ -1,6 +1,6 @@
 {
  "title": "Sprache lernen",
- "subtitle": "Wörter, Sätze und was sie bedeuten.",
+ "subtitle": "Was heißt das?",
  "words": {
   "meaning": { "text": "Bedeutung", "forms": { "pl": "die Bedeutungen" }, "grammar": { "article": "die" } },
   "to-translate": { "text": "übersetzen" },

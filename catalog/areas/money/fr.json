@@ -1,6 +1,6 @@
 {
  "title": "L'argent et les prix",
- "subtitle": "Ce que coûte une chose et comment on la règle.",
+ "subtitle": "Gardez la monnaie !",
  "words": {
   "price": { "text": "prix", "grammar": { "article": "le", "plural": "=" } },
   "to-cost": { "text": "coûter" },

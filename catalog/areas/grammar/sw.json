@@ -1,6 +1,6 @@
 {
  "title": "Sarufi",
- "subtitle": "Aina za maneno na nyakati, kwa majina yao.",
+ "subtitle": "Penye nia pana njia.",
  "words": {
   "verb": { "text": "kitenzi", "forms": { "pl": "vitenzi" } },
   "noun": { "text": "nomino", "grammar": { "plural": "=" } },
