@@ -143,6 +143,7 @@ private fun Tile(
             // why: pinned to the tile's corner rather than appended after the word, and
             // faded in rather than snapping in alongside the fill.
             mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).size(20.dp).alpha(markAlpha)) }
+            if (!faceShows) CardTurn.BackMark()
         }
     }
 }

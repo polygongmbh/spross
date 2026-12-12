@@ -255,6 +255,8 @@ private fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: M
                     )
                 }
             }
+        } else {
+            CardTurn.BackMark()
         }
     }
 }

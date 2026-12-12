@@ -48,6 +48,16 @@ object SprossIcons {
         fill = SolidColor(Color.Black),
     ).build()
 
+    /** The back of a face-down card. */
+    val Leaf = stroked("Leaf") {
+        moveTo(5f, 19f)
+        curveTo(4f, 10f, 10f, 4f, 20f, 4f)
+        curveTo(20f, 14f, 14f, 20f, 5f, 19f)
+        close()
+        moveTo(5f, 19f); lineTo(13f, 11f)
+        moveTo(5f, 19f); lineTo(3f, 21f)
+    }
+
     /** Confirmed — a right answer, the verdict that says it came. */
     val Check = stroked("Check") {
         moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 6.5f)
