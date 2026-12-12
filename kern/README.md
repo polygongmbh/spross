@@ -29,6 +29,7 @@ The engine's own semantics are below. Each element the learner meets has a page 
 `../docs/review.md` (what a prompt shows, the turn, the card on screen),
 `../docs/scheduling.md` (the evidence behind FSRS-6 and the retry ladder),
 `../docs/audio.md` (when and how a word is spoken),
+`../docs/placement.md` (starting a box grown),
 `../docs/watch-and-widgets.md` (the wrist and the tiles);
 and the machinery behind them:
 `../docs/snapshots.md` (the box document and the watch/widget wire),
@@ -182,6 +183,8 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the words a brief hands over as known, and the word scramble's pool.
   Deliberately distinct.
   `MATURED_STABILITY` (120 days) splits the settled words for the tree's fruit and nothing else.
+- **A placed word is the one schedule not replayed from its log alone**:
+  a placement seeds it in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
 - **Weight optimization stays out of scope.**
 
 ## 6. Box / Session semantics

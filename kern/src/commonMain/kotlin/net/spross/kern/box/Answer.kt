@@ -1,6 +1,7 @@
 package net.spross.kern.box
 
 import kotlin.math.max
+import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import kotlin.time.Instant
@@ -8,7 +9,9 @@ import net.spross.kern.fsrs.FsrsParameters
 import net.spross.kern.fsrs.FsrsScheduler
 import net.spross.kern.fsrs.SchedulerState
 import net.spross.kern.model.BoxConfig
+import net.spross.kern.model.CardPhase
 import net.spross.kern.model.CardScheduling
+import net.spross.kern.model.CardSeed
 import net.spross.kern.model.Rating
 import net.spross.kern.model.ReviewLogEntry
 
@@ -60,9 +63,9 @@ internal fun CardScheduling.answered(
     scheduler: FsrsScheduler,
 ): CardScheduling {
     val introducing = memory == null
-    // why: elapsed comes from the last answer, never from `due` — overdue reviews
-    // must credit the real elapsed time.
-    val last = log.lastOrNull()?.date
+    // why: elapsed comes from the last answer, or the placement before any, never from `due` —
+    // overdue reviews must credit the real elapsed time.
+    val last = log.lastOrNull()?.date ?: seed?.at
     val elapsedDays =
         if (introducing || last == null) 0.0 else max(0.0, (at - last).toDouble(DurationUnit.DAYS))
     val outcome = scheduler.review(SchedulerState(phase, stepIndex, memory), elapsedDays, rating)
@@ -78,7 +81,7 @@ internal fun CardScheduling.answered(
 /**
  * The schedule a log implies: every answer applied in the order it was RECORDED — a watch
  * answer can arrive dated before the one already logged — and then the stored [due], which
- * the log cannot give back.
+ * the log cannot give back. A placed card's answers start from its [seed].
  */
 internal fun replayed(
     cardId: String,
@@ -86,9 +89,28 @@ internal fun replayed(
     log: List<ReviewLogEntry>,
     suspended: Boolean,
     scheduler: FsrsScheduler,
+    seed: CardSeed? = null,
 ): CardScheduling {
     require(log.isNotEmpty()) { "replaying $cardId needs at least one answer" }
-    val base = CardScheduling(cardId = cardId, suspended = suspended)
-    return log.fold(base) { sched, entry -> sched.answered(entry.rating, entry.date, scheduler) }
-        .copy(due = due)
+    return log.fold(origin(cardId, seed).copy(suspended = suspended)) { sched, entry ->
+        sched.answered(entry.rating, entry.date, scheduler)
+    }.copy(due = due)
 }
+
+/**
+ * The schedule before its first answer: New, or — where a placement seeded it — Review at the seed's memory,
+ * due once its stability has passed.
+ */
+internal fun origin(cardId: String, seed: CardSeed?): CardScheduling = if (seed == null) {
+    CardScheduling(cardId = cardId)
+} else {
+    CardScheduling(
+        cardId = cardId,
+        phase = CardPhase.Review,
+        memory = seed.memory,
+        due = seed.at + (seed.memory.stability * SECONDS_PER_DAY).roundToLong().seconds,
+        seed = seed,
+    )
+}
+
+private const val SECONDS_PER_DAY = 86_400.0

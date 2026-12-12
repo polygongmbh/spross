@@ -17,6 +17,9 @@ Neighbors: the engine contract `../kern/README.md`, what the watch and widgets d
   A deletion travels as a record of when it happened — a card forgotten, an own word taken out, the box reset —
   so it beats whatever older progress the other copy still holds, and an answer given after it stands.
   The records are optional fields, so a file written before them still loads and the schema stayed at its number.
+- **A placement travels as optional fields too** — each placed card's seed beside its log (`placed`), the choice in `placement`:
+  an app older than placement reads past them, shows those words as unseen and keeps every answer;
+  the seeds stay on the server's copy, since a merge drops a placement only for a deletion record or an older answer.
 
 ## The snapshots
 

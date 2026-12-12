@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// What the settings hold: known language (source),
-/// learning language (target, one box each), learner name,
+/// learning language (target, one box each), the level the box was placed at (`PlacementSettingsRow`), learner name,
 /// read-aloud source (`SettingsAudioRow`, only where the language has a sound),
 /// practice reminders (`SettingsRemindersRow`), sync (`SyncRow`), backup, restart tutorial, reset.
 /// The profile persists in UserDefaults + the box document.
@@ -11,6 +11,8 @@ struct BoxSettingsSection: View {
 
     @State private var confirmingReset = false
     @State private var pendingResetExport: BackupFile?
+    /// A pick whose learning language has no box on this device yet, waiting on its level.
+    @State private var pendingTarget: PendingTarget?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.lg) {
@@ -20,6 +22,8 @@ struct BoxSettingsSection: View {
 
             VStack(alignment: .leading, spacing: Theme.spacing.lg) {
                 profileRow
+                Divider().overlay(Theme.colors.separator)
+                PlacementSettingsRow(model: model)
                 Divider().overlay(Theme.colors.separator)
                 LearnerNameRow(model: model)
                 // why: nothing can say this language — a row whose every option is silence
@@ -41,6 +45,11 @@ struct BoxSettingsSection: View {
                 }
             }
             .panelSurface()
+            .paneSheet(item: $pendingTarget) { pending in
+                PlacementStartSheet(model: model, source: pending.next.source, target: pending.target) { pick in
+                    switchPair(to: pending.next, placement: pick)
+                }
+            }
 
             SettingsAboutFooter(model: model)
         }
@@ -224,16 +233,38 @@ struct BoxSettingsSection: View {
     /// The pair kern picked, carried into the app's own persistence: an exchanged
     /// pair is one move (both boxes survive), a new known language re-joins in
     /// place, a new learned language opens that target's own box.
+    /// A learning language this device holds no box for asks for a level first (`PlacementStartSheet`).
     private func apply(_ next: LanguageChoices.Selection) {
+        guard let target = next.target, target != selection.target else {
+            switchPair(to: next, placement: nil)
+            return
+        }
+        Task {
+            if await model.holdsBox(target: target) {
+                switchPair(to: next, placement: nil)
+            } else {
+                pendingTarget = PendingTarget(next: next, target: target)
+            }
+        }
+    }
+
+    private func switchPair(to next: LanguageChoices.Selection, placement: PlacementPick?) {
         let current = selection
         if next.source == current.target, next.target == current.source {
-            model.swapLanguages()
+            model.swapLanguages(placement: placement)
             return
         }
         if next.source != current.source { model.switchSource(next.source) }
         // why: the target list is source-dependent, so a source tap can carry a
         // fallback target with it — that target has to follow into the box, or
         // the pair stays on one the new source cannot teach.
-        if let target = next.target, target != current.target { model.switchTarget(target) }
+        if let target = next.target, target != current.target { model.switchTarget(target, placement: placement) }
     }
+}
+
+/// A pair picked in settings, held while its new learning language asks for a level.
+private struct PendingTarget: Identifiable {
+    let next: LanguageChoices.Selection
+    let target: String
+    var id: String { "\(next.source)-\(target)" }
 }

@@ -5,7 +5,6 @@ import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlin.time.DurationUnit
 import net.spross.kern.fsrs.FsrsScheduler
-import net.spross.kern.model.CardScheduling
 import net.spross.kern.model.Rating
 
 /**
@@ -91,14 +90,14 @@ internal fun todayReport(state: BoxState, nowEpochMillis: Long, tzId: String): T
         if (sched.log.none { it.date >= start && it.date < end }) continue
         // why: replayed in recorded order, as the box itself was built, so each answer
         // sees the memory the scheduler held when it was asked.
-        var before = CardScheduling(cardId = sched.cardId)
+        var before = origin(sched.cardId, sched.seed)
         sched.log.forEachIndexed { index, entry ->
             val today = entry.date >= start && entry.date < end
             if (today) {
                 answers += 1
                 if (entry.rating == Rating.Again) missed += 1
-                if (index == 0) introduced += 1
-                val previous = before.log.lastOrNull()?.date
+                if (index == 0 && sched.seed == null) introduced += 1
+                val previous = before.log.lastOrNull()?.date ?: before.seed?.at
                 val memory = before.memory
                 if (previous != null && previous < start && memory != null) {
                     val elapsed = (entry.date - previous).toDouble(DurationUnit.DAYS)

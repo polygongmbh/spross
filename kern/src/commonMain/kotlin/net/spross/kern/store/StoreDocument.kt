@@ -8,16 +8,20 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+import net.spross.kern.box.BoxPlacement
 import net.spross.kern.box.OwnWord
 import net.spross.kern.box.OwnWords
 import net.spross.kern.box.ReportedIssue
 import net.spross.kern.box.fsrsParameters
+import net.spross.kern.box.origin
 import net.spross.kern.box.replayed
 import net.spross.kern.fsrs.FsrsScheduler
 import net.spross.kern.model.BoxConfig
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.CardScheduling
+import net.spross.kern.model.CardSeed
 import net.spross.kern.model.Language
+import net.spross.kern.model.MemoryState
 import net.spross.kern.model.Rating
 import net.spross.kern.model.ReviewLogEntry
 
@@ -29,8 +33,8 @@ internal const val STORE_SCHEMA_VERSION: Int = 2
  * envelope an export wraps every language in.
  *
  * A card is `[dueEpochSeconds, [[answerEpochSeconds, rating], …]]` and nothing else: memory,
- * phase and step are replayed from that log on the way in, so the file carries only
- * what a replay cannot give back. `due` is stored for that reason:
+ * phase and step are replayed from that log on the way in — from the seed a placement gave it ([placed]) where it has one —
+ * so the file carries only what a replay cannot give back. `due` is stored for that reason:
  * a retention or ladder change then moves future answers rather than reshuffling every pending date.
  * Timestamps are epoch seconds, which no timezone touches.
  */
@@ -43,6 +47,12 @@ internal data class StoredBoxDto(
     val source: String? = null,
     /** cardId → `[due, [[date, rating], …]]`, all seconds. */
     val cards: Map<String, JsonArray> = emptyMap(),
+    /**
+     * cardId → `[placedAt, stability, difficulty]`: the memory a placement seeded the card with, which its log starts from.
+     * A placed card nobody has answered yet is only here, its due following from the seed;
+     * kept apart from [cards] so an app older than placement reads past it rather than refusing the file.
+     */
+    val placed: Map<String, JsonArray> = emptyMap(),
     /** Out of rotation. A word suspended before it was ever answered is only an id here. */
     val suspended: List<String> = emptyList(),
     @SerialName("enqueued") val queued: List<String> = emptyList(),
@@ -59,6 +69,8 @@ internal data class StoredBoxDto(
     val ownWordsRemovedAt: Map<String, Long> = emptyMap(),
     /** When the box was last reset, seconds. */
     val resetAt: Long? = null,
+    /** The placement the box was given; absent where it never was. */
+    val placement: StoredPlacementDto? = null,
 )
 
 /** Every language in one document — what an export is, and nothing else. */
@@ -66,6 +78,13 @@ internal data class StoredBoxDto(
 internal data class StoreDocument(
     val schemaVersion: Int,
     val boxes: Map<String, StoredBoxDto> = emptyMap(),
+)
+
+/** `{through, at}`: the last area a placement seeded (absent for none) and when, seconds. */
+@Serializable
+internal data class StoredPlacementDto(
+    val through: String? = null,
+    val at: Long,
 )
 
 @Serializable
@@ -116,6 +135,7 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     // it says all it has to say in `suspended`.
     cards = box.scheduling.values.filter { it.log.isNotEmpty() }
         .associate { it.cardId to cardEntry(it) },
+    placed = box.scheduling.values.mapNotNull { sched -> sched.seed?.let { sched.cardId to seedEntry(it) } }.toMap(),
     suspended = box.scheduling.values.filter { it.suspended }.map { it.cardId }.sorted(),
     queued = box.queued,
     ownWords = box.ownWords.map { storedOwnWordDto(it) },
@@ -128,6 +148,7 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     forgottenAt = box.forgottenAt.mapValues { it.value.epochSeconds },
     ownWordsRemovedAt = box.ownWordsRemovedAt.mapValues { it.value.epochSeconds },
     resetAt = box.resetAt?.epochSeconds,
+    placement = box.placement?.let { StoredPlacementDto(it.throughArea, it.at.epochSeconds) },
 )
 
 private fun cardEntry(sched: CardScheduling): JsonArray = JsonArray(
@@ -136,6 +157,14 @@ private fun cardEntry(sched: CardScheduling): JsonArray = JsonArray(
         JsonArray(
             sched.log.map { JsonArray(listOf(JsonPrimitive(it.date.epochSeconds), JsonPrimitive(it.rating.value))) },
         ),
+    ),
+)
+
+private fun seedEntry(seed: CardSeed): JsonArray = JsonArray(
+    listOf(
+        JsonPrimitive(seed.at.epochSeconds),
+        JsonPrimitive(seed.memory.stability),
+        JsonPrimitive(seed.memory.difficulty),
     ),
 )
 
@@ -201,11 +230,19 @@ private fun JsonElement.asMap(): Map<String, JsonElement> =
 private fun StoredBoxDto.toStored(target: Language): StoredBox {
     val scheduler = FsrsScheduler(BoxConfig.product().fsrsParameters())
     val suspendedIds = suspended.toSet()
+    val seeds = placed.entries.associate { (cardId, entry) -> cardId to entry.toSeed("$target, card \"$cardId\"") }
     val answered = cards.entries.associate { (cardId, entry) ->
-        cardId to entry.toScheduling(cardId, target, cardId in suspendedIds, scheduler)
+        cardId to entry.toScheduling(cardId, target, cardId in suspendedIds, scheduler, seeds[cardId])
     }
-    // A suspension with no answers behind it: the husk the box holds it as.
-    val husks = suspendedIds.filter { it !in cards }.associateWith { id ->
+    val unanswered = seeds.filterKeys { it !in cards }.mapValues { (id, seed) ->
+        try {
+            origin(id, seed).copy(suspended = id in suspendedIds)
+        } catch (e: IllegalArgumentException) {
+            storeFail("$target: placed id \"$id\" is not a card id (${e.message})")
+        }
+    }
+    // A suspension with no answers or placement behind it: the husk the box holds it as.
+    val husks = suspendedIds.filter { it !in cards && it !in seeds }.associateWith { id ->
         try {
             CardScheduling(cardId = id, suspended = true)
         } catch (e: IllegalArgumentException) {
@@ -214,7 +251,7 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
     }
     return StoredBox(
         source = source,
-        scheduling = answered + husks,
+        scheduling = answered + unanswered + husks,
         queued = queued,
         ownWords = ownWords.map { it.toDomain(target) },
         reportedIssues = reportedIssues.associate { it.cardId to it.toDomain(target) },
@@ -224,6 +261,7 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
         forgottenAt = forgottenAt.mapValues { Instant.fromEpochSeconds(it.value) },
         ownWordsRemovedAt = ownWordsRemovedAt.mapValues { Instant.fromEpochSeconds(it.value) },
         resetAt = resetAt?.let { Instant.fromEpochSeconds(it) },
+        placement = placement?.let { BoxPlacement(it.through, Instant.fromEpochSeconds(it.at)) },
     )
 }
 
@@ -232,6 +270,7 @@ private fun JsonArray.toScheduling(
     target: String,
     suspended: Boolean,
     scheduler: FsrsScheduler,
+    seed: CardSeed?,
 ): CardScheduling {
     val where = "$target, card \"$cardId\""
     if (size != 2) storeFail("$where: expected [due, log], got $size entries")
@@ -240,11 +279,25 @@ private fun JsonArray.toScheduling(
         .map { it.toLogEntry(where) }
     if (entries.isEmpty()) storeFail("$where: a stored card carries at least one answer")
     return try {
-        replayed(cardId, due, entries, suspended, scheduler)
+        replayed(cardId, due, entries, suspended, scheduler, seed)
     } catch (e: IllegalArgumentException) {
         storeFail("$where: ${e.message}")
     }
 }
+
+private fun JsonArray.toSeed(where: String): CardSeed {
+    if (size != 3) storeFail("$where: expected [placedAt, stability, difficulty], got $size entries")
+    val stability = days(this[1], where)
+    if (stability <= 0.0) storeFail("$where: a placed stability is positive, got $stability")
+    return CardSeed(
+        at = Instant.fromEpochSeconds(seconds(this[0], where)),
+        memory = MemoryState(stability = stability, difficulty = days(this[2], where)),
+    )
+}
+
+private fun days(element: JsonElement, where: String): Double =
+    (element as? JsonPrimitive)?.content?.toDoubleOrNull()?.takeIf { it.isFinite() }
+        ?: storeFail("$where: \"$element\" is not a number")
 
 private fun JsonElement.toLogEntry(where: String): ReviewLogEntry {
     val pair = this as? JsonArray ?: storeFail("$where: a log entry is not an array")

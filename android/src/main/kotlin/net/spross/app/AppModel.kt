@@ -244,13 +244,18 @@ class AppModel(app: Application) : AndroidViewModel(app) {
      * last question the app asks, so the round it was made for opens straight away rather
      * than behind one more button on Home. A language change from the settings passes
      * false: it must not raise a session over the screen you were reading, and it stays
-     * on the screen it was made from.
+     * on the screen it was made from. [placement] is how much of the target the learner said they know.
      */
-    fun completeOnboarding(source: String, target: String, thenPractice: Boolean = false) {
+    fun completeOnboarding(
+        source: String,
+        target: String,
+        thenPractice: Boolean = false,
+        placement: PlacementPick? = null,
+    ) {
         profile.set(source, target)
         val from = screen
         viewModelScope.launch {
-            activate(source, target, if (thenPractice) Screen.Home else from)
+            activate(source, target, if (thenPractice) Screen.Home else from, placement)
             if (!thenPractice) return@launch
             // why: the coaching arms with the round that actually opens — an install with
             // nothing to practice yet must not carry it into some later round.
@@ -286,8 +291,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
      * Join the pair and stand the box up on it. [landing] is where the learner ends up —
      * the caller knows where they came FROM, and this has no back stack to read it off;
      * null stays on whatever screen stands once the box is up (a sync).
+     * [placement] grows a box the device does not hold yet; a box it holds opens untouched.
      */
-    internal suspend fun activate(source: String, target: String, landing: Screen?) {
+    internal suspend fun activate(source: String, target: String, landing: Screen?, placement: PlacementPick? = null) {
         val cat = catalog ?: return
         switchingLanguage = true
         try {
@@ -310,8 +316,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             // it belongs on the thread that has to draw the first frame. The hub reads the atlas
             // and the calendars on every composition, so they are built here, once per pair.
             val (opened, pairAtlas, pairDates) = withContext(Dispatchers.Default) {
+                val joined = BoxEngine.open(saved, cat.join(source, target), JoinStamp(source, target, cat.fingerprint))
                 Triple(
-                    BoxEngine.open(saved, cat.join(source, target), JoinStamp(source, target, cat.fingerprint)),
+                    if (saved == null && placement != null) joined.copy(box = joined.box.placed(placement, now())) else joined,
                     cat.countryDrillContent(source, target),
                     cat.dateDrillContent(source, target),
                 )

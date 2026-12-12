@@ -237,8 +237,9 @@ final class AppModel {
     /// The end of the ONLY first-run path — the pick, then the round it was made for.
     /// Not `activate`, which every later language change goes through too: a switch in
     /// the box's settings must not raise a session over the screen you were reading.
-    func completeOnboarding(source: String, target: String) async {
-        await activate(source: source, target: target)
+    /// `placement` is the level the pair's page asked; nil where it did not ask.
+    func completeOnboarding(source: String, target: String, placement: PlacementPick?) async {
+        await activate(source: source, target: target, placement: placement)
         // why: the picker is the last question the app asks. Landing on Home to press
         // one more button makes the first round something you have to go and find — and
         // the coaching arms with that round, never ahead of a round nothing can open.
@@ -258,8 +259,8 @@ final class AppModel {
     }
 
     /// Load the target's box from disk and open it on the catalog join
-    /// (`BoxEngine.open`).
-    func activate(source: String, target: String) async {
+    /// (`BoxEngine.open`). A `placement` seeds a box the device did not hold; an existing box opens untouched.
+    func activate(source: String, target: String, placement: PlacementPick? = nil) async {
         // why: a debounced save may still be holding the box being left behind,
         // and loading another target replaces it — `swapLanguages` promises the
         // outgoing box is on disk, so write it before believing that.
@@ -283,6 +284,7 @@ final class AppModel {
                                                            catalogFingerprint: catalog.fingerprint))
             }.value
             var state = opened.box
+            if saved == nil, let placement { state = Self.placed(state, placement) }
             #if DEBUG
             // UI-test hook: `-uitest-grown 0.6` grows the box to that age with real schedules
             // (`SampleBox`), so the Box screens show a grown box; saved like any answer.

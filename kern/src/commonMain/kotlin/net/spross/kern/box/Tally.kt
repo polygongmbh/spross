@@ -8,7 +8,7 @@ import net.spross.kern.model.CardScheduling
  * The kinds are the rule; the words, the plurals and the separator between them are the platform's.
  */
 enum class TallyPartKind {
-    /** A card's first answer — introduction is the first answer, whatever it did to the card. */
+    /** A card's first answer — introduction is the first answer, whatever it did to the card; a placed card was never introduced. */
     Introduced,
 
     /** Any other answer that did not carry the card across the settled bar. */
@@ -27,7 +27,7 @@ data class TallyPart(val kind: TallyPartKind, val count: Int)
  * which no graduating rating reaches alone.
  */
 internal fun tallyKind(before: CardScheduling, after: CardScheduling): TallyPartKind = when {
-    before.log.isEmpty() -> TallyPartKind.Introduced
+    before.memory == null -> TallyPartKind.Introduced
     !Statistics.hasSettled(before) && Statistics.hasSettled(after) -> TallyPartKind.Settled
     else -> TallyPartKind.Reviewed
 }

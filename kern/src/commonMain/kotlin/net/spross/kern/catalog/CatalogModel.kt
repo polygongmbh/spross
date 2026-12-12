@@ -19,7 +19,14 @@ data class AreaGroup(
      * Total over [areas]: the parser requires an emoji on every entry.
      */
     val areaEmojis: Map<String, String>,
-)
+) {
+    /**
+     * The heading in [source], then [Catalog.FALLBACK_SOURCE], then the id itself —
+     * a manifest that forgot one language still names its group, and one named by its id is a visible content bug rather than a blank.
+     */
+    fun title(source: Language): String =
+        titles[source] ?: titles[Catalog.FALLBACK_SOURCE] ?: id.replaceFirstChar { it.uppercaseChar() }
+}
 
 /** A target language a source can learn, with its joinable concept count. */
 data class AvailableTarget(

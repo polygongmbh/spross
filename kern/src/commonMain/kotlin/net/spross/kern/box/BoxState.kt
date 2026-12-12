@@ -63,5 +63,7 @@ data class BoxState(
     val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
     /** When the learner last reset the box ([BoxEngine.reset]); null where they never have. */
     val resetAt: Instant? = null,
+    /** How much of the target the learner said they knew ([BoxEngine.place]); null where they were never asked. */
+    val placement: BoxPlacement? = null,
 )
 

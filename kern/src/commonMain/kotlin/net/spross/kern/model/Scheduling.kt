@@ -28,6 +28,16 @@ data class ReviewLogEntry(
 )
 
 /**
+ * Where a placed card's memory starts (`BoxEngine.place`): the learner said they know the word,
+ * so its schedule opens in Review at [memory] rather than from a first answer.
+ * The one memory a log cannot give back, so the store keeps it beside the log.
+ */
+data class CardSeed(
+    val at: Instant,
+    val memory: MemoryState,
+)
+
+/**
  * ONE schedule per card (user ruling 2026-07-22): production and recognition
  * reviews alternate as PRESENTATIONS of the same memory — see [presentationRole].
  * Keyed by [cardId] in every scheduling map.
@@ -43,6 +53,8 @@ data class CardScheduling(
     val suspended: Boolean = false,
     /** Appended on EVERY answer, including same-day retries. */
     val log: List<ReviewLogEntry> = emptyList(),
+    /** What the log starts from where a placement seeded the card; null where it started from its first answer. */
+    val seed: CardSeed? = null,
 ) {
     init {
         require(cardId.isNotEmpty() && '|' !in cardId) { "invalid cardId: $cardId" }

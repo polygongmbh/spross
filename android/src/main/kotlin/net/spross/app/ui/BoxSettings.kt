@@ -40,6 +40,7 @@ import kotlinx.coroutines.withContext
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.audioSources
+import net.spross.app.holdsBox
 import net.spross.app.restartOnboarding
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
@@ -80,11 +81,14 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
     }
     val targetName = LanguageChoices.name(box.joinStamp.target, catalog.languages[box.joinStamp.target])
 
+    // A pair whose target the device holds no box for, waiting on the level question.
+    var asking by remember { mutableStateOf<Pair<String, String>?>(null) }
+
     fun apply(next: LanguageChoices.Selection) {
         // why: a tap on the row already in force must not rebuild the box — re-joining is
         // neither free nor silent.
         appliedPair(next, selection)?.let { (source, target) ->
-            model.completeOnboarding(source, target)
+            if (model.holdsBox(target)) model.completeOnboarding(source, target) else asking = source to target
         }
     }
 
@@ -130,6 +134,7 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
                 }
             }
         }
+        Panel { PlacementSetting(model, box) }
         Panel { LearnerNameSetting(model) }
         // why: nothing can say this language — a row whose every option is silence is not a
         // choice, and the two "on" segments would both promise a sound that cannot be made.
@@ -170,6 +175,19 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
             }
         }
         AboutFooter(model)
+    }
+
+    asking?.let { (source, target) ->
+        NewLanguageSheet(
+            catalog = catalog,
+            source = source,
+            target = target,
+            onStart = { pick ->
+                asking = null
+                model.completeOnboarding(source, target, placement = pick)
+            },
+            onDismiss = { asking = null },
+        )
     }
 
     if (confirmingReset) {

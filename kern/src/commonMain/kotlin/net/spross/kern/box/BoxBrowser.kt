@@ -102,9 +102,7 @@ object BoxBrowser {
      * The catalog's groups in manifest order, each filtered to the areas [areaNames] lists;
      * a group left holding none of them drops out rather than standing empty.
      *
-     * Titles read in [source], then [Catalog.FALLBACK_SOURCE], then the group id itself —
-     * a manifest that forgot one language still names its shelf,
-     * and a shelf named by its id is a visible content bug rather than a blank heading.
+     * Titles read in [source] ([AreaGroup.title]).
      */
     fun sections(catalog: Catalog, stats: BoxStatistics, source: Language): List<AreaGroupSection> {
         val present = areaNames(catalog, stats).toSet()
@@ -113,9 +111,7 @@ object BoxBrowser {
             if (areas.isEmpty()) return@mapNotNull null
             AreaGroupSection(
                 id = group.id,
-                title = group.titles[source]
-                    ?: group.titles[Catalog.FALLBACK_SOURCE]
-                    ?: group.id.replaceFirstChar { it.uppercaseChar() },
+                title = group.title(source),
                 areas = areas,
             )
         }

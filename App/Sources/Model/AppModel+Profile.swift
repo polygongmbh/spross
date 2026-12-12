@@ -58,21 +58,22 @@ extension AppModel {
         Task { await fetchRecordings() }
     }
 
-    func switchTarget(_ newTarget: String) {
+    /// `placement` seeds the new target's box where the device holds none yet.
+    func switchTarget(_ newTarget: String, placement: PlacementPick? = nil) {
         guard let box, box.joinStamp.target != newTarget else { return }
         let source = box.joinStamp.source
-        Task { await activate(source: source, target: newTarget) }
+        Task { await activate(source: source, target: newTarget, placement: placement) }
     }
 
     /// Picking the OTHER side's language swaps the pair. Both boxes survive:
     /// the current target's box is already persisted on disk, and `activate`
     /// loads (or bootstraps) the new target's box re-joined under the new
     /// source — schedules are per-target documents keyed by card id.
-    func swapLanguages() {
+    func swapLanguages(placement: PlacementPick? = nil) {
         guard let stamp = box?.joinStamp else { return }
         // why: stamp.source != stamp.target always holds, so the swapped pair
         // keeps the invariant and `activate` accepts it.
-        Task { await activate(source: stamp.target, target: stamp.source) }
+        Task { await activate(source: stamp.target, target: stamp.source, placement: placement) }
     }
 
     // MARK: - UI-chrome locale

@@ -49,7 +49,7 @@ private const val GRID_COLUMNS = 3
  * setting, so a large reader gets two columns and the largest one column rather than an ellipsis.
  */
 @Composable
-private fun gridColumns(): Int {
+internal fun gridColumns(): Int {
     val scale = LocalDensity.current.fontScale
     return when {
         scale >= 1.6f -> 1
@@ -78,7 +78,7 @@ private fun gridColumns(): Int {
  *
  * One side stands open as compact tiles rather than hiding the other's list: both
  * questions fit the page at once, and a pick is answered on the side it was made and
- * kept in view on the other ([LanguageTile]).
+ * kept in view on the other ([ChoiceTile]).
  */
 @Composable
 fun OnboardingScreen(model: AppModel) {
@@ -102,11 +102,16 @@ fun OnboardingScreen(model: AppModel) {
     // the only way back here is process death, where the join is gone anyway.
     var starting by remember { mutableStateOf(false) }
     val chrome = remember(source) { Chrome.forSource(source) }
+    val placement = rememberPlacementCards(catalog, source, target) {
+        target?.let { catalog.join(source, it) }.orEmpty()
+    }
+    val draft = rememberSaveable(saver = PlacementDraft.saver) { PlacementDraft.fresh() }
     val choices = remember(catalog, source, target) {
         LanguageChoices.targetChoices(catalog, LanguageChoices.Selection(source, target))
     }
 
     fun apply(sel: LanguageChoices.Selection) {
+        if (sel.source != source || sel.target != target) draft.forgetPair()
         source = sel.source
         target = sel.target
     }
@@ -161,6 +166,18 @@ fun OnboardingScreen(model: AppModel) {
                     apply(LanguageChoices.pickTarget(picked, code))
                 }
 
+                target?.let {
+                    PlacementQuestion(
+                        chrome = chrome,
+                        heading = chrome.onboardingLevelQuestion.format(LanguageChoices.name(it, catalog.languages[it])),
+                        catalog = catalog,
+                        source = source,
+                        target = it,
+                        placement = placement,
+                        draft = draft,
+                    )
+                }
+
                 NameSection(chrome, name) { name = it }
 
                 OnboardingPrimary(chrome.commonNext, enabled = target != null) {
@@ -179,7 +196,9 @@ fun OnboardingScreen(model: AppModel) {
                         starting = true
                         // A blank field is no name at all, which is what it looked like.
                         model.renameLearner(name)
-                        model.completeOnboarding(source, it, thenPractice = true)
+                        // A restart opened past the question, onto a box a placement leaves untouched.
+                        val pick = placement?.takeIf { joined == null }?.let { cards -> draft.pick(cards.ladder) }
+                        model.completeOnboarding(source, it, thenPractice = true, placement = pick)
                     }
                 },
             )
@@ -205,7 +224,7 @@ private fun NameSection(chrome: Chrome, name: String, onName: (String) -> Unit) 
  * One side of the pair: its question, and its languages as compact tiles.
  *
  * Both sides stand open, so a tap is answered where the learner made it and
- * the other side keeps its pick in view ([LanguageTile]).
+ * the other side keeps its pick in view ([ChoiceTile]).
  */
 @Composable
 private fun PickerSection(
@@ -225,7 +244,7 @@ private fun PickerSection(
                     horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
                 ) {
                     row.forEach { code ->
-                        LanguageTile(
+                        ChoiceTile(
                             text = label(code),
                             picked = selected == code,
                             modifier = Modifier.weight(1f),
@@ -240,11 +259,11 @@ private fun PickerSection(
 }
 
 /**
- * One tile: the flag and the language's own name, the picked one tinted and edged
+ * One tile of a single choice — a language's flag and own name, or a level — the picked one tinted and edged
  * in the accent. The tint and the edge ARE the choice — no second control stands beside it.
  */
 @Composable
-private fun LanguageTile(text: String, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun ChoiceTile(text: String, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val palette = Theme.colors
     Box(
         modifier = modifier
