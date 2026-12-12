@@ -118,7 +118,9 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
  * A seeded word starts in Review at a stability falling across its own area, in word order,
  * from [FIRST_STABILITY] at the area's first word toward [LAST_STABILITY] at its last —
  * fruit ([MATURED_STABILITY]) to settled ([SETTLED_STABILITY]) —
- * with each placed area's run offset a fraction of a step from the one before, so the areas interleave.
+ * with each placed area's run offset a fraction of a step from the one before, so neighboring areas interleave.
+ * That span tapers across the placement, from the whole at the first area to [FRONTIER_SHARE] of it at the last,
+ * where the check is least sure: the edge comes due within weeks for real reviews to confirm or lapse, while the core stays settled.
  * The seeded span comes due spread over months rather than in one wave, each day mixing areas
  * rather than going through one area after another, and within an area the later words, where a placement is likelier wrong, come first.
  * Its difficulty is a first Good's, neither a word found hard nor one the scheduler would inflate.
@@ -133,6 +135,9 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
 internal object Placing {
     const val FIRST_STABILITY: Double = 150.0
     const val LAST_STABILITY: Double = 45.0
+
+    /** The frontier area's share of the span; its last word stays past the growing bar ([GROWING_STABILITY]), so its phrases unlock. */
+    const val FRONTIER_SHARE: Double = 0.2
     const val PHRASE_LAG_DAYS: Double = 1.0
 
     /**
@@ -164,13 +169,15 @@ internal object Placing {
 
     /**
      * Each placed word → its seed: word j of an area's n, in the k-th of K placed areas,
-     * at the share (j + k/K) / n of the way from [FIRST_STABILITY] to [LAST_STABILITY].
+     * at the share (j + k/K) / n of the way from [FIRST_STABILITY] to [LAST_STABILITY],
+     * scaled linearly from the whole at the first area to [FRONTIER_SHARE] at the last.
      */
     private fun wordSeeds(shelves: List<PlacementShelf>): Map<String, Double> =
         shelves.withIndex().flatMap { (k, shelf) ->
+            val scale = 1 - (1 - FRONTIER_SHARE) * k / maxOf(shelves.size - 1, 1)
             shelf.words.withIndex().map { (j, id) ->
                 val share = (j + k.toDouble() / shelves.size) / shelf.words.size
-                id to rounded(FIRST_STABILITY - (FIRST_STABILITY - LAST_STABILITY) * share)
+                id to rounded(scale * (FIRST_STABILITY - (FIRST_STABILITY - LAST_STABILITY) * share))
             }
         }.toMap()
 

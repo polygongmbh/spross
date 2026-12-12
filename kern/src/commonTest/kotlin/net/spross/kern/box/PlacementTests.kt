@@ -125,16 +125,15 @@ class PlacementTests {
         assertEquals(PlacementLevel.Starting, ladder.level(null))
     }
 
-    /** Each area falls from fruit to settled in word order, and the areas interleave rather than come due one after another. */
+    /** Each area falls in word order, and an earlier area seeds stronger than the frontier's, where the check is least sure. */
     @Test
-    fun twoAreasInterleave() {
-        val box = placed(PlacementLevel.GettingBy)
+    fun theFrontierSeedsWeakerThanTheCore() {
+        val box = placed(PlacementLevel.Comfortable)
         val stability = { n: Int -> box.scheduling.getValue(Box.id(n)).memory!!.stability }
         val first = (1..10).map(stability)
-        val second = (11..20).map(stability)
-        assertTrue(first.first() >= MATURED_STABILITY && second.last() >= SETTLED_STABILITY && second.last() < MATURED_STABILITY)
+        val frontier = (21..30).map(stability)
         assertEquals(first.sortedDescending(), first)
-        assertTrue(first[0] > second[0] && second[0] > first[1])
+        assertTrue(first.zip(frontier).all { (core, edge) -> core > edge })
     }
 
     @Test

@@ -57,16 +57,23 @@ with an assessment or just basic judgement and start with a grown orchard."
   so the streak, the day tallies, the heatmap and the retention figures see nothing of it;
   only the check's own answers count.
 - **Seeds fall from 150 to 45 days across each area, and the areas interleave** (owner, 2026-12):
-  every area spans fruit to settled blossom,
+  every area falls from its first word to its last,
   the seeded span comes due spread over months rather than in one wave,
   each review day mixes areas,
   and within an area the later words, where a placement is likelier wrong, come first.
+- **The span tapers toward the frontier** (owner, 2026-12, replacing a cliff where the frontier's area was seeded as firmly as the first):
+  the first placed area keeps the whole span,
+  and each later one shrinks linearly to a fifth at the frontier, about 30 to 9 days.
+  The edge, where the check is least sure, comes due within weeks and real reviews confirm or lapse it,
+  while the core stays settled;
+  past the edge, the check's booked answers carry what it saw.
 - **A placed area is placed whole** (owner, 2026-12), its phrases and idioms with its words,
   so the box's count and the area bars read as a learner at that level expects.
 - **Phrases follow their words**: each comes due a day after the last word it leans on,
   so the learner meets the words again before the sentence nobody has asked yet.
   Otherwise every phrase of the placed areas would unlock at once and lead the first rounds as new cards.
-- A placed word counts as met and settled everywhere — progress, the area marks, the boards of pairs, the memory game, a brief's known words —
+- A placed word counts as met everywhere — progress, the area marks, the boards of pairs, the memory game, a brief's known words —
+  as settled in the core and as growing toward the edge,
   and its first answer is a review, not an introduction: that is the point of a grown orchard.
 
 ## One flow
