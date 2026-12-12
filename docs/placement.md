@@ -14,10 +14,7 @@ with an assessment or just basic judgement and start with a grown orchard."
   Not CEFR: the catalog is curated around situations rather than a syllabus,
   and its order is already the order the box teaches in.
 - The figures are the join's, not the catalog's: coverage differs between pairs, so each pair counts its own words.
-- Single words alone.
-  A phrase's lesson is the sentence, so phrases stay unscheduled
-  and unlock from their seeded words through the usual gate;
-  the first rounds after a high placement bring those phrases in before the next shelf's words.
+- The floors count single words; a placement covers their areas whole (below).
 - The last shelf is never placed, so a placement always leaves something to learn.
 
 ## The check
@@ -56,16 +53,31 @@ An optional short check raises the floor where the learner's words reach further
   the seeded span comes due spread over months rather than in one wave,
   and the frontier — where a placement is likeliest wrong — comes first.
   The difficulty is a first Good's.
+- **A placed area is placed whole** (owner, 2026-12): its phrases and idioms with its words,
+  so the box's count and the area bars read as a learner at that level expects —
+  standalone expressions such as greetings name no words to follow.
+  A phrase in a later area is placed once every word it is built from is.
+  Such a card starts at half the seed it leans on — its weakest word's, or the word's before it in the order:
+  the learner knows the words, but nobody has asked the sentence,
+  and following its words spreads these cards over the same months.
+  Otherwise every phrase of the placed shelves would unlock at once and lead the first rounds as new cards, ahead of the next shelf's words.
 - A wrong placement corrects itself:
   a placed word's first review is an ordinary turn, and a miss lapses it onto the ordinary ladder.
 - A placed word counts as met and settled everywhere — progress, the area marks, the boards of pairs, the memory game, a brief's known words —
   which is the point of a grown orchard; its first answer is a review, not an introduction.
 
+## Areas to start with
+
+- Setup offers the areas past the frontier, any number of them or none (`BoxEngine.start`):
+  the picked ones are queued in the list's order and lead the first rounds,
+  and none takes the areas in the box's own order.
+- A level raised past a picked area drops just that one, since its words are placed.
+
 ## Adjusting
 
 - One call places a new box and adjusts an existing one (`BoxEngine.place`):
-  raising seeds the single words up to the new frontier that the box has not scheduled or queued;
-  lowering takes back the placed words past it that nobody has answered or suspended.
+  raising seeds the cards of the areas up to the new frontier, and the phrases built from their words, that the box has not scheduled or queued;
+  lowering takes back the placed cards past it that nobody has answered or suspended.
   A word answered since its placement is the learner's own progress and stays.
 - The box records the choice (`BoxPlacement`), so the settings row names a level and a count
   rather than guessing them back from the seeds.

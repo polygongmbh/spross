@@ -6,10 +6,23 @@ import SprossKern
 struct PlacementDraft: Equatable {
     var level: PlacementLevel = .starting
     var throughArea: String?
-    /// The area to start with; nil takes the areas in order.
-    var startArea: String?
+    /// The areas to start with; none takes the areas in order.
+    var startAreas: Set<String> = []
 
-    var pick: PlacementPick { PlacementPick(throughArea: throughArea, startArea: startArea) }
+    /// The picked areas in the list's order.
+    func orderedStartAreas(on ladder: PlacementLadder?) -> [String] {
+        ladder?.areasAfter(throughArea: throughArea).filter { startAreas.contains($0) } ?? []
+    }
+
+    func pick(on ladder: PlacementLadder?) -> PlacementPick {
+        PlacementPick(throughArea: throughArea, startAreas: orderedStartAreas(on: ladder))
+    }
+
+    /// `area` picked or unpicked; nil picks none, the areas in order.
+    mutating func toggleStart(_ area: String?) {
+        guard let area else { startAreas = []; return }
+        if startAreas.contains(area) { startAreas.remove(area) } else { startAreas.insert(area) }
+    }
 
     /// A level tapped: its floor, discarding any check.
     mutating func choose(_ level: PlacementLevel, on ladder: PlacementLadder?) {
@@ -31,8 +44,8 @@ struct PlacementDraft: Equatable {
     }
 
     private mutating func keepStartArea(on ladder: PlacementLadder?) {
-        guard let startArea, let ladder else { return }
-        if !ladder.areasAfter(throughArea: throughArea).contains(startArea) { self.startArea = nil }
+        guard let ladder else { return }
+        startAreas = Set(orderedStartAreas(on: ladder))
     }
 }
 
@@ -132,8 +145,8 @@ struct PlacementSection: View {
         }
         .paneSheet(isPresented: $pickingArea) {
             if let pair {
-                PlacementAreaPicker(pair: pair, throughArea: draft.throughArea, selected: draft.startArea) {
-                    draft.startArea = $0
+                PlacementAreaPicker(pair: pair, throughArea: draft.throughArea, selected: draft.startAreas) {
+                    draft.toggleStart($0)
                 }
                 .environment(\.locale, locale)
             }
@@ -147,8 +160,11 @@ struct PlacementSection: View {
                 .foregroundStyle(Theme.colors.textPrimary)
             Button { pickingArea = true } label: {
                 HStack(spacing: Theme.spacing.xs) {
-                    if let area = draft.startArea, let pair {
-                        Text(verbatim: "\(pair.naming.emoji(area: area)) \(pair.naming.title(area: area))")
+                    let areas = draft.orderedStartAreas(on: pair?.ladder)
+                    if let pair, !areas.isEmpty {
+                        Text(verbatim: areas.map { "\(pair.naming.emoji(area: $0)) \(pair.naming.title(area: $0))" }
+                            .joined(separator: ", "))
+                            .lineLimit(1)
                     } else {
                         Text("placement.shelf.pick")
                     }

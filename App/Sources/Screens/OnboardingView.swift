@@ -208,7 +208,7 @@ struct OnboardingView: View {
     @ViewBuilder
     private var placementSection: some View {
         if asksLevel, let target {
-            PlacementSection(pair: placementPair, languageName: LanguageNames.display(target, catalog: model.catalog),
+            PlacementSection(pair: placementPair, languageName: LanguageNames.inSentence(target, source: source, catalog: model.catalog),
                              draft: $placement)
         }
     }
@@ -224,7 +224,7 @@ struct OnboardingView: View {
     /// The level asked, where it was asked of the pair being started.
     private var placementPick: PlacementPick? {
         guard asksLevel, placementPair?.source == source, placementPair?.target == target else { return nil }
-        return placement.pick
+        return placement.pick(on: placementPair?.ladder)
     }
 
     // MARK: - What to call you

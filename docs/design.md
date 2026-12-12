@@ -15,7 +15,7 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
   (`OnboardingPage`, `OnboardingTourStop`). Only the tour commits, and it carries no way back:
   a mis-picked pair is changed in the box's own settings.
 - The pair's page also asks how much of the target the learner already knows (`../docs/placement.md`):
-  four levels with the words each places, an optional quick check that can raise it, and an area to start with.
+  four levels with the words each places, an optional quick check that can raise it, and any areas to start with.
   The choice rides into the tour's commit; a target with no box asks the same in a sheet before it opens,
   and the box's settings adjust it later. A tour restart, a backup import and a sync ask nothing.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,

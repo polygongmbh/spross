@@ -1,13 +1,14 @@
 import SwiftUI
 import SprossKern
 
-/// The area a new box starts with, queued right after placing: one of the areas the placement leaves
+/// The areas a new box starts with, queued right after placing in the list's order: any of the areas the placement leaves
 /// (`PlacementLadder.areasAfter`), under the catalog's group titles, or none to take them in order.
+/// Each tap toggles one; done closes the list.
 struct PlacementAreaPicker: View {
     let pair: PlacementPair
     let throughArea: String?
-    let selected: String?
-    let onPick: (String?) -> Void
+    let selected: Set<String>
+    let onToggle: (String?) -> Void
 
     @Environment(\.dismiss) private var dismiss
 
@@ -15,12 +16,12 @@ struct PlacementAreaPicker: View {
         NavigationStack {
             List {
                 Section {
-                    row(nil) { Text("placement.shelf.inOrder") }
+                    row(nil, checked: selected.isEmpty) { Text("placement.shelf.inOrder") }
                 }
                 ForEach(pair.startSections(after: throughArea), id: \.title) { section in
                     Section(section.title) {
                         ForEach(section.areas, id: \.self) { area in
-                            row(area) {
+                            row(area, checked: selected.contains(area)) {
                                 Text(verbatim: "\(pair.naming.emoji(area: area)) \(pair.naming.title(area: area))")
                             }
                         }
@@ -29,24 +30,23 @@ struct PlacementAreaPicker: View {
             }
             .navigationTitle("placement.shelf.pick")
             .navigationBarTitleDisplayMode(.inline)
-            .presentationActions(close: BarAction("common.cancel", .close) { dismiss() })
+            .presentationActions(confirm: BarAction("common.done", .done) { dismiss() })
         }
         .tint(Theme.colors.accent)
     }
 
-    private func row<Label: View>(_ area: String?, @ViewBuilder label: () -> Label) -> some View {
+    private func row<Label: View>(_ area: String?, checked: Bool, @ViewBuilder label: () -> Label) -> some View {
         Button {
-            onPick(area)
-            dismiss()
+            onToggle(area)
         } label: {
             HStack {
                 label().foregroundStyle(Theme.colors.textPrimary)
                 Spacer(minLength: 0)
-                if selected == area {
+                if checked {
                     Image(systemName: "checkmark").foregroundStyle(Theme.colors.accent)
                 }
             }
         }
-        .accessibilityAddTraits(selected == area ? .isSelected : [])
+        .accessibilityAddTraits(checked ? .isSelected : [])
     }
 }

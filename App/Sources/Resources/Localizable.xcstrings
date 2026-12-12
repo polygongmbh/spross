@@ -5596,13 +5596,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst Wörter bis %1$@ – rund %2$@ stehen dann in deinem Hain."
+            "value" : "Du kannst Wörter bis „%1$@“ – rund %2$@ stehen dann in deinem Hain."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You know words through %1$@ — about %2$@ will be in your orchard."
+            "value" : "You know words through “%1$@” — about %2$@ will be in your orchard."
           }
         }
       }
@@ -5613,13 +5613,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst Wörter mindestens bis %1$@ – rund %2$@ stehen dann in deinem Hain."
+            "value" : "Du kannst Wörter mindestens bis „%1$@“ – rund %2$@ stehen dann in deinem Hain."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You know words through %1$@ at least — about %2$@ will be in your orchard."
+            "value" : "You know words through “%1$@” at least — about %2$@ will be in your orchard."
           }
         }
       }
@@ -5698,7 +5698,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sicher"
+            "value" : "Fühle mich wohl"
           }
         },
         "en" : {
