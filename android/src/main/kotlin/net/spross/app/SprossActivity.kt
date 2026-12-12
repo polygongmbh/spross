@@ -160,6 +160,8 @@ class SprossActivity : ComponentActivity() {
         // why: the letter drill's own question is a catalog walk, so only the page that
         // reads it pays for it — and only while that page is the one on screen.
         if (model.screen == Screen.Letters) model.refreshLetters()
+        // why: another device may have practiced while this one slept; nothing happens unless signed in.
+        model.sync.trigger()
     }
 
     private companion object {

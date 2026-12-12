@@ -27,6 +27,18 @@
          as the phone starts. A normal permission — nothing is prompted. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Sync, and only once the learner signed in: a device that never did makes no request.
+         A normal permission — nothing is prompted. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Scanning another device's sign-in QR. Asked for where the learner taps the scan button;
+         a phone without a camera still installs, and the typed code works without it. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- why: the permission alone implies a required back camera with autofocus; each is waived by name. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
     <!-- Speech engines live in their own packages, which package visibility hides
          since Android 11: without this the pinned engine cannot even be bound, and
          every word without a recording would fall silent. -->

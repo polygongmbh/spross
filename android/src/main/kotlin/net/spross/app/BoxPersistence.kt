@@ -63,3 +63,14 @@ fun AppModel.restoreBoxes(imported: StoredBoxes, firstRunSource: String? = null)
         activate(source, target, if (stamp == null) Screen.Home else Screen.Box())
     }
 }
+
+/**
+ * A sync's merged boxes, through the import path as [restoreBoxes] takes a file:
+ * merged into the store, then the pair on screen re-opened from it — this device's pair, and on the screen it stands on.
+ * Returns once the merge is on disk.
+ */
+internal suspend fun AppModel.restoreSynced(merged: StoredBoxes) {
+    withContext(Dispatchers.IO) { store.restore(merged) }
+    val stamp = box?.joinStamp ?: return
+    activate(stamp.source, stamp.target, landing = null)
+}

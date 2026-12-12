@@ -216,6 +216,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         screen = to
     }
 
+    /** The sync account and its section's state; declared after [screen], which it watches from the start. */
+    val sync: SyncStanding = syncStanding(app)
+
     init {
         viewModelScope.launch {
             val loaded = withContext(Dispatchers.IO) {
@@ -278,9 +281,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Join the pair and stand the box up on it. [landing] is where the learner ends up —
-     * the caller knows where they came FROM, and this has no back stack to read it off.
+     * the caller knows where they came FROM, and this has no back stack to read it off;
+     * null stays on whatever screen stands once the box is up (a sync).
      */
-    internal suspend fun activate(source: String, target: String, landing: Screen) {
+    internal suspend fun activate(source: String, target: String, landing: Screen?) {
         val cat = catalog ?: return
         switchingLanguage = true
         try {
@@ -326,7 +330,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             refreshStats()
             refreshListening()
             withContext(Dispatchers.IO) { store.saveNow(opened.box, opened.save) }
-            screen = landing
+            if (landing != null) screen = landing
         } finally {
             switchingLanguage = false
         }
