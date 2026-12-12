@@ -59,8 +59,10 @@ internal fun PlacementFlowSheet(
     // why: a level with nothing left to ask hands its pick over at once.
     LaunchedEffect(step) { if (step == null) onDone(draft.pick(ladder)) }
 
+    // why: the areas' Done stands under the list, and a half-open sheet would hold it below the screen.
     GrowableSheet(
         onDismiss = onDismiss,
+        expanded = true,
         content = {
             when (step) {
                 PlacementStep.Check -> {

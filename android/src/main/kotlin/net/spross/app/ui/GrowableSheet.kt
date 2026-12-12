@@ -21,11 +21,13 @@ import androidx.compose.ui.platform.LocalDensity
  * it stands OUTSIDE the scrolling half, so a long list or comment never scrolls the sheet's
  * primary button out of reach.
  * On a split window it stands as a readable column on the trailing side ([sheetPlacement]).
+ * [expanded] opens it at full height, for a sheet whose [action] must be on screen from the start.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun GrowableSheet(
     onDismiss: () -> Unit,
+    expanded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
     action: @Composable ColumnScope.() -> Unit,
 ) {
@@ -36,7 +38,7 @@ internal fun GrowableSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         modifier = Modifier.offset(x = placement.offset),
-        sheetState = rememberModalBottomSheetState(),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = expanded),
         sheetMaxWidth = placement.maxWidth,
     ) {
         CompositionLocalProvider(LocalDensity provides density) {
