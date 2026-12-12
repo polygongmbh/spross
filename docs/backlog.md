@@ -18,6 +18,8 @@ Neighbors: catalog content `../catalog/backlog.md`.
   and whether `MODIFY_AUDIO_SETTINGS` is needed for a session-scoped effect.
 - Real hardware has never seen watch pairing,
   and complication rendering was never screenshot-verified (no simctl affordance).
+- Real hardware has never run placement on either phone: the level tiles and counts, the check on the session's card, the area list, the first round,
+  the settings row, a new target, and a sync between two devices after lowering a level (`docs/placement.md`).
 - Real hardware once: on the emulator with a hardware keyboard, Enter after `input text` could walk focus onto the session top-bar mute toggle and flip it, probably an emulator artifact (`android/.../ui/SessionScreen.kt` top bar).
 
 ## Needs a decision
@@ -48,6 +50,9 @@ Neighbors: catalog content `../catalog/backlog.md`.
   which side owns a glyph?
 - `web/site.js` runs its own numbers ramp beside kern's `NumbersRun` —
   should the site read kern's JS export instead?
+- The catalog's groups put Body & Health before Getting Around, so "getting by" reaches organs before transport —
+  reorder the groups so it reads as everyday survival, for instance Body & Health after Getting Around with each level still ending at the same group?
+  (`catalog/areas.json`, `docs/placement.md` § Levels; suggestions only while the catalog is being refined)
 
 ## Ready
 
@@ -57,6 +62,9 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 
 ## Revisit when it grows
+
+- Placement on the web once the core loop lands in `web/app/`: a JS facade over `PlacementLadder`, `PlacementCheckRun` and `BoxEngine.start`,
+  converting the Long seed `PlacementCheck.open` takes.
 
 - A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
 

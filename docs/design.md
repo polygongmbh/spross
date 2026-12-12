@@ -14,11 +14,8 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
   how a round is answered and that the difficulty follows the learner
   (`OnboardingPage`, `OnboardingTourStop`). Only the tour commits, and it carries no way back:
   a mis-picked pair is changed in the box's own settings.
-- The pair's page also asks how much of the target the learner already knows (`../docs/placement.md`):
-  four levels with the words each places; going on runs a quick check that refines the level, which the learner may skip,
-  and then asks for any areas to start with (`PlacementFlow`).
-  The choice rides into the tour's commit; a target with no box asks the same in a sheet before it opens,
-  and the box's settings adjust it later, each through the same flow. A backup import and a sync ask nothing.
+- The pair's page also asks how much of the target the learner already knows, and the choice rides into the tour's commit;
+  the levels, the check and where else they are asked are `placement.md`'s.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.
