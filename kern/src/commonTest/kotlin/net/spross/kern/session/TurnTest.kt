@@ -31,14 +31,6 @@ class TurnTest {
         assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(picked, TurnIntent.GiveUp).effects)
     }
 
-    /** "Don't know" is the honest way past a question, before its options have come up too. */
-    @Test
-    fun dontKnowIsAnHonestAgain() {
-        val unknown = TurnFixture.state(TurnFixture.produce(TurnFixture.knife, arrived = true, answer = TurnAnswer.Chosen), TurnIntent.DontKnow)
-        assertTrue(unknown.question.opens)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(unknown, TurnIntent.GiveUp).effects)
-    }
-
     /** The options wait out the recall pause, so the answer is recalled before it can be spotted. */
     @Test
     fun noPickLandsBeforeTheOptionsAreUp() {

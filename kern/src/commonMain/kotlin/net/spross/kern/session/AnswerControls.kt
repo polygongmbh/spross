@@ -78,9 +78,6 @@ data class AnswerControls(
 
         /** The one way on, where nothing is left to type. */
         Next,
-
-        /** The honest answer to a question picked off tiles: books Again and shows the answer ([TurnIntent.DontKnow]). */
-        DontKnow,
     }
 }
 

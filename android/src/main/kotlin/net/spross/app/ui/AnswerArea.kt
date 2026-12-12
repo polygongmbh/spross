@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -57,7 +56,7 @@ fun AnswerArea(
     awaitsConfirm: Boolean = false,
     /** The correction box's speaker; null where the surface has nothing to say it with. */
     correctionVoice: CorrectionVoice? = null,
-    /** The line under the slot: the coaching under the write-out or under open tiles. */
+    /** The line under the slot: the coaching under the write-out. */
     caption: String? = null,
     /** The Next button's line in the language being learned ([targetChrome]); null drops it. */
     nextSubtitle: String? = null,
@@ -89,10 +88,7 @@ fun AnswerArea(
                     )
                 }
             }
-            is Slot.Choices -> {
-                tiles(slot.options, slot.answer)
-                if (controls.giveUp == GiveUp.DontKnow) caption?.let { PauseLine(it) }
-            }
+            is Slot.Choices -> tiles(slot.options, slot.answer)
             Slot.Arrangement, null -> {}
         }
         if (controls.slot is Slot.Typed || controls.slot is Slot.WriteOut) {
@@ -174,13 +170,6 @@ private fun Buttons(
         ) {
             Text(chrome.sessionSkip, style = MaterialTheme.typography.bodyMedium)
         }
-        GiveUp.DontKnow -> OutlinedButton(
-            onClick = actions.dontKnow,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            shape = MaterialTheme.shapes.small,
-        ) {
-            Text(chrome.sessionChoiceDontKnow)
-        }
         null -> {}
     }
 }
@@ -258,8 +247,6 @@ class AnswerActions(
     val confirm: () -> Unit = {},
     val giveUp: () -> Unit = {},
     val stop: () -> Unit = {},
-    /** "Don't know" on a question picked off tiles. */
-    val dontKnow: () -> Unit = {},
     val cantListen: () -> Unit = {},
 )
 

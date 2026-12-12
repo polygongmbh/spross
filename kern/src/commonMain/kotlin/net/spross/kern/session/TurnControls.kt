@@ -8,8 +8,8 @@ import net.spross.kern.session.AnswerControls.Slot
 /**
  * What stands under the review card:
  * - the write-out owns the turn while it is open;
- * - a choice turn is never typed: its tiles, held back for the recall pause, with "don't know" beside them;
- *   once answered they stay, marked, with Next after a miss;
+ * - a choice turn is never typed: its tiles, held back for the recall pause, are the only way on —
+ *   a guess is as good an answer as any; once answered they stay, marked, with Next after a miss;
  * - a miss keeps the field open for the retype, with a quiet skip beside it —
  *   except a missed meaning, which retypes nothing and goes on with one Next;
  * - a near miss holds on its correction until tapped, a clean answer and a finished retype
@@ -31,7 +31,7 @@ val TurnState.controls: AnswerControls
                 fieldFeedback = feedback,
                 primary = null,
                 confirm = Confirm.WhenNoBeat.takeIf { feedback == TurnFeedback.Correct },
-                giveUp = if (!revealed) GiveUp.DontKnow else GiveUp.Next.takeIf { feedback == TurnFeedback.Revealed },
+                giveUp = GiveUp.Next.takeIf { feedback == TurnFeedback.Revealed },
                 cantListen = shape.byEar && !promptInText && !revealed,
             )
             feedback == TurnFeedback.Revealed && !retypes -> AnswerControls(

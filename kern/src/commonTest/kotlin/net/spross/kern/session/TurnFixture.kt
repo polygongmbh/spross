@@ -97,9 +97,11 @@ internal object TurnFixture {
     fun step(state: TurnState, intent: TurnIntent, nowMillis: Long = T0): TurnReduction =
         machine.reduce(state, intent, nowMillis)
 
-    /** The answer asked for without being given — "don't know" on tiles, a blank submit in a field: the card opens. */
-    fun opened(state: TurnState): TurnState =
-        state(state, if (state.choices != null) TurnIntent.DontKnow else TurnIntent.Submit(""))
+    /** The answer missed — a wrong pick on tiles, a blank submit in a field: the card opens. */
+    fun opened(state: TurnState): TurnState {
+        val choices = state.choices ?: return state(state, TurnIntent.Submit(""))
+        return pick(state, choices.options.first { it != choices.answer }, afterMs = 3_000).state
+    }
 
     /** A choice turn with its options up since [T0], then [option] picked [afterMs] later. */
     fun pick(state: TurnState, option: String, afterMs: Long): TurnReduction =

@@ -138,8 +138,6 @@ class TurnFlow(
 
     fun choose(option: String) = dispatch(TurnIntent.Choose(option))
 
-    fun dontKnow() = dispatch(TurnIntent.DontKnow)
-
     /** The tap that stands in for a beat: an amber hold's Weiter, and the a11y one. */
     fun confirm() = dispatch(TurnIntent.ConfirmPending)
 
@@ -178,7 +176,6 @@ class TurnFlow(
             // why: giving up on a retype ends the card — that field already is the one
             // write-out the word gets, so nothing hands it a second.
             giveUp = { if (writing) skipCopy() else giveUp() },
-            dontKnow = ::dontKnow,
             cantListen = ::showPromptText,
         )
     }

@@ -154,7 +154,6 @@ const Round = (() => {
     host.replaceChildren();
     if (t.primary === "submit") host.append(button("Check", submit, true));
     if (t.confirm === "always") host.append(button("Continue", () => dispatch(round.confirm(now())), true));
-    if (t.giveUp === "dontknow") host.append(button("Don't know", () => dispatch(round.dontKnow(now()))));
     if (t.giveUp === "next") host.append(button("Next", () => dispatch(round.giveUp(now())), true));
     if (t.giveUp === "skip") {
       host.append(button("Skip", () => dispatch(t.slot === "writeout" ? round.skipCopy(now()) : round.giveUp(now()))));

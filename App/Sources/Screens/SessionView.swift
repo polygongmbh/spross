@@ -134,8 +134,13 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         .onAppear {
             let defaults = UserDefaults.standard
             if defaults.bool(forKey: "uitest-reveal") {
-                // why: the card opens the way not knowing it opens it — "don't know" on tiles, a blank check in a field.
-                dispatch(ensureTurn()?.choices != nil ? TurnIntent.DontKnow.shared : TurnIntent.Submit(text: ""))
+                // why: the card opens the way a miss opens it — a wrong pick on tiles, a blank check in a field.
+                if let choices = ensureTurn()?.choices, let wrong = choices.options.first(where: { $0 != choices.answer }) {
+                    dispatch(TurnIntent.ShowOptions.shared)
+                    dispatch(TurnIntent.Choose(option: wrong))
+                } else {
+                    dispatch(TurnIntent.Submit(text: ""))
+                }
             }
             if defaults.bool(forKey: "uitest-sound") {
                 Sound.uitestProbe()

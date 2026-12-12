@@ -17,7 +17,7 @@ struct AnswerArea<Tiles: View>: View {
     var correctionVoice: Voice?
     /// Where the Next button's learning-language subtitle is looked up; nil drops it.
     var nextLocale: Locale?
-    /// The line under the slot: the coaching under the write-out or under open tiles.
+    /// The line under the slot: the coaching under the write-out.
     var caption: LocalizedStringKey?
     var actions: AnswerActions
     @ViewBuilder var tiles: (_ options: [String], _ answer: String) -> Tiles
@@ -55,7 +55,6 @@ struct AnswerArea<Tiles: View>: View {
                 }
             case .choices(let choices):
                 tiles(choices.options, choices.answer)
-                if controls.giveUp == .dontKnow, let caption { Text(caption).pauseLine() }
             case .arrangement:
                 EmptyView()
             }
@@ -112,12 +111,6 @@ struct AnswerArea<Tiles: View>: View {
             Button("session.skip", action: actions.giveUp)
                 .font(Theme.typography.caption)
                 .foregroundStyle(Theme.colors.textSecondary)
-        case .dontKnow:
-            Button(action: actions.dontKnow) {
-                Text("session.choice.dontKnow").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
         default:
             EmptyView()
         }
@@ -171,8 +164,6 @@ struct AnswerActions {
     var confirm: () -> Void = {}
     var giveUp: () -> Void = {}
     var stop: () -> Void = {}
-    /// "Don't know" on a question picked off tiles.
-    var dontKnow: () -> Void = {}
     var cantListen: () -> Void = {}
     /// The field mounted — where a surface that owns focus claims it.
     var fieldAppeared: () -> Void = {}

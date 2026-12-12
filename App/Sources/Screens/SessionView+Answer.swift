@@ -46,7 +46,6 @@ extension SessionView {
             // why: giving up on a retype ends the card — that field already is the one
             // write-out the word gets, so nothing hands it a second.
             giveUp: { dispatch(writing ? TurnIntent.SkipCopy.shared : TurnIntent.GiveUp.shared) },
-            dontKnow: { dispatch(TurnIntent.DontKnow.shared) },
             cantListen: {
                 dispatch(TurnIntent.ShowPromptText.shared)
                 model.cannotListen()

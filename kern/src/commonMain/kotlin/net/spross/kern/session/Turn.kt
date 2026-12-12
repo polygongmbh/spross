@@ -274,9 +274,6 @@ sealed class TurnIntent {
     /** One of the options, picked. */
     data class Choose(val option: String) : TurnIntent()
 
-    /** "Don't know": an honest Again, and the answer goes on the card. */
-    data object DontKnow : TurnIntent()
-
     /**
      * The explicit tap that stands in for a beat: an [TurnFeedback.Almost] hold's "Weiter",
      * and the same button where a screen reader runs and no timer ever armed.

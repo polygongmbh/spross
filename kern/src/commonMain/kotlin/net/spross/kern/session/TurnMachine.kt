@@ -107,7 +107,6 @@ class TurnMachine(
             is TurnIntent.Submit -> submit(state, intent.text)
             TurnIntent.ShowOptions -> showOptions(state, nowEpochMillis)
             is TurnIntent.Choose -> choose(state, intent.option, nowEpochMillis)
-            TurnIntent.DontKnow -> dontKnow(state, nowEpochMillis)
             TurnIntent.ConfirmPending -> confirmPending(state)
             TurnIntent.AdvanceElapsed -> advanceElapsed(state)
             TurnIntent.GiveUp -> giveUp(state)
@@ -283,20 +282,6 @@ class TurnMachine(
             listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Wrong)))
         }
         return TurnReduction(answered, cues)
-    }
-
-    /** "Don't know" takes the guessing out of a pick: an honest Again, the answer on the card, during the pause too. */
-    private fun dontKnow(state: TurnState, nowEpochMillis: Long): TurnReduction {
-        if (state.choices == null || state.revealed) return unchanged(state)
-        return TurnReduction(
-            state.copy(
-                revealed = true,
-                feedback = TurnFeedback.Revealed,
-                pendingRating = Rating.Again,
-                optionsShownAtMillis = state.optionsShownAtMillis ?: nowEpochMillis,
-            ),
-            listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Reveal))),
-        )
     }
 
     // MARK: - Leaving the turn

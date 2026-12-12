@@ -21,12 +21,12 @@ class AnswerControlsTests {
         assertEquals(Primary.Submit, asking.primary)
     }
 
-    /** Recognition is picked off tiles, held blank for the recall pause, with "don't know" beside them from the start. */
+    /** Recognition is picked off tiles, held blank for the recall pause, and a pick is the only way on. */
     @Test
     fun recognitionIsPickedOffTilesHeldForThePause() {
         val asking = TurnFixture.recognize(knife)
         assertTrue((asking.controls.slot as Slot.Choices).held)
-        assertEquals(GiveUp.DontKnow, asking.controls.giveUp)
+        assertNull(asking.controls.giveUp)
         assertNull(asking.controls.primary)
         val shown = TurnFixture.state(asking, TurnIntent.ShowOptions).controls.slot as Slot.Choices
         assertFalse(shown.held)
@@ -56,7 +56,7 @@ class AnswerControlsTests {
 
     @Test
     fun theWriteOutOwnsTheTurn() {
-        val missed = TurnFixture.state(TurnFixture.recognize(knife, firstExposure = true), TurnIntent.DontKnow)
+        val missed = TurnFixture.opened(TurnFixture.recognize(knife, firstExposure = true))
         val step = TurnFixture.state(missed, TurnIntent.GiveUp).controls
         assertEquals(Slot.WriteOut("sw", missed = false), step.slot)
         assertEquals(GiveUp.Skip, step.giveUp)

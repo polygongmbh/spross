@@ -105,8 +105,8 @@ all feeding the one schedule ("every answer event is an FSRS review" holds).
   - First exposure (`count == 0`) is ALWAYS recognition --
     the learner cannot produce a word never seen;
     the target is PROMPTED first, spoken but WITHOUT its emoji (the cue rule above),
-    and the reveal after the pick -- or after "don't know" -- teaches the meaning.
-    An honest Again lands in the single learning step (section 5),
+    and the reveal after the pick teaches the meaning.
+    A wrong pick's Again lands in the single learning step (section 5),
     so the word returns at the END of the session as the typed production attempt below.
   - The second review (`count == 1`) is ALWAYS production --
     seen once, now attempt it (ruling 2026-07-22: both hash parities).
@@ -195,7 +195,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   never a word that would answer the prompt too.
   `ChoiceGrading` books Again for a wrong pick and Easy, Good or Hard for a right one by the clock from the tiles' arrival,
   one table with the watch, so Easy is earned rather than chosen;
-  "don't know" is an honest Again, and the card opens on the answer after every pick.
+  a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 
 - **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
   `PairsPlacement` puts one in place of the next card once enough answers have passed,

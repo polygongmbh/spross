@@ -12,7 +12,6 @@ enum SessionCoach {
     static func key(_ line: CoachLine) -> LocalizedStringKey {
         switch line {
         case .recognize: "session.coach.recognize"
-        case .grade: "session.coach.grade"
         case .write: "session.coach.write"
         case .rules: "session.coach.rules"
         }

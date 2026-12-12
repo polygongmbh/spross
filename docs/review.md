@@ -27,7 +27,8 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   The prompt stands alone for a recall pause, so the answer is recalled before it can be spotted (a tap on the blank tiles brings them early, a screen reader gets them at once);
   then the answer and three words the learner has met, ranked so that only meaning tells them apart (`MultipleChoice`), in the language the answer is in.
   A pick is graded by correctness and latency (`ChoiceGrading`, Easy reachable), never by the learner's own word, which overrates what they know;
-  "don't know" is an honest Again and takes the guessing out of a quarter chance;
+  a pick is the only way on, with no "don't know" (owner ruling 2026-12): a guess adds some fun where more buttons would daunt,
+  a wrong one books Again and shows the answer, and a lucky one is caught by the word's next typed turn;
   the card opens on the answer after every pick — picture, synonyms, notes — which removes most of what a wrong pick would teach.
 - **Now and then a board of pairs stands in for several turns** (`PairsPlacement`, `PairsBoard`):
   four to six words met at least twice, each beside its meaning in shuffled columns, matched by tapping one and then the other.

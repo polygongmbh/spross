@@ -185,7 +185,7 @@ class TurnWiringTest {
     @Test
     fun theWriteOutStepOpensAnEmptyFieldOfItsOwn() {
         val (flow, platform) = turn(language, role = PresentationRole.Recognize, firstExposure = true)
-        flow.dontKnow()
+        flow.missAPick()
         flow.giveUp()
 
         assertEquals("", flow.copyInput)
@@ -200,10 +200,16 @@ class TurnWiringTest {
     @Test
     fun theWriteOutCanAlwaysBeLeft() {
         val (flow, platform) = turn(language, role = PresentationRole.Recognize, firstExposure = true)
-        flow.dontKnow()
+        flow.missAPick()
         flow.giveUp()
         flow.skipCopy()
         assertEquals(listOf(Rating.Again), platform.booked)
+    }
+
+    private fun TurnFlow.missAPick() {
+        val choices = state.choices!!
+        showOptions()
+        choose(choices.options.first { it != choices.answer })
     }
 
     private companion object {

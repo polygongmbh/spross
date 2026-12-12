@@ -55,7 +55,7 @@ class TurnCopyStepTest {
 
     /** A word met for the first time, and not known. */
     private fun unknownLanguage(): TurnState =
-        TurnFixture.state(TurnFixture.recognize(TurnFixture.language, firstExposure = true), TurnIntent.DontKnow)
+        TurnFixture.opened(TurnFixture.recognize(TurnFixture.language, firstExposure = true))
 
     private fun openWriteOut(): TurnState = TurnFixture.state(unknownLanguage(), TurnIntent.GiveUp)
 }

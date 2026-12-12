@@ -15,7 +15,6 @@ object SessionCoach {
 
     fun line(chrome: Chrome, line: CoachLine): String = when (line) {
         CoachLine.Recognize -> chrome.sessionCoachRecognize
-        CoachLine.Grade -> chrome.sessionCoachGrade
         CoachLine.Write -> chrome.sessionCoachWrite
         CoachLine.Rules -> chrome.sessionCoachRules
     }

@@ -116,7 +116,7 @@ class WebTurn internal constructor(
     val primary: String?,
     /** `always`, `whennobeat`, or null. */
     val confirm: String?,
-    /** `skip`, `next`, `dontknow`, or null. */
+    /** `skip`, `next`, or null. */
     val giveUp: String?,
     val cantListen: Boolean,
     val promptSaying: WebSaying?,

@@ -79,7 +79,6 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
     fun submit(text: String, nowMillis: Double) = turnIntent(TurnIntent.Submit(text), nowMillis)
     fun showOptions(nowMillis: Double) = turnIntent(TurnIntent.ShowOptions, nowMillis)
     fun choose(option: String, nowMillis: Double) = turnIntent(TurnIntent.Choose(option), nowMillis)
-    fun dontKnow(nowMillis: Double) = turnIntent(TurnIntent.DontKnow, nowMillis)
     fun confirm(nowMillis: Double) = turnIntent(TurnIntent.ConfirmPending, nowMillis)
     fun beatElapsed(nowMillis: Double) =
         if (pairs != null) boardIntent(PairsIntent.Done, nowMillis) else turnIntent(TurnIntent.AdvanceElapsed, nowMillis)

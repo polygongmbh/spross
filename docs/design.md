@@ -39,7 +39,7 @@ a first exposure, a recognition turn, a settled word's untyped produce or hear t
 A learner who does not want to type checks a blank field, which shows the answer and counts as a miss.
 
 - Which turn a card asks, and what it earns, is `review.md`'s.
-- A choice turn draws the drills' choice tiles with "don't know" under them; Easy is earned by picking fast, never named.
+- A choice turn draws the drills' choice tiles and no "don't know" — a guess is an answer (`review.md`); Easy is earned by picking fast, never named.
   Nothing on screen wears an FSRS rating's name.
 - A card's text stays centered whatever else it carries.
   A picture's slot is held whether or not the picture is in it, so a reveal never reflows the words.

@@ -76,7 +76,6 @@ interface Chrome {
     val sessionAnswerPlaceholder: String // %s
     /** The lines the FIRST round teaches itself with, one per moment ([SessionCoach]). */
     val sessionCoachRecognize: String
-    val sessionCoachGrade: String
     val sessionCoachWrite: String
     val sessionCoachRules: String
     val a11yRulesLink: String

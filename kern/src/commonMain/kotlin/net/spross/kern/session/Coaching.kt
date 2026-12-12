@@ -6,10 +6,10 @@ import net.spross.kern.model.shape
 
 /**
  * The lines the FIRST round teaches itself with, one per moment the learner meets:
- * give the word a moment, answer honestly, write the one you missed —
+ * give the word a moment, write the one you missed —
  * and, as an aside, that a plural opens the rules behind it.
  *
- * The first three are what the onboarding page said in advance — said again where each applies,
+ * The first two are what the onboarding page said in advance — said again where each applies,
  * because a page read once before any card is not where a rule lands. They are copy and
  * nothing else: no step is added, no button waits on them, and a learner who ignores them
  * gets exactly the round everyone else does. The words are each app's string table's.
@@ -17,9 +17,6 @@ import net.spross.kern.model.shape
 enum class CoachLine {
     /** Give the word a moment — over a recognition prompt. */
     Recognize,
-
-    /** Answer honestly, "don't know" rather than a guess — under the choice tiles while they are owed. */
-    Grade,
 
     /** Write the one you missed — under the write-out field. */
     Write,
@@ -51,13 +48,6 @@ object Coaching {
         }
     }
 
-    /**
-     * The line under the answer controls: the write-out's while one stands, else the grade's,
-     * which stands under a choice turn's tiles. Null where the controls keep no caption.
-     */
-    fun controlsLine(coaching: Boolean, writing: Boolean): CoachLine? = when {
-        !coaching -> null
-        writing -> CoachLine.Write
-        else -> CoachLine.Grade
-    }
+    /** The line under the answer controls: the write-out's while one stands, else none. */
+    fun controlsLine(coaching: Boolean, writing: Boolean): CoachLine? = CoachLine.Write.takeIf { coaching && writing }
 }
