@@ -20,6 +20,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
   and complication rendering was never screenshot-verified (no simctl affordance).
 - Real hardware has never run placement on either phone: the level tiles and counts, the check on the session's card, the area list, the first round,
   the settings row, a new target, and a sync between two devices after lowering a level (`docs/placement.md`).
+- Posters for it, eo and en: their rules sheets render, but no `sprachposter` spec places their rooms yet (`catalog/rules/README.md`).
 - Real hardware once: on the emulator with a hardware keyboard, Enter after `input text` could walk focus onto the session top-bar mute toggle and flip it, probably an emulator artifact (`android/.../ui/SessionScreen.kt` top bar).
 
 ## Needs a decision
@@ -53,15 +54,23 @@ Neighbors: catalog content `../catalog/backlog.md`.
 - The catalog's groups put Body & Health before Getting Around, so "getting by" reaches organs before transport —
   reorder the groups so it reads as everyday survival, for instance Body & Health after Getting Around with each level still ending at the same group?
   (`catalog/areas.json`, `docs/placement.md` § Levels; suggestions only while the catalog is being refined)
+- An `l'` noun shows its gender by the article's hue alone and its headword is tap-to-speak, so nothing on the card links the rules sheet's gender section —
+  add an `m.` / `f.` chip beside an `l'` headword, fixing the color-only cue and carrying the link (topics `genus-marker` and `elision` in `RulesTopic`)?
+- German's rules sheet has no plural section, so its always-present plural line links nothing —
+  add a short one that still fits the de-sw and de-uk poster pages? (`catalog/rules/de.json`)
 
 ## Ready
 
 
 ### Apps & tooling
+- The rules sheets' poster switch-over in `sprachposter`: re-measure every page against its A4 page now that the `fix(rules)` commits lengthened de, fr, it and es,
+  regenerate every poster with a full `tools/build.sh` (needs WeasyPrint), then delete `templates/grammar/{fr-de,es-de,de-sw,de-uk,sw-de,uk-de}.html` and its README's "stays until" clause.
 - On the iPhone Duo `idb ui` fails on the dark cover display; it needs the lit display picked, as `xsim --shot` does with `simctl io screenshot --display=internal`.
 
 
 ## Revisit when it grows
+
+- Example audio on the rules sheets, where a recording exists (`catalog/rules/README.md`).
 
 - Placement on the web once the core loop lands in `web/app/`: a JS facade over `PlacementLadder`, `PlacementCheckRun` and `BoxEngine.start`,
   converting the Long seed `PlacementCheck.open` takes.
