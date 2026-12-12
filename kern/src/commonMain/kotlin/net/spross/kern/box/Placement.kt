@@ -110,24 +110,24 @@ class PlacementLadder(cards: Collection<Card>) {
 /**
  * Seeding a placement: a grown orchard rather than a log of answers nobody gave.
  *
- * A seeded word starts in Review at a stability falling linearly in word order,
- * [FIRST_STABILITY] at the pair's first word to [LAST_STABILITY] at the frontier —
- * the back of the orchard fruit ([MATURED_STABILITY]), the frontier settled ([SETTLED_STABILITY]) —
- * so the seeded span comes due spread over months rather than in one wave,
- * and the frontier, where a placement is likeliest wrong, comes first.
+ * A seeded word starts in Review at a stability falling across its own area, in word order,
+ * from [FIRST_STABILITY] at the area's first word toward [LAST_STABILITY] at its last —
+ * fruit ([MATURED_STABILITY]) to settled ([SETTLED_STABILITY]) —
+ * with each placed area's run offset a fraction of a step from the one before, so the areas interleave.
+ * The seeded span comes due spread over months rather than in one wave, each day mixing areas
+ * rather than going through one area after another, and within an area the later words, where a placement is likelier wrong, come first.
  * Its difficulty is a first Good's, neither a word found hard nor one the scheduler would inflate.
  * A wrong placement corrects itself: a miss lapses the word onto the ordinary ladder.
  *
  * A placed area is placed whole, its phrases and idioms with its words, so its bar reads as known;
  * a phrase elsewhere is placed once every word it is built from is.
- * Such a card starts at [PHRASE_SHARE] of the seed it leans on — its weakest word's, or the word before it in the order:
- * the learner knows the words, but nobody has asked the sentence,
- * and following its words keeps these cards spread over the same months rather than coming due together.
+ * Such a card comes due [PHRASE_LAG_DAYS] after the last of the words it leans on — the words it is built from,
+ * or the word before it in the order: the learner meets the words again before the sentence nobody has asked yet.
  */
 internal object Placing {
     const val FIRST_STABILITY: Double = 150.0
     const val LAST_STABILITY: Double = 45.0
-    const val PHRASE_SHARE: Double = 0.5
+    const val PHRASE_LAG_DAYS: Double = 1.0
 
     /**
      * [state] placed through [throughArea]: every card of the areas up to it, and every phrase built from their words,
@@ -139,7 +139,7 @@ internal object Placing {
     fun place(state: BoxState, throughArea: String?, at: Instant): BoxState {
         val ladder = PlacementLadder(state.cards.values)
         val words = ladder.seededIds(throughArea)
-        val wordSeeds = words.withIndex().associate { (index, id) -> id to stability(index, words.size) }
+        val wordSeeds = wordSeeds(ladder.shelves.take(ladder.shelfIndex(throughArea) + 1))
         val seeds = if (words.isEmpty()) wordSeeds else wordSeeds + phraseSeeds(state, ladder.placedAreas(throughArea), words, wordSeeds)
         val queued = state.queued.toSet()
         val difficulty = rounded(Fsrs(state.config.fsrsParameters()).initialDifficulty(Rating.Good))
@@ -157,8 +157,20 @@ internal object Placing {
     }
 
     /**
-     * Each other card placed with [words] → its seed, [PHRASE_SHARE] of the seed it leans on:
-     * a phrase built from placed words leans on the weakest of them,
+     * Each placed word → its seed: word j of an area's n, in the k-th of K placed areas,
+     * at the share (j + k/K) / n of the way from [FIRST_STABILITY] to [LAST_STABILITY].
+     */
+    private fun wordSeeds(shelves: List<PlacementShelf>): Map<String, Double> =
+        shelves.withIndex().flatMap { (k, shelf) ->
+            shelf.words.withIndex().map { (j, id) ->
+                val share = (j + k.toDouble() / shelves.size) / shelf.words.size
+                id to rounded(FIRST_STABILITY - (FIRST_STABILITY - LAST_STABILITY) * share)
+            }
+        }.toMap()
+
+    /**
+     * Each other card placed with [words] → its seed, [PHRASE_LAG_DAYS] past the last-due word it leans on:
+     * a phrase built from placed words leans on all of them,
      * any other card of a placed area on the placed word before it in the order.
      */
     private fun phraseSeeds(
@@ -177,7 +189,7 @@ internal object Placing {
                     card.area in placedAreas -> listOf((ordered.lastOrNull { it.seedIndex < card.seedIndex } ?: ordered.first()).id)
                     else -> return@mapNotNull null
                 }
-                card.id to rounded(leans.minOf { wordSeeds.getValue(it) } * PHRASE_SHARE)
+                card.id to leans.maxOf { wordSeeds.getValue(it) } + PHRASE_LAG_DAYS
             }
             .toMap()
     }
@@ -190,11 +202,6 @@ internal object Placing {
         val placed = place(state, throughArea, at)
         val open = PlacementLadder(placed.cards.values).areasAfter(throughArea).toSet()
         return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) })
-    }
-
-    private fun stability(index: Int, count: Int): Double {
-        if (count < 2) return FIRST_STABILITY
-        return rounded(FIRST_STABILITY - (FIRST_STABILITY - LAST_STABILITY) * index / (count - 1))
     }
 
     /** Hundredths, so the seed the store writes is the seed the box holds. */

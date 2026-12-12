@@ -40,7 +40,7 @@ An optional short check raises the floor where the learner's words reach further
 - **Nothing is booked**: no schedule, no log, no day.
   Leaving the check keeps the floor; finishing it sets the level it reached, which the learner can still change.
 - **A coarse sample is enough** because the seed corrects itself:
-  the frontier comes due first, and a miss there lapses the word onto the ordinary ladder.
+  each area's later words come due first, and a miss lapses the word onto the ordinary ladder.
 
 ## A seed, not a history
 
@@ -48,17 +48,21 @@ An optional short check raises the floor where the learner's words reach further
   so the streak, the day tallies, the heatmap and the retention figures see nothing of it.
   It is the one schedule whose memory is not replayed from its log alone:
   its answers replay from the seed.
-- The seed's stability falls linearly in word order, 150 days at the pair's first word to 45 at the frontier,
-  so the back of the orchard stands as fruit and the frontier as settled blossom,
+- **The seed falls across each area, and the areas interleave** (owner, 2026-12):
+  in word order from 150 days at an area's first word toward 45 at its last,
+  each placed area's run a fraction of a step below the one before
+  (word j of n in the k-th of K areas sits (j + k/K) / n of the way down).
+  So every area spans fruit to settled blossom,
   the seeded span comes due spread over months rather than in one wave,
-  and the frontier — where a placement is likeliest wrong — comes first.
+  each review day mixes areas rather than going through one area after another,
+  and within an area the later words — where a placement is likelier wrong — come first.
   The difficulty is a first Good's.
 - **A placed area is placed whole** (owner, 2026-12): its phrases and idioms with its words,
   so the box's count and the area bars read as a learner at that level expects —
   standalone expressions such as greetings name no words to follow.
   A phrase in a later area is placed once every word it is built from is.
-  Such a card starts at half the seed it leans on — its weakest word's, or the word's before it in the order:
-  the learner knows the words, but nobody has asked the sentence,
+  Such a card comes due a day after the last of the words it leans on — the words it is built from, or the word before it in the order:
+  the learner meets the words again before the sentence nobody has asked yet,
   and following its words spreads these cards over the same months.
   Otherwise every phrase of the placed shelves would unlock at once and lead the first rounds as new cards, ahead of the next shelf's words.
 - A wrong placement corrects itself:

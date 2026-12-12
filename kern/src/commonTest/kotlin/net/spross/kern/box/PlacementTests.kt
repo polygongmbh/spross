@@ -49,13 +49,13 @@ class PlacementTests {
         assertEquals((1..30).map { Box.id(it) }.toSet() + listOf("p1", "p2", "p3"), seeded(box))
     }
 
-    /** A phrase follows its words: placed once they all are, below the weakest of them. */
+    /** A phrase follows its words: placed once they all are, and due after the last of them. */
     @Test
-    fun aPhraseStartsPlacedBelowItsWordsOnceTheyAllAre() {
+    fun aPhraseComesDueAfterItsWords() {
         val box = placed(PlacementLevel.Basics)
         assertEquals((1..10).map { Box.id(it) }.toSet() + "p1", seeded(box))
-        val stability = { id: String -> box.scheduling.getValue(id).memory!!.stability }
-        assertTrue(stability("p1") < minOf(stability("w01"), stability("w02")))
+        val due = { id: String -> box.scheduling.getValue(id).due!! }
+        assertTrue(due("p1") > maxOf(due("w01"), due("w02")))
     }
 
     /** A placed area is placed whole, its phrases naming no words included; a phrase elsewhere follows its words. */
@@ -93,15 +93,16 @@ class PlacementTests {
         assertEquals(PlacementLevel.Starting, ladder.level(null))
     }
 
-    /** Fruit at the back of the orchard, settled at the frontier, falling in word order, due as its stability passes. */
+    /** Each area falls from fruit to settled in word order, and the areas interleave rather than come due one after another. */
     @Test
-    fun theSeedsFallFromFruitToSettledInWordOrder() {
-        val box = placed(PlacementLevel.Comfortable)
-        val stabilities = (1..30).map { box.scheduling.getValue(Box.id(it)).memory!!.stability }
-        assertTrue(stabilities.first() >= MATURED_STABILITY)
-        assertTrue(stabilities.last() >= SETTLED_STABILITY && stabilities.last() < MATURED_STABILITY)
-        assertEquals(stabilities.sortedDescending(), stabilities)
-        assertEquals(0, BoxEngine.dueCount(box, Box.plusDays(Box.day1, 15.0)))
+    fun twoAreasInterleave() {
+        val box = placed(PlacementLevel.GettingBy)
+        val stability = { n: Int -> box.scheduling.getValue(Box.id(n)).memory!!.stability }
+        val first = (1..10).map(stability)
+        val second = (11..20).map(stability)
+        assertTrue(first.first() >= MATURED_STABILITY && second.last() >= SETTLED_STABILITY && second.last() < MATURED_STABILITY)
+        assertEquals(first.sortedDescending(), first)
+        assertTrue(first[0] > second[0] && second[0] > first[1])
     }
 
     @Test
