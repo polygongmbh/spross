@@ -59,6 +59,11 @@
   "firm": { "text": "firm", "teaches": ["sturdy"] },
   "liquid": { "text": "liquid" },
   "young": { "text": "young" },
+  "important": { "text": "important" },
+  "ready": { "text": "ready" },
+  "broken": { "text": "broken" },
+  "soft": { "text": "soft" },
+  "wood": { "text": "wood" },
   "a-lot-of-water": { "text": "a lot of water" },
   "safe": { "text": "safe" }
  }

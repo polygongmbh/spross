@@ -14,7 +14,6 @@
   "stone-wall": { "text": "mur en pierre", "grammar": { "article": "le" } },
   "moon": { "text": "lune", "grammar": { "article": "la" } },
   "star": { "text": "étoile", "accepts": ["l'étoile"], "grammar": { "article": "l'", "gender": "f" } },
-  "wood": { "text": "bois", "grammar": { "article": "le" } },
   "stick": { "text": "bâton", "grammar": { "article": "le" } },
   "shadow": { "text": "ombre", "accepts": ["l'ombre"], "grammar": { "article": "l'", "gender": "f" } },
   "we-are-going-to-the-mountains": {

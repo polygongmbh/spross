@@ -69,22 +69,6 @@
    "grammar": { "article": "il" },
    "notes": { "it": "il calendario sta al muro · l'agenda porta gli appuntamenti." }
   },
-  "important": { "text": "importante" },
-  "ready": {
-   "text": "pronto",
-   "accepts": ["finito"],
-   "forms": { "f": "pronta" },
-   "notes": {
-    "it": "sono pronto = posso partire · ho finito = ho terminato.",
-    "de": "sono pronto = ich bin fertig (bereit); ho finito = ich bin fertig (damit)."
-   }
-  },
-  "broken": {
-   "text": "rotto",
-   "accepts": ["guasto"],
-   "forms": { "f": "rotta" },
-   "notes": { "it": "va con essere: il telefono è rotto · se non funziona è guasto." }
-  },
   "message": { "text": "messaggio", "grammar": { "article": "il" } },
   "to-click": { "text": "cliccare" },
   "im-in-a-meeting": { "text": "Sono in riunione.", "accepts": ["Sono in una riunione."] },

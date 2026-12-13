@@ -5,7 +5,6 @@
  { "slug": "to-get-up", "kind": "verb", "emoji": "⬆️" },
  { "slug": "blanket", "kind": "noun", "emoji": "☁️" },
  { "slug": "pillow", "kind": "noun" },
- { "slug": "soft", "kind": "adjective", "emoji": "🧸" },
  { "slug": "wardrobe", "kind": "noun" },
  { "slug": "alarm-clock", "kind": "noun", "emoji": "⏰", "depicts": true },
  { "slug": "to-make-bed", "kind": "verb", "emoji": "🛏️" },

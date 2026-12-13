@@ -22,7 +22,6 @@
   "to-yawn": { "text": "gähnen" },
   "to-snore": { "text": "schnarchen" },
   "to-make-bed": { "text": "das Bett machen", "accepts": ["Bett machen"] },
-  "soft": { "text": "weich" },
   "to-rest": { "text": "sich ausruhen" },
   "to-fall-asleep": { "text": "einschlafen" },
   "to-iron": { "text": "bügeln" },

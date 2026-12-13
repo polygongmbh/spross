@@ -27,11 +27,6 @@
   "to-yawn": { "text": "bâiller" },
   "to-snore": { "text": "ronfler" },
   "to-make-bed": { "text": "faire le lit" },
-  "soft": {
-   "text": "doux",
-   "forms": { "f": "douce" },
-   "notes": { "fr": "une peau douce, une voix douce." }
-  },
   "to-rest": { "text": "se reposer" },
   "to-fall-asleep": { "text": "s'endormir" },
   "to-iron": { "text": "repasser" },

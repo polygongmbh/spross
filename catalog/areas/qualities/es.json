@@ -93,6 +93,28 @@
   "firm": { "text": "firme" },
   "liquid": { "text": "líquido", "forms": { "f": "líquida" } },
   "young": { "text": "joven" },
+  "important": { "text": "importante" },
+  "ready": {
+   "text": "listo",
+   "accepts": ["terminado", "acabado"],
+   "notes": { "es": "Con estar: ya estoy listo · ser listo es tener inteligencia." }
+  },
+  "broken": {
+   "text": "roto",
+   "accepts": ["estropeado", "averiado"],
+   "forms": { "f": "rota" },
+   "notes": {
+    "es": "Con estar: el móvil está roto.",
+    "de": "Mit estar: el móvil está roto. Ein Gerät, das nur nicht mehr geht, ist estropeado."
+   }
+  },
+  "soft": {
+   "text": "blando",
+   "teaches": ["suave"],
+   "forms": { "f": "blanda" },
+   "notes": { "es": "blando = almohada, cojín · suave = piel, tela." }
+  },
+  "wood": { "text": "madera", "grammar": { "article": "la" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
   "safe": { "text": "seguro" }
  }

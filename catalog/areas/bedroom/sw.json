@@ -18,7 +18,6 @@
   "to-yawn": { "text": "kupiga miayo" },
   "to-snore": { "text": "kukoroma" },
   "to-make-bed": { "text": "kutandika kitanda" },
-  "soft": { "text": "laini" },
   "to-rest": { "text": "kupumzika" },
   "to-fall-asleep": { "text": "kusinzia", "teaches": ["kulala usingizi"], "accepts": ["kupata usingizi"] },
   "to-iron": { "text": "kupiga pasi" },

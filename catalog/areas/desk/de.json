@@ -36,9 +36,6 @@
    "grammar": { "article": "das" }
   },
   "calendar": { "text": "Kalender", "grammar": { "article": "der", "plural": "=" } },
-  "important": { "text": "wichtig" },
-  "ready": { "text": "fertig" },
-  "broken": { "text": "kaputt", "accepts": ["defekt"] },
   "message": { "text": "Nachricht", "forms": { "pl": "die Nachrichten" }, "grammar": { "article": "die" } },
   "to-click": { "text": "klicken" },
   "im-in-a-meeting": { "text": "Ich bin in einem Meeting." },

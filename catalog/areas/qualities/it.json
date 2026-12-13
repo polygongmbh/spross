@@ -92,6 +92,24 @@
   "firm": { "text": "solido", "forms": { "f": "solida" } },
   "liquid": { "text": "liquido", "forms": { "f": "liquida" } },
   "young": { "text": "giovane" },
+  "important": { "text": "importante" },
+  "ready": {
+   "text": "pronto",
+   "accepts": ["finito"],
+   "forms": { "f": "pronta" },
+   "notes": {
+    "it": "sono pronto = posso partire · ho finito = ho terminato.",
+    "de": "sono pronto = ich bin fertig (bereit); ho finito = ich bin fertig (damit)."
+   }
+  },
+  "broken": {
+   "text": "rotto",
+   "accepts": ["guasto"],
+   "forms": { "f": "rotta" },
+   "notes": { "it": "va con essere: il telefono è rotto · se non funziona è guasto." }
+  },
+  "soft": { "text": "morbido", "forms": { "f": "morbida" } },
+  "wood": { "text": "legno", "grammar": { "article": "il" } },
   "a-lot-of-water": { "text": "molta acqua" },
   "safe": { "text": "sicuro" }
  }

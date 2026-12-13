@@ -74,6 +74,15 @@
   "firm": { "text": "firma" },
   "liquid": { "text": "likva" },
   "young": { "text": "juna" },
+  "important": { "text": "grava" },
+  "ready": { "text": "preta", "accepts": ["finita"] },
+  "broken": {
+   "text": "difektita",
+   "accepts": ["rompita", "difekta"],
+   "notes": { "eo": "difektita ne plu funkcias · rompita estas en pecoj." }
+  },
+  "soft": { "text": "mola", "notes": { "eo": "mola kiel lito aŭ haŭto · glata estas sen malglataĵoj." } },
+  "wood": { "text": "ligno" },
   "a-lot-of-water": { "text": "multe da akvo" },
   "safe": { "text": "sekura" }
  }

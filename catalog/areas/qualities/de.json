@@ -41,6 +41,11 @@
   "firm": { "text": "fest", "teaches": ["stabil"] },
   "liquid": { "text": "flüssig" },
   "young": { "text": "jung" },
+  "important": { "text": "wichtig" },
+  "ready": { "text": "fertig" },
+  "broken": { "text": "kaputt", "accepts": ["defekt"] },
+  "soft": { "text": "weich" },
+  "wood": { "text": "Holz", "forms": { "pl": "die Hölzer" }, "grammar": { "article": "das" } },
   "a-lot-of-water": {
    "text": "viel Wasser",
    "notes": {

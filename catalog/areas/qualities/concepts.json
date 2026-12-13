@@ -35,5 +35,10 @@
  { "slug": "liquid", "kind": "adjective" },
  { "slug": "safe", "kind": "adjective", "emoji": "🛡️" },
  { "slug": "young", "kind": "adjective" },
+ { "slug": "important", "kind": "adjective", "emoji": "❗" },
+ { "slug": "ready", "kind": "adjective", "emoji": "✅" },
+ { "slug": "broken", "kind": "adjective" },
+ { "slug": "soft", "kind": "adjective", "emoji": "🧸" },
+ { "slug": "wood", "kind": "noun", "emoji": "🪵", "depicts": true },
  { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] }
 ]

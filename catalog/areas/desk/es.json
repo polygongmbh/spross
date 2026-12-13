@@ -70,21 +70,6 @@
    "grammar": { "article": "el" },
    "notes": { "es": "El calendario cuelga en la pared; las citas van en la agenda." }
   },
-  "important": { "text": "importante" },
-  "ready": {
-   "text": "listo",
-   "accepts": ["terminado", "acabado"],
-   "notes": { "es": "Con estar: ya estoy listo · ser listo es tener inteligencia." }
-  },
-  "broken": {
-   "text": "roto",
-   "accepts": ["estropeado", "averiado"],
-   "forms": { "f": "rota" },
-   "notes": {
-    "es": "Con estar: el móvil está roto.",
-    "de": "Mit estar: el móvil está roto. Ein Gerät, das nur nicht mehr geht, ist estropeado."
-   }
-  },
   "message": { "text": "mensaje", "grammar": { "article": "el" } },
   "to-click": { "text": "hacer clic", "accepts": ["clicar", "cliquear", "hacer click"] },
   "im-in-a-meeting": { "text": "Estoy en una reunión." },

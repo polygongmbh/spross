@@ -13,7 +13,6 @@
   "stone": { "text": "ка́мінь", "forms": { "pl": "ка́мені" } },
   "stone-wall": { "text": "кам'яни́й мур", "forms": { "pl": "кам'яні́ му́ри" } },
   "star": { "text": "зі́рка" },
-  "wood": { "text": "деревина́" },
   "stick": { "text": "па́лиця" },
   "shadow": { "text": "тінь" },
   "we-are-going-to-the-mountains": { "text": "Ми ї́демо в го́ри.", "orders": ["В гори ми їдемо."] },

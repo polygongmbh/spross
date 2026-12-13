@@ -14,7 +14,6 @@
   "stone-wall": { "text": "muro de piedra", "grammar": { "article": "el" } },
   "moon": { "text": "luna", "grammar": { "article": "la" } },
   "star": { "text": "estrella", "grammar": { "article": "la" } },
-  "wood": { "text": "madera", "grammar": { "article": "la" } },
   "stick": { "text": "palo", "grammar": { "article": "el" } },
   "shadow": { "text": "sombra", "grammar": { "article": "la" } },
   "we-are-going-to-the-mountains": {

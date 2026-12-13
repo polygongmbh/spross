@@ -104,6 +104,28 @@
   "firm": { "text": "solide" },
   "liquid": { "text": "liquide" },
   "young": { "text": "jeune" },
+  "important": { "text": "important", "forms": { "f": "importante" } },
+  "ready": {
+   "text": "prêt",
+   "accepts": ["fini", "finie", "terminé", "terminée"],
+   "forms": { "f": "prête" },
+   "notes": {
+    "fr": "je suis prêt, le repas est prêt · un travail fini est terminé.",
+    "de": "prêt heißt „bereit“: je suis prêt. Fertig im Sinne von beendet ist fini oder terminé."
+   }
+  },
+  "broken": {
+   "text": "cassé",
+   "accepts": ["en panne", "abîmé"],
+   "forms": { "f": "cassée" },
+   "notes": { "fr": "un verre cassé · un appareil qui ne marche plus est en panne." }
+  },
+  "soft": {
+   "text": "doux",
+   "forms": { "f": "douce" },
+   "notes": { "fr": "une peau douce, une voix douce." }
+  },
+  "wood": { "text": "bois", "grammar": { "article": "le" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
   "safe": { "text": "sûr" }
  }

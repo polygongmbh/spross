@@ -20,12 +20,6 @@
   "stone-wall": { "text": "ukuta wa mawe", "forms": { "pl": "kuta za mawe" } },
   "moon": { "text": "mwezi", "forms": { "pl": "miezi" } },
   "star": { "text": "nyota", "grammar": { "plural": "=" } },
-  "wood": {
-   "text": "mbao",
-   "grammar": { "plural": "=" },
-   "teaches": ["kuni"],
-   "notes": { "sw": "mbao za ujenzi · kuni za kupikia" }
-  },
   "stick": { "text": "fimbo", "grammar": { "plural": "=" } },
   "shadow": { "text": "kivuli", "forms": { "pl": "vivuli" } },
   "we-are-going-to-the-mountains": { "text": "Tunaenda milimani.", "orders": ["Milimani tunaenda."] },

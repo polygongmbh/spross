@@ -11,7 +11,6 @@
  { "slug": "to-jog", "kind": "verb", "emoji": "🏃" },
  { "slug": "to-plant-flowers", "kind": "verb", "emoji": "🌷" },
  { "slug": "to-grill-meat", "kind": "verb", "emoji": "🍖" },
- { "slug": "wood", "kind": "noun", "emoji": "🪵", "depicts": true },
  { "slug": "stick", "kind": "noun" },
  { "slug": "shadow", "kind": "noun" },
  {

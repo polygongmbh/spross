@@ -102,6 +102,16 @@
   },
   "firm": { "text": "imara", "notes": { "sw": "nyumba imara, msimamo imara, afya imara" } },
   "young": { "text": "-changa", "teaches": ["mchanga", "wachanga", "kichanga", "vichanga"] },
+  "important": { "text": "muhimu" },
+  "ready": { "text": "tayari" },
+  "broken": { "text": "-bovu", "teaches": ["mbovu", "wabovu", "kibovu", "vibovu", "mabovu", "mibovu"] },
+  "soft": { "text": "laini" },
+  "wood": {
+   "text": "mbao",
+   "grammar": { "plural": "=" },
+   "teaches": ["kuni"],
+   "notes": { "sw": "mbao za ujenzi · kuni za kupikia" }
+  },
   "a-lot-of-water": { "text": "maji mengi" },
   "safe": { "text": "salama" }
  }
