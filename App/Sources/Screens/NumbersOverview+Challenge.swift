@@ -18,7 +18,7 @@ extension NumbersOverview {
                 Text("trainer.challenge.start")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(SoftButtonStyle())
+            .buttonStyle(.bordered)
             .disabled(!challengeOffered)
             if !challengeOffered {
                 caption(Text("trainer.challenge.phrases"))
@@ -46,7 +46,7 @@ extension NumbersOverview {
                 .padding(Theme.spacing.md)
                 .controlSurface()
             Button("trainer.challenge.accept", action: acceptChallenge)
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(.bordered)
                 .fixedSize()
                 .disabled(challengeCode.trimmingCharacters(in: .whitespaces).isEmpty)
         }

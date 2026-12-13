@@ -276,8 +276,9 @@ struct QueueButton: View {
             Image(systemName: direction == .in ? "tray.and.arrow.down.fill"
                                                : "tray.and.arrow.up.fill")
         }
-        .buttonStyle(IconButtonStyle(color: direction == .in ? Theme.colors.amber
-                                                             : Theme.colors.accent))
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.circle)
+        .tint(direction == .in ? Theme.colors.amber : Theme.colors.accent)
         .accessibilityLabel(Text(label))
     }
 }

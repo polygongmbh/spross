@@ -60,7 +60,8 @@ struct MemorySetupView: View {
             Button(action: play) {
                 ActionLabel(key: "memory.setup.play", targetLocale: model.targetChromeLocale)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
             .disabled(!playable)
             .padding(Theme.spacing.lg)
         }

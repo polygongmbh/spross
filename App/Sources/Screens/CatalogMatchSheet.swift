@@ -114,7 +114,8 @@ struct CatalogMatchSheet: View {
         } label: {
             Text("box.own.match.merge \(kept.count)").frame(maxWidth: .infinity)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         .disabled(kept.isEmpty)
     }
 

@@ -83,7 +83,8 @@ struct HarvestReview: View {
         Button(action: onKeep) {
             Text("briefing.return.keep \(harvested.kept(picked).count)").frame(maxWidth: .infinity)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         .disabled(harvested.kept(picked).isEmpty)
     }
 }

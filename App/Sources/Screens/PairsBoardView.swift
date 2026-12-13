@@ -24,7 +24,8 @@ struct PairsBoardView: View {
                         Button(action: { reduce(PairsIntent.Done.shared) }) {
                             ActionLabel(key: "common.next", targetLocale: model.targetChromeLocale)
                         }
-                        .buttonStyle(PrimaryButtonStyle())
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
                     }
                 }
             }

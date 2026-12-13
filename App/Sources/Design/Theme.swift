@@ -272,14 +272,19 @@ extension Color {
             }
 
             Button("common.next") {}
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             Button("preview.skip") {}
-                .buttonStyle(SoftButtonStyle(color: Theme.colors.teal))
+                .buttonStyle(.bordered)
+                .tint(Theme.colors.teal)
             HStack(spacing: Theme.spacing.md) {
                 Button { } label: { Image(systemName: "plus") }
-                    .buttonStyle(IconButtonStyle())
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.circle)
                 Button { } label: { Image(systemName: "speaker.wave.2.fill") }
-                    .buttonStyle(IconButtonStyle(color: Theme.colors.teal))
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.circle)
+                    .tint(Theme.colors.teal)
             }
         }
         .padding(Theme.spacing.xl)

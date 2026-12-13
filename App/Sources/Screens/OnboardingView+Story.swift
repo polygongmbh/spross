@@ -155,7 +155,8 @@ struct OnboardingStoryPage<Content: View>: View {
                 }
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
             .disabled(busy)
         }
     }

@@ -53,6 +53,8 @@ struct RootView: View {
         }
         .measuresWindowPanes()
         .measuresWindowType()
+        // why: outermost, so the sheets presented here (onboarding, the session) tint their system buttons too.
+        .tint(Theme.colors.accent)
     }
 
     private var home: some View {
@@ -86,7 +88,6 @@ struct RootView: View {
             .tabItem { Image(systemName: "gearshape").accessibilityLabel(Text("settings.title")) }
             .tag(Tab.settings)
         }
-        .tint(Theme.colors.accent)
         // why: the area a tree named is spent on the way in. Left standing, the next
         // visit that the bar itself opens would land on that one shelf again, and the
         // box is meant to open where the learner left off.

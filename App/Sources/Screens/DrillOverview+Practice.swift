@@ -178,7 +178,8 @@ extension DrillOverview {
             Text("trainer.overview.start")
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         .disabled(content == nil)
     }
 }

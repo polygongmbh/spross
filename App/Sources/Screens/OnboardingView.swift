@@ -276,7 +276,8 @@ struct OnboardingView: View {
             Text("common.next")
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         .disabled(target == nil || currentPair == nil)
         .padding(.top, Theme.spacing.lg)
         .placementFlow(isPresented: $committingLevel, pair: currentPair,

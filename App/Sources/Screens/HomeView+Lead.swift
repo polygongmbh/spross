@@ -25,13 +25,14 @@ extension HomeView {
             Button(action: open) {
                 ActionLabel(key: "home.offer.start", targetLocale: model.targetChromeLocale)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
             // The round with reviews still due; an extra one once none are (kern's `roundInstead`).
             if let round = model.home?.roundInstead {
                 Button("home.suggestion.wordsInstead") {
                     if round == .due { model.startSession() } else { model.startExtraSession() }
                 }
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(.bordered)
             }
         }
         .homeCard()

@@ -30,13 +30,14 @@ extension HomeView {
             } label: {
                 ActionLabel(key: "home.offer.start", targetLocale: model.targetChromeLocale)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
             // Kern offers the short round when it differs enough from the full one.
             if offer.shortRound > 0 {
                 Button("home.offer.shortRound") {
                     model.startShortSession()
                 }
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(.bordered)
             }
         }
         .homeCard()
@@ -112,7 +113,7 @@ extension HomeView {
                 Button("home.done.extraRound") {
                     model.startExtraSession()
                 }
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(.bordered)
             }
             // Under the button: what comes next is the card's smallest item.
             tomorrowText

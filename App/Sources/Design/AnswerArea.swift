@@ -124,7 +124,8 @@ struct AnswerArea<Tiles: View>: View {
                 .frame(maxWidth: .infinity)
                 .contentTransition(.opacity)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         .keyboardShortcut(.defaultAction)
         .animation(.easeOut(duration: 0.15), value: text.isBlankAnswer)
     }
@@ -178,7 +179,8 @@ private struct NextButton: View {
         Button(action: action) {
             ActionLabel(key: "common.next", targetLocale: locale)
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
         // why: Enter goes on here too (hardware keyboards).
         .keyboardShortcut(.defaultAction)
     }

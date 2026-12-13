@@ -190,7 +190,8 @@ struct SessionExitButtons: View {
                 Button(action: onDone) {
                     Label("common.done", systemImage: "checkmark").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             }
         }
         // why: a celebration ending flush against the bottom edge reads as a
@@ -210,6 +211,6 @@ struct SessionExitButtons: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .buttonStyle(SoftButtonStyle())
+        .buttonStyle(.bordered)
     }
 }

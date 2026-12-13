@@ -78,7 +78,8 @@ struct BoxOwnContentSection: View {
             } label: {
                 Image(systemName: "plus")
             }
-            .buttonStyle(IconButtonStyle())
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.circle)
             .accessibilityLabel("a11y.box.own.word.addAction")
         }
     }

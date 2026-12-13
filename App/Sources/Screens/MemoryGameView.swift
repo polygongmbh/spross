@@ -200,7 +200,8 @@ struct MemoryBoardView: View {
             Button(action: again) {
                 ActionLabel(key: "memory.again", targetLocale: model.targetChromeLocale)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
         }
         .homeCard()
     }

@@ -54,7 +54,7 @@ struct DrillStopOffer: View {
 
     var body: some View {
         Button("common.done", action: action)
-            .buttonStyle(SoftButtonStyle())
+            .buttonStyle(.bordered)
             .transition(.opacity)
     }
 }
