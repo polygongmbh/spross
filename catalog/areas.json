@@ -79,27 +79,6 @@
   ]
  },
  {
-  "group": "health",
-  "titles": {
-   "en": "Body & Health",
-   "de": "Körper & Gesundheit",
-   "eo": "Korpo kaj sano",
-   "es": "Cuerpo y salud",
-   "fr": "Corps et santé",
-   "it": "Corpo e salute",
-   "sw": "Mwili na afya",
-   "uk": "Тіло і здоров'я"
-  },
-  "areas": [
-   { "area": "body", "emoji": "🧍" },
-   { "area": "mind", "emoji": "🧠" },
-   { "area": "emotions", "emoji": "🎢" },
-   { "area": "illness", "emoji": "🩺" },
-   { "area": "doctor", "emoji": "🧑‍⚕️" },
-   { "area": "organs", "emoji": "🫀" }
-  ]
- },
- {
   "group": "food",
   "titles": {
    "en": "Food & Drink",
@@ -154,6 +133,27 @@
    { "area": "transport", "emoji": "🚌" },
    { "area": "city", "emoji": "🏙️" },
    { "area": "holidays", "emoji": "🏖️" }
+  ]
+ },
+ {
+  "group": "health",
+  "titles": {
+   "en": "Body & Health",
+   "de": "Körper & Gesundheit",
+   "eo": "Korpo kaj sano",
+   "es": "Cuerpo y salud",
+   "fr": "Corps et santé",
+   "it": "Corpo e salute",
+   "sw": "Mwili na afya",
+   "uk": "Тіло і здоров'я"
+  },
+  "areas": [
+   { "area": "body", "emoji": "🧍" },
+   { "area": "mind", "emoji": "🧠" },
+   { "area": "emotions", "emoji": "🎢" },
+   { "area": "illness", "emoji": "🩺" },
+   { "area": "doctor", "emoji": "🧑‍⚕️" },
+   { "area": "organs", "emoji": "🫀" }
   ]
  },
  {
