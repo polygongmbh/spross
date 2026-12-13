@@ -23,6 +23,7 @@
     "eo": "blanka aŭto · la blanka aŭto — Esperanto havas nur la.",
     "de": "Esperanto hat einen einzigen Artikel, la; „ein“ bleibt unübersetzt."
    }
-  }
+  },
+  "the-red-one": { "text": "La ruĝan, mi petas.", "orders": ["Mi petas la ruĝan."] }
  }
 }

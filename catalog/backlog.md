@@ -53,7 +53,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
   the nouns carry no class the way de/fr/es nouns carry `grammar.article`; a catalog
   `"grammar": { "class": "KI_VI" }` on `catalog/areas/*/sw.json` would let an author state it
   once for the frames, the card itself and a future concord drill.
-- "This one" has no card because `questions/this` already teaches the demonstrative (das hier, esto, ceci, questo, це), and "the red one" is grammar rather than a word — does a `colors` phrase like `the-red-one` (das rote, el rojo, le rouge, quello rosso) earn the slot by teaching the adjective standing for its noun?
 
 ## Ready
 

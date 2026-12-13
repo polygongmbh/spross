@@ -10,5 +10,6 @@
  { "slug": "gray", "kind": "adjective", "emoji": "🩶" },
  { "slug": "purple", "kind": "adjective", "emoji": "💜" },
  { "slug": "what-color-is-it", "kind": "phrase", "emoji": "🌈", "components": ["color"] },
- { "slug": "a-white-car", "kind": "phrase", "emoji": "🤍", "components": ["white"] }
+ { "slug": "a-white-car", "kind": "phrase", "emoji": "🤍", "components": ["white"] },
+ { "slug": "the-red-one", "kind": "phrase", "emoji": "❤️", "components": ["red"] }
 ]

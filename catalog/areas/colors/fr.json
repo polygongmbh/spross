@@ -17,6 +17,7 @@
   "gray": { "text": "gris", "forms": { "f": "grise" } },
   "purple": { "text": "violet", "accepts": ["mauve"], "forms": { "f": "violette" } },
   "what-color-is-it": { "text": "De quelle couleur est-ce ?", "accepts": ["C'est de quelle couleur ?"] },
-  "a-white-car": { "text": "Une voiture blanche." }
+  "a-white-car": { "text": "Une voiture blanche." },
+  "the-red-one": { "text": "Le rouge, s'il vous plaît." }
  }
 }

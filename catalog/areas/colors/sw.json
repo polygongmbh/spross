@@ -22,6 +22,7 @@
   "gray": { "text": "kijivu" },
   "purple": { "text": "zambarau" },
   "what-color-is-it": { "text": "Ni rangi gani?", "accepts": ["Hii ni rangi gani?"] },
-  "a-white-car": { "text": "Gari jeupe." }
+  "a-white-car": { "text": "Gari jeupe." },
+  "the-red-one": { "text": "Ile nyekundu, tafadhali.", "accepts": ["Nyekundu, tafadhali."] }
  }
 }

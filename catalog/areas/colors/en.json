@@ -13,6 +13,7 @@
   "gray": { "text": "gray", "accepts": ["grey"] },
   "purple": { "text": "purple" },
   "what-color-is-it": { "text": "What color is it?", "accepts": ["What colour is it?"] },
-  "a-white-car": { "text": "A white car." }
+  "a-white-car": { "text": "A white car." },
+  "the-red-one": { "text": "The red one, please." }
  }
 }
