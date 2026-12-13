@@ -1858,6 +1858,18 @@
       "sha256": "76ae1a0a866115365af239559b8c455c0b195e0be3dff88583f13333bd9e4467",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-aunque.wav"
     },
+    "autobuses": {
+      "author": "Eavqwiki",
+      "file": "words/autobuses.mp3",
+      "gain": 5.0,
+      "gate": -80.7,
+      "lead": 190,
+      "matches": "autobuses",
+      "mos": 3.17,
+      "pesq": 3.59,
+      "sha256": "77c58913a822ce839a5305fc1f5dd2463baf547cbdef90269bd1dc54df640ec8",
+      "source": "LL-Q1321 (spa)-Eavqwiki-autobuses.wav"
+    },
     "autobús": {
       "author": "Eavqwiki",
       "file": "words/autobu00fas.mp3",
@@ -2491,6 +2503,18 @@
       "sha256": "5f6708bba1a8e67a6c30966d1605f5174a8ae8f621fef8205d011c4ab90476ee",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-caja.wav"
     },
+    "calcetines": {
+      "author": "Eavqwiki",
+      "file": "words/calcetines.mp3",
+      "gain": 12.3,
+      "gate": -88.9,
+      "lead": 200,
+      "matches": "calcetines",
+      "mos": 3.35,
+      "pesq": 2.96,
+      "sha256": "65ed8a4f5c6a34b9a693db332d8d27066ccb06b56459054f7498c599535f1ae0",
+      "source": "LL-Q1321 (spa)-Eavqwiki-calcetines.wav"
+    },
     "calcetín": {
       "author": "Eavqwiki",
       "file": "words/calcetu00edn.mp3",
@@ -3040,6 +3064,30 @@
       "sha256": "f0f00d12a3838253c97d94f3d2ecc47d82b0a083e1cf980fed641f3a60d79353",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-ciudad.wav"
     },
+    "ciudadana": {
+      "author": "Emanuelps27",
+      "file": "words/ciudadana.mp3",
+      "gain": 4.5,
+      "gate": -69.5,
+      "lead": 190,
+      "matches": "ciudadana",
+      "mos": 3.13,
+      "pesq": 3.46,
+      "sha256": "8012f5313b0532c238225493b2fda8aa243deb3ef63383850156b859db9552f4",
+      "source": "LL-Q1321 (spa)-Emanuelps27-ciudadana.wav"
+    },
+    "ciudadano": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/ciudadano.mp3",
+      "gain": 2.0,
+      "gate": -74.0,
+      "lead": 110,
+      "matches": "ciudadano",
+      "mos": 3.15,
+      "pesq": 2.97,
+      "sha256": "367c167b6ce3b0278766465700f267d304156372e875f3853935c5c8b1924efb",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-ciudadano.wav"
+    },
     "clase": {
       "author": "AdrianAbdulBaha",
       "file": "words/clase.mp3",
@@ -3386,6 +3434,18 @@
       "sha256": "4b1f679f9f2a261024f3fe20cb6d567b0075ab578d61bee58b10f1c82be1c702",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-crecer.wav"
     },
+    "creer": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/creer.mp3",
+      "gain": -0.1,
+      "gate": -71.5,
+      "lead": 200,
+      "matches": "creer",
+      "mos": 2.98,
+      "pesq": 2.82,
+      "sha256": "9b361d529b94d2c653f420ae0dc6f03c862f601edbdc98bfdb2e814006174902",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-creer.wav"
+    },
     "cremallera": {
       "author": "Rodrigo5260",
       "file": "words/cremallera.mp3",
@@ -3551,6 +3611,18 @@
       "sha256": "421625a007bf61c47b9eb146ac1b786e52db48e2f8f2f7a646054a82780ba3bc",
       "source": "LL-Q1321 (spa)-Guergana-dar.wav"
     },
+    "decidir": {
+      "author": "Rodrigo5260",
+      "file": "words/decidir.mp3",
+      "gain": 2.2,
+      "gate": -82.7,
+      "lead": 220,
+      "matches": "decidir",
+      "mos": 3.05,
+      "pesq": 3.25,
+      "sha256": "365fac723c766a008caa565e88fa4ac867dafa2020e36f07c49b48ce16791f94",
+      "source": "LL-Q1321 (spa)-Rodrigo5260-decidir.wav"
+    },
     "decir": {
       "author": "Rachlel",
       "file": "words/decir.mp3",
@@ -3611,6 +3683,18 @@
       "sha256": "1b02911467b264386ed808fb772540a38a54fc6b4088d949b9c55a6a5a3fcadf",
       "source": "LL-Q1321 (spa)-GlyphEnjoyer-demasiado.wav"
     },
+    "democracia": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/democracia.mp3",
+      "gain": 1.0,
+      "gate": -73.0,
+      "lead": 200,
+      "matches": "democracia",
+      "mos": 3.3,
+      "pesq": 3.13,
+      "sha256": "22c3cbee8c080bb5e5b867849e915c64e274f279f08036e2d5cb54bdc0dd99c4",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-democracia.wav"
+    },
     "dentro": {
       "author": "GlyphEnjoyer",
       "file": "words/dentro.mp3",
@@ -3634,6 +3718,18 @@
       "pesq": 1.62,
       "sha256": "f253307496907fae6ee81c989f3453fb35aa237d4720aaa9322be4819c07f933",
       "source": "LL-Q1321 (spa)-Akhram-dependiente.wav"
+    },
+    "deporte": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/deporte.mp3",
+      "gain": 1.1,
+      "gate": -71.5,
+      "lead": 150,
+      "matches": "deporte",
+      "mos": 3.1,
+      "pesq": 2.95,
+      "sha256": "0aeac33e12b98225c4136d3ee60e8da202d4eca114404a36181416c68fa2988a",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-deporte.wav"
     },
     "desayuno": {
       "author": "Eavqwiki",
@@ -4255,6 +4351,18 @@
       "pesq": 3.12,
       "sha256": "5308af812f97cb85caba95f53677112bb5b822311fa9b4f59dd0a534e5be4009",
       "source": "LL-Q1321 (spa)-Rodrigo5260-enviar.wav"
+    },
+    "equipo": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/equipo.mp3",
+      "gain": 7.2,
+      "gate": -67.6,
+      "lead": 190,
+      "matches": "equipo",
+      "mos": 3.21,
+      "pesq": 1.44,
+      "sha256": "82cca91066cd0b928ce4e2a1fe254a7389738df7479b654567955c32c4c67339",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-equipo.wav"
     },
     "equivocar": {
       "author": "AdrianAbdulBaha",
@@ -5251,6 +5359,18 @@
       "pesq": 3.29,
       "sha256": "1799e7fff097a518ff6c05510f59619f975fd5cbc71fe6024db67a4445f5989a",
       "source": "LL-Q1321 (spa)-Guergana-húmedo.wav"
+    },
+    "idea": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/idea.mp3",
+      "gain": -1.3,
+      "gate": -73.3,
+      "lead": 240,
+      "matches": "idea",
+      "mos": 2.96,
+      "pesq": 2.31,
+      "sha256": "41397d123c9c7515bb8a6a81137fc5b4f1b51b390c97badec6f5294966bb9fd7",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-idea.wav"
     },
     "idioma": {
       "author": "AdrianAbdulBaha",
@@ -6936,6 +7056,18 @@
       "sha256": "766dc9413f5c8db59ba32d3f67580a6fc17da306563bde81c6e804514b77f581",
       "source": "LL-Q1321 (spa)-Rodrigo5260-olvidar.wav"
     },
+    "opinión": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/opiniu00f3n.mp3",
+      "gain": 7.5,
+      "gate": -72.5,
+      "lead": 220,
+      "matches": "opinión",
+      "mos": 3.31,
+      "pesq": 2.66,
+      "sha256": "dee2f803837adf9e6d92af1648a4ad196bb1f582456ac3afb545ecb39ae2b510",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-opinión.wav"
+    },
     "opuesto": {
       "author": "Emanuelps27",
       "file": "words/opuesto.mp3",
@@ -7041,6 +7173,18 @@
       "pesq": 3.87,
       "sha256": "292687a5400645db7062e87b6f7944ec8dc9e2fd8ac976633ae73840d66c3f86",
       "source": "LL-Q1321 (spa)-Rodelar-oír.wav"
+    },
+    "paciencia": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/paciencia.mp3",
+      "gain": 2.1,
+      "gate": -74.5,
+      "lead": 220,
+      "matches": "paciencia",
+      "mos": 3.29,
+      "pesq": 2.28,
+      "sha256": "fc4ff05873263424489e54347ee83e3696990d2b990c6b54a6663395c0c90815",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-paciencia.wav"
     },
     "padre": {
       "author": "Rodelar",
@@ -7219,6 +7363,18 @@
       "pesq": 1.89,
       "sha256": "bd7595871dd8fd2076687906734e2c1c09d72d093e74336f1ffd6bf16dc38c43",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-parque.wav"
+    },
+    "partido": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/partido.mp3",
+      "gain": 3.4,
+      "gate": -73.1,
+      "lead": 220,
+      "matches": "partido",
+      "mos": 2.99,
+      "pesq": 2.8,
+      "sha256": "ca92bbf46e08787011cead6e0162627cadc27a3d46549061aa3b94fc7ec6e12f",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-partido.wav"
     },
     "pasado": {
       "author": "AdrianAbdulBaha",
@@ -7819,6 +7975,30 @@
       "sha256": "9f40a3b531ec97a29f5db0e06a12d4122c6d52fe3f5859a6e2732d558633010f",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-presente.wav"
     },
+    "presidenta": {
+      "author": "Eavqwiki",
+      "file": "words/presidenta.mp3",
+      "gain": 1.9,
+      "gate": -82.3,
+      "lead": 200,
+      "matches": "presidenta",
+      "mos": 2.97,
+      "pesq": 3.65,
+      "sha256": "04e85dd2d6aa41fe57f64659739e964fee4dc934747cdead44be2031a7daba12",
+      "source": "LL-Q1321 (spa)-Eavqwiki-presidenta.wav"
+    },
+    "presidente": {
+      "author": "Eavqwiki",
+      "file": "words/presidente.mp3",
+      "gain": 3.1,
+      "gate": -83.4,
+      "lead": 240,
+      "matches": "presidente",
+      "mos": 2.79,
+      "pesq": 2.51,
+      "sha256": "fbedcac7a00c3cad536e562be870b22fffc768a320922b2329927aa1e1049e90",
+      "source": "LL-Q1321 (spa)-Eavqwiki-presidente.wav"
+    },
     "prima": {
       "author": "AdrianAbdulBaha",
       "file": "words/prima.mp3",
@@ -8081,6 +8261,18 @@
       "pesq": 3.31,
       "sha256": "5d7a640354cc35b4898621923525015080e808e2cf841b0089d09432b1c85d3e",
       "source": "LL-Q1321 (spa)-Millars-radio.wav"
+    },
+    "ratones": {
+      "author": "Eavqwiki",
+      "file": "words/ratones.mp3",
+      "gain": 11.2,
+      "gate": -87.7,
+      "lead": 230,
+      "matches": "ratones",
+      "mos": 3.27,
+      "pesq": 3.47,
+      "sha256": "d5c8e4c1582b035e1b2d1888cf5f174b4a61f8e7ec617d3b923a4fcbdaff2972",
+      "source": "LL-Q1321 (spa)-Eavqwiki-ratones.wav"
     },
     "ratón": {
       "author": "Eavqwiki",
@@ -8903,6 +9095,18 @@
       "pesq": 3.28,
       "sha256": "4ebc48fb957d7f5ff8b5af91660214103117c0c926d3a151743080468c8e8ccd",
       "source": "LL-Q1321 (spa)-Rodelar-sol.wav"
+    },
+    "soldado": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/soldado.mp3",
+      "gain": -1.0,
+      "gate": -71.6,
+      "lead": 110,
+      "matches": "soldado",
+      "mos": 3.24,
+      "pesq": 3.39,
+      "sha256": "caf0c2c6ced89561a554cde4d2108d6e3ae06849948e78ee627355005188ed2c",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-soldado.wav"
     },
     "solicitar": {
       "author": "Emanuelps27",
@@ -9992,6 +10196,19 @@
       "pesq": 3.01,
       "sha256": "805f966b82ae2ac91c44332e252e92bae98da895a0eed1e40623b924299b98ea",
       "source": "LL-Q1321 (spa)-Rodrigo5260-él.wav"
+    },
+    "éxito": {
+      "author": "Octavio Paniagua-Taboada (Mexico)",
+      "cap": 5.6,
+      "file": "words/u00e9xito.mp3",
+      "gain": 3.3,
+      "gate": -62.0,
+      "lead": 240,
+      "matches": "éxito",
+      "mos": 2.73,
+      "pesq": 2.41,
+      "sha256": "741c231f329f532c2e104248ea611b0e617bf40c6189bd4a21bedf54e7431ebe",
+      "source": "Es-éxito.ogg"
     },
     "último": {
       "author": "AdrianAbdulBaha",

@@ -2721,6 +2721,18 @@
       "sha256": "412b8b6f28d79017afb39a00e4a75ece6953c9ad772dce44da80b9185c7f7173",
       "source": "Uk-вирішувати.ogg"
     },
+    "виріша́ти": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0432u0438u0440u0456u0448u0430u0301u0442u0438.mp3",
+      "gain": 0.4,
+      "gate": -63.1,
+      "lead": 260,
+      "matches": "виріша́ти",
+      "mos": 3.27,
+      "pesq": 3.44,
+      "sha256": "2b15f097698d86d37c1e27067e07f60a9a37faa2883b71c0922628c117818b08",
+      "source": "Uk-вирішати.ogg"
+    },
     "вихо́дити": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0432u0438u0445u043eu0301u0434u0438u0442u0438.mp3",
@@ -3038,6 +3050,18 @@
       "pesq": 3.08,
       "sha256": "4768f9b12b8c36195832dc236882289747bd6b0d92c979fa54d83f93bc411cf3",
       "source": "Uk-віза.ogg"
+    },
+    "ві́рити": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0432u0456u0301u0440u0438u0442u0438.mp3",
+      "gain": -1.5,
+      "gate": -60.7,
+      "lead": 200,
+      "matches": "ві́рити",
+      "mos": 2.99,
+      "pesq": 3.62,
+      "sha256": "ae3ce83ad79fee4ccd866d6777fe35be0b1ee901bbcb0216baacc93fb1129309",
+      "source": "Uk-вірити.ogg"
     },
     "ві́тер": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -3559,6 +3583,30 @@
       "sha256": "aa428a8af2a02f5cabde0802c2abc1e98b829855b106f0a15d74982a30620a2a",
       "source": "Uk-гроші.ogg"
     },
+    "громадя́нин": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0433u0440u043eu043cu0430u0434u044fu0301u043du0438u043d.mp3",
+      "gain": -1.9,
+      "gate": -61.7,
+      "lead": 110,
+      "matches": "громадя́нин",
+      "mos": 2.67,
+      "pesq": 3.74,
+      "sha256": "e270e91b2414201ba1accd9c4a9e8154068364e287ee9400a71b854060c0a8d8",
+      "source": "Uk-громадянин.ogg"
+    },
+    "громадя́нка": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0433u0440u043eu043cu0430u0434u044fu0301u043du043au0430.mp3",
+      "gain": -0.8,
+      "gate": -56.5,
+      "lead": 150,
+      "matches": "громадя́нка",
+      "mos": 2.87,
+      "pesq": 2.85,
+      "sha256": "dc6e64e56087454500e68ff3c40b3fc4a676de756167f550a3fd37e951be9188",
+      "source": "Uk-громадянка.ogg"
+    },
     "громадя́нство": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0433u0440u043eu043cu0430u0434u044fu0301u043du0441u0442u0432u043e.mp3",
@@ -3775,6 +3823,17 @@
       "pesq": 3.55,
       "sha256": "3b49bf87d6e9b2621a7ce02110dd67aad9c41eb7b4dcb07c62eb2630db840ea5",
       "source": "Uk-дерево.ogg"
+    },
+    "демокра́тія": {
+      "author": "Tohaomg",
+      "file": "words/u0434u0435u043cu043eu043au0440u0430u0301u0442u0456u044f.mp3",
+      "gain": -0.6,
+      "lead": 250,
+      "matches": "демокра́тія",
+      "mos": 2.69,
+      "pesq": 2.21,
+      "sha256": "228a6650f7ece16f51686c958b29adbb0e9f3d4e5f1581ea1ede53b28b0c0f74",
+      "source": "LL-Q8798 (ukr)-Tohaomg-демократія.wav"
     },
     "день": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -4298,6 +4357,18 @@
       "pesq": 3.71,
       "sha256": "0a5c87b9f9b50871d11696bd26d3f60166a6789705648487730c5e27e911dcf5",
       "source": "Uk-думати.ogg"
+    },
+    "ду́мка": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0434u0443u0301u043cu043au0430.mp3",
+      "gain": 1.1,
+      "gate": -60.0,
+      "lead": 190,
+      "matches": "ду́мка",
+      "mos": 2.79,
+      "pesq": 2.78,
+      "sha256": "10676d479188683ec560bb052bef04339cd6d9d711d0f567ba7e4a74cdf5c883",
+      "source": "Uk-думка.ogg"
     },
     "душ": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -4888,6 +4959,18 @@
       "sha256": "f0c1e5e25b63e1e97b83f9fbc80562c269e25182a9c1250409a6dde694eae0b4",
       "source": "Uk-збір.ogg"
     },
+    "зви́чка": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0437u0432u0438u0301u0447u043au0430.mp3",
+      "gain": -1.3,
+      "gate": -59.0,
+      "lead": 230,
+      "matches": "зви́чка",
+      "mos": 2.96,
+      "pesq": 3.05,
+      "sha256": "937d5582cb608964e026d4c80e37346a7497f170eb1481dcbef0fdb1520857f1",
+      "source": "Uk-звичка.ogg"
+    },
     "зві́льнення": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0437u0432u0456u0301u043bu044cu043du0435u043du043du044f.mp3",
@@ -4923,6 +5006,17 @@
       "pesq": 3.95,
       "sha256": "3972e47afcc26a6ee43da89491bc1ab79b2b62a021288b6c1db5224ba3b58e22",
       "source": "Uk-здавати.ogg"
+    },
+    "здава́тися": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0437u0434u0430u0432u0430u0301u0442u0438u0441u044f.mp3",
+      "gain": -2.8,
+      "gate": -55.4,
+      "matches": "здава́тися",
+      "mos": 3.21,
+      "pesq": 3.3,
+      "sha256": "52f8efe017205b3210eb884bb4de3abcf73ffac4a510874ac05a48cb9677aad7",
+      "source": "Uk-здаватися.ogg"
     },
     "здивува́ння": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -5401,6 +5495,18 @@
       "sha256": "8c5b7d3b9b918053724e1b20fa31cf8437704ab1ec4f915585bdd044e45516cd",
       "source": "Uk-кепка.ogg"
     },
+    "керува́ти": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043au0435u0440u0443u0432u0430u0301u0442u0438.mp3",
+      "gain": -1.4,
+      "gate": -61.9,
+      "lead": 240,
+      "matches": "керува́ти",
+      "mos": 2.62,
+      "pesq": 3.1,
+      "sha256": "7ae1a94e12d3fb83441dbd22c9989389297a690fb6c0044c96d083ff6856862b",
+      "source": "Uk-керувати.ogg"
+    },
     "ки́лим": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043au0438u0301u043bu0438u043c.mp3",
@@ -5645,6 +5751,18 @@
       "pesq": 3.52,
       "sha256": "7003496a5a6956678ea0fbc870608fa0d91c27896e53aa6142aa24747d8bb864",
       "source": "Uk-коліно.ogg"
+    },
+    "кома́нда": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043au043eu043cu0430u0301u043du0434u0430.mp3",
+      "gain": -2.5,
+      "gate": -65.5,
+      "lead": 240,
+      "matches": "кома́нда",
+      "mos": 2.78,
+      "pesq": 3.77,
+      "sha256": "58be4ff829f8a6bb5a341fac6981ffda731c0f2d21fff9cebe5ccd5eb8f86dec",
+      "source": "Uk-команда.ogg"
     },
     "кома́ха": {
       "author": "Tohaomg",
@@ -6815,6 +6933,17 @@
       "sha256": "261a933e698cbc4e4baeafed4d7d83f15511e87bc5cb34ab869d2339d5a0f6db",
       "source": "Uk-мусити.ogg"
     },
+    "мі́ністр": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043cu0456u0301u043du0456u0441u0442u0440.mp3",
+      "gain": -0.3,
+      "gate": -57.1,
+      "matches": "мі́ністр",
+      "mos": 2.14,
+      "pesq": 2.42,
+      "sha256": "132baa38076af96965c8cff3daaeb46d4de9aa63f38bf6e94bc34a3b22cf3841",
+      "source": "Uk-міністр.ogg"
+    },
     "мі́сто": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043cu0456u0301u0441u0442u043e.mp3",
@@ -7755,6 +7884,18 @@
       "sha256": "0c6d5c6bfc52cd40887cac9ba8fd467dd2b0dc792164624955da664774aee52b",
       "source": "Uk-папка.ogg"
     },
+    "па́ртія": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043fu0430u0301u0440u0442u0456u044f.mp3",
+      "gain": -3.9,
+      "gate": -63.5,
+      "lead": 180,
+      "matches": "па́ртія",
+      "mos": 2.63,
+      "pesq": 3.48,
+      "sha256": "22dc4a09d2c0ba81724085e4db51de6549744b2f3d9bc6edcbe70ee94a5d465c",
+      "source": "Uk-партія.ogg"
+    },
     "па́спорт": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043fu0430u0301u0441u043fu043eu0440u0442.mp3",
@@ -8519,6 +8660,17 @@
       "sha256": "b4f72ba82ce57bacc3feee3a50c546f94464dee49c88764ed18639aa641fbcb8",
       "source": "Uk-помідор.ogg"
     },
+    "поміча́ти": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043fu043eu043cu0456u0447u0430u0301u0442u0438.mp3",
+      "gain": -2.3,
+      "gate": -50.0,
+      "matches": "поміча́ти",
+      "mos": 2.55,
+      "pesq": 3.27,
+      "sha256": "9e40da324ee741706f8591d9c1de895d845014cdd3c032975f87cd5db6d9899e",
+      "source": "Uk-помічати.ogg"
+    },
     "поро́жній": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043fu043eu0440u043eu0301u0436u043du0456u0439.mp3",
@@ -8704,6 +8856,18 @@
       "sha256": "a627f3e1c61fd821d70b048be89bc435a103101ae1e60eed2d5826f0e0aab132",
       "source": "LL-Q8798 (ukr)-Tohaomg-працівниця.wav"
     },
+    "президе́нт": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043fu0440u0435u0437u0438u0434u0435u0301u043du0442.mp3",
+      "gain": -0.5,
+      "gate": -60.8,
+      "lead": 20,
+      "matches": "президе́нт",
+      "mos": 2.97,
+      "pesq": 2.21,
+      "sha256": "d52f61f6542046b75a72d822cb56978ad595372c2bda72bd214c53f67ced280e",
+      "source": "Uk-президент.ogg"
+    },
     "при́нтер": {
       "author": "Tohaomg",
       "file": "words/u043fu0440u0438u0301u043du0442u0435u0440.mp3",
@@ -8728,6 +8892,18 @@
       "pesq": 3.82,
       "sha256": "187123ba698405eb894363c63431e06358dd462775ab8d2a36f8436210417a66",
       "source": "Uk-прибирати.ogg"
+    },
+    "прибли́зно": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043fu0440u0438u0431u043bu0438u0301u0437u043du043e.mp3",
+      "gain": 1.7,
+      "gate": -62.1,
+      "lead": 230,
+      "matches": "прибли́зно",
+      "mos": 1.7,
+      "pesq": 3.83,
+      "sha256": "013b49e9cbfb34ca4e919c548d87d5284bf98e256af0d5aa0ba52d1aa390b2e9",
+      "source": "Uk-приблизно.ogg"
     },
     "прибува́ти": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -8812,6 +8988,18 @@
       "sha256": "a09b58e773afc94a46886ed13181009a0a493ea88bc2b02a6ae58c6163e7af97",
       "source": "Uk-проблема.ogg"
     },
+    "прогре́с": {
+      "author": "Association Shtooka, Світлана Чурак (Svitlana Churak)",
+      "file": "words/u043fu0440u043eu0433u0440u0435u0301u0441.mp3",
+      "gain": 1.4,
+      "gate": -65.2,
+      "lead": 230,
+      "matches": "прогре́с",
+      "mos": 2.61,
+      "pesq": 3.55,
+      "sha256": "0288b321784e88071e7befa2c2fc4a1ceb912468a849c696091a16e7330eb224",
+      "source": "Uk-прогрес.ogg"
+    },
     "продава́ти": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043fu0440u043eu0434u0430u0432u0430u0301u0442u0438.mp3",
@@ -8879,6 +9067,18 @@
       "pesq": 2.48,
       "sha256": "9350938474d6732dd3f3eeaf7558b4dd29a98527d94299a2bba06ad536ff1c39",
       "source": "Uk-простий.ogg"
+    },
+    "проте́ст": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u043fu0440u043eu0442u0435u0301u0441u0442.mp3",
+      "gain": 0.1,
+      "gate": -63.8,
+      "lead": 50,
+      "matches": "проте́ст",
+      "mos": 2.55,
+      "pesq": 3.23,
+      "sha256": "fea905910788254b569e301e43ee73e4867f28726ec8d2079c9bcc8014e01533",
+      "source": "Uk-протест.ogg"
     },
     "протиле́жний": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -10264,6 +10464,18 @@
       "sha256": "131f9a7e3ad894f2cd3a68d0b6ff2053571017699a5513c551a277b4ca2555a1",
       "source": "Uk-собака.ogg"
     },
+    "солда́т": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0441u043eu043bu0434u0430u0301u0442.mp3",
+      "gain": -0.5,
+      "gate": -59.3,
+      "lead": 100,
+      "matches": "солда́т",
+      "mos": 2.73,
+      "pesq": 2.91,
+      "sha256": "90688ce45c4df6a14790f06c3e213fd6ef1d6d45ebaece360c1ca7e57f6fcce3",
+      "source": "Uk-солдат.ogg"
+    },
     "соро́чка": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0441u043eu0440u043eu0301u0447u043au0430.mp3",
@@ -10343,6 +10555,18 @@
       "pesq": 2.97,
       "sha256": "6b93d90d76e2bf3be5664b95e71d8f26db2ff807da15f95787d8f47c3a0d26ba",
       "source": "Uk-сподіватися.ogg"
+    },
+    "спорт": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0441u043fu043eu0440u0442.mp3",
+      "gain": 1.5,
+      "gate": -58.5,
+      "lead": 240,
+      "matches": "спорт",
+      "mos": 2.35,
+      "pesq": 2.46,
+      "sha256": "6b77f968f2566a58963bb37923d364edaff9af3ee0b6a5db41dca4e59ec1c3d7",
+      "source": "Uk-спорт.ogg"
     },
     "спра́вжній": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -11072,6 +11296,18 @@
       "sha256": "20c9c981e1bfb653311f623de08e0e3efb88f9ea9a5b0f823fa175ff452435e6",
       "source": "Uk-терміновий.ogg"
     },
+    "терпі́ння": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0442u0435u0440u043fu0456u0301u043du043du044f.mp3",
+      "gain": 2.1,
+      "gate": -63.2,
+      "lead": 80,
+      "matches": "терпі́ння",
+      "mos": 2.79,
+      "pesq": 3.36,
+      "sha256": "cd85088bed566fe86052e35fdf2f5f85255b37624340a3643399566327463acd",
+      "source": "Uk-терпіння.ogg"
+    },
     "ти": {
       "author": "UnconcernedCape",
       "file": "words/u0442u0438.mp3",
@@ -11351,6 +11587,17 @@
       "pesq": 2.85,
       "sha256": "53e31490796314f7d22c837c97cc59b13c6293a3b92d50dd44b65cc1ddf3fc38",
       "source": "Uk-усмішка.ogg"
+    },
+    "у́спіх": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0443u0301u0441u043fu0456u0445.mp3",
+      "gain": -0.1,
+      "gate": -60.7,
+      "matches": "у́спіх",
+      "mos": 2.37,
+      "pesq": 2.57,
+      "sha256": "5ec25890975842a73736b602fc4a3571b53c6fe6ef8a1fe4ad475d3fb33b7d20",
+      "source": "Uk-успіх.ogg"
     },
     "у́чень": {
       "author": "Галя Раптова, Nicolas Vion",
@@ -12498,6 +12745,17 @@
       "pesq": 2.86,
       "sha256": "a7afb0ea7a34583d62657cd73b41b9b98f0d9771d5494fd69f24dcd5341c5b23",
       "source": "Uk-іспит.ogg"
+    },
+    "іде́я": {
+      "author": "Галя Раптова, Nicolas Vion",
+      "file": "words/u0456u0434u0435u0301u044f.mp3",
+      "gate": -60.6,
+      "lead": 160,
+      "matches": "іде́я",
+      "mos": 2.32,
+      "pesq": 3.55,
+      "sha256": "c2c11bb6621e35041fd9bad83a9f65bf2aa98ec1c87387bec73affdf3dc16a1c",
+      "source": "Uk-ідея.ogg"
     },
     "ім'я́": {
       "author": "Галя Раптова, Nicolas Vion",
