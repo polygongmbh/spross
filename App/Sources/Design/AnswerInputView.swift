@@ -93,11 +93,11 @@ struct AnswerInputView: View {
         .frame(minHeight: 56) // card-parity: the field's own height, not a card reserve
         .background(
             RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
-                .fill(Theme.colors.surface)
+                .fill(Theme.colors.surfaceTint)
         )
         .overlay(
             RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
-                .strokeBorder(borderColor, lineWidth: feedback is TurnFeedbackNeutral ? 1 : 2)
+                .strokeBorder(feedback is TurnFeedbackNeutral ? .clear : borderColor, lineWidth: 2)
         )
         .shadow(
             color: verdict == .clean ? Color(verdict.ink).opacity(0.35) : .clear,
