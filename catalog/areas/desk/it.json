@@ -21,7 +21,6 @@
   "notebook": { "text": "taccuino", "accepts": ["blocco note"], "grammar": { "article": "il" } },
   "printer": { "text": "stampante", "grammar": { "article": "la" } },
   "socket": { "text": "presa", "accepts": ["presa di corrente"], "grammar": { "article": "la" } },
-  "to-work": { "text": "lavorare" },
   "to-print": { "text": "stampare" },
   "to-save": { "text": "salvare", "accepts": ["memorizzare"] },
   "to-take-break": { "text": "fare una pausa", "accepts": ["prendersi una pausa"] },

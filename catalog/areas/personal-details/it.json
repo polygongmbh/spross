@@ -33,6 +33,14 @@
    "accepts": ["l'età"],
    "grammar": { "article": "l'", "gender": "f", "plural": "=" }
   },
+  "work": { "text": "lavoro", "grammar": { "article": "il" } },
+  "profession": {
+   "text": "professione",
+   "teaches": ["mestiere"],
+   "grammar": { "article": "la" },
+   "notes": { "it": "la professione si studia · il mestiere si impara facendo." }
+  },
+  "to-work": { "text": "lavorare" },
   "fill-out-the-form": { "text": "Compili il modulo.", "accepts": ["Compila il modulo.", "Riempia il modulo."] },
   "what-is-your-last-name": { "text": "Qual è il suo cognome?" },
   "she-is-divorced": { "text": "È divorziata.", "accepts": ["Lei è divorziata."] },

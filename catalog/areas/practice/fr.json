@@ -3,7 +3,6 @@
  "subtitle": "Petit à petit, l'oiseau fait son nid.",
  "words": {
   "to-practice": { "text": "s'entraîner", "accepts": ["s'exercer", "pratiquer"] },
-  "to-try": { "text": "essayer", "accepts": ["tenter"] },
   "to-study": {
    "text": "étudier",
    "accepts": ["réviser"],

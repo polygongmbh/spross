@@ -29,7 +29,6 @@
   },
   "to-take-off-shoes": { "text": "demeti la ŝuojn", "accepts": ["demeti ŝuojn", "senŝuiĝi"] },
   "to-set-off": { "text": "foriri de hejme", "accepts": ["eliri el la hejmo", "ekiri de hejme"] },
-  "to-arrive": { "text": "alveni" },
   "to-greet": { "text": "saluti" },
   "to-say-goodbye": { "text": "adiaŭi", "accepts": ["diri adiaŭ"] },
   "apartment": { "text": "loĝejo", "accepts": ["apartamento"] },
@@ -44,16 +43,7 @@
    "notes": { "eo": "Eniru! invitas enveni · pli ĝentile: Bonvolu eniri!" }
   },
   "house": { "text": "domo" },
-  "to-live": {
-   "text": "loĝi",
-   "notes": {
-    "eo": "loĝi estas havi hejmon ie · vivi estas esti viva.",
-    "en": "loĝi is to live somewhere, to reside; being alive is vivi."
-   }
-  },
   "to-climb-stairs": { "text": "supreniri ŝtuparojn", "accepts": ["supreniri la ŝtuparon", "supreniri ŝtupojn"] },
-  "to-open": { "text": "malfermi" },
-  "to-close": { "text": "fermi" },
   "to-push": { "text": "puŝi" },
   "to-pull": { "text": "tiri" },
   "do-you-have-the-keys": { "text": "Ĉu vi havas la ŝlosilojn?", "orders": ["Ĉu la ŝlosilojn vi havas?"] },

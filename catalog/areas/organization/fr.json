@@ -31,7 +31,6 @@
   "punctual": { "text": "ponctuel", "accepts": ["à l'heure"], "forms": { "f": "ponctuelle" } },
   "urgent": { "text": "urgent", "forms": { "f": "urgente" } },
   "list": { "text": "liste", "grammar": { "article": "la" } },
-  "to-finish": { "text": "finir", "teaches": ["terminer"] },
   "to-take-care-of": { "text": "s'occuper de" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Je voudrais prendre un rendez-vous.",

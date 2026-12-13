@@ -69,6 +69,26 @@
   "to-carry": { "text": "porter" },
   "to-happen": { "text": "se passer", "accepts": ["arriver"] },
   "to-appear": { "text": "apparaître" },
+  "to-live": {
+   "text": "habiter",
+   "notes": { "fr": "habiter à Paris, dans une maison · vivre, c'est être en vie." }
+  },
+  "to-arrive": { "text": "arriver" },
+  "to-open": { "text": "ouvrir" },
+  "to-close": { "text": "fermer" },
+  "to-try": { "text": "essayer", "accepts": ["tenter"] },
+  "to-help": { "text": "aider" },
+  "to-send": { "text": "envoyer" },
+  "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
+  "to-bring": {
+   "text": "apporter",
+   "notes": {
+    "fr": "apporter un papier, un gâteau · amener un enfant, un ami.",
+    "de": "apporter für Sachen, amener für Personen."
+   }
+  },
+  "to-start": { "text": "commencer", "accepts": ["débuter"] },
+  "to-finish": { "text": "finir", "teaches": ["terminer"] },
   "do-you-have-water": {
    "text": "Avez-vous de l'eau ?",
    "accepts": ["Vous avez de l'eau ?", "As-tu de l'eau ?", "Tu as de l'eau ?"],
@@ -80,6 +100,14 @@
   },
   "can-you-see-him": { "text": "Tu le vois ?", "accepts": ["Vous le voyez ?"] },
   "what-happened": { "text": "Qu'est-ce qui s'est passé ?" },
-  "my-parents-come-from-italy": { "text": "Mes parents viennent d'Italie.", "orders": ["D'Italie viennent mes parents."] }
+  "my-parents-come-from-italy": { "text": "Mes parents viennent d'Italie.", "orders": ["D'Italie viennent mes parents."] },
+  "can-you-help-me-briefly": {
+   "text": "Pouvez-vous m'aider un instant ?",
+   "accepts": [
+    "Peux-tu m'aider un instant ?",
+    "Tu peux m'aider un instant ?",
+    "Vous pouvez m'aider un instant ?"
+   ]
+  }
  }
 }

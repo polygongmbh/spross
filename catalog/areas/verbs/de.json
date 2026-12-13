@@ -40,10 +40,33 @@
   "to-carry": { "text": "tragen" },
   "to-happen": { "text": "passieren", "accepts": ["geschehen"] },
   "to-appear": { "text": "erscheinen", "accepts": ["auftauchen"] },
+  "to-live": { "text": "wohnen" },
+  "to-arrive": { "text": "ankommen" },
+  "to-open": { "text": "öffnen" },
+  "to-close": { "text": "schließen" },
+  "to-try": { "text": "versuchen" },
+  "to-help": {
+   "text": "helfen",
+   "notes": {
+    "de": "helfen steht immer mit Dativ: Ich helfe dir, hilf mir.",
+    "en": "helfen always takes the dative: Ich helfe dir, hilf mir.",
+    "es": "helfen rige siempre dativo: Ich helfe dir, hilf mir."
+   }
+  },
+  "to-send": { "text": "schicken" },
+  "to-receive": { "text": "bekommen" },
+  "to-bring": { "text": "mitbringen" },
+  "to-start": { "text": "anfangen" },
+  "to-finish": { "text": "beenden" },
   "do-you-have-water": { "text": "Haben Sie Wasser?", "accepts": ["Hast du Wasser?"], "orders": ["Sie haben Wasser?"] },
   "where-are-you-from": { "text": "Woher kommen Sie?", "accepts": ["Woher kommst du?"] },
   "can-you-see-him": { "text": "Siehst du ihn?", "accepts": ["Sehen Sie ihn?"], "orders": ["Du siehst ihn?"] },
   "what-happened": { "text": "Was ist passiert?" },
-  "my-parents-come-from-italy": { "text": "Meine Eltern kommen aus Italien.", "orders": ["Aus Italien kommen meine Eltern."] }
+  "my-parents-come-from-italy": { "text": "Meine Eltern kommen aus Italien.", "orders": ["Aus Italien kommen meine Eltern."] },
+  "can-you-help-me-briefly": {
+   "text": "Können Sie mir kurz helfen?",
+   "accepts": ["Kannst du mir kurz helfen?"],
+   "orders": ["Sie können mir kurz helfen?"]
+  }
  }
 }

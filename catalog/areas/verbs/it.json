@@ -69,6 +69,28 @@
   "to-carry": { "text": "portare" },
   "to-happen": { "text": "succedere" },
   "to-appear": { "text": "apparire", "accepts": ["comparire"] },
+  "to-live": {
+   "text": "abitare",
+   "accepts": ["vivere"],
+   "notes": {
+    "it": "abitare è stare in una casa · vivere è anche essere vivi.",
+    "de": "abitare heißt wohnen; vivere heißt leben und kann auch wohnen bedeuten."
+   }
+  },
+  "to-arrive": { "text": "arrivare" },
+  "to-open": { "text": "aprire" },
+  "to-close": { "text": "chiudere" },
+  "to-try": { "text": "provare", "accepts": ["tentare"] },
+  "to-help": { "text": "aiutare" },
+  "to-send": {
+   "text": "inviare",
+   "accepts": ["mandare", "spedire"],
+   "notes": { "it": "inviare e mandare sono uguali · spedire è per i pacchi." }
+  },
+  "to-receive": { "text": "ricevere", "teaches": ["ottenere"] },
+  "to-bring": { "text": "portare con sé", "accepts": ["portare"] },
+  "to-start": { "text": "cominciare", "teaches": ["iniziare"] },
+  "to-finish": { "text": "finire", "teaches": ["terminare"], "accepts": ["concludere"] },
   "do-you-have-water": { "text": "Ha acqua?", "accepts": ["Ha dell'acqua?", "Avete acqua?", "Hai acqua?"] },
   "where-are-you-from": {
    "text": "Di dov'è?",
@@ -84,6 +106,10 @@
    "text": "I miei genitori vengono dall'Italia.",
    "accepts": ["I miei genitori sono italiani."],
    "orders": ["Dall'Italia vengono i miei genitori."]
+  },
+  "can-you-help-me-briefly": {
+   "text": "Può aiutarmi un momento?",
+   "accepts": ["Puoi aiutarmi un momento?", "Mi può aiutare un momento?"]
   }
  }
 }

@@ -44,6 +44,29 @@
   "to-carry": { "text": "porti" },
   "to-happen": { "text": "okazi" },
   "to-appear": { "text": "aperi" },
+  "to-live": {
+   "text": "loĝi",
+   "notes": {
+    "eo": "loĝi estas havi hejmon ie · vivi estas esti viva.",
+    "en": "loĝi is to live somewhere, to reside; being alive is vivi."
+   }
+  },
+  "to-arrive": { "text": "alveni" },
+  "to-open": { "text": "malfermi" },
+  "to-close": { "text": "fermi" },
+  "to-try": { "text": "provi", "accepts": ["klopodi", "peni"] },
+  "to-help": { "text": "helpi" },
+  "to-send": { "text": "sendi" },
+  "to-receive": {
+   "text": "ricevi",
+   "notes": { "eo": "iu donas kaj vi ricevas · akiri estas mem havigi al si ion." }
+  },
+  "to-bring": { "text": "kunporti" },
+  "to-start": {
+   "text": "komenci",
+   "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
+  },
+  "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },
   "can-you-see-him": {
@@ -52,6 +75,11 @@
    "orders": ["Ĉu lin vi vidas?"]
   },
   "what-happened": { "text": "Kio okazis?" },
-  "my-parents-come-from-italy": { "text": "Miaj gepatroj venas el Italio.", "orders": ["El Italio venas miaj gepatroj."] }
+  "my-parents-come-from-italy": { "text": "Miaj gepatroj venas el Italio.", "orders": ["El Italio venas miaj gepatroj."] },
+  "can-you-help-me-briefly": {
+   "text": "Ĉu vi povas helpi min momenton?",
+   "accepts": ["Ĉu vi povus helpi min momenton?", "Ĉu vi povas mallonge helpi min?"],
+   "orders": ["Ĉu momenton vi povas helpi min?"]
+  }
  }
 }

@@ -2,7 +2,6 @@
  "title": "La laboro",
  "subtitle": "Multan sukceson!",
  "words": {
-  "work": { "text": "laboro" },
   "job-application": { "text": "kandidatiĝo", "accepts": ["dungopeto", "laborpeto"] },
   "cv": { "text": "vivresumo", "accepts": ["vivpriskribo", "curriculum vitae", "CV"] },
   "contract": { "text": "kontrakto" },
@@ -13,10 +12,6 @@
   "company": { "text": "firmao", "teaches": ["entrepreno"], "accepts": ["kompanio"] },
   "to-apply": { "text": "kandidatiĝi por posteno", "accepts": ["kandidatiĝi"] },
   "to-earn": { "text": "perlabori", "accepts": ["enspezi"] },
-  "to-start": {
-   "text": "komenci",
-   "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
-  },
   "to-leave": { "text": "forlasi" },
   "to-quit": {
    "text": "eksiĝi el la laboro",
@@ -24,11 +19,9 @@
    "notes": { "eo": "eksiĝi estas propra decido · maldungi faras la dunganto." }
   },
   "to-hire": { "text": "dungi" },
-  "to-help": { "text": "helpi" },
   "to-work-overtime": { "text": "fari kromhorojn", "accepts": ["labori kromhorojn", "fari kromlaborhorojn"] },
   "to-improve": { "text": "plibonigi" },
   "to-suggest": { "text": "proponi" },
-  "profession": { "text": "profesio", "accepts": ["metio"] },
   "interview": {
    "text": "labora intervjuo",
    "accepts": ["dunga intervjuo", "intervjuo pri laboro", "intervjuo"]
@@ -56,11 +49,6 @@
     "Mi sendos al vi la malsanateston tuj."
    ],
    "orders": ["La malsanateston mi tuj sendos al vi."]
-  },
-  "can-you-help-me-briefly": {
-   "text": "Ĉu vi povas helpi min momenton?",
-   "accepts": ["Ĉu vi povus helpi min momenton?", "Ĉu vi povas mallonge helpi min?"],
-   "orders": ["Ĉu momenton vi povas helpi min?"]
   },
   "read-the-contract-carefully": {
    "text": "Tralegu la kontrakton!",

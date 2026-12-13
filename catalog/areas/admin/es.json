@@ -56,7 +56,6 @@
    "accepts": ["recoger el carné", "recoger el DNI", "recoger el carnet de identidad"]
   },
   "to-extend": { "text": "renovar", "accepts": ["prolongar", "alargar"] },
-  "to-bring": { "text": "traer" },
   "to-copy": { "text": "copiar", "accepts": ["fotocopiar"] },
   "passport": { "text": "pasaporte", "grammar": { "article": "el" } },
   "certificate": { "text": "certificado", "grammar": { "article": "el" } },
@@ -91,8 +90,6 @@
   "responsible": { "text": "responsable", "accepts": ["competente"] },
   "to-submit-application": { "text": "presentar una solicitud" },
   "to-take-a-number": { "text": "sacar número", "accepts": ["sacar un número"] },
-  "to-send": { "text": "enviar", "teaches": ["mandar"] },
-  "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
   "where-do-i-sign": { "text": "¿Dónde firmo?", "accepts": ["¿Dónde tengo que firmar?", "¿Dónde debo firmar?"] },
   "i-want-to-extend-my-residence-permit": {
    "text": "Quiero renovar el permiso de residencia.",

@@ -18,7 +18,6 @@
   "punctual": { "text": "пунктуа́льний" },
   "urgent": { "text": "терміно́вий" },
   "list": { "text": "спи́сок" },
-  "to-finish": { "text": "закі́нчувати" },
   "to-take-care-of": { "text": "подба́ти про", "teaches": ["зала́годити"] },
   "i-would-like-to-arrange-an-appointment": { "text": "Я хо́чу записа́тися на прийо́м." },
   "the-deadline-is-tomorrow": {

@@ -8,11 +8,6 @@
    "teaches": ["lavotaĵo"],
    "notes": { "eo": "tolaĵo = tolaj vestoj kaj tukoj · lavotaĵo = tio, kion oni ankoraŭ lavos." }
   },
-  "toilet": {
-   "text": "necesejo",
-   "accepts": ["klozeto"],
-   "notes": { "eo": "necesejo estas la ĉambro · klozeto estas la sidilo mem." }
-  },
   "shower": { "text": "duŝo", "accepts": ["duŝejo"] },
   "sink": { "text": "lavabo", "accepts": ["lavujo"] },
   "mirror": { "text": "spegulo" },

@@ -58,6 +58,23 @@
   "to-carry": { "text": "llevar" },
   "to-happen": { "text": "pasar", "accepts": ["ocurrir"] },
   "to-appear": { "text": "aparecer" },
+  "to-live": {
+   "text": "vivir",
+   "notes": {
+    "es": "vivir es tener vida y también tener casa: vivo en Madrid.",
+    "de": "vivir = wohnen und leben."
+   }
+  },
+  "to-arrive": { "text": "llegar" },
+  "to-open": { "text": "abrir" },
+  "to-close": { "text": "cerrar" },
+  "to-try": { "text": "intentar", "accepts": ["probar"] },
+  "to-help": { "text": "ayudar" },
+  "to-send": { "text": "enviar", "teaches": ["mandar"] },
+  "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
+  "to-bring": { "text": "traer" },
+  "to-start": { "text": "empezar", "teaches": ["comenzar"] },
+  "to-finish": { "text": "terminar", "teaches": ["acabar"] },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
   "where-are-you-from": {
    "text": "¿De dónde es usted?",
@@ -73,6 +90,10 @@
    "text": "Mis padres vienen de Italia.",
    "accepts": ["Mis padres son de Italia."],
    "orders": ["De Italia vienen mis padres."]
+  },
+  "can-you-help-me-briefly": {
+   "text": "¿Puede ayudarme un momento?",
+   "accepts": ["¿Puedes ayudarme un momento?", "¿Me puede ayudar un momento?"]
   }
  }
 }

@@ -1,7 +1,6 @@
 [
  { "slug": "office", "kind": "noun", "emoji": "🏛️" },
  { "slug": "documents", "kind": "noun", "emoji": "📂" },
- { "slug": "to-bring", "kind": "verb", "emoji": "🎒" },
  { "slug": "to-sign", "kind": "verb", "emoji": "🖊️" },
  { "slug": "to-apply-for", "kind": "verb", "emoji": "📮" },
  { "slug": "application", "kind": "noun", "emoji": "📝" },
@@ -31,8 +30,6 @@
  { "slug": "responsible", "kind": "adjective" },
  { "slug": "to-submit-application", "kind": "verb" },
  { "slug": "to-take-a-number", "kind": "verb" },
- { "slug": "to-send", "kind": "verb", "emoji": "📤" },
- { "slug": "to-receive", "kind": "verb", "emoji": "📦" },
  { "slug": "where-do-i-sign", "kind": "phrase", "emoji": "🖊️", "components": ["to-sign"] },
  {
   "slug": "i-want-to-extend-my-residence-permit",

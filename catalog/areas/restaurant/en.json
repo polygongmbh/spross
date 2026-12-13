@@ -15,6 +15,7 @@
   "dessert": { "text": "dessert" },
   "beverage": { "text": "drink", "teaches": ["beverage"] },
   "restaurant": { "text": "restaurant" },
+  "toilet": { "text": "toilet" },
   "a-table-for-two": { "text": "A table for two, please." },
   "id-like-to-order": { "text": "I'd like to order." },
   "is-this-vegetarian": { "text": "Is this vegetarian?" },

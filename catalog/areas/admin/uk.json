@@ -22,7 +22,6 @@
   "to-hand-in": { "text": "подава́ти", "notes": { "uk": "подавати документи, подавати заяву." } },
   "to-pick-up": { "text": "забира́ти посві́дчення" },
   "to-extend": { "text": "продо́вжувати" },
-  "to-bring": { "text": "бра́ти з собо́ю" },
   "to-copy": { "text": "копіюва́ти" },
   "passport": { "text": "па́спорт" },
   "certificate": { "text": "до́відка" },
@@ -40,8 +39,6 @@
   "responsible": { "text": "відповіда́льний" },
   "to-submit-application": { "text": "пода́ти зая́ву" },
   "to-take-a-number": { "text": "взя́ти тало́н", "accepts": ["взяти номерок"] },
-  "to-send": { "text": "надсила́ти", "accepts": ["посилати", "відправляти"] },
-  "to-receive": { "text": "отри́мувати" },
   "where-do-i-sign": { "text": "Де мені́ підписа́ти?" },
   "i-want-to-extend-my-residence-permit": {
    "text": "Я хоті́в би продо́вжити по́свідку на прожива́ння.",

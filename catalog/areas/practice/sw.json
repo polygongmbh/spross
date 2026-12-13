@@ -3,7 +3,6 @@
  "subtitle": "Haba na haba hujaza kibaba.",
  "words": {
   "to-practice": { "text": "kufanya mazoezi" },
-  "to-try": { "text": "kujaribu" },
   "to-study": { "text": "kujifunza" },
   "goal": { "text": "lengo", "forms": { "pl": "malengo" } },
   "to-achieve": { "text": "kufikia", "notes": { "sw": "kufikia lengo = kutimiza lengo." } },

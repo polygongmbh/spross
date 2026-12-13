@@ -26,7 +26,6 @@
   "punctual": { "text": "puntual" },
   "urgent": { "text": "urgente" },
   "list": { "text": "lista", "grammar": { "article": "la" } },
-  "to-finish": { "text": "terminar", "teaches": ["acabar"] },
   "to-take-care-of": { "text": "encargarse de", "teaches": ["ocuparse de"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Quiero concertar una cita.",

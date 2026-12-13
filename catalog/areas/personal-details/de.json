@@ -52,6 +52,9 @@
   "divorced": { "text": "geschieden" },
   "widowed": { "text": "verwitwet" },
   "age": { "text": "Alter", "grammar": { "article": "das", "plural": "=" } },
+  "work": { "text": "Arbeit", "forms": { "pl": "die Arbeiten" }, "grammar": { "article": "die" } },
+  "profession": { "text": "Beruf", "forms": { "pl": "die Berufe" }, "grammar": { "article": "der" } },
+  "to-work": { "text": "arbeiten" },
   "fill-out-the-form": {
    "text": "Füllen Sie das Formular aus.",
    "accepts": ["Fülle das Formular aus."],

@@ -15,6 +15,7 @@
   "dessert": { "text": "kitindamlo", "forms": { "pl": "vitindamlo" } },
   "beverage": { "text": "kinywaji", "forms": { "pl": "vinywaji" } },
   "restaurant": { "text": "mkahawa", "forms": { "pl": "mikahawa" } },
+  "toilet": { "text": "choo", "forms": { "pl": "vyoo" } },
   "a-table-for-two": { "text": "Meza ya watu wawili, tafadhali." },
   "id-like-to-order": { "text": "Ningependa kuagiza." },
   "is-this-vegetarian": {

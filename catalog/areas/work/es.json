@@ -2,7 +2,6 @@
  "title": "El trabajo",
  "subtitle": "¡Mucho éxito!",
  "words": {
-  "work": { "text": "trabajo", "grammar": { "article": "el" } },
   "job-application": {
    "text": "solicitud de empleo",
    "teaches": ["candidatura"],
@@ -49,7 +48,6 @@
    "accepts": ["cobrar"],
    "notes": { "es": "gano mil euros al mes · en preguntas suele usarse cobrar." }
   },
-  "to-start": { "text": "empezar", "teaches": ["comenzar"] },
   "to-leave": {
    "text": "dejar",
    "teaches": ["abandonar"],
@@ -57,11 +55,9 @@
   },
   "to-quit": { "text": "dejar el trabajo", "accepts": ["dimitir", "renunciar al trabajo", "dejar el empleo"] },
   "to-hire": { "text": "contratar", "accepts": ["emplear"] },
-  "to-help": { "text": "ayudar" },
   "to-work-overtime": { "text": "hacer horas extra", "accepts": ["hacer horas extras", "hacer horas extraordinarias"] },
   "to-improve": { "text": "mejorar" },
   "to-suggest": { "text": "sugerir" },
-  "profession": { "text": "profesión", "accepts": ["oficio"], "grammar": { "article": "la" } },
   "interview": {
    "text": "entrevista de trabajo",
    "accepts": ["entrevista laboral", "entrevista"],
@@ -103,10 +99,6 @@
    "text": "Le envío la baja enseguida.",
    "accepts": ["Te envío la baja enseguida.", "Le mando la baja enseguida."],
    "orders": ["Enseguida le envío la baja."]
-  },
-  "can-you-help-me-briefly": {
-   "text": "¿Puede ayudarme un momento?",
-   "accepts": ["¿Puedes ayudarme un momento?", "¿Me puede ayudar un momento?"]
   },
   "read-the-contract-carefully": {
    "text": "Lea bien el contrato.",

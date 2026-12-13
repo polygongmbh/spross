@@ -2,7 +2,6 @@
  "title": "Il lavoro",
  "subtitle": "Buon lavoro!",
  "words": {
-  "work": { "text": "lavoro", "grammar": { "article": "il" } },
   "job-application": {
    "text": "candidatura",
    "accepts": ["domanda di lavoro", "domanda di assunzione"],
@@ -52,7 +51,6 @@
    "accepts": ["prendere"],
    "notes": { "it": "per lo stipendio si chiede Quanto prendi?" }
   },
-  "to-start": { "text": "cominciare", "teaches": ["iniziare"] },
   "to-leave": {
    "text": "lasciare",
    "teaches": ["abbandonare"],
@@ -64,16 +62,9 @@
    "notes": { "it": "licenziarsi è andarsene · licenziare qualcuno è mandarlo via." }
   },
   "to-hire": { "text": "assumere" },
-  "to-help": { "text": "aiutare" },
   "to-work-overtime": { "text": "fare gli straordinari", "accepts": ["fare straordinari"] },
   "to-improve": { "text": "migliorare" },
   "to-suggest": { "text": "suggerire" },
-  "profession": {
-   "text": "professione",
-   "teaches": ["mestiere"],
-   "grammar": { "article": "la" },
-   "notes": { "it": "la professione si studia · il mestiere si impara facendo." }
-  },
   "interview": {
    "text": "colloquio di lavoro",
    "accepts": ["colloquio"],
@@ -127,10 +118,6 @@
    "text": "Le mando subito il certificato medico.",
    "accepts": ["Ti mando subito il certificato medico.", "Le invio subito il certificato medico."],
    "orders": ["Le mando il certificato medico subito."]
-  },
-  "can-you-help-me-briefly": {
-   "text": "Può aiutarmi un momento?",
-   "accepts": ["Puoi aiutarmi un momento?", "Mi può aiutare un momento?"]
   },
   "read-the-contract-carefully": {
    "text": "Legga bene il contratto.",

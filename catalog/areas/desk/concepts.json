@@ -1,5 +1,4 @@
 [
- { "slug": "to-work", "kind": "verb", "emoji": "💼" },
  { "slug": "to-write", "kind": "verb", "emoji": "✍️" },
  { "slug": "to-call", "kind": "verb", "emoji": "📞" },
  { "slug": "phone", "kind": "noun", "emoji": "📱", "depicts": true },

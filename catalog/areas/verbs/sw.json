@@ -58,10 +58,22 @@
   "to-carry": { "text": "kubeba" },
   "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
   "to-appear": { "text": "kutokea", "accepts": ["kujitokeza"] },
+  "to-live": { "text": "kuishi" },
+  "to-arrive": { "text": "kufika" },
+  "to-open": { "text": "kufungua" },
+  "to-close": { "text": "kufunga", "notes": { "sw": "kufunga kamba, kufunga nyumba, kufunga shule" } },
+  "to-try": { "text": "kujaribu" },
+  "to-help": { "text": "kusaidia" },
+  "to-send": { "text": "kutuma", "notes": { "sw": "kutuma ujumbe · kutuma msaada" } },
+  "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
+  "to-bring": { "text": "kuleta" },
+  "to-start": { "text": "kuanza" },
+  "to-finish": { "text": "kumaliza" },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },
   "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] },
-  "my-parents-come-from-italy": { "text": "Wazazi wangu wanatoka Italia." }
+  "my-parents-come-from-italy": { "text": "Wazazi wangu wanatoka Italia." },
+  "can-you-help-me-briefly": { "text": "Unaweza kunisaidia kidogo?" }
  }
 }

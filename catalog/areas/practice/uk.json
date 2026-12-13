@@ -3,7 +3,6 @@
  "subtitle": "Терпіння і праця все перетруть.",
  "words": {
   "to-practice": { "text": "вправля́тися" },
-  "to-try": { "text": "намага́тися", "accepts": ["пробувати"] },
   "to-study": { "text": "вчи́тися" },
   "goal": { "text": "мета́" },
   "to-achieve": { "text": "досяга́ти" },

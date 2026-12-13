@@ -22,7 +22,6 @@
    "accepts": ["preni la identigilon", "forpreni la identigilon", "preni la identkarton"]
   },
   "to-extend": { "text": "plilongigi", "accepts": ["renovigi", "daŭrigi"] },
-  "to-bring": { "text": "kunporti" },
   "to-copy": { "text": "kopii", "accepts": ["fotokopii"] },
   "passport": { "text": "pasporto" },
   "certificate": { "text": "atestilo", "accepts": ["atesto"] },
@@ -40,11 +39,6 @@
   "responsible": { "text": "respondeca", "accepts": ["kompetenta"] },
   "to-submit-application": { "text": "prezenti peton", "accepts": ["submeti peton"] },
   "to-take-a-number": { "text": "preni numeron" },
-  "to-send": { "text": "sendi" },
-  "to-receive": {
-   "text": "ricevi",
-   "notes": { "eo": "iu donas kaj vi ricevas · akiri estas mem havigi al si ion." }
-  },
   "where-do-i-sign": { "text": "Kie mi subskribu?", "accepts": ["Kie mi devas subskribi?"] },
   "i-want-to-extend-my-residence-permit": {
    "text": "Mi ŝatus plilongigi la loĝpermeson.",

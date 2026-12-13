@@ -8,7 +8,6 @@
    "grammar": { "article": "die" }
   },
   "laundry": { "text": "Wäsche", "forms": { "pl": "die Wäschen" }, "grammar": { "article": "die" } },
-  "toilet": { "text": "Toilette", "forms": { "pl": "die Toiletten" }, "grammar": { "article": "die" } },
   "shower": { "text": "Dusche", "forms": { "pl": "die Duschen" }, "grammar": { "article": "die" } },
   "sink": { "text": "Waschbecken", "grammar": { "article": "das", "plural": "=" } },
   "mirror": { "text": "Spiegel", "grammar": { "article": "der", "plural": "=" } },

@@ -24,6 +24,7 @@
   },
   "beverage": { "text": "Getränk", "forms": { "pl": "die Getränke" }, "grammar": { "article": "das" } },
   "restaurant": { "text": "Restaurant", "forms": { "pl": "die Restaurants" }, "grammar": { "article": "das" } },
+  "toilet": { "text": "Toilette", "forms": { "pl": "die Toiletten" }, "grammar": { "article": "die" } },
   "a-table-for-two": { "text": "Einen Tisch für zwei, bitte." },
   "id-like-to-order": { "text": "Ich möchte bestellen." },
   "is-this-vegetarian": { "text": "Ist das vegetarisch?", "orders": ["Das ist vegetarisch?"] },

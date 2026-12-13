@@ -29,7 +29,6 @@
   },
   "to-take-off-shoes": { "text": "quitarse los zapatos", "accepts": ["sacarse los zapatos", "descalzarse"] },
   "to-set-off": { "text": "salir de casa" },
-  "to-arrive": { "text": "llegar" },
   "to-greet": { "text": "saludar" },
   "to-say-goodbye": { "text": "despedirse" },
   "apartment": {
@@ -55,16 +54,7 @@
   "to-knock-on-door": { "text": "llamar a la puerta", "accepts": ["tocar a la puerta"] },
   "to-enter": { "text": "entrar", "notes": { "es": "Para invitar a entrar: ¡Pasa! · con usted, ¡Pase!" } },
   "house": { "text": "casa", "grammar": { "article": "la" } },
-  "to-live": {
-   "text": "vivir",
-   "notes": {
-    "es": "vivir es tener vida y también tener casa: vivo en Madrid.",
-    "de": "vivir = wohnen und leben."
-   }
-  },
   "to-climb-stairs": { "text": "subir escaleras", "accepts": ["subir las escaleras"] },
-  "to-open": { "text": "abrir" },
-  "to-close": { "text": "cerrar" },
   "to-push": { "text": "empujar" },
   "to-pull": { "text": "tirar" },
   "do-you-have-the-keys": { "text": "¿Tienes las llaves?", "accepts": ["¿Llevas las llaves?"] },

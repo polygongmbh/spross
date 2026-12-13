@@ -35,7 +35,6 @@
   },
   "to-take-off-shoes": { "text": "enlever ses chaussures", "accepts": ["retirer ses chaussures", "se déchausser"] },
   "to-set-off": { "text": "partir de chez soi", "accepts": ["partir de la maison"] },
-  "to-arrive": { "text": "arriver" },
   "to-greet": { "text": "saluer" },
   "to-say-goodbye": { "text": "dire au revoir", "accepts": ["prendre congé"] },
   "apartment": {
@@ -60,13 +59,7 @@
   "to-knock-on-door": { "text": "frapper à la porte", "accepts": ["toquer à la porte"] },
   "to-enter": { "text": "entrer", "notes": { "fr": "on invite : Entre ! ou Entrez !" } },
   "house": { "text": "maison", "grammar": { "article": "la" } },
-  "to-live": {
-   "text": "habiter",
-   "notes": { "fr": "habiter à Paris, dans une maison · vivre, c'est être en vie." }
-  },
   "to-climb-stairs": { "text": "monter les escaliers", "accepts": ["monter l'escalier"] },
-  "to-open": { "text": "ouvrir" },
-  "to-close": { "text": "fermer" },
   "to-push": { "text": "pousser" },
   "to-pull": { "text": "tirer" },
   "do-you-have-the-keys": { "text": "Tu as les clés ?", "accepts": ["As-tu les clés ?"] },

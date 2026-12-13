@@ -36,7 +36,6 @@
   "punctual": { "text": "puntuale" },
   "urgent": { "text": "urgente" },
   "list": { "text": "lista", "accepts": ["elenco"], "grammar": { "article": "la" } },
-  "to-finish": { "text": "finire", "teaches": ["terminare"], "accepts": ["concludere"] },
   "to-take-care-of": { "text": "occuparsi di", "teaches": ["sbrigare"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Vorrei fissare un appuntamento.",

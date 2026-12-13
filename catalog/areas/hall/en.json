@@ -14,7 +14,6 @@
   "to-ring": { "text": "to ring" },
   "to-take-off-shoes": { "text": "to take off one's shoes" },
   "to-set-off": { "text": "to set off from home" },
-  "to-arrive": { "text": "to arrive" },
   "to-greet": { "text": "to greet" },
   "to-say-goodbye": { "text": "to say goodbye" },
   "apartment": { "text": "apartment" },
@@ -25,13 +24,10 @@
   "to-knock-on-door": { "text": "to knock on the door" },
   "to-enter": { "text": "to come in" },
   "house": { "text": "house" },
-  "to-live": { "text": "to live" },
   "to-climb-stairs": {
    "text": "to climb stairs",
    "accepts": ["to climb the stairs", "to take the stairs", "to go up the stairs"]
   },
-  "to-open": { "text": "to open" },
-  "to-close": { "text": "to close" },
   "to-push": { "text": "to push" },
   "to-pull": { "text": "to pull" },
   "do-you-have-the-keys": { "text": "Do you have the keys?" },

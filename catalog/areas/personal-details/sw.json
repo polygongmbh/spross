@@ -25,6 +25,13 @@
   "divorced": { "text": "ametalikiwa" },
   "widowed": { "text": "mjane", "forms": { "pl": "wajane" } },
   "age": { "text": "umri" },
+  "work": { "text": "kazi", "grammar": { "plural": "=" } },
+  "profession": {
+   "text": "taaluma",
+   "grammar": { "plural": "=" },
+   "notes": { "sw": "taaluma ni fani ya kazi · huulizwa: Unafanya kazi gani?" }
+  },
+  "to-work": { "text": "kufanya kazi" },
   "fill-out-the-form": { "text": "Jaza fomu." },
   "what-is-your-last-name": { "text": "Jina lako la ukoo ni nani?" },
   "she-is-divorced": { "text": "Ametalikiwa." },

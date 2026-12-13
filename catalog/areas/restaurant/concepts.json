@@ -12,6 +12,7 @@
  { "slug": "dessert", "kind": "noun", "emoji": "🍰" },
  { "slug": "beverage", "kind": "noun", "emoji": "🥤" },
  { "slug": "restaurant", "kind": "noun", "emoji": "🍽️" },
+ { "slug": "toilet", "kind": "noun", "emoji": "🚽", "depicts": true },
  { "slug": "a-table-for-two", "kind": "phrase", "components": ["table"] },
  { "slug": "id-like-to-order", "kind": "phrase", "components": ["to-order"] },
  { "slug": "is-this-vegetarian", "kind": "phrase", "emoji": "🥗", "components": [] },

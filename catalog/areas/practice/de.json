@@ -3,7 +3,6 @@
  "subtitle": "Dranbleiben lohnt sich.",
  "words": {
   "to-practice": { "text": "üben" },
-  "to-try": { "text": "versuchen" },
   "to-study": { "text": "lernen" },
   "goal": { "text": "Ziel", "forms": { "pl": "die Ziele" }, "grammar": { "article": "das" } },
   "to-achieve": { "text": "erreichen" },

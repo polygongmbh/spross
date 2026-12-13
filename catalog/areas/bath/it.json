@@ -12,16 +12,6 @@
     "de": "il bucato ist die Wäsche als Ladung, die man wäscht oder aufhängt; Kleidung allgemein sind i vestiti."
    }
   },
-  "toilet": {
-   "text": "gabinetto",
-   "teaches": ["water"],
-   "accepts": ["WC", "la tazza"],
-   "grammar": { "article": "il" },
-   "notes": {
-    "it": "il gabinetto è il water (si dice vater) · si chiede Dov'è il bagno?",
-    "en": "Italian il water (from water closet, said vater) is the toilet bowl, not water; ask for one with Dov'è il bagno?"
-   }
-  },
   "shower": { "text": "doccia", "forms": { "pl": "le docce" }, "grammar": { "article": "la" } },
   "sink": { "text": "lavandino", "accepts": ["lavabo"], "grammar": { "article": "il" } },
   "mirror": { "text": "specchio", "forms": { "pl": "gli specchi" }, "grammar": { "article": "lo" } },

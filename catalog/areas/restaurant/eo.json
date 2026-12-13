@@ -15,6 +15,11 @@
   "dessert": { "text": "deserto" },
   "beverage": { "text": "trinkaĵo" },
   "restaurant": { "text": "restoracio" },
+  "toilet": {
+   "text": "necesejo",
+   "accepts": ["klozeto"],
+   "notes": { "eo": "necesejo estas la ĉambro · klozeto estas la sidilo mem." }
+  },
   "a-table-for-two": { "text": "Tablon por du, mi petas.", "orders": ["Mi petas tablon por du."] },
   "id-like-to-order": { "text": "Mi ŝatus mendi." },
   "is-this-vegetarian": { "text": "Ĉu tio estas vegetara?" },

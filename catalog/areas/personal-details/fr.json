@@ -33,6 +33,19 @@
   "divorced": { "text": "divorcé", "forms": { "f": "divorcée" } },
   "widowed": { "text": "veuf", "forms": { "f": "veuve" } },
   "age": { "text": "âge", "accepts": ["l'âge"], "grammar": { "article": "l'", "gender": "m" } },
+  "work": {
+   "text": "travail",
+   "accepts": ["boulot"],
+   "forms": { "pl": "les travaux" },
+   "grammar": { "article": "le" }
+  },
+  "profession": {
+   "text": "métier",
+   "teaches": ["profession"],
+   "grammar": { "article": "le" },
+   "notes": { "fr": "mon métier, c'est boulanger · la profession se met sur le formulaire." }
+  },
+  "to-work": { "text": "travailler" },
   "fill-out-the-form": { "text": "Remplissez le formulaire.", "accepts": ["Remplis le formulaire."] },
   "what-is-your-last-name": { "text": "Quel est votre nom de famille ?" },
   "she-is-divorced": { "text": "Elle est divorcée." },

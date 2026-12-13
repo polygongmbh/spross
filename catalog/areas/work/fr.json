@@ -2,12 +2,6 @@
  "title": "Le travail",
  "subtitle": "Bon courage au boulot !",
  "words": {
-  "work": {
-   "text": "travail",
-   "accepts": ["boulot"],
-   "forms": { "pl": "les travaux" },
-   "grammar": { "article": "le" }
-  },
   "job-application": { "text": "candidature", "accepts": ["demande d'emploi"], "grammar": { "article": "la" } },
   "cv": {
    "text": "CV",
@@ -52,23 +46,15 @@
     "de": "gagner heißt verdienen und gewinnen; nach dem Verdienst fragt man Tu gagnes combien ?"
    }
   },
-  "to-start": { "text": "commencer", "accepts": ["débuter"] },
   "to-leave": {
    "text": "quitter",
    "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
   },
   "to-quit": { "text": "quitter son emploi", "accepts": ["démissionner"] },
   "to-hire": { "text": "embaucher", "accepts": ["recruter"] },
-  "to-help": { "text": "aider" },
   "to-work-overtime": { "text": "faire des heures supplémentaires", "accepts": ["faire des heures sup"] },
   "to-improve": { "text": "améliorer" },
   "to-suggest": { "text": "proposer" },
-  "profession": {
-   "text": "métier",
-   "teaches": ["profession"],
-   "grammar": { "article": "le" },
-   "notes": { "fr": "mon métier, c'est boulanger · la profession se met sur le formulaire." }
-  },
   "interview": {
    "text": "entretien d'embauche",
    "accepts": ["l'entretien d'embauche", "entretien"],
@@ -116,14 +102,6 @@
     "Je vous envoie l'arrêt maladie tout de suite."
    ],
    "orders": ["Tout de suite, je vous envoie l'arrêt de travail."]
-  },
-  "can-you-help-me-briefly": {
-   "text": "Pouvez-vous m'aider un instant ?",
-   "accepts": [
-    "Peux-tu m'aider un instant ?",
-    "Tu peux m'aider un instant ?",
-    "Vous pouvez m'aider un instant ?"
-   ]
   },
   "read-the-contract-carefully": {
    "text": "Lisez bien le contrat !",

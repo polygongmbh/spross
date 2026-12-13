@@ -37,7 +37,6 @@
   },
   "urgent": { "text": "urĝa" },
   "list": { "text": "listo" },
-  "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "to-take-care-of": { "text": "prizorgi" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Mi ŝatus aranĝi rendevuon.",

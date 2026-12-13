@@ -24,7 +24,6 @@
   "to-be-late": { "text": "kuchelewa" },
   "punctual": { "text": "kwa wakati" },
   "list": { "text": "orodha", "grammar": { "plural": "=" } },
-  "to-finish": { "text": "kumaliza" },
   "to-take-care-of": {
    "text": "kushughulikia",
    "notes": {

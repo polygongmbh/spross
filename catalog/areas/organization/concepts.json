@@ -7,7 +7,6 @@
  { "slug": "to-confirm", "kind": "verb", "emoji": "✅" },
  { "slug": "to-postpone", "kind": "verb", "emoji": "⏭️" },
  { "slug": "to-register", "kind": "verb", "emoji": "📝" },
- { "slug": "to-finish", "kind": "verb", "emoji": "🏁" },
  { "slug": "to-be-late", "kind": "verb", "emoji": "⏰" },
  { "slug": "punctual", "kind": "adjective", "emoji": "⌚" },
  { "slug": "urgent", "kind": "adjective", "emoji": "🚨" },

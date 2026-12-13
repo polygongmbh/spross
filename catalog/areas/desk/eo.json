@@ -19,7 +19,6 @@
   "notebook": { "text": "notlibro", "accepts": ["notkajero", "notbloko"] },
   "printer": { "text": "presilo", "accepts": ["printilo"] },
   "socket": { "text": "ŝtopilingo", "notes": { "eo": "ŝtopilingo estas en la muro." } },
-  "to-work": { "text": "labori" },
   "to-print": { "text": "presi", "accepts": ["printi"] },
   "to-save": { "text": "konservi" },
   "to-take-break": { "text": "fari paŭzon", "accepts": ["paŭzi"] },

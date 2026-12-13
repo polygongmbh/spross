@@ -2,7 +2,6 @@
  "title": "Work",
  "subtitle": "Good luck on the job.",
  "words": {
-  "work": { "text": "work" },
   "job-application": { "text": "job application" },
   "cv": { "text": "résumé", "teaches": ["curriculum vitae"], "accepts": ["resume", "CV"] },
   "contract": { "text": "contract" },
@@ -13,15 +12,12 @@
   "company": { "text": "company", "forms": { "pl": "companies" } },
   "to-apply": { "text": "to apply for a job", "accepts": ["to apply"] },
   "to-earn": { "text": "to earn" },
-  "to-start": { "text": "to start" },
   "to-leave": { "text": "to leave" },
   "to-quit": { "text": "to quit your job", "accepts": ["to quit"] },
   "to-hire": { "text": "to hire" },
-  "to-help": { "text": "to help" },
   "to-work-overtime": { "text": "to work overtime" },
   "to-improve": { "text": "to improve" },
   "to-suggest": { "text": "to suggest" },
-  "profession": { "text": "profession" },
   "interview": { "text": "job interview" },
   "working-hours": { "text": "working hours", "grammar": { "plural": "only" } },
   "full-time": { "text": "full-time" },
@@ -41,7 +37,6 @@
    "accepts": ["I'll send you the sick note right away."],
    "orders": ["Right away, I'll send you the doctor's note."]
   },
-  "can-you-help-me-briefly": { "text": "Can you help me briefly?" },
   "read-the-contract-carefully": { "text": "Read the contract carefully!", "orders": ["Carefully, read the contract!"] },
   "we-knock-off-at-5": { "text": "We knock off at 5 today.", "orders": ["Today, we knock off at 5."] },
   "workplace": { "text": "office" }

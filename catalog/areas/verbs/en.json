@@ -29,10 +29,22 @@
   "to-carry": { "text": "to carry" },
   "to-happen": { "text": "to happen" },
   "to-appear": { "text": "to appear", "accepts": ["to come out"] },
+  "to-live": { "text": "to live" },
+  "to-arrive": { "text": "to arrive" },
+  "to-open": { "text": "to open" },
+  "to-close": { "text": "to close" },
+  "to-try": { "text": "to try" },
+  "to-help": { "text": "to help" },
+  "to-send": { "text": "to send" },
+  "to-receive": { "text": "to receive", "accepts": ["to get"] },
+  "to-bring": { "text": "to bring" },
+  "to-start": { "text": "to start" },
+  "to-finish": { "text": "to finish" },
   "do-you-have-water": { "text": "Do you have water?" },
   "where-are-you-from": { "text": "Where are you from?" },
   "can-you-see-him": { "text": "Can you see him?" },
   "what-happened": { "text": "What happened?" },
-  "my-parents-come-from-italy": { "text": "My parents come from Italy.", "accepts": ["My parents are from Italy."] }
+  "my-parents-come-from-italy": { "text": "My parents come from Italy.", "accepts": ["My parents are from Italy."] },
+  "can-you-help-me-briefly": { "text": "Can you help me briefly?" }
  }
 }

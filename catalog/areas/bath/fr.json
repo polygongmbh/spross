@@ -12,12 +12,6 @@
    "grammar": { "article": "le" },
    "notes": { "fr": "le linge, ce sont les vêtements à laver · la lessive, le lavage et le produit." }
   },
-  "toilet": {
-   "text": "toilettes",
-   "accepts": ["WC"],
-   "grammar": { "article": "les", "gender": "f", "plural": "only" },
-   "notes": { "fr": "toujours au pluriel : les toilettes · la toilette, c'est se laver." }
-  },
   "shower": { "text": "douche", "grammar": { "article": "la" } },
   "sink": {
    "text": "lavabo",

@@ -15,6 +15,16 @@
   "dessert": { "text": "dolce", "grammar": { "article": "il" }, "accepts": ["dessert"] },
   "beverage": { "text": "bevanda", "grammar": { "article": "la" } },
   "restaurant": { "text": "ristorante", "grammar": { "article": "il" } },
+  "toilet": {
+   "text": "gabinetto",
+   "teaches": ["water"],
+   "accepts": ["WC", "la tazza"],
+   "grammar": { "article": "il" },
+   "notes": {
+    "it": "il gabinetto è il water (si dice vater) · si chiede Dov'è il bagno?",
+    "en": "Italian il water (from water closet, said vater) is the toilet bowl, not water; ask for one with Dov'è il bagno?"
+   }
+  },
   "a-table-for-two": { "text": "Un tavolo per due, per favore." },
   "id-like-to-order": { "text": "Vorrei ordinare." },
   "is-this-vegetarian": { "text": "È vegetariano?" },

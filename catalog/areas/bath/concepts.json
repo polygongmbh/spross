@@ -1,5 +1,4 @@
 [
- { "slug": "toilet", "kind": "noun", "emoji": "🚽", "depicts": true },
  { "slug": "shower", "kind": "noun", "emoji": "🚿", "depicts": true },
  { "slug": "to-take-shower", "kind": "verb", "emoji": "🚿" },
  { "slug": "to-clean", "kind": "verb", "emoji": "✨" },

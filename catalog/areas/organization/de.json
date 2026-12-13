@@ -18,7 +18,6 @@
   "punctual": { "text": "pünktlich" },
   "urgent": { "text": "dringend" },
   "list": { "text": "Liste", "forms": { "pl": "die Listen" }, "grammar": { "article": "die" } },
-  "to-finish": { "text": "beenden" },
   "to-take-care-of": { "text": "erledigen", "teaches": ["sich kümmern um"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Ich möchte einen Termin vereinbaren.",
