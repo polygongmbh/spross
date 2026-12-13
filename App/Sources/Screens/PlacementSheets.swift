@@ -137,7 +137,7 @@ struct PlacementAdjustSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.spacing.lg) {
                     VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-                        PlacementLevelGrid(pair: pair, selected: draft.level) { draft.choose($0, on: pair.ladder) }
+                        PlacementLevelList(pair: pair, selected: draft.level) { draft.choose($0, on: pair.ladder) }
                         PlacementCountLine(ladder: pair.ladder, throughArea: draft.throughArea)
                     }
                     Text("placement.adjust.hint")

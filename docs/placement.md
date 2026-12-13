@@ -17,7 +17,7 @@ with an assessment or just basic judgement and start with a grown orchard."
   Shares of the pair's words (a quarter, a half, three quarters) cut mid-group and matched nobody's intuition:
   the basics had no family or food, and getting by had organs but no directions.
   Each level's last group is marked in `catalog/areas.json`,
-  and each level tile carries a small subtitle naming the groups the level adds, from kern.
+  and each level's row carries a small subtitle naming the groups the level adds, each with its icon, from kern.
 - The basics are the shared start — First Steps, Building Blocks and Describing (owner, 2026-12-13, reversing basics through Building Blocks alone):
   those three groups are the start every learning goal shares,
   the words a learner builds and describes with before any topic.

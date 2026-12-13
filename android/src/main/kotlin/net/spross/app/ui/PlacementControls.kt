@@ -3,8 +3,13 @@ package net.spross.app.ui
 import android.icu.text.ListFormatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -15,9 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.semantics.Role
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -166,21 +171,17 @@ internal fun Chrome.placementCountLine(ladder: PlacementLadder, through: String?
     }
 
 /**
- * The four levels as the onboarding page's own tiles, two to a row for the longer labels,
- * each naming the topic groups it adds, and under them what the choice puts in the box.
+ * The four levels as Material radio rows, full width, each naming the topic groups it adds under its name,
+ * and under them what the choice puts in the box.
  */
 @Composable
 internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, draft: PlacementDraft) {
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-        EvenGrid(columns = minOf(LEVEL_COLUMNS, gridColumns())) {
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
             PlacementLevel.entries.forEach { level ->
-                ChoiceTile(
-                    text = chrome.placementLevelLabel(level),
-                    picked = draft.level == level,
-                    modifier = Modifier,
-                    subtitle = placement?.addedGroups(level),
-                    subtitleLines = Int.MAX_VALUE,
-                ) { draft.choose(level, placement?.ladder) }
+                LevelRow(chrome.placementLevelLabel(level), placement?.addedGroups(level), draft.level == level) {
+                    draft.choose(level, placement?.ladder)
+                }
             }
         }
         placement?.let {
@@ -193,19 +194,22 @@ internal fun PlacementLevelPicker(chrome: Chrome, placement: PlacementCards?, dr
     }
 }
 
-/** [content]'s cells in [columns] equal columns, every cell as tall as the tallest, so a longer subtitle grows the whole grid. */
+/** One level: the radio, its name and the groups it adds; the whole row is the tap target. */
 @Composable
-private fun EvenGrid(columns: Int, content: @Composable () -> Unit) {
-    val gap = Theme.spacing.sm
-    Layout(content = content, modifier = Modifier.fillMaxWidth()) { cells, constraints ->
-        val gapPx = gap.roundToPx()
-        val width = (constraints.maxWidth - gapPx * (columns - 1)) / columns
-        val height = cells.maxOf { it.maxIntrinsicHeight(width) }
-        val placed = cells.map { it.measure(Constraints.fixed(width, height)) }
-        val rows = (placed.size + columns - 1) / columns
-        layout(constraints.maxWidth, rows * height + (rows - 1) * gapPx) {
-            placed.forEachIndexed { i, cell ->
-                cell.place((i % columns) * (width + gapPx), (i / columns) * (height + gapPx))
+private fun LevelRow(label: String, groups: String?, picked: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = picked, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = Theme.spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
+    ) {
+        RadioButton(selected = picked, onClick = null)
+        Column {
+            Text(label, style = MaterialTheme.typography.bodyLarge)
+            groups?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -223,4 +227,3 @@ internal fun PlacementQuestion(chrome: Chrome, heading: String?, placement: Plac
     }
 }
 
-private const val LEVEL_COLUMNS = 2

@@ -64,7 +64,7 @@ struct PlacementDraft: Equatable {
 }
 
 extension PlacementLevel {
-    /// The level's name, as the tiles and the settings row show it.
+    /// The level's name, as the level list and the settings row show it.
     var label: Text {
         switch self {
         case .starting: Text("placement.level.starting")
@@ -75,66 +75,53 @@ extension PlacementLevel {
     }
 }
 
-/// The four levels as a two-by-two grid of the language page's tiles: the labels run long in German,
-/// which a segmented control would cut. Each names the topic groups it adds, from `pair` once it is built.
-struct PlacementLevelGrid: View {
+/// The four levels as one grouped list, a row each with the topic groups it adds below its name (from `pair` once it is built),
+/// the picked one checked as a system single-choice list checks it.
+struct PlacementLevelList: View {
     let pair: PlacementPair?
     let selected: PlacementLevel
     let onPick: (PlacementLevel) -> Void
 
     var body: some View {
-        EvenGrid(columns: 2, spacing: Theme.spacing.sm) {
+        VStack(spacing: 0) {
             ForEach(PlacementLevel.allCases, id: \.self) { level in
-                Button { onPick(level) } label: {
-                    PickTile(picked: selected == level) {
-                        VStack(spacing: 0) {
-                            level.label
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.8)
-                            if let groups = pair?.addedGroups(level) {
-                                Text(verbatim: groups)
-                                    .font(Theme.typography.caption)
-                                    .foregroundStyle(Theme.colors.textSecondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, Theme.spacing.xs)
-                        .frame(maxHeight: .infinity)
-                    }
+                if level != PlacementLevel.allCases.first {
+                    Divider().padding(.leading, Theme.spacing.lg)
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected == level ? .isSelected : [])
+                row(level)
             }
         }
-    }
-}
-
-/// Cells in `columns` equal columns, every one as tall as the tallest, so a longer subtitle grows the whole grid.
-private struct EvenGrid: Layout {
-    let columns: Int
-    let spacing: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.replacingUnspecifiedDimensions().width
-        let cell = cellSize(width: width, subviews: subviews)
-        let rows = (subviews.count + columns - 1) / columns
-        return CGSize(width: width, height: CGFloat(rows) * cell.height + CGFloat(max(rows - 1, 0)) * spacing)
+        .background(Theme.colors.surface, in: RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let cell = cellSize(width: bounds.width, subviews: subviews)
-        for (i, subview) in subviews.enumerated() {
-            let origin = CGPoint(x: bounds.minX + CGFloat(i % columns) * (cell.width + spacing),
-                                 y: bounds.minY + CGFloat(i / columns) * (cell.height + spacing))
-            subview.place(at: origin, proposal: ProposedViewSize(cell))
+    private func row(_ level: PlacementLevel) -> some View {
+        Button { onPick(level) } label: {
+            HStack(spacing: Theme.spacing.md) {
+                VStack(alignment: .leading, spacing: 2) {
+                    level.label
+                        .font(Theme.typography.body)
+                        .foregroundStyle(Theme.colors.textPrimary)
+                    if let groups = pair?.addedGroups(level) {
+                        Text(verbatim: groups)
+                            .font(Theme.typography.caption)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "checkmark")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Theme.colors.accent)
+                    .opacity(selected == level ? 1 : 0)
+            }
+            .padding(.horizontal, Theme.spacing.lg)
+            .padding(.vertical, Theme.spacing.md)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
-    }
-
-    private func cellSize(width: CGFloat, subviews: Subviews) -> CGSize {
-        let cellWidth = (width - CGFloat(columns - 1) * spacing) / CGFloat(columns)
-        let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }.max() ?? 0
-        return CGSize(width: cellWidth, height: height)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected == level ? .isSelected : [])
     }
 }
 
@@ -174,7 +161,7 @@ struct PlacementSection: View {
             Text("onboarding.level.question \(languageName)")
                 .font(Theme.typography.headline)
                 .foregroundStyle(Theme.colors.textPrimary)
-            PlacementLevelGrid(pair: pair, selected: draft.level) { draft.choose($0, on: pair?.ladder) }
+            PlacementLevelList(pair: pair, selected: draft.level) { draft.choose($0, on: pair?.ladder) }
             PlacementCountLine(ladder: pair?.ladder, throughArea: draft.throughArea)
         }
     }

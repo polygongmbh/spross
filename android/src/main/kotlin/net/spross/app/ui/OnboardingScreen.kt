@@ -54,7 +54,7 @@ private const val GRID_COLUMNS = 3
  * setting, so a large reader gets two columns and the largest one column rather than an ellipsis.
  */
 @Composable
-internal fun gridColumns(): Int {
+private fun gridColumns(): Int {
     val scale = LocalDensity.current.fontScale
     return when {
         scale >= 1.6f -> 1
@@ -281,7 +281,7 @@ private fun PickerSection(
 }
 
 /**
- * One tile of a single choice — a language's flag and own name, or a level — the picked one tinted and edged
+ * One tile of a single choice — a language's flag and own name — the picked one tinted and edged
  * in the accent. The tint and the edge ARE the choice — no second control stands beside it.
  * A [subtitle] sits under the text, smaller and secondary, within the tile's tap floor at the default font size.
  */
@@ -291,7 +291,6 @@ internal fun ChoiceTile(
     picked: Boolean,
     modifier: Modifier,
     subtitle: String? = null,
-    subtitleLines: Int = 1,
     onClick: () -> Unit,
 ) {
     val palette = Theme.colors
@@ -323,8 +322,8 @@ internal fun ChoiceTile(
                     it,
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
-                    maxLines = subtitleLines,
-                    autoSize = if (subtitleLines == 1) shrinkToFit(MaterialTheme.typography.labelSmall.fontSize) else null,
+                    maxLines = 1,
+                    autoSize = shrinkToFit(MaterialTheme.typography.labelSmall.fontSize),
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
                 )
