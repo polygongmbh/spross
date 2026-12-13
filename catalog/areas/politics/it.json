@@ -40,6 +40,7 @@
   },
   "to-govern": { "text": "governare" },
   "soldier": { "text": "soldato", "forms": { "pl": "i soldati" }, "grammar": { "article": "il" } },
+  "law": { "text": "legge", "grammar": { "article": "la" } },
   "who-are-you-voting-for": { "text": "Per chi voti?" }
  }
 }

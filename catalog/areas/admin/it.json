@@ -99,7 +99,6 @@
    "notes": { "it": "una domanda viene respinta · rifiutare è dire di no a qualcosa." }
   },
   "to-approve": { "text": "approvare", "accepts": ["autorizzare", "concedere"] },
-  "law": { "text": "legge", "grammar": { "article": "la" } },
   "visa": { "text": "visto", "grammar": { "article": "il" } },
   "fine": { "text": "multa", "grammar": { "article": "la" } },
   "receipt": { "text": "ricevuta", "accepts": ["scontrino"], "grammar": { "article": "la" } },

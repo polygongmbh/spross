@@ -17,6 +17,7 @@
   "protest": { "text": "protesta", "accepts": ["la manifestación"], "grammar": { "article": "la" } },
   "to-govern": { "text": "gobernar" },
   "soldier": { "text": "soldado", "grammar": { "article": "el" } },
+  "law": { "text": "ley", "grammar": { "article": "la" } },
   "who-are-you-voting-for": { "text": "¿Por quién votas?" }
  }
 }

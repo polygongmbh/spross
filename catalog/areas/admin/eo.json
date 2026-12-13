@@ -33,7 +33,6 @@
   "waiting-room": { "text": "atendejo", "accepts": ["atendoĉambro"] },
   "to-reject": { "text": "malakcepti", "teaches": ["rifuzi"] },
   "to-approve": { "text": "aprobi", "accepts": ["permesi", "akcepti"] },
-  "law": { "text": "leĝo" },
   "visa": { "text": "vizo" },
   "fine": { "text": "monpuno" },
   "receipt": { "text": "kvitanco" },

@@ -17,6 +17,7 @@
   "protest": { "text": "protesto", "accepts": ["manifestacio"] },
   "to-govern": { "text": "regi" },
   "soldier": { "text": "soldato" },
+  "law": { "text": "leĝo" },
   "who-are-you-voting-for": { "text": "Por kiu vi voĉdonas?" }
  }
 }

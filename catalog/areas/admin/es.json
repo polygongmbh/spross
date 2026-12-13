@@ -80,7 +80,6 @@
   "waiting-room": { "text": "sala de espera", "grammar": { "article": "la" } },
   "to-reject": { "text": "rechazar", "teaches": ["denegar"] },
   "to-approve": { "text": "aprobar", "accepts": ["autorizar", "conceder"] },
-  "law": { "text": "ley", "grammar": { "article": "la" } },
   "visa": { "text": "visado", "accepts": ["visa"], "grammar": { "article": "el" } },
   "fine": { "text": "multa", "grammar": { "article": "la" } },
   "receipt": { "text": "recibo", "grammar": { "article": "el" } },

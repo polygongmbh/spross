@@ -52,7 +52,6 @@
   "waiting-room": { "text": "Wartezimmer", "grammar": { "article": "das", "plural": "=" } },
   "to-reject": { "text": "ablehnen" },
   "to-approve": { "text": "genehmigen" },
-  "law": { "text": "Gesetz", "forms": { "pl": "die Gesetze" }, "grammar": { "article": "das" } },
   "visa": { "text": "Visum", "forms": { "pl": "die Visa" }, "grammar": { "article": "das" } },
   "fine": { "text": "Bußgeld", "forms": { "pl": "die Bußgelder" }, "grammar": { "article": "das" } },
   "receipt": { "text": "Quittung", "forms": { "pl": "die Quittungen" }, "grammar": { "article": "die" } },

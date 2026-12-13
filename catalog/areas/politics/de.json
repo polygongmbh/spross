@@ -33,6 +33,7 @@
    "forms": { "f": "die Soldatin", "pl": "die Soldaten", "f.pl": "die Soldatinnen" },
    "grammar": { "article": "der" }
   },
+  "law": { "text": "Gesetz", "forms": { "pl": "die Gesetze" }, "grammar": { "article": "das" } },
   "who-are-you-voting-for": { "text": "Wen wählst du?" }
  }
 }

@@ -21,6 +21,7 @@
   "protest": { "text": "maandamano", "grammar": { "plural": "only" } },
   "to-govern": { "text": "kutawala" },
   "soldier": { "text": "mwanajeshi", "forms": { "pl": "wanajeshi" } },
+  "law": { "text": "sheria", "grammar": { "plural": "=" } },
   "who-are-you-voting-for": { "text": "Unampigia kura nani?" }
  }
 }

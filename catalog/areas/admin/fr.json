@@ -113,7 +113,6 @@
   "waiting-room": { "text": "salle d'attente", "grammar": { "article": "la" } },
   "to-reject": { "text": "refuser", "teaches": ["rejeter"] },
   "to-approve": { "text": "approuver", "accepts": ["accorder", "autoriser"] },
-  "law": { "text": "loi", "grammar": { "article": "la" } },
   "visa": { "text": "visa", "grammar": { "article": "le" } },
   "fine": { "text": "amende", "accepts": ["l'amende"], "grammar": { "article": "l'", "gender": "f" } },
   "receipt": {

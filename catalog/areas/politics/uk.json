@@ -17,6 +17,7 @@
   "protest": { "text": "проте́ст" },
   "to-govern": { "text": "керува́ти", "accepts": ["правити"] },
   "soldier": { "text": "солда́т" },
+  "law": { "text": "зако́н" },
   "who-are-you-voting-for": { "text": "За ко́го ти голосу́єш?" }
  }
 }

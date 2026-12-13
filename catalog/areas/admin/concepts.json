@@ -22,7 +22,6 @@
  { "slug": "to-reject", "kind": "verb", "emoji": "❌" },
  { "slug": "notification", "kind": "noun", "emoji": "✉️" },
  { "slug": "visa", "kind": "noun" },
- { "slug": "law", "kind": "noun", "emoji": "⚖️" },
  { "slug": "office-hours", "kind": "noun", "emoji": "🕰️" },
  { "slug": "waiting-room", "kind": "noun", "emoji": "🪑" },
  { "slug": "fine", "kind": "noun", "emoji": "💶" },

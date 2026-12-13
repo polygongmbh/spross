@@ -14,5 +14,6 @@
  { "slug": "protest", "kind": "noun", "emoji": "🪧" },
  { "slug": "to-govern", "kind": "verb" },
  { "slug": "soldier", "kind": "noun", "emoji": "🪖" },
+ { "slug": "law", "kind": "noun", "emoji": "⚖️" },
  { "slug": "who-are-you-voting-for", "kind": "phrase", "emoji": "🗳️", "components": ["to-vote"] }
 ]
