@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -101,6 +102,8 @@ private fun BoxBrowserScreen(
     val split = panes?.split == true
     var scrollTo by remember { mutableStateOf(openAt) }
     var searching by remember { mutableStateOf(false) }
+    var rulesOpen by remember { mutableStateOf(false) }
+    val rules = rememberLearnedRules(model)
     // The own-word form, on whatever draft opened it: blank from the section's add button,
     // a copy of a card or a word being rewritten from a row's menu.
     var writing by remember { mutableStateOf<OwnWordDraft?>(null) }
@@ -194,7 +197,7 @@ private fun BoxBrowserScreen(
                 // The page's title and its own lines scroll away with the shelves.
                 item(key = PAGE_HEADER_KEY) {
                     Column {
-                        BoxTitle(chrome, onSearch = { searching = true })
+                        BoxTitle(chrome, onSearch = { searching = true }, rules = rules, onRules = { rulesOpen = true })
                         Text(
                             chrome.boxSubtitle.format(chrome.counted(stats.activeCount), chrome.counted(box.cards.size)),
                             style = MaterialTheme.typography.bodyMedium,
@@ -274,6 +277,7 @@ private fun BoxBrowserScreen(
     } else {
         list()
     }
+    if (rulesOpen && rules != null) RulesSheet(rules.title, rules.sections, anchor = null) { rulesOpen = false }
 }
 
 private fun itemKey(item: BoxItem): String = when (item) {
@@ -282,9 +286,20 @@ private fun itemKey(item: BoxItem): String = when (item) {
     BoxItem.OwnContent -> "own"
 }
 
+/** The page's title, with the rules sheet where the learned language has one, and the search. */
 @Composable
-private fun BoxTitle(chrome: Chrome, onSearch: (() -> Unit)?) {
+private fun BoxTitle(
+    chrome: Chrome,
+    onSearch: (() -> Unit)?,
+    rules: LearnedRules? = null,
+    onRules: () -> Unit = {},
+) {
     PageTitle(chrome.boxTitle) {
+        if (rules != null) {
+            IconButton(onClick = onRules) {
+                Icon(SprossIcons.Book, contentDescription = rules.title)
+            }
+        }
         onSearch?.let {
             IconButton(onClick = it) {
                 Text("🔍", Modifier.clearAndSetSemantics { contentDescription = chrome.boxSearchButton })

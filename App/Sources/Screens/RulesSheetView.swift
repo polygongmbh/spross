@@ -97,12 +97,25 @@ struct RulesAnchor: Identifiable {
     let id: String
 }
 
-/// The sheet raised over a screen that is not a page of its own — the session's card —
-/// with its own close, under the sheet's name.
+/// The sheet raised over Home, the Box or the session's card, with its own close, under the sheet's name.
 struct RulesSheetCover: View {
     let title: Text
     let sections: [RulesSection]
     let anchor: String?
+
+    init(title: Text, sections: [RulesSection], anchor: String?) {
+        self.title = title
+        self.sections = sections
+        self.anchor = anchor
+    }
+
+    /// The learned language's sheet from the top, or nil where the language has none.
+    init?(model: AppModel) {
+        guard let target = model.targetLanguage,
+              let sections = model.catalog?.rulesSheet(learned: target, reader: model.sourceLanguage) else { return nil }
+        self.init(title: Text("rules.title \(LanguageNames.display(target, catalog: model.catalog))"),
+                  sections: sections, anchor: nil)
+    }
 
     @Environment(\.dismiss) private var dismiss
 

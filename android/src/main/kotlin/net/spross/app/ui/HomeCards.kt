@@ -223,6 +223,12 @@ fun TalkCard(model: AppModel, onOpen: () -> Unit) {
     WayInCard("💬", model.chrome.briefingTitle, model.chrome.briefingRowSubtitle, onOpen)
 }
 
+/** The learned language's rules sheet, where one is written (`catalog/rules/README.md`). */
+@Composable
+fun RulesCard(model: AppModel, rules: LearnedRules, onOpen: () -> Unit) {
+    WayInCard("📖", rules.title, model.chrome.rulesSubtitle, onOpen)
+}
+
 /**
  * The face the ways in share — listening and the companion: the glyph leads, the title names
  * the mode once, and the subtitle carries what the name cannot. The whole card is the tap target.

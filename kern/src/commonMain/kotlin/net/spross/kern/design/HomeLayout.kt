@@ -5,7 +5,7 @@ enum class PaneRole { Primary, Secondary }
 
 /**
  * Home's sections in the one column's order, each with the pane it takes where the window splits.
- * The primary pane holds what acts on the day: the day's card, the drills and the conversation;
+ * The primary pane holds what acts on the day: the day's card, the drills, the conversation and the rules sheet;
  * the secondary holds the rest, headed by the greeting.
  * [VoiceUpgrade] is the hint that a better voice is a free download, where the platform has one.
  */
@@ -17,6 +17,7 @@ enum class HomeSection(val role: PaneRole) {
     Memory(PaneRole.Secondary),
     Drills(PaneRole.Primary),
     Conversation(PaneRole.Primary),
+    Rules(PaneRole.Primary),
     Trees(PaneRole.Secondary),
 }
 

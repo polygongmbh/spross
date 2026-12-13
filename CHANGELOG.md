@@ -10,7 +10,7 @@ Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren 
 - Words you recognize are now answered by picking their meaning from a few cards that turn over after a moment's thought.
 - Now and then a round lays out a few words beside their meanings to match up.
 - A new language can start at your level: say how much you already know and of which topics, answer a few quick words, and your orchard opens already grown.
-- An at-a-glance page puts the rules every word of your language follows in one place, beside the alphabet.
+- An at-a-glance page puts the rules every word of your language follows in one place, on Home and in the orchard.
 - A memory game lays your own words face down with their pictures, from the topic you are on or any other, to play alone against the clock or pass one phone around with friends — it remembers who played, colors every pair by who found it, and cheers the winner.
 - Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address.
 - The orchard opens with the words that are hardest to talk your way around, food and drink stand apart from shopping, feelings join people, and new Free Time and Materials shelves gather music, practice and what things are made of.

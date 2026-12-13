@@ -6422,13 +6422,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Regeln, denen jedes Wort folgt, auf einer Seite"
+            "value" : "Die wichtigsten Regeln zum Nachschlagen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The rules every word follows, in one place"
+            "value" : "The key rules, for quick reference"
           }
         }
       }

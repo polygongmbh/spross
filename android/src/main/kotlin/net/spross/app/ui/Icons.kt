@@ -221,6 +221,13 @@ object SprossIcons {
         moveTo(7.5f, 5f); lineTo(5f, 5f); lineTo(5f, 19f); lineTo(7.5f, 19f); close()
     }
 
+    /** The learned language's rules sheet: an open book. `book` on iOS. */
+    val Book = stroked("Book") {
+        moveTo(12f, 6.5f); quadTo(8f, 4.5f, 3f, 5f); lineTo(3f, 18.5f); quadTo(8f, 18f, 12f, 20f)
+        quadTo(16f, 18f, 21f, 18.5f); lineTo(21f, 5f); quadTo(16f, 4.5f, 12f, 6.5f); close()
+        moveTo(12f, 6.5f); lineTo(12f, 20f)
+    }
+
     /** Talk it over — the words a round just left warm. `bubble.left.and.bubble.right` on iOS. */
     val Chat = stroked("Chat") {
         moveTo(4f, 5f); lineTo(20f, 5f); lineTo(20f, 16f); lineTo(10f, 16f)

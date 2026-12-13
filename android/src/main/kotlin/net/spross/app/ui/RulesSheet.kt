@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -27,13 +28,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import net.spross.app.AppModel
 import net.spross.kern.catalog.RulesBlock
 import net.spross.kern.catalog.RulesLine
 import net.spross.kern.catalog.RulesSection
+import net.spross.kern.catalog.rulesSheet
 
 /**
- * The rules sheet of the language being learned (`catalog/rules/<lang>.json`), raised over the
- * letters page or the session's card and opened at [anchor]'s section where a card's mark raised one.
+ * The rules sheet of the language being learned (`catalog/rules/<lang>.json`), raised over Home,
+ * the Box or the session's card and opened at [anchor]'s section where a card's mark raised one.
  * Reading matter: nothing here is asked or graded. Back dismisses it.
  *
  * Kern resolves the reader's wording and parses the markup (`rulesSheet`); this only draws the spans.
@@ -70,6 +73,20 @@ fun RulesSheet(title: String, sections: List<RulesSection>, anchor: String?, onD
                 items(sections, key = { it.id }) { RulesSectionView(it) }
             }
         }
+    }
+}
+
+/** The learned language's rules sheet in the reader's words, under its title. */
+class LearnedRules(val title: String, val sections: List<RulesSection>)
+
+/** The learned language's sheet, or null where the language has none. */
+@Composable
+fun rememberLearnedRules(model: AppModel): LearnedRules? {
+    val stamp = model.box?.joinStamp ?: return null
+    val catalog = model.catalog ?: return null
+    val title = model.chrome.rulesTitle.format(model.languageName(stamp.target))
+    return remember(catalog, stamp.target, stamp.source, title) {
+        catalog.rulesSheet(stamp.target, stamp.source)?.let { LearnedRules(title, it) }
     }
 }
 

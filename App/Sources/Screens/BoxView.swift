@@ -12,7 +12,7 @@ private let SCROLL_ATTEMPTS = 6
 /// with phase badges, then what the learner wrote themselves
 /// (`BoxOwnContentSection`). The magnifier in the bar opens
 /// the same box by typing (`BoxSearchView`), which hands an area back here to be
-/// revealed.
+/// revealed; the book beside it opens the learned language's rules sheet.
 struct BoxView: View {
     let model: AppModel
     /// The area to open on, when the box was reached by naming one —
@@ -26,6 +26,7 @@ struct BoxView: View {
     /// search hit has to be able to open the one it landed in.
     @State private var expandedAreas: Set<String> = []
     @State private var searchPresented = false
+    @State private var rulesPresented = false
     /// The area the box should bring into view; cleared the moment it has.
     @State private var scrollTarget: String?
     /// The area a search hit named, held until its sheet is actually gone.
@@ -68,6 +69,16 @@ struct BoxView: View {
         }
         .background(Theme.colors.background.ignoresSafeArea())
         .toolbar {
+            if let rules = RulesSheetCover(model: model) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        rulesPresented = true
+                    } label: {
+                        Image(systemName: "book")
+                    }
+                    .accessibilityLabel(rules.title)
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     searchPresented = true
@@ -84,6 +95,10 @@ struct BoxView: View {
         // where it was — the area opened and the learner never saw it.
         .paneSheet(isPresented: $searchPresented, onDismiss: revealWhatSearchNamed) {
             BoxSearchView(model: model, reveal: { revealAfterSearch = $0 })
+        }
+        .paneSheet(isPresented: $rulesPresented) {
+            RulesSheetCover(model: model)
+                .environment(\.locale, locale)
         }
     }
 

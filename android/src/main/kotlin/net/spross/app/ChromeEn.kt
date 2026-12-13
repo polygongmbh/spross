@@ -171,7 +171,7 @@ internal object ChromeEn : Chrome {
     override val numbersTitle = "Numbers · %s"
     override val lettersTitle = "Letters · %s"
     override val rulesTitle = "%s at a Glance"
-    override val rulesSubtitle = "The rules every word follows, in one place"
+    override val rulesSubtitle = "The key rules, for quick reference"
     override val trainerOverviewPractice = "Practice"
     override val trainerOverviewStart = "Start"
     override val trainerReferenceTapToHear = "Every row speaks when tapped"

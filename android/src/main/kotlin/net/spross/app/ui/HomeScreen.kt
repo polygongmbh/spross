@@ -53,6 +53,8 @@ fun HomeScreen(model: AppModel) {
         dayPart(greetingNow, greetingZone, greetingTarget),
     ) { greetingTarget?.let { greeting(model, it) } }
     var briefingOpen by remember { mutableStateOf(false) }
+    var rulesOpen by remember { mutableStateOf(false) }
+    val rules = rememberLearnedRules(model)
     val standing = model.numbers.homeStanding
 
     val pick = rememberSuggestedDrill(model, standing)
@@ -115,6 +117,7 @@ fun HomeScreen(model: AppModel) {
                         HomeSection.Memory -> MemoryCard(model)
                         HomeSection.Drills -> TrainerHubCard(model)
                         HomeSection.Conversation -> TalkCard(model) { briefingOpen = true }
+                        HomeSection.Rules -> rules?.let { RulesCard(model, it) { rulesOpen = true } }
                         HomeSection.Trees -> TreesAndDays(model, stats?.streak ?: 0, health, locale)
                     }
                 }
@@ -125,6 +128,7 @@ fun HomeScreen(model: AppModel) {
         ClosedRunConfetti(model.trainer)
     }
     if (briefingOpen) BriefingSheet(model) { briefingOpen = false }
+    if (rulesOpen && rules != null) RulesSheet(rules.title, rules.sections, anchor = null) { rulesOpen = false }
 }
 
 /** Home's primary pane stands beside Material's navigation rail. */

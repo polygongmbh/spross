@@ -13,6 +13,7 @@ struct HomeView: View {
     @State private var memoryPresented = false
     /// The conversation the app does not host (`BriefingSheet`).
     @State private var briefingPresented = false
+    @State private var rulesPresented = false
     /// What the hub has open; held here so the day's card can open a drill too.
     @State private var drillDestination: HubDestination?
     /// Bumped by a hub run's celebrated close.
@@ -56,6 +57,10 @@ struct HomeView: View {
         .paneSheet(isPresented: $briefingPresented) {
             BriefingSheet(model: model)
         }
+        .paneSheet(isPresented: $rulesPresented) {
+            RulesSheetCover(model: model)
+                .environment(\.locale, locale)
+        }
         // why: a challenge link opens the numbers page, which accepts the code itself.
         .onChange(of: model.pendingChallengeCode, initial: true) { _, code in
             guard code != nil else { return }
@@ -79,6 +84,7 @@ struct HomeView: View {
         case .memory: memoryCard
         case .drills: hub
         case .conversation: briefingCard
+        case .rules: rulesCard
         case .trees: trees()
         }
     }
@@ -148,6 +154,19 @@ struct HomeView: View {
         if model.hasBriefing {
             Button { briefingPresented = true } label: {
                 WayInCard(emoji: "💬", title: Text("briefing.title"), subtitle: Text("briefing.row.subtitle"))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: - Rules sheet
+
+    /// The learned language's rules sheet, where one is written (`catalog/rules/README.md`).
+    @ViewBuilder
+    private var rulesCard: some View {
+        if let cover = RulesSheetCover(model: model) {
+            Button { rulesPresented = true } label: {
+                WayInCard(emoji: "📖", title: cover.title, subtitle: Text("rules.subtitle"))
             }
             .buttonStyle(.plain)
         }
