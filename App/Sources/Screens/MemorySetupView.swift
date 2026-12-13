@@ -117,7 +117,7 @@ struct MemorySetupView: View {
             set: { name in
                 var players = setup.players
                 players[index] = MemoryPlayer(name: name)
-                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck)
+                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched)
             }
         ))
         .textInputAutocapitalization(.words)
@@ -130,21 +130,21 @@ struct MemorySetupView: View {
     }
 
     private var faces: Binding<MemoryFaces> {
-        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size, deck: setup.deck) })
+        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size, deck: setup.deck, benched: setup.benched) })
     }
 
     private var translation: Binding<String> {
         Binding(get: { setup.translation },
-                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck) })
+                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched) })
     }
 
     private var deck: Binding<MemoryDeck> {
         Binding(get: { setup.deck },
-                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0) })
+                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched) })
     }
 
     private var size: Binding<MemorySize> {
-        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck) })
+        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched) })
     }
 }
 

@@ -73,7 +73,7 @@ import net.spross.kern.session.Cue
 fun MemoryScreen(model: AppModel) {
     val box = model.box ?: return
     val pool = remember(box.joinStamp) { MemoryPool.of(model.catalog, box) }
-    var setup by remember { mutableStateOf(MemorySetup.solo(pool)) }
+    var setup by remember { mutableStateOf(MemorySetup.opening(pool, model.memoryRecords.table())) }
     var game by remember { mutableStateOf<MemoryGame?>(null) }
     var deals by remember { mutableIntStateOf(0) }
     var titleHeight by remember { mutableIntStateOf(0) }
@@ -97,6 +97,7 @@ fun MemoryScreen(model: AppModel) {
             val dealt = game
             if (dealt == null) {
                 MemorySetupPane(model, pool, setup, onChange = { setup = it }) {
+                    model.memoryRecords.keepTable(setup)
                     game = pool.deal(setup, model.now())
                     deals += 1
                 }

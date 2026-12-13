@@ -131,8 +131,20 @@ class MemoryGameTests {
     @Test
     fun aSetupOpensOnTheAreaInPractice() {
         val pool = MemoryPool.of(null, grown())
-        assertEquals(MemoryDeck.Area("food"), MemorySetup.solo(pool).deck)
+        assertEquals(MemoryDeck.Area("food"), MemorySetup.opening(pool).deck)
         assertEquals(listOf("home", "food"), pool.areas)
+    }
+
+    /** A dealt table opens again with its names, and a seat given up keeps its player for when it opens again. */
+    @Test
+    fun theLastTableSitsDownAgain() {
+        val pool = MemoryPool.of(null, grown())
+        val played = MemorySetup.opening(pool).seating(3).let {
+            it.copy(players = listOf(MemoryPlayer("Anna"), MemoryPlayer(null), MemoryPlayer("Cleo")))
+        }
+        val reopened = MemorySetup.opening(pool, played.remembered)
+        assertEquals(played.players, reopened.players)
+        assertEquals(listOf("Anna", null, "Cleo", null), reopened.seating(1).seating(4).players.map { it.name })
     }
 
     /** An area's board holds its met and unmet words alike. */

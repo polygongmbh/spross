@@ -12,7 +12,7 @@ import net.spross.kern.model.Language
 import net.spross.kern.model.Realization
 import net.spross.kern.model.caseFolded
 
-/** One seat at a pass-and-play board: a name that lasts as long as the screen (null: the platform's "Player N"). */
+/** One seat at a pass-and-play board: a typed name, kept on the device for the next game ([MemorySetup.remembered]; null: the platform's "Player N"). */
 data class MemoryPlayer(val name: String?)
 
 /** What the two cards of a pair show; the player picks it per game. */
@@ -85,11 +85,15 @@ data class MemorySetup(
     val faces: MemoryFaces,
     val size: MemorySize,
     val deck: MemoryDeck,
+    /** Names of the seats a lower player count took away, kept so raising the count again brings them back. */
+    val benched: List<MemoryPlayer> = emptyList(),
 ) {
     /** The table resized to [count] players (1 to [MAX_PLAYERS]): the players standing keep their seat. */
     fun seating(count: Int): MemorySetup {
         val seated = count.coerceIn(1, MAX_PLAYERS)
-        return copy(players = players.take(seated) + List((seated - players.size).coerceAtLeast(0)) { MemoryPlayer(null) })
+        val everyone = players + benched
+        val padded = everyone + List((seated - everyone.size).coerceAtLeast(0)) { MemoryPlayer(null) }
+        return copy(players = padded.take(seated), benched = padded.drop(seated))
     }
 
     /** The setup in a window that is [wide] or not: a board the window no longer offers steps down to the largest it does. */
@@ -98,15 +102,31 @@ data class MemorySetup(
         return if (size in offered) this else copy(size = offered.last())
     }
 
+    /**
+     * The table as the device keeps it under [TABLE_KEY] once a board is dealt, for [opening] to seat again:
+     * the player count, then every name, the seated ones first.
+     */
+    val remembered: String
+        get() = (listOf(players.size.toString()) + (players + benched).map { it.name.orEmpty().replace('\n', ' ').trim() })
+            .joinToString("\n")
+
     companion object {
         const val MAX_PLAYERS: Int = 4
 
+        /** The settings key the last dealt table is kept under ([remembered]). */
+        const val TABLE_KEY: String = "memory.table"
+
         /**
-         * The game Home opens on: the owner alone, translations in the owner's known language, words with pictures,
-         * the smallest board, dealt from the area in practice.
+         * The game Home opens on: the last dealt table ([remembered]; the owner alone before the first),
+         * translations in the owner's known language, words with pictures, the smallest board, dealt from the area in practice.
          */
-        fun solo(pool: MemoryPool): MemorySetup =
-            MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, pool.current)
+        fun opening(pool: MemoryPool, remembered: String? = null): MemorySetup {
+            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, pool.current)
+            val lines = remembered?.split('\n') ?: return solo
+            val count = lines.first().toIntOrNull() ?: return solo
+            val names = lines.drop(1).take(MAX_PLAYERS).map { MemoryPlayer(it.trim().ifEmpty { null }) }
+            return solo.copy(players = emptyList(), benched = names).seating(count)
+        }
     }
 }
 

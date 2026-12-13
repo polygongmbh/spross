@@ -4,17 +4,24 @@ import android.content.SharedPreferences
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.catalog.PronounceTrigger
 import net.spross.kern.memory.MemoryResult
+import net.spross.kern.memory.MemorySetup
 import net.spross.kern.model.Language
 
 /**
- * The memory game's solo best times, keyed by kern ([MemoryResult.recordKey]).
- * A game touches no card, so a best time is a number on this device, not box state.
+ * The memory game's solo best times and its last dealt table, keyed by kern ([MemoryResult.recordKey], [MemorySetup.TABLE_KEY]).
+ * A game touches no card, so both belong to this device, not box state.
  */
 class MemoryRecords(private val prefs: SharedPreferences) {
     /** The best time kept under [key], in milliseconds; null before the first cleared board. */
     fun best(key: String): Long? = if (prefs.contains(key)) prefs.getLong(key, 0) else null
 
     internal fun keep(key: String, ms: Long) = prefs.edit().putLong(key, ms).apply()
+
+    /** The last dealt table ([MemorySetup.remembered]); null before the first game. */
+    fun table(): String? = prefs.getString(MemorySetup.TABLE_KEY, null)
+
+    /** Keeps the table of a board just dealt, for the next setup to open on. */
+    fun keepTable(setup: MemorySetup) = prefs.edit().putString(MemorySetup.TABLE_KEY, setup.remembered).apply()
 }
 
 fun AppModel.startMemory() {

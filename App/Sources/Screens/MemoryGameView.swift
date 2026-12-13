@@ -25,6 +25,7 @@ struct MemoryGameView: View {
                     .id(deals)
                 } else if let pool, let setup {
                     MemorySetupView(model: model, pool: pool, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
+                        model.rememberMemoryTable(setup)
                         game = pool.deal(setup: setup, seed: Date().epochMillis)
                     }
                 }
@@ -41,7 +42,7 @@ struct MemoryGameView: View {
         .onAppear {
             guard pool == nil, let fresh = model.memoryPool() else { return }
             pool = fresh
-            setup = MemorySetup.companion.solo(pool: fresh)
+            setup = MemorySetup.companion.opening(pool: fresh, remembered: model.memoryTable)
         }
     }
 }
