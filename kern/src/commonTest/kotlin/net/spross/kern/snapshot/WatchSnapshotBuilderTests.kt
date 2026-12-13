@@ -122,6 +122,36 @@ class WatchSnapshotBuilderTests {
         }
     }
 
+    @Test
+    fun aMeaningTwoConceptsShareNeverOffersTheOthersWordAsWrong() {
+        val go = Snap.card("go", 0, sourceText = "gehen", targetText = "kwenda")
+        val walk = Snap.card("walk", 1, sourceText = "gehen", targetText = "kutembea")
+        val filler = (2..6).map { Snap.card("f$it", it, targetText = "t-f$it") }
+        var state = Snap.state(listOf(go, walk) + filler)
+        for ((index, card) in (listOf(go, walk) + filler).withIndex()) {
+            state = Box.inject(
+                state,
+                Box.sched(
+                    card.id, stability = (index + 1).toDouble(),
+                    dueMillis = Box.day1, lastReviewMillis = Box.day1,
+                    // The second review always produces.
+                    logCount = 1,
+                ),
+            )
+        }
+        val entries = WatchSnapshotBuilder.doc(state, Box.day1).entries
+            .filter { it.cardId == "go" || it.cardId == "walk" }
+        assertEquals(2, entries.size)
+        for (entry in entries) {
+            assertEquals("produce", entry.nextRole)
+            assertTrue(entry.distractors.isNotEmpty(), "${entry.cardId} kept no tiles at all")
+            assertFalse(
+                entry.distractors.any { it == "kwenda" || it == "kutembea" },
+                "${entry.cardId} was offered the other word for its meaning: ${entry.distractors}",
+            )
+        }
+    }
+
     // why: the JSON flavor omits defaults, so an empty shortlist drops out of
     // the wire (the watch reads it as absent) but a real one must be there.
     @Test

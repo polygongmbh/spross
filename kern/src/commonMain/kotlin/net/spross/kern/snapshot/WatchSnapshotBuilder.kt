@@ -66,7 +66,7 @@ object WatchSnapshotBuilder {
 
     /**
      * [languages] are `languages.json`'s: [MultipleChoice.optionForm] reads their
-     * `optionalVerbPrefixes`, and the target's articles and spelling key which concepts print a form alike.
+     * `optionalVerbPrefixes`, and each side's articles and spelling key which concepts show a form alike.
      * A language missing from the map keeps every verb in its citation form and adds no fold of its own.
      */
     internal fun doc(
@@ -103,7 +103,8 @@ object WatchSnapshotBuilder {
         // why: the index and both option sides are the POOL's, not an entry's —
         // built once here rather than once per shipped entry, which would be most
         // of what a snapshot costs.
-        val shared = SharedForms.printed(languages[target] ?: LanguageInfo(target, target, target, flag = ""), pool)
+        val shared = SharedForms.printed(languageInfo(languages, target), pool)
+        val prompts = SharedForms.prompts(languageInfo(languages, state.joinStamp.source), pool)
         val fresh = ranked.filterNot { Statistics.hasArrived(it.sched) }.map { it.sched.cardId }.toSet()
         val reviewCounts = ranked.associate { it.sched.cardId to it.sched.reviewCount }
         val options = ChoicePool(pool, reviewCounts, fresh, citationPrefixes)
@@ -112,7 +113,7 @@ object WatchSnapshotBuilder {
             chromeLanguage = chromeLanguage(state),
             pair = "${state.joinStamp.source}-${state.joinStamp.target}",
             generated = nowEpochMillis,
-            entries = entries.map { offer(it, state, options, shared) },
+            entries = entries.map { offer(it, state, options, shared, prompts) },
             grading = WatchGradingDto(ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR),
         )
     }
@@ -142,19 +143,20 @@ object WatchSnapshotBuilder {
         state: BoxState,
         options: ChoicePool,
         shared: SharedForms,
+        prompts: SharedForms,
     ): WatchEntryDto {
         val role = entry.nextRole
         val card = state.cards.getValue(entry.cardId)
         val answer = options.own(role == RECOGNIZE, card)
-        // why: the tiles of a recognize question are MEANINGS, and a concept that prints the
-        // prompted form means it too — offered as the wrong one, it marks a right answer
-        // wrong. Recognize only: asked FROM the meaning, the other concept's target word is
-        // the distinction the learner is there to acquire, not a second right answer.
+        // why: a concept the prompt stands for as well answers it too — offered as the wrong tile,
+        // it marks a right answer wrong. Asked what a word means, that is every concept printing
+        // the word (sw `ndege`); asked for the word, every concept whose meaning shows alike
+        // (de `gehen` is to go AND to walk) — the phone's rule (`TurnGrading.alsoRight`).
         val alsoRight = if (role == RECOGNIZE) {
-            shared.concepts(entry.promptForm, card).map { it.id }.toSet()
+            shared.concepts(entry.promptForm, card)
         } else {
-            emptySet()
-        }
+            prompts.concepts(card.source.text, card)
+        }.map { it.id }.toSet()
         return entry.copy(
             optionForm = answer.text.takeIf { it != sideText(entry, role) },
             distractors = MultipleChoice.distractors(
@@ -163,6 +165,9 @@ object WatchSnapshotBuilder {
             ),
         )
     }
+
+    private fun languageInfo(languages: Map<Language, LanguageInfo>, lang: Language): LanguageInfo =
+        languages[lang] ?: LanguageInfo(lang, lang, lang, flag = "")
 
     /** [dto]'s taught text on the side a question in [role] asks the learner to pick. */
     private fun sideText(dto: WatchEntryDto, role: String): String =
