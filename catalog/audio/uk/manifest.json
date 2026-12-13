@@ -5115,6 +5115,17 @@
       "sha256": "49d482dedd7ab9dac40ecdbb364bfbf07babc84e17d74f675aad9d47489b6f5a",
       "source": "Uk-значення.ogg"
     },
+    "знання́": {
+      "author": "Женя Музика, Nicolas Vion",
+      "file": "words/u0437u043du0430u043du043du044fu0301.mp3",
+      "gain": -1.3,
+      "gate": -51.2,
+      "matches": "знання́",
+      "mos": 2.61,
+      "pesq": 2.34,
+      "sha256": "e916fc7536bff842120749ec921168c1f700424f03810d081b39f32323ee48e7",
+      "source": "Uk-знання.ogg"
+    },
     "знахо́дити": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0437u043du0430u0445u043eu0301u0434u0438u0442u0438.mp3",

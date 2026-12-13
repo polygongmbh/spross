@@ -6169,6 +6169,19 @@
       "sha256": "59cdfef6643b1e7f593987fedc4cf238d838017c3998b84cf78f2a0f0cc760a6",
       "source": "LL-Q652 (ita)-LangPao-lasciare.wav"
     },
+    "latte": {
+      "author": "Accurimbono",
+      "end": 1190,
+      "file": "words/latte.mp3",
+      "gain": 3.9,
+      "gate": -70.5,
+      "lead": 340,
+      "matches": "latte",
+      "mos": 1.1,
+      "pesq": 1.56,
+      "sha256": "7707a594068b863bb2e3296880fd5f536996d7d9ec5dbc74962427cd4ddafbcb",
+      "source": "It-latte.ogg"
+    },
     "lavagna": {
       "author": "DivoLetto",
       "file": "words/lavagna.mp3",

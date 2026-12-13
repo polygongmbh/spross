@@ -44,6 +44,7 @@
     "Steve Shives": "CC0",
     "Sylvanmoon": "CC BY-SA 4.0",
     "TreeMama": "CC BY-SA 3.0",
+    "Usmaan": "CC0",
     "VCcortex": "CC BY-SA 4.0",
     "VETBAITEDLV": "CC BY 4.0",
     "VGPaleontologist": "CC0",
@@ -4613,6 +4614,18 @@
       "pesq": 3.38,
       "sha256": "0fb43fdb18d4dc5388eb97641bb8946a324a2613b5ad3a15f985475060186a6a",
       "source": "En-us-explain.ogg"
+    },
+    "extend": {
+      "author": "Vealhurl",
+      "file": "words/extend.mp3",
+      "gain": 2.9,
+      "gate": -73.0,
+      "lead": 200,
+      "matches": "extend",
+      "mos": 1.65,
+      "pesq": 1.7,
+      "sha256": "a7b8342a42b0546741a5971ef9282e567fe1d783ed34a82a3087d3f2bfc9c585",
+      "source": "LL-Q1860 (eng)-Vealhurl-extend.wav"
     },
     "eye": {
       "author": "Wodencafe",
@@ -12558,6 +12571,18 @@
       "pesq": 3.17,
       "sha256": "5f732656fcbc888b5febefed87bfc927244899991e35870ba7c9aad7765293c7",
       "source": "LL-Q1860 (eng)-Vealhurl-waiting room.wav"
+    },
+    "wake up": {
+      "author": "Usmaan",
+      "file": "words/wake_up.mp3",
+      "gain": 1.5,
+      "gate": -93.2,
+      "lead": 160,
+      "matches": "wake up",
+      "mos": 2.87,
+      "pesq": 1.35,
+      "sha256": "d22581648a4849143e104e5f6eb3b295386f245c512ae4ebea221901724f402c",
+      "source": "LL-Q1860 (eng)-Usmaan (Middle river exports)-wake up.wav"
     },
     "walk": {
       "author": "Dvortygirl",

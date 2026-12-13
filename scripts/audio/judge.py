@@ -8,7 +8,7 @@ a fill and a ship take what is not `refused`, a prune removes what is.
 
   · `refused` — (reason, detail) of the first of: license refused or unknown, author names
     nobody, a Lingua Libre name that is not its speaker saying its form, decodes to silence,
-    heard as bad or by a poor voice, under the language's floor, one-sided, speaking longer than its
+    heard as bad or by a poor voice, under the language's floor unless heard okay or better, one-sided, speaking longer than its
     key takes to say, gain past the limit;
   · `hot` — squashed by a limiter at the source;
   · `doubted` — heard as mediocre or worse, by a poor voice, or under the reconsider bar.
@@ -22,7 +22,7 @@ import index as audio_index
 import measure as audio_measure
 from gates import (LICENSE_URLS, UNSHIPPABLE_LICENSES, digest_of, named_by_its_file,
                          names_nobody)
-from voices import (RECONSIDER_MOS, heard_mos, is_doubted, is_one_sided, is_overlong, is_rejected,
+from voices import (RECONSIDER_MOS, heard_mos, is_doubted, is_one_sided, is_overlong, is_passed, is_rejected,
                           is_squashed, mos_floor, verdict)
 
 Judged = collections.namedtuple('Judged', 'mos refused hot doubted')
@@ -101,8 +101,8 @@ def judge(take, index=False, measured=None):
     if not refused and index is None:
         refused = 'silent', 'decodes to silence'
     if not refused and is_rejected(digest, lang, author):
-        refused = 'poor', 'heard as %s' % (verdict(digest) or 'bad')
-    if not refused and mos is not None and mos < mos_floor(lang):
+        refused = 'poor', 'heard as %s' % verdict(digest) if verdict(digest) else 'by a poor voice'
+    if not refused and mos is not None and mos < mos_floor(lang) and not is_passed(digest):
         refused = 'poor', 'score %.2f%s, floor is %.2f' % (
             mos, ' with its pops (+%.1f dB)' % pop if pop and pop > 0 else '', mos_floor(lang))
     if not refused:

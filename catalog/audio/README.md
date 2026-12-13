@@ -40,7 +40,7 @@ scripts/audio/coverage.py --missing <lang>                   # what nobody has r
 ```
 
 The fill's own drops are the quality check:
-`poor` (under its language's floor, heard as bad, or as mediocre where the device voice is good), `unmeasurable` (clipped), `one-sided` (one channel near silent), `overlong` (speech running past 1.5 s plus 0.15 s a letter of its key: it says more, or the word drowns in its noise), `misnamed`, `unreachable` and `shipped-collision` each name the row and why;
+`poor` (under its language's floor unless a listener heard it okay or better, heard as bad, as mediocre where the device voice is good, or by a voice ruled poor), `unmeasurable` (clipped), `one-sided` (one channel near silent), `overlong` (speech running past 1.5 s plus 0.15 s a letter of its key: it says more, or the word drowns in its noise), `misnamed`, `unreachable` and `shipped-collision` each name the row and why;
 what a take must pass on its own is the take judge's (`../../scripts/audio/judge.py`).
 Quality is the score: `mos`, a predicted listener score, with `pesq`, a predicted distortion score (`../../scripts/audio/measure.py`),
 each standardized and summed with equal weight on the scale of `mos` (`../../scripts/audio/voices.py`'s `heard_mos`).

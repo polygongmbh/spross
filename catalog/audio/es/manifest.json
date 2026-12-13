@@ -3422,6 +3422,18 @@
       "sha256": "27c71ec1e8ad969346d137e07c568d39a822ac5525a587b754539ce4fbabb625",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-costa.wav"
     },
+    "costumbre": {
+      "author": "Marreromarco",
+      "file": "words/costumbre.mp3",
+      "gain": 5.1,
+      "gate": -59.7,
+      "lead": 180,
+      "matches": "costumbre",
+      "mos": 2.15,
+      "pesq": 1.19,
+      "sha256": "477b4dd9b890ccbdbad6c86a5b7cc9c3b820d084ed1bba6f869d24fc470f2519",
+      "source": "LL-Q1321 (spa)-Marreromarco-costumbre.wav"
+    },
     "crecer": {
       "author": "AdrianAbdulBaha",
       "file": "words/crecer.mp3",
@@ -4919,6 +4931,18 @@
       "sha256": "f99dbb4e36803af8e89f034a187ee8e2521db5358272f02b026f7d2ab1b67b8a",
       "source": "LL-Q1321 (spa)-Anonymât (Kvardek du)-girar.wav"
     },
+    "gobernar": {
+      "author": "Marreromarco",
+      "file": "words/gobernar.mp3",
+      "gain": 3.8,
+      "gate": -67.6,
+      "lead": 260,
+      "matches": "gobernar",
+      "mos": 2.05,
+      "pesq": 1.34,
+      "sha256": "a3ce41883e4d9e2e92e7621e7f28ef767068cf6019dcddf0ba5a150c9b32ebef",
+      "source": "LL-Q1321 (spa)-Marreromarco-gobernar.wav"
+    },
     "gobierno": {
       "author": "Precision27",
       "file": "words/gobierno.mp3",
@@ -6339,6 +6363,18 @@
       "sha256": "5c48790453fb56b6c21f02eabdc3268f0a583064ee7e0aee0f2d76fafa25c1a3",
       "source": "LL-Q1321 (spa)-Rodrigo5260-miedo.wav"
     },
+    "ministro": {
+      "author": "Marreromarco",
+      "file": "words/ministro.mp3",
+      "gain": 1.0,
+      "gate": -49.4,
+      "lead": 240,
+      "matches": "ministro",
+      "mos": 1.55,
+      "pesq": 1.16,
+      "sha256": "7eb4848da9d010e09fe9698181ce11d251d77f20f56120c2d8a975dddd53705d",
+      "source": "LL-Q1321 (spa)-Marreromarco-ministro.wav"
+    },
     "minuto": {
       "author": "AdrianAbdulBaha",
       "file": "words/minuto.mp3",
@@ -6879,6 +6915,18 @@
       "pesq": 2.47,
       "sha256": "a04dc5d5ff4914dff50bfba9d5f8ef7c6959b473925f23ed13d0608b2a836fb4",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-nota.wav"
+    },
+    "notar": {
+      "author": "Marreromarco",
+      "file": "words/notar.mp3",
+      "gain": 2.8,
+      "gate": -65.6,
+      "lead": 220,
+      "matches": "notar",
+      "mos": 2.2,
+      "pesq": 1.21,
+      "sha256": "80c52c7ce2e8a2aaf3829b5ecf77914530c4b2f79152615d78744dc7ffb93c4b",
+      "source": "LL-Q1321 (spa)-Marreromarco-notar.wav"
     },
     "nube": {
       "author": "Rodelar",
@@ -8070,6 +8118,30 @@
       "pesq": 2.14,
       "sha256": "5e1902a2fffd9245c2ae7d5a1c7473525ff8973f4e9229bee33dcb4f8f29b41a",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-profesor.wav"
+    },
+    "progreso": {
+      "author": "Marreromarco",
+      "file": "words/progreso.mp3",
+      "gain": 1.8,
+      "gate": -68.0,
+      "lead": 270,
+      "matches": "progreso",
+      "mos": 1.97,
+      "pesq": 1.15,
+      "sha256": "81d428d9d2a679d599ef36d3db46a699b3c1b4aa9d584d8fbeebdd008b14494d",
+      "source": "LL-Q1321 (spa)-Marreromarco-progreso.wav"
+    },
+    "protesta": {
+      "author": "Marreromarco",
+      "file": "words/protesta.mp3",
+      "gain": 2.3,
+      "gate": -60.7,
+      "lead": 240,
+      "matches": "protesta",
+      "mos": 2.28,
+      "pesq": 1.13,
+      "sha256": "142c30c502e4b48f29dbd61fb1b04b3fd091269129dc9c65fabe30de085e2acb",
+      "source": "LL-Q1321 (spa)-Marreromarco-protesta.wav"
     },
     "próximo": {
       "author": "Precision27",
@@ -10173,6 +10245,19 @@
       "pesq": 3.32,
       "sha256": "c07a433e838062e50edaf3d5733bf51de1337ad5353af6866f33c01ed270f114",
       "source": "LL-Q1321 (spa)-Rodrigo5260-zapato.wav"
+    },
+    "zumo": {
+      "author": "Marreromarco",
+      "end": 1210,
+      "file": "words/zumo.mp3",
+      "gain": 7.9,
+      "gate": -61.6,
+      "lead": 180,
+      "matches": "zumo",
+      "mos": 1.84,
+      "pesq": 1.17,
+      "sha256": "12c3b14eb935939fb70f327a1cf1902d14b24013761300155d2c9bd52ac05b61",
+      "source": "LL-Q1321 (spa)-Marreromarco-zumo.wav"
     },
     "árbol": {
       "author": "Rodelar",
