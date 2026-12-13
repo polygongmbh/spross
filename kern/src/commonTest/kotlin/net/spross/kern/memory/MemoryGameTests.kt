@@ -19,10 +19,15 @@ import net.spross.kern.model.ReviewLogEntry
 class MemoryGameTests {
     private val now = Box.day1
 
-    /** A de → sw box of [words] words, each answered once; [struggling] of them last answered Again. */
-    private fun box(words: Int = 20, struggling: Set<Int> = emptySet(), cards: List<Card> = (1..words).map { Box.word(it) }): BoxState {
+    /** A de → sw box of [words] words, the first [met] of them answered once; [struggling] of them last answered Again. */
+    private fun box(
+        words: Int = 20,
+        struggling: Set<Int> = emptySet(),
+        cards: List<Card> = (1..words).map { Box.word(it) },
+        met: Int = cards.size,
+    ): BoxState {
         var state = Box.state(cards)
-        for (card in cards) {
+        for (card in cards.take(met)) {
             val n = card.id.drop(1).toInt()
             val sched = Box.sched(card.id, dueMillis = now + 86_400_000L, lastReviewMillis = now - 86_400_000L)
             val rating = if (n in struggling) Rating.Again else Rating.Good
@@ -78,6 +83,14 @@ class MemoryGameTests {
         assertEquals(listOf(MemorySize.Small), pool.sizes("de", MemoryFaces.Pictures, wide = false))
     }
 
+    @Test
+    fun wordsWithPicturesTakeOnlyWordsThatHaveOne() {
+        val cards = (1..12).map { n -> Box.word(n).copy(emoji = if (n <= 6) "🍎$n" else null) }
+        val pool = MemoryPool.of(null, box(cards = cards))
+        val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.WordsWithPictures), seed = 2))
+        assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
+    }
+
     /** A German owner's table reading English: every pair is the Swahili word and its English translation. */
     @Test
     fun everyPairIsTranslatedIntoTheTablesLanguage() {
@@ -95,6 +108,14 @@ class MemoryGameTests {
         val wide = pool.sizes("de", MemoryFaces.Words, wide = true)
         assertTrue(wide.containsAll(narrow))
         assertTrue(wide.maxOf { it.pairs } > narrow.maxOf { it.pairs })
+    }
+
+    /** A board the met words leave short fills with the words the box would introduce next. */
+    @Test
+    fun aShortBoardFillsWithTheNextWords() {
+        val pool = MemoryPool.of(null, box(words = 20, met = 3))
+        val game = assertNotNull(pool.deal(setup(), seed = 3))
+        assertEquals((1..MemorySize.Small.pairs).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
     }
 
     @Test

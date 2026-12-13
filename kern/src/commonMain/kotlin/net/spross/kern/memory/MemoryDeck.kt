@@ -16,7 +16,11 @@ data class MemoryPlayer(val name: String?)
 
 /** What the two cards of a pair show; the player picks it per game. */
 enum class MemoryFaces {
-    /** A learned word and its translation, each card also wearing the word's picture: the game a setup opens on. */
+    /**
+     * A learned word and its translation, each card also wearing the word's picture, only for words with one,
+     * so every card wears one; the picture needs only to go with the word, not stand in for it as on [Pictures].
+     * The game a setup opens on.
+     */
     WordsWithPictures,
 
     /** As [WordsWithPictures] without the pictures: the harder game, matched by the words alone. */
@@ -79,7 +83,8 @@ data class MemoryCard(val cardId: String, val face: MemoryFace)
 /**
  * The words a memory board can be dealt from: the owner's box, every word met at least once or placed as known
  * (the game grades nothing, so a word needs no second answer to stand on it).
- * A board draws a MIX ([WordStanding]) — struggling, learning and settled words in turn — so a shaky word turns up beside held ones.
+ * A board draws a MIX ([WordStanding]) — struggling, learning and settled words in turn — so a shaky word turns up beside held ones;
+ * one the met words leave short fills with the words the box would introduce next, so every board size can be played.
  *
  * Only single words stand on a board, whose faces fit a cell ([MAX_FACE_CHARS]),
  * and no two words on one board share a face's text or picture, so every card has exactly one partner.
@@ -96,11 +101,24 @@ class MemoryPool internal constructor(
         .filter { (it.reviewCount >= 1 || it.seed != null) && box.cards.getValue(it.cardId).kind in WORD_KINDS }
         .map { it.cardId }
 
+    /**
+     * The words the box would introduce next, queued ones first, then in seed order:
+     * what fills a board the met words leave short, so a young box still gets a game.
+     */
+    private val upcoming: List<String> = run {
+        val unseen = { id: String -> id !in box.scheduling && box.cards[id]?.kind in WORD_KINDS }
+        (box.queued + box.cards.values.sortedWith(Inventory.seedOrder).map { it.id }).filter(unseen).distinct()
+    }
+
     private val joins = mutableMapOf<Language, Map<String, Card>>()
 
     /** The most pairs one board can hold showing [faces], translated into [translation]. */
     fun capacity(translation: Language, faces: MemoryFaces): Int =
-        pick(WordStanding.interleaved(box, met), translation, faces, Int.MAX_VALUE).size
+        pick(WordStanding.interleaved(box, met) + upcoming, translation, faces, Int.MAX_VALUE).size
+
+    /** The pairs the met words alone can fill, words only, in the owner's known language. */
+    internal fun metCapacity(): Int =
+        pick(WordStanding.interleaved(box, met), box.joinStamp.source, MemoryFaces.Words, Int.MAX_VALUE).size
 
     /** The board sizes a window ([MemorySize.offered]) can be dealt showing [faces], translated into [translation]. */
     fun sizes(translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
@@ -113,9 +131,9 @@ class MemoryPool internal constructor(
         val random = Random(seed)
         val wanted = setup.size.pairs
         // why: a shuffled walk can lose a word to a shared face that the capacity's walk kept; the plain walk always fills what it counted.
-        val pairs = pick(WordStanding.interleaved(box, met.shuffled(random)), setup.translation, setup.faces, wanted)
+        val pairs = pick(WordStanding.interleaved(box, met.shuffled(random)) + upcoming, setup.translation, setup.faces, wanted)
             .takeIf { it.size == wanted }
-            ?: pick(WordStanding.interleaved(box, met), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
+            ?: pick(WordStanding.interleaved(box, met) + upcoming, setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
             ?: return null
         val cards = pairs.flatMap { (id, faces) -> faces.map { MemoryCard(id, it) } }.shuffled(random)
         return MemoryGame(cards = cards, setup = setup)
@@ -162,7 +180,8 @@ class MemoryPool internal constructor(
         if (!fits(card.target)) return null
         return when (faces) {
             MemoryFaces.Words -> if (fits(card.source)) listOf(face(card.source, null), face(card.target, null)) else null
-            MemoryFaces.WordsWithPictures -> if (fits(card.source)) listOf(face(card.source, card.emoji), face(card.target, card.emoji)) else null
+            MemoryFaces.WordsWithPictures ->
+                card.emoji?.takeIf { fits(card.source) }?.let { listOf(face(card.source, it), face(card.target, it)) }
             MemoryFaces.Pictures -> card.emoji?.takeIf { card.depicts }?.let { listOf(face(card.target, null), MemoryFace(null, null, it)) }
         }
     }
@@ -194,6 +213,6 @@ class MemoryPool internal constructor(
 
         /** Whether Home offers the game: the owner's box can deal the smallest board of words on its own. */
         fun offered(box: BoxState): Boolean =
-            MemoryPool(box) { _, _ -> emptyMap() }.capacity(box.joinStamp.source, MemoryFaces.Words) >= MemorySize.Small.pairs
+            MemoryPool(box) { _, _ -> emptyMap() }.metCapacity() >= MemorySize.Small.pairs
     }
 }
