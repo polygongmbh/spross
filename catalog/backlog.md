@@ -13,10 +13,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
   (`catalog/README.md:133-135`), 9 gained theirs in 2db13420, and ~29 (`im-tired`, `wash-your-hands`,
   `i-love-you`, …) have no same-area word to gate on — author the missing word in eight languages,
   move the phrase via `scripts/catalog-move.py`, or declare it a building block?
-- es has no `morning`, `afternoon` or `late` and uk no `afternoon` because `mañana` and `tarde`
-  already realize `time/tomorrow` and `time/evening` (uk simply has no plain noun for the
-  afternoon), so Spanish meets the morning only as `de la mañana` in `time/nine-am-sharp` —
-  now that one form may serve two cards in one area, author es `mañana`/`tarde` on them as merges?
 - Italian dates: the dayMonth reveal teaches `il otto`/`il undici marzo` on 2 of 31 days
   because a static pattern cannot elide, though the elided `l'{day} {month}` already grades as
   a variant (`catalog/dates/it.json`) — elision-aware date patterns in the engine, or wait for

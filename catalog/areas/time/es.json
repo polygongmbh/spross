@@ -18,13 +18,20 @@
   "year": { "text": "año", "grammar": { "article": "el" } },
   "now": { "text": "ahora" },
   "today": { "text": "hoy" },
-  "tomorrow": { "text": "mañana", "notes": { "es": "Hasta mañana · hoy por la mañana" } },
+  "tomorrow": { "text": "mañana" },
   "yesterday": { "text": "ayer" },
   "day-before-yesterday": { "text": "anteayer" },
+  "late": { "text": "tarde" },
   "early": { "text": "temprano" },
   "soon": { "text": "pronto" },
   "noon": { "text": "mediodía", "grammar": { "article": "el" } },
   "midnight": { "text": "medianoche", "grammar": { "article": "la" } },
+  "morning": {
+   "text": "mañana",
+   "grammar": { "article": "la" },
+   "notes": { "es": "por la mañana · mañana por la mañana" }
+  },
+  "afternoon": { "text": "tarde", "grammar": { "article": "la" } },
   "evening": {
    "text": "tarde",
    "accepts": ["noche"],
