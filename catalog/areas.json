@@ -29,7 +29,7 @@
    "fr": "Briques de base",
    "it": "Mattoni di base",
    "sw": "Vipande vya msingi",
-   "uk": "Будівельні блоки"
+   "uk": "Основи"
   },
   "areas": [
    { "area": "pronouns", "emoji": "🙋" },
@@ -41,14 +41,14 @@
  {
   "group": "context",
   "titles": {
-   "en": "When, Where & How",
-   "de": "Wann, Wo & Wie",
-   "eo": "Kiam, Kie kaj Kiel",
-   "es": "Cuándo, Dónde y Cómo",
-   "fr": "Quand, Où et Comment",
-   "it": "Quando, Dove e Come",
-   "sw": "Lini, Wapi na Vipi",
-   "uk": "Коли, Де і Як"
+   "en": "Describing",
+   "de": "Beschreiben",
+   "eo": "Priskribi",
+   "es": "Describir",
+   "fr": "Décrire",
+   "it": "Descrivere",
+   "sw": "Kueleza",
+   "uk": "Описувати"
   },
   "areas": [
    { "area": "place", "emoji": "📍" },
@@ -104,7 +104,7 @@
   "titles": {
    "en": "Food & Drink",
    "de": "Essen & Trinken",
-   "eo": "Manĝaĵoj kaj trinkaĵoj",
+   "eo": "Manĝi kaj trinki",
    "es": "Comida y bebida",
    "fr": "Manger et boire",
    "it": "Cibo e bevande",
@@ -121,14 +121,14 @@
  {
   "group": "errands",
   "titles": {
-   "en": "Shopping & Money",
-   "de": "Einkaufen & Geld",
-   "eo": "Aĉetado kaj mono",
-   "es": "Compras y dinero",
-   "fr": "Courses et argent",
-   "it": "Acquisti e soldi",
-   "sw": "Ununuzi na pesa",
-   "uk": "Покупки та гроші"
+   "en": "Shopping",
+   "de": "Einkaufen",
+   "eo": "Aĉetado",
+   "es": "Compras",
+   "fr": "Courses",
+   "it": "Acquisti",
+   "sw": "Ununuzi",
+   "uk": "Покупки"
   },
   "areas": [
    { "area": "market", "emoji": "🧺" },
@@ -206,7 +206,7 @@
    "es": "Tiempo libre",
    "fr": "Temps libre",
    "it": "Tempo libero",
-   "sw": "Muda wa mapumziko",
+   "sw": "Mapumziko",
    "uk": "Дозвілля"
   },
   "areas": [{ "area": "sounds", "emoji": "🔊" }, { "area": "practice", "emoji": "🏅" }]
@@ -235,14 +235,14 @@
  {
   "group": "advanced",
   "titles": {
-   "en": "The Finer Points",
-   "de": "Feinheiten der Sprache",
-   "eo": "Lingvaj subtilaĵoj",
-   "es": "Los matices del idioma",
-   "fr": "Les subtilités de la langue",
-   "it": "Le sfumature della lingua",
-   "sw": "Undani wa lugha",
-   "uk": "Тонкощі мови"
+   "en": "Finer Points",
+   "de": "Feinheiten",
+   "eo": "Subtilaĵoj",
+   "es": "Matices",
+   "fr": "Subtilités",
+   "it": "Sfumature",
+   "sw": "Undani",
+   "uk": "Тонкощі"
   },
   "areas": [{ "area": "grammar", "emoji": "📐" }, { "area": "idioms", "emoji": "🎭" }]
  }
