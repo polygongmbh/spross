@@ -9,6 +9,14 @@
   "to-achieve": { "text": "to achieve" },
   "exercise": { "text": "exercise" },
   "training": { "text": "training" },
-  "you-can-do-it": { "text": "You can definitely do it!" }
+  "sport": { "text": "sport", "accepts": ["sports"] },
+  "team": { "text": "team" },
+  "progress": { "text": "progress" },
+  "success": { "text": "success" },
+  "habit": { "text": "habit" },
+  "patience": { "text": "patience" },
+  "to-give-up": { "text": "to give up" },
+  "you-can-do-it": { "text": "You can definitely do it!" },
+  "dont-give-up": { "text": "Don't give up!" }
  }
 }

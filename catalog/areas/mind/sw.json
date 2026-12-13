@@ -10,6 +10,15 @@
   "to-hope": { "text": "kutumaini", "notes": { "sw": "Natumaini utapona · Tunatumaini mvua itanyesha" } },
   "vision": { "text": "maono" },
   "to-remind": { "text": "kukumbusha" },
-  "to-wish": { "text": "kutamani" }
+  "to-wish": { "text": "kutamani" },
+  "idea": { "text": "wazo", "forms": { "pl": "mawazo" } },
+  "opinion": { "text": "maoni", "grammar": { "plural": "only" } },
+  "to-believe": { "text": "kuamini" },
+  "to-decide": { "text": "kuamua" },
+  "to-notice": { "text": "kugundua", "accepts": ["kutambua"] },
+  "to-concentrate": { "text": "kuzingatia" },
+  "good-idea": { "text": "Wazo zuri!" },
+  "i-think-so": { "text": "Nafikiri hivyo." },
+  "im-not-sure": { "text": "Sina uhakika." }
  }
 }

@@ -13,6 +13,33 @@
    "grammar": { "article": "l'", "gender": "f" }
   },
   "to-vote": { "text": "votare" },
-  "border": { "text": "confine", "forms": { "pl": "i confini" }, "grammar": { "article": "il" } }
+  "border": { "text": "confine", "forms": { "pl": "i confini" }, "grammar": { "article": "il" } },
+  "political-party": { "text": "partito", "forms": { "pl": "i partiti" }, "grammar": { "article": "il" } },
+  "president": {
+   "text": "presidente",
+   "forms": { "pl": "i presidenti" },
+   "grammar": { "article": "il" },
+   "notes": { "it": "il presidente, la presidente: cambia solo l'articolo." }
+  },
+  "minister": {
+   "text": "ministro",
+   "forms": { "f": "la ministra", "pl": "i ministri" },
+   "grammar": { "article": "il" }
+  },
+  "citizen": {
+   "text": "cittadino",
+   "forms": { "f": "la cittadina", "pl": "i cittadini" },
+   "grammar": { "article": "il" }
+  },
+  "democracy": { "text": "democrazia", "forms": { "pl": "le democrazie" }, "grammar": { "article": "la" } },
+  "protest": {
+   "text": "protesta",
+   "accepts": ["la manifestazione"],
+   "forms": { "pl": "le proteste" },
+   "grammar": { "article": "la" }
+  },
+  "to-govern": { "text": "governare" },
+  "soldier": { "text": "soldato", "forms": { "pl": "i soldati" }, "grammar": { "article": "il" } },
+  "who-are-you-voting-for": { "text": "Per chi voti?" }
  }
 }

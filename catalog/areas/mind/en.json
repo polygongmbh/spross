@@ -10,6 +10,15 @@
   "to-hope": { "text": "to hope" },
   "vision": { "text": "vision" },
   "to-remind": { "text": "to remind" },
-  "to-wish": { "text": "to wish for" }
+  "to-wish": { "text": "to wish for" },
+  "idea": { "text": "idea" },
+  "opinion": { "text": "opinion" },
+  "to-believe": { "text": "to believe" },
+  "to-decide": { "text": "to decide" },
+  "to-notice": { "text": "to notice" },
+  "to-concentrate": { "text": "to concentrate", "accepts": ["to focus"] },
+  "good-idea": { "text": "Good idea!" },
+  "i-think-so": { "text": "I think so." },
+  "im-not-sure": { "text": "I'm not sure." }
  }
 }

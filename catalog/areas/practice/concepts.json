@@ -6,5 +6,13 @@
  { "slug": "to-achieve", "kind": "verb", "emoji": "🌟" },
  { "slug": "exercise", "kind": "noun" },
  { "slug": "training", "kind": "noun", "emoji": "🏋️" },
- { "slug": "you-can-do-it", "kind": "phrase", "emoji": "💪", "components": [] }
+ { "slug": "sport", "kind": "noun" },
+ { "slug": "team", "kind": "noun" },
+ { "slug": "progress", "kind": "noun", "emoji": "📈" },
+ { "slug": "success", "kind": "noun" },
+ { "slug": "habit", "kind": "noun" },
+ { "slug": "patience", "kind": "noun", "emoji": "⏳" },
+ { "slug": "to-give-up", "kind": "verb", "emoji": "🏳️" },
+ { "slug": "you-can-do-it", "kind": "phrase", "emoji": "💪", "components": [] },
+ { "slug": "dont-give-up", "kind": "phrase", "components": ["to-give-up"] }
 ]

@@ -8,6 +8,15 @@
   "government": { "text": "gobierno", "grammar": { "article": "el" } },
   "election": { "text": "elección", "forms": { "pl": "las elecciones" }, "grammar": { "article": "la" } },
   "to-vote": { "text": "votar" },
-  "border": { "text": "frontera", "grammar": { "article": "la" } }
+  "border": { "text": "frontera", "grammar": { "article": "la" } },
+  "political-party": { "text": "partido", "grammar": { "article": "el" } },
+  "president": { "text": "presidente", "forms": { "f": "la presidenta" }, "grammar": { "article": "el" } },
+  "minister": { "text": "ministro", "forms": { "f": "la ministra" }, "grammar": { "article": "el" } },
+  "citizen": { "text": "ciudadano", "forms": { "f": "la ciudadana" }, "grammar": { "article": "el" } },
+  "democracy": { "text": "democracia", "grammar": { "article": "la" } },
+  "protest": { "text": "protesta", "accepts": ["la manifestación"], "grammar": { "article": "la" } },
+  "to-govern": { "text": "gobernar" },
+  "soldier": { "text": "soldado", "grammar": { "article": "el" } },
+  "who-are-you-voting-for": { "text": "¿Por quién votas?" }
  }
 }

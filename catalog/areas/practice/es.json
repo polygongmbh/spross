@@ -9,6 +9,14 @@
   "to-achieve": { "text": "lograr", "teaches": ["alcanzar"] },
   "exercise": { "text": "ejercicio", "grammar": { "article": "el" } },
   "training": { "text": "entrenamiento", "grammar": { "article": "el" } },
-  "you-can-do-it": { "text": "¡Seguro que lo consigues!", "accepts": ["¡Tú puedes!", "¡Seguro que lo logras!"] }
+  "sport": { "text": "deporte", "grammar": { "article": "el" } },
+  "team": { "text": "equipo", "grammar": { "article": "el" } },
+  "progress": { "text": "progreso", "grammar": { "article": "el" } },
+  "success": { "text": "éxito", "grammar": { "article": "el" } },
+  "habit": { "text": "costumbre", "accepts": ["el hábito"], "grammar": { "article": "la" } },
+  "patience": { "text": "paciencia", "grammar": { "article": "la" } },
+  "to-give-up": { "text": "rendirse", "accepts": ["darse por vencido"] },
+  "you-can-do-it": { "text": "¡Seguro que lo consigues!", "accepts": ["¡Tú puedes!", "¡Seguro que lo logras!"] },
+  "dont-give-up": { "text": "¡No te rindas!" }
  }
 }

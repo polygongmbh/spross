@@ -8,6 +8,15 @@
   "government": { "text": "у́ряд" },
   "election": { "text": "ви́бори", "grammar": { "plural": "only" } },
   "to-vote": { "text": "голосува́ти" },
-  "border": { "text": "кордо́н" }
+  "border": { "text": "кордо́н" },
+  "political-party": { "text": "па́ртія" },
+  "president": { "text": "президе́нт" },
+  "minister": { "text": "мі́ністр" },
+  "citizen": { "text": "громадя́нин", "forms": { "f": "громадя́нка", "pl": "громадя́ни" } },
+  "democracy": { "text": "демокра́тія" },
+  "protest": { "text": "проте́ст" },
+  "to-govern": { "text": "керува́ти", "accepts": ["правити"] },
+  "soldier": { "text": "солда́т" },
+  "who-are-you-voting-for": { "text": "За ко́го ти голосу́єш?" }
  }
 }

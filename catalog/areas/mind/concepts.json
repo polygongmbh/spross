@@ -7,5 +7,14 @@
  { "slug": "to-dream", "kind": "verb", "emoji": "🌙" },
  { "slug": "to-hope", "kind": "verb" },
  { "slug": "to-wish", "kind": "verb", "emoji": "🌠" },
- { "slug": "vision", "kind": "noun", "emoji": "🔭" }
+ { "slug": "vision", "kind": "noun", "emoji": "🔭" },
+ { "slug": "idea", "kind": "noun", "emoji": "💡" },
+ { "slug": "opinion", "kind": "noun" },
+ { "slug": "to-believe", "kind": "verb" },
+ { "slug": "to-decide", "kind": "verb" },
+ { "slug": "to-notice", "kind": "verb" },
+ { "slug": "to-concentrate", "kind": "verb" },
+ { "slug": "good-idea", "kind": "phrase", "emoji": "💡", "components": ["idea"] },
+ { "slug": "i-think-so", "kind": "phrase", "emoji": "🤔", "components": ["to-think"] },
+ { "slug": "im-not-sure", "kind": "phrase", "emoji": "🤷", "components": [] }
 ]

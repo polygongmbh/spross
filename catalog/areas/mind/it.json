@@ -10,6 +10,25 @@
   "to-hope": { "text": "sperare" },
   "vision": { "text": "visione", "grammar": { "article": "la" } },
   "to-remind": { "text": "ricordare" },
-  "to-wish": { "text": "desiderare" }
+  "to-wish": { "text": "desiderare" },
+  "idea": {
+   "text": "idea",
+   "accepts": ["l'idea"],
+   "forms": { "pl": "le idee" },
+   "grammar": { "article": "l'", "gender": "f" }
+  },
+  "opinion": {
+   "text": "opinione",
+   "accepts": ["l'opinione"],
+   "forms": { "pl": "le opinioni" },
+   "grammar": { "article": "l'", "gender": "f" }
+  },
+  "to-believe": { "text": "credere" },
+  "to-decide": { "text": "decidere" },
+  "to-notice": { "text": "notare", "accepts": ["accorgersi"] },
+  "to-concentrate": { "text": "concentrarsi" },
+  "good-idea": { "text": "Buona idea!" },
+  "i-think-so": { "text": "Penso di sì.", "accepts": ["Credo di sì."] },
+  "im-not-sure": { "text": "Non sono sicuro.", "forms": { "f": "Non sono sicura." } }
  }
 }

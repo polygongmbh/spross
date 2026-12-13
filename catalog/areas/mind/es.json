@@ -10,6 +10,15 @@
   "to-hope": { "text": "esperar" },
   "vision": { "text": "visión", "grammar": { "article": "la" } },
   "to-remind": { "text": "recordarle a alguien" },
-  "to-wish": { "text": "desear" }
+  "to-wish": { "text": "desear" },
+  "idea": { "text": "idea", "grammar": { "article": "la" } },
+  "opinion": { "text": "opinión", "forms": { "pl": "las opiniones" }, "grammar": { "article": "la" } },
+  "to-believe": { "text": "creer" },
+  "to-decide": { "text": "decidir" },
+  "to-notice": { "text": "notar", "accepts": ["darse cuenta"] },
+  "to-concentrate": { "text": "concentrarse" },
+  "good-idea": { "text": "¡Buena idea!" },
+  "i-think-so": { "text": "Creo que sí.", "accepts": ["Pienso que sí."] },
+  "im-not-sure": { "text": "No estoy seguro.", "forms": { "f": "No estoy segura." } }
  }
 }

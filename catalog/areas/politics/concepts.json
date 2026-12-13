@@ -5,5 +5,14 @@
  { "slug": "government", "kind": "noun", "emoji": "🏛️" },
  { "slug": "election", "kind": "noun", "emoji": "🗳️" },
  { "slug": "to-vote", "kind": "verb" },
- { "slug": "border", "kind": "noun", "emoji": "🛂" }
+ { "slug": "border", "kind": "noun", "emoji": "🛂" },
+ { "slug": "political-party", "kind": "noun" },
+ { "slug": "president", "kind": "noun" },
+ { "slug": "minister", "kind": "noun" },
+ { "slug": "citizen", "kind": "noun" },
+ { "slug": "democracy", "kind": "noun" },
+ { "slug": "protest", "kind": "noun", "emoji": "🪧" },
+ { "slug": "to-govern", "kind": "verb" },
+ { "slug": "soldier", "kind": "noun", "emoji": "🪖" },
+ { "slug": "who-are-you-voting-for", "kind": "phrase", "emoji": "🗳️", "components": ["to-vote"] }
 ]

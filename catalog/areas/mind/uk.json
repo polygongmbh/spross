@@ -10,6 +10,15 @@
   "to-hope": { "text": "сподіва́тися" },
   "vision": { "text": "ба́чення" },
   "to-remind": { "text": "нага́дувати" },
-  "to-wish": { "text": "бажа́ти" }
+  "to-wish": { "text": "бажа́ти" },
+  "idea": { "text": "іде́я" },
+  "opinion": { "text": "ду́мка" },
+  "to-believe": { "text": "ві́рити" },
+  "to-decide": { "text": "виріша́ти" },
+  "to-notice": { "text": "поміча́ти" },
+  "to-concentrate": { "text": "зосере́джуватися" },
+  "good-idea": { "text": "Га́рна іде́я!", "accepts": ["Добра ідея!"] },
+  "i-think-so": { "text": "Ду́маю, що так." },
+  "im-not-sure": { "text": "Я не впе́внений.", "forms": { "f": "Я не впе́внена." } }
  }
 }

@@ -8,6 +8,15 @@
   "government": { "text": "government" },
   "election": { "text": "election" },
   "to-vote": { "text": "to vote" },
-  "border": { "text": "border" }
+  "border": { "text": "border" },
+  "political-party": { "text": "political party", "accepts": ["party"] },
+  "president": { "text": "president" },
+  "minister": { "text": "minister" },
+  "citizen": { "text": "citizen" },
+  "democracy": { "text": "democracy" },
+  "protest": { "text": "protest" },
+  "to-govern": { "text": "to govern" },
+  "soldier": { "text": "soldier" },
+  "who-are-you-voting-for": { "text": "Who are you voting for?" }
  }
 }

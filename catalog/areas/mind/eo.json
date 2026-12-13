@@ -16,6 +16,15 @@
   "to-hope": { "text": "esperi" },
   "vision": { "text": "vizio" },
   "to-remind": { "text": "memorigi" },
-  "to-wish": { "text": "deziri" }
+  "to-wish": { "text": "deziri" },
+  "idea": { "text": "ideo" },
+  "opinion": { "text": "opinio" },
+  "to-believe": { "text": "kredi" },
+  "to-decide": { "text": "decidi" },
+  "to-notice": { "text": "rimarki" },
+  "to-concentrate": { "text": "koncentriĝi", "accepts": ["koncentri sin"] },
+  "good-idea": { "text": "Bona ideo!" },
+  "i-think-so": { "text": "Mi pensas, ke jes." },
+  "im-not-sure": { "text": "Mi ne estas certa." }
  }
 }

@@ -18,10 +18,23 @@
    "accepts": ["l'allenamento"],
    "grammar": { "article": "l'", "gender": "m" }
   },
+  "sport": { "text": "sport", "grammar": { "article": "lo", "plural": "=" } },
+  "team": { "text": "squadra", "forms": { "pl": "le squadre" }, "grammar": { "article": "la" } },
+  "progress": { "text": "progresso", "forms": { "pl": "i progressi" }, "grammar": { "article": "il" } },
+  "success": { "text": "successo", "forms": { "pl": "i successi" }, "grammar": { "article": "il" } },
+  "habit": {
+   "text": "abitudine",
+   "accepts": ["l'abitudine"],
+   "forms": { "pl": "le abitudini" },
+   "grammar": { "article": "l'", "gender": "f" }
+  },
+  "patience": { "text": "pazienza", "grammar": { "article": "la" } },
+  "to-give-up": { "text": "arrendersi", "accepts": ["mollare", "rinunciare"] },
   "you-can-do-it": {
    "text": "Ce la farai di sicuro!",
    "accepts": ["Ce la puoi fare!"],
    "orders": ["Di sicuro ce la farai!"]
-  }
+  },
+  "dont-give-up": { "text": "Non arrenderti!", "accepts": ["Non mollare!", "Non ti arrendere!"] }
  }
 }

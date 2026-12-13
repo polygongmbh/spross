@@ -8,6 +8,19 @@
   "government": { "text": "gouvernement", "grammar": { "article": "le" } },
   "election": { "text": "élection", "accepts": ["l'élection"], "grammar": { "article": "l'", "gender": "f" } },
   "to-vote": { "text": "voter" },
-  "border": { "text": "frontière", "grammar": { "article": "la" } }
+  "border": { "text": "frontière", "grammar": { "article": "la" } },
+  "political-party": { "text": "parti", "grammar": { "article": "le" } },
+  "president": { "text": "président", "forms": { "f": "la présidente" }, "grammar": { "article": "le" } },
+  "minister": {
+   "text": "ministre",
+   "grammar": { "article": "le" },
+   "notes": { "fr": "le ministre, la ministre : le mot ne change pas." }
+  },
+  "citizen": { "text": "citoyen", "forms": { "f": "la citoyenne" }, "grammar": { "article": "le" } },
+  "democracy": { "text": "démocratie", "grammar": { "article": "la" } },
+  "protest": { "text": "manifestation", "accepts": ["manif"], "grammar": { "article": "la" } },
+  "to-govern": { "text": "gouverner" },
+  "soldier": { "text": "soldat", "grammar": { "article": "le" } },
+  "who-are-you-voting-for": { "text": "Pour qui tu votes ?", "accepts": ["Pour qui votes-tu ?"] }
  }
 }

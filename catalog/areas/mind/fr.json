@@ -10,6 +10,19 @@
   "to-hope": { "text": "espérer" },
   "vision": { "text": "vision", "grammar": { "article": "la" } },
   "to-remind": { "text": "rappeler" },
-  "to-wish": { "text": "souhaiter" }
+  "to-wish": { "text": "souhaiter" },
+  "idea": { "text": "idée", "accepts": ["l'idée"], "grammar": { "article": "l'", "gender": "f" } },
+  "opinion": {
+   "text": "avis",
+   "accepts": ["l'avis", "l'opinion"],
+   "grammar": { "article": "l'", "gender": "m", "plural": "=" }
+  },
+  "to-believe": { "text": "croire" },
+  "to-decide": { "text": "décider" },
+  "to-notice": { "text": "remarquer" },
+  "to-concentrate": { "text": "se concentrer" },
+  "good-idea": { "text": "Bonne idée !" },
+  "i-think-so": { "text": "Je pense que oui.", "accepts": ["Je crois que oui."] },
+  "im-not-sure": { "text": "Je ne suis pas sûr.", "forms": { "f": "Je ne suis pas sûre." } }
  }
 }

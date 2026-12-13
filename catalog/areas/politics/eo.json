@@ -8,6 +8,15 @@
   "government": { "text": "registaro" },
   "election": { "text": "elekto", "accepts": ["balotado"] },
   "to-vote": { "text": "voĉdoni", "accepts": ["baloti"] },
-  "border": { "text": "limo", "accepts": ["landlimo"] }
+  "border": { "text": "limo", "accepts": ["landlimo"] },
+  "political-party": { "text": "partio" },
+  "president": { "text": "prezidanto", "forms": { "f": "prezidantino" } },
+  "minister": { "text": "ministro", "forms": { "f": "ministrino" } },
+  "citizen": { "text": "civitano", "forms": { "f": "civitanino" } },
+  "democracy": { "text": "demokratio" },
+  "protest": { "text": "protesto", "accepts": ["manifestacio"] },
+  "to-govern": { "text": "regi" },
+  "soldier": { "text": "soldato" },
+  "who-are-you-voting-for": { "text": "Por kiu vi voĉdonas?" }
  }
 }

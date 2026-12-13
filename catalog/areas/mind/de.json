@@ -10,6 +10,15 @@
   "to-hope": { "text": "hoffen" },
   "vision": { "text": "Vision", "forms": { "pl": "die Visionen" }, "grammar": { "article": "die" } },
   "to-remind": { "text": "jemanden erinnern" },
-  "to-wish": { "text": "sich wünschen" }
+  "to-wish": { "text": "sich wünschen" },
+  "idea": { "text": "Idee", "forms": { "pl": "die Ideen" }, "grammar": { "article": "die" } },
+  "opinion": { "text": "Meinung", "forms": { "pl": "die Meinungen" }, "grammar": { "article": "die" } },
+  "to-believe": { "text": "glauben" },
+  "to-decide": { "text": "entscheiden", "accepts": ["sich entscheiden"] },
+  "to-notice": { "text": "bemerken", "accepts": ["merken"] },
+  "to-concentrate": { "text": "sich konzentrieren" },
+  "good-idea": { "text": "Gute Idee!" },
+  "i-think-so": { "text": "Ich denke schon.", "accepts": ["Ich glaube schon."] },
+  "im-not-sure": { "text": "Ich bin mir nicht sicher." }
  }
 }

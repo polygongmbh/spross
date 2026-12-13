@@ -12,6 +12,15 @@
   "government": { "text": "serikali", "grammar": { "plural": "=" } },
   "election": { "text": "uchaguzi", "forms": { "pl": "chaguzi" } },
   "to-vote": { "text": "kupiga kura" },
-  "border": { "text": "mpaka", "forms": { "pl": "mipaka" } }
+  "border": { "text": "mpaka", "forms": { "pl": "mipaka" } },
+  "political-party": { "text": "chama", "forms": { "pl": "vyama" } },
+  "president": { "text": "rais", "forms": { "pl": "marais" } },
+  "minister": { "text": "waziri", "forms": { "pl": "mawaziri" } },
+  "citizen": { "text": "mwananchi", "forms": { "pl": "wananchi" } },
+  "democracy": { "text": "demokrasia" },
+  "protest": { "text": "maandamano", "grammar": { "plural": "only" } },
+  "to-govern": { "text": "kutawala" },
+  "soldier": { "text": "mwanajeshi", "forms": { "pl": "wanajeshi" } },
+  "who-are-you-voting-for": { "text": "Unampigia kura nani?" }
  }
 }

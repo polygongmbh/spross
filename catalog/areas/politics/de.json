@@ -8,6 +8,31 @@
   "government": { "text": "Regierung", "forms": { "pl": "die Regierungen" }, "grammar": { "article": "die" } },
   "election": { "text": "Wahl", "forms": { "pl": "die Wahlen" }, "grammar": { "article": "die" } },
   "to-vote": { "text": "wählen", "notes": { "de": "wählen heißt auch aussuchen und eine Nummer wählen." } },
-  "border": { "text": "Grenze", "forms": { "pl": "die Grenzen" }, "grammar": { "article": "die" } }
+  "border": { "text": "Grenze", "forms": { "pl": "die Grenzen" }, "grammar": { "article": "die" } },
+  "political-party": { "text": "Partei", "forms": { "pl": "die Parteien" }, "grammar": { "article": "die" } },
+  "president": {
+   "text": "Präsident",
+   "forms": { "f": "die Präsidentin", "pl": "die Präsidenten", "f.pl": "die Präsidentinnen" },
+   "grammar": { "article": "der" }
+  },
+  "minister": {
+   "text": "Minister",
+   "forms": { "f": "die Ministerin", "f.pl": "die Ministerinnen" },
+   "grammar": { "article": "der", "plural": "=" }
+  },
+  "citizen": {
+   "text": "Bürger",
+   "forms": { "f": "die Bürgerin", "f.pl": "die Bürgerinnen" },
+   "grammar": { "article": "der", "plural": "=" }
+  },
+  "democracy": { "text": "Demokratie", "forms": { "pl": "die Demokratien" }, "grammar": { "article": "die" } },
+  "protest": { "text": "Protest", "forms": { "pl": "die Proteste" }, "grammar": { "article": "der" } },
+  "to-govern": { "text": "regieren" },
+  "soldier": {
+   "text": "Soldat",
+   "forms": { "f": "die Soldatin", "pl": "die Soldaten", "f.pl": "die Soldatinnen" },
+   "grammar": { "article": "der" }
+  },
+  "who-are-you-voting-for": { "text": "Wen wählst du?" }
  }
 }
