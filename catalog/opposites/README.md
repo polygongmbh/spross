@@ -21,5 +21,4 @@ No `pairs.json`, no drill.
 - **A slug may stand in several pairs** (`old` with `new` and with `young`):
   the prompt then has several right answers, and that is the point, not a slip.
   The same happens without authoring anything where a language writes two concepts alike
-  (sw `kulia` is right and crying, fr `que` is than and that) —
-  a collision pinned in `CatalogCollisionLintTest` is fair game here.
+  (sw `kulia` is right and crying, fr `que` is than and that), and every such merge is fair game here.

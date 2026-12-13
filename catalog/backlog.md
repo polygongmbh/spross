@@ -15,10 +15,8 @@ Neighbors: app and code issues `../docs/backlog.md`.
   move the phrase via `scripts/catalog-move.py`, or declare it a building block?
 - es has no `morning`, `afternoon` or `late` and uk no `afternoon` because `mañana` and `tarde`
   already realize `time/tomorrow` and `time/evening` (uk simply has no plain noun for the
-  afternoon), one form for two cards inside one area being the collision the lint calls
-  unfixable at runtime, so Spanish meets the morning only as `de la mañana` in
-  `time/nine-am-sharp` — accept the gap, allow one form on two cards in one area (a lint
-  change), or move one of each pair to another area?
+  afternoon), so Spanish meets the morning only as `de la mañana` in `time/nine-am-sharp` —
+  now that one form may serve two cards in one area, author es `mañana`/`tarde` on them as merges?
 - Italian dates: the dayMonth reveal teaches `il otto`/`il undici marzo` on 2 of 31 days
   because a static pattern cannot elide, though the elided `l'{day} {month}` already grades as
   a variant (`catalog/dates/it.json`) — elision-aware date patterns in the engine, or wait for
@@ -31,9 +29,7 @@ Neighbors: app and code issues `../docs/backlog.md`.
   thins `people`'s family block — does this stay a watch note, or go until a seventh candidate
   (`funeral`? `grave`? `to-grow-up`?) turns up?
 - `rufen` → sw `kuita` has no card: en/es/fr/it say one word for calling and phoning (to call,
-  llamar, appeler, chiamare — all already `desk/to-call`), so a second card would author one
-  meaning twice (`CatalogLintTest.noConceptPairCollidesInTwoLanguages`); `desk/to-call` would
-  have to be re-cut to phone/telefonear/téléphoner/telefonare first.
+  llamar, appeler, chiamare — all already `desk/to-call`), a merge de/eo/sw/uk split — add it as `to-call-out`?
 - `shopping/to-deliver` liefern ↔ sw `kupeleka` mirrors hinbringen (take somebody or something
   somewhere), not liefern; an honest re-cut touches all eight languages.
 - sw `verbs/to-send` lost the `kutuma`/`kupeleka` contrast when its German note was cut, and it

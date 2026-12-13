@@ -42,7 +42,7 @@ A learner who does not want to type checks a blank field, which shows the answer
 - A card's text stays centered whatever else it carries.
   A picture's slot is held whether or not the picture is in it, so a reveal never reflows the words.
   A picture that would answer the question is withheld until the reveal (`CardEmoji.Cue`).
-- Ambiguous prompts carry an area label, produce only, never graded.
+- A prompt several concepts share takes any of their answers, and the reveal names the rest; no label tells them apart.
 - Grammar (plural, article color) renders target-side only; the plural line waits for the reveal on every turn.
 - **The plural line opens the rules behind it**: where the learned language's rules sheet has a section for that mark (`RulesTopic`),
   the line is a link to it, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).

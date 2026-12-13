@@ -442,7 +442,7 @@ What was built and later removed is git's to remember.
   Phrases alternate too.
 - **Homonym disambiguation as content**: a per-realization `sense`/`gloss` string and a
   concept-level `homonymOf`/`disambiguator` link.
-  Both rejected -- the area label already carries it for free, lint-guaranteed.
+  Both rejected -- every concept a prompt stands for answers it, so no sense needs naming.
   Also rejected: emoji-as-cue -- a merged pair merges on one meaning and wears one picture,
   leaving the cue silent exactly where the ambiguity bites.
   Also rejected: cluster-wide grading leniency IN THE PRODUCE DIRECTION

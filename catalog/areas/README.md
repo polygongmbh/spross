@@ -136,9 +136,8 @@ stops reaching the widget.
 Two realizations one edit apart are safe by construction:
 a typed form that is exactly some card's answer grades `Match.OtherWord`
 (`CatalogAnswerGrader`).
-Two concepts one language writes alike are safe too, in any area:
-every concept the prompt stands for answers it (de `gehen` is to go AND to walk);
-lint pins each such merge for review (`promptCollisionsAreKnown`).
+Two concepts one language writes alike are a merge, fine in any area (`../README.md`):
+every concept the prompt stands for answers it (de `gehen` is to go AND to walk).
 
 **Ukrainian marks its stress**, which writing leaves out and a reader cannot guess:
 the combining acute U+0301 directly after the stressed vowel (`пі́вніч`),
@@ -229,8 +228,7 @@ a shelf of sentence machinery (`place`),
 or the deliberately narrow `verbs`, which admits a verb only when it has no topic of its own -- needed in every room and on every errand.
 A word that fits none of them is evidence that a shelf is missing.
 
-The area is the folder, and three things ride on it:
-it is the produce prompt's disambiguator,
+The area is the folder, and two things ride on it:
 `components` resolve inside it,
 and it is the unit a contributor writes and reviews.
 A phrase gating on a component travels with it --
@@ -240,8 +238,7 @@ so a phrase whose second component would stay behind simply drops it.
 Moving is mechanical:
 `../../scripts/catalog-move.py` carries every language's realization verbatim,
 appends words before the destination's phrase block,
-and refuses a move that would part a phrase from a component
-or mint a same-area prompt collision.
+and refuses a move that would part a phrase from a component.
 
 ## What comes early
 

@@ -17,8 +17,8 @@ what stays, and the destination gets words before phrases
 
 What is REFUSED, rather than written (each a non-zero exit naming the concepts):
 a phrase parted from a `components` word, an unknown slug, a
-destination that already claims the slug, a prompt form that would collide inside the
-destination, and a destination area that does not exist without `--create`.
+destination that already claims the slug, and a destination area that does not exist
+without `--create`. Two concepts writing one form alike are a merge, fine in any area.
 
 Formatting fidelity is a GATE, not a promise: every area file the run does not touch is
 re-serialized and compared to its bytes on disk, so an empty mapping is a proven no-op
@@ -30,7 +30,6 @@ import argparse
 import json
 import os
 import sys
-import unicodedata
 
 from sibling import load
 
@@ -144,29 +143,6 @@ class Area:
         return out
 
 
-def prompt_forms(realization):
-    """What a card may SHOW — text plus rotating `teaches`, NFC-folded, as the lint reads them."""
-    return [unicodedata.normalize('NFC', form).strip()
-            for form in [realization['text']] + realization.get('teaches', [])]
-
-
-def check_collisions(areas, moves):
-    """A display-identical prompt inside ONE area is unfixable at runtime — the area IS the cue."""
-    clashes = []
-    for slug, dst in moves:
-        area = areas[dst]
-        for lang, file in area.files.items():
-            if slug not in file['words']:
-                continue
-            arriving = set(prompt_forms(file['words'][slug]))
-            for other, realization in file['words'].items():
-                if other != slug and arriving & set(prompt_forms(realization)):
-                    clashes.append('%s: %s and %s both prompt "%s" in %s'
-                                   % (dst, slug, other, sorted(arriving & set(prompt_forms(realization)))[0], lang))
-    if clashes:
-        refuse('the destination would prompt one form for two concepts:', *clashes)
-
-
 def check_references(areas):
     """`components` resolve INSIDE one area — a split pair is a parse error."""
     home = {c['slug']: area.name for area in areas.values() for c in area.concepts}
@@ -259,7 +235,6 @@ def main():
     for dst, incoming in arrivals.items():
         areas[dst].put(incoming)
     check_references(areas)
-    check_collisions(areas, moves)
     report(areas, written, moves, args)
 
 

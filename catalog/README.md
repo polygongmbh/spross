@@ -22,17 +22,12 @@ Wiktionary dumps, FreeDict and Tatoeba, inventoried in its `reference/README.md`
   A concept without a realization in a language never appears in pairs involving that language.
   This is how pair-specific content works:
   `relax` has `de`, `en` and `uk` realizations and no `sw`, because the Swahili word would be the same as for `rest`.
-- **Homonyms & target-language merges.** Slugs are unique, but realization *texts* are not:
-  one text may legitimately serve two concepts in two areas —
-  usually because the target language merges a distinction the source draws (sw `kuacha` = `verlassen` AND `aufhören`, and with an object `kuacha kazi` = `kündigen`).
-  The **area** is the disambiguator, and the engine renders the area label on an ambiguous *produce* prompt only —
-  never on recognize, where any cue strong enough to identify the concept would reveal the answer.
-  Tolerated cross-area collisions are pinned by `CatalogCollisionLintTest`,
-  so minting a new one has to be a conscious decision.
-  Asked the other way —
-  what does this word MEAN —
-  the merge is simply honored:
-  every concept printing the form answers for it, and the reveal names the rest (`TurnGrading.grade`).
+- **Homonyms & merges.** Slugs are unique, but realization *texts* are not:
+  one text may serve two concepts, in one area or two —
+  usually because one language merges a distinction another draws (sw `kuacha` = `verlassen` AND `aufhören`, and with an object `kuacha kazi` = `kündigen`).
+  Every concept a prompt stands for answers it, either way round, and the reveal names the rest (`TurnGrading.grade`),
+  so a merge needs no review;
+  a pair written alike in EVERY language that realizes both is one meaning authored twice, and lint fails it (`CatalogCollisionLintTest`).
 
 ## Layout
 
