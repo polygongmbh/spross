@@ -35,6 +35,7 @@
  { "slug": "to-close", "kind": "verb", "emoji": "📁" },
  { "slug": "to-try", "kind": "verb" },
  { "slug": "to-help", "kind": "verb", "emoji": "🤲" },
+ { "slug": "to-call-out", "kind": "verb", "emoji": "📣" },
  { "slug": "to-send", "kind": "verb", "emoji": "📤" },
  { "slug": "to-receive", "kind": "verb", "emoji": "📦" },
  { "slug": "to-bring", "kind": "verb", "emoji": "🎒" },

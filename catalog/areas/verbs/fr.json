@@ -81,6 +81,7 @@
   "to-close": { "text": "fermer" },
   "to-try": { "text": "essayer", "accepts": ["tenter"] },
   "to-help": { "text": "aider" },
+  "to-call-out": { "text": "appeler" },
   "to-send": { "text": "envoyer" },
   "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
   "to-bring": {

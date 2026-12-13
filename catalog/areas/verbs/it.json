@@ -85,6 +85,7 @@
   "to-close": { "text": "chiudere" },
   "to-try": { "text": "provare", "accepts": ["tentare"] },
   "to-help": { "text": "aiutare" },
+  "to-call-out": { "text": "chiamare" },
   "to-send": {
    "text": "inviare",
    "accepts": ["mandare", "spedire"],

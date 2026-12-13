@@ -38,6 +38,7 @@
   "to-close": { "text": "to close" },
   "to-try": { "text": "to try" },
   "to-help": { "text": "to help" },
+  "to-call-out": { "text": "to call", "accepts": ["to call out"] },
   "to-send": { "text": "to send" },
   "to-receive": { "text": "to receive", "accepts": ["to get"] },
   "to-bring": { "text": "to bring" },

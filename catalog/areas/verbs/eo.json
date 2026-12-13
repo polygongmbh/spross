@@ -59,6 +59,7 @@
   "to-close": { "text": "fermi" },
   "to-try": { "text": "provi", "accepts": ["klopodi", "peni"] },
   "to-help": { "text": "helpi" },
+  "to-call-out": { "text": "voki" },
   "to-send": { "text": "sendi" },
   "to-receive": {
    "text": "ricevi",

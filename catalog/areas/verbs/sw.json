@@ -67,6 +67,7 @@
   "to-close": { "text": "kufunga", "notes": { "sw": "kufunga kamba, kufunga nyumba, kufunga shule" } },
   "to-try": { "text": "kujaribu" },
   "to-help": { "text": "kusaidia" },
+  "to-call-out": { "text": "kuita" },
   "to-send": { "text": "kutuma", "notes": { "sw": "kutuma ujumbe · kutuma msaada" } },
   "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },

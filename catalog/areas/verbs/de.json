@@ -56,6 +56,7 @@
     "es": "helfen rige siempre dativo: Ich helfe dir, hilf mir."
    }
   },
+  "to-call-out": { "text": "rufen" },
   "to-send": { "text": "schicken" },
   "to-receive": { "text": "bekommen" },
   "to-bring": { "text": "mitbringen" },

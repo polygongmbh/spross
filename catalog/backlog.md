@@ -24,8 +24,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 - `life-death` ships 5 concepts and `people/to-be-born` is the obvious sixth, but moving it
   thins `people`'s family block — does this stay a watch note, or go until a seventh candidate
   (`funeral`? `grave`? `to-grow-up`?) turns up?
-- `rufen` → sw `kuita` has no card: en/es/fr/it say one word for calling and phoning (to call,
-  llamar, appeler, chiamare — all already `desk/to-call`), a merge de/eo/sw/uk split — add it as `to-call-out`?
 - `shopping/to-deliver` liefern ↔ sw `kupeleka` mirrors hinbringen (take somebody or something
   somewhere), not liefern; an honest re-cut touches all eight languages.
 - sw `verbs/to-send` lost the `kutuma`/`kupeleka` contrast when its German note was cut, and it
