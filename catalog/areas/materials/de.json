@@ -1,0 +1,12 @@
+{
+ "title": "Materialien",
+ "subtitle": "Man muss das Eisen schmieden, solange es heiß ist.",
+ "words": {
+  "wood": { "text": "Holz", "forms": { "pl": "die Hölzer" }, "grammar": { "article": "das" } },
+  "metal": { "text": "Metall", "forms": { "pl": "die Metalle" }, "grammar": { "article": "das" } },
+  "plastic": { "text": "Plastik", "grammar": { "article": "das" } },
+  "glass-material": { "text": "Glas", "grammar": { "article": "das" } },
+  "paper": { "text": "Papier", "forms": { "pl": "die Papiere" }, "grammar": { "article": "das" } },
+  "leather": { "text": "Leder", "grammar": { "article": "das" } }
+ }
+}

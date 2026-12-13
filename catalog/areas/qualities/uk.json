@@ -53,10 +53,6 @@
   "round": { "text": "кру́глий" },
   "square": { "text": "квадра́тний" },
   "flat": { "text": "пло́ский" },
-  "wood": { "text": "деревина́" },
-  "metal": { "text": "мета́л" },
-  "plastic": { "text": "пла́стик" },
-  "leather": { "text": "шкі́ра" },
   "a-lot-of-water": { "text": "бага́то води́" },
   "safe": { "text": "безпе́чний" }
  }

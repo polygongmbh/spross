@@ -37,6 +37,7 @@
    "accepts": ["telefonino", "telefono cellulare", "telefono"],
    "grammar": { "article": "il" }
   },
+  "sheet-of-paper": { "text": "foglio", "forms": { "pl": "i fogli" }, "grammar": { "article": "il" } },
   "email": {
    "text": "e-mail",
    "accepts": ["l'e-mail", "un'e-mail", "mail", "posta elettronica"],
@@ -45,11 +46,6 @@
     "it": "l'e-mail è femminile e non cambia: un'e-mail, le e-mail.",
     "de": "l'e-mail ist feminin und unveränderlich: un'e-mail, le e-mail. Die förmliche Form ist la posta elettronica."
    }
-  },
-  "paper": {
-   "text": "carta",
-   "grammar": { "article": "la" },
-   "notes": { "it": "la carta è il materiale · il foglio è un pezzo di carta." }
   },
   "folder": { "text": "cartella", "accepts": ["raccoglitore"], "grammar": { "article": "la" } },
   "password": { "text": "password", "grammar": { "article": "la", "plural": "=" } },

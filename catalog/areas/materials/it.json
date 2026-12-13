@@ -1,0 +1,12 @@
+{
+ "title": "Materiali",
+ "subtitle": "Batti il ferro finché è caldo.",
+ "words": {
+  "wood": { "text": "legno", "grammar": { "article": "il" } },
+  "metal": { "text": "metallo", "grammar": { "article": "il" } },
+  "plastic": { "text": "plastica", "grammar": { "article": "la" } },
+  "glass-material": { "text": "vetro", "grammar": { "article": "il" } },
+  "paper": { "text": "carta", "grammar": { "article": "la" } },
+  "leather": { "text": "pelle", "accepts": ["cuoio"], "grammar": { "article": "la" } }
+ }
+}

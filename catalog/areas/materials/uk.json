@@ -1,0 +1,12 @@
+{
+ "title": "Матеріали",
+ "subtitle": "Куй залізо, поки гаряче.",
+ "words": {
+  "wood": { "text": "деревина́" },
+  "metal": { "text": "мета́л" },
+  "plastic": { "text": "пла́стик" },
+  "glass-material": { "text": "скло" },
+  "paper": { "text": "папі́р", "forms": { "pl": "папе́ри" } },
+  "leather": { "text": "шкі́ра" }
+ }
+}

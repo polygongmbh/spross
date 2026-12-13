@@ -1,0 +1,12 @@
+{
+ "title": "Matériaux",
+ "subtitle": "Il faut battre le fer pendant qu'il est chaud.",
+ "words": {
+  "wood": { "text": "bois", "grammar": { "article": "le" } },
+  "metal": { "text": "métal", "forms": { "pl": "les métaux" }, "grammar": { "article": "le" } },
+  "plastic": { "text": "plastique", "grammar": { "article": "le" } },
+  "glass-material": { "text": "verre", "grammar": { "article": "le" } },
+  "paper": { "text": "papier", "grammar": { "article": "le" } },
+  "leather": { "text": "cuir", "grammar": { "article": "le" } }
+ }
+}

@@ -51,12 +51,12 @@
    "accepts": ["teléfono móvil", "celular", "teléfono celular"],
    "grammar": { "article": "el" }
   },
+  "sheet-of-paper": { "text": "hoja", "grammar": { "article": "la" } },
   "email": {
    "text": "correo electrónico",
    "accepts": ["correo", "email", "mail"],
    "grammar": { "article": "el" }
   },
-  "paper": { "text": "papel", "grammar": { "article": "el" } },
   "folder": { "text": "carpeta", "accepts": ["archivador"], "grammar": { "article": "la" } },
   "password": { "text": "contraseña", "grammar": { "article": "la" } },
   "internet": {

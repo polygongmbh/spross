@@ -1,0 +1,8 @@
+[
+ { "slug": "wood", "kind": "noun", "emoji": "🪵", "depicts": true },
+ { "slug": "metal", "kind": "noun" },
+ { "slug": "plastic", "kind": "noun" },
+ { "slug": "glass-material", "kind": "noun" },
+ { "slug": "paper", "kind": "noun" },
+ { "slug": "leather", "kind": "noun" }
+]

@@ -1,0 +1,12 @@
+{
+ "title": "Materials",
+ "subtitle": "Strike while the iron is hot.",
+ "words": {
+  "wood": { "text": "wood" },
+  "metal": { "text": "metal" },
+  "plastic": { "text": "plastic" },
+  "glass-material": { "text": "glass" },
+  "paper": { "text": "paper" },
+  "leather": { "text": "leather" }
+ }
+}

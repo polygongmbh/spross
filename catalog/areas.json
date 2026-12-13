@@ -54,6 +54,7 @@
    { "area": "place", "emoji": "📍" },
    { "area": "time", "emoji": "🕒" },
    { "area": "qualities", "emoji": "📏" },
+   { "area": "materials", "emoji": "🧱" },
    { "area": "degree", "emoji": "📊" },
    { "area": "comparison", "emoji": "⚖️" }
   ]

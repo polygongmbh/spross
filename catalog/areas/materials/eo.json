@@ -1,0 +1,12 @@
+{
+ "title": "Materialoj",
+ "subtitle": "Forĝu feron, dum ĝi estas varma.",
+ "words": {
+  "wood": { "text": "ligno" },
+  "metal": { "text": "metalo" },
+  "plastic": { "text": "plasto" },
+  "glass-material": { "text": "vitro" },
+  "paper": { "text": "papero" },
+  "leather": { "text": "ledo" }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "title": "Malighafi",
+ "subtitle": "Udongo uwahi ungali maji.",
+ "words": {
+  "wood": {
+   "text": "mbao",
+   "grammar": { "plural": "=" },
+   "teaches": ["kuni"],
+   "notes": { "sw": "mbao za ujenzi · kuni za kupikia" }
+  },
+  "metal": { "text": "chuma", "accepts": ["metali"], "forms": { "pl": "vyuma" } },
+  "plastic": { "text": "plastiki" },
+  "glass-material": { "text": "kioo" },
+  "paper": { "text": "karatasi", "grammar": { "plural": "=" } },
+  "leather": { "text": "ngozi", "grammar": { "plural": "=" } }
+ }
+}

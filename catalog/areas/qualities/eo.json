@@ -87,10 +87,6 @@
   "round": { "text": "ronda" },
   "square": { "text": "kvadrata" },
   "flat": { "text": "plata" },
-  "wood": { "text": "ligno" },
-  "metal": { "text": "metalo" },
-  "plastic": { "text": "plasto" },
-  "leather": { "text": "ledo" },
   "a-lot-of-water": { "text": "multe da akvo" },
   "safe": { "text": "sekura" }
  }

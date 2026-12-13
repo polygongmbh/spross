@@ -44,9 +44,5 @@
  { "slug": "round", "kind": "adjective" },
  { "slug": "square", "kind": "adjective" },
  { "slug": "flat", "kind": "adjective" },
- { "slug": "wood", "kind": "noun", "emoji": "🪵", "depicts": true },
- { "slug": "metal", "kind": "noun" },
- { "slug": "plastic", "kind": "noun" },
- { "slug": "leather", "kind": "noun" },
  { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] }
 ]

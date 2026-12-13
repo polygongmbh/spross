@@ -114,10 +114,6 @@
   "round": { "text": "rotondo", "forms": { "f": "rotonda" } },
   "square": { "text": "quadrato", "forms": { "f": "quadrata" } },
   "flat": { "text": "piatto", "forms": { "f": "piatta" } },
-  "wood": { "text": "legno", "grammar": { "article": "il" } },
-  "metal": { "text": "metallo", "grammar": { "article": "il" } },
-  "plastic": { "text": "plastica", "grammar": { "article": "la" } },
-  "leather": { "text": "pelle", "accepts": ["cuoio"], "grammar": { "article": "la" } },
   "a-lot-of-water": { "text": "molta acqua" },
   "safe": { "text": "sicuro" }
  }

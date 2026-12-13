@@ -31,13 +31,13 @@
    "accepts": ["telefono"],
    "notes": { "eo": "poŝtelefono iras en la poŝon · telefono estas ĉiu telefono." }
   },
+  "sheet-of-paper": { "text": "folio" },
   "email": {
    "text": "retpoŝto",
    "teaches": ["retmesaĝo"],
    "accepts": ["retletero", "retpoŝtaĵo"],
    "notes": { "eo": "retpoŝto estas la tuta sistemo · unu letero estas retmesaĝo." }
   },
-  "paper": { "text": "papero" },
   "folder": { "text": "dosierujo", "accepts": ["dokumentujo"] },
   "password": { "text": "pasvorto" },
   "internet": { "text": "interreto" },

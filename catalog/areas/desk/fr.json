@@ -47,13 +47,13 @@
    "grammar": { "article": "le" },
    "notes": { "fr": "le portable, c'est le téléphone qu'on met dans la poche." }
   },
+  "sheet-of-paper": { "text": "feuille", "grammar": { "article": "la" } },
   "email": {
    "text": "e-mail",
    "accepts": ["l'e-mail", "mail", "courriel", "courrier électronique"],
    "grammar": { "article": "l'", "gender": "m" },
    "notes": { "fr": "on dit le mail ou l'e-mail ; le courriel est la forme officielle." }
   },
-  "paper": { "text": "papier", "grammar": { "article": "le" } },
   "folder": {
    "text": "dossier",
    "grammar": { "article": "le" },
