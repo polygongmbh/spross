@@ -5547,13 +5547,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Höhere Vorkenntnisse markieren mehr Wörter als schon bekannt, niedrigere nehmen die zurück, die du noch nicht beantwortet hast. Wörter, die du schon wiederholt hast, bleiben."
+            "value" : "Niedrigere Vorkenntnisse nehmen nur Wörter zurück, die du noch nicht beantwortet hast; schon wiederholte bleiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A higher level marks more words as already known; a lower one takes back those you have not answered yet. Words you have reviewed stay."
+            "value" : "A lower level takes back only words you have not answered yet; those you have reviewed stay."
           }
         }
       }
@@ -5615,13 +5615,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch kein Wort wird als bekannt markiert – du fängst beim ersten an."
+            "value" : "Noch kein Wort wird als bekannt markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No words are marked as known yet — you start with the first one."
+            "value" : "No words are marked as known yet."
           }
         }
       }
@@ -5683,13 +5683,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines der %@, du fängst beim ersten an."
+            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines der %@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your choice decides how many words are marked as already known: none of the %@ yet, so you start with the first one."
+            "value" : "Your choice decides how many words are marked as already known: none of the %@ yet."
           }
         }
       }
