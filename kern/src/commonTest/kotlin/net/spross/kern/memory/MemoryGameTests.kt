@@ -38,8 +38,14 @@ class MemoryGameTests {
 
     private val solo = listOf(MemoryPlayer(null))
     private val pair = solo + MemoryPlayer(null)
-    private fun setup(players: List<MemoryPlayer> = solo, translation: String = "de", faces: MemoryFaces = MemoryFaces.Words) =
-        MemorySetup(players, translation, faces, MemorySize.Small)
+    private fun setup(
+        players: List<MemoryPlayer> = solo,
+        translation: String = "de",
+        faces: MemoryFaces = MemoryFaces.Words,
+        deck: MemoryDeck = MemoryDeck.Met,
+    ) = MemorySetup(players, translation, faces, MemorySize.Small, deck)
+
+    private fun MemoryGame.words(): Set<String> = cards.map { it.cardId }.toSet()
 
     private fun game(players: List<MemoryPlayer> = solo): MemoryGame =
         assertNotNull(MemoryPool.of(null, box()).deal(setup(players), seed = 7))
@@ -80,7 +86,7 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
         assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
-        assertEquals(listOf(MemorySize.Small), pool.sizes("de", MemoryFaces.Pictures, wide = false))
+        assertEquals(listOf(MemorySize.Small), pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Pictures, wide = false))
     }
 
     @Test
@@ -104,18 +110,57 @@ class MemoryGameTests {
     @Test
     fun aWideWindowOffersBiggerBoards() {
         val pool = MemoryPool.of(null, box(words = 40))
-        val narrow = pool.sizes("de", MemoryFaces.Words, wide = false)
-        val wide = pool.sizes("de", MemoryFaces.Words, wide = true)
+        val narrow = pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = false)
+        val wide = pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = true)
         assertTrue(wide.containsAll(narrow))
         assertTrue(wide.maxOf { it.pairs } > narrow.maxOf { it.pairs })
     }
 
-    /** A board the met words leave short fills with the words the box would introduce next. */
+    /** Two areas of ten, the first met through, the second three words in: the setup opens on the second. */
+    private val twoAreas = (1..10).map { Box.word(it, area = "home") } + (11..20).map { Box.word(it, area = "food") }
+
+    private fun grown(): BoxState {
+        var state = box(cards = twoAreas, met = 13)
+        for (n in 11..13) {
+            val sched = state.scheduling.getValue(Box.id(n))
+            state = Box.inject(state, sched.copy(log = listOf(ReviewLogEntry(Box.instant(now - 3_600_000L), Rating.Good))))
+        }
+        return state
+    }
+
     @Test
-    fun aShortBoardFillsWithTheNextWords() {
-        val pool = MemoryPool.of(null, box(words = 20, met = 3))
-        val game = assertNotNull(pool.deal(setup(), seed = 3))
-        assertEquals((1..MemorySize.Small.pairs).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
+    fun aSetupOpensOnTheAreaInPractice() {
+        val pool = MemoryPool.of(null, grown())
+        assertEquals(MemoryDeck.Area("food"), MemorySetup.solo(pool).deck)
+        assertEquals(listOf("home", "food"), pool.areas)
+    }
+
+    /** An area's board holds its met and unmet words alike. */
+    @Test
+    fun anAreaDealsItsOwnWords() {
+        val game = assertNotNull(MemoryPool.of(null, grown()).deal(setup(deck = MemoryDeck.Area("food")), seed = 4))
+        assertTrue(game.words().all { it.drop(1).toInt() in 11..20 })
+    }
+
+    /** An area too small for the board fills with the met words, then the words the box would introduce next. */
+    @Test
+    fun aShortAreaFillsFromTheRestOfTheBox() {
+        val cards = (1..2).map { Box.word(it, area = "tiny") } + (3..20).map { Box.word(it) }
+        val game = assertNotNull(MemoryPool.of(null, box(cards = cards, met = 4)).deal(setup(deck = MemoryDeck.Area("tiny")), seed = 3))
+        assertEquals((1..MemorySize.Small.pairs).map { Box.id(it) }.toSet(), game.words())
+    }
+
+    @Test
+    fun theShakyDeckDealsStrugglingAndUpcomingWords() {
+        val game = assertNotNull(MemoryPool.of(null, box(struggling = setOf(2, 5), met = 10)).deal(setup(deck = MemoryDeck.Shaky), seed = 6))
+        assertEquals(setOf(2, 5, 11, 12, 13, 14).map { Box.id(it) }.toSet(), game.words())
+    }
+
+    @Test
+    fun theMetDeckLeavesUnmetWordsOut() {
+        val pool = MemoryPool.of(null, box(met = 4))
+        assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = false).isEmpty())
+        assertEquals(MemorySize.offered(false), pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, wide = false))
     }
 
     @Test

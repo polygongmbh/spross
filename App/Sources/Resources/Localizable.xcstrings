@@ -4628,6 +4628,57 @@
         }
       }
     },
+    "memory.deck.everything" : {
+      "comment" : "Memory game setup, deck menu: every word of the language pair, met or not.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All words"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Wörter"
+          }
+        }
+      }
+    },
+    "memory.deck.met" : {
+      "comment" : "Memory game setup, deck menu: every word the learner has met.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Words you've met"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekannte Wörter"
+          }
+        }
+      }
+    },
+    "memory.deck.shaky" : {
+      "comment" : "Memory game setup, deck menu: the words the learner struggles with, and the next ones to be introduced.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shaky and up next"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacklige und neue Wörter"
+          }
+        }
+      }
+    },
     "memory.faces.pictures" : {
       "localizations" : {
         "de" : {
@@ -4768,6 +4819,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Best time: %@"
+          }
+        }
+      }
+    },
+    "memory.setup.deck" : {
+      "comment" : "Memory game setup: the menu picking which words the board is dealt from — an area, or one of the mixes.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Words"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter"
           }
         }
       }

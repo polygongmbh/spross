@@ -1,9 +1,9 @@
 import SwiftUI
 import SprossKern
 
-/// What a memory game is played with: how many players and their names, the faces,
+/// What a memory game is played with: how many players and their names, which words it is dealt from, the faces,
 /// the one language the board's translations are in, and the board size.
-/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the translation languages (`MemoryPool.languages`).
+/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the decks (`MemoryPool.areas`) and the translation languages (`MemoryPool.languages`).
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
@@ -15,7 +15,7 @@ struct MemorySetupView: View {
     @Environment(\.windowPanes) private var panes
 
     var body: some View {
-        let sizes = pool.sizes(translation: setup.translation, faces: setup.faces, wide: wide)
+        let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, wide: wide)
         let playable = sizes.contains(setup.size)
         Form {
             Section("memory.setup.players") {
@@ -26,6 +26,18 @@ struct MemorySetupView: View {
                 if setup.players.count > 1 {
                     ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
+            }
+            Section("memory.setup.deck") {
+                Picker("memory.setup.deck", selection: deck) {
+                    Text("memory.deck.met").tag(MemoryDeck.Met.shared as MemoryDeck)
+                    Text("memory.deck.shaky").tag(MemoryDeck.Shaky.shared as MemoryDeck)
+                    Text("memory.deck.everything").tag(MemoryDeck.Everything.shared as MemoryDeck)
+                    Divider()
+                    ForEach(pool.areas, id: \.self) { area in
+                        Text(verbatim: "\(model.areaEmoji(area)) \(model.areaTitle(area))").tag(MemoryDeck.Area(area: area) as MemoryDeck)
+                    }
+                }
+                .pickerStyle(.menu)
             }
             Section("memory.setup.faces") {
                 facesTiles
@@ -105,7 +117,7 @@ struct MemorySetupView: View {
             set: { name in
                 var players = setup.players
                 players[index] = MemoryPlayer(name: name)
-                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size)
+                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck)
             }
         ))
         .textInputAutocapitalization(.words)
@@ -118,16 +130,21 @@ struct MemorySetupView: View {
     }
 
     private var faces: Binding<MemoryFaces> {
-        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size) })
+        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size, deck: setup.deck) })
     }
 
     private var translation: Binding<String> {
         Binding(get: { setup.translation },
-                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size) })
+                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck) })
+    }
+
+    private var deck: Binding<MemoryDeck> {
+        Binding(get: { setup.deck },
+                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0) })
     }
 
     private var size: Binding<MemorySize> {
-        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0) })
+        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck) })
     }
 }
 

@@ -39,9 +39,9 @@ struct MemoryGameView: View {
         }
         .measuresWindowPanes()
         .onAppear {
-            guard pool == nil, let box = model.box else { return }
-            pool = model.memoryPool()
-            setup = MemorySetup.companion.solo(box: box)
+            guard pool == nil, let fresh = model.memoryPool() else { return }
+            pool = fresh
+            setup = MemorySetup.companion.solo(pool: fresh)
         }
     }
 }

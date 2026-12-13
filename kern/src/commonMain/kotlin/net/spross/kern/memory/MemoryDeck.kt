@@ -1,6 +1,7 @@
 package net.spross.kern.memory
 
 import kotlin.random.Random
+import kotlin.time.Instant
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.Inventory
 import net.spross.kern.box.WordStanding
@@ -31,6 +32,31 @@ enum class MemoryFaces {
 }
 
 /**
+ * Which words a board is dealt from; the player picks it per game, and a setup opens on the [Area] in practice ([MemoryPool.current]).
+ * Every deck is shuffled anew each game.
+ */
+sealed class MemoryDeck {
+    /**
+     * One area's words, met and unmet alike, so a board mirrors how far the area has come:
+     * mostly new words early on, mostly held ones once it is well grown.
+     * An area too small for the board is filled from [Mix], so every size it offers there can be played.
+     */
+    data class Area(val area: String) : MemoryDeck()
+
+    /** The words the owner has met, struggling, learning and settled in turn. */
+    data object Met : MemoryDeck()
+
+    /** The words that need the practice: the struggling ones, alternating with the next ones the box would introduce. */
+    data object Shaky : MemoryDeck()
+
+    /** Every word of the pair, met or not, from every area the catalog holds. */
+    data object Everything : MemoryDeck()
+
+    /** The words the met words lead and the next ones fill: what fills an [Area] the area itself leaves short. */
+    internal data object Mix : MemoryDeck()
+}
+
+/**
  * How many pairs a board holds, and the columns its grid stands in — what a screen reader names a card's place by.
  * The [wide] boards are offered only where the window is wide ([offered]): on a phone held upright their cards would not read.
  */
@@ -53,7 +79,13 @@ enum class MemorySize(val pairs: Int, val columns: Int, val wide: Boolean = fals
  * and the ONE language every translation on the board is in ([MemoryPool.languages]) —
  * the whole table reads the same two languages, so no card switches language between pairs.
  */
-data class MemorySetup(val players: List<MemoryPlayer>, val translation: Language, val faces: MemoryFaces, val size: MemorySize) {
+data class MemorySetup(
+    val players: List<MemoryPlayer>,
+    val translation: Language,
+    val faces: MemoryFaces,
+    val size: MemorySize,
+    val deck: MemoryDeck,
+) {
     /** The table resized to [count] players (1 to [MAX_PLAYERS]): the players standing keep their seat. */
     fun seating(count: Int): MemorySetup {
         val seated = count.coerceIn(1, MAX_PLAYERS)
@@ -69,9 +101,12 @@ data class MemorySetup(val players: List<MemoryPlayer>, val translation: Languag
     companion object {
         const val MAX_PLAYERS: Int = 4
 
-        /** The game Home opens on: the owner alone, translations in the owner's known language, words with pictures, the smallest board. */
-        fun solo(box: BoxState): MemorySetup =
-            MemorySetup(listOf(MemoryPlayer(null)), box.joinStamp.source, MemoryFaces.WordsWithPictures, MemorySize.Small)
+        /**
+         * The game Home opens on: the owner alone, translations in the owner's known language, words with pictures,
+         * the smallest board, dealt from the area in practice.
+         */
+        fun solo(pool: MemoryPool): MemorySetup =
+            MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, pool.current)
     }
 }
 
@@ -83,8 +118,8 @@ data class MemoryCard(val cardId: String, val face: MemoryFace)
 /**
  * The words a memory board can be dealt from: the owner's box, every word met at least once or placed as known
  * (the game grades nothing, so a word needs no second answer to stand on it).
- * A board draws a MIX ([WordStanding]) — struggling, learning and settled words in turn — so a shaky word turns up beside held ones;
- * one the met words leave short fills with the words the box would introduce next, so every board size can be played.
+ * What a board draws is its [MemoryDeck]; the met words come in a MIX ([WordStanding]) — struggling, learning and settled words in turn —
+ * so a shaky word turns up beside held ones, and a board the met words leave short fills with the words the box would introduce next.
  *
  * Only single words stand on a board, whose faces fit a cell ([MAX_FACE_CHARS]),
  * and no two words on one board share a face's text or picture, so every card has exactly one partner.
@@ -112,17 +147,55 @@ class MemoryPool internal constructor(
 
     private val joins = mutableMapOf<Language, Map<String, Card>>()
 
-    /** The most pairs one board can hold showing [faces], translated into [translation]. */
-    fun capacity(translation: Language, faces: MemoryFaces): Int =
-        pick(WordStanding.interleaved(box, met) + upcoming, translation, faces, Int.MAX_VALUE).size
+    /** The owner's known language, which a setup's translations open on. */
+    val source: Language get() = box.joinStamp.source
+
+    private val words: List<Card> = box.cards.values.filter { it.kind in WORD_KINDS }.sortedWith(Inventory.seedOrder)
+
+    /** The areas holding words, in the catalog's order: the [MemoryDeck.Area] choices. */
+    val areas: List<String> = words.map { it.area }.distinct()
+
+    /**
+     * The area in practice: the one of the word met most recently, else of the next word the box would introduce.
+     * A finished area stays current until the next round opens another.
+     */
+    val current: MemoryDeck
+        get() {
+            val latest = met.maxByOrNull { box.scheduling.getValue(it).log.firstOrNull()?.date ?: Instant.DISTANT_PAST }
+            val area = (latest ?: upcoming.firstOrNull())?.let { box.cards.getValue(it).area } ?: return MemoryDeck.Met
+            return MemoryDeck.Area(area)
+        }
+
+    /** The words [deck] deals from in the order a board takes them; [random] shuffles it, null keeps the plain walk. */
+    private fun order(deck: MemoryDeck, random: Random?): List<String> {
+        fun List<String>.mixed() = if (random == null) this else shuffled(random)
+        return when (deck) {
+            is MemoryDeck.Area -> {
+                val dealable = met.toSet() + upcoming
+                val inArea = words.filter { it.area == deck.area && it.id in dealable }.map { it.id }
+                inArea.mixed() + order(MemoryDeck.Mix, random)
+            }
+            MemoryDeck.Met -> WordStanding.interleaved(box, met.mixed())
+            MemoryDeck.Shaky -> {
+                val struggling = met.filter { WordStanding.of(box.scheduling.getValue(it)) == WordStanding.Struggling }.mixed()
+                (0 until maxOf(struggling.size, upcoming.size)).flatMap { listOfNotNull(struggling.getOrNull(it), upcoming.getOrNull(it)) }
+            }
+            MemoryDeck.Everything -> words.map { it.id }.mixed()
+            MemoryDeck.Mix -> WordStanding.interleaved(box, met.mixed()) + upcoming
+        }
+    }
+
+    /** The most pairs one board of [deck] can hold showing [faces], translated into [translation]. */
+    fun capacity(deck: MemoryDeck, translation: Language, faces: MemoryFaces): Int =
+        pick(order(deck, null), translation, faces, Int.MAX_VALUE).size
 
     /** The pairs the met words alone can fill, words only, in the owner's known language. */
     internal fun metCapacity(): Int =
         pick(WordStanding.interleaved(box, met), box.joinStamp.source, MemoryFaces.Words, Int.MAX_VALUE).size
 
-    /** The board sizes a window ([MemorySize.offered]) can be dealt showing [faces], translated into [translation]. */
-    fun sizes(translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
-        val capacity = capacity(translation, faces)
+    /** The board sizes a window ([MemorySize.offered]) can deal from [deck] showing [faces], translated into [translation]. */
+    fun sizes(deck: MemoryDeck, translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
+        val capacity = capacity(deck, translation, faces)
         return MemorySize.offered(wide).filter { it.pairs <= capacity }
     }
 
@@ -131,9 +204,8 @@ class MemoryPool internal constructor(
         val random = Random(seed)
         val wanted = setup.size.pairs
         // why: a shuffled walk can lose a word to a shared face that the capacity's walk kept; the plain walk always fills what it counted.
-        val pairs = pick(WordStanding.interleaved(box, met.shuffled(random)) + upcoming, setup.translation, setup.faces, wanted)
-            .takeIf { it.size == wanted }
-            ?: pick(WordStanding.interleaved(box, met) + upcoming, setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
+        val pairs = pick(order(setup.deck, random), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
+            ?: pick(order(setup.deck, null), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
             ?: return null
         val cards = pairs.flatMap { (id, faces) -> faces.map { MemoryCard(id, it) } }.shuffled(random)
         return MemoryGame(cards = cards, setup = setup)

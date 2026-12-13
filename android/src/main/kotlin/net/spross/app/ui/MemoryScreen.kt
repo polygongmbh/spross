@@ -73,7 +73,7 @@ import net.spross.kern.session.Cue
 fun MemoryScreen(model: AppModel) {
     val box = model.box ?: return
     val pool = remember(box.joinStamp) { MemoryPool.of(model.catalog, box) }
-    var setup by remember { mutableStateOf(MemorySetup.solo(box)) }
+    var setup by remember { mutableStateOf(MemorySetup.solo(pool)) }
     var game by remember { mutableStateOf<MemoryGame?>(null) }
     var deals by remember { mutableIntStateOf(0) }
     var titleHeight by remember { mutableIntStateOf(0) }

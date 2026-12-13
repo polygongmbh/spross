@@ -40,6 +40,20 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardOptions
 import net.spross.app.AppModel
 import net.spross.app.Chrome
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import net.spross.app.areaEmoji
+import net.spross.app.areaTitle
+import net.spross.kern.memory.MemoryDeck
 import net.spross.kern.memory.MemoryFaces
 import net.spross.kern.memory.MemoryGames
 import net.spross.kern.memory.MemoryPlayer
@@ -48,9 +62,9 @@ import net.spross.kern.memory.MemorySetup
 import net.spross.kern.memory.MemorySize
 
 /**
- * What a memory game is played with: how many players and their names, the faces,
+ * What a memory game is played with: how many players and their names, which words it is dealt from, the faces,
  * the one language the board's translations are in, and the board size.
- * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as are the translation languages ([MemoryPool.languages]).
+ * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as are the decks ([MemoryPool.areas]) and the translation languages ([MemoryPool.languages]).
  */
 @Composable
 internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySetup, onChange: (MemorySetup) -> Unit, play: () -> Unit) {
@@ -58,7 +72,7 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
     val catalog = model.catalog ?: return
     // Whether the window offers the wide boards: kern's two-pane reading of its width.
     val wide = splitWindow()
-    val playable = setup.size in pool.sizes(setup.translation, setup.faces, wide)
+    val playable = setup.size in pool.sizes(setup.deck, setup.translation, setup.faces, wide)
     // why: a foldable closing under a wide-only board would leave no segment picked; it steps down to one offered.
     LaunchedEffect(wide) { setup.within(wide).takeIf { it != setup }?.let(onChange) }
 
@@ -81,6 +95,8 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
             }
         }
 
+        DeckMenu(model, pool, setup.deck) { onChange(setup.copy(deck = it)) }
+
         SetupTitle(chrome.memorySetupFaces)
         FacesTiles(chrome, pool, setup) { onChange(setup.copy(faces = it)) }
         if (setup.faces != MemoryFaces.Pictures) {
@@ -101,6 +117,46 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary) }
 
         Button(onClick = play, enabled = playable, modifier = Modifier.fillMaxWidth()) { Text(chrome.memorySetupPlay) }
+    }
+}
+
+/** Which words the board is dealt from: the three mixes, then every area by its shelf's name. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeckMenu(model: AppModel, pool: MemoryPool, selected: MemoryDeck, onPick: (MemoryDeck) -> Unit) {
+    val chrome = model.chrome
+    fun label(deck: MemoryDeck): String = when (deck) {
+        is MemoryDeck.Area -> "${model.areaEmoji(deck.area)} ${model.areaTitle(deck.area)}"
+        MemoryDeck.Met -> chrome.memoryDeckMet
+        MemoryDeck.Shaky -> chrome.memoryDeckShaky
+        else -> chrome.memoryDeckEverything
+    }
+    val mixes = listOf(MemoryDeck.Met, MemoryDeck.Shaky, MemoryDeck.Everything)
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = label(selected),
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            label = { Text(chrome.memorySetupDeck) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
+        )
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            val item: @Composable (MemoryDeck) -> Unit = { deck ->
+                DropdownMenuItem(
+                    text = { Text(label(deck)) },
+                    onClick = { open = false; onPick(deck) },
+                    trailingIcon = if (deck == selected) {
+                        { Icon(SprossIcons.Check, contentDescription = null, tint = Theme.colors.accent) }
+                    } else null,
+                )
+            }
+            mixes.forEach { item(it) }
+            HorizontalDivider()
+            pool.areas.forEach { item(MemoryDeck.Area(it)) }
+        }
     }
 }
 
