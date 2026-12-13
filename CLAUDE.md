@@ -48,6 +48,9 @@ A session ends with at most one simulator or emulator running, the one the owner
   Red in a file you didn't touch → someone else's break: leave it as it stands, commit `--only` your paths, move on.
   Red in a file nobody touched → stale Kotlin cache; `rm -rf kern/build/kotlin`, rebuild.
   Dirty tree, unsure whether the red is yours, and a change that could realistically break → worktree.
+- **Commit on the fast gate, build behind it**: once `:kern:jvmTest` is green, commit and go on with the next step
+  while the platform builds run in the background; a red build's fix is amended into its commit, or folded in as a fixup once later commits sit on top —
+  work left uncommitted through a long build is work other agents must dodge or may clobber.
 - **Conventional Commits** (`feat:`, `fix:`, `enhance:`, `refactor:`, `test:`, `docs:`, `build:`, `chore:`) with scopes
 - `feat` adds what was not there, `enhance` sharpens what was, `fix` corrects what was wrong;
   a removal is an `enhance`, `fix` or `refactor`, whatever it makes room for;
