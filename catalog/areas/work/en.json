@@ -12,7 +12,6 @@
   "company": { "text": "company", "forms": { "pl": "companies" } },
   "to-apply": { "text": "to apply for a job", "accepts": ["to apply"] },
   "to-earn": { "text": "to earn" },
-  "to-leave": { "text": "to leave" },
   "to-quit": { "text": "to quit your job", "accepts": ["to quit"] },
   "to-hire": { "text": "to hire" },
   "to-work-overtime": { "text": "to work overtime" },

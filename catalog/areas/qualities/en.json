@@ -71,6 +71,7 @@
   "wood": { "text": "wood" },
   "metal": { "text": "metal" },
   "plastic": { "text": "plastic" },
+  "leather": { "text": "leather" },
   "a-lot-of-water": { "text": "a lot of water" },
   "safe": { "text": "safe" }
  }

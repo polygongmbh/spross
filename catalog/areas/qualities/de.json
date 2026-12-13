@@ -53,6 +53,7 @@
   "wood": { "text": "Holz", "forms": { "pl": "die Hölzer" }, "grammar": { "article": "das" } },
   "metal": { "text": "Metall", "forms": { "pl": "die Metalle" }, "grammar": { "article": "das" } },
   "plastic": { "text": "Plastik", "grammar": { "article": "das" } },
+  "leather": { "text": "Leder", "grammar": { "article": "das" } },
   "a-lot-of-water": {
    "text": "viel Wasser",
    "notes": {

@@ -25,6 +25,7 @@
     "de": "fare deckt machen und tun ab: fare la spesa, fare i compiti."
    }
   },
+  "to-do": { "text": "fare" },
   "to-like": {
    "text": "piacere",
    "notes": {
@@ -69,6 +70,7 @@
   "to-put": { "text": "mettere" },
   "to-carry": { "text": "portare" },
   "to-happen": { "text": "succedere" },
+  "to-become": { "text": "diventare" },
   "to-appear": { "text": "apparire", "accepts": ["comparire"] },
   "to-live": {
    "text": "abitare",
@@ -92,6 +94,11 @@
   "to-bring": { "text": "portare con sé", "accepts": ["portare"] },
   "to-start": { "text": "cominciare", "teaches": ["iniziare"] },
   "to-finish": { "text": "finire", "teaches": ["terminare"], "accepts": ["concludere"] },
+  "to-leave": {
+   "text": "lasciare",
+   "teaches": ["abbandonare"],
+   "notes": { "it": "lasciare il lavoro è smettere · da un posto si esce." }
+  },
   "do-you-have-water": { "text": "Ha acqua?", "accepts": ["Ha dell'acqua?", "Avete acqua?", "Hai acqua?"] },
   "where-are-you-from": {
    "text": "Di dov'è?",

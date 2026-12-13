@@ -122,6 +122,7 @@
   "wood": { "text": "madera", "grammar": { "article": "la" } },
   "metal": { "text": "metal", "grammar": { "article": "el" } },
   "plastic": { "text": "plástico", "grammar": { "article": "el" } },
+  "leather": { "text": "cuero", "grammar": { "article": "el" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
   "safe": { "text": "seguro" }
  }

@@ -46,10 +46,6 @@
     "de": "gagner heißt verdienen und gewinnen; nach dem Verdienst fragt man Tu gagnes combien ?"
    }
   },
-  "to-leave": {
-   "text": "quitter",
-   "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
-  },
   "to-quit": { "text": "quitter son emploi", "accepts": ["démissionner"] },
   "to-hire": { "text": "embaucher", "accepts": ["recruter"] },
   "to-work-overtime": { "text": "faire des heures supplémentaires", "accepts": ["faire des heures sup"] },

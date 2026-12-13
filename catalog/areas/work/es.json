@@ -48,11 +48,6 @@
    "accepts": ["cobrar"],
    "notes": { "es": "gano mil euros al mes · en preguntas suele usarse cobrar." }
   },
-  "to-leave": {
-   "text": "dejar",
-   "teaches": ["abandonar"],
-   "notes": { "es": "dejar el trabajo, dejar las llaves en casa." }
-  },
   "to-quit": { "text": "dejar el trabajo", "accepts": ["dimitir", "renunciar al trabajo", "dejar el empleo"] },
   "to-hire": { "text": "contratar", "accepts": ["emplear"] },
   "to-work-overtime": { "text": "hacer horas extra", "accepts": ["hacer horas extras", "hacer horas extraordinarias"] },

@@ -28,6 +28,7 @@
     "de": "faire deckt machen und tun ab: faire la cuisine, faire ses devoirs."
    }
   },
+  "to-do": { "text": "faire" },
   "to-like": {
    "text": "aimer bien",
    "notes": { "fr": "aimer seul (sans bien) est plus fort — comme dans Je t'aime." }
@@ -69,6 +70,7 @@
   "to-put": { "text": "mettre" },
   "to-carry": { "text": "porter" },
   "to-happen": { "text": "se passer", "accepts": ["arriver"] },
+  "to-become": { "text": "devenir" },
   "to-appear": { "text": "apparaître" },
   "to-live": {
    "text": "habiter",
@@ -90,6 +92,10 @@
   },
   "to-start": { "text": "commencer", "accepts": ["débuter"] },
   "to-finish": { "text": "finir", "teaches": ["terminer"] },
+  "to-leave": {
+   "text": "quitter",
+   "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
+  },
   "do-you-have-water": {
    "text": "Avez-vous de l'eau ?",
    "accepts": ["Vous avez de l'eau ?", "As-tu de l'eau ?", "Tu as de l'eau ?"],

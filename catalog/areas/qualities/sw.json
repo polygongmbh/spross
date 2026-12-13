@@ -124,6 +124,7 @@
   },
   "metal": { "text": "chuma", "accepts": ["metali"], "forms": { "pl": "vyuma" } },
   "plastic": { "text": "plastiki" },
+  "leather": { "text": "ngozi", "grammar": { "plural": "=" } },
   "a-lot-of-water": { "text": "maji mengi" },
   "safe": { "text": "salama" }
  }

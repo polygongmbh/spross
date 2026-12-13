@@ -12,7 +12,6 @@
   "company": { "text": "firmao", "teaches": ["entrepreno"], "accepts": ["kompanio"] },
   "to-apply": { "text": "kandidatiĝi por posteno", "accepts": ["kandidatiĝi"] },
   "to-earn": { "text": "perlabori", "accepts": ["enspezi"] },
-  "to-leave": { "text": "forlasi" },
   "to-quit": {
    "text": "eksiĝi el la laboro",
    "accepts": ["eksiĝi", "demisii"],

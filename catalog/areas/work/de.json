@@ -23,7 +23,6 @@
    "accepts": ["sich bewerben", "sich um eine Stelle bewerben"]
   },
   "to-earn": { "text": "verdienen" },
-  "to-leave": { "text": "verlassen" },
   "to-quit": { "text": "den Job kündigen", "accepts": ["kündigen", "die Stelle kündigen"] },
   "to-hire": { "text": "einstellen" },
   "to-work-overtime": { "text": "Überstunden machen" },

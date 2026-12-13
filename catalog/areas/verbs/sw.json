@@ -13,6 +13,7 @@
   "to-take": { "text": "kuchukua" },
   "to-see": { "text": "kuona" },
   "to-make": { "text": "kufanya" },
+  "to-do": { "text": "kufanya" },
   "to-like": {
    "text": "kupenda",
    "notes": { "sw": "Napenda lugha yako.", "de": "Napenda chai = Ich mag Tee." }
@@ -58,6 +59,7 @@
   },
   "to-carry": { "text": "kubeba" },
   "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
+  "to-become": { "text": "kuwa" },
   "to-appear": { "text": "kutokea", "accepts": ["kujitokeza"] },
   "to-live": { "text": "kuishi" },
   "to-arrive": { "text": "kufika" },
@@ -70,6 +72,11 @@
   "to-bring": { "text": "kuleta" },
   "to-start": { "text": "kuanza" },
   "to-finish": { "text": "kumaliza" },
+  "to-leave": {
+   "text": "kutoka",
+   "accepts": ["kuacha"],
+   "notes": { "sw": "kutoka nyumbani, kutoka kazini · Unatoka wapi? = nchi yako" }
+  },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },

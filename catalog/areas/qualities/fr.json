@@ -133,6 +133,7 @@
   "wood": { "text": "bois", "grammar": { "article": "le" } },
   "metal": { "text": "métal", "forms": { "pl": "les métaux" }, "grammar": { "article": "le" } },
   "plastic": { "text": "plastique", "grammar": { "article": "le" } },
+  "leather": { "text": "cuir", "grammar": { "article": "le" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
   "safe": { "text": "sûr" }
  }

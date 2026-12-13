@@ -26,6 +26,7 @@
   },
   "to-see": { "text": "ver" },
   "to-make": { "text": "hacer" },
+  "to-do": { "text": "hacer" },
   "to-like": {
    "text": "gustar",
    "notes": {
@@ -58,6 +59,11 @@
   "to-put": { "text": "poner" },
   "to-carry": { "text": "llevar" },
   "to-happen": { "text": "pasar", "accepts": ["ocurrir"] },
+  "to-become": {
+   "text": "volverse",
+   "teaches": ["ponerse", "hacerse"],
+   "notes": { "es": "ponerse rojo · volverse loco · hacerse médico." }
+  },
   "to-appear": { "text": "aparecer" },
   "to-live": {
    "text": "vivir",
@@ -76,6 +82,11 @@
   "to-bring": { "text": "traer" },
   "to-start": { "text": "empezar", "teaches": ["comenzar"] },
   "to-finish": { "text": "terminar", "teaches": ["acabar"] },
+  "to-leave": {
+   "text": "dejar",
+   "teaches": ["abandonar"],
+   "notes": { "es": "dejar el trabajo, dejar las llaves en casa." }
+  },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
   "where-are-you-from": {
    "text": "¿De dónde es usted?",

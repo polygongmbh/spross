@@ -10,6 +10,7 @@
   "to-take": { "text": "бра́ти" },
   "to-see": { "text": "ба́чити" },
   "to-make": { "text": "роби́ти" },
+  "to-do": { "text": "роби́ти" },
   "to-like": { "text": "люби́ти", "notes": { "uk": "слабше — мені подобається." } },
   "to-can": { "text": "могти́" },
   "to-wait": { "text": "чека́ти" },
@@ -36,6 +37,7 @@
   "to-put": { "text": "кла́сти", "teaches": ["ста́вити"] },
   "to-carry": { "text": "нести́" },
   "to-happen": { "text": "ста́тися", "accepts": ["трапитися"] },
+  "to-become": { "text": "става́ти" },
   "to-appear": { "text": "з'яви́тися", "accepts": ["з'являтися"] },
   "to-live": {
    "text": "жи́ти",
@@ -60,6 +62,7 @@
   "to-bring": { "text": "бра́ти з собо́ю" },
   "to-start": { "text": "почина́ти" },
   "to-finish": { "text": "закі́нчувати" },
+  "to-leave": { "text": "залиша́ти" },
   "do-you-have-water": { "text": "У вас є вода́?", "accepts": ["У тебе є вода?"], "orders": ["Вода у вас є?"] },
   "where-are-you-from": { "text": "Зві́дки ви?" },
   "can-you-see-him": {

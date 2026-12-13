@@ -16,6 +16,7 @@
   "to-take": { "text": "preni" },
   "to-see": { "text": "vidi" },
   "to-make": { "text": "fari" },
+  "to-do": { "text": "fari" },
   "to-like": { "text": "ŝati" },
   "to-can": { "text": "povi", "notes": { "eo": "povi: Mi povas iri · scipovi: Mi scipovas la lingvon." } },
   "to-wait": { "text": "atendi" },
@@ -44,6 +45,7 @@
   "to-put": { "text": "meti" },
   "to-carry": { "text": "porti" },
   "to-happen": { "text": "okazi" },
+  "to-become": { "text": "fariĝi" },
   "to-appear": { "text": "aperi" },
   "to-live": {
    "text": "loĝi",
@@ -68,6 +70,7 @@
    "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
   },
   "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
+  "to-leave": { "text": "forlasi" },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },
   "can-you-see-him": {

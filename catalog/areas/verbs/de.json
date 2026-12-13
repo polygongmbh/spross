@@ -17,6 +17,7 @@
    }
   },
   "to-make": { "text": "machen" },
+  "to-do": { "text": "tun" },
   "to-like": { "text": "mögen" },
   "to-can": { "text": "können" },
   "to-wait": { "text": "warten" },
@@ -40,6 +41,7 @@
   },
   "to-carry": { "text": "tragen" },
   "to-happen": { "text": "passieren", "accepts": ["geschehen"] },
+  "to-become": { "text": "werden" },
   "to-appear": { "text": "erscheinen", "accepts": ["auftauchen"] },
   "to-live": { "text": "wohnen" },
   "to-arrive": { "text": "ankommen" },
@@ -59,6 +61,7 @@
   "to-bring": { "text": "mitbringen" },
   "to-start": { "text": "anfangen" },
   "to-finish": { "text": "beenden" },
+  "to-leave": { "text": "verlassen" },
   "do-you-have-water": { "text": "Haben Sie Wasser?", "accepts": ["Hast du Wasser?"], "orders": ["Sie haben Wasser?"] },
   "where-are-you-from": { "text": "Woher kommen Sie?", "accepts": ["Woher kommst du?"] },
   "can-you-see-him": { "text": "Siehst du ihn?", "accepts": ["Sehen Sie ihn?"], "orders": ["Du siehst ihn?"] },

@@ -51,11 +51,6 @@
    "accepts": ["prendere"],
    "notes": { "it": "per lo stipendio si chiede Quanto prendi?" }
   },
-  "to-leave": {
-   "text": "lasciare",
-   "teaches": ["abbandonare"],
-   "notes": { "it": "lasciare il lavoro è smettere · da un posto si esce." }
-  },
   "to-quit": {
    "text": "lasciare il lavoro",
    "accepts": ["licenziarsi", "dare le dimissioni"],
