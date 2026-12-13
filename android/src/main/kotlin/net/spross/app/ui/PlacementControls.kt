@@ -24,7 +24,9 @@ import kotlinx.coroutines.withContext
 import net.spross.app.Chrome
 import net.spross.app.PlacementPick
 import net.spross.app.counted
+import net.spross.kern.box.BoxState
 import net.spross.kern.box.PlacementAnswer
+import net.spross.kern.box.PlacementFlow
 import net.spross.kern.box.PlacementLadder
 import net.spross.kern.box.PlacementLevel
 import net.spross.kern.catalog.AreaGroup
@@ -104,6 +106,9 @@ internal class PlacementDraft(
         answers = emptyList()
         startAreas = emptySet()
     }
+
+    /** Whether committing the level opens another step ([PlacementFlow.afterLevel]), so its button reads Next. */
+    fun leadsOn(ladder: PlacementLadder, box: BoxState? = null): Boolean = PlacementFlow(ladder, box).afterLevel(level) != null
 
     /** The baseline the check refines once the level is committed; null asks nothing ("Just starting"). */
     fun checkFloor(ladder: PlacementLadder): String? = ladder.floor(level)

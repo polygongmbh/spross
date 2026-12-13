@@ -26,7 +26,7 @@ struct PlacementStartSheet: View {
             .background(Theme.colors.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
-                                 confirm: BarAction("placement.start", .start, enabled: pair != nil) { committing = true })
+                                 confirm: confirm)
         }
         .placementFlow(isPresented: $committing, pair: pair, languageName: languageName, draft: $draft) { pick in
             onStart(pick)
@@ -42,6 +42,14 @@ struct PlacementStartSheet: View {
         }
     }
 
+    /// Next while a step follows the level, Start where committing it opens the language at once.
+    private var confirm: BarAction {
+        if pair.map({ draft.leadsOn(on: $0.ladder) }) ?? true {
+            BarAction("common.next", .next, enabled: pair != nil) { committing = true }
+        } else {
+            BarAction("placement.start", .start) { committing = true }
+        }
+    }
 }
 
 /// Settings' level row: the level the box was placed at and the words that placed, or that none was chosen.
@@ -143,7 +151,9 @@ struct PlacementAdjustSheet: View {
             .navigationTitle("placement.settings.title")
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
-                                 confirm: BarAction("placement.apply", .done) { committing = true })
+                                 confirm: draft.leadsOn(on: pair.ladder, box: box)
+                                     ? BarAction("common.next", .next) { committing = true }
+                                     : BarAction("placement.apply", .done) { committing = true })
         }
         .placementFlow(isPresented: $committing, pair: pair, box: box, languageName: languageName, draft: $draft) { pick in
             onApply(pick)

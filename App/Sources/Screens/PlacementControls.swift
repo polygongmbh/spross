@@ -42,6 +42,11 @@ struct PlacementDraft: Equatable {
         keepStartArea(on: ladder)
     }
 
+    /// Whether committing the level opens another step (`PlacementFlow.afterLevel`), so its button reads Next.
+    func leadsOn(on ladder: PlacementLadder, box: BoxState? = nil) -> Bool {
+        PlacementFlow(ladder: ladder, box: box).afterLevel(level: level) != nil
+    }
+
     /// The baseline the check refines once the level is committed; nil asks nothing ("Just starting", or no ladder yet).
     func checkFloor(on ladder: PlacementLadder?) -> String? {
         ladder?.floor(level: level)

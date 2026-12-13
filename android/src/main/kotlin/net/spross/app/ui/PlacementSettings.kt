@@ -76,7 +76,9 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
             PlacementLevelPicker(chrome, placement, draft)
             SettingHint(chrome.placementAdjustHint)
         },
-        action = { SheetPrimary(chrome.placementApply) { committing = true } },
+        action = {
+            SheetPrimary(if (draft.leadsOn(placement.ladder, box)) chrome.commonNext else chrome.placementApply) { committing = true }
+        },
     )
     val catalog = model.catalog
     val stamp = box.joinStamp
@@ -127,7 +129,10 @@ internal fun NewLanguageSheet(
             )
             PlacementQuestion(chrome, null, placement, draft)
         },
-        action = { SheetPrimary(chrome.placementStart, enabled = placement != null) { committing = true } },
+        action = {
+            val label = if (placement?.ladder?.let(draft::leadsOn) != false) chrome.commonNext else chrome.placementStart
+            SheetPrimary(label, enabled = placement != null) { committing = true }
+        },
     )
     if (committing && placement != null) {
         PlacementFlowSheet(

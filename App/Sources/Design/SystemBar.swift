@@ -128,6 +128,7 @@ enum BarSymbol: String {
     case close = "xmark"
     case done = "checkmark"
     case start = "play.fill"
+    case next = "arrow.right"
     case send = "paperplane"
 }
 
