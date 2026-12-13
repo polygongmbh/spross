@@ -565,7 +565,7 @@ internal object ChromeEn : Chrome {
     override val placementLevelGettingBy = "Getting by"
     override val placementLevelComfortable = "Comfortable"
     override val placementCount = "Your choice decides how many words are marked as already known: about %1\$s of %2\$s."
-    override val placementCountNone = "Your choice decides how many words are marked as already known: none yet, so you start with the first one."
+    override val placementCountNone = "Your choice decides how many words are marked as already known: none of the %s yet, so you start with the first one."
     override val placementCheckSkip = "Skip fine-tuning"
     override val placementCheckTitle = "Quick Check"
     override val placementCheckResult = "You know words through “%1\$s” — about %2\$s will be marked as already known."

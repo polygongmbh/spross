@@ -5609,19 +5609,19 @@
         }
       }
     },
-    "placement.count.none" : {
-      "comment" : "Under the level choice when nothing is placed.",
+    "placement.count.none %@" : {
+      "comment" : "Under the level choice when nothing is placed. %@ = the pair's words, pre-formatted.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines, du fängst beim ersten an."
+            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines der %@, du fängst beim ersten an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your choice decides how many words are marked as already known: none yet, so you start with the first one."
+            "value" : "Your choice decides how many words are marked as already known: none of the %@ yet, so you start with the first one."
           }
         }
       }

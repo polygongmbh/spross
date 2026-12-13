@@ -152,10 +152,10 @@ internal fun Chrome.placementLevelLabel(level: PlacementLevel): String = when (l
     PlacementLevel.Comfortable -> placementLevelComfortable
 }
 
-/** What a placement through [through] puts in the box, against all the single words it could. */
+/** How many single words a placement through [through] marks as known, against all it could — the total too where it marks none. */
 internal fun Chrome.placementCountLine(ladder: PlacementLadder, through: String?): String =
     if (through == null) {
-        placementCountNone
+        placementCountNone.format(counted(ladder.wordCount))
     } else {
         placementCount.format(counted(ladder.wordsThrough(through)), counted(ladder.wordCount))
     }

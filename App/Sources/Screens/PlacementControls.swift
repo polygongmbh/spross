@@ -133,7 +133,7 @@ private struct EvenGrid: Layout {
     }
 }
 
-/// How many words a placement through `throughArea` puts in the orchard, of the pair's single words.
+/// How many of the pair's single words a placement through `throughArea` marks as known — the pair's total too where it marks none.
 struct PlacementCountLine: View {
     let ladder: PlacementLadder?
     let throughArea: String?
@@ -144,7 +144,7 @@ struct PlacementCountLine: View {
         if let ladder {
             Group {
                 if throughArea == nil {
-                    Text("placement.count.none")
+                    Text("placement.count.none \(ladder.wordCount.counted(locale))")
                 } else {
                     Text("placement.count \(ladder.wordsThrough(throughArea: throughArea).counted(locale)) \(ladder.wordCount.counted(locale))")
                 }

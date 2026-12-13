@@ -563,7 +563,7 @@ internal object ChromeDe : Chrome {
     override val placementLevelGettingBy = "Komme zurecht"
     override val placementLevelComfortable = "Fühle mich wohl"
     override val placementCount = "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: rund %1\$s von %2\$s."
-    override val placementCountNone = "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines, du fängst beim ersten an."
+    override val placementCountNone = "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines der %s, du fängst beim ersten an."
     override val placementCheckSkip = "Feinabstimmung überspringen"
     override val placementCheckTitle = "Kurzer Check"
     override val placementCheckResult = "Du kannst Wörter bis „%1\$s“ – rund %2\$s werden als schon bekannt markiert."

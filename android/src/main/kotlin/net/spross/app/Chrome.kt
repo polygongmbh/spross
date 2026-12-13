@@ -621,7 +621,7 @@ interface Chrome {
     val placementLevelGettingBy: String
     val placementLevelComfortable: String
     val placementCount: String           // %1$s %2$s, both [counted]
-    val placementCountNone: String
+    val placementCountNone: String       // %s [counted]
     val placementCheckSkip: String
     val placementCheckTitle: String
     val placementCheckResult: String     // %1$s area %2$s [counted]
