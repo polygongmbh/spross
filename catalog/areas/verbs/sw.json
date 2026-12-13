@@ -2,6 +2,7 @@
  "title": "Vitenzi muhimu",
  "subtitle": "Unavyohitaji kila mahali.",
  "words": {
+  "to-be": { "text": "kuwa", "notes": { "sw": "Mimi ni … · nilikuwa, nitakuwa." } },
   "to-go": { "text": "kwenda" },
   "to-come": { "text": "kuja" },
   "to-have": {

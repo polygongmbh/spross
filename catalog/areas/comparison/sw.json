@@ -4,6 +4,8 @@
  "words": {
   "different": { "text": "tofauti", "notes": { "sw": "lugha tofauti, mji tofauti · tofauti kubwa" } },
   "real": { "text": "halisi" },
+  "true": { "text": "kweli" },
+  "correct": { "text": "sahihi" },
   "same": { "text": "sawa", "notes": { "sw": "urefu sawa · Sawa! = ndiyo" } },
   "similar": {
    "text": "kufanana",

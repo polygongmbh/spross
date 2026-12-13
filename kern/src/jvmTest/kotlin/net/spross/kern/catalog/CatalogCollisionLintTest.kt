@@ -137,6 +137,10 @@ class CatalogCollisionLintTest {
                 // en/es/fr/it/sw/uk all split the pair (go/walk, ir/caminar, aller/marcher,
                 // andare/camminare, kwenda/kutembea, йти/ходити); either answer is right.
                 "de gehen: verbs/to-go, verbs/to-walk",
+                // Reviewed 2026-12-13: de `sein` is to be AND the possessive his — every other
+                // language splits the pair (to be/his, esti/lia, ser/su, être/son, essere/suo,
+                // бути/його); German has no second word for either.
+                "de sein: pronouns/his, verbs/to-be",
                 // Reviewed 2026-10-21: "before" in time and "in front of" in space are one word
                 // in de/eo/uk and two in en/es/fr/it/sw (noConceptPairCollidesInTwoLanguages).
                 "de vor: connectors/before, place/in-front-of",
@@ -149,6 +153,10 @@ class CatalogCollisionLintTest {
                 // its own second sense (the small/vacation flat, see hall/apartment's own
                 // note) and is not the everyday word either, so there is no honest repick.
                 "es piso: hall/apartment, living/story",
+                // Reviewed 2026-12-13: es `plano` is flat AND the city map — de/en/eo/fr/it/uk all
+                // split the pair (flach/Stadtplan, flat/city map, plata/urboplano, plat/plan de la ville,
+                // piatto/pianta della città, плоский/план міста); `llano` is level land, not a flat object.
+                "es plano: directions/city-map, qualities/flat",
                 // Reviewed 2026-08-23: `cold` is the illness AND the adjective — English has
                 // one word where de/eo/es/fr/it/sw/uk all split it (Erkältung/kalt,
                 // malvarmumo/malvarma, resfriado/frío, rhume/froid, raffreddore/freddo,
@@ -272,6 +280,15 @@ class CatalogCollisionLintTest {
                 // piano" and "fare un piano"); `livello` for the floor sense reads like a
                 // video-game level, not a building one.
                 "it piano: living/story, organization/plan",
+                // Reviewed 2026-12-13: it `piatto` is flat AND the plate — de/en/eo/es/fr/uk all
+                // split the pair (flach/Teller, flat/plate, plata/telero, plano/plato, plat/assiette,
+                // плоский/тарілка); `piano` as the adjective is already the floor and the plan.
+                "it piatto: kitchen/plate, qualities/flat",
+                // Reviewed 2026-12-13: es `estar` is to be AND to be there — to-be teaches it beside
+                // ser, the split every learner of Spanish needs, while to-be-there names presence
+                // (da sein, ĉeesti, être là, esserci, kuwepo); the other languages have one verb
+                // for to be and a second form for presence.
+                "es estar: place/to-be-there, verbs/to-be",
                 // Reviewed 2026-08-15: `perché` is warum and weil in one word — the
                 // interrogative and the causal conjunction genuinely merge in Italian
                 // (Perché non vieni? — Perché piove.). Every other language splits them,
@@ -300,6 +317,11 @@ class CatalogCollisionLintTest {
                 // heure/horloge). There is no other everyday word for either; the clock is the
                 // object the hour is read from, a merge rather than a homonym.
                 "sw saa: living/clock, time/hour",
+                // Reviewed 2026-12-13: sw `sahihi` is correct AND the signature — every other
+                // language splits the pair (richtig/Unterschrift, correct/signature,
+                // ĝusta/subskribo, correcto/firma, correct/signature, corretto/firma,
+                // правильний/підпис), and `sahihi` is the plain word for both.
+                "sw sahihi: comparison/correct, personal-details/signature",
                 // Reviewed 2026-09-02: sw `mpaka` is the border AND the preposition "until" —
                 // de/en/eo/es/fr/it/uk all split the pair (Grenze/bis, border/until,
                 // limo/ĝis, frontera/hasta, frontière/jusqu'à, confine/fino a,

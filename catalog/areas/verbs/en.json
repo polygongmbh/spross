@@ -2,6 +2,7 @@
  "title": "The Core Verbs",
  "subtitle": "What you need in every room and on every errand.",
  "words": {
+  "to-be": { "text": "to be" },
   "to-go": { "text": "to go" },
   "to-come": { "text": "to come" },
   "to-have": { "text": "to have" },

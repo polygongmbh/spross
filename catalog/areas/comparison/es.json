@@ -10,6 +10,9 @@
   },
   "difference": { "text": "diferencia", "grammar": { "article": "la" } },
   "real": { "text": "real" },
+  "true": { "text": "verdadero", "forms": { "f": "verdadera" } },
+  "correct": { "text": "correcto", "forms": { "f": "correcta" } },
+  "wrong": { "text": "incorrecto", "forms": { "f": "incorrecta" } },
   "same": {
    "text": "mismo",
    "forms": { "f": "misma", "pl": "mismos", "f.pl": "mismas" },

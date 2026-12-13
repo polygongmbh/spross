@@ -2,6 +2,7 @@
  "title": "Les verbes essentiels",
  "subtitle": "Ce qu'il te faut partout.",
  "words": {
+  "to-be": { "text": "être" },
   "to-go": {
    "text": "aller",
    "notes": {

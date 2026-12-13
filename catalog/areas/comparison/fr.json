@@ -5,6 +5,9 @@
   "different": { "text": "différent", "forms": { "f": "différente", "pl": "différents" } },
   "difference": { "text": "différence", "grammar": { "article": "la" } },
   "real": { "text": "réel" },
+  "true": { "text": "vrai", "forms": { "f": "vraie" } },
+  "correct": { "text": "correct", "forms": { "f": "correcte" } },
+  "wrong": { "text": "faux", "forms": { "f": "fausse" } },
   "same": {
    "text": "même",
    "forms": { "pl": "mêmes" },

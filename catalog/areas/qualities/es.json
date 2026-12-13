@@ -108,13 +108,20 @@
     "de": "Mit estar: el móvil está roto. Ein Gerät, das nur nicht mehr geht, ist estropeado."
    }
   },
+  "possible": { "text": "posible" },
+  "allowed": { "text": "permitido", "forms": { "f": "permitida" } },
   "soft": {
    "text": "blando",
    "teaches": ["suave"],
    "forms": { "f": "blanda" },
    "notes": { "es": "blando = almohada, cojín · suave = piel, tela." }
   },
+  "round": { "text": "redondo", "forms": { "f": "redonda" } },
+  "square": { "text": "cuadrado", "forms": { "f": "cuadrada" } },
+  "flat": { "text": "plano", "forms": { "f": "plana" } },
   "wood": { "text": "madera", "grammar": { "article": "la" } },
+  "metal": { "text": "metal", "grammar": { "article": "el" } },
+  "plastic": { "text": "plástico", "grammar": { "article": "el" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
   "safe": { "text": "seguro" }
  }

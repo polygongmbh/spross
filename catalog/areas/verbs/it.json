@@ -2,6 +2,7 @@
  "title": "I verbi essenziali",
  "subtitle": "Quello che ti serve dappertutto.",
  "words": {
+  "to-be": { "text": "essere" },
   "to-go": {
    "text": "andare",
    "notes": {

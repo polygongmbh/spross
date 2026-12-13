@@ -19,6 +19,7 @@
   "nothing": { "text": "niente", "accepts": ["nulla"] },
   "everything": { "text": "tutto" },
   "anything": { "text": "qualsiasi cosa" },
+  "thing": { "text": "cosa", "grammar": { "article": "la" } },
   "someone": { "text": "qualcuno" },
   "everyone": { "text": "ogni persona" },
   "no-one": { "text": "nessuno" },

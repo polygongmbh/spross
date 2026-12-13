@@ -1,4 +1,5 @@
 [
+ { "slug": "to-be", "kind": "verb" },
  { "slug": "to-have", "kind": "verb", "emoji": "🤲" },
  { "slug": "to-can", "kind": "verb", "emoji": "💪" },
  { "slug": "to-want", "kind": "verb", "emoji": "🙋" },

@@ -38,7 +38,14 @@
  { "slug": "important", "kind": "adjective", "emoji": "❗" },
  { "slug": "ready", "kind": "adjective", "emoji": "✅" },
  { "slug": "broken", "kind": "adjective" },
+ { "slug": "possible", "kind": "adjective" },
+ { "slug": "allowed", "kind": "adjective" },
  { "slug": "soft", "kind": "adjective", "emoji": "🧸" },
+ { "slug": "round", "kind": "adjective" },
+ { "slug": "square", "kind": "adjective" },
+ { "slug": "flat", "kind": "adjective" },
  { "slug": "wood", "kind": "noun", "emoji": "🪵", "depicts": true },
+ { "slug": "metal", "kind": "noun" },
+ { "slug": "plastic", "kind": "noun" },
  { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] }
 ]

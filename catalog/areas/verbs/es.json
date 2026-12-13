@@ -2,6 +2,7 @@
  "title": "Los verbos esenciales",
  "subtitle": "Lo que necesitas en cualquier sitio.",
  "words": {
+  "to-be": { "text": "ser", "teaches": ["estar"], "notes": { "es": "ser: soy yo · estar: estoy aquí." } },
   "to-go": {
    "text": "ir",
    "notes": {

@@ -2,6 +2,7 @@
  "title": "La ĉefaj verboj",
  "subtitle": "Kion vi bezonas en ĉiu ĉambro kaj sur ĉiu vojo.",
  "words": {
+  "to-be": { "text": "esti" },
   "to-go": {
    "text": "iri",
    "notes": {

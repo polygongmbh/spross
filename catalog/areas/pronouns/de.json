@@ -30,6 +30,7 @@
   "nothing": { "text": "nichts" },
   "everything": { "text": "alles" },
   "anything": { "text": "irgendetwas" },
+  "thing": { "text": "Ding", "forms": { "pl": "die Dinge" }, "grammar": { "article": "das" } },
   "someone": { "text": "jemand" },
   "everyone": { "text": "jeder Mensch" },
   "no-one": { "text": "niemand" },

@@ -108,8 +108,15 @@
    "forms": { "f": "rotta" },
    "notes": { "it": "va con essere: il telefono è rotto · se non funziona è guasto." }
   },
+  "possible": { "text": "possibile" },
+  "allowed": { "text": "permesso", "forms": { "f": "permessa" } },
   "soft": { "text": "morbido", "forms": { "f": "morbida" } },
+  "round": { "text": "rotondo", "forms": { "f": "rotonda" } },
+  "square": { "text": "quadrato", "forms": { "f": "quadrata" } },
+  "flat": { "text": "piatto", "forms": { "f": "piatta" } },
   "wood": { "text": "legno", "grammar": { "article": "il" } },
+  "metal": { "text": "metallo", "grammar": { "article": "il" } },
+  "plastic": { "text": "plastica", "grammar": { "article": "la" } },
   "a-lot-of-water": { "text": "molta acqua" },
   "safe": { "text": "sicuro" }
  }

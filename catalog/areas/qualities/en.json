@@ -62,8 +62,15 @@
   "important": { "text": "important" },
   "ready": { "text": "ready" },
   "broken": { "text": "broken" },
+  "possible": { "text": "possible" },
+  "allowed": { "text": "allowed" },
   "soft": { "text": "soft" },
+  "round": { "text": "round" },
+  "square": { "text": "square" },
+  "flat": { "text": "flat" },
   "wood": { "text": "wood" },
+  "metal": { "text": "metal" },
+  "plastic": { "text": "plastic" },
   "a-lot-of-water": { "text": "a lot of water" },
   "safe": { "text": "safe" }
  }

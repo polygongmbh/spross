@@ -120,12 +120,19 @@
    "forms": { "f": "cassée" },
    "notes": { "fr": "un verre cassé · un appareil qui ne marche plus est en panne." }
   },
+  "possible": { "text": "possible" },
+  "allowed": { "text": "permis", "forms": { "f": "permise" } },
   "soft": {
    "text": "doux",
    "forms": { "f": "douce" },
    "notes": { "fr": "une peau douce, une voix douce." }
   },
+  "round": { "text": "rond", "forms": { "f": "ronde" } },
+  "square": { "text": "carré", "forms": { "f": "carrée" } },
+  "flat": { "text": "plat", "forms": { "f": "plate" } },
   "wood": { "text": "bois", "grammar": { "article": "le" } },
+  "metal": { "text": "métal", "forms": { "pl": "les métaux" }, "grammar": { "article": "le" } },
+  "plastic": { "text": "plastique", "grammar": { "article": "le" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
   "safe": { "text": "sûr" }
  }

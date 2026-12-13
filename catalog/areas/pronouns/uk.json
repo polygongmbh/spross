@@ -20,6 +20,7 @@
   "nothing": { "text": "нічо́го" },
   "everything": { "text": "все" },
   "anything": { "text": "будь-що́" },
+  "thing": { "text": "річ", "forms": { "pl": "ре́чі" } },
   "someone": { "text": "хтось" },
   "everyone": { "text": "ко́жна люди́на" },
   "no-one": { "text": "ніхто́" },

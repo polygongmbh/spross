@@ -81,8 +81,15 @@
    "accepts": ["rompita", "difekta"],
    "notes": { "eo": "difektita ne plu funkcias · rompita estas en pecoj." }
   },
+  "possible": { "text": "ebla" },
+  "allowed": { "text": "permesita" },
   "soft": { "text": "mola", "notes": { "eo": "mola kiel lito aŭ haŭto · glata estas sen malglataĵoj." } },
+  "round": { "text": "ronda" },
+  "square": { "text": "kvadrata" },
+  "flat": { "text": "plata" },
   "wood": { "text": "ligno" },
+  "metal": { "text": "metalo" },
+  "plastic": { "text": "plasto" },
   "a-lot-of-water": { "text": "multe da akvo" },
   "safe": { "text": "sekura" }
  }

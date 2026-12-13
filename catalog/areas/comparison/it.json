@@ -9,6 +9,9 @@
   },
   "difference": { "text": "differenza", "grammar": { "article": "la" } },
   "real": { "text": "reale" },
+  "true": { "text": "vero", "forms": { "f": "vera" } },
+  "correct": { "text": "corretto", "forms": { "f": "corretta" } },
+  "wrong": { "text": "sbagliato", "forms": { "f": "sbagliata" } },
   "same": {
    "text": "stesso",
    "forms": { "f": "stessa", "pl": "stessi", "f.pl": "stesse" },

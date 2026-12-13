@@ -19,6 +19,7 @@
   "nothing": { "text": "rien" },
   "everything": { "text": "tout" },
   "anything": { "text": "quoi que ce soit" },
+  "thing": { "text": "chose", "grammar": { "article": "la" } },
   "someone": { "text": "quelqu'un" },
   "everyone": { "text": "chaque personne" },
   "no-one": { "text": "aucune personne" },

@@ -2,6 +2,7 @@
  "title": "Die wichtigsten Verben",
  "subtitle": "Was du in jedem Raum und auf jedem Weg brauchst.",
  "words": {
+  "to-be": { "text": "sein" },
   "to-go": { "text": "gehen" },
   "to-come": { "text": "kommen" },
   "to-have": { "text": "haben" },

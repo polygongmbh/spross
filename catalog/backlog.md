@@ -57,6 +57,8 @@ Neighbors: app and code issues `../docs/backlog.md`.
   the nouns carry no class the way de/fr/es nouns carry `grammar.article`; a catalog
   `"grammar": { "class": "KI_VI" }` on `catalog/areas/*/sw.json` would let an author state it
   once for the frames, the card itself and a future concord drill.
+- `leather` has no card though the plan's material set wants it (`docs/plans/learning-goals.md` § Order by circumscribability): sw `ngozi` and uk `шкіра` are also `body/skin`, one pair colliding in two languages (`CatalogCollisionLintTest.noConceptPairCollidesInTwoLanguages`) — author it without sw and uk, or leave the materials at `qualities/wood`, `metal` and `plastic`?
+- "This one" has no card because `questions/this` already teaches the demonstrative (das hier, esto, ceci, questo, це), and "the red one" is grammar rather than a word — does a `colors` phrase like `the-red-one` (das rote, el rojo, le rouge, quello rosso) earn the slot by teaching the adjective standing for its noun?
 
 ## Ready
 
@@ -88,6 +90,7 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 ## Waits on a native speaker
 
+- Swahili has no realization of `qualities/flat`, `possible`, `allowed` or `comparison/wrong`, whose candidates (`-a bapa` or `tambarare`, `inawezekana`, `inaruhusiwa`, `si sahihi`) neither kaikki nor Tatoeba attests as the plain adjective, and `qualities/round` and `square` read `ya mviringo` and `ya mraba` on the same evidence — a speaker confirms or supplies each.
 - The rules sheets' open questions (`catalog/rules/*.json`):
   is each subtitle's "at a glance" idiomatic — sw `kwa mtazamo mmoja` (also on de's sw subtitle), uk `з першого погляду` (reads as "at first sight"; also on de's uk subtitle), it `in un colpo d'occhio` (Treccani lists only `a colpo d'occhio`), eo `per unu rigardo` (Zamenhof's `per unu ekrigardo`)?
   it: is word-initial z mostly [dz] in today's standard, so that "z = ts, sometimes dz" runs backwards, and is `transport/tire` `il` or `lo pneumatico`?
