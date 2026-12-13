@@ -20,7 +20,6 @@
  },
  {
   "group": "compose",
-  "level": "basics",
   "titles": {
    "en": "Building Blocks",
    "de": "Bausteine",
@@ -40,6 +39,7 @@
  },
  {
   "group": "context",
+  "level": "basics",
   "titles": {
    "en": "Describing",
    "de": "Beschreiben",

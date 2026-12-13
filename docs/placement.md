@@ -13,11 +13,14 @@ with an assessment or just basic judgement and start with a grown orchard."
   and the top one reads "Fühle mich wohl" in German, not "sicher":
   it names how the learner feels in the language, not a mastery the check would have to back.
 - Each level ends at a topic-group boundary of the catalog (owner, 2026-12):
-  The basics through Building Blocks, Getting by through Getting Around, Comfortable through At Home.
+  The basics through Describing, Getting by through Getting Around, Comfortable through At Home.
   Shares of the pair's words (a quarter, a half, three quarters) cut mid-group and matched nobody's intuition:
   the basics had no family or food, and getting by had organs but no directions.
   Each level's last group is marked in `catalog/areas.json`,
   and each level tile carries a small subtitle naming the groups the level adds, from kern.
+- The basics are the shared start — First Steps, Building Blocks and Describing (owner, 2026-12-13, reversing basics through Building Blocks alone):
+  those three groups are the start every learning goal shares,
+  the words a learner builds and describes with before any topic.
 - Not CEFR: the catalog is curated around situations rather than a syllabus,
   and its order is already the order the box teaches in.
 - A level's word count is the pair's own, since coverage differs between pairs.
