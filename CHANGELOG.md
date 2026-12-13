@@ -13,7 +13,7 @@ Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren 
 - An at-a-glance page puts the rules every word of your language follows in one place, beside the alphabet.
 - A memory game lays your own words face down with their pictures, from the topic you are on or any other, to play alone against the clock or pass one phone around with friends.
 - Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address.
-- The orchard is easier to find your way around: food splits into groceries and meals, holidays join getting around, celebrations join people, a new Free Time shelf gathers music and practice, and a new Materials shelf names what things are made of.
+- The orchard opens with the words that are hardest to talk your way around, food and drink stand apart from shopping, feelings join people, and new Free Time and Materials shelves gather music, practice and what things are made of.
 - Importing a backup now adds it to the progress already on your phone instead of replacing it.
 
 ## 10.0.1 — 2026-12-11

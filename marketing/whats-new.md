@@ -9,7 +9,7 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 • Every rule of your language on one page.
 • A memory game with your own words, alone or with friends.
 • Sync keeps your progress the same on all your phones, free during the beta.
-• Smaller touches to Settings and the language picker.
+• A clearer orchard with new shelves, and smaller touches to Settings and the language picker.
 
 ## de-DE
 
@@ -18,4 +18,4 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 • Alle Regeln deiner Sprache auf einer Seite.
 • Ein Memory-Spiel mit deinen eigenen Wörtern, allein oder mit Freunden.
 • Sync hält deinen Fortschritt auf all deinen Handys gleich, kostenlos während der Beta.
-• Kleine Verbesserungen an den Einstellungen und der Sprachauswahl.
+• Ein übersichtlicherer Hain mit neuen Bereichen, und kleine Verbesserungen an den Einstellungen und der Sprachauswahl.
