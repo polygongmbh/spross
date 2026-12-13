@@ -303,11 +303,11 @@ class CatalogLintTest {
         assertTrue(shared.isEmpty(), "pictures depicting several concepts: ${shared.mapValues { (_, c) -> c.map { it.slug } }}")
     }
 
-    /** A group past six areas is a shelf too long to scan folded open; split it where its topic does. */
+    /** A group past seven areas is a shelf too long to scan folded open; split it where its topic does. */
     @Test
-    fun everyGroupHoldsAtMostSixAreas() {
+    fun everyGroupHoldsAtMostSevenAreas() {
         for (group in catalog.groups) {
-            assertTrue(group.areas.size <= 6, "group ${group.id}: ${group.areas.size} areas, split it")
+            assertTrue(group.areas.size <= 7, "group ${group.id}: ${group.areas.size} areas, split it")
         }
     }
 

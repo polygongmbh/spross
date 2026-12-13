@@ -94,7 +94,9 @@ area titles live in the area's own files):
 Default global order = groups top-to-bottom, areas as listed.
 A group may end a placement level with `"level": "basics"`, `"gettingBy"` or `"comfortable"`, each once and in that order:
 the level's floor is that group's last word shelf, and its choice names the groups it adds (`PlacementLadder`).
-A group holds at most six areas, split where its topic does, so an open group stays one scannable shelf (`CatalogLintTest`).
+A group holds at most seven areas, split where its topic does, so an open group stays one scannable shelf (`CatalogLintTest`);
+fewer groups that each hold at least three areas give a better glance,
+so a group of fewer is an exception only where the learning order points to it (Free Time, Finer Points).
 "Pull one area ahead" is a runtime/user-preference concern;
 the content only supplies the default.
 - `titles` — the group heading, keyed by reader language;

@@ -249,7 +249,7 @@ Describing words — colors, size, shape, material, "this one", "thing" — come
 they carry the paraphrase that finds a missing name, "the small red round one".
 Urgency (toilet, pain, help) is the second key and overrides the first;
 a frequency list is only a cross-check, since it cannot see urgency.
-A group gathers the areas that serve one learning purpose — people, thoughts and feelings, meals, getting around, the household —
+A group gathers the areas that serve one learning purpose — people and what they think and feel, meals, getting around, the household —
 so a learner's need maps onto whole groups and an order moves whole groups: holidays sit with getting around, celebrations with people.
 
 Sources (figures from secondary summaries; the two marked *unchecked* need the original before a decision rests on their numbers):

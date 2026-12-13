@@ -74,24 +74,12 @@
   "areas": [
    { "area": "personal-details", "emoji": "🪪" },
    { "area": "people", "emoji": "👪" },
+   { "area": "mind", "emoji": "🧠" },
+   { "area": "emotions", "emoji": "🎢" },
    { "area": "relatives", "emoji": "🌳" },
    { "area": "celebrations", "emoji": "🎉" },
    { "area": "life-death", "emoji": "🕯️" }
   ]
- },
- {
-  "group": "feelings",
-  "titles": {
-   "en": "Thoughts & Feelings",
-   "de": "Gedanken & Gefühle",
-   "eo": "Pensoj kaj sentoj",
-   "es": "Pensamientos y sentimientos",
-   "fr": "Pensées et sentiments",
-   "it": "Pensieri e sentimenti",
-   "sw": "Mawazo na hisia",
-   "uk": "Думки і почуття"
-  },
-  "areas": [{ "area": "mind", "emoji": "🧠" }, { "area": "emotions", "emoji": "🎢" }]
  },
  {
   "group": "food",
