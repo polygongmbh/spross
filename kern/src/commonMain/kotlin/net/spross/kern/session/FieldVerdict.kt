@@ -2,6 +2,7 @@ package net.spross.kern.session
 
 import net.spross.kern.design.Palette
 import net.spross.kern.design.Swatch
+import net.spross.kern.design.VerdictMotion
 
 /**
  * How the answer field wears where its answer stands ([AnswerControls.fieldFeedback]):
@@ -44,6 +45,9 @@ enum class FieldVerdict {
 
     /** The checkmark that says ACCEPTED, in [ink]; nothing about a shown answer was. */
     val check: Boolean get() = this == Clean || this == NearMiss
+
+    /** How the field moves as the verdict lands: a clean answer springs; a shown one stays still, a "don't know" being no failure. */
+    val motion: VerdictMotion get() = if (this == Clean) VerdictMotion.Pop else VerdictMotion.None
 
     companion object {
         fun of(feedback: TurnFeedback): FieldVerdict = when (feedback) {

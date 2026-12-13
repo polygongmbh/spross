@@ -72,6 +72,7 @@ struct DrillChoiceGrid: View {
             }
         }
         .buttonStyle(ChipButtonStyle())
+        .verdictMotion(state.motion)
         .disabled(state != .open)
         .accessibilityLabel(label?(option) ?? Text(verbatim: option))
         .accessibilityValue(spoken(state.verdict))

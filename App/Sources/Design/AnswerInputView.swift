@@ -103,6 +103,7 @@ struct AnswerInputView: View {
             color: verdict == .clean ? Color(verdict.ink).opacity(0.35) : .clear,
             radius: 10
         )
+        .verdictMotion(verdict.motion)
         // why: the amber edge is the only thing marking a reveal, and a color
         // alone says nothing to a screen reader (WCAG 1.4.1). The state is
         // spoken instead of drawn.

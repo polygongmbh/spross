@@ -89,6 +89,7 @@ fun AnswerField(
         readOnly = locked,
         modifier = Modifier
             .fillMaxWidth()
+            .verdictMotion(verdict.motion)
             .focusRequester(requester)
             .focusProperties { canFocus = !locked }
             .semantics {

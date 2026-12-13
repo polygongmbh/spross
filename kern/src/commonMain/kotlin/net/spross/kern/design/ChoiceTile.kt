@@ -32,6 +32,14 @@ enum class ChoiceTile {
             Open, Dead -> null
         }
 
+    /** How the tile moves as the pick lands: the answer springs, a wrong pick shakes. */
+    val motion: VerdictMotion
+        get() = when (this) {
+            Answer -> VerdictMotion.Pop
+            WrongPick -> VerdictMotion.Shake
+            Open, Dead -> VerdictMotion.None
+        }
+
     companion object {
         fun of(option: String, answer: String, chosen: String?): ChoiceTile = when {
             chosen == null -> Open

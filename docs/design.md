@@ -65,7 +65,8 @@ a second component takes a parameter tried and found not to fit.
 
 - How a verdict looks, sounds and feels is kern's, one table both phones read:
   the field's ink and checkmark (`FieldVerdict`), the chime and the tap (`ToneKind`),
-  when the card opens (`Question.opens`) and when a beat may run (`Cue.ArmAdvance`).
+  when the card opens (`Question.opens`), when a beat may run (`Cue.ArmAdvance`),
+  and how the answered control moves (`VerdictMotion`): a right pick or clean answer springs, a wrong pick shakes.
 - Only one hint stands on the card at a time.
 - The text field is focused the moment it appears, and every step keeps a way out.
 

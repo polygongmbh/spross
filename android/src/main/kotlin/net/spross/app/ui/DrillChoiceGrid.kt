@@ -121,7 +121,7 @@ private fun Tile(
         enabled = state == ChoiceTile.Open,
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(0.dp),
-        modifier = modifier.cardTurn(angle).heightIn(min = Theme.reserve.tile).semantics {
+        modifier = modifier.verdictMotion(state.motion).cardTurn(angle).heightIn(min = Theme.reserve.tile).semantics {
             // why: TalkBack never meets the pause (the options come up at once), so a held tile says nothing.
             if (held) hideFromAccessibility()
             described?.let { contentDescription = it }
