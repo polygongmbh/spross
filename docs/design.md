@@ -46,14 +46,16 @@ A learner who does not want to type checks a blank field, which shows the answer
 - Grammar (plural, article color) renders target-side only; the plural line waits for the reveal on every turn.
 - **The plural line opens the rules behind it**: where the learned language's rules sheet has a section for that mark (`RulesTopic`),
   the line is a link to it, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).
-  The sheet is reachable beside the alphabet too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
+  The sheet is reachable from Home and the Box too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
 - Drill cards wear the same face (`drills.md`).
 - A board of pairs draws its faces in the choice tiles' verdict skin, two columns, each face read aloud in its own language;
   a screen reader taps through it like anyone else, the selected face announced as selected, and a Next stands in for the closing beat.
 - **The memory grid is playable by ear**: each card is named by its row and column, a turned card speaks its face in its own language,
   a found pair and a passed turn are announced, and under a screen reader a miss stays up until the next flip rather than on a timer.
   On a shared board every player plays in their own ink (`MemoryGame.ink`), and a found pair wears its finder's ink and name, read out with it.
-  With the system's animations off a card changes face without the flip.
+  **The board plays like a game**: a found pair springs up, a miss shakes, two or more pairs in a row are called out (`MemoryEffect.Matched.run`),
+  and a cleared board throws confetti with the cheer, crowning the winner on a shared board.
+  With the system's animations off a card changes face without the flip, and none of that motion runs.
 
 ## Review UX rules
 

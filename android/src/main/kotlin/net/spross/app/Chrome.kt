@@ -192,6 +192,7 @@ interface Chrome {
     val numbersTitle: String       // %s
     val lettersTitle: String       // %s
     val rulesTitle: String         // %s
+    val rulesSubtitle: String
     val trainerOverviewPractice: String
     val trainerOverviewStart: String
     val trainerReferenceTapToHear: String
@@ -618,6 +619,7 @@ interface Chrome {
     val a11yMemoryDown: String
     val a11yMemoryFound: String          // %s
     val a11yMemoryFoundBy: String        // %1$s %2$s
+    val memoryRun: String                // %d
 
     // ── Placement ───────────────────────────────────────────────────────────────
     val onboardingLevelQuestion: String  // %s = the language being learned

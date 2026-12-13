@@ -190,6 +190,18 @@ class MemoryGameTests {
         assertEquals(MemoryCardState.Found, played.state(0))
     }
 
+    /** Pairs found back to back count as a run, which the next miss ends. */
+    @Test
+    fun pairsInARowRunUntilAMiss() {
+        val first = flip(game(pair), 0, game(pair).partnerOf(0)).game
+        val next = first.cards.indices.first { first.state(it) == MemoryCardState.Down }
+        val second = flip(first, next, first.partnerOf(next))
+        assertTrue(second.effects.any { it is MemoryEffect.Matched && it.run == 2 })
+
+        val open = second.game.cards.indices.first { second.game.state(it) == MemoryCardState.Down }
+        assertEquals(0, flip(second.game, open, second.game.strangerOf(open)).game.run)
+    }
+
     /** On a shared board a found pair wears its finder's ink; solo it keeps its usual face. */
     @Test
     fun aFoundPairWearsItsFindersInk() {

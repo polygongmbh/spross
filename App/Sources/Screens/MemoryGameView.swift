@@ -60,6 +60,14 @@ struct MemoryBoardView: View {
     @State private var record = false
     @State private var viewport: CGSize?
     @State private var headerHeight: CGFloat = 0
+    /// Per card index, how often it popped and shook (`MemoryCardFace.pop`, `.shake`).
+    @State private var pops: [Int: Int] = [:]
+    @State private var shakes: [Int: Int] = [:]
+    /// The run of pairs called out over the board while it lasts (`MemoryEffect.Matched.run`).
+    @State private var runCall: Int?
+    @State private var runCallEnd: Task<Void, Never>?
+    /// Bumped per confetti wave over a cleared board.
+    @State private var confetti = 0
 
     init(model: AppModel, game: MemoryGame, again: @escaping () -> Void) {
         self.model = model
@@ -77,6 +85,7 @@ struct MemoryBoardView: View {
                               spacing: Theme.spacing.sm) {
                         ForEach(game.cards.indices, id: \.self) { cell($0) }
                     }
+                    .overlay { runBanner }
                     if let result { resultPanel(result).id(Self.resultID) }
                 }
                 .padding(Theme.spacing.lg)
@@ -87,8 +96,16 @@ struct MemoryBoardView: View {
                 withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(Self.resultID, anchor: .bottom) }
             }
         }
+        .overlay {
+            if result != nil {
+                ConfettiView(run: confetti).ignoresSafeArea().allowsHitTesting(false)
+            }
+        }
         .background(Theme.colors.background.ignoresSafeArea())
-        .onDisappear { hide?.cancel() }
+        .onDisappear {
+            hide?.cancel()
+            runCallEnd?.cancel()
+        }
     }
 
     // MARK: - Grid
@@ -132,7 +149,9 @@ struct MemoryBoardView: View {
                 if !game.finished {
                     Text("memory.turn \(name(Int(game.turn)))")
                         .font(Theme.typography.headline)
-                        .foregroundStyle(Theme.colors.textPrimary)
+                        .foregroundStyle(MemoryGame.companion.ink(player: game.turn).color)
+                        .id(game.turn)
+                        .transition(.push(from: .trailing))
                 }
             }
         }
@@ -141,13 +160,16 @@ struct MemoryBoardView: View {
     private func playerChip(_ index: Int) -> some View {
         let current = index == Int(game.turn) && !game.finished
         let ink = MemoryGame.companion.ink(player: Int32(index)).color
+        let crowned = game.players.count > 1 && game.winners.contains(KotlinInt(value: Int32(index)))
         return VStack(spacing: Theme.spacing.xs) {
-            Text(verbatim: name(index))
+            Text(verbatim: crowned ? "👑 \(name(index))" : name(index))
                 .font(Theme.typography.caption)
                 .lineLimit(1)
             Text(verbatim: "\(game.scores[index].intValue)")
                 .font(Theme.typography.headline)
+                .contentTransition(.numericText(value: Double(game.scores[index].intValue)))
         }
+        .scaleEffect(current ? 1.05 : 1)
         .foregroundStyle(ink)
         .padding(.vertical, Theme.spacing.xs)
         .frame(maxWidth: .infinity)
@@ -174,7 +196,7 @@ struct MemoryBoardView: View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, state: state, finder: finder(index))
+            MemoryCardFace(face: card.face, state: state, finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
@@ -200,6 +222,21 @@ struct MemoryBoardView: View {
 
     private func faceText(_ face: MemoryFace) -> String { face.text ?? face.emoji ?? "" }
 
+    @ViewBuilder
+    private var runBanner: some View {
+        if let runCall {
+            Text("memory.run \(runCall)")
+                .font(Theme.typography.title)
+                .foregroundStyle(Theme.colors.onColor)
+                .padding(.horizontal, Theme.spacing.lg)
+                .padding(.vertical, Theme.spacing.sm)
+                .background(Capsule().fill(MemoryGame.companion.ink(player: game.turn).color))
+                .transition(.scale(scale: 0.5).combined(with: .opacity))
+                .allowsHitTesting(false)
+                .accessibilityHidden(true) // why: the found pair is announced; the run is the board's flourish
+        }
+    }
+
     // MARK: - Result
 
     private func resultPanel(_ result: MemoryResult) -> some View {
@@ -220,6 +257,11 @@ struct MemoryBoardView: View {
             .controlSize(.large)
         }
         .homeCard()
+        .contentShape(Rectangle())
+        .onTapGesture {
+            confetti += 1
+            Sound.cheer()
+        }
     }
 
     private func headline(_ result: MemoryResult) -> LocalizedStringKey {
@@ -227,6 +269,17 @@ struct MemoryBoardView: View {
         let names = result.winners.map { name($0.intValue) }
         if names.count == 1 { return "memory.result.winner \(names[0])" }
         return "memory.result.tie \(names.formatted(.list(type: .and)))"
+    }
+
+    /// Calls out a run of `run` pairs over the board for a moment.
+    private func callRun(_ run: Int) {
+        runCallEnd?.cancel()
+        withAnimation(reduceMotion ? nil : .bouncy) { runCall = run }
+        runCallEnd = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(1_200))
+            guard !Task.isCancelled else { return }
+            withAnimation(reduceMotion ? nil : .easeOut) { runCall = nil }
+        }
     }
 
     // MARK: - Playing
@@ -241,6 +294,7 @@ struct MemoryBoardView: View {
             case .cued(let cued):
                 if case .tone(let tone) = onEnum(of: cued.cue) { Sound.play(tone.kind) }
             case .armHide(let arm):
+                if !reduceMotion { for i in game.up { shakes[i.intValue, default: 0] += 1 } }
                 hide?.cancel()
                 guard !AutoAdvance.screenReaderOn else { break }
                 hide = Task { @MainActor in
@@ -249,11 +303,14 @@ struct MemoryBoardView: View {
                     reduce(MemoryIntent.Hide.shared)
                 }
             case .matched(let matched):
-                let halves = game.cards.filter { $0.cardId == matched.cardId }.map { faceText($0.face) }
-                AccessibilityNotification.Announcement(
-                    String(format: ChromeStrings.string("a11y.memory.found %@", locale: locale),
-                           halves.joined(separator: ", "))
-                ).post()
+                let pair = game.cards.indices.filter { game.cards[$0].cardId == matched.cardId }
+                if !reduceMotion { for i in pair { pops[i, default: 0] += 1 } }
+                if matched.run >= 2 { callRun(Int(matched.run)) }
+                let halves = pair.map { faceText(game.cards[$0].face) }.joined(separator: ", ")
+                let said = game.players.count > 1
+                    ? String(format: ChromeStrings.string("a11y.memory.foundBy %@ %@", locale: locale), name(Int(matched.player)), halves)
+                    : String(format: ChromeStrings.string("a11y.memory.found %@", locale: locale), halves)
+                AccessibilityNotification.Announcement(said).post()
             case .passed(let passed):
                 AccessibilityNotification.Announcement(
                     String(format: ChromeStrings.string("memory.turn %@", locale: locale), name(Int(passed.player)))
@@ -262,6 +319,7 @@ struct MemoryBoardView: View {
                 hide?.cancel()
                 record = model.finishMemory(finished.result)
                 result = finished.result
+                Sound.cheer()
             }
         }
     }

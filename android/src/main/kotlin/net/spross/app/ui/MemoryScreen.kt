@@ -1,6 +1,18 @@
 package net.spross.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -135,6 +147,12 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
     var hideToken by remember { mutableIntStateOf(0) }
     var result by remember { mutableStateOf<MemoryResult?>(null) }
     var record by remember { mutableStateOf(false) }
+    // Per card index, how often it popped and shook ([MemoryCell]).
+    val pops = remember { mutableStateMapOf<Int, Int>() }
+    val shakes = remember { mutableStateMapOf<Int, Int>() }
+    var runCall by remember { mutableStateOf<Int?>(null) }
+    var runCalls by remember { mutableIntStateOf(0) }
+    var confetti by remember { mutableIntStateOf(0) }
 
     fun reduce(intent: MemoryIntent) {
         val reduction = MemoryGames.reduce(game, intent)
@@ -142,21 +160,41 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
         for (effect in reduction.effects) when (effect) {
             is MemoryEffect.Speak -> model.speakMemoryFace(effect.text, effect.lang)
             is MemoryEffect.Cued -> (effect.cue as? Cue.Tone)?.let { view.cueTone(it.kind, model.cues) }
-            // why: under TalkBack a timed turn-back would pull the cards away mid-announcement; the next flip turns them.
-            is MemoryEffect.ArmHide -> if (!model.pronouncer.readsScreenAloud) {
-                hideDelay = effect.delayMs
-                hideToken += 1
+            is MemoryEffect.ArmHide -> {
+                for (i in game.up) shakes[i] = (shakes[i] ?: 0) + 1
+                // why: under TalkBack a timed turn-back would pull the cards away mid-announcement; the next flip turns them.
+                if (!model.pronouncer.readsScreenAloud) {
+                    hideDelay = effect.delayMs
+                    hideToken += 1
+                }
             }
-            is MemoryEffect.Matched -> view.announceForAccessibility(
-                chrome.a11yMemoryFound.format(game.cards.filter { it.cardId == effect.cardId }.joinToString(", ") { it.face.said() }),
-            )
+            is MemoryEffect.Matched -> {
+                val pair = game.cards.indices.filter { game.cards[it].cardId == effect.cardId }
+                for (i in pair) pops[i] = (pops[i] ?: 0) + 1
+                if (effect.run >= 2) {
+                    runCall = effect.run
+                    runCalls += 1
+                }
+                val halves = pair.joinToString(", ") { game.cards[it].face.said() }
+                view.announceForAccessibility(
+                    if (game.players.size > 1) chrome.a11yMemoryFoundBy.format(chrome.memoryName(game, effect.player), halves)
+                    else chrome.a11yMemoryFound.format(halves),
+                )
+            }
             is MemoryEffect.Passed -> view.announceForAccessibility(chrome.memoryTurn.format(chrome.memoryName(game, effect.player)))
             is MemoryEffect.Finished -> {
                 hideDelay = null
                 record = model.finishMemory(effect.result)
                 result = effect.result
+                model.cues.cheer()
             }
         }
+    }
+
+    LaunchedEffect(runCalls) {
+        if (runCall == null) return@LaunchedEffect
+        delay(1_200)
+        runCall = null
     }
 
     LaunchedEffect(hideToken) {
@@ -174,7 +212,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
             val columns = game.setup.size.columns
             for (row in game.cards.indices.chunked(columns)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-                    for (index in row) MemoryCell(chrome, game, index, Modifier.width(card)) {
+                    for (index in row) MemoryCell(chrome, game, index, Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
                         reduce(MemoryIntent.Flip(index, model.now()))
                     }
                     repeat(columns - row.size) { Spacer(Modifier.width(card)) }
@@ -184,9 +222,33 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
                 val reveal = remember { BringIntoViewRequester() }
                 // why: a board sized to the screen leaves the result below it; the cleared board scrolls it into view.
                 LaunchedEffect(Unit) { reveal.bringIntoView() }
-                Box(Modifier.bringIntoViewRequester(reveal)) { MemoryResultPanel(chrome, game, it, record, again) }
+                Box(
+                    Modifier.bringIntoViewRequester(reveal).clickable(interactionSource = null, indication = null) {
+                        confetti += 1
+                        model.cues.cheer()
+                    },
+                ) { MemoryResultPanel(chrome, game, it, record, again) }
             }
         }
+        MemoryRunBanner(chrome, runCall, game, Modifier.align(Alignment.Center))
+        if (result != null) Confetti(confetti, Modifier.matchParentSize())
+    }
+}
+
+/** A run of pairs called out over the board for a moment ([MemoryEffect.Matched.run]). */
+@Composable
+private fun MemoryRunBanner(chrome: Chrome, run: Int?, game: MemoryGame, modifier: Modifier) {
+    AnimatedVisibility(run != null, modifier, enter = scaleIn(initialScale = 0.5f) + fadeIn(), exit = fadeOut()) {
+        var shown by remember { mutableIntStateOf(0) }
+        if (run != null) shown = run
+        Text(
+            chrome.memoryRun.format(shown),
+            style = MaterialTheme.typography.headlineSmall,
+            color = Theme.colors.onColor,
+            modifier = Modifier.clip(CircleShape).background(color(MemoryGame.ink(game.turn), Theme.colors))
+                .padding(horizontal = Theme.spacing.lg, vertical = Theme.spacing.sm)
+                .clearAndSetSemantics { },
+        )
     }
 }
 
@@ -234,13 +296,19 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
                         .padding(vertical = Theme.spacing.xs)
                         .semantics(mergeDescendants = true) { },
                 ) {
-                    Text(chrome.memoryName(game, index), style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("${game.scores[index]}", style = MaterialTheme.typography.titleMedium, color = tint)
+                    val crowned = game.players.size > 1 && index in game.winners
+                    val name = chrome.memoryName(game, index)
+                    Text(if (crowned) "👑 $name" else name, style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    AnimatedContent(game.scores[index], transitionSpec = { slideInVertically { it } togetherWith slideOutVertically { -it } }, label = "memoryScore") {
+                        Text("$it", style = MaterialTheme.typography.titleMedium, color = tint)
+                    }
                 }
             }
         }
         if (!game.finished) {
-            Text(chrome.memoryTurn.format(chrome.memoryName(game, game.turn)), style = MaterialTheme.typography.titleMedium)
+            AnimatedContent(game.turn, transitionSpec = { slideInHorizontally { it } + fadeIn() togetherWith slideOutHorizontally { -it } + fadeOut() }, label = "memoryTurn") {
+                Text(chrome.memoryTurn.format(chrome.memoryName(game, it)), style = MaterialTheme.typography.titleMedium, color = color(MemoryGame.ink(it), Theme.colors))
+            }
         }
     }
 }

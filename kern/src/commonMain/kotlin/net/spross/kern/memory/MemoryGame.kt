@@ -30,6 +30,8 @@ data class MemoryGame(
     val found: Map<String, Int> = emptyMap(),
     /** Turns taken: each second flip ends one. */
     val turns: Int = 0,
+    /** Pairs the player at [turn] has found in a row since their turn began; a miss resets it. */
+    val run: Int = 0,
     val startedAtMillis: Long? = null,
     val finishedAtMillis: Long? = null,
 ) {
@@ -107,8 +109,11 @@ sealed class MemoryEffect {
     /** A miss is shown: send [MemoryIntent.Hide] after [delayMs], unless a screen reader runs, where the next flip turns it back. */
     data class ArmHide(val delayMs: Long) : MemoryEffect()
 
-    /** [player] found the pair of [cardId] — what a screen reader announces with both its halves. */
-    data class Matched(val cardId: String, val player: Int) : MemoryEffect()
+    /**
+     * [player] found the pair of [cardId] — what a screen reader announces with both its halves;
+     * [run] counts it among the pairs found in a row this turn, and from 2 on the board calls the run out.
+     */
+    data class Matched(val cardId: String, val player: Int, val run: Int) : MemoryEffect()
 
     /** The turn passed to [player] — what a screen reader announces. */
     data class Passed(val player: Int) : MemoryEffect()
@@ -162,12 +167,13 @@ object MemoryGames {
             val next = if (game.players.size > 1) (game.turn + 1) % game.players.size else game.turn
             val passed = if (next != game.turn) listOf(MemoryEffect.Passed(next)) else emptyList()
             return MemoryReduction(
-                started.copy(turns = turns, turn = next),
+                started.copy(turns = turns, turn = next, run = 0),
                 speak + MemoryEffect.ArmHide(MemoryGame.MISS_SHOWN_MS) + passed,
             )
         }
-        val found = started.copy(up = emptyList(), turns = turns, found = game.found + (card.cardId to game.turn))
-        val effects = speak + MemoryEffect.Cued(Cue.Tone(ToneKind.Correct)) + MemoryEffect.Matched(card.cardId, game.turn)
+        val run = game.run + 1
+        val found = started.copy(up = emptyList(), turns = turns, run = run, found = game.found + (card.cardId to game.turn))
+        val effects = speak + MemoryEffect.Cued(Cue.Tone(ToneKind.Correct)) + MemoryEffect.Matched(card.cardId, game.turn, run)
         if (!found.finished) return MemoryReduction(found, effects)
 
         val done = found.copy(finishedAtMillis = at)

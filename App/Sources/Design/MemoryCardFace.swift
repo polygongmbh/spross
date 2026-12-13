@@ -13,11 +13,34 @@ struct MemoryCardFace: View {
     let face: MemoryFace
     let state: MemoryCardState
     var finder: Finder?
+    /// Bumped as the card's pair is found: the card springs up once its face is turned.
+    var pop = 0
+    /// Bumped as the card is half of a miss: the card shakes once its face is turned.
+    var shake = 0
 
     var body: some View {
         FlipCard(faceUp: state.shown) { front }
             .aspectRatio(3 / 4, contentMode: .fit)
+            .keyframeAnimator(initialValue: 1.0, trigger: pop) { content, scale in
+                content.scaleEffect(scale)
+            } keyframes: { _ in
+                LinearKeyframe(1.0, duration: Self.turned)
+                SpringKeyframe(1.14, duration: 0.15)
+                SpringKeyframe(1.0, duration: 0.35)
+            }
+            .keyframeAnimator(initialValue: 0.0, trigger: shake) { content, offset in
+                content.offset(x: offset)
+            } keyframes: { _ in
+                LinearKeyframe(0.0, duration: Self.turned)
+                CubicKeyframe(-6, duration: 0.06)
+                CubicKeyframe(6, duration: 0.08)
+                CubicKeyframe(-4, duration: 0.08)
+                CubicKeyframe(0, duration: 0.06)
+            }
     }
+
+    /// How long the flip takes before a pop or shake starts, so it lands on the face (`Animation.cardTurn`).
+    private static let turned: TimeInterval = 0.3
 
     private var front: some View {
         VStack(spacing: Theme.spacing.xs) {

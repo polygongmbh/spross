@@ -4823,6 +4823,22 @@
         }
       }
     },
+    "memory.run %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Paare am Stück!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld in a row!"
+          }
+        }
+      }
+    },
     "memory.setup.best %@" : {
       "localizations" : {
         "de" : {
@@ -6400,8 +6416,25 @@
         }
       }
     },
+    "rules.subtitle" : {
+      "comment" : "The Home card's second line under the rules sheet's title: what the sheet holds.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Regeln, denen jedes Wort folgt, auf einer Seite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rules every word follows, in one place"
+          }
+        }
+      }
+    },
     "rules.title %@" : {
-      "comment" : "The rules sheet of the learned language: its title, and the row on the letters page that opens it. The argument is the language’s name.",
+      "comment" : "The rules sheet of the learned language: its title, the title of the Home card and the label of the Box's button that open it. The argument is the language’s name.",
       "localizations" : {
         "de" : {
           "stringUnit" : {

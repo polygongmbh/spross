@@ -1,5 +1,9 @@
 package net.spross.app.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,6 +16,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,17 +41,36 @@ import net.spross.kern.memory.MemoryGame
  * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
  */
 @Composable
-internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, onFlip: () -> Unit) {
+internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, pop: Int, shake: Int, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
     val angle = CardTurn.angle(state.shown, label = "memoryFlip")
     val position = chrome.a11yMemoryCell.format(game.row(index), game.column(index))
     val palette = Theme.colors
+    // Springs up as its pair is found, shakes as half of a miss, each once the flip has shown the face.
+    val scale = remember { Animatable(1f) }
+    val nudge = remember { Animatable(0f) }
+    LaunchedEffect(pop) {
+        if (pop == 0) return@LaunchedEffect
+        delay(TURNED_MS)
+        scale.animateTo(1.14f, spring(stiffness = Spring.StiffnessMedium))
+        scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+    }
+    LaunchedEffect(shake) {
+        if (shake == 0) return@LaunchedEffect
+        delay(TURNED_MS)
+        nudge.animateTo(0f, keyframes { durationMillis = 280; -6f at 60; 6f at 140; -4f at 220 })
+    }
     val finder = game.finderInk(index)?.let { color(it, palette) }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
     Box(
         modifier = modifier
             .aspectRatio(0.75f)
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+                translationX = nudge.value * density
+            }
             .cardTurn(angle)
             .clip(MaterialTheme.shapes.medium)
             .background(
@@ -114,3 +141,6 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: 
         }
     }
 }
+
+/** How long the flip takes before a pop or shake starts, so it lands on the face. */
+private const val TURNED_MS = 300L
