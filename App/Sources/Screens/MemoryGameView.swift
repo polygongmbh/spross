@@ -140,6 +140,7 @@ struct MemoryBoardView: View {
 
     private func playerChip(_ index: Int) -> some View {
         let current = index == Int(game.turn) && !game.finished
+        let ink = MemoryGame.companion.ink(player: Int32(index)).color
         return VStack(spacing: Theme.spacing.xs) {
             Text(verbatim: name(index))
                 .font(Theme.typography.caption)
@@ -147,12 +148,16 @@ struct MemoryBoardView: View {
             Text(verbatim: "\(game.scores[index].intValue)")
                 .font(Theme.typography.headline)
         }
-        .foregroundStyle(current ? Theme.colors.accent : Theme.colors.textSecondary)
+        .foregroundStyle(ink)
         .padding(.vertical, Theme.spacing.xs)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                .strokeBorder(Theme.colors.accent, lineWidth: current ? 2 : 0)
+                .fill(ink.opacity(current ? Palette.shared.WASH : 0))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                .strokeBorder(ink, lineWidth: current ? 2 : 0)
         )
         .accessibilityElement(children: .combine)
     }
@@ -169,18 +174,28 @@ struct MemoryBoardView: View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, state: state)
+            MemoryCardFace(face: card.face, state: state, finder: finder(index))
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
         .accessibilityLabel(Text("a11y.memory.cell \(Int(game.row(index: Int32(index)))) \(Int(game.column(index: Int32(index))))"))
-        .accessibilityValue(value(card.face, state))
+        .accessibilityValue(value(index))
     }
 
-    private func value(_ face: MemoryFace, _ state: MemoryCardState) -> Text {
+    /// Whose pair the card at `index` is, on a shared board once found.
+    private func finder(_ index: Int) -> MemoryCardFace.Finder? {
+        guard let ink = game.finderInk(index: Int32(index)), let player = game.foundBy(index: Int32(index)) else { return nil }
+        return .init(name: name(player.intValue), color: ink.color)
+    }
+
+    private func value(_ index: Int) -> Text {
+        let face = game.cards[index].face
+        let state = game.state(index: Int32(index))
         guard state.shown else { return Text("a11y.memory.down") }
         let said = faceText(face)
-        return state == .found ? Text("a11y.memory.found \(said)") : (Text.spoken(said, language: face.lang) ?? Text(verbatim: said))
+        guard state == .found else { return Text.spoken(said, language: face.lang) ?? Text(verbatim: said) }
+        if let finder = finder(index) { return Text("a11y.memory.foundBy \(finder.name) \(said)") }
+        return Text("a11y.memory.found \(said)")
     }
 
     private func faceText(_ face: MemoryFace) -> String { face.text ?? face.emoji ?? "" }
@@ -249,39 +264,6 @@ struct MemoryBoardView: View {
                 result = finished.result
             }
         }
-    }
-}
-
-/// One card of the grid: its back while face down, its word or picture once turned (`FlipCard`).
-struct MemoryCardFace: View {
-    let face: MemoryFace
-    let state: MemoryCardState
-
-    var body: some View {
-        FlipCard(faceUp: state.shown) { front }
-            .aspectRatio(3 / 4, contentMode: .fit)
-    }
-
-    private var front: some View {
-        VStack(spacing: Theme.spacing.xs) {
-            if let emoji = face.emoji {
-                Text(verbatim: emoji).font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
-            }
-            if let text = face.text {
-                Text(verbatim: text)
-                    .font(Theme.typography.headline)
-                    .foregroundStyle(Theme.colors.textPrimary)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(2)
-            }
-        }
-        .padding(Theme.spacing.xs)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                .fill(state == .found ? Theme.colors.success.opacity(Palette.shared.WASH) : Theme.colors.accent.opacity(Palette.shared.FACE_WASH))
-        )
     }
 }
 

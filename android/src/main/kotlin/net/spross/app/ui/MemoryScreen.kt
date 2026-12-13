@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -117,7 +118,7 @@ fun MemoryScreen(model: AppModel) {
 internal fun Chrome.memoryName(game: MemoryGame, index: Int): String =
     game.players[index].name?.takeIf { it.isNotBlank() } ?: memoryPlayerDefault.format(index + 1)
 
-private fun MemoryFace.said(): String = text ?: emoji.orEmpty()
+internal fun MemoryFace.said(): String = text ?: emoji.orEmpty()
 
 /** A board's time as "1:23". */
 internal fun memoryTime(ms: Long): String {
@@ -224,11 +225,12 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
         Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             for (index in game.players.indices) {
                 val current = index == game.turn && !game.finished
-                val tint = if (current) Theme.colors.accent else Theme.colors.textSecondary
+                val tint = color(MemoryGame.ink(index), Theme.colors)
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium)
-                        .border(if (current) 2.dp else 0.dp, Theme.colors.accent, MaterialTheme.shapes.medium)
+                        .background(if (current) Theme.colors.wash(tint) else Color.Transparent)
+                        .border(if (current) 2.dp else 0.dp, tint, MaterialTheme.shapes.medium)
                         .padding(vertical = Theme.spacing.xs)
                         .semantics(mergeDescendants = true) { },
                 ) {
@@ -239,70 +241,6 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
         }
         if (!game.finished) {
             Text(chrome.memoryTurn.format(chrome.memoryName(game, game.turn)), style = MaterialTheme.typography.titleMedium)
-        }
-    }
-}
-
-/** One card: its back while face down, its word or picture once turned ([CardTurn]). */
-@Composable
-private fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, onFlip: () -> Unit) {
-    val face = game.cards[index].face
-    val state = game.state(index)
-    val angle = CardTurn.angle(state.shown, label = "memoryFlip")
-    val position = chrome.a11yMemoryCell.format(game.row(index), game.column(index))
-    val palette = Theme.colors
-    Box(
-        modifier = modifier
-            .aspectRatio(0.75f)
-            .cardTurn(angle)
-            .clip(MaterialTheme.shapes.medium)
-            .background(
-                when {
-                    !CardTurn.faceShows(angle) -> CardTurn.back
-                    state == MemoryCardState.Found -> palette.wash(palette.success)
-                    else -> palette.wash(palette.accent, Palette.FACE_WASH)
-                },
-            )
-            .semantics(mergeDescendants = true) {
-                when (state) {
-                    MemoryCardState.Down -> {
-                        contentDescription = position
-                        stateDescription = chrome.a11yMemoryDown
-                    }
-                    MemoryCardState.Found -> {
-                        contentDescription = chrome.a11yMemoryFound.format(face.said())
-                        stateDescription = position
-                    }
-                    else -> stateDescription = position
-                }
-            }
-            .clickable(enabled = state == MemoryCardState.Down && !game.finished, role = Role.Button, onClick = onFlip),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (CardTurn.faceShows(angle)) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
-                modifier = Modifier.padding(Theme.spacing.xs),
-            ) {
-                face.emoji?.let {
-                    val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
-                    Text(it, style = size, modifier = Modifier.clearAndSetSemantics { })
-                }
-                val text = face.text
-                val lang = face.lang
-                if (text != null && lang != null) {
-                    Text(
-                        localizedTarget(text, lang),
-                        style = MaterialTheme.typography.titleSmall,
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        } else {
-            CardTurn.BackMark()
         }
     }
 }

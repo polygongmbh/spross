@@ -563,6 +563,7 @@ internal object ChromeEn : Chrome {
     override val a11yMemoryCell = "Row %1\$d, column %2\$d"
     override val a11yMemoryDown = "Face down"
     override val a11yMemoryFound = "Pair found: %s"
+    override val a11yMemoryFoundBy = "Found by %1\$s: %2\$s"
     override val onboardingLevelQuestion = "How much %s do you know?"
     override val placementLevelStarting = "Just starting"
     override val placementLevelBasics = "The basics"

@@ -333,6 +333,22 @@
         }
       }
     },
+    "a11y.memory.foundBy %@ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefunden von %1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found by %1$@: %2$@"
+          }
+        }
+      }
+    },
     "a11y.report.reported" : {
       "comment" : "The flag a reported word wears. Its own mark, said apart from a11y.box.card.suspended — a report says nothing about where the word stands, and a reported word keeps whatever badge it had.",
       "localizations" : {

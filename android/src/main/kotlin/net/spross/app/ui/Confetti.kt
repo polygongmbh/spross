@@ -73,7 +73,8 @@ fun Confetti(run: Int = 0, modifier: Modifier = Modifier) {
 /** One handful, identified so its retirement removes exactly it. */
 private class Wave(val id: Int, val start: Long)
 
-private fun color(ink: ConfettiInk, colors: ThemeColors): Color = when (ink) {
+/** The theme color a confetti piece, or a memory player, is drawn in. */
+internal fun color(ink: ConfettiInk, colors: ThemeColors): Color = when (ink) {
     ConfettiInk.ACCENT -> colors.accent
     ConfettiInk.TEAL -> colors.teal
     ConfettiInk.SUCCESS -> colors.success

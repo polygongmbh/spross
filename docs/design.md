@@ -52,6 +52,7 @@ A learner who does not want to type checks a blank field, which shows the answer
   a screen reader taps through it like anyone else, the selected face announced as selected, and a Next stands in for the closing beat.
 - **The memory grid is playable by ear**: each card is named by its row and column, a turned card speaks its face in its own language,
   a found pair and a passed turn are announced, and under a screen reader a miss stays up until the next flip rather than on a timer.
+  On a shared board every player plays in their own ink (`MemoryGame.ink`), and a found pair wears its finder's ink and name, read out with it.
   With the system's animations off a card changes face without the flip.
 
 ## Review UX rules

@@ -617,6 +617,7 @@ interface Chrome {
     val a11yMemoryCell: String           // %1$d %2$d
     val a11yMemoryDown: String
     val a11yMemoryFound: String          // %s
+    val a11yMemoryFoundBy: String        // %1$s %2$s
 
     // ── Placement ───────────────────────────────────────────────────────────────
     val onboardingLevelQuestion: String  // %s = the language being learned

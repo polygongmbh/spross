@@ -27,7 +27,7 @@ struct ConfettiView: View {
         let start: Date
     }
 
-    private static let palette: [Color] = ConfettiFrame.companion.INKS.map { color($0) }
+    private static let palette: [Color] = ConfettiFrame.companion.INKS.map(\.color)
 
     var body: some View {
         // why: an invisible but REAL view underneath, not a bare `if`. Before a
@@ -89,18 +89,6 @@ struct ConfettiView: View {
             }
         }
     }
-
-    private static func color(_ ink: ConfettiInk) -> Color {
-        switch ink {
-        case .accent: Theme.colors.accent
-        case .teal: Theme.colors.teal
-        case .success: Theme.colors.success
-        case .amber: Theme.colors.amber
-        case .der: Theme.colors.der
-        case .die: Theme.colors.die
-        case .das: Theme.colors.das
-        }
-    }
 }
 
 // MARK: - ClosedRunConfetti
@@ -123,5 +111,20 @@ struct ClosedRunConfetti: View {
     ZStack {
         Theme.colors.background.ignoresSafeArea()
         ConfettiView()
+    }
+}
+
+extension ConfettiInk {
+    /// The theme color a confetti piece, or a memory player, is drawn in.
+    var color: Color {
+        switch self {
+        case .accent: Theme.colors.accent
+        case .teal: Theme.colors.teal
+        case .success: Theme.colors.success
+        case .amber: Theme.colors.amber
+        case .der: Theme.colors.der
+        case .die: Theme.colors.die
+        case .das: Theme.colors.das
+        }
     }
 }

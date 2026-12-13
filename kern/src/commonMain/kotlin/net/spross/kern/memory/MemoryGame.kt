@@ -1,5 +1,6 @@
 package net.spross.kern.memory
 
+import net.spross.kern.design.ConfettiInk
 import net.spross.kern.model.Language
 import net.spross.kern.session.Cue
 import net.spross.kern.session.ToneKind
@@ -56,11 +57,26 @@ data class MemoryGame(
     /** Who found the card at [index]; null while it is not found. */
     fun foundBy(index: Int): Int? = found[cards[index].cardId]
 
+    /**
+     * The ink the card at [index] wears once found: its finder's on a shared board, so every pair shows whose it is;
+     * null solo or while not found, where the card keeps its usual face.
+     */
+    fun finderInk(index: Int): ConfettiInk? = foundBy(index)?.takeIf { players.size > 1 }?.let { ink(it) }
+
     /** The card's place as a screen reader names it, both counted from 1. */
     fun row(index: Int): Int = index / setup.size.columns + 1
     fun column(index: Int): Int = index % setup.size.columns + 1
 
     companion object {
+        /**
+         * One ink per seat, the player's chip and found pairs alike:
+         * four hues apart from each other and from the solo game's found green.
+         */
+        val PLAYER_INKS: List<ConfettiInk> = listOf(ConfettiInk.ACCENT, ConfettiInk.TEAL, ConfettiInk.AMBER, ConfettiInk.DIE)
+
+        /** The ink [player] plays in. */
+        fun ink(player: Int): ConfettiInk = PLAYER_INKS[player % PLAYER_INKS.size]
+
         /** How long a miss stays face up before it turns back where no screen reader runs. */
         const val MISS_SHOWN_MS: Long = 1_500
     }

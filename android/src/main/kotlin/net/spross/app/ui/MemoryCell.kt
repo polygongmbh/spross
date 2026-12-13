@@ -1,0 +1,116 @@
+package net.spross.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import net.spross.app.Chrome
+import net.spross.kern.design.Palette
+import net.spross.kern.memory.MemoryCardState
+import net.spross.kern.memory.MemoryGame
+
+/**
+ * One card of the memory grid: its back while face down, its word or picture once turned ([CardTurn]).
+ * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
+ */
+@Composable
+internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, onFlip: () -> Unit) {
+    val face = game.cards[index].face
+    val state = game.state(index)
+    val angle = CardTurn.angle(state.shown, label = "memoryFlip")
+    val position = chrome.a11yMemoryCell.format(game.row(index), game.column(index))
+    val palette = Theme.colors
+    val finder = game.finderInk(index)?.let { color(it, palette) }
+    val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
+    Box(
+        modifier = modifier
+            .aspectRatio(0.75f)
+            .cardTurn(angle)
+            .clip(MaterialTheme.shapes.medium)
+            .background(
+                when {
+                    !CardTurn.faceShows(angle) -> CardTurn.back
+                    finder != null -> palette.wash(finder)
+                    state == MemoryCardState.Found -> palette.wash(palette.success)
+                    else -> palette.wash(palette.accent, Palette.FACE_WASH)
+                },
+            )
+            .then(if (finder != null && CardTurn.faceShows(angle)) Modifier.border(2.dp, finder, MaterialTheme.shapes.medium) else Modifier)
+            .semantics(mergeDescendants = true) {
+                when (state) {
+                    MemoryCardState.Down -> {
+                        contentDescription = position
+                        stateDescription = chrome.a11yMemoryDown
+                    }
+                    MemoryCardState.Found -> {
+                        contentDescription = if (finder != null && finderName != null) {
+                            chrome.a11yMemoryFoundBy.format(finderName, face.said())
+                        } else {
+                            chrome.a11yMemoryFound.format(face.said())
+                        }
+                        stateDescription = position
+                    }
+                    else -> stateDescription = position
+                }
+            }
+            .clickable(enabled = state == MemoryCardState.Down && !game.finished, role = Role.Button, onClick = onFlip),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (CardTurn.faceShows(angle)) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
+                modifier = Modifier.padding(Theme.spacing.xs),
+            ) {
+                face.emoji?.let {
+                    val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
+                    Text(it, style = size, modifier = Modifier.clearAndSetSemantics { })
+                }
+                val text = face.text
+                val lang = face.lang
+                if (text != null && lang != null) {
+                    Text(
+                        localizedTarget(text, lang),
+                        style = MaterialTheme.typography.titleSmall,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (finder != null && finderName != null) {
+                Text(
+                    finderName,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.onColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(finder)
+                        .padding(horizontal = Theme.spacing.xs).clearAndSetSemantics { },
+                )
+            }
+        } else {
+            CardTurn.BackMark()
+        }
+    }
+}

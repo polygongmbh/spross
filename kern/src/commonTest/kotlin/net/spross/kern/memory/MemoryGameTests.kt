@@ -190,6 +190,20 @@ class MemoryGameTests {
         assertEquals(MemoryCardState.Found, played.state(0))
     }
 
+    /** On a shared board a found pair wears its finder's ink; solo it keeps its usual face. */
+    @Test
+    fun aFoundPairWearsItsFindersInk() {
+        val shared = game(pair)
+        val missed = flip(shared, 0, shared.strangerOf(0)).game
+        val target = missed.cards.indices.first { missed.state(it) == MemoryCardState.Down }
+        val second = flip(missed, target, missed.partnerOf(target)).game
+        assertEquals(MemoryGame.ink(1), second.finderInk(target))
+        assertTrue(MemoryGame.ink(0) != MemoryGame.ink(1))
+
+        val alone = game()
+        assertNull(flip(alone, 0, alone.partnerOf(0)).game.finderInk(0))
+    }
+
     @Test
     fun aMissPassesTheTurnAndTurnsBackOnTheNextFlip() {
         val game = game(pair)
