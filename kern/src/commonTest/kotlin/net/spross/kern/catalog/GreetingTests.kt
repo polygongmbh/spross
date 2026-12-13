@@ -16,7 +16,7 @@ class GreetingTests {
         MapCatalogSource(
             mapOf(
                 "areas.json" to """
-                    [ { "group": "start", "titles": { "de": "Start", "sw": "Mwanzo" },
+                    [ { "group": "start", "emoji": "📦", "titles": { "de": "Start", "sw": "Mwanzo" },
                         "areas": [{ "area": "alpha", "emoji": "🅰️" }] } ]
                 """.trimIndent(),
                 "languages.json" to """

@@ -39,8 +39,10 @@ internal object CatalogParser {
     fun parseAreasManifest(path: String, text: String): List<AreaGroup> {
         val groups = parseJson(path, text).arr(path, "root").mapIndexed { i, el ->
             val o = el.obj(path, "groups[$i]")
-            o.rejectUnknownKeys(path, "groups[$i]", setOf("group", "titles", "areas", "level"))
+            o.rejectUnknownKeys(path, "groups[$i]", setOf("group", "emoji", "titles", "areas", "level"))
             val id = o.requireString(path, "groups[$i]", "group")
+            val groupEmoji = o.requireString(path, "groups[$i]", "emoji")
+            if (!isWellFormedEmoji(groupEmoji)) parseError(path, "groups[$i] ($id): bad emoji \"$groupEmoji\"")
             val entries = o["areas"]?.arr(path, "groups[$i].areas").orEmpty()
             if (entries.isEmpty()) parseError(path, "groups[$i] ($id): empty areas")
             val areas = mutableListOf<String>()
@@ -55,7 +57,7 @@ internal object CatalogParser {
                 areas += area
                 emojis[area] = emoji
             }
-            AreaGroup(id, o.stringMap(path, "groups[$i]", "titles"), areas, emojis, level(path, "groups[$i] ($id)", o))
+            AreaGroup(id, groupEmoji, o.stringMap(path, "groups[$i]", "titles"), areas, emojis, level(path, "groups[$i] ($id)", o))
         }
         val allAreas = groups.flatMap { it.areas }
         if (allAreas.size != allAreas.toSet().size) parseError(path, "duplicate area across groups")

@@ -40,7 +40,7 @@ internal object Box {
 
     /** A topic group of [areas] titled by its [id] in English, ending [level] where given. */
     fun group(id: String, vararg areas: String, level: PlacementLevel? = null): AreaGroup =
-        AreaGroup(id, mapOf("en" to id), areas.toList(), emptyMap(), level)
+        AreaGroup(id, "📦", mapOf("en" to id), areas.toList(), emptyMap(), level)
 
     /** One group per area, the first three ending the three levels in turn. */
     fun levelGroups(areas: List<String>): List<AreaGroup> =

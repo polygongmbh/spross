@@ -12,6 +12,8 @@ import net.spross.kern.trainer.SwahiliConcord
 /** One ordered group from `areas.json`. */
 data class AreaGroup(
     val id: String,
+    /** The group's illustrative icon, language-neutral like [areaEmojis]; required by the parser. */
+    val emoji: String,
     val titles: Map<Language, String>,
     /** Area names in manifest order — the default progression within this group. */
     val areas: List<String>,
@@ -29,6 +31,9 @@ data class AreaGroup(
      */
     fun title(source: Language): String =
         titles[source] ?: titles[Catalog.FALLBACK_SOURCE] ?: id.replaceFirstChar { it.uppercaseChar() }
+
+    /** [title] after [emoji], the way a level's choice lists its groups. */
+    fun label(source: Language): String = "$emoji ${title(source)}"
 }
 
 /** A target language a source can learn, with its joinable concept count. */

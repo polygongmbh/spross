@@ -43,8 +43,8 @@ class PlacementTests {
         )
         val byGroups = PlacementLadder(fresh.cards.values, groups)
         assertEquals("area3", byGroups.floor(PlacementLevel.Basics))
-        assertEquals(listOf("One", "Two"), byGroups.addedGroupTitles(PlacementLevel.Basics, "en"))
-        assertEquals(listOf("Three"), byGroups.addedGroupTitles(PlacementLevel.GettingBy, "en"))
+        assertEquals(listOf("One", "Two"), byGroups.addedGroups(PlacementLevel.Basics).map { it.id })
+        assertEquals(listOf("Three"), byGroups.addedGroups(PlacementLevel.GettingBy).map { it.id })
     }
 
     @Test

@@ -74,7 +74,7 @@ class LanguageChoicesTest {
                 MapCatalogSource(
                     mapOf(
                         "areas.json" to
-                            """[{ "group": "g", "titles": {}, "areas": [{ "area": "core", "emoji": "📦" }] }]""",
+                            """[{ "group": "g", "emoji": "📦", "titles": {}, "areas": [{ "area": "core", "emoji": "📦" }] }]""",
                         "languages.json" to """
                             {
                              "en": { "name": "English", "englishName": "English", "flag": "🇬🇧" },

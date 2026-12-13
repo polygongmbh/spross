@@ -100,9 +100,9 @@ internal object Fixture {
     val files: Map<String, String> = mapOf(
         "areas.json" to """
             [
-             { "group": "start", "titles": { "de": "Start", "en": "Start", "sw": "Mwanzo", "uk": "Старт" },
+             { "group": "start", "emoji": "📦", "titles": { "de": "Start", "en": "Start", "sw": "Mwanzo", "uk": "Старт" },
                "areas": [{ "area": "alpha", "emoji": "🅰️" }] },
-             { "group": "more", "titles": { "de": "Mehr", "en": "More", "sw": "Zaidi", "uk": "Більше" },
+             { "group": "more", "emoji": "📦", "titles": { "de": "Mehr", "en": "More", "sw": "Zaidi", "uk": "Більше" },
                "areas": [{ "area": "beta", "emoji": "🅱️" }, { "area": "gamma", "emoji": "🌀" }] }
             ]
         """.trimIndent(),

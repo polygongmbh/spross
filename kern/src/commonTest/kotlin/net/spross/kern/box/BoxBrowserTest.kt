@@ -17,9 +17,9 @@ class BoxBrowserTest {
             mapOf(
                 "areas.json" to """
                     [
-                     { "group": "home", "titles": { "de": "Zuhause", "en": "Home" },
+                     { "group": "home", "emoji": "📦", "titles": { "de": "Zuhause", "en": "Home" },
                        "areas": [{ "area": "kitchen", "emoji": "🍳" }, { "area": "bath", "emoji": "🛁" }] },
-                     { "group": "work", "titles": { "en": "Work" },
+                     { "group": "work", "emoji": "📦", "titles": { "en": "Work" },
                        "areas": [{ "area": "office", "emoji": "🏢" }] }
                     ]
                 """.trimIndent(),

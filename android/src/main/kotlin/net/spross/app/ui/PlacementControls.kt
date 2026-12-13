@@ -37,8 +37,8 @@ import net.spross.kern.model.Card
 internal class PlacementCards(val cards: List<Card>, groups: List<AreaGroup>, private val source: String) {
     val ladder = PlacementLadder(cards, groups)
 
-    /** The topic groups [level] adds, joined the way [source] lists them; null for none. */
-    fun addedGroups(level: PlacementLevel): String? = ladder.addedGroupTitles(level, source)
+    /** The topic groups [level] adds, each with its icon, joined the way [source] lists them; null for none. */
+    fun addedGroups(level: PlacementLevel): String? = ladder.addedGroups(level).map { it.label(source) }
         .takeIf { it.isNotEmpty() }
         ?.let { ListFormatter.getInstance(Locale.forLanguageTag(source)).format(it) }
 }

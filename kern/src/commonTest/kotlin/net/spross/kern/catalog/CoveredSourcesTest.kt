@@ -63,7 +63,7 @@ class CoveredSourcesTest {
                 """"$code": { "name": "$code", "englishName": "$code", "flag": "🇺🇳" }"""
             }
             val files = mutableMapOf(
-                "areas.json" to """[{ "group": "g", "titles": {}, "areas": [{ "area": "core", "emoji": "📦" }] }]""",
+                "areas.json" to """[{ "group": "g", "emoji": "📦", "titles": {}, "areas": [{ "area": "core", "emoji": "📦" }] }]""",
                 "languages.json" to languages,
                 "areas/core/concepts.json" to (0 until CONCEPTS).joinToString(",", "[", "]") {
                     """{ "slug": "w$it", "kind": "noun" }"""

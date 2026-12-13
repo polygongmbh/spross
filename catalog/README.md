@@ -87,6 +87,7 @@ the ordering + grouping manifest (the ONE place cross-area structure, group disp
 area titles live in the area's own files):
 ```json
 [ { "group": "home",
+    "emoji": "🏠",
     "titles": { "en": "At home", "de": "Zuhause", "sw": "Nyumbani", "uk": "Вдома" },
     "areas": [ { "area": "kitchen", "emoji": "🍳" },
                { "area": "living",  "emoji": "🛋️" } ] } ]
@@ -99,6 +100,8 @@ fewer groups that each hold at least three areas give a better glance,
 so a group of fewer is an exception only where the learning order points to it (Free Time, Finer Points).
 "Pull one area ahead" is a runtime/user-preference concern;
 the content only supplies the default.
+- `emoji` (group) — the group's icon, shown before its title where a level's choice lists its groups (`AreaGroup.label`);
+  required and validated like an area's.
 - `titles` — the group heading, keyed by reader language;
   required for every declared language.
 - `area` — the folder name;

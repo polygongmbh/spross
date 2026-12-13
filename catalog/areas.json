@@ -1,6 +1,7 @@
 [
  {
   "group": "start",
+  "emoji": "👣",
   "titles": {
    "en": "First Steps",
    "de": "Erste Schritte",
@@ -20,6 +21,7 @@
  },
  {
   "group": "compose",
+  "emoji": "🧩",
   "titles": {
    "en": "Building Blocks",
    "de": "Bausteine",
@@ -39,6 +41,7 @@
  },
  {
   "group": "context",
+  "emoji": "🔍",
   "level": "basics",
   "titles": {
    "en": "Describing",
@@ -61,6 +64,7 @@
  },
  {
   "group": "human",
+  "emoji": "👥",
   "titles": {
    "en": "People",
    "de": "Menschen",
@@ -83,6 +87,7 @@
  },
  {
   "group": "food",
+  "emoji": "🍽️",
   "titles": {
    "en": "Food & Drink",
    "de": "Essen & Trinken",
@@ -101,6 +106,7 @@
  },
  {
   "group": "errands",
+  "emoji": "🛒",
   "titles": {
    "en": "Shopping",
    "de": "Einkaufen",
@@ -120,6 +126,7 @@
  },
  {
   "group": "around",
+  "emoji": "🚌",
   "level": "gettingBy",
   "titles": {
    "en": "Getting Around",
@@ -140,6 +147,7 @@
  },
  {
   "group": "health",
+  "emoji": "🩺",
   "titles": {
    "en": "Body & Health",
    "de": "Körper & Gesundheit",
@@ -159,6 +167,7 @@
  },
  {
   "group": "nature",
+  "emoji": "🌳",
   "titles": {
    "en": "Nature",
    "de": "Natur",
@@ -178,6 +187,7 @@
  },
  {
   "group": "home",
+  "emoji": "🏠",
   "level": "comfortable",
   "titles": {
    "en": "At Home",
@@ -200,6 +210,7 @@
  },
  {
   "group": "leisure",
+  "emoji": "⚽",
   "titles": {
    "en": "Free Time",
    "de": "Freizeit",
@@ -214,6 +225,7 @@
  },
  {
   "group": "official",
+  "emoji": "💼",
   "titles": {
    "en": "Offices & Work",
    "de": "Ämter & Beruf",
@@ -235,6 +247,7 @@
  },
  {
   "group": "advanced",
+  "emoji": "💎",
   "titles": {
    "en": "Finer Points",
    "de": "Feinheiten",

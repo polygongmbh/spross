@@ -4,7 +4,6 @@ import kotlin.math.roundToLong
 import kotlin.time.Instant
 import net.spross.kern.catalog.AreaGroup
 import net.spross.kern.fsrs.Fsrs
-import net.spross.kern.model.Language
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.CardSeed
@@ -75,14 +74,14 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
     }
 
     /**
-     * The titles, in [source] ([AreaGroup.title]), of the topic groups [level] covers beyond the level below it —
-     * what a level's choice names under it; none for [PlacementLevel.Starting].
+     * The topic groups [level] covers beyond the level below it —
+     * what a level's choice names under it by [AreaGroup.label]; none for [PlacementLevel.Starting].
      */
-    fun addedGroupTitles(level: PlacementLevel, source: Language): List<String> {
+    fun addedGroups(level: PlacementLevel): List<AreaGroup> {
         val end = groups.indexOfFirst { it.level == level }
         if (end < 0) return emptyList()
         val below = PlacementLevel.entries.take(level.ordinal).maxOfOrNull { lower -> groups.indexOfFirst { it.level == lower } } ?: -1
-        return groups.subList(below + 1, end + 1).map { it.title(source) }
+        return groups.subList(below + 1, end + 1)
     }
 
     /** How many single words a placement through [throughArea] seeds. */
