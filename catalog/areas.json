@@ -79,6 +79,20 @@
   ]
  },
  {
+  "group": "feelings",
+  "titles": {
+   "en": "Thoughts & Feelings",
+   "de": "Gedanken & Gefühle",
+   "eo": "Pensoj kaj sentoj",
+   "es": "Pensamientos y sentimientos",
+   "fr": "Pensées et sentiments",
+   "it": "Pensieri e sentimenti",
+   "sw": "Mawazo na hisia",
+   "uk": "Думки і почуття"
+  },
+  "areas": [{ "area": "mind", "emoji": "🧠" }, { "area": "emotions", "emoji": "🎢" }]
+ },
+ {
   "group": "food",
   "titles": {
    "en": "Food & Drink",
@@ -93,7 +107,6 @@
   "areas": [
    { "area": "eating", "emoji": "🍲" },
    { "area": "food", "emoji": "🥖" },
-   { "area": "kitchen", "emoji": "🍳" },
    { "area": "restaurant", "emoji": "🍽️" }
   ]
  },
@@ -112,7 +125,8 @@
   "areas": [
    { "area": "market", "emoji": "🧺" },
    { "area": "shopping", "emoji": "🛒" },
-   { "area": "money", "emoji": "💶" }
+   { "area": "money", "emoji": "💶" },
+   { "area": "organization", "emoji": "🗒️" }
   ]
  },
  {
@@ -148,11 +162,9 @@
    "uk": "Тіло і здоров'я"
   },
   "areas": [
-   { "area": "body", "emoji": "🧍" },
-   { "area": "mind", "emoji": "🧠" },
-   { "area": "emotions", "emoji": "🎢" },
    { "area": "illness", "emoji": "🩺" },
    { "area": "doctor", "emoji": "🧑‍⚕️" },
+   { "area": "body", "emoji": "🧍" },
    { "area": "organs", "emoji": "🫀" }
   ]
  },
@@ -190,10 +202,10 @@
   },
   "areas": [
    { "area": "living", "emoji": "🛋️" },
+   { "area": "kitchen", "emoji": "🍳" },
    { "area": "bath", "emoji": "🛁" },
    { "area": "bedroom", "emoji": "🛏️" },
    { "area": "clothes", "emoji": "👕" },
-   { "area": "desk", "emoji": "✏️" },
    { "area": "hall", "emoji": "🚪" }
   ]
  },
@@ -224,10 +236,10 @@
    "uk": "Установи та робота"
   },
   "areas": [
-   { "area": "organization", "emoji": "🗒️" },
    { "area": "school", "emoji": "🎒" },
    { "area": "studies", "emoji": "🎓" },
    { "area": "work", "emoji": "💼" },
+   { "area": "desk", "emoji": "✏️" },
    { "area": "admin", "emoji": "🗂️" },
    { "area": "politics", "emoji": "🗳️" }
   ]

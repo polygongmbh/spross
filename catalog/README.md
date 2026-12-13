@@ -1,6 +1,6 @@
 # Content catalog format (v2.1)
 The catalog's file shapes and what each field means.
-Neighbors: what earns a card and its wording `areas/README.md`, each subfolder's files its own README.
+Neighbors: what earns a card, its wording and what comes early `areas/README.md`, each subfolder's files its own README.
 
 Language learning content organized **one folder per area**.
 Designed for reuse (any language pair is a runtime join of shared parts) and potential future crowdsourced per-language contribution.
@@ -97,8 +97,6 @@ area titles live in the area's own files):
                { "area": "living",  "emoji": "🛋️" } ] } ]
 ```
 Default global order = groups top-to-bottom, areas as listed.
-A group gathers the areas that serve one learning purpose — people, meals, getting around, the household —
-so a learner's need maps onto whole groups: holidays sit with getting around, celebrations with people.
 A group may end a placement level with `"level": "basics"`, `"gettingBy"` or `"comfortable"`, each once and in that order:
 the level's floor is that group's last word shelf, and its choice names the groups it adds (`PlacementLadder`).
 A group holds at most six areas, split where its topic does, so an open group stays one scannable shelf (`CatalogLintTest`).

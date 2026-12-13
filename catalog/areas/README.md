@@ -1,5 +1,5 @@
 # What earns a slot, and where it lives
-Whether a concept earns a card, how its realization is worded and which area it belongs to, across every language file.
+Whether a concept earns a card, how its realization is worded, which area it belongs to and what comes early, across every language file.
 Neighbors: the file format `../README.md`.
 
 ## What earns a card
@@ -242,3 +242,23 @@ Moving is mechanical:
 appends words before the destination's phrase block,
 and refuses a move that would part a phrase from a component
 or mint a same-area prompt collision.
+
+## What comes early
+
+**A word comes early when a learner who lacks it cannot get around the gap, and late when pointing, miming or a paraphrase in known words does the job** (owner, 2026-12-13).
+Pointing works only while the thing is in the room, and fails on the phone, for absent things and for everything the other person says,
+so a pointable word comes later, not last.
+Describing words — colors, size, shape, material, "this one", "thing" — come early on their own account:
+they carry the paraphrase that finds a missing name, "the small red round one".
+Urgency (toilet, pain, help) is the second key and overrides the first;
+a frequency list is only a cross-check, since it cannot see urgency.
+A group gathers the areas that serve one learning purpose — people, thoughts and feelings, meals, getting around, the household —
+so a learner's need maps onto whole groups and an order moves whole groups: holidays sit with getting around, celebrations with people.
+
+Sources (figures from secondary summaries; the two marked *unchecked* need the original before a decision rests on their numbers):
+- Basic English (Ogden 1930): 850 words, whose 100 operations and 150 qualities are the abstract layer, with only 200 picturable things left to pointing.
+- Natural Semantic Metalanguage (Wierzbicka, Goddard): about 65 primes nothing simpler defines — think, know, want, feel, this, more — none a pointable noun.
+- Communication strategies (Tarone 1977; Dörnyei 1995, *TESOL Quarterly* 29(1)): circumlocution names a thing by its color, size, shape, material, function and place.
+- Defining vocabularies (Longman, about 2000 words; *unchecked*): the layer a dictionary explains every other word with.
+- Frequency lists (West's GSL 1953, the NGSL 2013; *unchecked*): their top is function words and light verbs, not nouns for things.
+- Concreteness (de Groot & Keijzer 2000, *Language Learning* 50(1)): concrete words are learned faster and kept longer, so a late pointable shelf is cheap when it comes.
