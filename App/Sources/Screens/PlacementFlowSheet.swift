@@ -64,7 +64,7 @@ struct PlacementFlowSheet: View {
     /// What the check ended on, over the areas.
     private var resultLine: Text? {
         guard let checked, let run else { return nil }
-        guard let through = checked.check.throughArea else { return Text("placement.count.none") }
+        guard let through = checked.check.throughArea else { return Text("placement.check.resultNone") }
         let area = pair.naming.title(area: through)
         let words = run.wordsThrough(step: checked).counted(locale)
         return checked.check.capped

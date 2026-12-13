@@ -150,7 +150,7 @@ private fun PlacementCheckTurns(
 }
 
 private fun checkResult(chrome: Chrome, run: PlacementCheckRun, step: PlacementCheckStep, naming: AreaNaming): String {
-    val through = step.check.throughArea ?: return chrome.placementCountNone
+    val through = step.check.throughArea ?: return chrome.placementCheckResultNone
     val line = if (step.check.capped) chrome.placementCheckResultCapped else chrome.placementCheckResult
     return line.format(naming.title(through), chrome.counted(run.wordsThrough(step)))
 }

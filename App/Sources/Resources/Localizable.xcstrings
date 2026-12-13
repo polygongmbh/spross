@@ -5479,13 +5479,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Höhere Vorkenntnisse setzen Wörter in deinen Hain, niedrigere nehmen gesetzte Wörter zurück, die du noch nicht beantwortet hast. Wörter, die du schon wiederholt hast, bleiben."
+            "value" : "Höhere Vorkenntnisse markieren mehr Wörter als schon bekannt, niedrigere nehmen die zurück, die du noch nicht beantwortet hast. Wörter, die du schon wiederholt hast, bleiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A higher level adds words to your orchard; a lower one takes back placed words you have not answered yet. Words you have reviewed stay."
+            "value" : "A higher level marks more words as already known; a lower one takes back those you have not answered yet. Words you have reviewed stay."
           }
         }
       }
@@ -5513,13 +5513,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst Wörter bis „%1$@“ – rund %2$@ stehen dann in deinem Hain."
+            "value" : "Du kannst Wörter bis „%1$@“ – rund %2$@ werden als schon bekannt markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You know words through “%1$@” — about %2$@ will be in your orchard."
+            "value" : "You know words through “%1$@” — about %2$@ will be marked as already known."
           }
         }
       }
@@ -5530,30 +5530,47 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst Wörter mindestens bis „%1$@“ – rund %2$@ stehen dann in deinem Hain."
+            "value" : "Du kannst Wörter mindestens bis „%1$@“ – rund %2$@ werden als schon bekannt markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You know words through “%1$@” at least — about %2$@ will be in your orchard."
+            "value" : "You know words through “%1$@” at least — about %2$@ will be marked as already known."
+          }
+        }
+      }
+    },
+    "placement.check.resultNone" : {
+      "comment" : "The check's result when it found no word known yet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Wort wird als bekannt markiert – du fängst beim ersten an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No words are marked as known yet — you start with the first one."
           }
         }
       }
     },
     "placement.check.skip" : {
-      "comment" : "A text button under the quick check that a chosen level runs first: it skips the words and keeps the level the learner chose.",
+      "comment" : "A text button under the quick check that a chosen level runs first: it skips the finer check and keeps the level the learner chose.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überspringen und meine Wahl behalten"
+            "value" : "Feinabstimmung überspringen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skip and keep my choice"
+            "value" : "Skip fine-tuning"
           }
         }
       }
@@ -5581,13 +5598,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rund %1$@ von %2$@ Wörtern stehen dann schon in deinem Hain."
+            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: rund %1$@ von %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About %1$@ of %2$@ words will already be in your orchard."
+            "value" : "Your choice decides how many words are marked as already known: about %1$@ of %2$@."
           }
         }
       }
@@ -5598,13 +5615,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Hain beginnt leer und wächst Wort für Wort."
+            "value" : "Deine Auswahl entscheidet, wie viele Wörter schon als bekannt markiert werden: noch keines, du fängst beim ersten an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your orchard starts empty and grows word by word."
+            "value" : "Your choice decides how many words are marked as already known: none yet, so you start with the first one."
           }
         }
       }
@@ -5661,7 +5678,7 @@
       }
     },
     "placement.level.starting" : {
-      "comment" : "Level choice: nothing placed, the orchard starts empty.",
+      "comment" : "Level choice: nothing placed, every word still to learn.",
       "localizations" : {
         "de" : {
           "stringUnit" : {

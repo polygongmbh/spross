@@ -626,6 +626,7 @@ interface Chrome {
     val placementCheckTitle: String
     val placementCheckResult: String     // %1$s area %2$s [counted]
     val placementCheckResultCapped: String // %1$s area %2$s [counted]
+    val placementCheckResultNone: String
     val placementShelfQuestion: String
     val placementShelfPick: String
     val placementShelfInOrder: String
