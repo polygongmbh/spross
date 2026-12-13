@@ -56,8 +56,10 @@ extension View {
 }
 
 /// Filled terracotta primary action. Never a default gray Button.
+/// Each style below draws its own fill, so it dims itself while disabled (`Palette.DIMMED`).
 struct PrimaryButtonStyle: ButtonStyle {
     var color: Color = Theme.colors.accent
+    @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -67,13 +69,14 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, Theme.spacing.xl)
             .frame(minHeight: 52) // card-parity: the button's own height, not a card reserve
             .background(color, in: RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous))
-            .opacity(configuration.isPressed ? 0.85 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : Palette.shared.DIMMED)
     }
 }
 
 /// Soft tinted secondary action (colored text on a translucent tint).
 struct SoftButtonStyle: ButtonStyle {
     var color: Color = Theme.colors.accent
+    @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -83,13 +86,14 @@ struct SoftButtonStyle: ButtonStyle {
             .padding(.horizontal, Theme.spacing.lg)
             .frame(minHeight: 44)
             .background(color.opacity(Palette.shared.WASH), in: RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous))
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : Palette.shared.DIMMED)
     }
 }
 
 /// Compact icon-only action: one glyph on a round tint, sized for a thumb.
 struct IconButtonStyle: ButtonStyle {
     var color: Color = Theme.colors.accent
+    @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -97,12 +101,14 @@ struct IconButtonStyle: ButtonStyle {
             .foregroundStyle(color)
             .frame(width: 40, height: 40)
             .background(color.opacity(Palette.shared.WASH), in: Circle())
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : Palette.shared.DIMMED)
     }
 }
 
 /// Pressed-state feedback for every chip-shaped control (mirrors the shared button springs):
 /// the hub's chips, a drill's choice tiles, a scramble's tile bank and the listening row.
+/// It leaves a disabled chip undimmed: the chip's face draws its own state (a graded tile, a spent word),
+/// and a lock after grading must not fade the verdict.
 struct ChipButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
