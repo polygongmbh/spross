@@ -279,7 +279,7 @@ struct MemoryCardFace: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                .fill(state == .found ? Theme.colors.success.opacity(Palette.shared.WASH) : Theme.colors.surfaceTint)
+                .fill(state == .found ? Theme.colors.success.opacity(Palette.shared.WASH) : Theme.colors.accent.opacity(Palette.shared.FACE_WASH))
         )
     }
 }

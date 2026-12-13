@@ -92,6 +92,12 @@ object Palette {
      */
     const val WASH = 0.14
 
+    /**
+     * A turned card's face: its back's accent at this alpha, the same hue gentler,
+     * so turning a card reads as opening it and leaves green to the found pair.
+     */
+    const val FACE_WASH = 0.06
+
     /** The edge that closes a washed tile — a verdict button, the correction box: its accent at this alpha. */
     const val EDGE = 0.35
 

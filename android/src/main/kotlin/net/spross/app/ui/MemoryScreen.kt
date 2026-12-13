@@ -52,6 +52,7 @@ import net.spross.app.Chrome
 import net.spross.app.closeMemory
 import net.spross.app.finishMemory
 import net.spross.app.speakMemoryFace
+import net.spross.kern.design.Palette
 import net.spross.kern.memory.MemoryCardState
 import net.spross.kern.memory.MemoryEffect
 import net.spross.kern.memory.MemoryFace
@@ -258,7 +259,7 @@ private fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: M
                 when {
                     !CardTurn.faceShows(angle) -> CardTurn.back
                     state == MemoryCardState.Found -> palette.wash(palette.success)
-                    else -> palette.surfaceTint
+                    else -> palette.wash(palette.accent, Palette.FACE_WASH)
                 },
             )
             .semantics(mergeDescendants = true) {
