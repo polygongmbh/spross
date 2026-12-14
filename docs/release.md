@@ -19,7 +19,8 @@ These rules follow the shared guidelines' `release-notes.md`, in the learner's w
 ## Version numbers
 
 - A major breaks with what came before for good:
-  a storage format that cannot be read back, a platform version left behind, a new way the app reaches the learner.
+  a storage format that cannot be read back, a platform version left behind, a new way the app reaches the learner;
+  or a release that reshapes much of what the learner meets at once, such as new ways to answer, a regrouped orchard and a new game together.
 - A minor adds something the learner can newly do or learn: a new area, drill, screen or mode.
 - A patch refines what was there, however many learners meet it,
   and a feature reached from one button in a corner is one.
