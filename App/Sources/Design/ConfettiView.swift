@@ -127,4 +127,7 @@ extension ConfettiInk {
         case .das: Theme.colors.das
         }
     }
+
+    /// The label drawn on a fill of this ink.
+    var label: Color { Color(Palette.shared.labelOn(ink: self)) }
 }

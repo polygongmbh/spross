@@ -148,7 +148,7 @@ struct OnboardingStoryPage<Content: View>: View {
             Button(action: action) {
                 Group {
                     if busy {
-                        ProgressView().tint(Theme.colors.onColor)
+                        ProgressView().tint(Theme.colors.onAccent)
                     } else {
                         Text(actionLabel)
                     }

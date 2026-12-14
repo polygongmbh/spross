@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 /**
  * Every pairing the app draws clears WCAG AA in both schemes:
- * 4.5:1 for anything read as text, 3:1 for a boundary that must be seen ([Palette.borderStrong]).
+ * 4.5:1 for anything read as text, 3:1 for a boundary that must be seen ([Palette.borderStrong]) and for clay drawn as ink.
  * The decorative hairline ([Palette.separator]) is exempt by design.
  */
 class PaletteContrastTest {
@@ -17,7 +17,7 @@ class PaletteContrastTest {
 
     private val inks = listOf(
         "textPrimary" to Palette.textPrimary, "textSecondary" to Palette.textSecondary,
-        "accent" to Palette.accent, "teal" to Palette.teal, "success" to Palette.success,
+        "teal" to Palette.teal, "success" to Palette.success,
         "amber" to Palette.amber, "wrong" to Palette.wrong, "settled" to Palette.settled,
         "der" to Palette.der, "die" to Palette.die, "das" to Palette.das,
     )
@@ -27,9 +27,16 @@ class PaletteContrastTest {
         for ((ink, fg) in inks) for ((ground, bg) in paper) assertClears(4.5, ink, fg, ground, bg)
     }
 
+    /** Clay is a fill first; drawn as ink (a selected tab, a link) it owes a control's 3:1. */
+    @Test
+    fun clayAsInkIsSeenOnPaperAndCard() {
+        for ((ground, bg) in paper) assertClears(3.0, "accent", Palette.accent, ground, bg)
+    }
+
     @Test
     fun textOnAFilledAccentReadsAsText() {
         for ((fill, bg) in inks.drop(2)) assertClears(4.5, "onColor", Palette.onColor, fill, bg)
+        assertClears(4.5, "onAccent", Palette.onAccent, "accent", Palette.accent)
     }
 
     @Test

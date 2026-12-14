@@ -20,8 +20,9 @@ import SprossKern
 //    values are dark enough to read as text on paper AND on their own 14 %
 //    wash (the tinted-pill pattern), which is the tightest constraint;
 //    a saturated fill of the same value still reads as its hue.
-// 2. Text drawn ON an accent fill uses `Theme.colors.onColor`, never `.white` —
-//    dark mode's accents are pastels, where white sinks to ~1.8:1.
+// 2. Text drawn ON a filled pastel uses `Theme.colors.onColor`, never `.white` —
+//    dark mode's pastels sink white to ~2:1. Clay is the exception: it is cut as a fill,
+//    so it carries `onAccent` (the system's own white button label) in both schemes.
 
 enum Theme {
 
@@ -141,8 +142,10 @@ enum Theme {
         // Text — deep forest ink instead of pure black/gray.
         let textPrimary = Color(Palette.shared.textPrimary)
         let textSecondary = Color(Palette.shared.textSecondary)
-        /// Text/glyphs drawn ON a saturated accent fill (buttons, article pills).
+        /// Text/glyphs drawn ON a filled pastel (article pills, memory players).
         let onColor = Color(Palette.shared.onColor)
+        /// Text/glyphs drawn ON a clay fill.
+        let onAccent = Color(Palette.shared.onAccent)
 
         // Accents — ink strength (see the header note).
         let accent = Color(Palette.shared.accent)    // clay

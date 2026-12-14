@@ -244,7 +244,7 @@ private fun MemoryRunBanner(chrome: Chrome, run: Int?, game: MemoryGame, modifie
         Text(
             chrome.memoryRun.format(shown),
             style = MaterialTheme.typography.headlineSmall,
-            color = Theme.colors.onColor,
+            color = Palette.labelOn(MemoryGame.ink(game.turn)).tint(),
             modifier = Modifier.clip(CircleShape).background(color(MemoryGame.ink(game.turn), Theme.colors))
                 .padding(horizontal = Theme.spacing.lg, vertical = Theme.spacing.sm)
                 .clearAndSetSemantics { },

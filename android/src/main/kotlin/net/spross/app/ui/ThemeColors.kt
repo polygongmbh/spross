@@ -22,8 +22,9 @@ import net.spross.kern.design.Swatch
 //
 // 1. Accents are cut at INK strength, not fill strength: the light values read as text on
 //    the paper AND on their own 14 % wash, which is the tightest constraint.
-// 2. Anything drawn ON an accent fill takes `onColor`, never `Color.White` — the dark
-//    scheme's accents are pastels, where white sinks to ~1.8:1.
+// 2. Anything drawn ON a filled pastel takes `onColor`, never `Color.White` — the dark
+//    scheme's pastels sink white to ~2:1. Clay is the exception: it is cut as a fill,
+//    so it carries `onAccent` in both schemes.
 
 /**
  * The palette one scheme wide.
@@ -50,8 +51,10 @@ class ThemeColors(
     val textPrimary: Color,
     /** Secondary ink; also the fallback for an article whose gender the box cannot name. */
     val textSecondary: Color,
-    /** Text and glyphs drawn ON a saturated accent fill — never `Color.White`. */
+    /** Text and glyphs drawn ON a filled pastel — never `Color.White`. */
     val onColor: Color,
+    /** Text and glyphs drawn ON a clay fill. */
+    val onAccent: Color,
     /** Clay: the primary accent. */
     val accent: Color,
     /** Ocean: the secondary accent. */
@@ -134,6 +137,7 @@ val ThemeLight = ThemeColors(
     textPrimary = Palette.textPrimary.light.opaque(),
     textSecondary = Palette.textSecondary.light.opaque(),
     onColor = Palette.onColor.light.opaque(),
+    onAccent = Palette.onAccent.light.opaque(),
     accent = Palette.accent.light.opaque(),
     teal = Palette.teal.light.opaque(),
     success = Palette.success.light.opaque(),
@@ -168,6 +172,7 @@ val ThemeDark = ThemeColors(
     textPrimary = Palette.textPrimary.dark.opaque(),
     textSecondary = Palette.textSecondary.dark.opaque(),
     onColor = Palette.onColor.dark.opaque(),
+    onAccent = Palette.onAccent.dark.opaque(),
     accent = Palette.accent.dark.opaque(),
     teal = Palette.teal.dark.opaque(),
     success = Palette.success.dark.opaque(),
@@ -200,7 +205,7 @@ val ThemeDark = ThemeColors(
 // runs the other way in the dark, where the paper is the deepest tone.
 
 internal val SprossLight = lightColorScheme(
-    primary = ThemeLight.accent, onPrimary = ThemeLight.onColor,
+    primary = ThemeLight.accent, onPrimary = ThemeLight.onAccent,
     primaryContainer = ThemeLight.wash(ThemeLight.accent), onPrimaryContainer = ThemeLight.accent,
     secondary = ThemeLight.teal, onSecondary = ThemeLight.onColor,
     secondaryContainer = ThemeLight.wash(ThemeLight.teal), onSecondaryContainer = ThemeLight.teal,
@@ -227,7 +232,7 @@ internal val SprossLight = lightColorScheme(
 )
 
 internal val SprossDark = darkColorScheme(
-    primary = ThemeDark.accent, onPrimary = ThemeDark.onColor,
+    primary = ThemeDark.accent, onPrimary = ThemeDark.onAccent,
     primaryContainer = ThemeDark.wash(ThemeDark.accent), onPrimaryContainer = ThemeDark.accent,
     secondary = ThemeDark.teal, onSecondary = ThemeDark.onColor,
     secondaryContainer = ThemeDark.wash(ThemeDark.teal), onSecondaryContainer = ThemeDark.teal,

@@ -108,7 +108,7 @@ private val CSS_NAMES = mapOf(
     "bg" to "background", "surface" to "surface", "surface-tint" to "surfacetint",
     "tint" to "surfacetint", "separator" to "separator", "line" to "separator",
     "border-strong" to "borderstrong", "text" to "textprimary", "text-2" to "textsecondary",
-    "on-color" to "oncolor", "accent" to "accent", "ocean" to "teal", "forest" to "success",
+    "on-color" to "oncolor", "on-accent" to "onaccent", "accent" to "accent", "ocean" to "teal", "forest" to "success",
     "ochre" to "amber", "brick" to "wrong",
 )
 

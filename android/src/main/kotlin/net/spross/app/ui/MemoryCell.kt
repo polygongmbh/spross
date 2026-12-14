@@ -61,7 +61,8 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: 
         delay(TURNED_MS)
         nudge.animateTo(0f, keyframes { durationMillis = 280; -6f at 60; 6f at 140; -4f at 220 })
     }
-    val finder = game.finderInk(index)?.let { color(it, palette) }
+    val finderInk = game.finderInk(index)
+    val finder = finderInk?.let { color(it, palette) }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
     Box(
         modifier = modifier
@@ -128,7 +129,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: 
                 Text(
                     finderName,
                     style = MaterialTheme.typography.labelSmall,
-                    color = palette.onColor,
+                    color = finderInk?.let { Palette.labelOn(it).tint() } ?: palette.onColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,

@@ -8,6 +8,7 @@ struct MemoryCardFace: View {
     struct Finder {
         let name: String
         let color: Color
+        let label: Color
     }
 
     let face: MemoryFace
@@ -69,7 +70,7 @@ struct MemoryCardFace: View {
         if let finder {
             Text(verbatim: finder.name)
                 .font(Theme.typography.badge)
-                .foregroundStyle(Theme.colors.onColor)
+                .foregroundStyle(finder.label)
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .padding(.horizontal, Theme.spacing.xs)

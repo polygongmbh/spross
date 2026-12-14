@@ -207,7 +207,7 @@ struct MemoryBoardView: View {
     /// Whose pair the card at `index` is, on a shared board once found.
     private func finder(_ index: Int) -> MemoryCardFace.Finder? {
         guard let ink = game.finderInk(index: Int32(index)), let player = game.foundBy(index: Int32(index)) else { return nil }
-        return .init(name: name(player.intValue), color: ink.color)
+        return .init(name: name(player.intValue), color: ink.color, label: ink.label)
     }
 
     private func value(_ index: Int) -> Text {
@@ -227,7 +227,7 @@ struct MemoryBoardView: View {
         if let runCall {
             Text("memory.run \(runCall)")
                 .font(Theme.typography.title)
-                .foregroundStyle(Theme.colors.onColor)
+                .foregroundStyle(MemoryGame.companion.ink(player: game.turn).label)
                 .padding(.horizontal, Theme.spacing.lg)
                 .padding(.vertical, Theme.spacing.sm)
                 .background(Capsule().fill(MemoryGame.companion.ink(player: game.turn).color))

@@ -33,11 +33,20 @@ object Palette {
     val textPrimary = Swatch(0x1E2620, 0xE9F0EA)
     val textSecondary = Swatch(0x4F584E, 0xADBBAF)
 
-    /** Text/glyphs drawn ON a saturated accent fill (buttons, article pills). */
+    /** Text/glyphs drawn ON a filled pastel accent (article pills, a ladder's marks); [labelOn] picks it. */
     val onColor = Swatch(0xFBFBF6, 0x121714)
 
+    /** Text/glyphs drawn ON a clay fill (buttons): light in both schemes, the system's own label. */
+    val onAccent = Swatch(0xFBFBF6, 0xFFFFFF)
+
     // Accents — ink strength.
-    val accent = Swatch(0xA23B0B, 0xFF9A6B) // clay
+
+    /**
+     * Clay — the app's fill more than its ink: dark mode's is a calm mid clay that carries
+     * the system's white button label, and where it is drawn as ink (a selected tab, a link)
+     * it owes the 3:1 of a control rather than body text's 4.5:1.
+     */
+    val accent = Swatch(0xA23B0B, 0xC4501A)
     val teal = Swatch(0x0D566E, 0x6FCFE8) // ocean
     val success = Swatch(0x256232, 0x8AE39B) // forest
     val amber = Swatch(0x87510A, 0xF2C078) // ochre — a near miss, or an answer shown
@@ -114,4 +123,7 @@ object Palette {
     val der = Swatch(0x134E85, 0x90CBFF)
     val die = Swatch(0x9A2050, 0xFF9EC0)
     val das = Swatch(0x18602C, 0x6FDC85)
+
+    /** The label drawn on a fill of [ink]: [onAccent] on clay, [onColor] on every pastel. */
+    fun labelOn(ink: ConfettiInk): Swatch = if (ink == ConfettiInk.ACCENT) onAccent else onColor
 }

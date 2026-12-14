@@ -163,7 +163,7 @@ struct ListeningView: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.38, weight: .semibold))
-                .foregroundStyle(emphasized ? Theme.colors.onColor : Theme.colors.accent)
+                .foregroundStyle(emphasized ? Theme.colors.onAccent : Theme.colors.accent)
                 .frame(width: size, height: size)
                 .background(Circle().fill(emphasized ? Theme.colors.accent : Theme.colors.surfaceTint))
                 .accessibilityHidden(true)

@@ -55,7 +55,7 @@ struct WatchHomeView: View {
             Button { model.startSession() } label: {
                 Text("watch.start", tableName: GlanceChrome.table)
                     .font(.system(.headline, design: .rounded, weight: .bold))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.white)
             }
             .buttonStyle(.borderedProminent)
             .tint(WatchTheme.colors.accent)
@@ -81,7 +81,7 @@ struct WatchHomeView: View {
                 Button { model.startPractice() } label: {
                     Text("watch.practice", tableName: GlanceChrome.table)
                         .font(.system(.headline, design: .rounded, weight: .bold))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.white)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(WatchTheme.colors.accent)
