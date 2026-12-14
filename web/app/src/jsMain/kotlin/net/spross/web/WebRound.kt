@@ -122,7 +122,7 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
 
     private fun boardIntent(intent: PairsIntent, nowMillis: Double): WebEffects {
         val board = pairs ?: return WebEffects()
-        val reduction = PairsBoards.reduce(board, intent)
+        val reduction = PairsBoards.reduce(board, intent, nowMillis.toLong())
         pairs = reduction.board
         var out = WebEffects()
         for (effect in reduction.effects) {
@@ -154,7 +154,7 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
         val box = run.box
         turn = null
         machine = null
-        pairs = run.boardCardIds?.let { PairsBoards.deal(box, it, nowMillis.toLong()) }
+        pairs = run.boardCardIds?.let { PairsBoards.deal(box, it, nowMillis.toLong(), nowMillis.toLong()) }
         val card = run.currentCardId?.let { box.cards[it] } ?: return
         val count = box.scheduling[card.id]?.reviewCount ?: 0
         val arrived = BoxEngine.hasArrived(box, card.id)

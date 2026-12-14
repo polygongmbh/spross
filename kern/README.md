@@ -200,7 +200,8 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
 - **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
   `PairsPlacement` puts one in place of the next card once enough answers have passed,
   over four to six words answered at least twice from the next stretch of the queue, mixed across struggling, learning and settled;
-  `PairsBoard` grades each card once (cue of a wrong pair Again, its wrong partner Hard, clean Good, never Easy),
+  `PairsBoard` grades each card once (cue of a wrong pair Again, its wrong partner Hard, clean Good, never Easy);
+  a pair found only after a stall, far past the board's own pace, is Hard too: the words known on sight go first, the ones left for last are ruled in,
   and `SessionIntent.AnswerBoard` books them and takes them out of the queue.
 
 - **A turn is a machine, not a screen** (`session.TurnMachine`):

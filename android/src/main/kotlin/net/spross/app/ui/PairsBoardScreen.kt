@@ -55,14 +55,14 @@ import net.spross.kern.session.PairsIntent
 @Composable
 fun PairsBoardScreen(model: AppModel, cardIds: List<String>) {
     val box = model.box ?: return
-    var board by remember(cardIds) { mutableStateOf(PairsBoards.deal(box, cardIds, model.now())) }
+    var board by remember(cardIds) { mutableStateOf(PairsBoards.deal(box, cardIds, seed = model.now(), nowEpochMillis = model.now())) }
     var armed by remember(cardIds) { mutableStateOf<AdvanceBeat?>(null) }
     var beatToken by remember(cardIds) { mutableIntStateOf(0) }
     val view = LocalView.current
     val screenReaderOn = model.pronouncer.readsScreenAloud
 
     fun reduce(intent: PairsIntent) {
-        val reduction = PairsBoards.reduce(board, intent)
+        val reduction = PairsBoards.reduce(board, intent, model.now())
         board = reduction.board
         for (effect in reduction.effects) when (effect) {
             is PairsEffect.Answer -> model.answerBoard(effect.ratings)

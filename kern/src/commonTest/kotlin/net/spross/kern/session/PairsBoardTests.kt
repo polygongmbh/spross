@@ -25,15 +25,26 @@ class PairsBoardTests {
         return state
     }
 
-    private fun board(vararg ids: String): PairsBoard = PairsBoards.deal(box(), ids.toList(), seed = 1)
+    private fun board(vararg ids: String): PairsBoard = PairsBoards.deal(box(), ids.toList(), seed = 1, nowEpochMillis = now)
 
-    private fun tap(board: PairsBoard, cardId: String, side: PairsSide): PairsReduction {
+    private fun tap(board: PairsBoard, cardId: String, side: PairsSide, at: Long = now): PairsReduction {
         val face = (if (side == PairsSide.Word) board.words else board.meanings).first { it.cardId == cardId }
-        return PairsBoards.reduce(board, PairsIntent.Tap(face))
+        return PairsBoards.reduce(board, PairsIntent.Tap(face), at)
     }
 
-    private fun match(board: PairsBoard, cardId: String): PairsBoard =
-        tap(tap(board, cardId, PairsSide.Word).board, cardId, PairsSide.Meaning).board
+    private fun match(board: PairsBoard, cardId: String, at: Long = now): PairsBoard =
+        tap(tap(board, cardId, PairsSide.Word, at).board, cardId, PairsSide.Meaning, at).board
+
+    /** Matches each card in order, [waitsSec] seconds after the one before it. */
+    private fun playPaced(board: PairsBoard, waitsSec: List<Int>): PairsBoard {
+        var played = board
+        var at = now
+        board.cardIds.zip(waitsSec).forEach { (id, wait) ->
+            at += wait * 1_000L
+            played = match(played, id, at)
+        }
+        return played
+    }
 
     @Test
     fun aCleanBoardBooksGoodForEveryCardOnceItsBeatIsDone() {
@@ -42,7 +53,7 @@ class PairsBoardTests {
         assertTrue(played.cleared)
         assertEquals(
             listOf(PairsEffect.Answer(List(4) { Rating.Good })),
-            PairsBoards.reduce(played, PairsIntent.Done).effects,
+            PairsBoards.reduce(played, PairsIntent.Done, now).effects,
         )
     }
 
@@ -52,6 +63,19 @@ class PairsBoardTests {
         var played = tap(tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board, "w02", PairsSide.Meaning).board
         for (id in played.cardIds) played = match(played, id)
         assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Good, Rating.Good), played.ratings)
+    }
+
+    /** The pairs known on sight go first; the one found only after a long wait was ruled in, not recognized. */
+    @Test
+    fun aPairFoundOnlyAfterALongWaitIsHardEvenWithoutAMiss() {
+        val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(6, 2, 2, 20, 2))
+        assertEquals(listOf(Rating.Good, Rating.Good, Rating.Good, Rating.Hard, Rating.Good), played.ratings)
+    }
+
+    @Test
+    fun aSteadyPaceStallsNoCard() {
+        val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(9, 8, 9, 8, 9))
+        assertEquals(List(5) { Rating.Good }, played.ratings)
     }
 
     @Test

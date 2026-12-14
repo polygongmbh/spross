@@ -33,7 +33,7 @@ struct PairsBoardView: View {
         }
         .onAppear {
             guard board == nil, let box = model.box else { return }
-            board = PairsBoards.shared.deal(box: box, cardIds: cardIDs, seed: Date().epochMillis)
+            board = PairsBoards.shared.deal(box: box, cardIds: cardIDs, seed: Date().epochMillis, nowEpochMillis: Date().epochMillis)
         }
         .onDisappear { beat?.cancel() }
     }
@@ -96,7 +96,7 @@ struct PairsBoardView: View {
 
     private func reduce(_ intent: PairsIntent) {
         guard let current = board else { return }
-        let reduction = PairsBoards.shared.reduce(board: current, intent: intent)
+        let reduction = PairsBoards.shared.reduce(board: current, intent: intent, nowEpochMillis: Date().epochMillis)
         board = reduction.board
         for effect in reduction.effects {
             switch onEnum(of: effect) {
