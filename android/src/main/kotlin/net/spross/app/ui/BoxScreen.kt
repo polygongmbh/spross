@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import net.spross.app.AppModel
 import net.spross.app.Chrome
@@ -302,7 +301,7 @@ private fun BoxTitle(
         }
         onSearch?.let {
             IconButton(onClick = it) {
-                Text("🔍", Modifier.clearAndSetSemantics { contentDescription = chrome.boxSearchButton })
+                Icon(SprossIcons.Search, contentDescription = chrome.boxSearchButton)
             }
         }
     }

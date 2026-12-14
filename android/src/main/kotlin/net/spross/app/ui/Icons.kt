@@ -228,6 +228,12 @@ object SprossIcons {
         moveTo(12f, 6.5f); lineTo(12f, 20f)
     }
 
+    /** Search the orchard: a lens and its handle. `magnifyingglass` on iOS. */
+    val Search = stroked("Search") {
+        moveTo(10.5f, 3.5f); arcTo(7f, 7f, 0f, true, true, 10.5f, 17.5f); arcTo(7f, 7f, 0f, true, true, 10.5f, 3.5f); close()
+        moveTo(15.5f, 15.5f); lineTo(20.5f, 20.5f)
+    }
+
     /** Talk it over — the words a round just left warm. `bubble.left.and.bubble.right` on iOS. */
     val Chat = stroked("Chat") {
         moveTo(4f, 5f); lineTo(20f, 5f); lineTo(20f, 16f); lineTo(10f, 16f)
