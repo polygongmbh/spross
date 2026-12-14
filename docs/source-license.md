@@ -20,7 +20,8 @@ The rights holder is Polygon GmbH, the same entity the Impressum names
   running a modified copy to publish their changes, and it is never linked into the app,
   so it cannot reach the app's license. One owner may license the two differently.
 - **What ships inside keeps its own terms** whatever the repo picks: Nunito under
-  OFL-1.1 (`android/licenses/Nunito-OFL.txt`, credited on the About screen), the audio
+  OFL-1.1 (`android/licenses/Nunito-OFL.txt`, credited on the About screen),
+  the Android app's icons, Material Symbols Rounded under Apache-2.0 (`SprossIcons`, `SectionIcons`), the audio
   packs under their per-file terms (`audio-licensing.md`), and the dependencies — kotlinx, AndroidX, Compose,
   Glance, SKIE — under their own, which a `NOTICE` has to list. Confirm each before publishing.
 - **The FSRS golden vectors are copied verbatim** from ts-fsrs and py-fsrs with provenance

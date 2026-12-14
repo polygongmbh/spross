@@ -120,7 +120,7 @@ fun StageBadge(standing: CardRowState.Standing, chrome: Chrome) {
 
 /** The vector each [Mark] draws; its color is kern's ([Mark.swatch]). */
 val Mark.icon: ImageVector
-    get() = when (this) {
+    @Composable get() = when (this) {
         Mark.Right -> SprossIcons.Check
         Mark.Wrong -> SprossIcons.Close
         Mark.Settled -> SprossIcons.Seal

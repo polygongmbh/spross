@@ -225,16 +225,16 @@ class ListeningService : Service() {
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
         if (now != null) {
-            builder.addAction(action(R.drawable.ic_listen_back, now.backLabel, ACTION_BACK))
+            builder.addAction(action(R.drawable.skip_previous_24px, now.backLabel, ACTION_BACK))
             builder.addAction(
                 if (now.paused) {
-                    action(R.drawable.ic_listen_play, now.resumeLabel, ACTION_TOGGLE)
+                    action(R.drawable.play_arrow_24px, now.resumeLabel, ACTION_TOGGLE)
                 } else {
-                    action(R.drawable.ic_listen_pause, now.pauseLabel, ACTION_TOGGLE)
+                    action(R.drawable.pause_24px, now.pauseLabel, ACTION_TOGGLE)
                 },
             )
-            builder.addAction(action(R.drawable.ic_listen_next, now.skipLabel, ACTION_SKIP))
-            builder.addAction(action(R.drawable.ic_listen_close, now.closeLabel, ACTION_CLOSE))
+            builder.addAction(action(R.drawable.skip_next_24px, now.skipLabel, ACTION_SKIP))
+            builder.addAction(action(R.drawable.close_24px, now.closeLabel, ACTION_CLOSE))
             builder.setOngoing(!now.paused)
         }
         session?.let {
