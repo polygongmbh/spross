@@ -49,7 +49,7 @@ class PairsBoardTests {
     @Test
     fun aCleanBoardBooksGoodForEveryCardOnceItsBeatIsDone() {
         var played = board("w01", "w02", "w03", "w04")
-        for (id in played.cardIds) played = match(played, id)
+        played = playPaced(played, listOf(3, 3, 3, 3))
         assertTrue(played.cleared)
         assertEquals(
             listOf(PairsEffect.Answer(List(4) { Rating.Good })),
@@ -61,28 +61,29 @@ class PairsBoardTests {
     @Test
     fun aWrongPickCostsItsCueAgainAndItsPartnerHard() {
         var played = tap(tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board, "w02", PairsSide.Meaning).board
-        for (id in played.cardIds) played = match(played, id)
+        played = playPaced(played, listOf(3, 3, 3, 3))
         assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Good, Rating.Good), played.ratings)
     }
 
-    /** The pairs known on sight go first; the one found only after a long wait was ruled in, not recognized. */
+    /** The pairs known on sight go first and fast; the one found only after a long wait was ruled in, not recognized. */
     @Test
-    fun aPairFoundOnlyAfterALongWaitIsHardEvenWithoutAMiss() {
-        val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(6, 2, 2, 20, 2))
-        assertEquals(listOf(Rating.Good, Rating.Good, Rating.Good, Rating.Hard, Rating.Good), played.ratings)
+    fun theClockGradesACleanPairLikeAPick() {
+        val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(8, 1, 3, 20, 1))
+        assertEquals(listOf(Rating.Good, Rating.Easy, Rating.Good, Rating.Hard, Rating.Easy), played.ratings)
     }
 
     @Test
-    fun aSteadyPaceStallsNoCard() {
-        val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(9, 8, 9, 8, 9))
-        assertEquals(List(5) { Rating.Good }, played.ratings)
+    fun aMissOutweighsAFastMatch() {
+        var played = tap(tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board, "w02", PairsSide.Meaning).board
+        played = playPaced(played, listOf(1, 1, 1, 1))
+        assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Easy, Rating.Easy), played.ratings)
     }
 
     @Test
     fun aChangeOfMindInTheSameColumnCostsNothing() {
         var played = tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board
         played = tap(played, "w02", PairsSide.Word).board
-        for (id in played.cardIds) played = match(played, id)
+        played = playPaced(played, listOf(3, 3, 3, 3))
         assertEquals(List(4) { Rating.Good }, played.ratings)
     }
 

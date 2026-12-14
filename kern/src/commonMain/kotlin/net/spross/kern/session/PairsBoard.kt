@@ -20,11 +20,13 @@ data class PairsFace(val cardId: String, val side: PairsSide, val text: String, 
  *
  * Every card is graded once, when the board is cleared ([ratings]):
  * held as the cue of a wrong pick (the first of two taps that did not match) → Again;
- * picked wrongly as another card's partner, or matched clean only after a [stalled] wait → Hard;
- * matched clean at the board's pace → Good. Never Easy: a board has no clock of its own per card, its scanning time is shared.
+ * picked wrongly as another card's partner → Hard;
+ * matched clean → by the clock, [ChoiceGrading]'s table: the wait before the pair was found, over two picks,
+ * against the time to read the faces still open.
  *
- * A stall is the signal of a word the learner did not know: the pairs known on sight go first,
- * and the ones left for last are found by ruling the others out, so the wait before such a match runs long.
+ * The clock is the point: the pairs known on sight go first and fast, and the ones left for last are found
+ * by ruling the others out, so a clean pair found after a long wait is a word the learner did not know.
+ * The first pair found is held to Good at worst, its wait is the board being read.
  */
 data class PairsBoard(
     /** The cards on the board, in the round's order. */
@@ -42,35 +44,19 @@ data class PairsBoard(
     val missed: List<PairsFace> = emptyList(),
     /** When the board was dealt, or its last pair was found: where the next wait starts. */
     val paceFrom: Long = 0,
-    /** How long each matched card's pair took to find, from the board's deal or the pair before. */
-    val waits: Map<String, Long> = emptyMap(),
+    /** What the clock says of each matched card's pair: Easy, Good or Hard by the wait since the board's deal or the pair before. */
+    val paced: Map<String, Rating> = emptyMap(),
 ) {
     /** Every pair is matched: the board waits on its beat (or, under a screen reader, its Next) to book. */
     val cleared: Boolean get() = matched.size == cardIds.size
 
-    /**
-     * Cards whose pair took far longer to find than the board's pace: [STALL_FACTOR] times the median wait, at least [STALL_FLOOR_MS].
-     * The first pair found is exempt, its wait is the board being read, and with too few pairs left there is no pace to judge by.
-     */
-    val stalled: Set<String>
-        get() {
-            val later = waits.entries.drop(1)
-            if (later.size < MIN_WAITS) return emptySet()
-            val median = later.map { it.value }.sorted()[later.size / 2]
-            val line = maxOf(STALL_FLOOR_MS, (STALL_FACTOR * median).toLong())
-            return later.filter { it.value > line }.map { it.key }.toSet()
-        }
-
     /** Each card's rating, in [cardIds] order; what the round books once the board is [cleared]. */
     val ratings: List<Rating>
-        get() {
-            val stalled = stalled
-            return cardIds.map {
-                when (it) {
-                    in cued -> Rating.Again
-                    in mispicked, in stalled -> Rating.Hard
-                    else -> Rating.Good
-                }
+        get() = cardIds.map {
+            when (it) {
+                in cued -> Rating.Again
+                in mispicked -> Rating.Hard
+                else -> paced[it] ?: Rating.Good
             }
         }
 
@@ -80,12 +66,6 @@ data class PairsBoard(
         face == selected -> PairsFaceState.Selected
         face in missed -> PairsFaceState.Missed
         else -> PairsFaceState.Open
-    }
-
-    private companion object {
-        const val STALL_FACTOR = 2.5
-        const val STALL_FLOOR_MS = 5_000L
-        const val MIN_WAITS = 3
     }
 }
 
@@ -161,7 +141,7 @@ object PairsBoards {
                 matched = board.matched + face.cardId,
                 missed = emptyList(),
                 paceFrom = nowEpochMillis,
-                waits = board.waits + (face.cardId to nowEpochMillis - board.paceFrom),
+                paced = board.paced + (face.cardId to pace(board, nowEpochMillis)),
             )
             val cues = listOf(PairsEffect.Cued(Cue.Tone(ToneKind.Correct)))
             // why: the cleared board stands for a beat so the last match is seen before the round moves on.
@@ -178,6 +158,15 @@ object PairsBoards {
             listOf(PairsEffect.Cued(Cue.Tone(ToneKind.Wrong))),
         )
     }
+
+    /** A pair is two picks, so each gets half the wait; the faces still open are what was read to find it. */
+    private fun pace(board: PairsBoard, nowEpochMillis: Long): Rating {
+        val openChars = (board.words + board.meanings).filter { it.cardId !in board.matched }.sumOf { it.text.length }
+        val rating = ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
+        return if (board.matched.isEmpty() && rating == Rating.Hard) Rating.Good else rating
+    }
+
+    private const val PICKS_PER_PAIR = 2
 
     private fun unchanged(board: PairsBoard) = PairsReduction(board, emptyList())
 }
