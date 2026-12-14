@@ -135,8 +135,9 @@ object AreaTree {
      */
     fun grow(seed: String, marks: Int, buds: Int): GrownTree {
         if (marks <= 0) return GrownTree(emptyList(), emptyList(), 0.05, -0.5, 0.5, 1.0)
-        // why: wood grows to carry leaf (Shinozaki's pipe model), and a breaking bud shows about a quarter
-        // of a sprig's leaf, so a crown still in bud forks once and grows its wood as its words leaf out.
+        // why: wood grows to carry leaf (Shinozaki's pipe model), and a breaking bud counts for half a sprig's leaf:
+        // its leaf area alone is about a quarter, but a crown of buds also needs twigs enough to hang them at a readable
+        // spacing, or they pile at the tips. The crown grows its wood further as its words leaf out.
         val foliage = min(1.0, (marks - buds + buds * BUD_FOLIAGE) / 30.0)
         // How far the tree has forked, in generations: 1.3 a trunk just forking, 5 a crown forked all the way out.
         val vigor = 1.3 + 3.7 * sqrt(foliage)
@@ -153,8 +154,8 @@ object AreaTree {
         return GrownTree(growth.limbs, hung.take(marks), pitch(hung), left, max(right, left + 0.001), max(-top, 0.001))
     }
 
-    /** How much leaf a bud carries against a leafed-out mark, when the wood under it is grown. */
-    private const val BUD_FOLIAGE = 0.25
+    /** How much leaf a bud carries against a leafed-out mark when sizing the wood under it: its leaf area (about 0.28) raised so its twigs stay clear of each other. */
+    private const val BUD_FOLIAGE = 0.5
 
     private fun pitch(slots: List<TreeSlot>): Double {
         val spread = slots.maxOf { it.x } - slots.minOf { it.x }

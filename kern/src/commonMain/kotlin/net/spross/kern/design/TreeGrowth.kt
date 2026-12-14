@@ -24,8 +24,10 @@ import kotlin.math.sqrt
 // How far the tree has forked is its vigor, in generations: the youngest wood is short,
 // and a twig forks once it is full length. Marks hang along every limb but the trunk.
 
-/** The fewest twigs the first marks open, buds or not, and the marks each of them may hold before a bud opens another. */
+/** The fewest twigs the first marks open, buds or not. */
 private const val SPREAD = 3
+/** The marks a twig holds before a bud opens another: a bud's two leaflets are long for the twig, so more than two crowd its tip. */
+private const val BUDS_PER_TWIG = 2
 
 /** A limb marks hang on; [tip] if it forks no further. */
 private class Carrier(val limb: Int, val tip: Boolean)
@@ -97,7 +99,7 @@ internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
      * the reach shrinking as the crown fills, so they spread over the whole crown.
      * The rest go to whichever carrier holds the fewest for its weighted length, and so do the
      * last [buds] of the first [marks]: a bud is too small to show a twig of its own,
-     * and hangs outermost on the twig it shares — once [SPREAD] twigs show, and one for every [SPREAD] marks,
+     * and hangs outermost on the twig it shares — once [SPREAD] twigs show, and one for every [BUDS_PER_TWIG] marks,
      * so a crown still mostly in bud stands as a tree rather than one stick.
      * The first limbs carry nothing while the tree has finer wood.
      */
@@ -120,7 +122,7 @@ internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
         val held = IntArray(dealt.size)
         var used = 0
         val order = List(count) { n ->
-            val fresh = used < dealt.size && (n < max(max(SPREAD, marks / SPREAD), marks - buds) || n >= marks)
+            val fresh = used < dealt.size && (n < max(max(SPREAD, marks / BUDS_PER_TWIG), marks - buds) || n >= marks)
             val i = if (fresh) used++ else (0 until used).minBy { held[it] / weights[it] }
             i to held[i]++
         }
