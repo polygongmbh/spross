@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.0 — 2026-12-14
+
 Summary: Rounds move faster with meanings to pick and pairs to match, a new language can start at your level, and a memory game joins in.
 Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren zum Zuordnen, eine neue Sprache kann auf deinem Niveau beginnen, und ein Memory-Spiel kommt dazu.
 
