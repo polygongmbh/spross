@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -225,7 +224,7 @@ fun DrillRunScaffold(
         // why: the score line is chrome — it stays under the bar while the question scrolls.
         DrillStreakLine(sprosse, answerStreak, model.chrome, timed)
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize().verticalScrollBleeding(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(spacing),
         ) {
             body()

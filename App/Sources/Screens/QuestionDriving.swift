@@ -87,6 +87,11 @@ extension QuestionDriving {
         // so the card stands nearly where it did.
         .padding(.top, -Theme.spacing.lg)
         .scrollBounceBehavior(.basedOnSize)
+        // why: the screen's margin sits outside the scroll view, so the field's pop, shake and glow
+        // reached past its edge and were cut. The clip is lifted sideways only: scrolled content still
+        // stops at the top and bottom of the page rather than running over the bar.
+        .scrollClipDisabled()
+        .mask { Rectangle().padding(.horizontal, -Theme.spacing.lg * 2) }
         // why: a tap on the card or a tile must not drop the keyboard the answer is typed on.
         .scrollDismissesKeyboard(.never)
     }

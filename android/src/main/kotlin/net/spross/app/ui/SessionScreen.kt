@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -75,7 +74,7 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
     var rulesAsideHere by remember(flow) { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxSize().verticalScrollBleeding(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Theme.spacing.md),
     ) {
         ReportableCard(model, card, flow.answerOut, typed = { flow.answerForReport }) {
