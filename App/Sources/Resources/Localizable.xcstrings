@@ -4828,7 +4828,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Paare am Stück!"
+            "value" : "%llder-Serie!"
           }
         },
         "en" : {

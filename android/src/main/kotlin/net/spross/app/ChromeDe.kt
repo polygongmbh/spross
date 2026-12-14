@@ -563,7 +563,7 @@ internal object ChromeDe : Chrome {
     override val a11yMemoryDown = "Verdeckt"
     override val a11yMemoryFound = "Paar gefunden: %s"
     override val a11yMemoryFoundBy = "Gefunden von %1\$s: %2\$s"
-    override val memoryRun = "%d Paare am Stück!"
+    override val memoryRun = "%der-Serie!"
     override val onboardingLevelQuestion = "Wie viel %s kannst du schon?"
     override val placementLevelStarting = "Ganz neu"
     override val placementLevelBasics = "Grundlagen"
