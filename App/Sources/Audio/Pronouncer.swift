@@ -21,21 +21,19 @@ final class Pronouncer {
 
     /// What autoplay does now: the top bar's switch, one state for the device
     /// (never per target language, never in the box), governing AUTOPLAY only.
-    /// Each launch starts at following the phone, or muted where the audio setting stores "No autoplay";
+    /// Each launch starts reading aloud, or muted where the audio setting stores "No autoplay";
     /// the switch changes it for this launch only.
     private(set) var readAloud: ReadAloud =
         UserDefaults.standard.bool(forKey: "audio.off") || ReadAloud.mutedByLaunchArgument
-            ? .off : .followsPhone {
+            ? .off : .on {
         didSet {
-            AudioSession.adopt(readAloud)
             // why: muting is expected to take effect on the word in the air,
             // not only on the next card.
             if readAloud == .off { stop() }
         }
     }
 
-    /// Whether reading aloud is switched off in the app now. A phone silenced by
-    /// its own switch is not this, and cannot be read at all.
+    /// Whether reading aloud is switched off in the app now.
     var muted: Bool { readAloud == .off }
 
     /// The audio setting's stored "No autoplay", which the settings render; the top bar never changes it.
@@ -74,22 +72,20 @@ final class Pronouncer {
         source.store(for: language)
     }
 
-    /// The top bar's switch: from following the phone or muted it plays past the silent switch,
-    /// since a tap there is a request to hear; from playing it mutes. Holds for this launch.
+    /// The top bar's switch between reading aloud and muted. Holds for this launch.
     func switchReadAloud() {
         readAloud = readAloud == .on ? .off : .on
     }
 
     /// The audio setting's choice between "No autoplay" and a source: stored, so it outlasts the launch.
-    /// Picking a source turns reading aloud back on only where it was off,
-    /// so a read-aloud the switch lifted past the silent switch keeps playing.
+    /// Picking a source turns reading aloud back on.
     func storeMuted(_ muted: Bool) {
         UserDefaults.standard.set(muted, forKey: "audio.off")
         savedMuted = muted
         if muted {
             readAloud = .off
-        } else if readAloud == .off {
-            readAloud = .followsPhone
+        } else {
+            readAloud = .on
         }
     }
 
@@ -149,8 +145,7 @@ final class Pronouncer {
             return
         }
         let fire = fires
-        // why: `.playback` is what lets a request past the phone's switch; autoplay takes the standing category.
-        AudioSession.beginWord(explicit: trigger != .auto) { [weak self] in
+        AudioSession.beginWord { [weak self] in
             guard let self, fire == fires else { return }
             sound(pronunciation, recordingURL: recordingURL, article: article,
                   fadeDb: fadeDb, recordingOnly: recordingOnly)
@@ -261,9 +256,9 @@ final class Pronouncer {
     /// UI-test hook (`-uitest-pronounce <form>`): says one form and prints
     /// which branch answered it — the audibility proxy in the simulator, and
     /// the check that the recording actually made it into the bundle.
-    /// Bypasses both mutes: it is a probe, not gameplay.
+    /// Bypasses the mute: it is a probe, not gameplay.
     func uitestProbe(_ pronunciation: Pronunciation, recordingURL: URL?) {
-        AudioSession.useExplicit()
+        AudioSession.usePlayback()
         stop()
         if let recordingURL {
             let path = pronunciation.recordingPath ?? recordingURL.lastPathComponent

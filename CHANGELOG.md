@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- On iPhone, words read aloud by themselves now play at the media volume like a tapped word, and the speaker switch in the top bar is how to silence them.
+
 ## 11.0 — 2026-12-14
 
 Summary: Rounds move faster with meanings to pick and pairs to match, a new language can start at your level, and a memory game joins in.

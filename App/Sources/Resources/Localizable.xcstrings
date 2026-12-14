@@ -450,22 +450,6 @@
         }
       }
     },
-    "a11y.state.followsSilentMode" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "folgt dem Stummmodus"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "follows silent mode"
-          }
-        }
-      }
-    },
     "a11y.state.off" : {
       "localizations" : {
         "de" : {

@@ -109,8 +109,6 @@ IOS_ONLY = {
     # voice not downloaded at all (`settings.audio.voiceDownload`). `common.dismiss` is that banner's ✕.
     'common.dismiss', 'home.voiceUpgrade.path', 'home.voiceUpgrade.title %@',
     'settings.audio.voiceUpgrade %@',
-    # Android's media stream ignores the ringer, so its switch never follows a silent mode.
-    'a11y.state.followsSilentMode',
     # Xcode canvas scaffolding, inside `#Preview("Palette")` in Design/Theme.swift.
     'preview.skip', 'preview.tokens',
     # A Swift switch owes every case a branch, including one kern never hands out:

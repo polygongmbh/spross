@@ -34,8 +34,8 @@ extension AppModel {
     /// suppresses every autoplay so nothing may speak over the screen reader.
     ///
     /// The device's own volume is not one of them: a volume turned down is
-    /// asked to come up (`VolumeHint`), and the ring/silent switch cannot be
-    /// read at all, so a card dealt through either carries its own way out.
+    /// asked to come up (`VolumeHint`), and a card dealt to a learner who cannot
+    /// listen right now carries its own way out.
     func isAudible(_ card: Card) -> Bool {
         guard let pronunciation = formPronunciation(card.target.text, lang: card.target.lang)
         else { return false }

@@ -23,11 +23,8 @@ import UIKit
 // level in `scripts/sounds.py` reaches it. One domain for both is what makes
 // those levels mean anything.
 //
-// The session is the app's own, activated by the chime itself, and the chimes play
-// under the STANDING category (`AudioSession`) exactly as autoplay does: they
-// follow the ring/silent switch, and they follow a hand-switched read-aloud
-// past it. Only a deliberate tap on a word is louder than the phone — a chime
-// never asks for that, because nobody ever asked for a chime.
+// The session is the app's own, activated by the chime itself, under the same
+// `.playback` category as every word (`AudioSession`).
 
 @MainActor
 enum Sound {
@@ -92,7 +89,7 @@ enum Sound {
     /// than being dropped — one player per sound, restarted on every fire.
     private static func play(_ player: AVAudioPlayer?) {
         guard let player else { return }
-        AudioSession.useStanding()
+        AudioSession.usePlayback()
         player.currentTime = 0
         player.play()
     }

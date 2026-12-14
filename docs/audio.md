@@ -56,13 +56,12 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   chimes are never ducked.
   One prompt fire and one answer fire per card, and one per drill task.
 
-- **Tapping a word says it again, past both mutes.**
-  A tap is a request, so it plays under `.playback`.
-  App-fired sounds stay `.ambient` (`AudioSession`).
+- **Tapping a word says it again, past the mute.**
+  A tap is a request.
 - **A word ducks other audio while it sounds, where the platform lets it; chimes never duck.**
   Android ducks every word (transient may-duck focus, `WordAudioFocus`).
-  iOS ducks only a word under `.playback` — a tap, the letter drill's prompt, and autoplay with reading aloud switched on by hand —
-  since `.ambient` cannot duck and only `.ambient` follows the silent switch.
+  iOS plays every sound under `.playback`, so words and chimes share the media volume (`AudioSession`):
+  `.ambient`, the one category the silent switch mutes, plays at the ringer volume and cannot duck.
   As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends,
   so nothing holds the audio between words.
   A listening run takes the audio over instead.
@@ -76,23 +75,19 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   Revealed letter: no speaker (the glyph is not a form);
   dictated word: speaker (it is a word in the learning language).
 - **The letter drill is the one autoplay no mute reaches.**
-  Entering a screen whose only content is a sound is the request;
-  plays under `.playback`. VoiceOver holds it back.
-- **Reading aloud is on by default, and the silent switch silences it.**
-  The silent switch cannot be read back (no API), so it is followed by deferring to it.
-  The top-bar switch turns it into a decision for the current launch:
-  ON lifts autoplay past a silenced phone, OFF silences it.
-  From following the phone a tap turns it ON, since a tap there is a request to hear;
-  after that it toggles between ON and OFF.
+  Entering a screen whose only content is a sound is the request.
+  VoiceOver holds it back.
+- **Reading aloud is on by default; the top-bar switch is the app's mute.**
+  The phone's silent switch and ringer do not reach it, on either phone, since only a category that follows them would put words on a second volume.
+  The switch toggles between ON and OFF for the current launch.
   Its icon names what autoplay does now (`SessionScaffold`).
-  The middle state is iOS's: Android's media stream ignores the ringer, so there it is ON.
 - **The audio setting's "No autoplay" is stored; the top-bar switch holds for the launch.**
-  Every launch starts at following the phone, or muted where "No autoplay" is stored, on both phones.
+  Every launch starts reading aloud, or muted where "No autoplay" is stored, on both phones.
   One choice for the device (not per language, not in the box);
   the settings show the stored choice alone, never the switch's state for the launch.
 - **A card whose only content is a sound is dealt whenever the app itself is not muted.**
-  The device's volume holds nothing back;
-  iOS's ring/silent switch cannot be read at all, so hear cards carry
+  The device's volume holds nothing back,
+  and whether the learner can listen right now cannot be read, so hear cards carry
   "Can't listen right now?" on screen (`AnswerControls.cantListen`).
 - **A screen about to play words at a very low volume says so.**
   Review cards and drills while reading aloud is on, the letter drill and Listening always:
@@ -109,8 +104,7 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   A source is offered only where it can answer,
   and a stored source that cannot reads as the other one
   (`AudioCapability.preference`, over `Catalog.hasRecordings` and the device voice table).
-- **Feedback chimes**: not silenced by the read-aloud switch,
-  but play under whatever category it left standing.
+- **Feedback chimes**: not silenced by the read-aloud switch.
   Chimes and words share one volume (one audio session).
   Rendered full scale (`scripts/sounds.py`), each played at its kern `Chime` level.
 - VoiceOver: no autoplay talking over it (`PronounceTrigger.held`); headword labeled with its language;

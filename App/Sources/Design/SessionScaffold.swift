@@ -121,10 +121,8 @@ struct SessionScaffold<Content: View>: View {
     /// which is why the switch lives up here and not on the card itself.
     ///
     /// It governs the SPOKEN WORDS only. The feedback chimes are Sound's and
-    /// deliberately stay outside its scope (the ring/silent switch reaches them
-    /// already); a global sound switch, if it is ever wanted, is its own thing.
-    /// Switching it ON is read as a request to hear something and lifts autoplay
-    /// past a silenced phone; a tap holds for this launch, the audio setting is the stored choice.
+    /// deliberately stay outside its scope; a global sound switch, if it is ever wanted, is its own thing.
+    /// A tap holds for this launch, the audio setting is the stored choice.
     private var readAloudButton: some View {
         readAloudSwitch(inBar: false)
     }
@@ -152,12 +150,9 @@ struct SessionScaffold<Content: View>: View {
         .accessibilityValue(readAloudValue)
     }
 
-    /// The bell, iOS's own sign for the ring/silent switch, stands for reading aloud
-    /// that the switch may silence, since the switch's position cannot be read.
     /// The plain speaker pair, not the .bubble one: SF Symbols has no slashed twin for it.
     private var readAloudSymbol: String {
         switch Pronouncer.shared.readAloud {
-        case .followsPhone: "bell"
         case .on: "speaker.wave.2"
         case .off: "speaker.slash"
         }
@@ -165,7 +160,6 @@ struct SessionScaffold<Content: View>: View {
 
     private var readAloudValue: LocalizedStringKey {
         switch Pronouncer.shared.readAloud {
-        case .followsPhone: "a11y.state.followsSilentMode"
         case .on: "a11y.state.on"
         case .off: "a11y.state.off"
         }

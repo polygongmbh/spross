@@ -8,14 +8,8 @@ struct SprossApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        // why: the standing category for everything the app fires by itself,
-        // set once — .ambient, so the ring/silent
-        // switch keeps its authority over autoplay and the feedback chimes
-        // alike, unless reading aloud was switched on by hand. A deliberate tap
-        // raises it per sound; the whole rule lives in AudioSession.
-        // Primed before `Pronouncer.shared` builds its engine, so music playing at launch keeps playing.
+        // why: primed before `Pronouncer.shared` builds its engine, so music playing at launch keeps playing.
         AudioSession.prime()
-        AudioSession.adopt(Pronouncer.shared.readAloud)
     }
 
     var body: some Scene {

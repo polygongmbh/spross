@@ -1,35 +1,30 @@
 import AVFoundation
 import SprossKern
 
-/// The audio session's category, which decides whether the ring/silent switch silences a sound:
-/// `.ambient` obeys it, `.playback` does not, and no API reads its position.
-/// A sound the learner asked for plays under `.playback`, one the app fires by itself under `standing`,
-/// which is `.playback` only while reading aloud is switched on by hand.
-/// Each word holds the session only while it sounds (`beginWord`), ducking other audio under `.playback`.
+/// The audio session's category: `.playback` for every sound, so words, taps and chimes share the media volume;
+/// `.ambient`, the one category the silent switch mutes, plays at the ringer volume.
+/// The top bar's read-aloud switch is the app's mute (`docs/audio.md`).
+/// Each word holds the session only while it sounds (`beginWord`), ducking other audio.
 @MainActor
 enum AudioSession {
 
-    /// The category for sounds the app fires by itself.
-    private(set) static var standing: AVAudioSession.Category = .ambient
-
-    /// Sets the standing category synchronously, before anything builds an audio graph:
+    /// Sets the category synchronously, before anything builds an audio graph:
     /// the session starts out `.soloAmbient`, which stops other apps' audio once anything activates it,
     /// and a session not yet active takes a category at once.
     static func prime() {
-        try? AVAudioSession.sharedInstance().setCategory(standing)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: idle)
     }
 
-    /// Applies the read-aloud setting's category at once, so a mid-session change reaches the next word.
-    static func adopt(_ setting: ReadAloud) {
-        standing = setting == .on ? .playback : .ambient
-        use(standing)
+    /// Before a chime or a probe.
+    static func usePlayback() {
+        // why: a sound fired during a run or a word would otherwise change the session under it.
+        guard !listening, !holding else { return }
+        change { session in
+            // why: a redundant set still posts a route change.
+            guard session.category != .playback || session.categoryOptions != idle else { return }
+            try? session.setCategory(.playback, options: idle)
+        }
     }
-
-    /// Before an autoplay or a feedback chime.
-    static func useStanding() { use(standing) }
-
-    /// Before a probe, which plays through the silent switch.
-    static func useExplicit() { use(.playback) }
 
     /// Whether a word holds the session, from `beginWord` to `endWord`.
     private static var holding = false
@@ -40,9 +35,8 @@ enum AudioSession {
     /// Readies the session for one word, then calls `play`, the way a navigation prompt does:
     /// the category is set and the session activated off the main thread,
     /// so no activation lands on a transition that carries the keyboard.
-    /// Under `.playback` the word ducks music and pauses spoken audio until `endWord`;
-    /// under `.ambient` it mixes, as that category cannot duck.
-    static func beginWord(explicit: Bool, then play: @escaping @MainActor () -> Void) {
+    /// The word ducks music and pauses spoken audio until `endWord`.
+    static func beginWord(then play: @escaping @MainActor () -> Void) {
         guard !listening else {
             play()
             return
@@ -51,14 +45,9 @@ enum AudioSession {
         tokens += 1
         let token = tokens
         waiting = (token, play)
-        let category = explicit ? .playback : standing
         change { session in
-            if category == .playback {
-                try? session.setCategory(.playback, mode: .voicePrompt,
-                                         options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
-            } else {
-                try? session.setCategory(category, mode: .default, options: [])
-            }
+            try? session.setCategory(.playback, mode: .voicePrompt,
+                                     options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
             try? session.setActive(true)
             DispatchQueue.main.async { MainActor.assumeIsolated { resume(token) } }
         }
@@ -70,10 +59,9 @@ enum AudioSession {
         guard holding else { return }
         holding = false
         waiting = nil
-        let standing = standing
         change { session in
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
-            try? session.setCategory(standing, mode: .default, options: options(for: standing))
+            try? session.setCategory(.playback, mode: .default, options: idle)
         }
     }
 
@@ -113,34 +101,18 @@ enum AudioSession {
     }
 
     /// Hands the audio back: `notifyOthersOnDeactivation` lets interrupted audio resume,
-    /// and the standing category returns for the next sound.
+    /// and the mixing category returns for the next sound.
     static func endListening() {
         guard listening else { return }
         listening = false
-        let standing = standing
         change { session in
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
-            try? session.setCategory(standing, options: options(for: standing))
+            try? session.setCategory(.playback, options: idle)
         }
     }
 
-    /// `.playback` gets `.mixWithOthers` so a chime does not stop other audio;
-    /// `.ambient` mixes already and rejects the option.
-    private nonisolated static func options(for category: AVAudioSession.Category)
-        -> AVAudioSession.CategoryOptions {
-        category == .playback ? [.mixWithOthers] : []
-    }
-
-    private static func use(_ category: AVAudioSession.Category) {
-        // why: a sound fired during a run or a word would otherwise change the session under it.
-        guard !listening, !holding else { return }
-        change { session in
-            let wanted = options(for: category)
-            // why: a redundant set still posts a route change.
-            guard session.category != category || session.categoryOptions != wanted else { return }
-            try? session.setCategory(category, options: wanted)
-        }
-    }
+    /// Between words: `.mixWithOthers`, so a chime does not stop other audio.
+    private nonisolated static let idle: AVAudioSession.CategoryOptions = [.mixWithOthers]
 
     /// Changes to the session run in call order on one serial queue, off the main thread:
     /// setting a category on an active session or activating it blocks until the system answers.
@@ -155,12 +127,10 @@ enum AudioSession {
 
 /// What autoplay does right now (`Pronouncer.readAloud`).
 enum ReadAloud {
-    /// Reads aloud, and the silent switch may silence it: the default.
-    case followsPhone
+    /// Reads aloud: the default.
+    case on
     /// Silenced in the app.
     case off
-    /// Reads aloud through the silent switch too.
-    case on
 }
 
 extension ReadAloud {
