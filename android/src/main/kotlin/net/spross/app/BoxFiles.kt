@@ -1,6 +1,7 @@
 package net.spross.app
 
 import java.io.File
+import java.io.FileOutputStream
 
 /**
  * One JSON document per target language, `box-<target>.json` (docs/snapshots.md):
@@ -32,14 +33,19 @@ class BoxFiles(private val dir: File) {
 
     private val widgetSnapshot: File get() = File(dir, "widget-snapshot.json")
 
-    // why: temp-then-rename keeps a crash mid-write from corrupting the only copy;
+    // why: temp-then-rename keeps a crash mid-write from corrupting the only copy,
+    // and the sync before the rename keeps a power loss from leaving the renamed file
+    // empty (an emulator killed after a save read back a 0-byte box);
     // one write at a time, since two saves in flight share the temp file and the
     // second rename found it gone, deleted the box and crashed.
     @Synchronized
     private fun writeAtomically(destination: File, json: String) {
         dir.mkdirs()
         val temp = File(dir, "${destination.name}.tmp")
-        temp.writeText(json)
+        FileOutputStream(temp).use { out ->
+            out.write(json.toByteArray())
+            out.fd.sync()
+        }
         if (!temp.renameTo(destination)) {
             destination.delete()
             check(temp.renameTo(destination)) { "cannot replace ${destination.name}" }
