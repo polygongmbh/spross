@@ -4,7 +4,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Needs the owner
 
-- Sync stays hidden on the phones (`SyncProtocol.DEFAULT_BASE_URL` unset) until it has run end to end on two real devices; its live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
+- Sync stays hidden on the phones (`SyncProtocol.DEFAULT_BASE_URL` unset) until it has run end to end on two real devices, then gets back its changelog line ("Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address."); its live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
   the App Store privacy label and Play data-safety form for email address and app activity,
   the exact name and processing agreement of the host the privacy page names (`web/privacy.html`),
   and a DNS record for `sync.spross.net` (`server/deploy/Caddyfile.site`).
@@ -82,6 +82,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Revisit when it grows
 
+- "Know this already?" (owner, 2026-12-14: after 11.0 has been out a while): an area not yet started offers a short check, as placement's, and a passed one seeds it as known — placement as an ongoing skip-ahead rather than one look at the start (`docs/placement.md`).
 - The web app as a PWA: a manifest and a service worker caching the page, bundle and catalog, so it opens offline and installs.
 - The web app on a spross.net subdomain: the sync server's CORS list gains that origin (`docs/sync.md` § The wire).
 
