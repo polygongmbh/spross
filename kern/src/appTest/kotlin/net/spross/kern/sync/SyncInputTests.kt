@@ -33,7 +33,7 @@ class SyncInputTests {
     fun aTypedCodeSignsInOnTheDefaultServerWhateverItsCaseAndSpacing() {
         val code = SyncInput.linkCodeOf(byteArrayOf(9, 8, 7, 6, 5))
         val typed = SyncInput.grouped(code).lowercase().replace("-", " ")
-        assertEquals(LinkInput(SyncProtocol.DEFAULT_BASE_URL, code), SyncInput.link(typed))
+        assertEquals(SyncProtocol.DEFAULT_BASE_URL?.let { LinkInput(it, code) }, SyncInput.link(typed))
     }
 
     /** A link that would send the code in the clear is no link. */

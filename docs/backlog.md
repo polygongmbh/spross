@@ -4,7 +4,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 ## Needs the owner
 
-- Sync's live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
+- Sync stays hidden on the phones (`SyncProtocol.DEFAULT_BASE_URL` unset) until it has run end to end on two real devices; its live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
   the App Store privacy label and Play data-safety form for email address and app activity,
   the exact name and processing agreement of the host the privacy page names (`web/privacy.html`),
   and a DNS record for `sync.spross.net` (`server/deploy/Caddyfile.site`).

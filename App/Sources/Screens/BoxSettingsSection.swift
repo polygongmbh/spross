@@ -46,8 +46,10 @@ struct BoxSettingsSection: View {
                 Divider().overlay(Theme.colors.separator)
                 LearnerNameRow(model: model)
                 Divider().overlay(Theme.colors.separator)
-                SyncRow(model: model)
-                Divider().overlay(Theme.colors.separator)
+                if SyncProtocol.shared.DEFAULT_BASE_URL != nil {
+                    SyncRow(model: model)
+                    Divider().overlay(Theme.colors.separator)
+                }
                 BackupRow(model: model)
             }
             .panelSurface()

@@ -28,13 +28,13 @@ object SyncInput {
 
     /**
      * A second device's way in, scanned or typed: a whole link `<server>/signin#<code>`,
-     * or the bare code with any case, spacing and dashes, which signs in on [SyncProtocol.DEFAULT_BASE_URL].
+     * or the bare code with any case, spacing and dashes, which signs in on [SyncProtocol.DEFAULT_BASE_URL] where one is set.
      * A link to plain `http` is refused but for this machine and an emulator's host.
      */
     fun link(text: String): LinkInput? {
         val trimmed = text.trim()
         val hash = trimmed.indexOf('#')
-        val server = if (hash < 0) SyncProtocol.DEFAULT_BASE_URL
+        val server = if (hash < 0) SyncProtocol.DEFAULT_BASE_URL ?: return null
         else server(trimmed.substring(0, hash).removeSuffix(SyncProtocol.SIGN_IN_PATH)) ?: return null
         val code = linkCode(if (hash < 0) trimmed else trimmed.substring(hash + 1)) ?: return null
         return LinkInput(server, code)

@@ -12,7 +12,8 @@ const Sync = (() => {
   let running = null;
 
   const keep = () => account ? localStorage.setItem(KEY, JSON.stringify(account)) : localStorage.removeItem(KEY);
-  const base = () => account?.baseUrl ?? Wire.defaultBaseUrl;
+  // The web app is served by the sync server itself, so its own origin stands in for an unset default.
+  const base = () => account?.baseUrl ?? Wire.defaultBaseUrl ?? location.origin;
 
   /** FNV-1a over the document's text: tells an unchanged box from a changed one, here only. */
   function digest(text) {

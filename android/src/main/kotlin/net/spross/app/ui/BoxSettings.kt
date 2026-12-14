@@ -44,6 +44,7 @@ import net.spross.app.holdsBox
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
+import net.spross.kern.sync.SyncProtocol
 import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.store.BoxBackup
 
@@ -162,7 +163,7 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
         Panel {
             ReminderSetting(model)
             LearnerNameSetting(model)
-            SyncSetting(model)
+            if (SyncProtocol.DEFAULT_BASE_URL != null) SyncSetting(model)
             BackupSetting(model, catalog, box.joinStamp.target)
         }
         AboutFooter(model)

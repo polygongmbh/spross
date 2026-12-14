@@ -17,10 +17,11 @@ extension AppModel {
     /// Mails a code to `email` (already `SyncInput.email`), written in the chrome language;
     /// nil once the server took it, and the section then waits for the code.
     func requestSyncCode(_ email: String) async -> SyncError? {
+        guard let baseUrl = SyncProtocol.shared.DEFAULT_BASE_URL else { return nil }
         let transport = sync.transport
         let language = LanguageChoices.shared.chromeLanguage(source: sourceLanguage)
         let error = await Task.detached {
-            SyncSignIn(transport: transport, baseUrl: SyncProtocol.shared.DEFAULT_BASE_URL)
+            SyncSignIn(transport: transport, baseUrl: baseUrl)
                 .requestCode(email: email, language: language)
         }.value
         if error == nil { sync.pendingEmail = email }
@@ -29,10 +30,10 @@ extension AppModel {
 
     /// The mailed code (already `SyncInput.code`) for the address it went to.
     func verifySyncCode(_ code: String) async -> SyncError? {
-        guard let email = sync.pendingEmail else { return nil }
+        guard let email = sync.pendingEmail, let baseUrl = SyncProtocol.shared.DEFAULT_BASE_URL else { return nil }
         let transport = sync.transport
         let outcome = await Task.detached {
-            SyncSignIn(transport: transport, baseUrl: SyncProtocol.shared.DEFAULT_BASE_URL)
+            SyncSignIn(transport: transport, baseUrl: baseUrl)
                 .verify(email: email, code: code)
         }.value
         return signedIn(outcome)

@@ -8,8 +8,12 @@ import kotlinx.serialization.Serializable
  * language in `docs/sync.md`, and `SyncWireTest` pins it.
  */
 object SyncProtocol {
-    /** Where a sign-in goes unless a scanned link names another server. */
-    const val DEFAULT_BASE_URL: String = "https://spross-sync.polygon.gmbh"
+    /**
+     * Where a sign-in goes unless a scanned link names another server;
+     * null hides sign-in on the phones until sync has run end to end on real devices
+     * (`https://spross-sync.polygon.gmbh` then, `docs/backlog.md`).
+     */
+    val DEFAULT_BASE_URL: String? = null
 
     /** The largest box document the server stores — far above a heavy learner's box, far below what fills its disk. */
     const val MAX_DOCUMENT_BYTES: Int = 4 * 1024 * 1024

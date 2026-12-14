@@ -4,8 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-Summary: Rounds move faster with meanings to pick and pairs to match, a new language can start at your level, and a memory game and sync join in.
-Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren zum Zuordnen, eine neue Sprache kann auf deinem Niveau beginnen, und ein Memory-Spiel und Sync kommen dazu.
+Summary: Rounds move faster with meanings to pick and pairs to match, a new language can start at your level, and a memory game joins in.
+Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren zum Zuordnen, eine neue Sprache kann auf deinem Niveau beginnen, und ein Memory-Spiel kommt dazu.
 
 - Words you recognize are now answered by picking their meaning from a few cards that turn over after a moment's thought.
 - Now and then a round lays out a few words beside their meanings to match up.
@@ -13,7 +13,6 @@ Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren 
 - A new language can start at your level: say how much you already know and of which topics, answer a few quick words, and your orchard opens already grown.
 - An at-a-glance page sums up the key rules of your language, right on Home and in the orchard.
 - A memory game lays your own words face down with their pictures, from the topic you are on or any other, to play alone against the clock or pass one phone around with friends, each pair in the color of whoever found it.
-- Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address.
 - Importing a backup now adds it to the progress already on your phone instead of replacing it.
 
 ## 10.0.1 — 2026-12-11

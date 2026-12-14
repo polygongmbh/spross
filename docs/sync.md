@@ -37,7 +37,7 @@ A proposal to encrypt the document end to end reopens this ruling rather than fo
 - **By another device.** A signed-in device asks for a link code — 8 symbols of Crockford base32, good for 10 minutes and once —
   and shows it as a QR of `<server>/signin#<code>` and as the code in two groups of four.
   The other device scans or types it and gets its own token, no mail round trip.
-  A bare code signs in on `SyncProtocol.DEFAULT_BASE_URL`; a link to plain `http` is refused but for loopback and an emulator's host.
+  A bare code signs in on `SyncProtocol.DEFAULT_BASE_URL`, and while that is unset the phones offer no sign-in; a link to plain `http` is refused but for loopback and an emulator's host.
 - A **device token** is `<account id>.<43 base64url characters>`, long-lived until that device signs out or the account goes;
   how the server finds and keeps it is `AccountStore`'s KDoc.
 

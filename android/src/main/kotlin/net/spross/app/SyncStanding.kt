@@ -91,13 +91,15 @@ class SyncStanding(
     }
 
     fun requestCode(email: String, language: String) = step {
-        val failed = withContext(io) { SyncSignIn(transport, SyncProtocol.DEFAULT_BASE_URL).requestCode(email, language) }
+        val base = SyncProtocol.DEFAULT_BASE_URL ?: return@step
+        val failed = withContext(io) { SyncSignIn(transport, base).requestCode(email, language) }
         if (failed == null) pendingEmail = email else error = failed
     }
 
     fun verify(code: String) {
         val email = pendingEmail ?: return
-        step { signedIn(withContext(io) { SyncSignIn(transport, SyncProtocol.DEFAULT_BASE_URL).verify(email, code) }) }
+        val base = SyncProtocol.DEFAULT_BASE_URL ?: return
+        step { signedIn(withContext(io) { SyncSignIn(transport, base).verify(email, code) }) }
     }
 
     fun redeem(link: LinkInput) = step { signedIn(withContext(io) { SyncSignIn.redeem(link, transport) }) }

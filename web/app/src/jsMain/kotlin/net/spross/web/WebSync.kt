@@ -13,7 +13,7 @@ import net.spross.kern.sync.SyncProtocol
  */
 @JsExport
 object WebSyncWire {
-    val defaultBaseUrl: String = SyncProtocol.DEFAULT_BASE_URL
+    val defaultBaseUrl: String? = SyncProtocol.DEFAULT_BASE_URL
     val codePath: String = SyncProtocol.CODE_PATH
     val verifyPath: String = SyncProtocol.VERIFY_PATH
     val linkPath: String = SyncProtocol.LINK_PATH
