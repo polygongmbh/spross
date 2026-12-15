@@ -4,7 +4,12 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-- On iPhone, words read aloud by themselves now play at the media volume like a tapped word, and the speaker switch in the top bar is how to silence them.
+## 11.0.1 — 2026-12-15
+
+Summary: On iPhone, words read aloud keep one steady volume, the same as the words you tap.
+Zusammenfassung: Auf dem iPhone klingen vorgelesene Wörter in einer gleichmäßigen Lautstärke, genau wie die Wörter, die du antippst.
+
+- On iPhone, words read aloud by themselves now play at the same volume as a word you tap, and the speaker in the top bar silences them.
 
 ## 11.0 — 2026-12-14
 
