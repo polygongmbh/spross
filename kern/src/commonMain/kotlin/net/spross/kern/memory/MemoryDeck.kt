@@ -209,10 +209,6 @@ class MemoryPool internal constructor(
     fun capacity(deck: MemoryDeck, translation: Language, faces: MemoryFaces): Int =
         pick(order(deck, null), translation, faces, Int.MAX_VALUE).size
 
-    /** The pairs the met words alone can fill, words only, in the owner's known language. */
-    internal fun metCapacity(): Int =
-        pick(WordStanding.interleaved(box, met), box.joinStamp.source, MemoryFaces.Words, Int.MAX_VALUE).size
-
     /** The board sizes a window ([MemorySize.offered]) can deal from [deck] showing [faces], translated into [translation]. */
     fun sizes(deck: MemoryDeck, translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
         val capacity = capacity(deck, translation, faces)
@@ -302,9 +298,5 @@ class MemoryPool internal constructor(
                 else catalog.join(source, target).associateBy { it.id }
             }
         }
-
-        /** Whether Home offers the game: the owner's box can deal the smallest board of words on its own. */
-        fun offered(box: BoxState): Boolean =
-            MemoryPool(box) { _, _ -> emptyMap() }.metCapacity() >= MemorySize.Small.pairs
     }
 }

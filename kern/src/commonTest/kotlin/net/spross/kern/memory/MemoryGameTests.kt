@@ -176,12 +176,6 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aBoxWithTooFewMetWordsOffersNoGame() {
-        assertFalse(MemoryPool.offered(box(words = MemorySize.Small.pairs - 1)))
-        assertTrue(MemoryPool.offered(box(words = MemorySize.Small.pairs)))
-    }
-
-    @Test
     fun aFoundPairKeepsTheTurn() {
         val game = game(pair)
         val played = flip(game, 0, game.partnerOf(0)).game

@@ -191,7 +191,7 @@ struct HomeView: View {
     /// A game over the learner's own words, beside listening: it grades nothing, so it earns no hub chip (`docs/drills.md`).
     @ViewBuilder
     private var memoryCard: some View {
-        if model.memoryOffered {
+        if model.box != nil {
             Button { memoryPresented = true } label: {
                 WayInCard(emoji: "🃏", title: Text("memory.title"), subtitle: Text("memory.subtitle"))
             }

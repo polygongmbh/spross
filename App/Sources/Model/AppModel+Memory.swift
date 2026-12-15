@@ -1,18 +1,12 @@
 import Foundation
 import SprossKern
 
-/// The memory game's ties to the box: whether Home offers it, the pool it deals from,
+/// The memory game's ties to the box: the pool it deals from,
 /// and what a cleared board leaves behind (`MemoryGame`, `MemoryResult`).
 ///
 /// The solo best times and the last dealt table live in UserDefaults, keyed by kern
 /// (`MemoryResult.recordKey`, `MemorySetup.TABLE_KEY`): a game touches no card, so both belong to this device, not box state.
 extension AppModel {
-    /// Whether the memory card stands on Home: the box can deal the smallest board on its own (`MemoryPool.offered`).
-    var memoryOffered: Bool {
-        guard let box else { return false }
-        return MemoryPool.companion.offered(box: box)
-    }
-
     /// The pool a setup screen deals from, reaching into the catalog for players' other languages.
     func memoryPool() -> MemoryPool? {
         guard let box else { return nil }

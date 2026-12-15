@@ -15,7 +15,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,7 +33,6 @@ import net.spross.app.startMemory
 import net.spross.app.startSession
 import net.spross.app.startShortSession
 import net.spross.kern.box.StreakHealth
-import net.spross.kern.memory.MemoryPool
 import net.spross.kern.session.DayMark as DayMarkRule
 import net.spross.kern.session.HomeStanding
 
@@ -200,13 +198,11 @@ fun ListenCard(model: AppModel) {
 
 /**
  * The memory game, beside listening: a game over the learner's own words that grades nothing,
- * so it earns no hub chip (`docs/drills.md`). It stands once the box can deal the smallest board.
+ * so it earns no hub chip (`docs/drills.md`). A young box's board fills with the words it would introduce next.
  */
 @Composable
 fun MemoryCard(model: AppModel) {
-    val box = model.box ?: return
-    val offered = remember(box) { MemoryPool.offered(box) }
-    if (!offered) return
+    if (model.box == null) return
     WayInCard("🃏", model.chrome.memoryTitle, model.chrome.memorySubtitle) { model.startMemory() }
 }
 
