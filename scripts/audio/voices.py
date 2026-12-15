@@ -100,7 +100,7 @@ def heard_mos(mos, pop, pesq):
 # not in one file. Either kind gives way to a verdict on a single take.
 # poor: every take counts as heard bad, except a file a listener passed on its own
 #   (it Francyskus, all 7 heard bad for background noise, scores up to 2.3;
-#   es Marreromarco, echoey, his best scorers heard mediocre, 2026-11-18).
+#   es Marreromarco, echoey: a random 15 heard on headphones came out borderline okay, 1 clean, 2026-12-15).
 # trusted: a sweep leaves its takes be whatever they score, and replaces one only for a verdict
 #   or a measure that refuses it (eo Lepticed7 beat all 3 higher-scoring replacements blind;
 #   sw Waithera Were heard good on 15 of 21, 10 of them under the reconsider bar, 2026-11-18).

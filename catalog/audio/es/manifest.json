@@ -1764,6 +1764,18 @@
       "sha256": "a536d0df9f4bb73890ee1002819b8c5d90a0bfe1108f5fb787c7775099f0fd35",
       "source": "LL-Q1321 (spa)-Anonymât (Kvardek du)-apellido.wav"
     },
+    "aplazar": {
+      "author": "Marreromarco",
+      "file": "words/aplazar.mp3",
+      "gain": -0.5,
+      "gate": -66.4,
+      "lead": 240,
+      "matches": "aplazar",
+      "mos": 2.07,
+      "pesq": 1.34,
+      "sha256": "5a9acab3565d604ee84ec7aaa6c03b0ce272ba75c12dcbefc5f40eda9b33ad82",
+      "source": "LL-Q1321 (spa)-Marreromarco-aplazar.wav"
+    },
     "aprobar": {
       "author": "AdrianAbdulBaha",
       "file": "words/aprobar.mp3",
@@ -2694,6 +2706,18 @@
       "sha256": "4e5e32e67bc192fcb21cbd5fb836914746776e472be4f54621b8421fcc60a23d",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-camión.wav"
     },
+    "canciones": {
+      "author": "Marreromarco",
+      "file": "words/canciones.mp3",
+      "gain": 2.2,
+      "gate": -74.3,
+      "lead": 210,
+      "matches": "canciones",
+      "mos": 3.14,
+      "pesq": 2.32,
+      "sha256": "eceae783f73abfe4aacf3920e2b017a7c172d6e57213a47657200e10c2fca174",
+      "source": "LL-Q1321 (spa)-Marreromarco-canciones.wav"
+    },
     "canción": {
       "author": "AdrianAbdulBaha",
       "file": "words/canciu00f3n.mp3",
@@ -3326,6 +3350,30 @@
       "sha256": "ccddd581e0df5e541e0d63461dfd68339419a80a1ce7b3141698fa2c5108a2b3",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-contraseña.wav"
     },
+    "contratar": {
+      "author": "Marreromarco",
+      "file": "words/contratar.mp3",
+      "gain": 3.3,
+      "gate": -67.6,
+      "lead": 220,
+      "matches": "contratar",
+      "mos": 2.22,
+      "pesq": 1.83,
+      "sha256": "9463f20b9d7ef814c2b9d0a384f11ef9002b1a108faf5abe6db3d72b4b2b66e4",
+      "source": "LL-Q1321 (spa)-Marreromarco-contratar.wav"
+    },
+    "contrato": {
+      "author": "Marreromarco",
+      "file": "words/contrato.mp3",
+      "gain": 1.1,
+      "gate": -66.0,
+      "lead": 250,
+      "matches": "contrato",
+      "mos": 2.57,
+      "pesq": 1.27,
+      "sha256": "b8ae024cdcd3f57da3a395fab175f4ae55613632501c15fe46a7023237f514a1",
+      "source": "LL-Q1321 (spa)-Marreromarco-contrato.wav"
+    },
     "corazón": {
       "author": "Eavqwiki",
       "file": "words/corazu00f3n.mp3",
@@ -3457,6 +3505,18 @@
       "pesq": 2.82,
       "sha256": "9b361d529b94d2c653f420ae0dc6f03c862f601edbdc98bfdb2e814006174902",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-creer.wav"
+    },
+    "crema": {
+      "author": "Marreromarco",
+      "file": "words/crema.mp3",
+      "gain": 3.2,
+      "gate": -67.4,
+      "lead": 230,
+      "matches": "crema",
+      "mos": 2.04,
+      "pesq": 1.47,
+      "sha256": "aa796324a441b2cd21e869b96fbe3faac8ed77ba612cc2c5228bdc56e6c57d66",
+      "source": "LL-Q1321 (spa)-Marreromarco-crema.wav"
     },
     "cremallera": {
       "author": "Rodrigo5260",
@@ -3789,6 +3849,18 @@
       "pesq": 3.53,
       "sha256": "f09ecef9a1194f1239fd39cacd788d21062bb641d126ad2241b9844e3831282d",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-desear.wav"
+    },
+    "despedirse": {
+      "author": "Marreromarco",
+      "file": "words/despedirse.mp3",
+      "gain": 1.9,
+      "gate": -63.2,
+      "lead": 190,
+      "matches": "despedirse",
+      "mos": 2.14,
+      "pesq": 1.97,
+      "sha256": "0fd26b303d51e51a4dca3f370a61819b3416ea9c092f78924a58f614c7ebf6f2",
+      "source": "LL-Q1321 (spa)-Marreromarco-despedirse.wav"
     },
     "despertador": {
       "author": "AdrianAbdulBaha",
@@ -4327,6 +4399,18 @@
       "sha256": "844981f5158106f763e18790df63edaffaa18858f1a36c9356f525ef37ef6e12",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-entre.wav"
     },
+    "entregar": {
+      "author": "Marreromarco",
+      "file": "words/entregar.mp3",
+      "gain": 2.5,
+      "gate": -59.3,
+      "lead": 250,
+      "matches": "entregar",
+      "mos": 1.84,
+      "pesq": 1.25,
+      "sha256": "37e78f45e4d03ccd1eb35fdf9bb557542003ac7e9c59f5b45aa412edb7222699",
+      "source": "LL-Q1321 (spa)-Marreromarco-entregar.wav"
+    },
     "entrenamiento": {
       "author": "AdrianAbdulBaha",
       "file": "words/entrenamiento.mp3",
@@ -4530,6 +4614,18 @@
       "sha256": "0db54d55ba0cb5d98d1fe8ff67a6760ee36cfbf5b5f940d78d756daff8cb8d66",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-esquina.wav"
     },
+    "estantería": {
+      "author": "Marreromarco",
+      "file": "words/estanteru00eda.mp3",
+      "gain": 3.6,
+      "gate": -64.4,
+      "lead": 230,
+      "matches": "estantería",
+      "mos": 2.02,
+      "pesq": 1.56,
+      "sha256": "68423866beb66360bdc221feca88ecec99c88cf488f2c5b2b2ed3dd6f1b7f907",
+      "source": "LL-Q1321 (spa)-Marreromarco-estantería.wav"
+    },
     "estar": {
       "author": "Rodrigo5260",
       "file": "words/estar.mp3",
@@ -4694,6 +4790,18 @@
       "pesq": 2.69,
       "sha256": "ce99621c66df23eb235c5441b42ff5e466ae77025d9d48a2b0fb56a0981649cd",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-fecha.wav"
+    },
+    "felicitar": {
+      "author": "Marreromarco",
+      "file": "words/felicitar.mp3",
+      "gain": 3.0,
+      "gate": -62.9,
+      "lead": 120,
+      "matches": "felicitar",
+      "mos": 2.02,
+      "pesq": 1.62,
+      "sha256": "34ade7d4a3e0a9f23838a6920b2633fbd8a3a9e2a8cafbe0fc0fdc8748a20c59",
+      "source": "LL-Q1321 (spa)-Marreromarco-felicitar.wav"
     },
     "femenino": {
       "author": "AdrianAbdulBaha",
@@ -4930,6 +5038,18 @@
       "pesq": 2.57,
       "sha256": "f99dbb4e36803af8e89f034a187ee8e2521db5358272f02b026f7d2ab1b67b8a",
       "source": "LL-Q1321 (spa)-Anonymât (Kvardek du)-girar.wav"
+    },
+    "glándula": {
+      "author": "Marreromarco",
+      "file": "words/glu00e1ndula.mp3",
+      "gain": 1.5,
+      "gate": -68.1,
+      "lead": 230,
+      "matches": "glándula",
+      "mos": 2.17,
+      "pesq": 1.23,
+      "sha256": "d1f0e39f9252e13225ef46e59d626548331d6ce5e35d552fdb925a706c980366",
+      "source": "LL-Q1321 (spa)-Marreromarco-glándula.wav"
     },
     "gobernar": {
       "author": "Marreromarco",
@@ -5552,6 +5672,18 @@
       "sha256": "5b14e92d8a98aadab05c04289376751c0b9c6bb92e0946b9109e5aec71911d2c",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-ira.wav"
     },
+    "irse": {
+      "author": "Marreromarco",
+      "file": "words/irse.mp3",
+      "gain": 4.6,
+      "gate": -59.1,
+      "lead": 220,
+      "matches": "irse",
+      "mos": 1.72,
+      "pesq": 1.36,
+      "sha256": "2874f9cc771cc0984c3f4510343daa4767dd82b5f4f4b726a389bc5ded25afcc",
+      "source": "LL-Q1321 (spa)-Marreromarco-irse.wav"
+    },
     "isla": {
       "author": "GlyphEnjoyer",
       "file": "words/isla.mp3",
@@ -5587,6 +5719,18 @@
       "pesq": 2.82,
       "sha256": "43225c63fbf0fd006aee34e5a0fc9ec14da84cf06abebd7ab2d18dd359712729",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-jefe.wav"
+    },
+    "jersey": {
+      "author": "Marreromarco",
+      "file": "words/jersey.mp3",
+      "gain": 1.5,
+      "gate": -64.7,
+      "lead": 260,
+      "matches": "jersey",
+      "mos": 2.12,
+      "pesq": 1.51,
+      "sha256": "c63b22bc11d212c1e3ff2fbec9dc52edabecb64ac5d3e0a2ee44f78a9f25012e",
+      "source": "LL-Q1321 (spa)-Marreromarco-jersey.wav"
     },
     "joven": {
       "author": "AdrianAbdulBaha",
@@ -7999,6 +8143,18 @@
       "sha256": "02034bc34d3c4ff5fd09fe9b33bd65f3cb9c4cd60220d9356f00fecd201f5f10",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-preguntar.wav"
     },
+    "preocupación": {
+      "author": "Marreromarco",
+      "file": "words/preocupaciu00f3n.mp3",
+      "gain": 3.5,
+      "gate": -66.2,
+      "lead": 180,
+      "matches": "preocupación",
+      "mos": 2.18,
+      "pesq": 1.34,
+      "sha256": "26f0b3548e8169e7bbc1df0fa2f312a71a54254affe5a3f9f2a4bd71fc9b30ef",
+      "source": "LL-Q1321 (spa)-Marreromarco-preocupación.wav"
+    },
     "presentar": {
       "author": "AdrianAbdulBaha",
       "file": "words/presentar.mp3",
@@ -9347,6 +9503,18 @@
       "sha256": "07bdb0f36ab70ceffcebaa6f5044d643c3c8de8194216a371cb65e8a9fc1a328",
       "source": "LL-Q1321 (spa)-Eavqwiki-suelo.wav"
     },
+    "sujetador": {
+      "author": "Marreromarco",
+      "file": "words/sujetador.mp3",
+      "gain": 3.4,
+      "gate": -62.1,
+      "lead": 220,
+      "matches": "sujetador",
+      "mos": 2.75,
+      "pesq": 1.31,
+      "sha256": "0e1cba9e325f7adbab77926c01244927c82105d3493f9bff83e0d15413826db5",
+      "source": "LL-Q1321 (spa)-Marreromarco-sujetador.wav"
+    },
     "sur": {
       "author": "GlyphEnjoyer",
       "file": "words/sur.mp3",
@@ -10138,6 +10306,18 @@
       "pesq": 3.08,
       "sha256": "cd22568a0901f9404c5565a4c5b2fb5aabf814e0169fc7182feda730ad478876",
       "source": "Es-viuda.oga"
+    },
+    "viva": {
+      "author": "Marreromarco",
+      "file": "words/viva.mp3",
+      "gain": 6.0,
+      "gate": -63.3,
+      "lead": 230,
+      "matches": "viva",
+      "mos": 2.12,
+      "pesq": 1.35,
+      "sha256": "6d2f35dcd6418613a1c877a5f8331a3565098c1799a06f310c3b546cb70480d2",
+      "source": "LL-Q1321 (spa)-Marreromarco-viva.wav"
     },
     "vivir": {
       "author": "Rodelar",
