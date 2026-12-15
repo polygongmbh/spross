@@ -84,7 +84,7 @@ internal object CatalogParser {
             o.rejectUnknownKeys(
                 path,
                 code,
-                setOf("name", "englishName", "flag", "optionalVerbPrefixes", "detachableParticles", "reflexiveEndings",
+                setOf("name", "englishName", "flag", "optionalVerbPrefixes", "detachableParticles",
                       "articles", "diacriticDigraphs"),
             )
             val name = o.requireString(path, code, "name")
@@ -105,7 +105,6 @@ internal object CatalogParser {
                 flag = flag,
                 optionalVerbPrefixes = o.stringList(path, code, "optionalVerbPrefixes"),
                 detachableParticles = o.stringList(path, code, "detachableParticles"),
-                reflexiveEndings = o.stringMap(path, code, "reflexiveEndings"),
                 articles = o.stringList(path, code, "articles"),
                 diacriticDigraphs = o.stringMap(path, code, "diacriticDigraphs"),
             )

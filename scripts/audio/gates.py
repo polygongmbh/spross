@@ -128,16 +128,11 @@ def takes(item):
 
 def bare_form(form, info):
     """kern `LanguageInfo.bareForm` of a `languages.json` entry: [form] without the first citation prefix
-    or detachable particle it starts with (de `sich `), else with its reflexive ending traded for the bare
-    infinitive's (es `ponerse` -> `poner`), else None."""
+    or detachable particle it starts with (de `sich `), else None."""
     trimmed = form.strip()
     prefixes = info.get('optionalVerbPrefixes', []) + info.get('detachableParticles', [])
-    lead = next((trimmed[len(p):] for p in prefixes
+    return next((trimmed[len(p):] for p in prefixes
                  if len(trimmed) > len(p) and trimmed.lower().startswith(p.lower())), None)
-    if lead is not None:
-        return lead
-    return next((trimmed[:-len(ending)] + bare for ending, bare in info.get('reflexiveEndings', {}).items()
-                 if len(trimmed) > len(ending) and trimmed.lower().endswith(ending.lower())), None)
 
 
 def split_article(form, articles):

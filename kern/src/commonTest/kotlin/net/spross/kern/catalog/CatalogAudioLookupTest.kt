@@ -62,11 +62,10 @@ class CatalogAudioLookupTest {
         assertEquals("audio/de/sich_waschen.mp3", pack.pronunciation("de", "sich waschen").recordingPath)
     }
 
-    /** A reflexive infinitive with no recording of its own is heard as its bare infinitive. */
+    /** A reflexive infinitive is another word than its bare infinitive, so it never plays that one's recording. */
     @Test
-    fun aReflexiveInfinitiveFallsBackToItsBareInfinitive() {
-        val spanish = """"es": { "name": "Español", "englishName": "Spanish", "flag": "🇪🇸",
-                                 "reflexiveEndings": { "rse": "r" } },"""
+    fun aReflexiveInfinitiveNeverPlaysItsBareInfinitive() {
+        val spanish = """"es": { "name": "Español", "englishName": "Spanish", "flag": "🇪🇸" },"""
         val files = Fixture.files + AudioFixture.files + mapOf(
             "languages.json" to Fixture.files.getValue("languages.json").replaceFirst("{", "{ $spanish"),
             "audio/es/manifest.json" to """
@@ -78,7 +77,7 @@ class CatalogAudioLookupTest {
             """.trimIndent(),
         )
         val pack = Catalog.load(MapCatalogSource(files))
-        assertEquals("audio/es/put.mp3", pack.pronunciation("es", "ponerse").recordingPath)
+        assertNull(pack.pronunciation("es", "ponerse").recordingPath)
     }
 
     /**

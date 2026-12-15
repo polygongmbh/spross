@@ -1375,18 +1375,6 @@
       "sha256": "25eff32771174277f88bc3ba3da5afd68b265c5e57853a6cc2a0ce5e3ea137d7",
       "source": "LL-Q1321 (spa)-Rodrigo5260-aeropuerto.wav"
     },
-    "afeitar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/afeitar.mp3",
-      "gain": 0.1,
-      "gate": -72.7,
-      "lead": 250,
-      "matches": "afeitar",
-      "mos": 3.13,
-      "pesq": 3.46,
-      "sha256": "cce220c25762fe3181960f9612cb55d7e8fee28f8cfbe338c5b6e0714ad9ff38",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-afeitar.wav"
-    },
     "afilado": {
       "author": "Guergana",
       "file": "words/afilado.mp3",
@@ -2623,18 +2611,6 @@
       "sha256": "f2eea3bd594a3fe2d8400a0cf07ee69dbb8076ee2e5b3d2267f06e0bfcd16a3a",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-camarero.wav"
     },
-    "cambiar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/cambiar.mp3",
-      "gain": -1.5,
-      "gate": -70.0,
-      "lead": 280,
-      "matches": "cambiar",
-      "mos": 2.63,
-      "pesq": 3.48,
-      "sha256": "5b5b73075159af4a3b2dc604f956f236c20401175b84b71b536c07fd9bf19a68",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-cambiar.wav"
-    },
     "cambio": {
       "author": "AdrianAbdulBaha",
       "file": "words/cambio.mp3",
@@ -2848,18 +2824,6 @@
       "pesq": 3.54,
       "sha256": "73f4e5dd105ce5467fbb41e5d995f49e34f7a46b2b0693ae59739f004fd8b9f6",
       "source": "LL-Q1321 (spa)-Rubýñ-casado.wav"
-    },
-    "casar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/casar.mp3",
-      "gain": -1.5,
-      "gate": -72.8,
-      "lead": 280,
-      "matches": "casar",
-      "mos": 3.33,
-      "pesq": 2.89,
-      "sha256": "d83a66ae95aae588716534f9d9b52f36e394052b6d8353a4f519dc081cd82f52",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-casar.wav"
     },
     "casi": {
       "author": "AdrianAbdulBaha",
@@ -3874,31 +3838,6 @@
       "sha256": "efacc090e564712e979c261deb329a551074b260ad66ebee4dbda3ffe17efdde",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-despertador.wav"
     },
-    "despertar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/despertar.mp3",
-      "gain": 0.5,
-      "gate": -72.3,
-      "lead": 130,
-      "matches": "despertar",
-      "mos": 3.06,
-      "pesq": 3.17,
-      "sha256": "9e565e18cd6022ffa063052936d3e415cad4afded62da5a87d5c2383670a5aac",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-despertar.wav"
-    },
-    "desvestir": {
-      "author": "Emanuelps27",
-      "cap": 3.8,
-      "file": "words/desvestir.mp3",
-      "gain": 2.7,
-      "gate": -60.5,
-      "lead": 170,
-      "matches": "desvestir",
-      "mos": 2.83,
-      "pesq": 2.93,
-      "sha256": "155d9808d19806fc0341b9a288605b6fe12102c2a0033ecc81a120dac9386ae6",
-      "source": "LL-Q1321 (spa)-Emanuelps27-desvestir.wav"
-    },
     "detrás": {
       "author": "AdrianAbdulBaha",
       "file": "words/detru00e1s.mp3",
@@ -4459,18 +4398,6 @@
       "pesq": 1.44,
       "sha256": "82cca91066cd0b928ce4e2a1fe254a7389738df7479b654567955c32c4c67339",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-equipo.wav"
-    },
-    "equivocar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/equivocar.mp3",
-      "gain": 4.0,
-      "gate": -71.2,
-      "lead": 210,
-      "matches": "equivocar",
-      "mos": 3.16,
-      "pesq": 1.65,
-      "sha256": "99c802c0d478a5f5fc0d40ad3d38116533cef3ddc10f7849c8e0ccc20a0723af",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-equivocar.wav"
     },
     "error": {
       "author": "AdrianAbdulBaha",
@@ -6279,18 +6206,6 @@
       "pesq": 3.15,
       "sha256": "3c92e1fe36ee333ecf72c15bdb1a9f9e4a44f988ebe4d7507803a74736bd4ca0",
       "source": "LL-Q1321 (spa)-Eavqwiki-manzana.wav"
-    },
-    "maquillar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/maquillar.mp3",
-      "gain": 1.9,
-      "gate": -75.4,
-      "lead": 220,
-      "matches": "maquillar",
-      "mos": 3.4,
-      "pesq": 2.51,
-      "sha256": "5f173a856c741263f3d6f7750e27909d23918dfd622631bd12a8b1f05470b31a",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-maquillar.wav"
     },
     "mar": {
       "author": "GlyphEnjoyer",
@@ -8599,18 +8514,6 @@
       "sha256": "879f2383a0882f73c7f2024bd2e21885a520927e12b1166d1b5fd01db4af454a",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-regatear.wav"
     },
-    "relajar": {
-      "author": "Wikipedian-walker",
-      "file": "words/relajar.mp3",
-      "gain": 5.7,
-      "gate": -82.7,
-      "lead": 110,
-      "matches": "relajar",
-      "mos": 2.96,
-      "pesq": 3.16,
-      "sha256": "0a040c25739329f6e7b751d0ea8b100301d70b75d58720a07cdf77acf4b98f6d",
-      "source": "LL-Q1321 (spa)-Wikipedian-walker-relajar.wav"
-    },
     "reloj": {
       "author": "AdrianAbdulBaha",
       "file": "words/reloj.mp3",
@@ -8730,18 +8633,6 @@
       "pesq": 2.2,
       "sha256": "1abacefc6b5f79bbf1a0270b35017699d7ea11ef1f5a779259fa590119517620",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-restaurante.wav"
-    },
-    "reunir": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/reunir.mp3",
-      "gain": 5.0,
-      "gate": -69.4,
-      "lead": 160,
-      "matches": "reunir",
-      "mos": 2.83,
-      "pesq": 1.23,
-      "sha256": "146bc2eb182a61b3beef7243101c6d76c839b64528526e0be64a7abd4c6b2414",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-reunir.wav"
     },
     "reír": {
       "author": "Anonymât",
@@ -9037,18 +8928,6 @@
       "sha256": "c46005a938f2e0de9c807db62855692cdb35ff08fb0e364266417ac3b7623302",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-sartén.wav"
     },
-    "secar": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/secar.mp3",
-      "gain": 0.1,
-      "gate": -72.8,
-      "lead": 190,
-      "matches": "secar",
-      "mos": 3.32,
-      "pesq": 2.65,
-      "sha256": "c4a2b6ec0682d574cd525eae55aba8e73a422481415d8705a2ad89654908f325",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-secar.wav"
-    },
     "seco": {
       "author": "Rodelar",
       "file": "words/seco.mp3",
@@ -9144,18 +9023,6 @@
       "pesq": 2.76,
       "sha256": "8989cacd83733ea0dfda487a36ec146147c274044fc54c251416342096f02ac8",
       "source": "LL-Q1321 (spa)-Sinaloa-sentarse.wav"
-    },
-    "sentir": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/sentir.mp3",
-      "gain": 5.0,
-      "gate": -71.7,
-      "lead": 220,
-      "matches": "sentir",
-      "mos": 3.23,
-      "pesq": 2.27,
-      "sha256": "29306ae04319f0306ab285ee205ea040ee02c55eec73e9670b7c577125c186b5",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-sentir.wav"
     },
     "ser humano": {
       "author": "Rodelar",

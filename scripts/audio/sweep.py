@@ -12,7 +12,7 @@ single file's score strays by a few tenths; against a squashed incumbent it only
 clearly worse, and against a refused, doubted, one-sided, overlong or under-floor one any passable take
 wins. A voice the language already ships `ESTABLISHED_TAKES` of beats a slightly better stranger.
 Where no take of a word's whole form wins, the takes of its bare form (`bare_form`: de `sich irren` →
-`irren`, es `ponerse` → `poner`) compete under the same bar, unless that
+`irren`) compete under the same bar, unless that
 bare form ships a recording of its own; a winner is staged to ship under the bare form, which playback
 falls back to, in place of the whole form's entry.
 

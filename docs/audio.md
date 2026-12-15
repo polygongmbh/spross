@@ -8,9 +8,11 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   Kern matches recordings by the form on screen, never by concept,
   so a rotated synonym is never answered with the canonical word.
   One exception: a form with no recording of its own plays one of its bare form,
-  without its leading citation prefix or particle or with its reflexive ending traded for the bare infinitive's
-  (sw `piga simu` under `kupiga simu`, de `irren` under `sich irren`, es `poner` under `ponerse`;
-  `LanguageInfo.bareForm`, the `optionalVerbPrefixes`, `detachableParticles` and `reflexiveEndings` of `languages.json`).
+  without its leading citation prefix or particle
+  (sw `piga simu` under `kupiga simu`, de `irren` under `sich irren`;
+  `LanguageInfo.bareForm`, the `optionalVerbPrefixes` and `detachableParticles` of `languages.json`).
+  A reflexive infinitive never plays its bare infinitive (es `volverse` is not `volver`):
+  that is another word, and the device voice says the right one.
   Unmatched forms fall to the device voice;
   a target with neither stays silent.
   The drills' generated readings ("dreihundertsiebenundvierzig") use the voice.

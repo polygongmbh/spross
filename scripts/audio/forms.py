@@ -150,9 +150,9 @@ def titled_as(name, form):
 
 def variants(text, lang):
     """Surface forms to try against the recording index, best first; a stressed form's own
-    spelling first, then the same forms without the stress mark. A verb's citation prefix, a
-    detachable particle or a reflexive ending (`bare_form`: sw `ku-`/`kw-`, en `to `, de `sich `,
-    es `-se`) is one the recordings may lack, tried after the whole form, as is a Swahili adjective's leading `-`;
+    spelling first, then the same forms without the stress mark. A verb's citation prefix or a
+    detachable particle (`bare_form`: sw `ku-`/`kw-`, en `to `, de `sich `) is one the recordings may
+    lack, tried after the whole form, as is a Swahili adjective's leading `-`;
     Spanish opens exclamations with `¡`/`¿`, which nobody pronounces."""
     t = re.sub(r'[\s!?.,;:]+$', '', unicodedata.normalize('NFC', text.strip()))
     out = [t.lower()]
