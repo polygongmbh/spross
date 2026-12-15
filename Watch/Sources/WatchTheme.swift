@@ -18,7 +18,7 @@ enum WatchTheme {
     static let colors = Colors()
 
     struct Colors {
-        let accent = Color(watchHex: 0xC4501A)   // clay
+        let accent = Color(watchHex: 0xD6581C)   // clay
         let teal = Color(watchHex: 0x6FCFE8)     // ocean
         let success = Color(watchHex: 0x8AE39B)  // forest
         // why: the phone keeps wrong off its cards, but a glance-long wrist answer

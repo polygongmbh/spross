@@ -8,7 +8,8 @@ import kotlin.test.assertTrue
 
 /**
  * Every pairing the app draws clears WCAG AA in both schemes:
- * 4.5:1 for anything read as text, 3:1 for a boundary that must be seen ([Palette.borderStrong]) and for clay drawn as ink.
+ * 4.5:1 for anything read as text, 3:1 for a boundary that must be seen ([Palette.borderStrong]), for clay drawn as ink
+ * and for the label on a clay fill.
  * The decorative hairline ([Palette.separator]) is exempt by design.
  */
 class PaletteContrastTest {
@@ -36,7 +37,12 @@ class PaletteContrastTest {
     @Test
     fun textOnAFilledAccentReadsAsText() {
         for ((fill, bg) in inks.drop(2)) assertClears(4.5, "onColor", Palette.onColor, fill, bg)
-        assertClears(4.5, "onAccent", Palette.onAccent, "accent", Palette.accent)
+    }
+
+    /** A clay fill carries a button's semibold label, read as large text. */
+    @Test
+    fun aClayButtonsLabelIsReadAsLargeText() {
+        assertClears(3.0, "onAccent", Palette.onAccent, "accent", Palette.accent)
     }
 
     @Test

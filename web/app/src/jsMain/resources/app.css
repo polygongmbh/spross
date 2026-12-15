@@ -2,14 +2,14 @@
 :root {
   color-scheme: light dark;
   --bg: #F2F1EA; --surface: #FBFBF6; --tint: #E5E8DE; --separator: #D3D6CA; --text: #1E2620; --text-2: #4F584E;
-  --accent: #A23B0B; --forest: #256232; --ochre: #87510A; --brick: #70211E; --ocean: #0D566E;
+  --accent: #D6581C; --forest: #256232; --ochre: #87510A; --brick: #70211E; --ocean: #0D566E;
   --font: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 1rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000; --surface: #1C231E; --tint: #27302A; --separator: #3A443D; --text: #E9F0EA; --text-2: #ADBBAF;
-    --accent: #C4501A; --forest: #8AE39B; --ochre: #F2C078; --brick: #F08D86; --ocean: #6FCFE8;
+    --accent: #D6581C; --forest: #8AE39B; --ochre: #F2C078; --brick: #F08D86; --ocean: #6FCFE8;
   }
 }
 * { box-sizing: border-box; }

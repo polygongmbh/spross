@@ -42,11 +42,11 @@ object Palette {
     // Accents — ink strength.
 
     /**
-     * Clay — the app's fill more than its ink: dark mode's is a calm mid clay that carries
-     * the system's white button label, and where it is drawn as ink (a selected tab, a link)
-     * it owes the 3:1 of a control rather than body text's 4.5:1.
+     * Clay — the app's fill more than its ink, and the one accent alike in both schemes:
+     * a mid clay that carries a light button label at large text's 3:1, and where it is drawn as ink
+     * (a selected tab, a link) owes the 3:1 of a control rather than body text's 4.5:1.
      */
-    val accent = Swatch(0xA23B0B, 0xC4501A)
+    val accent = Swatch(0xD6581C, 0xD6581C)
     val teal = Swatch(0x0D566E, 0x6FCFE8) // ocean
     val success = Swatch(0x256232, 0x8AE39B) // forest
     val amber = Swatch(0x87510A, 0xF2C078) // ochre — a near miss, or an answer shown

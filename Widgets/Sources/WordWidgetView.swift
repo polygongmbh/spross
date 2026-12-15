@@ -243,7 +243,7 @@ extension Color {
 }
 
 enum WidgetColors {
-    static let accent = Color(light: 0xA23B0B, dark: 0xC4501A)
+    static let accent = Color(light: 0xD6581C, dark: 0xD6581C)
     static let success = Color(light: 0x256232, dark: 0x8AE39B)
     static let der = Color(light: 0x134E85, dark: 0x90CBFF)
     static let die = Color(light: 0x9A2050, dark: 0xFF9EC0)
