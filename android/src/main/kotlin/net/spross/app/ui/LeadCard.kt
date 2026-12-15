@@ -66,6 +66,7 @@ fun LeadCard(
         // The round with reviews still due; an extra one once none are (kern's `roundInstead`).
         standing.roundInstead?.let { round ->
             OutlinedButton(
+                colors = secondaryActionColors(),
                 onClick = { if (round == RoundStart.Due) model.startSession() else model.startExtraSession() },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,

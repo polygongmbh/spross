@@ -96,7 +96,7 @@ internal fun DeviceSignInSheet(chrome: Chrome, sync: SyncStanding, onDismiss: ()
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.medium),
                 )
             } else {
-                OutlinedButton(onClick = scan, enabled = !sync.busy) { Text(chrome.settingsSyncScan) }
+                OutlinedButton(onClick = scan, enabled = !sync.busy, colors = secondaryActionColors()) { Text(chrome.settingsSyncScan) }
             }
             if (cameraFailed) SyncErrorText(chrome.settingsSyncErrorCamera)
             OutlinedTextField(

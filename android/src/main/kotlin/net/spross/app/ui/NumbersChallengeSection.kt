@@ -67,6 +67,7 @@ fun NumbersChallengeSection(model: AppModel, picks: NumbersMode) {
         OverviewHeading(chrome.trainerChallengeTitle)
         OverviewNote(chrome.trainerChallengeHint.format(TimedRun.SECONDS))
         OutlinedButton(
+            colors = secondaryActionColors(),
             onClick = { NumbersChallenge.create(picks, Random.Default)?.let(model::startChallenge) },
             enabled = offered,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -94,6 +95,7 @@ fun NumbersChallengeSection(model: AppModel, picks: NumbersMode) {
                 modifier = Modifier.weight(1f),
             )
             OutlinedButton(
+                colors = secondaryActionColors(),
                 onClick = accept,
                 enabled = code.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),

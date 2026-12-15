@@ -98,7 +98,7 @@ struct BoxSearchView: View {
                     .font(Theme.typography.body)
                     .foregroundStyle(Theme.colors.textSecondary)
                 Button("box.search.writeOwn \(query)") { writingOwnWord = true }
-                    .buttonStyle(.bordered)
+                    .secondaryAction()
             }
             .padding(.top, Theme.spacing.lg)
         } else {

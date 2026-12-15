@@ -222,6 +222,7 @@ fun SessionExitButtons(
 @Composable
 private fun RowScope.SecondaryAction(label: String, icon: ImageVector, onClick: () -> Unit) {
     OutlinedButton(
+        colors = secondaryActionColors(),
         onClick = onClick,
         modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,

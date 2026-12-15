@@ -130,6 +130,7 @@ fun SessionCard(model: AppModel, standing: HomeStanding, streak: Int, health: St
         // day unworked; kern says when the two are different enough to offer both.
         if (offer.shortRound > 0) {
             OutlinedButton(
+                colors = secondaryActionColors(),
                 onClick = { model.startShortSession() },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
@@ -166,6 +167,7 @@ fun DoneCard(model: AppModel, standing: HomeStanding, streak: Int, health: Strea
         // done state with active cards; hidden only when the box can compose nothing at all.
         if (standing.canPracticeMore) {
             OutlinedButton(
+                colors = secondaryActionColors(),
                 onClick = { model.startExtraSession() },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,

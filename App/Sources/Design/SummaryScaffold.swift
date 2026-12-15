@@ -211,6 +211,6 @@ struct SessionExitButtons: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .buttonStyle(.bordered)
+        .secondaryAction()
     }
 }

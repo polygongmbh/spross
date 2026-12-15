@@ -2,6 +2,8 @@ package net.spross.app.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -275,3 +277,8 @@ fun SprossTheme(content: @Composable () -> Unit) {
         )
     }
 }
+
+/** A secondary action's outlined button: its label in the subtext grey, since clay as text falls short of text contrast. */
+@Composable
+fun secondaryActionColors(): ButtonColors =
+    ButtonDefaults.outlinedButtonColors(contentColor = Theme.colors.textSecondary)

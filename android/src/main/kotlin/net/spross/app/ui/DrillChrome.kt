@@ -82,6 +82,7 @@ fun DrillStreakLine(
 @Composable
 fun DrillStopOffer(chrome: Chrome, onClick: () -> Unit) {
     OutlinedButton(
+        colors = secondaryActionColors(),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,

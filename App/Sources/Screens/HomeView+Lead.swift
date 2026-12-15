@@ -32,7 +32,7 @@ extension HomeView {
                 Button("home.suggestion.wordsInstead") {
                     if round == .due { model.startSession() } else { model.startExtraSession() }
                 }
-                .buttonStyle(.bordered)
+                .secondaryAction()
             }
         }
         .homeCard()

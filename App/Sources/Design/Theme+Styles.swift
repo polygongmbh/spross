@@ -13,6 +13,12 @@ extension View {
         )
     }
 
+    /// A secondary action: the system's tinted button, its label in the subtext grey,
+    /// since clay as text on its own pale tint falls short of text contrast.
+    func secondaryAction() -> some View {
+        buttonStyle(.bordered).modifier(SecondaryActionLabel())
+    }
+
     /// A field's or input row's surface: the control corner, filled, with a hairline edge.
     func controlSurface() -> some View {
         background(
@@ -63,5 +69,13 @@ struct ChipButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+private struct SecondaryActionLabel: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(isEnabled ? AnyShapeStyle(Theme.colors.textSecondary) : AnyShapeStyle(.tertiary))
     }
 }

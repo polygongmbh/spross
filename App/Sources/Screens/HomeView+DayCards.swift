@@ -37,7 +37,7 @@ extension HomeView {
                 Button("home.offer.shortRound") {
                     model.startShortSession()
                 }
-                .buttonStyle(.bordered)
+                .secondaryAction()
             }
         }
         .homeCard()
@@ -113,7 +113,7 @@ extension HomeView {
                 Button("home.done.extraRound") {
                     model.startExtraSession()
                 }
-                .buttonStyle(.bordered)
+                .secondaryAction()
             }
             // Under the button: what comes next is the card's smallest item.
             tomorrowText
