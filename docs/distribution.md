@@ -157,6 +157,8 @@ Debug builds bundle every recording and fetch nothing.
 `scripts/audio-packs.py upload`, the tag's step before the archive, packages and uploads each language whose manifest changed,
 then puts each new version into the app's iOS review draft in App Store Connect, opening one where none is.
 The tag `audio-pack/<lang>/<manifest hash>` marks an uploaded manifest, so an unchanged pack is never uploaded again.
+A patch release uploads none: each upload is another review, so changed packs wait for the next minor or major,
+and `scripts/audio-packs.py upload` run by hand with the App Store Connect key sends them with a patch where one needs them.
 Apple serves a pack version independently of the build:
 internal TestFlight testers get the newest processed version at once,
 while external testers and the App Store get a version only after review.
