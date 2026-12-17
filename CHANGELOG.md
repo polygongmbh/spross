@@ -1,20 +1,14 @@
 # Changelog
-Curated user-facing changes by version, newest first: a `Summary:` and a `Zusammenfassung:` line, then one sentence per entry.
+Curated user-facing changes by version, newest first: one sentence per entry, with `Summary:` and `Zusammenfassung:` lines only on versions of three or more bullets.
 Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
 ## 11.0.2 — 2026-12-17
 
-Summary: The volume buttons keep one volume while a round reads words aloud.
-Zusammenfassung: Die Lautstärketasten bleiben während einer Runde auf einer Lautstärke.
-
 - The volume buttons keep one volume while a round reads words aloud.
 
 ## 11.0.1 — 2026-12-15
-
-Summary: On iPhone, words read aloud keep one steady volume, the same as the words you tap.
-Zusammenfassung: Auf dem iPhone klingen vorgelesene Wörter in einer gleichmäßigen Lautstärke, genau wie die Wörter, die du antippst.
 
 - On iPhone, words read aloud by themselves now play at the same volume as a word you tap, and the speaker in the top bar silences them.
 
@@ -32,9 +26,6 @@ Zusammenfassung: Runden gehen schneller mit Bedeutungen zum Antippen und Paaren 
 - Importing a backup now adds it to the progress already on your phone instead of replacing it.
 
 ## 10.0.1 — 2026-12-11
-
-Summary: Your music keeps playing while you learn with Spross.
-Zusammenfassung: Deine Musik spielt weiter, während du mit Spross lernst.
 
 - Your music keeps playing when you open Spross, and only dips while a word is read aloud.
 

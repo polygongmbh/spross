@@ -63,18 +63,22 @@ fi
 
 # The section may already be cut by hand; only an untouched '## Unreleased' is renamed.
 if ! grep -q "^## $VERSION\( \|$\)" CHANGELOG.md; then
-  BODY=$(awk '/^## Unreleased/ { inside = 1; next } inside && /^## / { exit } inside' CHANGELOG.md | tr -d ' \n')
+  SECTION=$(awk '/^## Unreleased/ { inside = 1; next } inside && /^## / { exit } inside' CHANGELOG.md)
+  BODY=$(printf '%s\n' "$SECTION" | tr -d ' \n')
   if [ -z "$BODY" ]; then
     echo "error: '## Unreleased' is empty — write what moved for the LEARNER first" >&2
     echo "       (what earns an entry: docs/release.md)" >&2
     exit 1
   fi
-  for LINE in Summary Zusammenfassung; do
-    awk '/^## Unreleased/ { inside = 1; next } inside && /^## / { exit } inside' CHANGELOG.md | grep -q "^$LINE: " || {
-      echo "error: '## Unreleased' has no '$LINE:' line — the version in one sentence (docs/release.md)" >&2
-      exit 1
-    }
-  done
+  ENTRIES=$(printf '%s\n' "$SECTION" | awk '/^- / { n++ } END { print n + 0 }')
+  if [ "$ENTRIES" -ge 3 ]; then
+    for LINE in Summary Zusammenfassung; do
+      printf '%s\n' "$SECTION" | grep -q "^$LINE: " || {
+        echo "error: '## Unreleased' has no '$LINE:' line — the version in one sentence (docs/release.md)" >&2
+        exit 1
+      }
+    done
+  fi
   awk -v v="$VERSION" -v d="$(date +%F)" '
     /^## Unreleased/ && !done { print "## Unreleased"; print ""; print "## " v " — " d; done = 1; next }
     { print }

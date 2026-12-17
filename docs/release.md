@@ -32,7 +32,7 @@ These rules follow the shared guidelines' `release-notes.md`, in the learner's w
 An entry lands under `## Unreleased` with the work it describes;
 `release.sh` renames that heading to `## VERSION — YYYY-MM-DD` and refuses an empty one.
 
-- Each version opens with a `Summary:` and a `Zusammenfassung:` line: the version in one sentence, in the learner's words.
+- A version with three or more substantial bullets opens with a `Summary:` and a `Zusammenfassung:` line: the version in one sentence, in the learner's words.
 - An entry names something new: a mode, a drill, a screen, an area.
   A refinement of what was there stays in its commit message —
   a card added or corrected, a recording, wording, layout, look, a setting, a tolerance, a fallback, a polish.
