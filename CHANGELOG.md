@@ -4,7 +4,12 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-- The volume buttons now stay on the same volume while a round reads words aloud, instead of jumping between your ringer and media volume between words.
+## 11.0.2 — 2026-12-17
+
+Summary: The volume buttons keep one volume while a round reads words aloud.
+Zusammenfassung: Die Lautstärketasten bleiben während einer Runde auf einer Lautstärke.
+
+- The volume buttons keep one volume while a round reads words aloud.
 
 ## 11.0.1 — 2026-12-15
 

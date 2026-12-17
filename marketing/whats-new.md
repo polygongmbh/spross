@@ -4,10 +4,8 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• Words read aloud now play at the same volume as the words you tap.
-• Smaller touches to the memory game, matching pairs, the trees and colors.
+• The volume buttons keep one volume while a round reads words aloud.
 
 ## de-DE
 
-• Vorgelesene Wörter spielen jetzt so laut wie die Wörter, die du antippst.
-• Feinschliff am Memory-Spiel, beim Paare-Zuordnen, an den Bäumen und an den Farben.
+• Die Lautstärketasten bleiben während einer Runde auf einer Lautstärke.
