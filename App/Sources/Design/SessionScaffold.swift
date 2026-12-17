@@ -25,6 +25,7 @@ struct SessionScaffold<Content: View>: View {
     var status: AnyView?
     var onClose: () -> Void = {}
     @ViewBuilder var content: Content
+    @Environment(\.scenePhase) private var scenePhase
 
     private var fraction: Double {
         guard total > 0 else { return 0 }
@@ -56,10 +57,21 @@ struct SessionScaffold<Content: View>: View {
             }
             .background(Theme.colors.background.ignoresSafeArea())
         }
+        // why: a run that reads aloud holds the audio while on screen and active, so the volume keys
+        // stay on the media volume between words and other audio stays ducked until it ends or mutes.
+        .onChange(of: holdsAudio && scenePhase == .active, initial: true) { _, hold in
+            if hold { AudioSession.holdRun() } else { AudioSession.releaseRun() }
+        }
+        .onDisappear { AudioSession.releaseRun() }
+    }
+
+    /// Whether this run makes a sound by itself right now.
+    private var holdsAudio: Bool {
+        speaksPastMute || (showsMuteButton && !Pronouncer.shared.muted)
     }
 
     private var volumeHint: some View {
-        VolumeHint(active: speaksPastMute || (showsMuteButton && !Pronouncer.shared.muted))
+        VolumeHint(active: holdsAudio)
     }
 
     private var topBar: some View {

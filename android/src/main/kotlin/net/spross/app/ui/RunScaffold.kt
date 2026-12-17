@@ -1,6 +1,8 @@
 package net.spross.app.ui
 
+import android.media.AudioManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -85,7 +87,15 @@ fun RunTopBar(
         SegmentsBar(outcomes, remaining, Modifier.weight(1f))
         if (showsMuteButton) ReadAloudSwitch(model)
     }
-    VolumeHint(model, active = speaksPastMute || (showsMuteButton && !model.pronouncer.muted))
+    val active = speaksPastMute || (showsMuteButton && !model.pronouncer.muted)
+    val activity = LocalActivity.current
+    // why: the keys follow the ringer whenever no word sounds, so a run that reads aloud
+    // points them at the media volume until it ends or mutes (`docs/audio.md`).
+    DisposableEffect(activity, active) {
+        if (active) activity?.volumeControlStream = AudioManager.STREAM_MUSIC
+        onDispose { activity?.volumeControlStream = AudioManager.USE_DEFAULT_STREAM_TYPE }
+    }
+    VolumeHint(model, active = active)
 }
 
 /**

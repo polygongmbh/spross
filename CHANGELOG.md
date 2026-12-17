@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- The volume buttons now stay on the same volume while a round reads words aloud, instead of jumping between your ringer and media volume between words.
+
 ## 11.0.1 — 2026-12-15
 
 Summary: On iPhone, words read aloud keep one steady volume, the same as the words you tap.

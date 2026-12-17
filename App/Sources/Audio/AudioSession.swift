@@ -4,7 +4,8 @@ import SprossKern
 /// The audio session's category: `.playback` for every sound, so words, taps and chimes share the media volume;
 /// `.ambient`, the one category the silent switch mutes, plays at the ringer volume.
 /// The top bar's read-aloud switch is the app's mute (`docs/audio.md`).
-/// Each word holds the session only while it sounds (`beginWord`), ducking other audio.
+/// A run that reads aloud holds the session from start to end (`holdRun`), ducking other audio for its length;
+/// outside a run, each word holds it only while it sounds (`beginWord`).
 @MainActor
 enum AudioSession {
 
@@ -18,7 +19,7 @@ enum AudioSession {
     /// Before a chime or a probe.
     static func usePlayback() {
         // why: a sound fired during a run or a word would otherwise change the session under it.
-        guard !listening, !holding else { return }
+        guard !listening, !holding, !running else { return }
         change { session in
             // why: a redundant set still posts a route change.
             guard session.category != .playback || session.categoryOptions != idle else { return }
@@ -45,9 +46,10 @@ enum AudioSession {
         tokens += 1
         let token = tokens
         waiting = (token, play)
+        let held = running
         change { session in
-            try? session.setCategory(.playback, mode: .voicePrompt,
-                                     options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
+            // why: a held run already has the category; activating again revives it after a call ended the activation.
+            if !held { setWordCategory(session) }
             try? session.setActive(true)
             DispatchQueue.main.async { MainActor.assumeIsolated { resume(token) } }
         }
@@ -59,6 +61,40 @@ enum AudioSession {
         guard holding else { return }
         holding = false
         waiting = nil
+        guard !running else { return }
+        handBack()
+    }
+
+    /// Whether a reading run holds the session, from `holdRun` to `releaseRun`.
+    private static var running = false
+
+    /// Holds the session for a run that reads aloud, so the volume keys stay on the media volume between words
+    /// and other audio stays ducked, or spoken audio paused, until `releaseRun`.
+    static func holdRun() {
+        guard !running, !listening else { return }
+        running = true
+        change { session in
+            setWordCategory(session)
+            try? session.setActive(true)
+        }
+    }
+
+    /// Hands the run's session back: ducked music comes back up and paused audio resumes.
+    static func releaseRun() {
+        guard running else { return }
+        running = false
+        guard !holding else { return }
+        handBack()
+    }
+
+    /// The category a word sounds under: ducking music and pausing spoken audio, as a navigation prompt does.
+    private nonisolated static func setWordCategory(_ session: AVAudioSession) {
+        try? session.setCategory(.playback, mode: .voicePrompt,
+                                 options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
+    }
+
+    /// Deactivates and restores the mixing category for the next sound.
+    private static func handBack() {
         change { session in
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
             try? session.setCategory(.playback, mode: .default, options: idle)
@@ -86,6 +122,7 @@ enum AudioSession {
     static func useListening() {
         guard !listening else { return }
         listening = true
+        running = false
         holding = false
         waiting = nil
         change { session in

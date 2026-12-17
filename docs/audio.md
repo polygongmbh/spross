@@ -64,8 +64,13 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   Android ducks every word (transient may-duck focus, `WordAudioFocus`).
   iOS plays every sound under `.playback`, so words and chimes share the media volume (`AudioSession`):
   `.ambient`, the one category the silent switch mutes, plays at the ringer volume and cannot duck.
-  As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends,
-  so nothing holds the audio between words.
+  As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends.
+- **A run that reads aloud keeps the volume keys on the media volume from its start to its end.**
+  The keys follow the ringer whenever the app holds no audio, so between words they would flip from one volume to the other.
+  On iOS such a run holds the session for its length (`AudioSession.holdRun`):
+  music stays ducked under the whole run and a podcast pauses until it ends, as nobody follows a podcast through a review read aloud.
+  On Android the run points the keys at the media stream, and each word still ducks on its own.
+  Muting, leaving or backgrounding the run hands the audio back; a tap while muted holds it for its one word.
   A listening run takes the audio over instead.
   The audio setting's hint line names the gesture once.
 - **A speaker icon marks a word that sounds on a card or drill; elsewhere the content is the control.**
