@@ -54,6 +54,11 @@ EMULATOR="$SDK/emulator/emulator"
   exit 1
 }
 
+# why: the Android emulator bundles no Wayland Qt plugin; Xwayland is the graphical Qt backend on Linux Wayland desktops.
+if [ "$(uname -s)" = Linux ] && [ "${QT_QPA_PLATFORM:-}" = wayland ]; then
+  export QT_QPA_PLATFORM=xcb
+fi
+
 # The SDK's own adb, not whatever PATH offers — same root as the emulator, so the
 # two can never be a version apart. `-e` resolves "the one emulator", so a
 # plugged-in phone never catches the install.
