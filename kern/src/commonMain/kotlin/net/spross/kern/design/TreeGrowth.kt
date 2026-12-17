@@ -24,10 +24,8 @@ import kotlin.math.sqrt
 // How far the tree has forked is its vigor, in generations: the youngest wood is short,
 // and a twig forks once it is full length. Marks hang along every limb but the trunk.
 
-/** The fewest twigs the first marks open, buds or not. */
+/** The fewest twigs the first marks open, buds or not, and the marks each of them may hold before a bud opens another. */
 private const val SPREAD = 3
-/** The marks a twig holds before a bud opens another: a bud's two leaflets are long for the twig, so more than two crowd its tip. */
-private const val BUDS_PER_TWIG = 2
 
 /** A limb marks hang on; [tip] if it forks no further. */
 private class Carrier(val limb: Int, val tip: Boolean)
@@ -99,37 +97,43 @@ internal class TreeGrowth(private val seed: Long, private val vigor: Double) {
      * the reach shrinking as the crown fills, so they spread over the whole crown.
      * The rest go to whichever carrier holds the fewest for its weighted length, and so do the
      * last [buds] of the first [marks]: a bud is too small to show a twig of its own,
-     * and hangs outermost on the twig it shares — once [SPREAD] twigs show, and one for every [BUDS_PER_TWIG] marks,
+     * and hangs outermost on the twig it shares — once [SPREAD] twigs show, and one for every [SPREAD] marks,
      * so a crown still mostly in bud stands as a tree rather than one stick.
-     * The first limbs carry nothing while the tree has finer wood.
+     * The first limbs carry nothing once the tree has finer wood, and until then their share of the marks fades with the crown's [youth].
      */
     fun hang(count: Int, marks: Int, buds: Int): List<TreeSlot> {
-        val carriers = carriers.filter { limbs[it.limb].depth >= 2 }.ifEmpty { carriers }
+        val finest = carriers.filter { limbs[it.limb].depth >= 2 }.ifEmpty { carriers }
+        // why: while the crown is young its twigs are short stubs, so the first limbs carry marks too, in proportion to their youth;
+        // as the tree forks out, the marks move over to the finer wood.
+        val coarse = if (youth > 0) carriers - finest.toSet() else emptyList()
+        val carriers = finest
         if (count <= 0 || carriers.isEmpty()) return emptyList()
         fun chord(c: Carrier) = limbs[c.limb].let { hypot(it.endX - it.startX, it.endY - it.startY) }.coerceAtLeast(1e-6)
         fun rank(c: Carrier) = abs(limbs[c.limb].endX - limbs[c.limb].startX) / chord(c) + if (c.tip) 0 else 1
         val pending = carriers.sortedByDescending(::rank).toMutableList()
         var reach = 2 * carriers.sumOf(::chord) / carriers.size
         val outer = carriers.associateWith { at(it, 0.95) }
-        val dealt = mutableListOf<Carrier>()
+        val spaced = mutableListOf<Carrier>()
         while (pending.isNotEmpty()) {
-            val free = pending.indexOfFirst { c -> dealt.all { distance(outer.getValue(it), outer.getValue(c)) >= reach } }
+            val free = pending.indexOfFirst { c -> spaced.all { distance(outer.getValue(it), outer.getValue(c)) >= reach } }
             if (free < 0 && reach > 1e-6) { reach *= 0.8; continue }
-            dealt += pending.removeAt(free.coerceAtLeast(0))
+            spaced += pending.removeAt(free.coerceAtLeast(0))
         }
+        val dealt = spaced + coarse
         // why: inner wood counts half its length, so the twigs carry most of the foliage.
-        val weights = dealt.map { chord(it) * if (it.tip) 1.0 else 0.5 }
+        val weights = dealt.mapIndexed { i, c -> chord(c) * (if (c.tip) 1.0 else 0.5) * (if (i < spaced.size) 1.0 else youth) }
         val held = IntArray(dealt.size)
         var used = 0
+        fun open() = (0 until used) + (spaced.size until dealt.size)
         val order = List(count) { n ->
-            val fresh = used < dealt.size && (n < max(max(SPREAD, marks / BUDS_PER_TWIG), marks - buds) || n >= marks)
-            val i = if (fresh) used++ else (0 until used).minBy { held[it] / weights[it] }
+            val fresh = used < spaced.size && (n < max(max(SPREAD, marks / SPREAD), marks - buds) || n >= marks)
+            val i = if (fresh) used++ else open().minBy { held[it] / weights[it] }
             i to held[i]++
         }
         // why: a twig grows from its tip — its buds hang outermost, the marks that leafed out further in.
         val bud = marks - buds until marks
         val place = IntArray(count)
-        for (i in 0 until used) {
+        for (i in open()) {
             val on = order.indices.filter { order[it].first == i }
             on.sortedBy { if (it in bud) 0 else 1 }.forEachIndexed { k, n -> place[n] = k }
         }
