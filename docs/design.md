@@ -15,6 +15,9 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
   Only the end of the flow commits, after the placement check and starting areas (`placement.md`).
   First-round coaching teaches each review card in place (`SessionCoach`, `Coaching`),
   including during the onboarding placement check.
+- A compact feature tour popover (`FeatureTour`, `FeatureTourSheet`) opens once on first arrival at Home,
+  and after future app updates that ship a new highlight (`FeatureHighlight.since`),
+  listing the mini-games, Memory, Listening (exposure by ear) and the Box, reopenable from Settings.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.
@@ -140,7 +143,7 @@ a second component takes a parameter tried and found not to fit.
   the pair and the tour, the Box's basics (sow or unsow an area, pause and wake a word), the day's round,
   progress kept in the browser from the first answer with no account, and links to both apps.
 - **The core loop only**: onboarding, the Box's basics, the round and sync;
-  drills, trees, listening and the widgets stay on the phones, so a change to them lands twice, not three times.
+  mini-games, trees, listening and the widgets stay on the phones, so a change to them lands twice, not three times.
 - **The round is the phones' round**, every rule from kern through the web app's facade (`net.spross.web`), none written in JavaScript;
   the browser keeps the backup document a sync carries, written after every answer and every Box change, and its import merges as the phones' does.
 - Free in beta, English chrome first, on desktop and phone browsers, served beside the sync server (`scripts/web-app.sh`);

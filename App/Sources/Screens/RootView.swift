@@ -30,13 +30,15 @@ struct RootView: View {
         // why: render chrome in the user's KNOWN language (German learners see
         // English) — SwiftUI resolves every Text/LocalizedStringKey against it.
         .environment(\.locale, model.knownLocale)
-        .paneSheet(isPresented: onboardingPresented) {
+        // why: the tour waits for onboarding to finish dismissing so two sheets never overlap.
+        .paneSheet(isPresented: onboardingPresented, onDismiss: { model.showTourIfDue() }) {
             // why: onboarding sets its own locale from the language being
             // picked, so it re-renders as the user changes the pick.
             OnboardingView(model: model)
                 .interactiveDismissDisabled()
         }
-        .fullScreenCover(isPresented: $model.sessionPresented) {
+        // why: when onboarding opens a first round, the tour appears once that round closes onto Home.
+        .fullScreenCover(isPresented: $model.sessionPresented, onDismiss: { model.showTourIfDue() }) {
             SessionView(model: model)
                 .environment(\.locale, model.knownLocale)
                 .measuresWindowPanes()
@@ -64,7 +66,7 @@ struct RootView: View {
         // streak's. The bar fills the selected glyph itself.
         TabView(selection: $tab) {
             NavigationStack {
-                HomeView(model: model, openBox: { area in
+                HomeView(model: model, isActive: tab == .home, openBox: { area in
                     boxArea = area
                     tab = .box
                 })
@@ -97,6 +99,10 @@ struct RootView: View {
         // why: a challenge link opens the numbers page, which hangs off Home.
         .onChange(of: model.pendingChallengeCode) { _, code in
             if code != nil { tab = .home }
+        }
+        // why: reopening the tour from Settings switches to Home so highlight taps open Memory, Listening or Box there.
+        .onChange(of: model.tourPage != nil) { _, shown in
+            if shown, tab != .home { tab = .home }
         }
     }
 

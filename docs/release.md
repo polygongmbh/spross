@@ -21,7 +21,8 @@ These rules follow the shared guidelines' `release-notes.md`, in the learner's w
 - A major breaks with what came before for good:
   a storage format that cannot be read back, a platform version left behind, a new way the app reaches the learner;
   or a release that reshapes much of what the learner meets at once, such as new ways to answer, a regrouped orchard and a new game together.
-- A minor adds something the learner can newly do or learn: a new area, drill, screen or mode.
+- A minor adds something the learner can newly do or learn: a new area, mini-game, screen or mode;
+  a major feature also earns a `FeatureHighlight` with its `since` version in `kern` (`FeatureTour`) so returning learners see it once after updating.
 - A patch refines what was there, however many learners meet it,
   and a feature reached from one button in a corner is one.
 - A version is major.minor, plus the patch only where it is not zero: 10.1, 10.1.2, 10.0.1, never 10.1.0.
@@ -33,7 +34,7 @@ An entry lands under `## Unreleased` with the work it describes;
 `release.sh` renames that heading to `## VERSION — YYYY-MM-DD` and refuses an empty one.
 
 - A version with three or more substantial bullets opens with a `Summary:` and a `Zusammenfassung:` line: the version in one sentence, in the learner's words.
-- An entry names something new: a mode, a drill, a screen, an area.
+- An entry names something new: a mode, a mini-game, a screen, an area.
   A refinement of what was there stays in its commit message —
   a card added or corrected, a recording, wording, layout, look, a setting, a tolerance, a fallback, a polish.
   A fix gets a line only where the learner saw something break, such as a crash or lost progress.

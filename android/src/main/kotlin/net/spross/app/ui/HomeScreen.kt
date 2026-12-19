@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,6 +15,7 @@ import java.util.Locale
 import java.util.TimeZone
 import net.spross.app.AppModel
 import net.spross.app.hasBriefing
+import net.spross.app.showTourIfDue
 import net.spross.app.startListening
 import net.spross.kern.box.StreakHealth
 import net.spross.kern.box.chromePart
@@ -30,6 +32,11 @@ import net.spross.kern.trainer.DayLead
 @Composable
 fun HomeScreen(model: AppModel) {
     val chrome = model.chrome
+    val versionName = appVersionName()
+    // why: arriving on Home with a loaded box opens the welcome or what's-new tour once per version.
+    LaunchedEffect(model.box) {
+        if (model.box != null) model.showTourIfDue(versionName)
+    }
     val stats = model.numbers.stats
     // The run's grade travels with its count: the card's flame and the strip's read one
     // answer, so they can never show two different states of the same day.
@@ -129,6 +136,7 @@ fun HomeScreen(model: AppModel) {
     }
     if (briefingOpen) BriefingSheet(model) { briefingOpen = false }
     if (rulesOpen && rules != null) RulesSheet(rules.title, rules.sections, anchor = null) { rulesOpen = false }
+    model.tourPage?.let { FeatureTourSheet(model, it, versionName) }
 }
 
 /** Home's primary pane stands beside Material's navigation rail. */

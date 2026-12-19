@@ -5422,125 +5422,6 @@
         }
       }
     },
-    "onboarding.tour.adaptive" : {
-      "comment" : "The onboarding line that says the difficulty follows the learner.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alles fängt leicht an, und Spross legt nach, sobald du sicherer wirst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything starts easy, and Spross adds more as you get it right."
-          }
-        }
-      }
-    },
-    "onboarding.tour.box" : {
-      "comment" : "The onboarding tour's line under the box's name: queuing an area picks the next words.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hier wählst du, was du lernst: Tipp auf den Pfeil neben einem Bereich, etwa Essen oder Tiere, und seine Wörter kommen als Nächstes. Wählst du nichts, fängt Spross mit Alltagswörtern an."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose what you learn: tap the arrow beside an area, like food or animals, and its words come next. Pick nothing and Spross starts with everyday words."
-          }
-        }
-      }
-    },
-    "onboarding.tour.home" : {
-      "comment" : "The onboarding tour's line under Home's name: today's round is the card at the top, the rest is extra.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipp oben auf die Karte für deine Runde von heute. Alles darunter kannst du zusätzlich üben."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the card at the top for today's round. Everything below it is extra practice."
-          }
-        }
-      }
-    },
-    "onboarding.tour.meadow" : {
-      "comment" : "The onboarding tour's line under the meadow's name: drills deepen one element at a time.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vertiefe einzelne Dinge: Zahlen, Buchstaben, Datum oder ganze Sätze. Übe, was noch wackelt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Practice one thing deeply: numbers, letters, dates or whole sentences. Pick whatever still feels shaky."
-          }
-        }
-      }
-    },
-    "onboarding.tour.round" : {
-      "comment" : "The onboarding paragraph: how a round is answered, and that the grade sets when a word returns.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du siehst ein Wort. Kennst du es? Erinnere dich kurz, dann wähl die Antwort und schreib es einmal ab, wenn du danebenlagst. Das entscheidet, wann es wiederkommt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You see a word and ask yourself: do you know it? Recall it for a moment, then pick the answer, and write it once if you missed. That decides when it comes back."
-          }
-        }
-      }
-    },
-    "onboarding.tour.round.title" : {
-      "comment" : "The heading of the onboarding paragraph that explains the first round.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine erste Runde"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your First Round"
-          }
-        }
-      }
-    },
-    "onboarding.tour.title" : {
-      "comment" : "The onboarding page that shows where things are, how a round is answered and that the difficulty follows the learner.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "So funktioniert Spross"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How Spross Works"
-          }
-        }
-      }
-    },
     "onboarding.welcome" : {
       "localizations" : {
         "de" : {
@@ -8341,6 +8222,22 @@
         }
       }
     },
+    "settings.tour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rundgang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Tour"
+          }
+        }
+      }
+    },
     "settings.update.button" : {
       "comment" : "The footer's door to newer builds — a noun, not an errand.",
       "localizations" : {
@@ -8464,6 +8361,118 @@
         }
       }
     },
+    "tour.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du findest diesen Rundgang jederzeit in den Einstellungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can reopen this anytime in Settings."
+          }
+        }
+      }
+    },
+    "tour.highlight.box" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Schwerpunkte oder füge eigene Wörter im Hain hinzu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick areas to focus on or add your own words in the Orchard"
+          }
+        }
+      }
+    },
+    "tour.highlight.listening" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass Wörter einfach nebenbei wirken – entspanntes Hören ohne Tippen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soak up words hands-free by ear — relaxed exposure anytime"
+          }
+        }
+      }
+    },
+    "tour.highlight.meadow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiele Minispiele auf der Wiese für Zahlen, Buchstaben, Datum und Sätze"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play mini-games on the Meadow for numbers, letters, dates, and sentences"
+          }
+        }
+      }
+    },
+    "tour.highlight.memory" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiele Paare finden mit deinen Wörtern – allein oder im Wechsel mit Freunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Memory with your words — solo or taking turns with friends"
+          }
+        }
+      }
+    },
+    "tour.welcome" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei Spross"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Spross"
+          }
+        }
+      }
+    },
+    "tour.whatsNew %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in Spross %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New in Spross %@"
+          }
+        }
+      }
+    },
     "trainer.challenge.accept" : {
       "localizations" : {
         "de" : {
@@ -8542,7 +8551,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My score in the Spross numbers drill: %lld. Can you beat it? Play the same questions here: %@"
+            "value" : "My score in the Spross numbers game: %lld. Can you beat it? Play the same questions here: %@"
           }
         }
       }

@@ -141,6 +141,8 @@ final class AppModel {
     var coachRulesOwed = false
     /// A challenge code a link opened the app with, until the numbers page takes it.
     var pendingChallengeCode: String?
+    /// The feature tour sheet standing over Home, nil when closed (`AppModel+Tour`).
+    var tourPage: FeatureTourPage?
     private(set) var autostartSession = false
     /// DEBUG hook: `-uitest-screen box` or `settings` opens that tab after launch,
     /// `finish` jumps a fresh session to its finish screen.

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The foot of the settings: the version, the feedback mail and the credits sheet.
+/// The foot of the settings: the version, the feedback mail, the tour and the credits sheet.
 struct SettingsAboutFooter: View {
     let model: AppModel
 
@@ -19,7 +19,7 @@ struct SettingsAboutFooter: View {
     }
 
     var body: some View {
-        // The two links carry their own thumb's height, so the stack adds no spacing
+        // The links carry their own thumb's height, so the stack adds no spacing
         // of its own — only the version line, which is read and not tapped, asks for one.
         VStack(spacing: 0) {
             Text(versionText)
@@ -34,6 +34,7 @@ struct SettingsAboutFooter: View {
                 }
                 .buttonStyle(.plain)
             }
+            tourButton
             creditsButton
         }
         .frame(maxWidth: .infinity)
@@ -43,6 +44,16 @@ struct SettingsAboutFooter: View {
             // chrome — hand it the locale the settings block renders in.
             CreditsView(model: model).environment(\.locale, locale)
         }
+    }
+
+    private var tourButton: some View {
+        Button {
+            model.showTour()
+        } label: {
+            LinkLabel("settings.tour", icon: "sparkles", font: Theme.typography.subheadline)
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.plain)
     }
 
     /// Attribution for the bundled pronunciation recordings — a license

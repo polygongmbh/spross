@@ -23,8 +23,7 @@ Against Duolingo: the learner sets the curriculum.
   and a reveal that teaches its synonyms.
 - **Known words are shelved fast** —
   the way a word is introduced lets one already known step aside after a single quick answer.
-- **Mini games** (the code's drills) for what single cards cannot teach:
-  numbers, the clock, dates, letters, countries, word order, opposites.
+- **Mini-games** (numbers, the clock, dates, letters, countries, word order, opposites) for what single cards cannot teach.
 - **Reminders on your terms** —
   off until you turn them on, then at the times you usually practice or at times you set.
 - **A companion to real speaking** —
@@ -51,7 +50,7 @@ because both asked the same box for it.
 | **iOS** | ![Spross on iOS — the Today screen](docs/screenshots/ios-home.png) | ![Spross on iOS — a review card](docs/screenshots/ios-session.png) | ![Spross on iOS — the box](docs/screenshots/ios-box.png) |
 | **Android** | ![Spross on Android — the Today screen](docs/screenshots/android-home.png) | ![Spross on Android — a review card](docs/screenshots/android-session.png) | ![Spross on Android — the box](docs/screenshots/android-box.png) |
 
-The drills stand on both phones too, each run on kern's rules.
+The mini-games stand on both phones too, each run on kern's rules.
 
 ## Install
 
@@ -88,7 +87,7 @@ how it is signed and published is `docs/distribution.md`.
   Engine contract: `kern/README.md`.
 - `App/` — SwiftUI app: design system (poster-derived theme), file-backed store
   (one document per target language), screens (Home, Box and Settings as tabs;
-  sessions and drills open over them).
+  sessions and mini-games open over them).
   The only target that links the Kotlin framework.
 - `Shared/`, `Watch/`, `Widgets/`, `WatchWidgets/` — decode-only Swift surfaces
   reading phone-built snapshots; no Kotlin linkage.

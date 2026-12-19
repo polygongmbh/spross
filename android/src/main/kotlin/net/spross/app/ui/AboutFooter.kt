@@ -32,10 +32,11 @@ import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.openAbout
+import net.spross.app.showTour
 import net.spross.kern.Legal
 
 /**
- * The box's foot: the two doors out of it, and under them the build that is running —
+ * The box's foot: the doors out of it, and under them the build that is running —
  * which is itself the door to a newer one.
  *
  * The version carries the update because an update is the thing it is ABOUT; a button
@@ -67,6 +68,7 @@ fun AboutFooter(model: AppModel) {
                 Legal.CONTACT_ADDRESS,
                 spoken = "${model.chrome.settingsFeedback} · ${Legal.CONTACT_ADDRESS}",
             ) { context.openFeedbackMail(version) }
+            FooterDoor(SprossIcons.Book, model.chrome.settingsTour) { model.showTour() }
             FooterDoor(SprossIcons.Info, model.chrome.settingsAbout) { model.openAbout() }
         }
         UpdateLine(model.chrome, version)
@@ -74,19 +76,25 @@ fun AboutFooter(model: AppModel) {
 }
 
 /**
- * The build that is running — the footer's stamp, and the subject a feedback mail rides in
- * on, wherever one is opened ([LegalSection]).
+ * The raw version string of the installed package (e.g. `"11.0"`).
  *
  * why: read off the installed package rather than BuildConfig — the app declares no
  * buildConfig feature, and this is the version the store actually shipped.
  */
 @Composable
-internal fun appVersion(): String {
+internal fun appVersionName(): String {
     val context = LocalContext.current
     return remember(context) {
-        "Spross v" + context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0"
     }
 }
+
+/**
+ * The build that is running — the footer's stamp, and the subject a feedback mail rides in
+ * on, wherever one is opened ([LegalSection]).
+ */
+@Composable
+internal fun appVersion(): String = "Spross v" + appVersionName()
 
 /**
  * One door: the mark of what kind it is, then its own name. [spoken] stands in for that

@@ -97,6 +97,8 @@ A session ends with at most one simulator or emulator running, the one the owner
   content (a British spelling goes in `accepts`, a British word in `teaches`; `catalog/areas/README.md`).
 - When working on localization, focus on idiomatic variants in each language rather than literal translation.
   For catalog translations, a literal match is important.
+- Avoid the industrial word "drill" in user-facing copy and docs (prefer "mini-games", "activities", or the game's name — learning is fun and adaptive),
+  and frame Listening as relaxed exposure by ear rather than practice.
 - Docs and code comments name things plainly by what they are — a button, a screen, a section;
   the display copy's narrative metaphor stays in chrome content.
   This binds identifiers and localization keys too — a key names its content or its function,

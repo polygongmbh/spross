@@ -3,6 +3,8 @@ import SprossKern
 
 struct HomeView: View {
     let model: AppModel
+    /// Whether Home is the active tab — keeps sheets presented here off a hidden tab.
+    var isActive = true
     /// Opens the Box at an area, or at the top for nil.
     var openBox: (String?) -> Void = { _ in }
 
@@ -14,6 +16,8 @@ struct HomeView: View {
     /// The conversation the app does not host (`BriefingSheet`).
     @State private var briefingPresented = false
     @State private var rulesPresented = false
+    /// Highlight tapped in the tour sheet, opened once the sheet finishes dismissing.
+    @State private var tourSelection: FeatureHighlight?
     /// What the hub has open; held here so the day's card can open a drill too.
     @State private var drillDestination: HubDestination?
     /// Bumped by a hub run's celebrated close.
@@ -61,11 +65,38 @@ struct HomeView: View {
             RulesSheetCover(model: model)
                 .environment(\.locale, locale)
         }
+        // why: opening Memory, Listening or Box waits for the tour sheet to finish dismissing.
+        .paneSheet(isPresented: tourPresented, onDismiss: openTourSelection) {
+            if let page = model.tourPage {
+                FeatureTourSheet(model: model, page: page) { tourSelection = $0 }
+                    .environment(\.locale, locale)
+            }
+        }
         // why: a challenge link opens the numbers page, which accepts the code itself.
         .onChange(of: model.pendingChallengeCode, initial: true) { _, code in
             guard code != nil else { return }
             drillDestination = TrainerHubView(model: model, destination: $drillDestination)
                 .destination(for: .numbers) ?? drillDestination
+        }
+        // why: first arrival at Home and updates with new highlights present the tour once.
+        .onAppear { model.showTourIfDue() }
+    }
+
+    private var tourPresented: Binding<Bool> {
+        Binding(
+            get: { isActive && model.tourPage != nil },
+            set: { if !$0 { model.dismissTour() } }
+        )
+    }
+
+    private func openTourSelection() {
+        guard let highlight = tourSelection else { return }
+        tourSelection = nil
+        switch highlight {
+        case .memory: memoryPresented = true
+        case .listening: listeningPresented = true
+        case .box: openBox(nil)
+        case .meadow: break
         }
     }
 

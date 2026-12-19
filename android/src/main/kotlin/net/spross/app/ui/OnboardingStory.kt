@@ -24,14 +24,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import net.spross.app.Chrome
-import net.spross.kern.catalog.OnboardingTourStop
 
 /**
  * The frame the onboarding pages stand in: one scrolling column, one rhythm.
  *
- * The tour ([TourPage]) takes chrome and callbacks and never the model,
- * so [OnboardingScreen] stays the one place the flow is decided.
  * The scroll is the reachability floor for a large font scale, never a step of the flow.
  */
 @Composable
@@ -105,58 +101,5 @@ fun OnboardingPrimary(
         } else {
             Text(label)
         }
-    }
-}
-
-/**
- * One stop of the tour: its glyph, the name its own screen carries, and what the learner does there.
- * The pair reads as one item to a screen reader.
- */
-@Composable
-fun TourStopRow(emoji: String, title: String, body: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
-    ) {
-        Text(emoji, style = MaterialTheme.typography.titleMedium, modifier = Modifier.clearAndSetSemantics {})
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(body, style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-/**
- * Where things are, how a round is answered, and that the difficulty follows the learner —
- * the one page between the pick and the box being joined.
- *
- * Each stop is named by its own screen's chrome, so the learner recognizes it on arrival,
- * and each line says what to do there. Nothing about scheduling: the session coaches
- * the round's own moments as they apply (`SessionCoach`), which is why this stays short.
- */
-@Composable
-fun TourPage(chrome: Chrome, emoji: String, busy: Boolean, onStart: () -> Unit) {
-    OnboardingStoryPage {
-        OnboardingHero(emoji, chrome.onboardingTourTitle)
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
-            OnboardingTourStop.entries.forEach { stop ->
-                val (title, body) = when (stop) {
-                    OnboardingTourStop.Home -> chrome.homeName to chrome.onboardingTourHome
-                    OnboardingTourStop.Box -> chrome.boxName to chrome.onboardingTourBox
-                    OnboardingTourStop.Meadow -> chrome.trainerHubTitle to chrome.onboardingTourMeadow
-                }
-                TourStopRow(stop.emoji, title, body)
-            }
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
-            Text(chrome.onboardingTourRoundTitle, style = MaterialTheme.typography.titleMedium)
-            Text(chrome.onboardingTourRound, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                chrome.onboardingTourAdaptive,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        OnboardingPrimary(chrome.onboardingStart, busy = busy, onClick = onStart)
     }
 }

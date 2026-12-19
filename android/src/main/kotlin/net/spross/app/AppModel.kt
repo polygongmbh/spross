@@ -28,6 +28,7 @@ import net.spross.kern.box.mergeAnswerDays
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.CountryDrillContent
 import net.spross.kern.catalog.DateDrillContent
+import net.spross.kern.catalog.FeatureTourPage
 import net.spross.kern.catalog.countryDrillContent
 import net.spross.kern.catalog.dateDrillContent
 import net.spross.kern.model.JoinStamp
@@ -47,7 +48,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         redrawWidget = { WordWidget.refresh(app) },
         replanReminders = { reminders.replan(it, store.everyLanguage(), now(), tz()) },
     )
-    private val prefs = app.getSharedPreferences(ProfileStore.PREFS_NAME, Context.MODE_PRIVATE)
+    internal val prefs = app.getSharedPreferences(ProfileStore.PREFS_NAME, Context.MODE_PRIVATE)
     internal val profile = ProfileStore(prefs)
 
     /** The practice reminders the learner chose, re-armed on every save of the box. */
@@ -163,6 +164,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     /** A challenge code a link opened the app with, until the numbers page takes it ([openChallengeLink]). */
     var pendingChallengeCode by mutableStateOf<String?>(null)
+
+    /** The feature tour sheet standing over Home — welcome on first arrival, what's new after an update, or opened from Settings. */
+    var tourPage by mutableStateOf<FeatureTourPage?>(null)
+        internal set
 
     /**
      * Whether the round on screen still owes the learner the three lines that teach it
