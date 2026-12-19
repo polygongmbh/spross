@@ -2031,13 +2031,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufdecken"
+            "value" : "Weiß ich nicht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reveal"
+            "value" : "I don't know"
           }
         }
       }

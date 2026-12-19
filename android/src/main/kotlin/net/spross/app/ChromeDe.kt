@@ -48,7 +48,7 @@ internal object ChromeDe : Chrome {
     override val onboardingTourRound = "Du siehst ein Wort. Kennst du es? Erinnere dich kurz, dann wähl die Antwort und schreib es einmal ab, wenn du danebenlagst. Das entscheidet, wann es wiederkommt."
     override val onboardingTourAdaptive = "Alles fängt leicht an, und Spross legt nach, sobald du sicherer wirst."
     override val commonCheck = "Prüfen"
-    override val commonReveal = "Aufdecken"
+    override val commonReveal = "Weiß ich nicht"
     override val commonNext = "Weiter"
     override val sessionGrammarAlso = "auch: %s"
     override val sessionMeansAlso = "bedeutet auch: %s"

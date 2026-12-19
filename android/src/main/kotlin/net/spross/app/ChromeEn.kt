@@ -50,7 +50,7 @@ internal object ChromeEn : Chrome {
     override val onboardingTourRound = "You see a word and ask yourself: do you know it? Recall it for a moment, then pick the answer, and write it once if you missed. That decides when it comes back."
     override val onboardingTourAdaptive = "Everything starts easy, and Spross adds more as you get it right."
     override val commonCheck = "Check"
-    override val commonReveal = "Reveal"
+    override val commonReveal = "I don't know"
     override val commonNext = "Next"
     override val sessionGrammarAlso = "also: %s"
     override val sessionMeansAlso = "also means: %s"
