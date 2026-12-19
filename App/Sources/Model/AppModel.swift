@@ -391,12 +391,12 @@ final class AppModel {
         anyWordAudible = composedAnyWordAudible()
     }
 
-    /// Downloads the recording packs the pair lacks, the target's first,
+    /// Downloads the recording packs the pair lacks, the target's first, then those of `also` (a memory board's translation),
     /// and re-reads the catalog once one lands so its manifest counts.
     /// Recordings sit outside the fingerprint, so a running session keeps its cards.
-    func fetchRecordings() async {
+    func fetchRecordings(also: [String] = []) async {
         guard !fetchingRecordings, let catalog, let target = targetLanguage else { return }
-        let missing = [target, sourceLanguage].filter { !catalog.hasRecordings(lang: $0) }
+        let missing = ([target, sourceLanguage] + also).filter { !catalog.hasRecordings(lang: $0) }
         guard !missing.isEmpty else { return }
         fetchingRecordings = true
         defer { fetchingRecordings = false }

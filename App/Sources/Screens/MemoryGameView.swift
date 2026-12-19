@@ -39,6 +39,10 @@ struct MemoryGameView: View {
             }
         }
         .measuresWindowPanes()
+        // why: a translation outside the pair has no recordings on the device; picking it fetches them while the setup is still open.
+        .task(id: setup?.translation) {
+            if let translation = setup?.translation { await model.fetchRecordings(also: [translation]) }
+        }
         .onAppear {
             guard pool == nil, let fresh = model.memoryPool() else { return }
             pool = fresh
