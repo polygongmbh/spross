@@ -19,7 +19,7 @@ import net.spross.kern.session.ToneKind
  * A finished game does count as the day's practice ([MemoryResult.dayAnswers]).
  */
 data class MemoryGame(
-    /** Every card in grid order, row by row in [MemorySize.columns]. */
+    /** Every card in grid order, row by row in the window's [MemoryGrid.columns]. */
     val cards: List<MemoryCard>,
     val setup: MemorySetup,
     /** Whose turn it is, an index into [MemorySetup.players]. */
@@ -65,9 +65,9 @@ data class MemoryGame(
      */
     fun finderInk(index: Int): ConfettiInk? = foundBy(index)?.takeIf { players.size > 1 }?.let { ink(it) }
 
-    /** The card's place as a screen reader names it, both counted from 1. */
-    fun row(index: Int): Int = index / setup.size.columns + 1
-    fun column(index: Int): Int = index % setup.size.columns + 1
+    /** The card's place as a screen reader names it in a grid of [columns] ([MemoryGrid]), both counted from 1. */
+    fun row(index: Int, columns: Int): Int = index / columns + 1
+    fun column(index: Int, columns: Int): Int = index % columns + 1
 
     companion object {
         /**

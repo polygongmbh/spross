@@ -3,7 +3,8 @@ import SprossKern
 
 /// What a memory game is played with: how many players and their names, which words it is dealt from, the faces,
 /// the one language the board's translations are in, and the board size.
-/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the decks (`MemoryPool.areas`) and the translation languages (`MemoryPool.languages`).
+/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the decks (`MemoryPool.areas`), the faces they fill (`MemoryPool.faces`)
+/// and the translation languages (`MemoryPool.languages`).
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
@@ -12,10 +13,10 @@ struct MemorySetupView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.windowPanes) private var panes
+    @State private var space: CGSize?
 
     var body: some View {
-        let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, wide: wide)
+        let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, offered: offered)
         let playable = sizes.contains(setup.size)
         Form {
             Section("memory.setup.players") {
@@ -27,19 +28,17 @@ struct MemorySetupView: View {
                     ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
             }
-            Section("memory.setup.deck") {
+            Section("memory.setup.faces") {
                 Picker("memory.setup.deck", selection: deck) {
                     Text("memory.deck.met").tag(MemoryDeck.Met.shared as MemoryDeck)
                     Text("memory.deck.shaky").tag(MemoryDeck.Shaky.shared as MemoryDeck)
                     Text("memory.deck.everything").tag(MemoryDeck.Everything.shared as MemoryDeck)
                     Divider()
-                    ForEach(pool.areas, id: \.self) { area in
+                    ForEach(pool.areas(setup: setup), id: \.self) { area in
                         Text(verbatim: "\(model.areaEmoji(area)) \(model.areaTitle(area))").tag(MemoryDeck.Area(area: area) as MemoryDeck)
                     }
                 }
                 .pickerStyle(.menu)
-            }
-            Section("memory.setup.faces") {
                 facesTiles
                 if setup.faces != .pictures {
                     Picker("memory.setup.translation", selection: translation) {
@@ -52,7 +51,7 @@ struct MemorySetupView: View {
             }
             Section {
                 Picker("memory.setup.size", selection: size) {
-                    ForEach(MemorySize.companion.offered(wide: wide), id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
+                    ForEach(offered, id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
                 }
                 .pickerStyle(.segmented)
             } header: {
@@ -66,8 +65,9 @@ struct MemorySetupView: View {
                 }
             }
         }
-        // why: a foldable closing under a wide-only board would leave no segment picked; it steps down to one offered.
-        .onChange(of: wide, initial: true) { _, wide in setup = setup.within(wide: wide) }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { space = $0 }
+        // why: a foldable closing under a roomy board would leave no segment picked; it steps down to one offered.
+        .onChange(of: offered, initial: true) { _, offered in setup = setup.within(offered: offered) }
         .safeAreaInset(edge: .bottom) {
             Button(action: play) {
                 ActionLabel(key: "memory.setup.play", targetLocale: model.targetChromeLocale)
@@ -79,8 +79,13 @@ struct MemorySetupView: View {
         }
     }
 
-    /// Whether the window offers the wide boards: kern's two-pane reading of its width.
-    private var wide: Bool { panes?.split ?? false }
+    /// The sizes this screen offers, measured as the board would have it: the same screen, less its margins and header.
+    private var offered: [MemorySize] {
+        guard let space else { return MemorySize.companion.offered(width: 0, height: 0, gap: 0) }
+        return MemorySize.companion.offered(width: space.width - 2 * Theme.spacing.lg,
+                                            height: space.height - 4 * Theme.spacing.lg,
+                                            gap: Theme.spacing.sm)
+    }
 
     // MARK: - Faces
 
@@ -90,11 +95,13 @@ struct MemorySetupView: View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: Theme.spacing.sm))
             : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.spacing.sm))
+        let fillable = pool.faces(deck: setup.deck, translation: setup.translation)
         return layout {
             ForEach(MemoryFaces.allCases, id: \.self) { option in
                 MemoryFacesTile(title: facesKey(option),
                                 preview: pool.preview(translation: setup.translation, faces: option) ?? [],
                                 selected: option == setup.faces) { faces.wrappedValue = option }
+                    .disabled(!fillable.contains(option) && option != setup.faces)
             }
         }
         .padding(.vertical, Theme.spacing.xs)
@@ -156,6 +163,8 @@ private struct MemoryFacesTile: View {
     let selected: Bool
     let pick: () -> Void
 
+    @Environment(\.isEnabled) private var enabled
+
     var body: some View {
         Button(action: pick) {
             VStack(spacing: Theme.spacing.sm) {
@@ -178,6 +187,7 @@ private struct MemoryFacesTile: View {
             )
         }
         .buttonStyle(.plain)
+        .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(Text(title))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }

@@ -86,7 +86,7 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
         assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
-        assertEquals(listOf(MemorySize.Small), pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Pictures, wide = false))
+        assertEquals(listOf(MemorySize.Small), pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Pictures, MemorySize.entries))
     }
 
     @Test
@@ -108,16 +108,25 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aWideWindowOffersBiggerBoards() {
-        val pool = MemoryPool.of(null, box(words = 40))
-        val narrow = pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = false)
-        val wide = pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = true)
-        assertTrue(wide.containsAll(narrow))
-        assertTrue(wide.maxOf { it.pairs } > narrow.maxOf { it.pairs })
+    fun aLargeWindowOffersRoomyBoards() {
+        val phone = MemorySize.offered(width = 360.0, height = 640.0, gap = 8.0)
+        val tablet = MemorySize.offered(width = 800.0, height = 1000.0, gap = 8.0)
+        assertTrue(phone.none { it.roomy })
+        assertEquals(MemorySize.entries, tablet)
     }
 
-    /** Two areas of ten, the first met through, the second three words in: the setup opens on the second. */
-    private val twoAreas = (1..10).map { Box.word(it, area = "home") } + (11..20).map { Box.word(it, area = "food") }
+    @Test
+    fun aBoardStandsUprightOnATallWindowAndLiesWideOnAWideOne() {
+        val cards = MemorySize.Large.pairs * 2
+        val tall = MemoryGrid.of(cards, width = 600.0, height = 900.0, gap = 8.0)
+        val wide = MemoryGrid.of(cards, width = 900.0, height = 600.0, gap = 8.0)
+        assertTrue(tall.columns < cards / tall.columns)
+        assertTrue(wide.columns > cards / wide.columns)
+    }
+
+    /** Two areas of ten, the first met through, the second three words in, and a third not yet reached. */
+    private val twoAreas = (1..10).map { Box.word(it, area = "home") } + (11..20).map { Box.word(it, area = "food") } +
+        (21..30).map { Box.word(it, area = "later") }
 
     private fun grown(): BoxState {
         var state = box(cards = twoAreas, met = 13)
@@ -129,10 +138,17 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aSetupOpensOnTheAreaInPractice() {
+    fun theAreaChoicesAreTheStartedAreas() {
         val pool = MemoryPool.of(null, grown())
-        assertEquals(MemoryDeck.Area("food"), MemorySetup.opening(pool).deck)
-        assertEquals(listOf("home", "food"), pool.areas)
+        assertEquals(listOf("home", "food"), pool.areas(setup()))
+    }
+
+    /** An area without pictures is no choice on a picture board, and a picked one leaves only the word faces. */
+    @Test
+    fun anAreaWithoutPicturesPlaysOnlyWithWords() {
+        val pool = MemoryPool.of(null, grown())
+        assertEquals(emptyList(), pool.areas(setup(faces = MemoryFaces.WordsWithPictures)))
+        assertEquals(listOf(MemoryFaces.Words), pool.faces(MemoryDeck.Area("food"), "de"))
     }
 
     /** A dealt table opens again with its names, and a seat given up keeps its player for when it opens again. */
@@ -154,12 +170,20 @@ class MemoryGameTests {
         assertTrue(game.words().all { it.drop(1).toInt() in 11..20 })
     }
 
-    /** An area too small for the board fills with the met words, then the words the box would introduce next. */
+    /** An area filling most of the board fills the rest with the met words, then the words the box would introduce next. */
     @Test
     fun aShortAreaFillsFromTheRestOfTheBox() {
-        val cards = (1..2).map { Box.word(it, area = "tiny") } + (3..20).map { Box.word(it) }
-        val game = assertNotNull(MemoryPool.of(null, box(cards = cards, met = 4)).deal(setup(deck = MemoryDeck.Area("tiny")), seed = 3))
+        val cards = (1..4).map { Box.word(it, area = "small") } + (5..20).map { Box.word(it) }
+        val game = assertNotNull(MemoryPool.of(null, box(cards = cards, met = 6)).deal(setup(deck = MemoryDeck.Area("small")), seed = 3))
         assertEquals((1..MemorySize.Small.pairs).map { Box.id(it) }.toSet(), game.words())
+    }
+
+    @Test
+    fun anAreaFillingLessThanHalfTheBoardIsNoChoice() {
+        val cards = (1..2).map { Box.word(it, area = "tiny") } + (3..20).map { Box.word(it) }
+        val pool = MemoryPool.of(null, box(cards = cards))
+        assertTrue("tiny" !in pool.areas(setup()))
+        assertTrue(pool.sizes(MemoryDeck.Area("tiny"), "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
     }
 
     @Test
@@ -171,8 +195,8 @@ class MemoryGameTests {
     @Test
     fun theMetDeckLeavesUnmetWordsOut() {
         val pool = MemoryPool.of(null, box(met = 4))
-        assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, wide = false).isEmpty())
-        assertEquals(MemorySize.offered(false), pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, wide = false))
+        assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
+        assertEquals(MemorySize.entries, pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
     }
 
     @Test

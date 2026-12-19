@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -64,17 +65,23 @@ import net.spross.kern.memory.MemorySize
 /**
  * What a memory game is played with: how many players and their names, which words it is dealt from, the faces,
  * the one language the board's translations are in, and the board size.
- * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as are the decks ([MemoryPool.areas]) and the translation languages ([MemoryPool.languages]).
+ * Which sizes the words can fill is kern's ([MemoryPool.sizes]), as are the decks ([MemoryPool.areas]), the faces they fill ([MemoryPool.faces])
+ * and the translation languages ([MemoryPool.languages]); [offered] are the sizes the board's space offers ([MemorySize.offered]).
  */
 @Composable
-internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySetup, onChange: (MemorySetup) -> Unit, play: () -> Unit) {
+internal fun MemorySetupPane(
+    model: AppModel,
+    pool: MemoryPool,
+    setup: MemorySetup,
+    offered: List<MemorySize>,
+    onChange: (MemorySetup) -> Unit,
+    play: () -> Unit,
+) {
     val chrome = model.chrome
     val catalog = model.catalog ?: return
-    // Whether the window offers the wide boards: kern's two-pane reading of its width.
-    val wide = splitWindow()
-    val playable = setup.size in pool.sizes(setup.deck, setup.translation, setup.faces, wide)
-    // why: a foldable closing under a wide-only board would leave no segment picked; it steps down to one offered.
-    LaunchedEffect(wide) { setup.within(wide).takeIf { it != setup }?.let(onChange) }
+    val playable = setup.size in pool.sizes(setup.deck, setup.translation, setup.faces, offered)
+    // why: a foldable closing under a roomy board would leave no segment picked; it steps down to one offered.
+    LaunchedEffect(offered) { setup.within(offered).takeIf { it != setup }?.let(onChange) }
 
     fun update(index: Int, player: MemoryPlayer) =
         onChange(setup.copy(players = setup.players.toMutableList().also { it[index] = player }))
@@ -95,9 +102,8 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
             }
         }
 
-        DeckMenu(model, pool, setup.deck) { onChange(setup.copy(deck = it)) }
-
         SetupTitle(chrome.memorySetupFaces)
+        DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
         FacesTiles(chrome, pool, setup) { onChange(setup.copy(faces = it)) }
         if (setup.faces != MemoryFaces.Pictures) {
             LanguageMenu(
@@ -107,7 +113,7 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
         }
 
         SetupTitle(chrome.memorySetupSize)
-        Segments(MemorySize.offered(wide), setup.size, { chrome.memorySizePairs.format(it.pairs) }) { onChange(setup.copy(size = it)) }
+        Segments(offered, setup.size, { chrome.memorySizePairs.format(it.pairs) }) { onChange(setup.copy(size = it)) }
         val best = model.memoryRecords.best(MemoryGames.recordKey(setup.size, setup.faces))
         val note = when {
             !playable -> chrome.memorySetupShort
@@ -123,8 +129,9 @@ internal fun MemorySetupPane(model: AppModel, pool: MemoryPool, setup: MemorySet
 /** Which words the board is dealt from: the three mixes, then every area by its shelf's name. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DeckMenu(model: AppModel, pool: MemoryPool, selected: MemoryDeck, onPick: (MemoryDeck) -> Unit) {
+private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPick: (MemoryDeck) -> Unit) {
     val chrome = model.chrome
+    val selected = setup.deck
     fun label(deck: MemoryDeck): String = when (deck) {
         is MemoryDeck.Area -> "${model.areaEmoji(deck.area)} ${model.areaTitle(deck.area)}"
         MemoryDeck.Met -> chrome.memoryDeckMet
@@ -155,7 +162,7 @@ private fun DeckMenu(model: AppModel, pool: MemoryPool, selected: MemoryDeck, on
             }
             mixes.forEach { item(it) }
             HorizontalDivider()
-            pool.areas.forEach { item(MemoryDeck.Area(it)) }
+            pool.areas(setup).forEach { item(MemoryDeck.Area(it)) }
         }
     }
 }
@@ -173,9 +180,11 @@ private fun Chrome.facesLabel(faces: MemoryFaces): String = when (faces) {
 @Composable
 private fun FacesTiles(chrome: Chrome, pool: MemoryPool, setup: MemorySetup, onPick: (MemoryFaces) -> Unit) {
     val stacked = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+    val fillable = pool.faces(setup.deck, setup.translation)
     val tiles: @Composable (Modifier) -> Unit = { modifier ->
         for (faces in MemoryFaces.entries) {
-            FacesTile(chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(), faces == setup.faces, modifier) { onPick(faces) }
+            val enabled = faces in fillable || faces == setup.faces
+            FacesTile(chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(), faces == setup.faces, enabled, modifier) { onPick(faces) }
         }
     }
     if (stacked) {
@@ -189,7 +198,7 @@ private fun FacesTiles(chrome: Chrome, pool: MemoryPool, setup: MemorySetup, onP
 
 /** One choice of faces, a selectable card: a pair of small cards as the board would show them, over its name. */
 @Composable
-private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolean, modifier: Modifier, onPick: () -> Unit) {
+private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolean, enabled: Boolean, modifier: Modifier, onPick: () -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -197,7 +206,8 @@ private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolea
         modifier = modifier
             .clip(shape)
             .border(if (selected) 2.dp else 1.dp, if (selected) Theme.colors.accent else Theme.colors.separator, shape)
-            .selectable(selected, role = Role.RadioButton, onClick = onPick)
+            .selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = onPick)
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .padding(Theme.spacing.sm),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs), modifier = Modifier.clearAndSetSemantics { }) {
@@ -248,3 +258,6 @@ private fun <T> Segments(options: List<T>, selected: T, label: (T) -> String, on
         }
     }
 }
+
+/** Material's opacity for a disabled control's content. */
+private const val DISABLED_ALPHA = 0.38f

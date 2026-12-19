@@ -81,7 +81,7 @@ struct MemoryBoardView: View {
                 VStack(spacing: Theme.spacing.lg) {
                     header
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                    LazyVGrid(columns: Array(repeating: column, count: Int(game.setup.size.columns)),
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(grid.card), spacing: Theme.spacing.sm), count: grid.columns),
                               spacing: Theme.spacing.sm) {
                         ForEach(game.cards.indices, id: \.self) { cell($0) }
                     }
@@ -112,25 +112,16 @@ struct MemoryBoardView: View {
 
     private static let resultID = "result"
 
-    /// A column as wide as a card that lets the whole grid fit the screen's height as well as its width,
-    /// so no board scrolls while it is played; never narrower than `minimumCard`, where a short window scrolls instead.
-    private var column: GridItem {
-        let columns = CGFloat(game.setup.size.columns)
-        let rows = (CGFloat(game.cards.count) / columns).rounded(.up)
+    /// The grid that fits the whole board in the screen, laid wide or upright (`MemoryGrid`), so no board scrolls while it is played.
+    private var grid: (columns: Int, card: CGFloat) {
         let gap = Theme.spacing.sm
-        guard let viewport else { return GridItem(.flexible(), spacing: gap) }
-        let width = viewport.width - 2 * Theme.spacing.lg
-        let height = viewport.height - 2 * Theme.spacing.lg - headerHeight - Theme.spacing.lg
-        let byWidth = (width - gap * (columns - 1)) / columns
-        let byHeight = (height - gap * (rows - 1)) / rows * MemoryBoardView.cardAspect
-        return GridItem(.fixed(max(min(byWidth, byHeight), Self.minimumCard)), spacing: gap)
+        let space = viewport ?? CGSize(width: 390, height: 700)
+        let fit = MemoryGrid.companion.of(cards: Int32(game.cards.count),
+                                          width: space.width - 2 * Theme.spacing.lg,
+                                          height: space.height - 2 * Theme.spacing.lg - headerHeight - Theme.spacing.lg,
+                                          gap: gap)
+        return (Int(fit.columns), fit.card)
     }
-
-    /// A card's width over its height, as `MemoryCardFace` lays it.
-    private static let cardAspect: CGFloat = 3 / 4
-
-    /// The narrowest card a 16-letter face still reads on.
-    private static let minimumCard: CGFloat = 64
 
     // MARK: - Header
 
@@ -200,7 +191,7 @@ struct MemoryBoardView: View {
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
-        .accessibilityLabel(Text("a11y.memory.cell \(Int(game.row(index: Int32(index)))) \(Int(game.column(index: Int32(index))))"))
+        .accessibilityLabel(Text("a11y.memory.cell \(Int(game.row(index: Int32(index), columns: Int32(grid.columns)))) \(Int(game.column(index: Int32(index), columns: Int32(grid.columns))))"))
         .accessibilityValue(value(index))
     }
 

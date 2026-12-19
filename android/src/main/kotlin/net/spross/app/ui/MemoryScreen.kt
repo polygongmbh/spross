@@ -70,11 +70,13 @@ import net.spross.kern.memory.MemoryCardState
 import net.spross.kern.memory.MemoryEffect
 import net.spross.kern.memory.MemoryFace
 import net.spross.kern.memory.MemoryGame
+import net.spross.kern.memory.MemoryGrid
 import net.spross.kern.memory.MemoryGames
 import net.spross.kern.memory.MemoryIntent
 import net.spross.kern.memory.MemoryPool
 import net.spross.kern.memory.MemoryResult
 import net.spross.kern.memory.MemorySetup
+import net.spross.kern.memory.MemorySize
 import net.spross.kern.session.Cue
 
 /**
@@ -95,6 +97,7 @@ fun MemoryScreen(model: AppModel) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // The height a board has below the title, so its cards can be sized to fit it.
         val boardHeight = maxHeight - Theme.spacing.lg * 3 - with(LocalDensity.current) { titleHeight.toDp() }
+        val boardWidth = maxWidth - Theme.spacing.lg * 2
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
@@ -109,7 +112,10 @@ fun MemoryScreen(model: AppModel) {
             }
             val dealt = game
             if (dealt == null) {
-                MemorySetupPane(model, pool, setup, onChange = { setup = it }) {
+                val offered = MemorySize.offered(
+                    boardWidth.value.toDouble(), boardHeight.value.toDouble(), Theme.spacing.sm.value.toDouble(),
+                )
+                MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) {
                     model.memoryRecords.keepTable(setup)
                     game = pool.deal(setup, model.now())
                     deals += 1
@@ -206,13 +212,14 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
 
     var headerHeight by remember { mutableIntStateOf(0) }
     BoxWithConstraints {
-        val card = cardWidth(game, maxWidth, height - Theme.spacing.md - with(LocalDensity.current) { headerHeight.toDp() })
+        val grid = boardGrid(game, maxWidth, height - Theme.spacing.md - with(LocalDensity.current) { headerHeight.toDp() })
+        val card = grid.card.dp
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
             Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
-            val columns = game.setup.size.columns
+            val columns = grid.columns
             for (row in game.cards.indices.chunked(columns)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-                    for (index in row) MemoryCell(chrome, game, index, Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
+                    for (index in row) MemoryCell(chrome, game, index, columns, Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
                         reduce(MemoryIntent.Flip(index, model.now()))
                     }
                     repeat(columns - row.size) { Spacer(Modifier.width(card)) }
@@ -252,24 +259,9 @@ private fun MemoryRunBanner(chrome: Chrome, run: Int?, game: MemoryGame, modifie
     }
 }
 
-/**
- * A card as wide as lets the whole grid fit [height] as well as [width], so no board scrolls while it is played;
- * never narrower than [MINIMUM_CARD], where a short window scrolls instead.
- */
-private fun cardWidth(game: MemoryGame, width: Dp, height: Dp): Dp {
-    val columns = game.setup.size.columns
-    val rows = (game.cards.size + columns - 1) / columns
-    val gap = Theme.spacing.sm
-    val byWidth = (width - gap * (columns - 1)) / columns
-    val byHeight = (height - gap * (rows - 1)) / rows * CARD_ASPECT
-    return maxOf(minOf(byWidth, byHeight), MINIMUM_CARD)
-}
-
-/** A card's width over its height, as [MemoryCell] lays it. */
-private const val CARD_ASPECT = 0.75f
-
-/** The narrowest card a 16-letter face still reads on. */
-private val MINIMUM_CARD = 64.dp // card-parity: a memory card's floor, no reserve
+/** The grid that fits the whole board in [width] × [height], laid wide or upright ([MemoryGrid]), so no board scrolls while it is played. */
+private fun boardGrid(game: MemoryGame, width: Dp, height: Dp): MemoryGrid =
+    MemoryGrid.of(game.cards.size, width.value.toDouble(), height.value.toDouble(), Theme.spacing.sm.value.toDouble())
 
 @Composable
 private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {

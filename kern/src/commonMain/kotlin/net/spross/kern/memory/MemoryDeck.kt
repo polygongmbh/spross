@@ -1,7 +1,6 @@
 package net.spross.kern.memory
 
 import kotlin.random.Random
-import kotlin.time.Instant
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.Inventory
 import net.spross.kern.box.WordStanding
@@ -32,21 +31,22 @@ enum class MemoryFaces {
 }
 
 /**
- * Which words a board is dealt from; the player picks it per game, and a setup opens on the [Area] in practice ([MemoryPool.current]).
+ * Which words a board is dealt from; the player picks it per game, and a setup opens on [Shaky].
  * Every deck is shuffled anew each game.
  */
 sealed class MemoryDeck {
     /**
      * One area's words, met and unmet alike, so a board mirrors how far the area has come:
      * mostly new words early on, mostly held ones once it is well grown.
-     * An area too small for the board is filled from [Mix], so every size it offers there can be played.
+     * A board takes an area only where its own words fill more than half of it ([MemoryPool.sizes]);
+     * the rest fills from [Mix].
      */
     data class Area(val area: String) : MemoryDeck()
 
     /** The words the owner has met, struggling, learning and settled in turn. */
     data object Met : MemoryDeck()
 
-    /** The words that need the practice: the struggling ones, alternating with the next ones the box would introduce. */
+    /** The words that need the practice: the struggling ones, alternating with the next ones the box would introduce. The deck a setup opens on. */
     data object Shaky : MemoryDeck()
 
     /** Every word of the pair, met or not, from every area the catalog holds. */
@@ -57,20 +57,21 @@ sealed class MemoryDeck {
 }
 
 /**
- * How many pairs a board holds, and the columns its grid stands in — what a screen reader names a card's place by.
- * The [wide] boards are offered only where the window is wide ([offered]): on a phone held upright their cards would not read.
+ * How many pairs a board holds; how its grid lies is the window's ([MemoryGrid]).
+ * The [roomy] boards are offered only where their cards read at a glance ([offered]): on a phone they would not.
  */
-enum class MemorySize(val pairs: Int, val columns: Int, val wide: Boolean = false) {
-    Small(6, 3),
-    Medium(8, 4),
-    Large(10, 4),
-    ExtraLarge(12, 6, wide = true),
-    Huge(15, 6, wide = true),
+enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
+    Small(6),
+    Medium(8),
+    Large(10),
+    ExtraLarge(12, roomy = true),
+    Huge(15, roomy = true),
     ;
 
     companion object {
-        /** The sizes a window offers: [wide] is the platform's reading of kern's `WindowPanes.split`. */
-        fun offered(wide: Boolean): List<MemorySize> = entries.filter { wide || !it.wide }
+        /** The sizes a board space of [width] × [height] offers, [gap] between its cards ([MemoryGrid.of]). */
+        fun offered(width: Double, height: Double, gap: Double): List<MemorySize> =
+            entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, width, height, gap).card >= MemoryGrid.ROOMY_CARD }
     }
 }
 
@@ -96,11 +97,8 @@ data class MemorySetup(
         return copy(players = padded.take(seated), benched = padded.drop(seated))
     }
 
-    /** The setup in a window that is [wide] or not: a board the window no longer offers steps down to the largest it does. */
-    fun within(wide: Boolean): MemorySetup {
-        val offered = MemorySize.offered(wide)
-        return if (size in offered) this else copy(size = offered.last())
-    }
+    /** The setup in a window that [offered] these sizes ([MemorySize.offered]): a board it no longer offers steps down to the largest it does. */
+    fun within(offered: List<MemorySize>): MemorySetup = if (size in offered) this else copy(size = offered.last())
 
     /**
      * The table as the device keeps it under [TABLE_KEY] once a board is dealt, for [opening] to seat again:
@@ -118,10 +116,10 @@ data class MemorySetup(
 
         /**
          * The game Home opens on: the last dealt table ([remembered]; the owner alone before the first),
-         * translations in the owner's known language, words with pictures, the smallest board, dealt from the area in practice.
+         * translations in the owner's known language, words with pictures, the smallest board, dealt from the shaky and upcoming words.
          */
         fun opening(pool: MemoryPool, remembered: String? = null): MemorySetup {
-            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, pool.current)
+            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, MemoryDeck.Shaky)
             val lines = remembered?.split('\n') ?: return solo
             val count = lines.first().toIntOrNull() ?: return solo
             val names = lines.drop(1).take(MAX_PLAYERS).map { MemoryPlayer(it.trim().ifEmpty { null }) }
@@ -172,19 +170,33 @@ class MemoryPool internal constructor(
 
     private val words: List<Card> = box.cards.values.filter { it.kind in WORD_KINDS }.sortedWith(Inventory.seedOrder)
 
-    /** The areas holding words, in the catalog's order: the [MemoryDeck.Area] choices. */
-    val areas: List<String> = words.map { it.area }.distinct()
+    /** The areas the owner has started — met or queued a word of — and the next one the box would introduce, in the catalog's order. */
+    private val started: List<String> = run {
+        val touched = (met + box.queued + listOfNotNull(upcoming.firstOrNull())).mapNotNull { box.cards[it]?.area }.toSet()
+        words.map { it.area }.distinct().filter { it in touched }
+    }
 
     /**
-     * The area in practice: the one of the word met most recently, else of the next word the box would introduce.
-     * A finished area stays current until the next round opens another.
+     * The [MemoryDeck.Area] choices for [setup]: the started areas whose own words fill more than half the smallest board
+     * with its faces and translation; a picked area stays listed whatever the faces, so the choice still shows.
      */
-    val current: MemoryDeck
-        get() {
-            val latest = met.maxByOrNull { box.scheduling.getValue(it).log.firstOrNull()?.date ?: Instant.DISTANT_PAST }
-            val area = (latest ?: upcoming.firstOrNull())?.let { box.cards.getValue(it).area } ?: return MemoryDeck.Met
-            return MemoryDeck.Area(area)
-        }
+    fun areas(setup: MemorySetup): List<String> = started.filter { area ->
+        area == (setup.deck as? MemoryDeck.Area)?.area || leads(own(area, setup.translation, setup.faces), MemorySize.Small)
+    }
+
+    /** The faces [deck] can fill the smallest board with in [translation]; the platform greys the others. */
+    fun faces(deck: MemoryDeck, translation: Language): List<MemoryFaces> =
+        MemoryFaces.entries.filter { MemorySize.Small in sizes(deck, translation, it, MemorySize.entries) }
+
+    /** Pairs [area]'s own words make showing [faces] in [translation]. */
+    private fun own(area: String, translation: Language, faces: MemoryFaces): Int {
+        val dealable = met.toSet() + upcoming
+        val inArea = words.filter { it.area == area && it.id in dealable }.map { it.id }
+        return pick(inArea, translation, faces, Int.MAX_VALUE).size
+    }
+
+    /** Whether an area's [own] pairs fill more than half a board of [size]. */
+    private fun leads(own: Int, size: MemorySize) = own * 2 > size.pairs
 
     /** The words [deck] deals from in the order a board takes them; [random] shuffles it, null keeps the plain walk. */
     private fun order(deck: MemoryDeck, random: Random?): List<String> {
@@ -209,10 +221,11 @@ class MemoryPool internal constructor(
     fun capacity(deck: MemoryDeck, translation: Language, faces: MemoryFaces): Int =
         pick(order(deck, null), translation, faces, Int.MAX_VALUE).size
 
-    /** The board sizes a window ([MemorySize.offered]) can deal from [deck] showing [faces], translated into [translation]. */
-    fun sizes(deck: MemoryDeck, translation: Language, faces: MemoryFaces, wide: Boolean): List<MemorySize> {
+    /** The board sizes among [offered] ([MemorySize.offered]) that [deck] can deal showing [faces], translated into [translation]. */
+    fun sizes(deck: MemoryDeck, translation: Language, faces: MemoryFaces, offered: List<MemorySize>): List<MemorySize> {
         val capacity = capacity(deck, translation, faces)
-        return MemorySize.offered(wide).filter { it.pairs <= capacity }
+        val own = (deck as? MemoryDeck.Area)?.let { own(it.area, translation, faces) }
+        return offered.filter { it.pairs <= capacity && (own == null || leads(own, it)) }
     }
 
     /** A fresh board for [setup], its words and its layout drawn from [seed]; null where the pool cannot fill it. */

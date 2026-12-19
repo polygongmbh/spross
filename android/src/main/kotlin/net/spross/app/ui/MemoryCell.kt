@@ -41,11 +41,11 @@ import net.spross.kern.memory.MemoryGame
  * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
  */
 @Composable
-internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, modifier: Modifier, pop: Int, shake: Int, onFlip: () -> Unit) {
+internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, columns: Int, modifier: Modifier, pop: Int, shake: Int, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
     val angle = CardTurn.angle(state.shown, label = "memoryFlip")
-    val position = chrome.a11yMemoryCell.format(game.row(index), game.column(index))
+    val position = chrome.a11yMemoryCell.format(game.row(index, columns), game.column(index, columns))
     val palette = Theme.colors
     // Springs up as its pair is found, shakes as half of a miss, each once the flip has shown the face.
     val scale = remember { Animatable(1f) }
