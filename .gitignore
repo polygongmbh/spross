@@ -6,7 +6,6 @@ Widgets/Info.plist
 WatchWidgets/Info.plist
 Downloader/Info.plist
 *.entitlements
-.build/
 DerivedData/
 xcuserdata/
 *.xcresult
