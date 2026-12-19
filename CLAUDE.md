@@ -46,7 +46,6 @@ A session ends with at most one simulator or emulator running, the one the owner
   A Kotlin/Swift change → a build; a behavior change → a test;
   a new screen or a layout whose fit is in question → one screenshot or `/verify`, on Android where it shows the change, since the owner tests on iOS themselves; while a reordering of existing controls needs neither screenshot nor test, since a wrong order breaks nothing; a removal the compilers cover is green once they are.
   Red in a file you didn't touch → someone else's break: leave it as it stands, commit `--only` your paths, move on.
-  Red in a file nobody touched → stale Kotlin cache; `rm -rf kern/build/kotlin`, rebuild.
   Dirty tree, unsure whether the red is yours, and a change that could realistically break → worktree.
 - **Commit on the fast gate, build behind it**: once `:kern:jvmTest` is green, commit and go on with the next step
   while the platform builds run in the background; a red build's fix is amended into its commit, or folded in as a fixup once later commits sit on top —

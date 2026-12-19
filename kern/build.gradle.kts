@@ -66,6 +66,12 @@ kotlin {
     }
 }
 
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    // why: Kotlin 2.4.10's classpath-snapshot IC drops untouched test classes after KMP signature edits;
+    // kern is small enough that a clean JVM compile is fast, and Gradle still skips it UP-TO-DATE.
+    incremental = false
+}
+
 tasks.named<Test>("jvmTest") {
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
 
