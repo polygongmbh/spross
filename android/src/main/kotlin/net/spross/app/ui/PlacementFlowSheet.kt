@@ -104,8 +104,7 @@ internal fun PlacementFlowSheet(
                             run = run,
                             floor = draft.checkFloor(ladder),
                             coached = coached,
-                            onSkip = { step = flow.afterCheck(draft.through(ladder)) },
-                            onClose = onDismiss,
+                            onClose = { step = flow.afterCheck(draft.through(ladder)) },
                             onFinished = { ended ->
                                 draft.checked(ended.check.throughArea, ended.check.answers, ladder)
                                 checked = ended

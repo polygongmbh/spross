@@ -33,8 +33,7 @@ struct PlacementFlowSheet: View {
                         floor: draft.checkFloor(on: pair.ladder),
                         languageName: languageName,
                         coached: coached,
-                        onSkip: { settle(draft.throughArea) },
-                        onClose: { dismiss() },
+                        onClose: { settle(draft.throughArea) },
                         onFinished: { ended in
                             draft.checked(through: ended.check.throughArea, answers: ended.check.answers, on: pair.ladder)
                             checked = ended

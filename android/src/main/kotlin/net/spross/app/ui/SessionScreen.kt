@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -116,7 +115,6 @@ internal fun PlacementCheckScreen(
     run: PlacementCheckRun,
     floor: String?,
     coached: Boolean,
-    onSkip: () -> Unit,
     onClose: () -> Unit,
     onFinished: (PlacementCheckStep) -> Unit,
 ) {
@@ -185,11 +183,7 @@ internal fun PlacementCheckScreen(
             voice = CardVoice.Silent,
             nextSubtitle = nextSubtitle,
             voiced = false,
-        ) {
-            TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(chrome.placementCheckSkip)
-            }
-        }
+        )
     }
 }
 

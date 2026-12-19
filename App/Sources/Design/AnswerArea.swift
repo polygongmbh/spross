@@ -116,18 +116,31 @@ struct AnswerArea<Tiles: View>: View {
         }
     }
 
-    /// ONE primary action, and kern decides which: a blank submit reveals (or skips, in a race),
-    /// a typed one checks. The label only says which.
+    /// ONE primary action, and kern decides which: a blank submit reveals ("I don't know", or skips in a race),
+    /// a typed one checks. Only a typed check spans the full width; "I don't know" stays centered and compact
+    /// so a thumb resting near the edge of the phone does not trigger it accidentally.
+    @ViewBuilder
     private func primaryButton(_ primary: AnswerControls.Primary) -> some View {
-        Button(action: primary == .reveal ? actions.reveal : actions.submit) {
-            Text(primaryLabel(primary))
-                .frame(maxWidth: .infinity)
-                .contentTransition(.opacity)
+        let submitting = primary != .reveal && !text.isBlankAnswer
+        if submitting {
+            Button(action: actions.submit) {
+                Text(primaryLabel(primary))
+                    .frame(maxWidth: .infinity)
+                    .contentTransition(.opacity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .keyboardShortcut(.defaultAction)
+        } else {
+            Button(action: primary == .reveal ? actions.reveal : actions.submit) {
+                Text(primaryLabel(primary))
+                    .padding(.horizontal, Theme.spacing.md)
+                    .contentTransition(.opacity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .keyboardShortcut(.defaultAction)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
-        .keyboardShortcut(.defaultAction)
-        .animation(.easeOut(duration: 0.15), value: text.isBlankAnswer)
     }
 
     private func primaryLabel(_ primary: AnswerControls.Primary) -> LocalizedStringKey {

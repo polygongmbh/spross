@@ -1,11 +1,13 @@
 package net.spross.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -208,24 +210,33 @@ private fun Buttons(
 }
 
 /**
- * ONE primary action, and kern decides which: a blank submit reveals (or skips, in a race),
- * a typed one checks (`AnswerNormalizer.isBlankAnswer`). The label only says which.
+ * ONE primary action, and kern decides which: a blank submit reveals ("I don't know", or skips in a race),
+ * a typed one checks (`AnswerNormalizer.isBlankAnswer`). Only a typed check spans the full width;
+ * "I don't know" stays centered and compact so a thumb near the screen edge does not hit it accidentally.
  */
 @Composable
 private fun PrimaryAction(primary: Primary, text: String, chrome: Chrome, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        shape = MaterialTheme.shapes.small,
-    ) {
-        Text(
-            when {
-                primary == Primary.Reveal -> chrome.commonReveal
-                !AnswerNormalizer.isBlankAnswer(text) -> chrome.commonCheck
-                primary == Primary.SubmitOrSkip -> chrome.sessionSkip
-                else -> chrome.commonReveal
-            },
-        )
+    val submitting = primary != Primary.Reveal && !AnswerNormalizer.isBlankAnswer(text)
+    val label = when {
+        primary == Primary.Reveal -> chrome.commonReveal
+        submitting -> chrome.commonCheck
+        primary == Primary.SubmitOrSkip -> chrome.sessionSkip
+        else -> chrome.commonReveal
+    }
+    if (submitting) {
+        Button(
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            shape = MaterialTheme.shapes.small,
+        ) { Text(label) }
+    } else {
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            OutlinedButton(
+                onClick = onClick,
+                modifier = Modifier.heightIn(min = 48.dp),
+                shape = MaterialTheme.shapes.small,
+            ) { Text(label) }
+        }
     }
 }
 

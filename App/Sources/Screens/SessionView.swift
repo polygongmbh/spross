@@ -23,7 +23,6 @@ struct PlacementCheckSession {
     let floor: String?
     let languageName: String
     let coached: Bool
-    let onSkip: () -> Void
     let onClose: () -> Void
     let onFinished: (PlacementCheckStep) -> Void
 }
@@ -262,11 +261,6 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                     }
             }
             answerArea(controls)
-            if let check = checkSession {
-                Button("placement.check.skip", action: check.onSkip)
-                    .font(Theme.typography.subheadline)
-                    .padding(.top, Theme.spacing.sm)
-            }
         }
         .paneSheet(item: $reporting) { reported in
             if let model = reviewModel {

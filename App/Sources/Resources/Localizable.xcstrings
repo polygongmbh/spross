@@ -5523,29 +5523,12 @@
         }
       }
     },
-    "placement.check.skip" : {
-      "comment" : "A text button under the quick check that a chosen level runs first: it skips the finer check and keeps the level the learner chose.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feinabstimmung überspringen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip fine-tuning"
-          }
-        }
-      }
-    },
     "placement.check.subtitle" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lass uns ein paar Wörter durchgehen, damit Spross genau dort anknüpfen kann, wo du stehst."
+            "value" : "Lass uns ein paar Wörter durchgehen, damit Spross genau an der richtigen Stelle startet."
           }
         },
         "en" : {
