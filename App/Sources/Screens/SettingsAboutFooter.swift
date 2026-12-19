@@ -19,26 +19,29 @@ struct SettingsAboutFooter: View {
     }
 
     var body: some View {
-        // The links carry their own thumb's height, so the stack adds no spacing
-        // of its own — only the version line, which is read and not tapped, asks for one.
-        VStack(spacing: 0) {
+        VStack(spacing: Theme.spacing.sm) {
+            VStack(alignment: .leading, spacing: 0) {
+                tourButton
+                if let url = feedbackURL {
+                    Divider().overlay(Theme.colors.separator)
+                    Link(destination: url) {
+                        LinkLabel("settings.feedback", icon: "envelope", font: Theme.typography.subheadline)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                Divider().overlay(Theme.colors.separator)
+                creditsButton
+            }
+            .panelSurface(vertical: Theme.spacing.xs)
+
             Text(versionText)
                 .font(Theme.typography.caption)
                 .foregroundStyle(Theme.colors.textSecondary)
                 .monospacedDigit()
-                .padding(.bottom, Theme.spacing.sm)
-            if let url = feedbackURL {
-                Link(destination: url) {
-                    LinkLabel("settings.feedback", icon: "envelope", font: Theme.typography.subheadline)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.plain)
-            }
-            tourButton
-            creditsButton
+                .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, Theme.spacing.md)
         .paneSheet(isPresented: $creditsPresented) {
             // why: a sheet leaves the chrome language behind, and credits are
             // chrome — hand it the locale the settings block renders in.
@@ -51,7 +54,8 @@ struct SettingsAboutFooter: View {
             model.showTour()
         } label: {
             LinkLabel("settings.tour", icon: "sparkles", font: Theme.typography.subheadline)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -65,7 +69,8 @@ struct SettingsAboutFooter: View {
             creditsPresented = true
         } label: {
             LinkLabel("credits.title", icon: "info.circle", font: Theme.typography.subheadline)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
