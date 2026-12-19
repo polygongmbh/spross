@@ -18,6 +18,9 @@ enum class CoachLine {
     /** Give the word a moment — over a recognition prompt. */
     Recognize,
 
+    /** Type the word, or tap "I don't know" — over a typed produce prompt. */
+    Produce,
+
     /** Write the one you missed — under the write-out field. */
     Write,
 
@@ -29,9 +32,9 @@ enum class CoachLine {
 object Coaching {
 
     /**
-     * The line the prompt owes — over a word written in the target, the recognition it asks for,
-     * and only while the answer is still hidden: a prompt in the source says what it
-     * wants with a field and a keyboard, and a revealed card is past the moment this describes.
+     * The line the prompt owes — over a word written in the target, the recognition it asks for;
+     * over a prompt in the source, that the answer is typed or skipped with "I don't know",
+     * both only while the answer is still hidden.
      * Once revealed, the slot points at the rules sheet where the card's plural line [linksRules]
      * and the round still owes that aside ([rulesOwed]) —
      * once, so a learner meets the sheet without anything asking them to read it.
@@ -44,6 +47,7 @@ object Coaching {
             !coaching -> null
             revealed -> CoachLine.Rules.takeIf { linksRules && rulesOwed }
             shape.asks == PromptSide.Target && !shape.byEar -> CoachLine.Recognize
+            shape.asks == PromptSide.Source && !shape.byEar -> CoachLine.Produce
             else -> null
         }
     }

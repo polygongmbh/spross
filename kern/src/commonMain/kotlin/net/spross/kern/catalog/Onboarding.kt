@@ -1,33 +1,33 @@
 package net.spross.kern.catalog
 
 /**
- * The first run's pages, in the order they are walked: the pair ([LanguageChoices]),
- * then the one tour that says where things are, how a round is answered and that the
- * difficulty follows the learner ([OnboardingTourStop]).
- * Only the last one commits, so the box is joined once, behind something worth reading.
+ * The first run's pages, in the order they are walked: the name and pair ([LanguageChoices]),
+ * then how much of the learning language the learner already knows
+ * ([net.spross.kern.box.PlacementFlow]).
+ * Only the end of the flow commits, so the box is joined once.
  */
 enum class OnboardingPage {
-    Languages, Tour;
+    Languages, Level;
 
-    /** The page the forward button turns to; null on the last, whose button joins the box. */
+    /** The page the forward button turns to; null on the last, whose button runs placement and joins the box. */
     val next: OnboardingPage?
         get() = when (this) {
-            Languages -> Tour
-            Tour -> null
+            Languages -> Level
+            Level -> null
         }
 
     /** The page the way back turns to; null on the first. */
     val back: OnboardingPage?
         get() = when (this) {
             Languages -> null
-            Tour -> Languages
+            Level -> Languages
         }
 
     /** The glyph heading the page. */
     val emoji: String
         get() = when (this) {
             Languages -> "👋"
-            Tour -> "🌱"
+            Level -> "🪴"
         }
 }
 

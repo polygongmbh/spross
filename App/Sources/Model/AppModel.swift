@@ -243,7 +243,8 @@ final class AppModel {
         // why: the picker is the last question the app asks. Landing on Home to press
         // one more button makes the first round something you have to go and find — and
         // the coaching arms with that round, never ahead of a round nothing can open.
-        if hasRound {
+        // A completed assessment's answers are already booked as reviews and count as that first round.
+        if hasRound && PlacementFlow.companion.opensFirstRound(checkAnswers: placement?.answers ?? []) {
             coachPending = true
             coachRulesOwed = true
             startSession()

@@ -13,10 +13,10 @@ extension SessionView {
         AnswerArea(driver: self, controls: controls,
                    placeholder: writing ? copyPlaceholder : inputPlaceholder,
                    focus: $answerFocused,
-                   correctionVoice: .init(pronounce: { correctionSpeaker($0) },
-                                          isPlaying: { correctionIsPlaying($0) }),
-                   nextLocale: model.targetChromeLocale,
-                   caption: Coaching.shared.controlsLine(coaching: model.coachActive, writing: writing)
+                   correctionVoice: reviewModel == nil ? nil : .init(pronounce: { correctionSpeaker($0) },
+                                                                     isPlaying: { correctionIsPlaying($0) }),
+                   nextLocale: targetChromeLocale,
+                   caption: Coaching.shared.controlsLine(coaching: coachActive, writing: writing)
                        .map(SessionCoach.key)) { options, answer in
             choiceTiles(options, answer: answer)
         }
@@ -48,7 +48,7 @@ extension SessionView {
             giveUp: { dispatch(writing ? TurnIntent.SkipCopy.shared : TurnIntent.GiveUp.shared) },
             cantListen: {
                 dispatch(TurnIntent.ShowPromptText.shared)
-                model.cannotListen()
+                reviewModel?.cannotListen()
             },
             fieldAppeared: { focusAnswerField() })
     }
@@ -62,15 +62,19 @@ extension SessionView {
     /// one that is — the meaning on a card asked by ear, the target everywhere
     /// else — and this placeholder is the one place the learner is told.
     private var inputPlaceholder: String {
-        guard let lang = turn?.answerLang ?? model.targetLanguage else { return "" }
+        if let check = checkSession {
+            return String(format: ChromeStrings.string("session.answer.placeholder %@", locale: locale),
+                          check.languageName)
+        }
+        guard let lang = turn?.answerLang ?? targetLanguage else { return "" }
         return answerPlaceholder(lang)
     }
 
     /// The write-out's field: only the TARGET language is ever copied, so it asks for it by name.
     /// Which misses ask for a write-out and when it lets go are kern's (`TurnWriteOut`).
     private var copyPlaceholder: String {
-        guard let target = model.targetLanguage else { return "" }
-        let name = LanguageNames.display(target, catalog: model.catalog)
+        guard let target = targetLanguage else { return "" }
+        let name = LanguageNames.display(target, catalog: namingCatalog)
         return String(format: ChromeStrings.string("session.copy.placeholder %@", locale: locale), name)
     }
 

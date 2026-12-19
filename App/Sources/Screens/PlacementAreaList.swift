@@ -11,23 +11,33 @@ struct PlacementAreaList: View {
     let result: Text?
     let onToggle: (String?) -> Void
 
+    private var inOrder: Bool { selected.isDisjoint(with: areas) }
+
     var body: some View {
         List {
             Section {
-                row(nil, checked: selected.isDisjoint(with: areas)) { Text("placement.shelf.inOrder") }
+                inOrderCard
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
             } header: {
-                VStack(alignment: .leading, spacing: Theme.spacing.sm) {
+                VStack(alignment: .leading, spacing: Theme.spacing.xs) {
                     if let result {
                         result
                             .font(Theme.typography.subheadline)
                             .foregroundStyle(Theme.colors.textPrimary)
+                            .padding(.bottom, Theme.spacing.xs)
                     }
                     Text("placement.shelf.question")
                         .font(Theme.typography.headline)
                         .foregroundStyle(Theme.colors.textPrimary)
+                    Text("placement.shelf.subtitle")
+                        .font(Theme.typography.subheadline)
+                        .foregroundStyle(Theme.colors.textSecondary)
                 }
                 .textCase(nil)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, Theme.spacing.sm)
             }
             ForEach(pair.startSections(areas: areas), id: \.title) { section in
                 Section(section.title) {
@@ -39,6 +49,40 @@ struct PlacementAreaList: View {
                 }
             }
         }
+    }
+
+    private var inOrderCard: some View {
+        Button {
+            onToggle(nil)
+        } label: {
+            HStack(spacing: Theme.spacing.md) {
+                Image(systemName: "list.bullet")
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(inOrder ? Theme.colors.accent : Theme.colors.textSecondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("placement.shelf.inOrder")
+                        .font(Theme.typography.headline)
+                        .foregroundStyle(Theme.colors.textPrimary)
+                    Text("placement.shelf.inOrder.subtitle")
+                        .font(Theme.typography.caption)
+                        .foregroundStyle(inOrder ? Theme.colors.accent : Theme.colors.textSecondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, Theme.spacing.lg)
+            .padding(.vertical, Theme.spacing.md)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .background(inOrder ? Theme.colors.surfaceTint : Theme.colors.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                    .strokeBorder(inOrder ? Theme.colors.accent : Theme.colors.separator,
+                                  lineWidth: inOrder ? 2 : 1)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(inOrder ? .isSelected : [])
     }
 
     private func row<Label: View>(_ area: String?, checked: Bool, @ViewBuilder label: () -> Label) -> some View {

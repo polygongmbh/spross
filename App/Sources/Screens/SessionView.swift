@@ -15,6 +15,25 @@ private struct CardDeal: Equatable {
     let answered: Int
 }
 
+/// What a placement check hands to `SessionView`: the pair and walk to drive,
+/// plus the callbacks when the learner skips, closes, or finishes the check.
+struct PlacementCheckSession {
+    let pair: PlacementPair
+    let run: PlacementCheckRun
+    let floor: String?
+    let languageName: String
+    let coached: Bool
+    let onSkip: () -> Void
+    let onClose: () -> Void
+    let onFinished: (PlacementCheckStep) -> Void
+}
+
+/// What `SessionView` is driving: a review round on the box, or a placement check before one.
+enum SessionMode {
+    case review(AppModel)
+    case placementCheck(PlacementCheckSession)
+}
+
 /// Full-screen session. The role a card is SHOWN in comes from Kern per
 /// card + log count (one schedule, alternating presentation):
 /// PRODUCE prompts the source side and grades typed target input
@@ -27,7 +46,10 @@ private struct CardDeal: Equatable {
 /// `TurnMachine`: every event becomes a `TurnIntent`, and what comes back is the
 /// whole next state plus the only side effects this screen takes.
 struct SessionView: View, LanguageNaming, QuestionDriving {
-    @Bindable var model: AppModel
+    let mode: SessionMode
+
+    init(model: AppModel) { mode = .review(model) }
+    init(check: PlacementCheckSession) { mode = .placementCheck(check) }
 
     /// The turn under way, whole: where the answer stands, what the card
     /// shows, and which write-out it still owes. Nil only with no card up.
@@ -39,6 +61,10 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     // why: internal, not private — SessionView+Turn owns the reduce loop that
     // builds and reads it.
     @State var machine: TurnMachine?
+    /// Where a placement check stands; nil in review mode or before the check opens.
+    @State var checkStep: PlacementCheckStep?
+    /// Whether a coached placement check still owes its one rules aside.
+    @State var checkRulesOwed = true
     /// The learner's TEXT stays platform-owned — kern is handed it in intents
     /// and may prime it, but never holds it. Only ever one field is mounted,
     /// so the answer and the write-out keep their own.
@@ -68,38 +94,56 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     // the commit in SessionView+Turn.
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @Environment(\.locale) var locale
-    var namingCatalog: Catalog? { model.catalog }
+    var namingCatalog: Catalog? {
+        switch mode {
+        case .review(let model): model.catalog
+        case .placementCheck(let check): check.pair.catalog
+        }
+    }
 
     var body: some View {
         Group {
-            if model.sessionCompleted, let summary = model.sessionSummary {
-                SessionSummaryView(parts: summary.parts,
-                                      grownArea: summary.shownTree,
-                                      garden: model.garden,
-                                      grownAreaLabel: summary.shownTree.map {
-                                          "\(model.areaEmoji($0.after.area)) \(model.areaTitle($0.after.area))"
-                                      } ?? "",
-                                      headline: summary.headline,
-                                      canPracticeMore: model.canPracticeMore,
-                                      restSuggested: summary.restSuggested,
-                                      onTalk: model.hasBriefing ? { briefing = true } : nil,
-                                      onPractice: { model.continueEndless() },
-                                      onDone: { model.closeSession() })
-            } else {
-                SessionScaffold.running(endless: model.sessionEndless,
-                                        position: model.sessionPosition,
-                                        total: max(model.sessionTotal, 1),
-                                        outcomes: model.sessionSegments,
-                                        showsMuteButton: true,
-                                        onClose: { model.closeSession() }) {
-                    scaffoldContent
+            switch mode {
+            case .review(let model):
+                if model.sessionCompleted, let summary = model.sessionSummary {
+                    SessionSummaryView(parts: summary.parts,
+                                          grownArea: summary.shownTree,
+                                          garden: model.garden,
+                                          grownAreaLabel: summary.shownTree.map {
+                                              "\(model.areaEmoji($0.after.area)) \(model.areaTitle($0.after.area))"
+                                          } ?? "",
+                                          headline: summary.headline,
+                                          canPracticeMore: model.canPracticeMore,
+                                          restSuggested: summary.restSuggested,
+                                          onTalk: model.hasBriefing ? { briefing = true } : nil,
+                                          onPractice: { model.continueEndless() },
+                                          onDone: { model.closeSession() })
+                } else {
+                    SessionScaffold.running(endless: model.sessionEndless,
+                                            position: model.sessionPosition,
+                                            total: max(model.sessionTotal, 1),
+                                            outcomes: model.sessionSegments,
+                                            showsMuteButton: true,
+                                            onClose: { model.closeSession() }) {
+                        scaffoldContent(model)
+                    }
+                }
+            case .placementCheck(let check):
+                SessionScaffold.running(endless: true,
+                                        outcomes: checkStep?.outcomes ?? [],
+                                        showsMuteButton: false,
+                                        status: AnyView(checkHeader),
+                                        onClose: check.onClose) {
+                    cardContent(card: nil)
                 }
             }
         }
         // why: on the Group rather than on the scaffold's content — the offer it
         // answers stands on the completion screen, which is the other branch.
         .paneSheet(isPresented: $briefing) {
-            BriefingSheet(model: model).environment(\.locale, locale)
+            if let model = reviewModel {
+                BriefingSheet(model: model).environment(\.locale, locale)
+            }
         }
         // why: the order is normative — reset stops whatever is sounding and
         // clears the one-shot guard, focus lands before anything is played,
@@ -132,6 +176,7 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         // `-uitest-sound 1` plays each feedback sound with a console probe,
         // `-uitest-pronounce <form>` says one form and prints which branch said it.
         .onAppear {
+            guard reviewModel != nil else { return }
             let defaults = UserDefaults.standard
             if defaults.bool(forKey: "uitest-reveal") {
                 // why: the card opens the way a miss opens it — a wrong pick on tiles, a blank check in a field.
@@ -154,14 +199,31 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
 
     /// The card on screen and the answers booked before it — what begins a turn.
     /// The count tells a card dealt again straight after itself from the one it follows.
-    private var dealt: CardDeal { CardDeal(card: model.currentCardId, answered: model.sessionSegments.count) }
+    private var dealt: CardDeal {
+        guard let model = reviewModel else { return CardDeal(card: nil, answered: 0) }
+        return CardDeal(card: model.currentCardId, answered: model.sessionSegments.count)
+    }
 
     var screenReaderOn: Bool { AutoAdvance.screenReaderOn }
 
+    private var checkHeader: some View {
+        VStack(spacing: Theme.spacing.xs) {
+            Text("placement.check.title")
+                .font(Theme.typography.headline)
+                .foregroundStyle(Theme.colors.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+            Text("placement.check.subtitle")
+                .font(Theme.typography.subheadline)
+                .foregroundStyle(Theme.colors.textSecondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
     @ViewBuilder
-    private var scaffoldContent: some View {
+    private func scaffoldContent(_ model: AppModel) -> some View {
         if let card = model.currentCard {
-            cardContent(card)
+            cardContent(card: card)
         } else if let board = model.boardCardIds {
             PairsBoardView(model: model, cardIDs: board)
                 // why: a fresh board deals afresh, never inheriting the last one's taps.
@@ -175,40 +237,47 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
 
     // MARK: - Card + controls
 
-    private func cardContent(_ card: Card) -> some View {
+    private func cardContent(card: Card?) -> some View {
         questionPage { question in
             // why: the input, the button and the keyboard share this
             // screen with the card — the picture goes beside the words.
-            QuestionCardView(question: question, surface: .review, voice: model.cardVoice,
+            QuestionCardView(question: question, surface: .review, voice: reviewModel?.cardVoice ?? .silent,
                              openRules: rulesAnchor.map { anchor in { rulesOpen = RulesAnchor(id: anchor) } })
                 // why: only once the answer is out — before it, the learner has
                 // not seen the translation they would be reporting, and a menu
                 // over the prompt is a menu over a question. A typo's hold counts:
                 // its correction stands even though the card never expands.
-                .contextMenu { if answerOut { cardMenu(card) } }
+                .contextMenu { if let card, let model = reviewModel, answerOut { cardMenu(card, model: model) } }
         } area: { controls in
-            if let line = Coaching.shared.promptLine(coaching: model.coachActive, role: turn?.role,
+            if let line = Coaching.shared.promptLine(coaching: coachActive, role: turn?.role,
                                                      revealed: revealed, linksRules: rulesAnchor != nil,
-                                                     rulesOwed: model.coachRulesOwed || rulesAsideHere) {
+                                                     rulesOwed: coachRulesOwed || rulesAsideHere) {
                 Text(SessionCoach.key(line)).pauseLine()
                     // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
                     .task(id: line) {
                         if line == .rules {
                             rulesAsideHere = true
-                            model.coachRulesOwed = false
+                            spendCoachRulesOwed()
                         }
                     }
             }
             answerArea(controls)
+            if let check = checkSession {
+                Button("placement.check.skip", action: check.onSkip)
+                    .font(Theme.typography.subheadline)
+                    .padding(.top, Theme.spacing.sm)
+            }
         }
         .paneSheet(item: $reporting) { reported in
-            ReportIssueSheet(model: model, card: reported.card, learnerInput: reported.input)
-                .environment(\.locale, locale)
+            if let model = reviewModel {
+                ReportIssueSheet(model: model, card: reported.card, learnerInput: reported.input)
+                    .environment(\.locale, locale)
+            }
         }
         .paneSheet(item: $rulesOpen) { open in
-            if let target = model.targetLanguage,
-               let sections = model.catalog?.rulesSheet(learned: target, reader: model.sourceLanguage) {
-                let name = LanguageNames.display(target, catalog: model.catalog)
+            if let target = targetLanguage,
+               let sections = namingCatalog?.rulesSheet(learned: target, reader: sourceLanguage) {
+                let name = LanguageNames.display(target, catalog: namingCatalog)
                 RulesSheetCover(title: Text("rules.title \(name)"), sections: sections, anchor: open.id)
                     .environment(\.locale, locale)
             }
@@ -217,8 +286,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
 
     /// The rules sheet section the card's plural line opens; nil where the learned language's sheet has none.
     private var rulesAnchor: String? {
-        guard let plural = question?.closing.plural, let target = model.targetLanguage else { return nil }
-        return model.catalog?.rulesSection(learned: target, reader: model.sourceLanguage, plural: plural)
+        guard let plural = question?.closing.plural, let target = targetLanguage else { return nil }
+        return namingCatalog?.rulesSection(learned: target, reader: sourceLanguage, plural: plural)
     }
 
     /// The two things a learner can say about the word in front of them, and they
@@ -226,7 +295,7 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
     /// word not being worth their time. Neither implies the other, so neither is a
     /// step in the other's flow.
     @ViewBuilder
-    private func cardMenu(_ card: Card) -> some View {
+    private func cardMenu(_ card: Card, model: AppModel) -> some View {
         if !model.isReportable(card.id) {
             EmptyView()
         } else if model.reportedIssue(for: card.id) == nil {

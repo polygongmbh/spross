@@ -34,4 +34,13 @@ class PlacementFlow(private val ladder: PlacementLadder, private val box: BoxSta
         val box = box ?: return areas
         return areas.filter { BoxBrowser.queueableCardIds(box, it).isNotEmpty() }
     }
+
+    companion object {
+        /**
+         * Whether onboarding should open a first review round after placing:
+         * a completed check's answers already count as that first round,
+         * while starting fresh or skipping the check still opens one.
+         */
+        fun opensFirstRound(checkAnswers: List<PlacementAnswer>): Boolean = checkAnswers.isEmpty()
+    }
 }

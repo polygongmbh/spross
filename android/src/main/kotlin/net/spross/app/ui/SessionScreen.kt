@@ -3,10 +3,15 @@ package net.spross.app.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -15,13 +20,25 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import kotlin.random.Random
 import net.spross.app.AppModel
+import net.spross.app.Chrome
 import net.spross.app.SessionCoach
 import net.spross.app.SessionUi
+import net.spross.app.TurnFlow
 import net.spross.app.newTurn
+import net.spross.kern.box.PlacementCheckRun
+import net.spross.kern.box.PlacementCheckStep
+import net.spross.kern.catalog.Catalog
+import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.catalog.rulesSection
 import net.spross.kern.catalog.rulesSheet
+import net.spross.kern.model.Card
 import net.spross.kern.session.CoachLine
 import net.spross.kern.session.Coaching
 
@@ -66,9 +83,144 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
     DisposableEffect(flow) { onDispose { model.pronouncer.stop() } }
     // why: keyed on the turn too — a card dealt again straight after itself says both sides afresh.
     key(flow) { QuestionEffects(flow, model) }
-    // The rules sheet section the card's plural line opens; null where the learned language's sheet has none.
     val stamp = model.box?.joinStamp
-    val rulesAnchor = stamp?.let { model.catalog?.rulesSection(it.target, it.source, flow.question?.closing?.plural) }
+    SessionTurnBody(
+        model = model,
+        flow = flow,
+        chrome = model.chrome,
+        catalog = model.catalog,
+        source = stamp?.source,
+        target = stamp?.target,
+        coached = model.coachActive,
+        rulesOwed = model.coachRulesOwed,
+        onSpendRulesAside = model::spendRulesAside,
+        voice = model.cardVoice,
+        nextSubtitle = model.targetChrome?.commonNext,
+        voiced = true,
+        reportCard = card,
+    )
+}
+
+/**
+ * The placement check on the session's own full-screen frame, progress bar, card, coaching and
+ * rules sheet — each word a typed produce turn ([TurnFlow], [SessionTurnBody]) with no retype
+ * (`TurnState.retypeAsked`) and no voice, since the language may have no box or voice yet.
+ */
+@Composable
+internal fun PlacementCheckScreen(
+    model: AppModel,
+    chrome: Chrome,
+    catalog: Catalog,
+    source: String,
+    target: String,
+    run: PlacementCheckRun,
+    floor: String?,
+    coached: Boolean,
+    onSkip: () -> Unit,
+    onClose: () -> Unit,
+    onFinished: (PlacementCheckStep) -> Unit,
+) {
+    BackHandler { onClose() }
+    val hooks = rememberTurnHooks(model)
+    var step by remember(run) { mutableStateOf(run.open(floor, Random.nextLong(), System.currentTimeMillis())) }
+    var rulesOwed by remember(run) { mutableStateOf(coached) }
+    val turn = remember(step) {
+        step.turn?.let { start ->
+            lateinit var flow: TurnFlow
+            flow = TurnFlow(
+                machine = run.machine,
+                start = start,
+                nowMillis = System::currentTimeMillis,
+                onAnswer = { step = run.answered(step, flow.state, flow.input, System.currentTimeMillis()) },
+                onTone = hooks.tone,
+                onReleaseFocus = hooks.releaseFocus,
+                screenReaderOn = { model.pronouncer.readsScreenAloud },
+            )
+            flow
+        }
+    }
+    LaunchedEffect(step) { if (step.finished) onFinished(step) }
+    val nextSubtitle = remember(target, chrome) {
+        Chrome.forSource(target).takeIf { LanguageChoices.hasChrome(target) && it != chrome }?.commonNext
+    }
+
+    RunFrame(Theme.spacing.lg) {
+        RunTopBar(
+            model,
+            step.outcomes,
+            onClose,
+            remaining = 1,
+            closeLabel = chrome.commonCancel,
+            showsMuteButton = false,
+        )
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
+        ) {
+            Text(
+                chrome.placementCheckTitle,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                chrome.placementCheckSubtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        val flow = turn ?: return@RunFrame
+        key(flow) { BeatEffect(flow.beatToken, flow.armedBeat, flow::advanceElapsed) }
+        SessionTurnBody(
+            model = model,
+            flow = flow,
+            chrome = chrome,
+            catalog = catalog,
+            source = source,
+            target = target,
+            coached = coached,
+            rulesOwed = rulesOwed,
+            onSpendRulesAside = { rulesOwed = false },
+            voice = CardVoice.Silent,
+            nextSubtitle = nextSubtitle,
+            voiced = false,
+        ) {
+            TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
+                Text(chrome.placementCheckSkip)
+            }
+        }
+    }
+}
+
+/**
+ * The shared turn column for both a review round ([TurnCard]) and the placement check
+ * ([PlacementCheckScreen]): the session's card, its coaching line, its answer controls,
+ * and the rules sheet its plural opens.
+ */
+@Composable
+internal fun SessionTurnBody(
+    model: AppModel,
+    flow: TurnFlow,
+    chrome: Chrome,
+    catalog: Catalog?,
+    source: String?,
+    target: String?,
+    coached: Boolean,
+    rulesOwed: Boolean,
+    onSpendRulesAside: () -> Unit,
+    voice: CardVoice,
+    nextSubtitle: String?,
+    voiced: Boolean,
+    reportCard: Card? = null,
+    footer: @Composable ColumnScope.() -> Unit = {},
+) {
+    // The rules sheet section the card's plural line opens; null where the learned language's sheet has none.
+    val rulesAnchor = if (target != null && source != null) {
+        catalog?.rulesSection(target, source, flow.question.closing.plural)
+    } else {
+        null
+    }
     var rulesOpen by remember(flow) { mutableStateOf<String?>(null) }
     // Whether this card carries the round's one rules aside — it keeps it until it leaves.
     var rulesAsideHere by remember(flow) { mutableStateOf(false) }
@@ -77,37 +229,51 @@ private fun TurnCard(model: AppModel, ui: SessionUi) {
         modifier = Modifier.fillMaxSize().verticalScrollBleeding(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Theme.spacing.md),
     ) {
-        ReportableCard(model, card, flow.answerOut, typed = { flow.answerForReport }) {
+        val stage: @Composable () -> Unit = {
             QuestionStage(flow) { question ->
                 QuestionCard(
                     question,
-                    model.chrome,
+                    chrome,
                     surface = QuestionSurface.Review,
-                    voice = model.cardVoice,
+                    voice = voice,
                     openRules = rulesAnchor?.let { anchor -> { rulesOpen = anchor } },
                 )
             }
         }
+        if (reportCard != null) {
+            ReportableCard(model, reportCard, flow.answerOut, typed = { flow.answerForReport }, content = stage)
+        } else {
+            stage()
+        }
         // Recognition is never typed: a reveal, then an honest self-grade — so no schedule is
         // ever graded against a language it was not learned with (contract §3).
         val coachLine = Coaching.promptLine(
-            model.coachActive, ui.role, flow.answerRevealed,
-            linksRules = rulesAnchor != null, rulesOwed = model.coachRulesOwed || rulesAsideHere,
+            coached, flow.state.role, flow.answerRevealed,
+            linksRules = rulesAnchor != null, rulesOwed = rulesOwed || rulesAsideHere,
         )
         // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
         LaunchedEffect(coachLine) {
             if (coachLine == CoachLine.Rules) {
                 rulesAsideHere = true
-                model.spendRulesAside()
+                onSpendRulesAside()
             }
         }
-        coachLine?.let { PauseLine(SessionCoach.line(model.chrome, it)) }
-        ReviewAnswer(model, flow)
+        coachLine?.let { PauseLine(SessionCoach.line(chrome, it)) }
+        ReviewAnswer(
+            model = model,
+            flow = flow,
+            chrome = chrome,
+            nextSubtitle = nextSubtitle,
+            coached = coached,
+            voiced = voiced,
+        )
+        footer()
         Spacer(Modifier.height(Theme.spacing.sm))
     }
     val open = rulesOpen
-    val sections = stamp?.let { model.catalog?.rulesSheet(it.target, it.source) }
-    if (open != null && stamp != null && sections != null) {
-        RulesSheet(model.chrome.rulesTitle.format(model.languageName(stamp.target)), sections, open) { rulesOpen = null }
+    val sections = if (target != null && source != null) catalog?.rulesSheet(target, source) else null
+    if (open != null && target != null && sections != null) {
+        val targetName = LanguageChoices.name(target, catalog?.languages?.get(target))
+        RulesSheet(chrome.rulesTitle.format(targetName), sections, open) { rulesOpen = null }
     }
 }

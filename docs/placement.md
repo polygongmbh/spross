@@ -39,8 +39,9 @@ with an assessment or just basic judgement and start with a grown orchard."
   (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7)),
   and the bands here are the shelves, since the catalog's order is the box's progression.
   A walk one shelf at a time could not reach the bottom from a high baseline in a few words.
-- **It asks on the session's card**, as a review's typed produce turn (owner, 2026-12: never a second review interface),
-  graded, inked and revealed as a review does it.
+- **It runs full-screen in the session screen** (`SessionView`, `SessionScreen`), as a review's typed produce turn (owner, 2026-12: never a second review interface),
+  graded, inked and revealed as a review does it,
+  with a header explaining what is happening and why and the first-round coaching active during onboarding.
   Production is the harder test: a word recognized but not yet produced is met again as a new word, not lost.
 - **No self-grade, and only the first answer counts.**
   A review has no self-grade either, and a retype with the answer in view is practice, not knowledge.
@@ -89,7 +90,10 @@ with an assessment or just basic judgement and start with a grown orchard."
   a check opening behind Start or Apply came without warning.
   A backup import, a restored box and a sync ask nothing.
 - **Several areas to start with**, or none (owner, 2026-12):
-  the picked ones lead the first rounds in the list's order, and none keeps the box's own order.
+  the picked ones lead the first rounds in the list's order, and none keeps the box's own order (recommended, distinct from the area toggles, with a subtitle noting areas can be picked later).
+- **A completed check counts as onboarding's first round** (`PlacementFlow.opensFirstRound`):
+  because its answers are already booked as today's reviews, onboarding lands on Home rather than opening a second round straight away;
+  starting fresh or skipping the check still opens the first round.
 - **A level adjusts as well as places**: raising seeds what the box has not met,
   lowering takes back only placed cards nobody has answered,
   since a word answered since its placement is the learner's own progress.

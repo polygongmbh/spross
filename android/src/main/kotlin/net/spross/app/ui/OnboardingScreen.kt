@@ -64,10 +64,9 @@ private fun gridColumns(): Int {
 }
 
 /**
- * First launch, in two pages: the pair, then where things are, how a round is answered
- * and that the difficulty follows the learner ([TourPage]).
- * Only the last one commits — the pair merely turns the page —
- * so the box is joined once, behind something worth reading.
+ * First launch, in two pages: the name and pair, then how much of the learning language the
+ * learner already knows ([PlacementFlowSheet]). Only the end of the flow commits,
+ * so the box is joined once.
  *
  * Chrome speaks the language being picked: the device language greets first
  * (it seeds the source pick), and every later tap re-renders in that pick —
@@ -79,9 +78,9 @@ private fun gridColumns(): Int {
  * box's own settings, where the pickers stand beside everything else the box is configured
  * by, and takes none of these pages.
  *
- * One side stands open as compact tiles rather than hiding the other's list: both
- * questions fit the page at once, and a pick is answered on the side it was made and
- * kept in view on the other ([ChoiceTile]).
+ * One side stands open as compact tiles rather than hiding the other's list: name and both
+ * questions fit the first page without scrolling at default text size, and a pick is answered
+ * on the side it was made and kept in view on the other ([ChoiceTile]).
  */
 @Composable
 fun OnboardingScreen(model: AppModel) {
@@ -142,6 +141,8 @@ fun OnboardingScreen(model: AppModel) {
                     OnboardingImport(model, chrome, source)
                 }
 
+                NameSection(chrome, name) { name = it }
+
                 PickerSection(
                     heading = chrome.onboardingKnownQuestion,
                     options = catalog.coveredSources(),
@@ -169,23 +170,26 @@ fun OnboardingScreen(model: AppModel) {
                     apply(LanguageChoices.pickTarget(picked, code))
                 }
 
-                target?.let {
-                    PlacementQuestion(
-                        chrome = chrome,
-                        heading = chrome.onboardingLevelQuestion.format(LanguageChoices.name(it, catalog.languages[it])),
-                        placement = placement,
-                        draft = draft,
-                    )
+                OnboardingPrimary(chrome.commonNext, enabled = target != null) {
+                    if (target != null) current.next?.let { page = it }
                 }
+            }
 
-                NameSection(chrome, name) { name = it }
-
-                // why: the level is the baseline; Next runs the check that refines it and the areas to start with
-                // before the page turns.
-                OnboardingPrimary(chrome.commonNext, enabled = target != null && placement != null) {
-                    if (target != null && placement != null) checking = true
-                }
+            OnboardingPage.Level -> OnboardingStoryPage {
                 val learning = target
+                val languageName = learning?.let { LanguageChoices.name(it, catalog.languages[it]) }.orEmpty()
+                OnboardingHero(current.emoji, chrome.onboardingLevelQuestion.format(languageName))
+
+                PlacementLevelPicker(chrome, placement, draft)
+
+                val leadsOn = placement?.ladder?.let(draft::leadsOn) != false
+                OnboardingPrimary(
+                    label = if (leadsOn) chrome.commonNext else chrome.onboardingStart,
+                    enabled = learning != null && placement != null,
+                    busy = starting,
+                ) {
+                    if (learning != null && placement != null) checking = true
+                }
                 if (checking && placement != null && learning != null) {
                     PlacementFlowSheet(
                         model = model,
@@ -195,31 +199,21 @@ fun OnboardingScreen(model: AppModel) {
                         target = learning,
                         placement = placement,
                         draft = draft,
-                        onDone = {
+                        coached = true,
+                        doneLabel = chrome.onboardingStart,
+                        onDone = { pick ->
                             checking = false
-                            current.next?.let { page = it }
+                            // why: the join activates the profile and opens the first round when no
+                            // assessment ran — the spinner stands in until that screen arrives.
+                            starting = true
+                            // A blank field is no name at all, which is what it looked like.
+                            model.renameLearner(name)
+                            model.completeOnboarding(source, learning, thenPractice = true, placement = pick)
                         },
                         onDismiss = { checking = false },
                     )
                 }
             }
-
-            OnboardingPage.Tour -> TourPage(
-                chrome = chrome,
-                emoji = current.emoji,
-                busy = starting,
-                onStart = {
-                    // why: the join activates the profile and raises the first round, both
-                    // off this screen — the spinner stands in until that screen arrives.
-                    target?.let {
-                        starting = true
-                        // A blank field is no name at all, which is what it looked like.
-                        model.renameLearner(name)
-                        val pick = placement?.let { cards -> draft.pick(cards.ladder) }
-                        model.completeOnboarding(source, it, thenPractice = true, placement = pick)
-                    }
-                },
-            )
         }
     }
 }

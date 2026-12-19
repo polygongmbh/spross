@@ -22,4 +22,10 @@ class CoachingTest {
     fun aHiddenRecognitionPromptStillAsksForAMoment() {
         assertEquals(CoachLine.Recognize, Coaching.promptLine(true, PresentationRole.Recognize, revealed = false, linksRules = true, rulesOwed = true))
     }
+
+    @Test
+    fun aHiddenProducePromptCoachesTypingOrNotKnowing() {
+        assertEquals(CoachLine.Produce, Coaching.promptLine(true, PresentationRole.Produce, revealed = false, linksRules = false, rulesOwed = true))
+        assertNull(Coaching.promptLine(false, PresentationRole.Produce, revealed = false, linksRules = false, rulesOwed = true))
+    }
 }

@@ -10,12 +10,11 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 
 ## Profile & onboarding
 
-- Onboarding has two pages: the pair, then one tour that says where things are,
-  how a round is answered and that the difficulty follows the learner
-  (`OnboardingPage`, `OnboardingTourStop`). Only the tour commits, and it carries no way back:
-  a mis-picked pair is changed in the box's own settings.
-- The pair's page also asks how much of the target the learner already knows, and the choice rides into the tour's commit;
-  the levels, the check and where else they are asked are `placement.md`'s.
+- Onboarding has two pages: the name and pair (fitting without scrolling at default text size),
+  then how much of the target the learner already knows (`OnboardingPage`).
+  Only the end of the flow commits, after the placement check and starting areas (`placement.md`).
+  First-round coaching teaches each review card in place (`SessionCoach`, `Coaching`),
+  including during the onboarding placement check.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.

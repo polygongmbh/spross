@@ -8,6 +8,61 @@ import SprossKern
 /// turn whole, and its effects are the only things allowed to reach outside it.
 extension SessionView {
 
+    // MARK: - Mode accessors
+
+    var reviewModel: AppModel? {
+        if case .review(let model) = mode { model } else { nil }
+    }
+
+    var checkSession: PlacementCheckSession? {
+        if case .placementCheck(let check) = mode { check } else { nil }
+    }
+
+    var targetLanguage: String? {
+        switch mode {
+        case .review(let model): model.targetLanguage
+        case .placementCheck(let check): check.pair.target
+        }
+    }
+
+    var sourceLanguage: String {
+        switch mode {
+        case .review(let model): model.sourceLanguage
+        case .placementCheck(let check): check.pair.source
+        }
+    }
+
+    var targetChromeLocale: Locale? {
+        switch mode {
+        case .review(let model):
+            model.targetChromeLocale
+        case .placementCheck(let check):
+            LanguageChoices.shared.hasChrome(language: check.pair.target)
+                ? Locale(identifier: check.pair.target) : nil
+        }
+    }
+
+    var coachActive: Bool {
+        switch mode {
+        case .review(let model): model.coachActive
+        case .placementCheck(let check): check.coached
+        }
+    }
+
+    var coachRulesOwed: Bool {
+        switch mode {
+        case .review(let model): model.coachRulesOwed
+        case .placementCheck: checkRulesOwed
+        }
+    }
+
+    func spendCoachRulesOwed() {
+        switch mode {
+        case .review(let model): model.coachRulesOwed = false
+        case .placementCheck: checkRulesOwed = false
+        }
+    }
+
     // MARK: - Driving the turn
 
     /// One event against the turn: kern's next state replaces it whole, and its
@@ -21,13 +76,18 @@ extension SessionView {
         // the text in it is ours, so it opens empty.
         if current.copyStep == nil, reduction.state.copyStep != nil { copyInput = "" }
         withAnimation { turn = reduction.state }
-        for effect in reduction.effects { apply(effect) }
+        for effect in reduction.effects { apply(effect, state: reduction.state) }
     }
 
-    private func apply(_ effect: TurnEffect) {
+    private func apply(_ effect: TurnEffect, state: TurnState) {
         switch onEnum(of: effect) {
         case .answer(let done):
-            commit(done.rating)
+            switch mode {
+            case .review(let model):
+                commit(done.rating, on: model)
+            case .placementCheck(let check):
+                commitCheck(state: state, check: check)
+            }
         case .cued(let cued):
             // why: the beat renders "Weiter" under a screen reader instead of
             // running — same rating, through ConfirmPending.
@@ -48,12 +108,31 @@ extension SessionView {
     }
 
     /// Hand the answer to the engine and flip to the next card.
-    private func commit(_ rating: Rating) {
+    private func commit(_ rating: Rating, on model: AppModel) {
         autoAdvance?.cancel()
         // why: the next turn begins only once the card has changed (`dealt`), so the
         // outgoing card flips away still showing its own answer.
         withAnimation(reduceMotion ? .cardFlipReduced : .cardFlip) {
             model.answerCurrent(rating)
+        }
+    }
+
+    /// Hand the placement check's answer to kern's walk and flip to the next word.
+    private func commitCheck(state: TurnState, check: PlacementCheckSession) {
+        autoAdvance?.cancel()
+        guard let step = checkStep else { return }
+        let next = check.run.answered(step: step, turn: state, fieldText: input,
+                                      nowEpochMillis: Date().epochMillis)
+        rulesAsideHere = false
+        input = ""
+        withAnimation(reduceMotion ? .cardFlipReduced : .cardFlip) {
+            checkStep = next
+            turn = next.turn
+        }
+        if next.finished {
+            check.onFinished(next)
+        } else {
+            focusAnswerField()
         }
     }
 
@@ -70,17 +149,22 @@ extension SessionView {
     /// The recall clock starts with it.
     private func beginTurn() {
         rulesAsideHere = false
+        switch mode {
+        case .review(let model):
+            beginReviewTurn(on: model)
+        case .placementCheck(let check):
+            beginCheckTurn(check)
+        }
+    }
+
+    private func beginReviewTurn(on model: AppModel) {
         guard let card = model.currentCard,
               let normalizer = model.answerNormalizer,
               // A card asked by ear is typed in the SOURCE language, so kern grades
               // it under that language's rules (`docs/review.md`).
               let meanings = model.meaningNormalizer,
-              let grader = model.produceGrader else {
-            machine = nil
-            turn = nil
-            return
-        }
-        guard let box = model.box else {
+              let grader = model.produceGrader,
+              let box = model.box else {
             machine = nil
             turn = nil
             return
@@ -99,6 +183,16 @@ extension SessionView {
                              answer: model.turnAnswer(for: card.id),
                              cannotListen: model.sessionCannotListen)
         startRecallPause()
+    }
+
+    private func beginCheckTurn(_ check: PlacementCheckSession) {
+        guard checkStep == nil else { return }
+        let first = check.run.open(floor: check.floor, seed: Int64.random(in: .min ... .max),
+                                   nowEpochMillis: Date().epochMillis)
+        machine = check.run.machine
+        checkStep = first
+        turn = first.turn
+        if first.finished { check.onFinished(first) }
     }
 
     /// A choice turn's options wait out kern's recall pause; under a screen reader they come up at once,
@@ -135,10 +229,11 @@ extension SessionView {
 
     /// What the card says aloud — its prompt as it goes up, its answer once it has settled.
     var reading: Reading? {
-        turn?.reading(catalog: model.catalog, hasTargetVoice: model.hasTargetVoice)
+        guard let model = reviewModel else { return nil }
+        return turn?.reading(catalog: model.catalog, hasTargetVoice: model.hasTargetVoice)
     }
 
-    var voiceModel: AppModel? { model }
+    var voiceModel: AppModel? { reviewModel }
 
     var feedback: TurnFeedback { turn?.feedback ?? TurnFeedbackNeutral.shared }
 

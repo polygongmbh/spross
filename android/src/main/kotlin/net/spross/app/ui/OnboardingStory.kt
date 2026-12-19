@@ -39,7 +39,7 @@ fun OnboardingStoryPage(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(horizontal = Theme.spacing.xl, vertical = Theme.spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(Theme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
         content = content,
     )
 }
@@ -55,7 +55,7 @@ fun OnboardingHero(mark: String, title: String, trailing: @Composable () -> Unit
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.md),
     ) {
         // why: [trailing] gets the space beside the mark and wraps inside it,
         // so a long label never covers the centered mark.

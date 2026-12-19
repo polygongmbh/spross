@@ -5,6 +5,7 @@ import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.PresentationRole
 import net.spross.kern.model.PromptForm
 import net.spross.kern.session.AnswerNormalizer
+import net.spross.kern.session.AnswerOutcome
 import net.spross.kern.session.CatalogAnswerGrader
 import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.TurnFeedback
@@ -14,6 +15,10 @@ import net.spross.kern.session.TurnState
 /** Where a check asked on the session's card stands: the walk, and the turn its word is asked in; no turn once it is done. */
 data class PlacementCheckStep(val check: PlacementCheckState, val turn: TurnState?) {
     val finished: Boolean get() = turn == null
+
+    /** The check's answered words as the session progress bar draws them. */
+    val outcomes: List<AnswerOutcome>
+        get() = check.answers.map { if (it.known) AnswerOutcome.Right else AnswerOutcome.Wrong }
 }
 
 /**

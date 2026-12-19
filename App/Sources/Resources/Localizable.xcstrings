@@ -5659,19 +5659,34 @@
         }
       }
     },
-    "placement.check.title" : {
-      "comment" : "Title of the sheet that asks two words per area to find the learner's level.",
+    "placement.check.subtitle" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurzer Check"
+            "value" : "Lass uns ein paar Wörter durchgehen, damit Spross genau dort anknüpfen kann, wo du stehst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quick Check"
+            "value" : "Let's go through a few words so Spross can pick up exactly where you are."
+          }
+        }
+      }
+    },
+    "placement.check.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo stehst du?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Your Level"
           }
         }
       }
@@ -5846,6 +5861,22 @@
         }
       }
     },
+    "placement.shelf.inOrder.subtitle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfohlen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommended"
+          }
+        }
+      }
+    },
     "placement.shelf.pick" : {
       "comment" : "Opens the list of areas to start with.",
       "localizations" : {
@@ -5876,6 +5907,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anything you want to start with?"
+          }
+        }
+      }
+    },
+    "placement.shelf.subtitle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst später jederzeit Bereiche im Hain wählen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can always pick or change areas later in the Orchard."
           }
         }
       }
@@ -6512,6 +6559,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %@ …"
+          }
+        }
+      }
+    },
+    "session.coach.produce" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe das Wort ein oder tippe auf „Weiß ich nicht“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the word, or tap “I don't know”."
           }
         }
       }

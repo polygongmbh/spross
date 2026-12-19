@@ -22,6 +22,7 @@ import net.spross.app.reminder.ReminderStore
 import net.spross.app.widget.WordWidget
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
+import net.spross.kern.box.PlacementFlow
 import net.spross.kern.box.answerDays
 import net.spross.kern.box.mergeAnswerDays
 import net.spross.kern.catalog.Catalog
@@ -257,9 +258,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             activate(source, target, if (thenPractice) Screen.Home else from, placement)
             if (!thenPractice) return@launch
-            // why: the coaching arms with the round that actually opens — an install with
-            // nothing to practice yet must not carry it into some later round.
-            if (numbers.homeStanding?.offer?.hasRound == true) {
+            // why: a completed placement check's answers already count as the first round; coaching
+            // arms only with a round that actually opens, never carrying over into a later one.
+            if (PlacementFlow.opensFirstRound(placement?.answers.orEmpty()) && numbers.homeStanding?.offer?.hasRound == true) {
                 coachActive = true
                 coachRulesOwed = true
                 startSession()

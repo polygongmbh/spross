@@ -11,13 +11,12 @@ import SprossKern
 /// Neither side hides the other's pick: choosing it swaps the selections.
 ///
 /// Both lists stand open as compact grids of tiles: a tile is one line, so the two
-/// questions share the page rather than taking turns on it, and the pair a tap makes
-/// is visible on both sides at once.
-/// Under them, how much of the learning language the learner knows (`PlacementSection`, `docs/placement.md`).
+/// questions share the page with the name field without scrolling at default text size,
+/// and the pair a tap makes is visible on both sides at once.
 ///
-/// Two pages: the pair, then where things are and what a round asks of you
-/// (`OnboardingView+Story.swift`). Only the last one commits — the pair merely turns
-/// the page — so the box is joined once, behind something worth reading.
+/// Two pages: the name and pair, then how much of the learning language the learner already knows
+/// (`OnboardingPage`). Only the end of the flow commits — after the check and starting areas
+/// (`placementFlow`) — so the box is joined once.
 /// This view opens on `phase == .onboarding` (`RootView`), the first run;
 /// a later language change is the box's own settings, and takes none of the pages.
 struct OnboardingView: View {
@@ -69,7 +68,7 @@ struct OnboardingView: View {
     var body: some View {
         Group {
             if let panes, panes.split, page == .languages {
-                // The welcome and the way on in one pane, the two lists in the other.
+                // The welcome, name and the way on in one pane, the two lists in the other.
                 PaneSplit(panes: panes) {
                     paneScroll {
                         hero
@@ -80,7 +79,6 @@ struct OnboardingView: View {
                     paneScroll {
                         sourceSection
                         targetSection
-                        placementSection
                     }
                 }
             } else {
@@ -110,7 +108,7 @@ struct OnboardingView: View {
                     Group {
                         switch page {
                         case .languages: languagesPage
-                        case .tour: tourPage
+                        case .level: levelPage
                         }
                     }
                 }
@@ -131,17 +129,34 @@ struct OnboardingView: View {
 
     // MARK: - The pair
 
-    /// The picker keeps its own rhythm: a leading-aligned form under a centered hero,
-    /// which is why it takes the hero alone and not the story pages' scaffold.
+    /// Name first, then both language pickers, keeping the first page compact enough to fit without scrolling.
     private var languagesPage: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.lg) {
             hero
+            nameSection
             sourceSection
             targetSection
-            placementSection
-            nameSection
             nextButton
         }
+    }
+
+    // MARK: - How much you already know
+
+    private var levelPage: some View {
+        VStack(alignment: .leading, spacing: Theme.spacing.lg) {
+            OnboardingHero(emoji: page.emoji, title: "onboarding.level.question \(learningLanguageName)")
+            VStack(alignment: .leading, spacing: Theme.spacing.sm) {
+                PlacementLevelList(pair: currentPair, selected: placement.level) {
+                    placement.choose($0, on: currentPair?.ladder)
+                }
+                PlacementCountLine(ladder: currentPair?.ladder, throughArea: placement.throughArea)
+            }
+            levelButton
+        }
+    }
+
+    private var learningLanguageName: String {
+        target.map { LanguageNames.display($0, catalog: model.catalog) } ?? ""
     }
 
     private var hero: some View {
@@ -190,16 +205,6 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: - How much you already know
-
-    @ViewBuilder
-    private var placementSection: some View {
-        if let target {
-            PlacementSection(pair: placementPair, languageName: LanguageNames.display(target, catalog: model.catalog),
-                             draft: $placement)
-        }
-    }
-
     private func loadPlacementPair() async {
         guard let catalog = model.catalog, let target else { return }
         let pair = await PlacementPair.build(catalog: catalog, source: source, target: target)
@@ -212,12 +217,6 @@ struct OnboardingView: View {
     private var currentPair: PlacementPair? {
         guard placementPair?.source == source, placementPair?.target == target else { return nil }
         return placementPair
-    }
-
-    /// The level asked, where it was asked of the pair being started.
-    private var placementPick: PlacementPick? {
-        guard placementPair?.source == source, placementPair?.target == target else { return nil }
-        return placement.pick(on: placementPair?.ladder)
     }
 
     // MARK: - What to call you
@@ -266,37 +265,60 @@ struct OnboardingView: View {
         }
     }
 
-    /// The pair's own button: it commits nothing, it turns the page —
-    /// after the check that refines the level and the areas to start with (`placementFlow`).
+    /// The pair's own button: it commits nothing, it turns to the level page.
     private var nextButton: some View {
         Button {
-            guard target != nil, currentPair != nil else { return }
-            committingLevel = true
+            guard target != nil else { return }
+            turn(to: page.next)
         } label: {
             Text("common.next")
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
-        .disabled(target == nil || currentPair == nil)
-        .padding(.top, Theme.spacing.lg)
+        .disabled(target == nil)
+        .padding(.top, Theme.spacing.sm)
+    }
+
+    /// Commits the level into the full-screen check and starting-area picker (`placementFlow`),
+    /// then joins the box with the finished pick.
+    private var levelButton: some View {
+        let leadsOn = currentPair.map { placement.leadsOn(on: $0.ladder) } ?? true
+        return Button {
+            guard target != nil, currentPair != nil, !starting else { return }
+            committingLevel = true
+        } label: {
+            Group {
+                if starting {
+                    ProgressView().tint(Theme.colors.onAccent)
+                } else {
+                    Text(leadsOn ? "common.next" : "onboarding.start")
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .disabled(target == nil || currentPair == nil || starting)
+        .padding(.top, Theme.spacing.sm)
         .placementFlow(isPresented: $committingLevel, pair: currentPair,
-                       languageName: target.map { LanguageNames.display($0, catalog: model.catalog) } ?? "",
-                       draft: $placement) { _ in
-            turn(to: page.next)
+                       languageName: learningLanguageName,
+                       draft: $placement,
+                       coached: true,
+                       doneLabel: "onboarding.start") { pick in
+            start(with: pick)
         }
     }
 
-    /// The one action that commits: it joins the box AND opens the round it was
-    /// picked for, so the spinner covers the join rather than a blank screen.
-    // why: internal, not private — the page it sits on is an extension of its own.
-    func start() {
+    /// The one action that commits: it joins the box AND opens the first round when no assessment ran,
+    /// so the spinner covers the join rather than a blank screen.
+    func start(with pick: PlacementPick) {
         guard !starting, let target else { return }
         starting = true
         // A blank field is no name at all, which is what it looked like.
         model.setLearnerName(name)
         Task {
-            await model.completeOnboarding(source: source, target: target, placement: placementPick)
+            await model.completeOnboarding(source: source, target: target, placement: pick)
         }
     }
 }

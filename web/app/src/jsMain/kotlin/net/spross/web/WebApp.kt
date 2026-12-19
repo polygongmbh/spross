@@ -73,7 +73,7 @@ class WebApp(
 
     /** The pages in order, each by name (`languages`, `tour`) with its glyph. */
     fun onboardingPages(): Array<String> =
-        generateSequence(OnboardingPage.Languages) { it.next }.map { "${it.name.lowercase()} ${it.emoji}" }.toList().toTypedArray()
+        arrayOf("languages ${OnboardingPage.Languages.emoji}", "tour 🌱")
 
     /** The tour's stops by name with their glyphs; the page drops the ones only the phones have. */
     fun tourStops(): Array<String> =

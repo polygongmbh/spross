@@ -2,10 +2,12 @@ package net.spross.kern.box
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.session.AnswerControls
+import net.spross.kern.session.AnswerOutcome
 import net.spross.kern.session.TurnEffect
 import net.spross.kern.session.controls
 import net.spross.kern.session.question
@@ -85,5 +87,8 @@ class PlacementFlowTests {
         }
         assertTrue(step.check.finished)
         assertNull(step.turn)
+        assertEquals(List(step.check.answers.size) { AnswerOutcome.Wrong }, step.outcomes)
+        assertFalse(PlacementFlow.opensFirstRound(step.check.answers))
+        assertTrue(PlacementFlow.opensFirstRound(emptyList()))
     }
 }
