@@ -115,12 +115,12 @@ internal fun PlacementCheckScreen(
     run: PlacementCheckRun,
     floor: String?,
     coached: Boolean,
-    onClose: () -> Unit,
+    onClose: (PlacementCheckStep) -> Unit,
     onFinished: (PlacementCheckStep) -> Unit,
 ) {
-    BackHandler { onClose() }
     val hooks = rememberTurnHooks(model)
     var step by remember(run) { mutableStateOf(run.open(floor, Random.nextLong(), System.currentTimeMillis())) }
+    BackHandler { onClose(step) }
     var rulesOwed by remember(run) { mutableStateOf(coached) }
     val turn = remember(step) {
         step.turn?.let { start ->
@@ -146,8 +146,8 @@ internal fun PlacementCheckScreen(
         RunTopBar(
             model,
             step.outcomes,
-            onClose,
-            remaining = 1,
+            { onClose(step) },
+            remaining = step.remainingWords,
             closeLabel = chrome.commonCancel,
             showsMuteButton = false,
         )

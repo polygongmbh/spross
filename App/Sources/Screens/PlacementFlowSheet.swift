@@ -33,7 +33,15 @@ struct PlacementFlowSheet: View {
                         floor: draft.checkFloor(on: pair.ladder),
                         languageName: languageName,
                         coached: coached,
-                        onClose: { settle(draft.throughArea) },
+                        onClose: { current in
+                            if let current, !current.check.answers.isEmpty {
+                                draft.checked(through: current.check.throughArea, answers: current.check.answers, on: pair.ladder)
+                                checked = current
+                                settle(current.check.throughArea)
+                            } else {
+                                settle(draft.throughArea)
+                            }
+                        },
                         onFinished: { ended in
                             draft.checked(through: ended.check.throughArea, answers: ended.check.answers, on: pair.ladder)
                             checked = ended

@@ -23,7 +23,7 @@ struct PlacementCheckSession {
     let floor: String?
     let languageName: String
     let coached: Bool
-    let onClose: () -> Void
+    let onClose: (PlacementCheckStep?) -> Void
     let onFinished: (PlacementCheckStep) -> Void
 }
 
@@ -128,11 +128,15 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                     }
                 }
             case .placementCheck(let check):
-                SessionScaffold.running(endless: true,
-                                        outcomes: checkStep?.outcomes ?? [],
+                let outcomes = checkStep?.outcomes ?? []
+                let remaining = Int(checkStep?.remainingWords ?? 1)
+                SessionScaffold.running(endless: false,
+                                        position: outcomes.count + 1,
+                                        total: max(outcomes.count + remaining, 1),
+                                        outcomes: outcomes,
                                         showsMuteButton: false,
                                         status: AnyView(checkHeader),
-                                        onClose: check.onClose) {
+                                        onClose: { check.onClose(checkStep) }) {
                     cardContent(card: nil)
                 }
             }

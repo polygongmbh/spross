@@ -126,6 +126,35 @@ class PlacementCheck(cards: List<Card>, target: LanguageInfo, private val source
     /** Where the check started or stands, in words — [PlacementLadder.wordsThrough]. */
     fun wordsThrough(state: PlacementCheckState): Int = ladder.wordsThrough(state.throughArea)
 
+    /**
+     * Expected words left before [state] closes, for the session progress bar:
+     * an estimate, since the search adapts to each answer.
+     */
+    fun remainingWords(state: PlacementCheckState): Int {
+        if (state.finished) return 0
+        val onShelf = if (state.asked < PASS) {
+            minOf(PASS - state.asked, state.sample.size - state.asked)
+        } else {
+            (state.sample.size - state.asked).coerceAtLeast(1)
+        }
+        val ifFail = bisectionShelves(state.shelf - state.highestPassed)
+        val top = ladder.shelves.size - 1
+        val canClimb = state.lowestFailed == top && state.shelf + state.stride < top - 1
+        val ifPass = if (canClimb) 1 + bisectionShelves(state.stride) else bisectionShelves(state.lowestFailed - state.shelf)
+        val expected = onShelf + maxOf(ifFail, ifPass) * PASS
+        return expected.coerceIn(1, (MAX_WORDS - state.wordsAsked).coerceAtLeast(1))
+    }
+
+    private fun bisectionShelves(span: Int): Int {
+        var width = span
+        var steps = 0
+        while (width > 1) {
+            width = (width + 1) / 2
+            steps += 1
+        }
+        return steps
+    }
+
     private fun entering(
         index: Int,
         through: String?,

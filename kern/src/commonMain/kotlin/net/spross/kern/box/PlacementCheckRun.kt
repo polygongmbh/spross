@@ -13,7 +13,12 @@ import net.spross.kern.session.TurnMachine
 import net.spross.kern.session.TurnState
 
 /** Where a check asked on the session's card stands: the walk, and the turn its word is asked in; no turn once it is done. */
-data class PlacementCheckStep(val check: PlacementCheckState, val turn: TurnState?) {
+data class PlacementCheckStep(
+    val check: PlacementCheckState,
+    val turn: TurnState?,
+    /** Expected words left before the check closes, for the session progress bar. */
+    val remainingWords: Int = 0,
+) {
     val finished: Boolean get() = turn == null
 
     /** The check's answered words as the session progress bar draws them. */
@@ -56,7 +61,7 @@ class PlacementCheckRun(cards: List<Card>, target: LanguageInfo, source: Languag
     fun wordsThrough(step: PlacementCheckStep): Int = check.wordsThrough(step.check)
 
     private fun stepOf(state: PlacementCheckState, nowEpochMillis: Long): PlacementCheckStep {
-        val card = state.probe?.let { byId[it.cardId] } ?: return PlacementCheckStep(state, null)
+        val card = state.probe?.let { byId[it.cardId] } ?: return PlacementCheckStep(state, null, remainingWords = 0)
         val turn = machine.begin(
             card = card,
             role = PresentationRole.Produce, // role-ok: the check asks every word as the typed produce turn
@@ -66,7 +71,7 @@ class PlacementCheckRun(cards: List<Card>, target: LanguageInfo, source: Languag
             nowEpochMillis = nowEpochMillis,
             pool = TYPED_ONLY,
         ).copy(retypeAsked = false)
-        return PlacementCheckStep(state, turn)
+        return PlacementCheckStep(state, turn, remainingWords = check.remainingWords(state))
     }
 
     private companion object {

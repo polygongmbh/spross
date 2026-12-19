@@ -85,7 +85,7 @@ with an assessment or just basic judgement and start with a grown orchard."
 
 - Setup, a language with no box and the settings row commit a level through the same flow (`PlacementFlow`):
   the level, the check, then the areas to start with.
-  Skipping the check keeps the level, and "Just starting" asks none.
+  Exiting the check early uses how far the learner got (or keeps the chosen baseline if nothing was answered yet), and "Just starting" asks none.
   The level's button reads Next wherever a step follows it, its finishing label only where none does (owner, 2026-12):
   a check opening behind Start or Apply came without warning.
   A backup import, a restored box and a sync ask nothing.
