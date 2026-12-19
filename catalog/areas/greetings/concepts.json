@@ -20,7 +20,7 @@
  { "slug": "yes", "kind": "phrase", "emoji": "✅", "components": [] },
  { "slug": "no", "kind": "phrase", "emoji": "❌", "components": [] },
  { "slug": "name", "kind": "noun", "emoji": "🏷️" },
- { "slug": "to-be-called", "kind": "verb", "emoji": "📛" },
+ { "slug": "to-be-called", "kind": "verb" },
  { "slug": "to-thank", "kind": "verb", "emoji": "🙏" },
  { "slug": "whats-your-name", "kind": "phrase", "components": ["to-be-called"] },
  { "slug": "my-name-is", "kind": "phrase", "components": ["to-be-called"] }
