@@ -1,5 +1,6 @@
 # Changelog
 Curated user-facing changes by version, newest first: one sentence per entry, with `Summary:` and `Zusammenfassung:` lines only on versions of three or more bullets.
+Curated user-facing changes by version, newest first.
 Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
