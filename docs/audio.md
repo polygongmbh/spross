@@ -24,7 +24,12 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   Settings > Accessibility > Spoken Content > Voices.
   The app checks the answering quality (`Speaker.voiceQuality`)
   and points at the download while the compact voice is active:
-  a line in the audio setting and one dismissible notice on Home.
+  a line in the audio setting and one dismissible notice on Home,
+  each opening Settings through the private `App-prefs:` URL for the Voices pane before iOS 26,
+  and Spross's own page from iOS 26 on, where `App-prefs:` ignores its path,
+  `prefs:` and `settings-navigation:` are private to Settings,
+  and no public URL reaches the pane.
+  Apple has rejected apps that ship these schemes.
   The voice table is dropped on every foreground.
   Android's Google engine has no such tiers;
   its gap is a language whose voice is not downloaded yet (`Speaker.voiceMissing`),

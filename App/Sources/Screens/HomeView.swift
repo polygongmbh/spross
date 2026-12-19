@@ -233,7 +233,8 @@ struct HomeView: View {
     // MARK: - Voice upgrade
 
     /// Above the day's card while the compact system voice reads the words and a better one is a free download.
-    /// The path is spelled out because no public URL opens the Voices pane.
+    /// The path is spelled out because no public URL opens the Voices pane; a tap uses the
+    /// private path before iOS 26 and Spross's own Settings page from iOS 26 on.
     /// Dismissing is permanent; the settings row keeps the hint.
     @ViewBuilder
     private var voiceUpgradeBanner: some View {
@@ -241,18 +242,24 @@ struct HomeView: View {
         if hint.suggestsBanner(language: model.targetLanguage,
                                activeCards: model.stats?.activeCards ?? 0) {
             HStack(alignment: .top, spacing: Theme.spacing.md) {
-                Image(systemName: "speaker.wave.2")
-                    .foregroundStyle(Theme.colors.accent)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.spacing.xs) {
-                    Text("home.voiceUpgrade.title \(targetLanguageName ?? "?")")
-                        .font(Theme.typography.headline)
-                        .foregroundStyle(Theme.colors.textPrimary)
-                    Text("home.voiceUpgrade.path")
-                        .font(Theme.typography.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
+                Button { hint.openSettings() } label: {
+                    HStack(alignment: .top, spacing: Theme.spacing.md) {
+                        Image(systemName: "speaker.wave.2")
+                            .foregroundStyle(Theme.colors.accent)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: Theme.spacing.xs) {
+                            Text("home.voiceUpgrade.title \(targetLanguageName ?? "?")")
+                                .font(Theme.typography.headline)
+                                .foregroundStyle(Theme.colors.textPrimary)
+                            Text("home.voiceUpgrade.path")
+                                .font(Theme.typography.caption)
+                                .foregroundStyle(Theme.colors.textSecondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Spacer(minLength: 0)
+                .buttonStyle(.plain)
                 Button {
                     withAnimation { hint.dismissBanner() }
                 } label: {

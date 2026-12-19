@@ -23,11 +23,14 @@ struct SettingsAudioRow: View {
                 .font(Theme.typography.caption)
                 .foregroundStyle(Theme.colors.textSecondary)
             if VoiceUpgradeHint.shared.suggests(language: model.targetLanguage) {
-                Label("settings.audio.voiceUpgrade \(targetChromeName)",
-                      systemImage: "speaker.wave.2")
-                    .font(Theme.typography.caption)
-                    .foregroundStyle(Theme.colors.accent)
-                    .padding(.top, Theme.spacing.xs)
+                Button { VoiceUpgradeHint.shared.openSettings() } label: {
+                    Label("settings.audio.voiceUpgrade \(targetChromeName)",
+                          systemImage: "speaker.wave.2")
+                        .font(Theme.typography.caption)
+                        .foregroundStyle(Theme.colors.accent)
+                        .padding(.top, Theme.spacing.xs)
+                }
+                .buttonStyle(.plain)
             }
         }
     }

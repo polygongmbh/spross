@@ -17,6 +17,20 @@ final class VoiceUpgradeHint {
 
     static let shared = VoiceUpgradeHint()
 
+    /// The Settings destinations tried in order. Before iOS 26 the private
+    /// `App-prefs:` URL reaches the Voices pane; from iOS 26 on it ignores the
+    /// path, while `prefs:` and `settings-navigation:` are private to Settings,
+    /// so only the public app-settings URL remains.
+    private static var settingsURLs: [URL] {
+        let publicURL = URL(string: UIApplication.openSettingsURLString)!
+        let system = ProcessInfo.processInfo.operatingSystemVersion
+        guard system.majorVersion < 26 else { return [publicURL] }
+        return [
+            URL(string: "App-prefs:root=ACCESSIBILITY&path=SPEECH_TITLE/QuickSpeakAccents")!,
+            publicURL,
+        ]
+    }
+
     /// Bumped whenever the installed voices may have changed, so a view that
     /// asked before re-asks. Read by `suggests(language:)` — that read is what
     /// subscribes the view to it.
@@ -59,5 +73,18 @@ final class VoiceUpgradeHint {
     func dismissBanner() {
         bannerDismissed = true
         UserDefaults.standard.set(true, forKey: Self.dismissedKey)
+    }
+
+    /// Opens Settings at the first destination the system accepts.
+    func openSettings() {
+        Self.open(Self.settingsURLs[...])
+    }
+
+    private static func open(_ remaining: ArraySlice<URL>) {
+        guard let url = remaining.first else { return }
+        UIApplication.shared.open(url) { opened in
+            guard !opened else { return }
+            Task { @MainActor in open(remaining.dropFirst()) }
+        }
     }
 }
