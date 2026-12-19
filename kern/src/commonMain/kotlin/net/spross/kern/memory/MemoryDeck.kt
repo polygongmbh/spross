@@ -229,14 +229,17 @@ class MemoryPool internal constructor(
 
     /**
      * One pair as [faces] would show it, for the setup's preview of each choice:
-     * the same word in every preview, the shortest met word whose picture depicts it,
-     * else the shortest with any picture, else the shortest; null where none can stand on a board.
+     * the shortest word whose picture depicts it, else the shortest with any picture,
+     * else the shortest; null where none can stand on a board.
      */
     fun preview(translation: Language, faces: MemoryFaces): List<MemoryFace>? {
-        val words = cards(translation).let { cards -> met.mapNotNull { cards[it] } }
+        val joined = cards(translation)
+        val fit = words.mapNotNull { joined[it.id] }
             .filter { fits(it.source) && fits(it.target) }
             .sortedBy { it.source.text.length + it.target.text.length }
-        val card = words.firstOrNull { it.emoji != null && it.depicts } ?: words.firstOrNull { it.emoji != null } ?: words.firstOrNull()
+        val card = fit.firstOrNull { it.emoji != null && it.depicts }
+            ?: fit.firstOrNull { it.emoji != null }
+            ?: fit.firstOrNull()
             ?: return null
         return when (faces) {
             MemoryFaces.WordsWithPictures -> listOf(face(card.target, card.emoji), face(card.source, card.emoji))
