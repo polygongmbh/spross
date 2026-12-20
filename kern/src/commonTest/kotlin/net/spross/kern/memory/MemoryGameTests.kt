@@ -12,6 +12,7 @@ import net.spross.kern.box.BoxState
 import net.spross.kern.box.StreakHealth
 import net.spross.kern.model.Card
 import net.spross.kern.model.Rating
+import net.spross.kern.model.MemoryState
 import net.spross.kern.model.Realization
 import net.spross.kern.model.ReviewLogEntry
 
@@ -31,7 +32,8 @@ class MemoryGameTests {
             val n = card.id.drop(1).toInt()
             val sched = Box.sched(card.id, dueMillis = now + 86_400_000L, lastReviewMillis = now - 86_400_000L)
             val rating = if (n in struggling) Rating.Again else Rating.Good
-            state = Box.inject(state, sched.copy(log = listOf(ReviewLogEntry(Box.instant(now - 86_400_000L), rating))))
+            val memory = MemoryState(stability = 3.0, difficulty = if (n in struggling) 9.0 else 5.0)
+            state = Box.inject(state, sched.copy(memory = memory, log = listOf(ReviewLogEntry(Box.instant(now - 86_400_000L), rating))))
         }
         return state
     }
