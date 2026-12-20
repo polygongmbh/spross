@@ -6,8 +6,8 @@ import kotlin.math.min
 /**
  * How a board of [MemoryGame.cards] lies in the space a window gives it:
  * the squarest grid of full rows, standing upright on a tall space and lying wide on a wide one.
- * A wide window shows the upright grid turned a quarter, so turning the device keeps every card among its neighbors
- * (12 cards: 3 × 4 upright, 4 × 3 turned); which way it turned is left out, as a board read upside down plays the same.
+ * A wide window shows the upright grid turned a quarter counterclockwise, so turning the device keeps every card among its neighbors
+ * and the wide board's top left stands at the upright top right.
  * Units are the platform's (points, dp); [card] is a card's width.
  */
 data class MemoryGrid(
@@ -33,7 +33,7 @@ data class MemoryGrid(
         /** The grid for [cards] cards in [width] × [height] with [gap] between cards. */
         fun of(cards: Int, width: Double, height: Double, gap: Double): MemoryGrid {
             val upright = (0 until cards).chunked((1..cards).filter { cards % it == 0 }.last { it * it <= cards })
-            val grid = if (width > height) clockwise(upright) else upright
+            val grid = if (width > height) counterclockwise(upright) else upright
             val columns = grid.first().size
             val rows = grid.size
             val byWidth = (width - gap * (columns - 1)) / columns
@@ -41,8 +41,8 @@ data class MemoryGrid(
             return MemoryGrid(columns, max(min(byWidth, byHeight), MINIMUM_CARD), grid.flatten())
         }
 
-        /** [grid] turned a quarter clockwise: its first column, read upward, becomes the first row. */
-        private fun clockwise(grid: List<List<Int>>): List<List<Int>> =
-            grid.first().indices.map { column -> grid.reversed().map { it[column] } }
+        /** [grid] turned a quarter counterclockwise: its last column, read downward, becomes the first row. */
+        private fun counterclockwise(grid: List<List<Int>>): List<List<Int>> =
+            grid.first().indices.reversed().map { column -> grid.map { it[column] } }
     }
 }

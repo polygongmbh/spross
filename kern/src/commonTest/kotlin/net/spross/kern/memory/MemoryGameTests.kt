@@ -115,7 +115,7 @@ class MemoryGameTests {
         assertEquals(MemorySize.entries, tablet)
     }
 
-    /** 12 cards stand 3 × 4 and lie 4 × 3, each card keeping its neighbors: the first column becomes a row. */
+    /** 12 cards stand 3 × 4 and lie 4 × 3, each card keeping its neighbors: the last column becomes the first row. */
     @Test
     fun aWideWindowTurnsTheBoardAQuarter() {
         val cards = MemorySize.Small.pairs * 2
@@ -124,7 +124,7 @@ class MemoryGameTests {
         assertEquals(3, upright.columns)
         assertEquals((0 until cards).toList(), upright.slots)
         assertEquals(4, turned.columns)
-        assertEquals(listOf(9, 6, 3, 0), turned.slots.take(4))
+        assertEquals(listOf(2, 5, 8, 11), turned.slots.take(4))
     }
 
     /** Two areas of ten, the first met through, the second three words in, and a third not yet reached. */
