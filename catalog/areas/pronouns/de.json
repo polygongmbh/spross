@@ -26,6 +26,10 @@
    "text": "sein",
    "forms": { "f": "seine", "gen": "seines", "f.dat": "seiner", "m.acc": "seinen", "dat": "seinem" }
   },
+  "her": {
+   "text": "ihr",
+   "forms": { "f": "ihre", "gen": "ihres", "f.dat": "ihrer", "m.acc": "ihren", "dat": "ihrem" }
+  },
   "something": { "text": "etwas" },
   "nothing": { "text": "nichts" },
   "everything": { "text": "alles" },

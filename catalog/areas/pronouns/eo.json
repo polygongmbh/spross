@@ -11,11 +11,8 @@
   "they": { "text": "ili" },
   "my": { "text": "mia" },
   "your": { "text": "via" },
-  "his": {
-   "text": "lia",
-   "teaches": ["ŝia"],
-   "notes": { "eo": "li → lia, ŝi → ŝia: la posedo estas la pronomo kun -a." }
-  },
+  "his": { "text": "lia", "notes": { "eo": "li → lia, ŝi → ŝia: la posedo estas la pronomo kun -a." } },
+  "her": { "text": "ŝia" },
   "something": { "text": "io" },
   "nothing": { "text": "nenio" },
   "everything": { "text": "ĉio" },

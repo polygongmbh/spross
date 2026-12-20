@@ -11,6 +11,7 @@
  { "slug": "my", "kind": "adjective" },
  { "slug": "your", "kind": "adjective" },
  { "slug": "his", "kind": "adjective" },
+ { "slug": "her", "kind": "adjective" },
  { "slug": "something", "kind": "adjective" },
  { "slug": "nothing", "kind": "adjective" },
  { "slug": "everything", "kind": "adjective" },

@@ -13,6 +13,7 @@
   "my": { "text": "mi", "forms": { "pl": "mis" } },
   "your": { "text": "tu", "forms": { "pl": "tus" } },
   "his": { "text": "su", "forms": { "pl": "sus" } },
+  "her": { "text": "su", "forms": { "pl": "sus" } },
   "something": { "text": "algo" },
   "nothing": { "text": "nada" },
   "everything": { "text": "todo" },

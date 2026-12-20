@@ -24,6 +24,7 @@
    "teaches": ["wake", "yake", "lake", "chake", "zake", "vyake"],
    "notes": { "sw": "mama yake, jina lake, kitanda chake." }
   },
+  "her": { "text": "-ake", "teaches": ["wake", "yake", "lake", "chake", "zake", "vyake"] },
   "something": { "text": "kitu" },
   "nothing": { "text": "hakuna kitu" },
   "everything": { "text": "kila kitu" },

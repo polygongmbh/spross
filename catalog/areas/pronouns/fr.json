@@ -17,6 +17,7 @@
   "my": { "text": "mon", "accepts": ["ma", "mes"] },
   "your": { "text": "ton", "accepts": ["ta", "tes"] },
   "his": { "text": "son", "accepts": ["sa", "ses"] },
+  "her": { "text": "son", "accepts": ["sa", "ses"] },
   "something": { "text": "quelque chose" },
   "nothing": { "text": "rien" },
   "everything": { "text": "tout" },

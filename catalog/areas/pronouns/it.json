@@ -16,6 +16,7 @@
   "my": { "text": "mio", "forms": { "f": "mia", "pl": "miei", "f.pl": "mie" } },
   "your": { "text": "tuo", "forms": { "f": "tua", "pl": "tuoi", "f.pl": "tue" } },
   "his": { "text": "suo", "forms": { "f": "sua", "pl": "suoi", "f.pl": "sue" } },
+  "her": { "text": "suo", "forms": { "f": "sua", "pl": "suoi", "f.pl": "sue" } },
   "something": { "text": "qualcosa" },
   "nothing": { "text": "niente", "accepts": ["nulla"] },
   "everything": { "text": "tutto" },
