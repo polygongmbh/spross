@@ -26,6 +26,8 @@ object VoiceSelection {
         val quality: Int,
         /** Stable per-voice identity; ties break on it so one device always picks the same voice. */
         val identifier: String,
+        /** Whether the platform names this voice its own default for the language. */
+        val platformDefault: Boolean = false,
     )
 
     /**
@@ -43,7 +45,9 @@ object VoiceSelection {
      * Candidates are the voices whose tag IS the code or a region of it ("de" takes "de-AT").
      * For Spanish the pool narrows to the peninsular voices wherever the device has any,
      * so a higher-quality Latin-American voice loses to them.
-     * Within the pool the highest quality wins, and ties go to the lower identifier:
+     * Within the pool the highest quality wins; a tie goes to the platform's default voice,
+     * since a device's other voices of that quality include joke voices (Apple's "Albert", "Bells"),
+     * then to the lower identifier:
      * one device picks the same voice every time, which is what makes a word sound like itself twice.
      */
     fun select(language: Language, candidates: List<Candidate>): Candidate? {
@@ -56,7 +60,9 @@ object VoiceSelection {
             if (code == SPANISH) matching.filter { it.languageTag.lowercase() == PENINSULAR_SPANISH_KEY }
             else emptyList()
         return peninsular.ifEmpty { matching }
-            .sortedWith(compareByDescending<Candidate> { it.quality }.thenBy { it.identifier })
+            .sortedWith(compareByDescending<Candidate> { it.quality }
+                .thenByDescending { it.platformDefault }
+                .thenBy { it.identifier })
             .firstOrNull()
     }
 }

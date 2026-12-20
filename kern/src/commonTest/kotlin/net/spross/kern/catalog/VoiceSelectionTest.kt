@@ -46,6 +46,14 @@ class VoiceSelectionTest {
         assertEquals(first, VoiceSelection.select("de", listOf(second, first)))
     }
 
+    /** Among equals the platform's own pick wins, or a novelty voice can win on its name. */
+    @Test
+    fun aTieGoesToThePlatformDefault() {
+        val novelty = Candidate("en-US", quality = 1, identifier = "a.Albert")
+        val default = Candidate("en-US", quality = 1, identifier = "b.Samantha", platformDefault = true)
+        assertEquals(default, VoiceSelection.select("en", listOf(novelty, default)))
+    }
+
     /** The variety outranks quality: a better Latin-American voice would teach the wrong sound. */
     @Test
     fun aPeninsularVoiceBeatsABetterLatinAmericanOne() {

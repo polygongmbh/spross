@@ -87,12 +87,16 @@ final class Speaker: NSObject {
     /// reading Apple's own quality scale is ours.
     private static func bestVoice(for language: String) -> AVSpeechSynthesisVoice? {
         let installed = AVSpeechSynthesisVoice.speechVoices()
+            .filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+        let systemDefault = AVSpeechSynthesisVoice(
+            language: VoiceSelection.shared.preferredTag(language: language))?.identifier
         let chosen = VoiceSelection.shared.select(
             language: language,
             candidates: installed.map {
                 VoiceSelection.Candidate(languageTag: $0.language,
                                          quality: Int32($0.quality.rawValue),
-                                         identifier: $0.identifier)
+                                         identifier: $0.identifier,
+                                         platformDefault: $0.identifier == systemDefault)
             }
         )
         guard let chosen else { return nil }
