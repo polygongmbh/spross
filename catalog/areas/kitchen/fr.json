@@ -70,6 +70,7 @@
   "to-freeze": { "text": "congeler" },
   "to-season": { "text": "assaisonner" },
   "to-peel": { "text": "éplucher", "accepts": ["peler"] },
+  "recipe": { "text": "recette", "grammar": { "article": "la" } },
   "the-knife-is-sharp": {
    "text": "Le couteau est tranchant !",
    "accepts": ["Le couteau est bien aiguisé !", "Le couteau coupe bien !"]

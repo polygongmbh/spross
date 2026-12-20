@@ -34,6 +34,7 @@
   "to-freeze": { "text": "to freeze" },
   "to-season": { "text": "to season" },
   "to-peel": { "text": "to peel" },
+  "recipe": { "text": "recipe" },
   "the-knife-is-sharp": { "text": "The knife is sharp!" },
   "this-is-very-tasty": { "text": "This is very tasty!", "accepts": ["This tastes so good!"] },
   "are-you-cooking-rice-today": { "text": "Are you cooking rice today?" },

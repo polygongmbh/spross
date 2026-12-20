@@ -31,6 +31,7 @@
  { "slug": "to-freeze", "kind": "verb", "emoji": "❄️" },
  { "slug": "to-season", "kind": "verb", "emoji": "🧂" },
  { "slug": "to-peel", "kind": "verb" },
+ { "slug": "recipe", "kind": "noun" },
  {
   "slug": "the-knife-is-sharp",
   "kind": "phrase",

@@ -42,6 +42,7 @@
   "to-freeze": { "text": "einfrieren" },
   "to-season": { "text": "würzen" },
   "to-peel": { "text": "schälen" },
+  "recipe": { "text": "Rezept", "forms": { "pl": "die Rezepte" }, "grammar": { "article": "das" } },
   "the-knife-is-sharp": { "text": "Das Messer ist scharf!" },
   "this-is-very-tasty": { "text": "Das ist sehr lecker!", "accepts": ["Das schmeckt so lecker!"] },
   "are-you-cooking-rice-today": { "text": "Kochst du heute Reis?", "orders": ["Du kochst heute Reis?"] },

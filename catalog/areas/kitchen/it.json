@@ -62,6 +62,7 @@
   "to-freeze": { "text": "congelare" },
   "to-season": { "text": "condire", "accepts": ["insaporire"] },
   "to-peel": { "text": "sbucciare", "accepts": ["pelare"] },
+  "recipe": { "text": "ricetta", "grammar": { "article": "la" } },
   "the-knife-is-sharp": { "text": "Il coltello è affilato!", "accepts": ["Il coltello taglia bene!"] },
   "this-is-very-tasty": {
    "text": "Questo è molto buono!",

@@ -38,6 +38,7 @@
   "to-freeze": { "text": "заморо́жувати" },
   "to-season": { "text": "приправля́ти" },
   "to-peel": { "text": "чи́стити" },
+  "recipe": { "text": "реце́пт" },
   "the-knife-is-sharp": { "text": "Ніж го́стрий!" },
   "this-is-very-tasty": { "text": "Це ду́же сма́чно!", "accepts": ["Це так смачно!"] },
   "are-you-cooking-rice-today": {

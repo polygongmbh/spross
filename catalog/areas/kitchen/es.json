@@ -51,6 +51,7 @@
   "to-freeze": { "text": "congelar" },
   "to-season": { "text": "sazonar", "accepts": ["condimentar", "aliñar"] },
   "to-peel": { "text": "pelar" },
+  "recipe": { "text": "receta", "grammar": { "article": "la" } },
   "the-knife-is-sharp": {
    "text": "¡El cuchillo está afilado!",
    "accepts": ["¡El cuchillo corta mucho!"],

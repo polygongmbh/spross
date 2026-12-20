@@ -42,6 +42,7 @@
   "to-freeze": { "text": "frostigi" },
   "to-season": { "text": "spici", "accepts": ["spicigi"] },
   "to-peel": { "text": "senŝeligi", "accepts": ["ŝeli"] },
+  "recipe": { "text": "recepto" },
   "the-knife-is-sharp": { "text": "La tranĉilo estas akra!" },
   "this-is-very-tasty": { "text": "Tio estas tre bongusta!", "accepts": ["Ĉi tio estas tre bongusta!"] },
   "are-you-cooking-rice-today": {

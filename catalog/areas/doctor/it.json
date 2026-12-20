@@ -26,12 +26,7 @@
     "de": "Alltagswort ist la pastiglia; auf der Packung steht la compressa, und la pillola meint meist die Antibabypille."
    }
   },
-  "prescription": {
-   "text": "ricetta",
-   "accepts": ["ricetta medica"],
-   "grammar": { "article": "la" },
-   "notes": { "it": "la ricetta è quella del medico ed è anche quella di cucina." }
-  },
+  "prescription": { "text": "ricetta", "accepts": ["ricetta medica"], "grammar": { "article": "la" } },
   "pharmacy": { "text": "farmacia", "grammar": { "article": "la" } },
   "insurance-card": {
    "text": "tessera sanitaria",
