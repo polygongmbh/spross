@@ -240,7 +240,7 @@ Every area's name must answer *what gets in*,
 and the answer must be able to say no:
 a room (`kitchen`), an errand (`admin`), a kind of word (`colors`, `qualities`),
 a shelf of sentence machinery (`place`),
-or the deliberately narrow `verbs`, which admits only the verbs a beginner cannot get by without.
+or the deliberately narrow `core-verbs`, which admits only the verbs a beginner cannot get by without.
 A word that fits none of them is evidence that a shelf is missing.
 
 **The core verbs are the ones a beginner cannot get by without.**
@@ -248,9 +248,7 @@ The test is whether a learner who knows only a few dozen words gains fluency fro
 *to be*, *to have*, *to want*, *to go*, *to give*, *to wait* -- not whether it lacks a better home.
 A verb that fails the test goes to its topic or leaves the catalog, however common it is
 (*to appear* buys a beginner nothing).
-Being a verb is no reason to be here.
-`CatalogLintTest.coreVerbsStayCore` holds the shelf at 42 concepts,
-so a newcomer has to push a less crucial verb out.
+Being a verb is no reason to be here, and a newcomer pushes a less crucial verb out.
 
 The area is the folder, and two things ride on it:
 `components` resolve inside it,

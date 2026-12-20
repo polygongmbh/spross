@@ -35,7 +35,7 @@
   "areas": [
    { "area": "pronouns", "emoji": "🙋" },
    { "area": "connectors", "emoji": "🔗" },
-   { "area": "verbs", "emoji": "🏃" },
+   { "area": "core-verbs", "emoji": "🏃" },
    { "area": "colors", "emoji": "🎨" }
   ]
  },

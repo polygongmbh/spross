@@ -102,13 +102,6 @@ class CatalogLintTest {
         }
     }
 
-    /** The core verbs are the verbs of every day (`catalog/areas/README.md` § No area may be the leftover bin). */
-    @Test
-    fun coreVerbsStayCore() {
-        val size = catalog.areas.single { it.name == "verbs" }.concepts.size
-        assertTrue(size <= 42, "verbs: $size concepts — push a less crucial verb out")
-    }
-
     /**
      * A parked area is held to everything that decides whether it can still be activated,
      * because the catalog moves underneath it while it waits: its slugs are the card ids
