@@ -146,7 +146,15 @@ class MemoryGameTests {
         val cards = twoAreas + (31..40).map { Box.word(it, area = "far") }
         val pool = MemoryPool.of(null, grown(cards))
         val areas = listOf("far", "later", "food", "home").map { MemoryDeck.Area(it) }
-        assertEquals(listOf(MemoryDeck.Everything, MemoryDeck.Met, MemoryDeck.Shaky) + areas, pool.decks(setup()))
+        assertEquals(listOf(MemoryDeck.Everything, MemoryDeck.Shaky) + areas, pool.decks(setup()))
+    }
+
+    /** The met words are a choice of their own once there are enough of them to make a game feel like the owner's. */
+    @Test
+    fun theMetWordsAreAChoiceOnceThereAreEnough() {
+        val cards = twoAreas + (31..40).map { Box.word(it, area = "far") }
+        assertFalse(MemoryDeck.Met in MemoryPool.of(null, grown(cards)).decks(setup()))
+        assertTrue(MemoryDeck.Met in MemoryPool.of(null, box(cards = cards, met = 35)).decks(setup()))
     }
 
     /** An area without pictures is no choice on a picture board, and a picked one leaves only the word faces. */

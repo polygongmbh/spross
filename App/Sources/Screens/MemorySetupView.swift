@@ -21,11 +21,14 @@ struct MemorySetupView: View {
         let playable = sizes.contains(setup.size)
         Form {
             Section {
-                Picker("memory.setup.players", selection: seats) {
-                    Text("memory.players.open").tag(0)
-                    ForEach(1...Int(MemorySetup.companion.MAX_PLAYERS), id: \.self) { Text(verbatim: "\($0)").tag($0) }
+                LabeledContent("memory.setup.players") {
+                    Picker("memory.setup.players", selection: seats) {
+                        Text("memory.players.open").tag(0)
+                        ForEach(1...Int(MemorySetup.companion.MAX_PLAYERS), id: \.self) { Text(verbatim: "\($0)").tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
-                .pickerStyle(.segmented)
                 if setup.players.count > 1 {
                     ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
@@ -48,6 +51,8 @@ struct MemorySetupView: View {
                     ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
                 }
                 .pickerStyle(.wheel)
+                .frame(height: Self.wheelHeight)
+                .clipped()
             } header: {
                 HStack {
                     Text("memory.setup.faces")
@@ -82,6 +87,9 @@ struct MemorySetupView: View {
                                             height: window.height - 5 * Theme.spacing.lg - bar,
                                             gap: Theme.spacing.sm)
     }
+
+    /// Three rows of the words wheel: the picked one and one either side.
+    private static let wheelHeight: CGFloat = 110
 
     /// The run's top bar: its close button's height.
     private static let topBar: CGFloat = 44

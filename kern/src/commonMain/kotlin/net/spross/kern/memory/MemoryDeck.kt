@@ -204,25 +204,29 @@ class MemoryPool internal constructor(
     }
 
     /**
-     * The deck choices for [setup], in the order the picker lists them: every word, the met ones, the shaky ones,
+     * The deck choices for [setup], in the order the picker lists them: every word, the met ones once there are [MET_MINIMUM], the shaky ones,
      * then the reached areas from the furthest back, each only where its own words fill more than half the smallest board
      * with the setup's faces and translation; a picked area stays listed whatever the faces, so the choice still shows.
      */
     fun decks(setup: MemorySetup): List<MemoryDeck> =
-        listOf(MemoryDeck.Everything, MemoryDeck.Met, MemoryDeck.Shaky) +
+        listOfNotNull(MemoryDeck.Everything, MemoryDeck.Met.takeIf { metReady }, MemoryDeck.Shaky) +
             reached.reversed()
                 .filter { area -> area == (setup.deck as? MemoryDeck.Area)?.area || leads(own(area, setup.translation, setup.faces), MemorySize.Small) }
                 .map { MemoryDeck.Area(it) }
 
     /** [setup] showing [faces], dealt from the words they suit ([MemoryFaces.deck]), or every word where those cannot fill a board. */
     fun facing(setup: MemorySetup, faces: MemoryFaces): MemorySetup {
-        val deck = faces.deck.takeIf { MemorySize.Small in sizes(it, setup.translation, faces, MemorySize.entries) } ?: MemoryDeck.Everything
+        val deck = faces.deck.takeIf { (it != MemoryDeck.Met || metReady) && MemorySize.Small in sizes(it, setup.translation, faces, MemorySize.entries) }
+            ?: MemoryDeck.Everything
         return setup.copy(faces = faces, deck = deck)
     }
 
     /** The faces [deck] can fill the smallest board with in [translation]; the platform greys the others. */
     fun faces(deck: MemoryDeck, translation: Language): List<MemoryFaces> =
         MemoryFaces.entries.filter { MemorySize.Small in sizes(deck, translation, it, MemorySize.entries) }
+
+    /** Whether enough words are met for a game of them alone to feel like the owner's own. */
+    private val metReady: Boolean get() = met.size >= MET_MINIMUM
 
     /** Pairs [area]'s own words make showing [faces] in [translation]. */
     private fun own(area: String, translation: Language, faces: MemoryFaces): Int {
@@ -340,6 +344,9 @@ class MemoryPool internal constructor(
 
         /** The most areas not yet started the deck choices reach ahead to. */
         private const val NEXT_AREAS: Int = 2
+
+        /** The met words the met deck waits for before it is offered. */
+        const val MET_MINIMUM: Int = 30
 
         private val WORD_KINDS = setOf(CardKind.Noun, CardKind.Verb, CardKind.Adjective)
 

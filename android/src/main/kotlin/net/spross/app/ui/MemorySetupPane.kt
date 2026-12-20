@@ -88,7 +88,12 @@ internal fun MemorySetupPane(
         onChange(setup.copy(players = setup.players.toMutableList().also { it[index] = player }))
 
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-        Segments((0..MemorySetup.MAX_PLAYERS).toList(), setup.seats, { if (it == 0) chrome.memoryPlayersOpen else "$it" }) { onChange(setup.seating(it)) }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+            Text(chrome.memorySetupPlayers, style = MaterialTheme.typography.bodyLarge)
+            Box(Modifier.weight(1f)) {
+                Segments((0..MemorySetup.MAX_PLAYERS).toList(), setup.seats, { if (it == 0) chrome.memoryPlayersOpen else "$it" }) { onChange(setup.seating(it)) }
+            }
+        }
         if (setup.players.size > 1) {
             setup.players.forEachIndexed { index, player ->
                 OutlinedTextField(
