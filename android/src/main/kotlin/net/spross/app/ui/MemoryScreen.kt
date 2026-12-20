@@ -11,20 +11,12 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,23 +24,31 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import net.spross.app.AppModel
@@ -70,8 +71,8 @@ import net.spross.kern.memory.MemoryCardState
 import net.spross.kern.memory.MemoryEffect
 import net.spross.kern.memory.MemoryFace
 import net.spross.kern.memory.MemoryGame
-import net.spross.kern.memory.MemoryGrid
 import net.spross.kern.memory.MemoryGames
+import net.spross.kern.memory.MemoryGrid
 import net.spross.kern.memory.MemoryIntent
 import net.spross.kern.memory.MemoryPool
 import net.spross.kern.memory.MemoryResult
@@ -97,10 +98,13 @@ fun MemoryScreen(model: AppModel) {
     val dealt = game
     if (dealt != null) {
         key(deals) {
-            MemoryBoard(model, dealt) {
+            MemoryBoard(model, dealt, again = {
                 game = pool.deal(dealt.setup, model.now())
                 deals += 1
-            }
+            }, change = {
+                setup = dealt.setup
+                game = null
+            })
         }
         return
     }
@@ -132,6 +136,11 @@ fun MemoryScreen(model: AppModel) {
 /** The run's top bar with its close button, as the board will stand under it. */
 private val RUN_BAR_ESTIMATE = 48.dp // card-parity: the run bar's height, for sizing only
 
+/** How far a cleared board fades under its result. */
+private const val DIMMED_BOARD = 0.35f
+
+private val RESULT_WIDTH = 420.dp
+
 /** A player's typed name, or "Player 2". */
 internal fun Chrome.memoryName(game: MemoryGame, index: Int): String =
     game.players[index].name?.takeIf { it.isNotBlank() } ?: memoryPlayerDefault.format(index + 1)
@@ -145,7 +154,7 @@ internal fun memoryTime(ms: Long): String {
 }
 
 @Composable
-private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
+private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, change: () -> Unit) {
     val chrome = model.chrome
     val view = LocalView.current
     var game by remember { mutableStateOf(dealt) }
@@ -218,7 +227,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
             val header = if (shared) with(LocalDensity.current) { headerHeight.toDp() } + Theme.spacing.md else 0.dp
             val grid = boardGrid(game, maxWidth, maxHeight - header)
             val card = grid.card.dp
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+            Column(Modifier.fillMaxSize().alpha(if (result == null) 1f else DIMMED_BOARD).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
                 if (shared) Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
                 val columns = grid.columns
                 for (row in game.cards.indices.chunked(columns)) {
@@ -231,20 +240,21 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
                         }
                     }
                 }
-                result?.let {
-                    val reveal = remember { BringIntoViewRequester() }
-                    // why: a board sized to the screen leaves the result below it; the cleared board scrolls it into view.
-                    LaunchedEffect(Unit) { reveal.bringIntoView() }
-                    Box(
-                        Modifier.bringIntoViewRequester(reveal).clickable(interactionSource = null, indication = null) {
-                            confetti += 1
-                            model.cues.cheer()
-                        },
-                    ) { MemoryResultPanel(chrome, game, it, record, again) }
-                }
             }
             MemoryRunBanner(chrome, runCall, game, Modifier.align(Alignment.Center))
-            if (result != null) Confetti(confetti, Modifier.matchParentSize())
+            result?.let {
+                // why: the board fills the window, so the result lies over it rather than under it.
+                Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null) {}, contentAlignment = Alignment.Center) {
+                    Box(
+                        Modifier.widthIn(max = RESULT_WIDTH).padding(Theme.spacing.lg)
+                            .clickable(interactionSource = null, indication = null) {
+                                confetti += 1
+                                model.cues.cheer()
+                            },
+                    ) { MemoryResultPanel(chrome, game, it, record, again, change) }
+                }
+                Confetti(confetti, Modifier.matchParentSize())
+            }
         }
     }
 }
@@ -304,7 +314,7 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
 }
 
 @Composable
-private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryResult, record: Boolean, again: () -> Unit) {
+private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryResult, record: Boolean, again: () -> Unit, change: () -> Unit) {
     val names = result.winners.map { chrome.memoryName(game, it) }
     val headline = when {
         result.recordKey != null -> chrome.memoryResultCleared.format(memoryTime(result.elapsedMs))
@@ -315,5 +325,6 @@ private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryRe
         Text(headline, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         if (record) Text(chrome.memoryResultRecord, style = MaterialTheme.typography.titleMedium, color = Theme.colors.accent)
         Button(onClick = again, modifier = Modifier.fillMaxWidth()) { Text(chrome.memoryAgain) }
+        TextButton(onClick = change, modifier = Modifier.fillMaxWidth()) { Text(chrome.memoryResultChange) }
     }
 }

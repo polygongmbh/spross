@@ -567,6 +567,7 @@ internal object ChromeEn : Chrome {
     override val memoryResultWinner = "%s wins!"
     override val memoryResultTie = "A tie: %s"
     override val memoryAgain = "Play Again"
+    override val memoryResultChange = "Change Game"
     override val a11yMemoryCell = "Row %1\$d, column %2\$d"
     override val a11yMemoryDown = "Face down"
     override val a11yMemoryFound = "Pair found: %s"

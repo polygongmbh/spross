@@ -4792,6 +4792,22 @@
         }
       }
     },
+    "memory.result.change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiel ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Game"
+          }
+        }
+      }
+    },
     "memory.result.cleared %@" : {
       "localizations" : {
         "de" : {

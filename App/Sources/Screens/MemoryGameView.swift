@@ -22,6 +22,9 @@ struct MemoryGameView: View {
                 MemoryBoardView(model: model, game: game, close: { dismiss() }, again: {
                     self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
                     deals += 1
+                }, change: {
+                    setup = game.setup
+                    self.game = nil
                 })
                 .id(deals)
             } else {
@@ -61,6 +64,8 @@ struct MemoryBoardView: View {
     let model: AppModel
     let close: () -> Void
     let again: () -> Void
+    /// Back to the setup, keeping this board's choices.
+    let change: () -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -78,10 +83,11 @@ struct MemoryBoardView: View {
     /// Bumped per confetti wave over a cleared board.
     @State private var confetti = 0
 
-    init(model: AppModel, game: MemoryGame, close: @escaping () -> Void, again: @escaping () -> Void) {
+    init(model: AppModel, game: MemoryGame, close: @escaping () -> Void, again: @escaping () -> Void, change: @escaping () -> Void) {
         self.model = model
         self.close = close
         self.again = again
+        self.change = change
         _game = State(initialValue: game)
     }
 
@@ -90,32 +96,36 @@ struct MemoryBoardView: View {
             // why: the reader's size is the space offered, which a grid wider than it cannot stretch; a ScrollView's own size can.
             GeometryReader { space in
                 let grid = grid(in: space.size)
-                ScrollViewReader { reader in
-                    ScrollView {
-                        VStack(spacing: Theme.spacing.lg) {
-                            if game.players.count > 1 {
-                                header
-                                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                            }
-                            LazyVGrid(columns: Array(repeating: GridItem(.fixed(CGFloat(grid.card)), spacing: Theme.spacing.sm),
-                                                     count: Int(grid.columns)),
-                                      spacing: Theme.spacing.sm) {
-                                ForEach(game.cards.indices, id: \.self) { slot in
-                                    cell(Int(truncating: grid.slots[slot]), at: slot, in: grid)
-                                }
-                            }
-                            .overlay { runBanner }
-                            if let result { resultPanel(result).id(Self.resultID) }
+                ScrollView {
+                    VStack(spacing: Theme.spacing.lg) {
+                        if game.players.count > 1 {
+                            header
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                         }
-                        .frame(maxWidth: .infinity)
+                        LazyVGrid(columns: Array(repeating: GridItem(.fixed(CGFloat(grid.card)), spacing: Theme.spacing.sm),
+                                                 count: Int(grid.columns)),
+                                  spacing: Theme.spacing.sm) {
+                            ForEach(game.cards.indices, id: \.self) { slot in
+                                cell(Int(truncating: grid.slots[slot]), at: slot, in: grid)
+                            }
+                        }
+                        .overlay { runBanner }
                     }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .onChange(of: result != nil) { _, shown in
-                        guard shown else { return }
-                        withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(Self.resultID, anchor: .bottom) }
-                    }
+                    .frame(maxWidth: .infinity)
+                    .opacity(result == nil ? 1 : 0.35)
+                    .allowsHitTesting(result == nil)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
+            .overlay {
+                if let result {
+                    resultPanel(result)
+                        .frame(maxWidth: 420)
+                        .padding(Theme.spacing.lg)
+                        .transition(.scale(scale: 0.8).combined(with: .opacity))
                 }
             }
+            .animation(reduceMotion ? nil : .bouncy, value: result != nil)
         }
         .overlay {
             if result != nil {
@@ -130,8 +140,6 @@ struct MemoryBoardView: View {
     }
 
     // MARK: - Grid
-
-    private static let resultID = "result"
 
     /// The grid that fits the whole board in `space`, laid wide or upright (`MemoryGrid`), so no board scrolls while it is played.
     private func grid(in space: CGSize) -> MemoryGrid {
@@ -255,6 +263,8 @@ struct MemoryBoardView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            Button("memory.result.change", action: change)
+                .controlSize(.large)
         }
         .homeCard()
         .contentShape(Rectangle())
