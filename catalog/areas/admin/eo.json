@@ -2,7 +2,7 @@
  "title": "En la administrejo",
  "subtitle": "Paŝon post paŝo tra la paperoj.",
  "words": {
-  "office": { "text": "publika oficejo", "teaches": ["administrejo"], "accepts": ["oficejo"] },
+  "office": { "text": "publika oficejo", "teaches": ["administrejo"] },
   "application": { "text": "peto", "accepts": ["petskribo"] },
   "id-card": {
    "text": "legitimilo",
@@ -21,7 +21,7 @@
    "text": "preni la legitimilon",
    "accepts": ["preni la identigilon", "forpreni la identigilon", "preni la identkarton"]
   },
-  "to-extend": { "text": "plilongigi", "accepts": ["renovigi", "daŭrigi"] },
+  "to-extend": { "text": "plilongigi", "accepts": ["renovigi"] },
   "to-copy": { "text": "kopii", "accepts": ["fotokopii"] },
   "passport": { "text": "pasporto" },
   "certificate": { "text": "atestilo", "accepts": ["atesto"] },
@@ -31,7 +31,7 @@
   "office-hours": { "text": "akceptohoroj", "accepts": ["akcepthoroj", "akceptotempo"] },
   "waiting-room": { "text": "atendejo", "accepts": ["atendoĉambro"] },
   "to-reject": { "text": "malakcepti", "teaches": ["rifuzi"] },
-  "to-approve": { "text": "aprobi", "accepts": ["permesi", "akcepti"] },
+  "to-approve": { "text": "aprobi" },
   "visa": { "text": "vizo" },
   "fine": { "text": "monpuno" },
   "receipt": { "text": "kvitanco" },

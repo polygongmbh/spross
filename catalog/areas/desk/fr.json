@@ -10,9 +10,8 @@
   },
   "laptop": {
    "text": "ordinateur portable",
-   "accepts": ["l'ordinateur portable", "le portable", "le PC portable"],
-   "grammar": { "article": "l'", "gender": "m" },
-   "notes": { "fr": "on dit surtout mon portable · mais le portable, c'est aussi le téléphone." }
+   "accepts": ["l'ordinateur portable", "le PC portable"],
+   "grammar": { "article": "l'", "gender": "m" }
   },
   "keyboard": { "text": "clavier", "grammar": { "article": "le" } },
   "screen": { "text": "écran", "accepts": ["l'écran"], "grammar": { "article": "l'", "gender": "m" } },
@@ -43,7 +42,8 @@
   "to-repair": { "text": "réparer", "accepts": ["dépanner"] },
   "phone": {
    "text": "téléphone",
-   "accepts": ["portable", "téléphone portable", "mobile"],
+   "teaches": ["portable"],
+   "accepts": ["téléphone portable", "mobile"],
    "grammar": { "article": "le" },
    "notes": { "fr": "le portable, c'est le téléphone qu'on met dans la poche." }
   },

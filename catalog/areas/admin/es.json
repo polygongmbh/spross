@@ -55,7 +55,7 @@
    "text": "recoger el carné de identidad",
    "accepts": ["recoger el carné", "recoger el DNI", "recoger el carnet de identidad"]
   },
-  "to-extend": { "text": "renovar", "accepts": ["prolongar", "alargar"] },
+  "to-extend": { "text": "renovar", "accepts": ["prolongar"] },
   "to-copy": { "text": "copiar", "accepts": ["fotocopiar"] },
   "passport": { "text": "pasaporte", "grammar": { "article": "el" } },
   "certificate": { "text": "certificado", "grammar": { "article": "el" } },
