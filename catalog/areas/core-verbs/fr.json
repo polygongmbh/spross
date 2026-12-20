@@ -55,6 +55,11 @@
   },
   "to-come-back": { "text": "revenir" },
   "to-have-to": { "text": "devoir" },
+  "to-be-allowed": {
+   "text": "avoir le droit",
+   "accepts": ["avoir la permission"],
+   "notes": { "fr": "Je peux ? = J'ai le droit ?" }
+  },
   "to-put": { "text": "mettre" },
   "to-help": { "text": "aider" },
   "to-get": { "text": "recevoir", "teaches": ["obtenir"] },

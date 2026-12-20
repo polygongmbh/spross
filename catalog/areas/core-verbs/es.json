@@ -47,6 +47,7 @@
   },
   "to-come-back": { "text": "volver" },
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
+  "to-be-allowed": { "text": "tener permiso", "notes": { "es": "¿Puedo? = ¿Tengo permiso?" } },
   "to-put": { "text": "poner" },
   "to-help": { "text": "ayudar" },
   "to-get": { "text": "recibir", "teaches": ["conseguir"] },

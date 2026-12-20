@@ -18,6 +18,7 @@
  { "slug": "to-stop", "kind": "verb", "emoji": "⏹️" },
  { "slug": "to-come-back", "kind": "verb", "emoji": "🔙" },
  { "slug": "to-have-to", "kind": "verb" },
+ { "slug": "to-be-allowed", "kind": "verb" },
  { "slug": "to-put", "kind": "verb" },
  { "slug": "to-help", "kind": "verb", "emoji": "🤲" },
  { "slug": "to-get", "kind": "verb", "emoji": "📦" },

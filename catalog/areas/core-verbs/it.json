@@ -55,6 +55,7 @@
   },
   "to-come-back": { "text": "tornare" },
   "to-have-to": { "text": "dovere" },
+  "to-be-allowed": { "text": "avere il permesso", "notes": { "it": "Posso? = Ho il permesso?" } },
   "to-put": { "text": "mettere" },
   "to-help": { "text": "aiutare" },
   "to-get": { "text": "ricevere", "teaches": ["ottenere"] },

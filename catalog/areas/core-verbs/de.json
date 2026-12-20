@@ -28,6 +28,7 @@
   "to-stop": { "text": "aufhören" },
   "to-come-back": { "text": "zurückkommen" },
   "to-have-to": { "text": "müssen" },
+  "to-be-allowed": { "text": "dürfen" },
   "to-put": {
    "text": "legen",
    "teaches": ["stellen"],

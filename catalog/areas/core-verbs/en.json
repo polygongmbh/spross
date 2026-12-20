@@ -21,6 +21,7 @@
   "to-stop": { "text": "to stop" },
   "to-come-back": { "text": "to come back" },
   "to-have-to": { "text": "must", "teaches": ["to have to"] },
+  "to-be-allowed": { "text": "to be allowed", "accepts": ["may"] },
   "to-put": { "text": "to put" },
   "to-help": { "text": "to help" },
   "to-get": { "text": "to get", "accepts": ["to receive"] },
