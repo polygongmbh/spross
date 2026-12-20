@@ -564,7 +564,6 @@ internal object ChromeDe : Chrome {
     override val memoryResultTie = "Unentschieden: %s"
     override val memoryAgain = "Noch eine Runde"
     override val memoryResultChange = "Spiel ändern"
-    override val memorySetupCustomize = "Anpassen"
     override val a11yMemoryCell = "Reihe %1\$d, Spalte %2\$d"
     override val a11yMemoryDown = "Verdeckt"
     override val a11yMemoryFound = "Paar gefunden: %s"

@@ -234,9 +234,6 @@ class MemoryPool internal constructor(
         return if (seated.open && !seated.faces.playsOpen) facing(seated, MemoryFaces.Pictures) else seated
     }
 
-    /** The game [faces] start: [setup] dealt from the words they suit ([facing]) on the largest board they fill ([fitted]). */
-    fun preset(setup: MemorySetup, faces: MemoryFaces, offered: List<MemorySize>): MemorySetup? = fitted(facing(setup, faces), offered)
-
     /** [setup] on the largest board among [offered] its words fill; null where they fill none. */
     fun fitted(setup: MemorySetup, offered: List<MemorySize>): MemorySetup? =
         sizes(setup.deck, setup.translation, setup.faces, offered).lastOrNull()?.let { setup.copy(size = it) }

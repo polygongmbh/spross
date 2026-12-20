@@ -620,7 +620,6 @@ interface Chrome {
     val memoryResultTie: String          // %s
     val memoryAgain: String
     val memoryResultChange: String
-    val memorySetupCustomize: String
     val a11yMemoryCell: String           // %1$d %2$d
     val a11yMemoryDown: String
     val a11yMemoryFound: String          // %s

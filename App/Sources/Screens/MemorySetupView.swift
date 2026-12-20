@@ -1,8 +1,8 @@
 import SwiftUI
 import SprossKern
 
-/// What a memory game is played with: how many players and their names, then a game to start —
-/// one of three ready games (`MemoryPool.preset`), or the faces, translation and words picked by hand under Customize.
+/// What a memory game is played with: how many players and their names, then the faces, which bring their own words (`MemoryPool.facing`),
+/// the translation and the words.
 /// The board is always the largest the words fill in this window (`MemoryPool.fitted`); which faces, decks and languages there are is kern's.
 struct MemorySetupView: View {
     let model: AppModel
@@ -14,10 +14,9 @@ struct MemorySetupView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.windowPanes) private var panes
-    @State private var customizing = false
 
     var body: some View {
-        let custom = pool.fitted(setup: setup, offered: offered)
+        let game = pool.fitted(setup: setup, offered: offered)
         Form {
             Section {
                 LabeledContent("memory.setup.players") {
@@ -33,42 +32,46 @@ struct MemorySetupView: View {
                 }
             }
             Section {
-                tiles { faces in presetTile(faces) }
-                Picker("memory.setup.translation", selection: translation) {
-                    ForEach(pool.languages, id: \.self) { code in
-                        Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
-                    }
+                tiles { option in
+                    MemoryFacesTile(title: facesKey(option),
+                                    preview: pool.preview(translation: setup.translation, faces: option) ?? [],
+                                    selected: option == setup.faces) { faces.wrappedValue = option }
+                        .disabled(!fillable.contains(option) && option != setup.faces)
                 }
-                .pickerStyle(.menu)
-            }
-            Section {
-                DisclosureGroup("memory.setup.customize", isExpanded: $customizing) {
-                    tiles { option in
-                        MemoryFacesTile(title: facesKey(option),
-                                        preview: pool.preview(translation: setup.translation, faces: option) ?? [],
-                                        selected: option == setup.faces) { faces.wrappedValue = option }
-                            .disabled(!fillable.contains(option) && option != setup.faces)
-                    }
-                    Picker("memory.setup.deck", selection: deck) {
-                        ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(height: Self.wheelHeight)
-                    .clipped()
-                    Button {
-                        if let custom { play(custom) }
-                    } label: {
-                        HStack {
-                            Text("memory.setup.play")
-                            Spacer()
-                            if let custom, let best = best(custom) { Text("memory.setup.best \(best)").foregroundStyle(.secondary) }
+                if setup.faces != .pictures {
+                    Picker("memory.setup.translation", selection: translation) {
+                        ForEach(pool.languages, id: \.self) { code in
+                            Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
                         }
                     }
-                    .disabled(custom == nil)
+                    .pickerStyle(.menu)
+                }
+                Picker("memory.setup.deck", selection: deck) {
+                    ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
+                }
+                .pickerStyle(.wheel)
+                .frame(height: Self.wheelHeight)
+                .clipped()
+            } header: {
+                HStack {
+                    Text("memory.setup.faces")
+                    Spacer()
+                    if let game, let best = best(game) { Text("memory.setup.best \(best)") }
                 }
             } footer: {
-                if customizing, custom == nil { Text("memory.setup.short") }
+                if game == nil { Text("memory.setup.short") }
             }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                if let game { play(game) }
+            } label: {
+                ActionLabel(key: "memory.setup.play", targetLocale: model.targetChromeLocale)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(game == nil)
+            .padding(Theme.spacing.lg)
         }
     }
 
@@ -92,19 +95,6 @@ struct MemorySetupView: View {
     private func best(_ game: MemorySetup) -> String? {
         guard game.players.count == 1, let ms = model.memoryBest(MemoryGames.shared.recordKey(setup: game)) else { return nil }
         return MemoryTime.text(ms)
-    }
-
-    // MARK: - Games
-
-    /// One ready game: its faces over the words they bring and the best time, played at a tap.
-    private func presetTile(_ faces: MemoryFaces) -> some View {
-        let game = pool.preset(setup: setup, faces: faces, offered: offered)
-        return MemoryFacesTile(title: facesKey(faces),
-                               detail: game.map { deckLabel($0.deck) },
-                               best: game.flatMap(best),
-                               preview: pool.preview(translation: setup.translation, faces: faces) ?? [],
-                               selected: false) { if let game { play(game) } }
-            .disabled(game == nil || (setup.open && !faces.playsOpen))
     }
 
     // MARK: - Faces
@@ -176,16 +166,12 @@ struct MemorySetupView: View {
         Binding(get: { setup.deck },
                 set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched, open: setup.open) })
     }
-
 }
 
 /// One choice of faces: a pair of small cards as the board would show them, over its name.
 /// The preview is the caption's picture, so a screen reader hears the name and whether it is picked.
 private struct MemoryFacesTile: View {
     let title: LocalizedStringKey
-    /// The words a ready game brings, and its best time.
-    var detail: String? = nil
-    var best: String? = nil
     let preview: [MemoryFace]
     let selected: Bool
     let pick: () -> Void
@@ -204,18 +190,6 @@ private struct MemoryFacesTile: View {
                     .foregroundStyle(selected ? Theme.colors.accent : Theme.colors.textPrimary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                if let detail {
-                    Text(verbatim: detail)
-                        .font(Theme.typography.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let best {
-                    Text("memory.setup.best \(best)")
-                        .font(Theme.typography.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
-                }
             }
             .padding(Theme.spacing.sm)
             .frame(maxWidth: .infinity)
@@ -228,7 +202,6 @@ private struct MemoryFacesTile: View {
         .buttonStyle(.plain)
         .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(verbatim: detail ?? ""))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

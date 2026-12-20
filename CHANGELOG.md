@@ -10,7 +10,6 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 - Home offers a gentle daily reminder around the time you usually practice.
 - Memory can lay every card face up for a quick round of matching, and keeps your best time for each way you play.
 - Every pair you find in Memory counts as practice for that word, so a game moves your words along and keeps your streak.
-- Memory starts with three ready games at a tap, each on the biggest board your screen fits, and keeps the finer choices under Customize.
 
 ## 11.0.1 — 2026-12-15
 

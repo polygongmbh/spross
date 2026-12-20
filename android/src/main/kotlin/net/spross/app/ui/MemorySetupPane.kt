@@ -2,7 +2,6 @@ package net.spross.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,13 +34,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -66,8 +63,8 @@ import net.spross.kern.memory.MemorySetup
 import net.spross.kern.memory.MemorySize
 
 /**
- * What a memory game is played with: how many players and their names, then a game to start —
- * one of three ready games ([MemoryPool.preset]), or the faces, translation and words picked by hand under Customize.
+ * What a memory game is played with: how many players and their names, then the faces, which bring their own words ([MemoryPool.facing]),
+ * the translation and the words.
  * The board is always the largest the words fill among [offered] ([MemoryPool.fitted]); which faces, decks and languages there are is kern's.
  */
 @Composable
@@ -81,8 +78,7 @@ internal fun MemorySetupPane(
 ) {
     val chrome = model.chrome
     val catalog = model.catalog ?: return
-    val custom = pool.fitted(setup, offered)
-    var customizing by rememberSaveable { mutableStateOf(false) }
+    val game = pool.fitted(setup, offered)
     fun best(game: MemorySetup): String? =
         model.memoryRecords.best(MemoryGames.recordKey(game)).takeIf { game.players.size == 1 }?.let { chrome.memorySetupBest.format(memoryTime(it)) }
 
@@ -108,40 +104,26 @@ internal fun MemorySetupPane(
                 )
             }
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { SetupTitle(chrome.memorySetupFaces) }
+            game?.let(::best)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary) }
+        }
+        val fillable = pool.faces(setup.deck, setup.translation, setup.open)
         FacesTiles { faces, modifier ->
-            val game = pool.preset(setup, faces, offered)
             FacesTile(
                 chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(),
-                selected = false, enabled = game != null && (!setup.open || faces.playsOpen), modifier = modifier,
-                detail = game?.let { deckLabel(model, it.deck) }, best = game?.let(::best),
-            ) { game?.let(play) }
+                selected = faces == setup.faces, enabled = faces in fillable || faces == setup.faces, modifier = modifier,
+            ) { onChange(pool.facing(setup, faces)) }
         }
-        LanguageMenu(
-            chrome.memorySetupTranslation, setup.translation, pool.languages, catalog,
-            { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth(),
-        )
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().clickable { customizing = !customizing }.padding(vertical = Theme.spacing.sm),
-        ) {
-            Box(Modifier.weight(1f)) { SetupTitle(chrome.memorySetupCustomize) }
-            Icon(SprossIcons.ChevronDown, contentDescription = null, modifier = Modifier.rotate(if (customizing) 180f else 0f))
+        if (setup.faces != MemoryFaces.Pictures) {
+            LanguageMenu(
+                chrome.memorySetupTranslation, setup.translation, pool.languages, catalog,
+                { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth(),
+            )
         }
-        if (customizing) {
-            val fillable = pool.faces(setup.deck, setup.translation, setup.open)
-            FacesTiles { faces, modifier ->
-                FacesTile(
-                    chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(),
-                    selected = faces == setup.faces, enabled = faces in fillable || faces == setup.faces, modifier = modifier,
-                ) { onChange(pool.facing(setup, faces)) }
-            }
-            DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
-            if (custom == null) Text(chrome.memorySetupShort, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary)
-            Button(onClick = { custom?.let(play) }, enabled = custom != null, modifier = Modifier.fillMaxWidth()) {
-                Text(listOfNotNull(chrome.memorySetupPlay, custom?.let(::best)).joinToString(" · "))
-            }
-        }
+        DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
+        if (game == null) Text(chrome.memorySetupShort, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary)
+        Button(onClick = { game?.let(play) }, enabled = game != null, modifier = Modifier.fillMaxWidth()) { Text(chrome.memorySetupPlay) }
     }
 }
 
@@ -210,21 +192,9 @@ private fun FacesTiles(tile: @Composable (MemoryFaces, Modifier) -> Unit) {
     }
 }
 
-/**
- * One choice of faces, a selectable card: a pair of small cards as the board would show them, over its name;
- * a ready game adds the words it brings ([detail]) and its [best] time.
- */
+/** One choice of faces, a selectable card: a pair of small cards as the board would show them, over its name. */
 @Composable
-private fun FacesTile(
-    title: String,
-    preview: List<MemoryFace>,
-    selected: Boolean,
-    enabled: Boolean,
-    modifier: Modifier,
-    detail: String? = null,
-    best: String? = null,
-    onPick: () -> Unit,
-) {
+private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolean, enabled: Boolean, modifier: Modifier, onPick: () -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -245,9 +215,6 @@ private fun FacesTile(
             color = if (selected) Theme.colors.accent else Theme.colors.textPrimary,
             textAlign = TextAlign.Center,
         )
-        for (line in listOfNotNull(detail, best)) {
-            Text(line, style = MaterialTheme.typography.labelMedium, color = Theme.colors.textSecondary, textAlign = TextAlign.Center)
-        }
     }
 }
 

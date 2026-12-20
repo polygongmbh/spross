@@ -4904,22 +4904,6 @@
         }
       }
     },
-    "memory.setup.customize" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anpassen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Customize"
-          }
-        }
-      }
-    },
     "memory.setup.deck" : {
       "comment" : "Memory game setup: the menu picking which words the board is dealt from — an area, or one of the mixes.",
       "localizations" : {
