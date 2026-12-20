@@ -18,6 +18,11 @@
   "thunder": { "text": "tuono", "grammar": { "article": "il" } },
   "lightning": { "text": "fulmine", "accepts": ["lampo"], "grammar": { "article": "il" } },
   "humid": { "text": "umido", "forms": { "f": "umida" } },
+  "season": { "text": "stagione", "grammar": { "article": "la" } },
+  "spring": { "text": "primavera", "grammar": { "article": "la" } },
+  "summer": { "text": "estate", "accepts": ["l'estate"], "grammar": { "article": "l'", "gender": "f" } },
+  "fall": { "text": "autunno", "accepts": ["l'autunno"], "grammar": { "article": "l'", "gender": "m" } },
+  "winter": { "text": "inverno", "accepts": ["l'inverno"], "grammar": { "article": "l'", "gender": "m" } },
   "hows-the-weather-today": {
    "text": "Che tempo fa oggi?",
    "accepts": ["Com'è il tempo oggi?"],
@@ -34,6 +39,11 @@
    }
   },
   "what-a-beautiful-day": { "text": "Che bella giornata!", "accepts": ["Che bel giorno!"] },
-  "we-are-staying-home-because-of-the-rain": { "text": "Per la pioggia restiamo a casa.", "orders": ["Restiamo a casa per la pioggia."] }
+  "we-are-staying-home-because-of-the-rain": { "text": "Per la pioggia restiamo a casa.", "orders": ["Restiamo a casa per la pioggia."] },
+  "its-hot-in-summer": {
+   "text": "D'estate fa caldo.",
+   "accepts": ["In estate fa caldo."],
+   "orders": ["Fa caldo d'estate."]
+  }
  }
 }

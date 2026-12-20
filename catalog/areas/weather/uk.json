@@ -13,11 +13,17 @@
   "thunder": { "text": "грім", "forms": { "pl": "громи́" } },
   "lightning": { "text": "бли́скавка" },
   "humid": { "text": "воло́гий", "forms": { "f": "воло́га", "n": "воло́ге" } },
+  "season": { "text": "пора́ ро́ку", "teaches": ["сезо́н"] },
+  "spring": { "text": "весна́" },
+  "summer": { "text": "лі́то" },
+  "fall": { "text": "о́сінь" },
+  "winter": { "text": "зима́" },
   "hows-the-weather-today": { "text": "Яка́ сього́дні пого́да?", "orders": ["Яка погода сьогодні?"] },
   "its-raining": { "text": "Йде дощ." },
   "the-rain-has-stopped": { "text": "Дощ припини́вся.", "accepts": ["Дощ перестав.", "Дощ закінчився."] },
   "the-sun-is-shining": { "text": "Світи́ть со́нце!" },
   "what-a-beautiful-day": { "text": "Яки́й га́рний день!" },
-  "we-are-staying-home-because-of-the-rain": { "text": "Че́рез дощ ми залиша́ємося вдо́ма.", "orders": ["Ми залишаємося вдома через дощ."] }
+  "we-are-staying-home-because-of-the-rain": { "text": "Че́рез дощ ми залиша́ємося вдо́ма.", "orders": ["Ми залишаємося вдома через дощ."] },
+  "its-hot-in-summer": { "text": "Влі́тку жа́рко.", "orders": ["Жа́рко влі́тку."] }
  }
 }

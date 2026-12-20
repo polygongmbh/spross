@@ -13,6 +13,11 @@
   "thunder": { "text": "thunder" },
   "lightning": { "text": "lightning" },
   "humid": { "text": "humid" },
+  "season": { "text": "season" },
+  "spring": { "text": "spring" },
+  "summer": { "text": "summer" },
+  "fall": { "text": "fall", "teaches": ["autumn"] },
+  "winter": { "text": "winter" },
   "hows-the-weather-today": { "text": "How's the weather today?", "orders": ["Today, how's the weather?"] },
   "its-raining": { "text": "It's raining." },
   "the-rain-has-stopped": { "text": "The rain has stopped.", "accepts": ["It's stopped raining.", "It stopped raining."] },
@@ -22,6 +27,11 @@
    "text": "Because of the rain we're staying home.",
    "accepts": ["Because of the rain we are staying home."],
    "orders": ["We're staying home because of the rain."]
+  },
+  "its-hot-in-summer": {
+   "text": "It's hot in summer.",
+   "accepts": ["It is hot in summer."],
+   "orders": ["In summer it's hot."]
   }
  }
 }

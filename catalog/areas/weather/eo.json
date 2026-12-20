@@ -13,6 +13,11 @@
   "thunder": { "text": "tondro" },
   "lightning": { "text": "fulmo" },
   "humid": { "text": "humida" },
+  "season": { "text": "sezono" },
+  "spring": { "text": "printempo" },
+  "summer": { "text": "somero" },
+  "fall": { "text": "aŭtuno" },
+  "winter": { "text": "vintro" },
   "hows-the-weather-today": {
    "text": "Kia estas la vetero hodiaŭ?",
    "accepts": ["Kia vetero estas hodiaŭ?"],
@@ -25,6 +30,7 @@
   "the-rain-has-stopped": { "text": "La pluvo ĉesis.", "accepts": ["Ne plu pluvas.", "Ĉesis pluvi."] },
   "the-sun-is-shining": { "text": "La suno brilas!" },
   "what-a-beautiful-day": { "text": "Kia bela tago!" },
-  "we-are-staying-home-because-of-the-rain": { "text": "Pro la pluvo ni restas hejme.", "orders": ["Ni restas hejme pro la pluvo."] }
+  "we-are-staying-home-because-of-the-rain": { "text": "Pro la pluvo ni restas hejme.", "orders": ["Ni restas hejme pro la pluvo."] },
+  "its-hot-in-summer": { "text": "Somere estas varmege.", "orders": ["Estas varmege somere."] }
  }
 }

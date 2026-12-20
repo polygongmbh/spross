@@ -13,6 +13,11 @@
   "thunder": { "text": "Donner", "grammar": { "article": "der" } },
   "lightning": { "text": "Blitz", "forms": { "pl": "die Blitze" }, "grammar": { "article": "der" } },
   "humid": { "text": "feucht" },
+  "season": { "text": "Jahreszeit", "forms": { "pl": "die Jahreszeiten" }, "grammar": { "article": "die" } },
+  "spring": { "text": "Frühling", "forms": { "pl": "die Frühlinge" }, "grammar": { "article": "der" } },
+  "summer": { "text": "Sommer", "grammar": { "article": "der", "plural": "=" } },
+  "fall": { "text": "Herbst", "forms": { "pl": "die Herbste" }, "grammar": { "article": "der" } },
+  "winter": { "text": "Winter", "grammar": { "article": "der", "plural": "=" } },
   "hows-the-weather-today": { "text": "Wie ist das Wetter heute?", "orders": ["Heute, wie ist das Wetter?"] },
   "its-raining": { "text": "Es regnet." },
   "the-rain-has-stopped": { "text": "Der Regen hat aufgehört.", "accepts": ["Es regnet nicht mehr."] },
@@ -21,6 +26,7 @@
   "we-are-staying-home-because-of-the-rain": {
    "text": "Wegen des Regens bleiben wir zu Hause.",
    "orders": ["Wir bleiben wegen des Regens zu Hause."]
-  }
+  },
+  "its-hot-in-summer": { "text": "Im Sommer ist es heiß." }
  }
 }

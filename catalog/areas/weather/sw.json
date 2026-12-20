@@ -24,6 +24,16 @@
    "accepts": ["unyevu"],
    "notes": { "sw": "Kuna unyevunyevu = hewa ina maji" }
   },
+  "season": {
+   "text": "msimu",
+   "teaches": ["majira"],
+   "forms": { "pl": "misimu" },
+   "notes": { "sw": "masika: mvua nyingi · kiangazi: jua · vuli: mvua kidogo · kipupwe: baridi." }
+  },
+  "spring": { "text": "masika", "grammar": { "plural": "=" } },
+  "summer": { "text": "kiangazi", "forms": { "pl": "viangazi" } },
+  "fall": { "text": "vuli", "grammar": { "plural": "=" } },
+  "winter": { "text": "msimu wa baridi", "teaches": ["kipupwe"] },
   "hows-the-weather-today": { "text": "Hali ya hewa ikoje leo?", "orders": ["Leo hali ya hewa ikoje?"] },
   "its-raining": {
    "text": "Mvua inanyesha.",
@@ -39,6 +49,7 @@
   "we-are-staying-home-because-of-the-rain": {
    "text": "Kwa sababu ya mvua tunabaki nyumbani.",
    "orders": ["Tunabaki nyumbani kwa sababu ya mvua."]
-  }
+  },
+  "its-hot-in-summer": { "text": "Wakati wa kiangazi kuna joto." }
  }
 }

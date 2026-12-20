@@ -10,6 +10,11 @@
  { "slug": "thunder", "kind": "noun" },
  { "slug": "lightning", "kind": "noun", "emoji": "🌩️" },
  { "slug": "humid", "kind": "adjective" },
+ { "slug": "season", "kind": "noun" },
+ { "slug": "spring", "kind": "noun", "emoji": "🌱" },
+ { "slug": "summer", "kind": "noun", "emoji": "🌻" },
+ { "slug": "fall", "kind": "noun", "emoji": "🍂" },
+ { "slug": "winter", "kind": "noun", "emoji": "⛄" },
  { "slug": "hows-the-weather-today", "kind": "phrase", "emoji": "🌤️", "components": ["weather"] },
  { "slug": "its-raining", "kind": "phrase", "emoji": "🌧️", "components": ["rain"] },
  { "slug": "the-rain-has-stopped", "kind": "phrase", "emoji": "🌦️", "components": ["rain"] },
@@ -20,5 +25,6 @@
   "kind": "phrase",
   "emoji": "🌧️",
   "components": ["rain"]
- }
+ },
+ { "slug": "its-hot-in-summer", "kind": "phrase", "emoji": "🌻", "components": ["summer"] }
 ]

@@ -17,6 +17,15 @@
   "thunder": { "text": "tonnerre", "grammar": { "article": "le" } },
   "lightning": { "text": "éclair", "accepts": ["l'éclair"], "grammar": { "article": "l'", "gender": "m" } },
   "humid": { "text": "humide" },
+  "season": { "text": "saison", "grammar": { "article": "la" } },
+  "spring": {
+   "text": "printemps",
+   "grammar": { "article": "le" },
+   "notes": { "fr": "au printemps · en été, en automne, en hiver." }
+  },
+  "summer": { "text": "été", "accepts": ["l'été"], "grammar": { "article": "l'", "gender": "m" } },
+  "fall": { "text": "automne", "accepts": ["l'automne"], "grammar": { "article": "l'", "gender": "m" } },
+  "winter": { "text": "hiver", "accepts": ["l'hiver"], "grammar": { "article": "l'", "gender": "m" } },
   "hows-the-weather-today": {
    "text": "Quel temps fait-il aujourd'hui ?",
    "accepts": ["Il fait quel temps aujourd'hui ?"],
@@ -29,6 +38,7 @@
   "we-are-staying-home-because-of-the-rain": {
    "text": "À cause de la pluie, nous restons à la maison.",
    "orders": ["Nous restons à la maison à cause de la pluie."]
-  }
+  },
+  "its-hot-in-summer": { "text": "En été, il fait chaud.", "orders": ["Il fait chaud en été."] }
  }
 }

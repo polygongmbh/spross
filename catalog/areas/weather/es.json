@@ -18,6 +18,11 @@
   "thunder": { "text": "trueno", "grammar": { "article": "el" } },
   "lightning": { "text": "relámpago", "accepts": ["rayo"], "grammar": { "article": "el" } },
   "humid": { "text": "húmedo", "forms": { "f": "húmeda" } },
+  "season": { "text": "estación", "grammar": { "article": "la" } },
+  "spring": { "text": "primavera", "grammar": { "article": "la" } },
+  "summer": { "text": "verano", "grammar": { "article": "el" } },
+  "fall": { "text": "otoño", "grammar": { "article": "el" } },
+  "winter": { "text": "invierno", "grammar": { "article": "el" } },
   "hows-the-weather-today": { "text": "¿Qué tiempo hace hoy?", "accepts": ["¿Cómo está el tiempo hoy?"] },
   "its-raining": { "text": "Está lloviendo.", "accepts": ["Llueve."] },
   "the-rain-has-stopped": {
@@ -36,6 +41,7 @@
   "we-are-staying-home-because-of-the-rain": {
    "text": "Por la lluvia nos quedamos en casa.",
    "orders": ["Nos quedamos en casa por la lluvia."]
-  }
+  },
+  "its-hot-in-summer": { "text": "En verano hace calor.", "orders": ["Hace calor en verano."] }
  }
 }
