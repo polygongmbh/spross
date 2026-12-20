@@ -18,9 +18,9 @@ import net.spross.kern.session.ToneKind
  * Most pairs wins, a tie is shared; solo, the time from the first flip to the last pair is the score,
  * and the best one per board size and faces is a record ([MemoryResult.recordKey]).
  *
- * A cleared board books each met word it held as a Hard review ([MemoryGames.book]):
- * finding a pair is real exposure to the word, though by where its cards lay rather than by recall, so it earns the cautious grade;
- * FSRS's same-day handling keeps a replayed word from stretching far. The board's words not yet met stay unmet, counted to the day.
+ * A cleared board books the pairs found by knowing the word as Good reviews ([MemoryResult.recalled], [MemoryGames.book]):
+ * a small push that leaves the word's FSRS difficulty alone. The board's later pairs fall by elimination
+ * and a picture-matched pair by its shared picture, so they count to the day only.
  */
 data class MemoryGame(
     /** Every card, in the upright grid's order; where each lies on screen is [MemoryGrid.slots]. */
@@ -141,8 +141,13 @@ data class MemoryResult(
     val winners: List<Int>,
     /** The settings key the solo best time of this setup is kept under ([MemoryGames.recordKey]); null for a shared board, which keeps none. */
     val recordKey: String?,
-    /** The card id of every pair the board held, which [MemoryGames.book] books. */
+    /** The card id of every pair the board held, in the order found. */
     val found: List<String>,
+    /**
+     * The pairs found by knowing the word: the first [MemoryGames.RECALLED_SHARE] of [found], before elimination finds the rest;
+     * none where both halves wore the picture ([MemoryFaces.playsOpen]), which matches them at sight.
+     */
+    val recalled: List<String>,
 ) {
     /** Whether [elapsedMs] beats [bestMs], the time kept under [recordKey]; a first solo game always does. */
     fun beats(bestMs: Long?): Boolean = recordKey != null && (bestMs == null || elapsedMs < bestMs)
@@ -150,11 +155,14 @@ data class MemoryResult(
 
 object MemoryGames {
 
-    /** [result] booked to [box]: a Hard review per met word, and a day's answer for each word not yet met. */
+    /** The share of a board's pairs, the first found, that count as knowing the word ([MemoryResult.recalled]). */
+    const val RECALLED_SHARE: Double = 0.5
+
+    /** [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair. */
     fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {
-        val (met, unmet) = result.found.partition { it in box.scheduling }
-        val reviewed = met.fold(box) { state, id -> BoxEngine.answer(state, id, Rating.Hard, nowEpochMillis) }
-        return BoxEngine.bookDrillAnswers(reviewed, unmet.size, nowEpochMillis, tzId)
+        val reviewed = result.recalled.filter { it in box.scheduling }
+        val booked = reviewed.fold(box) { state, id -> BoxEngine.answer(state, id, Rating.Good, nowEpochMillis) }
+        return BoxEngine.bookDrillAnswers(booked, result.found.size - reviewed.size, nowEpochMillis, tzId)
     }
 
     /** The settings key the solo best time of [setup] is kept under: one per open or closed board, faces, deck and size. */
@@ -212,6 +220,7 @@ object MemoryGames {
             winners = done.winners,
             recordKey = if (solo) recordKey(game.setup) else null,
             found = done.found.keys.toList(),
+            recalled = if (game.setup.faces.playsOpen) done.found.keys.take((done.found.size * RECALLED_SHARE).toInt()) else emptyList(),
         )
         return MemoryReduction(done, effects + MemoryEffect.Finished(result))
     }
