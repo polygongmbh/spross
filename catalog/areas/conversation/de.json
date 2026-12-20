@@ -16,6 +16,7 @@
   "to-know-person": { "text": "jemanden kennen", "notes": { "de": "auch Orte: Ich kenne Paris." } },
   "to-show": { "text": "zeigen" },
   "to-explain": { "text": "erklären" },
+  "to-tell": { "text": "erzählen" },
   "to-say": { "text": "sagen" },
   "i-dont-understand": {
    "text": "Ich verstehe nicht.",

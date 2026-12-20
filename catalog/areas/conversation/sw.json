@@ -16,6 +16,7 @@
   "to-know-person": { "text": "kumjua mtu" },
   "to-show": { "text": "kuonyesha" },
   "to-explain": { "text": "kueleza" },
+  "to-tell": { "text": "kusimulia" },
   "to-say": { "text": "kusema" },
   "i-dont-understand": { "text": "Sielewi.", "accepts": ["Sikuelewi."] },
   "can-you-repeat-that": { "text": "Unaweza kurudia?" },

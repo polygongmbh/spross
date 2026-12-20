@@ -16,6 +16,7 @@
   "to-know-person": { "text": "koni iun", "notes": { "eo": "ankaŭ lokojn: koni Parizon." } },
   "to-show": { "text": "montri" },
   "to-explain": { "text": "klarigi" },
+  "to-tell": { "text": "rakonti" },
   "to-say": { "text": "diri" },
   "i-dont-understand": { "text": "Mi ne komprenas.", "accepts": ["Mi ne komprenas vin."] },
   "can-you-repeat-that": { "text": "Ĉu vi povas ripeti tion?", "orders": ["Ĉu tion vi povas ripeti?"] },

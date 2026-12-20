@@ -23,6 +23,7 @@
   "to-know-person": { "text": "conoscere qualcuno", "notes": { "it": "anche i luoghi: conoscere Roma." } },
   "to-show": { "text": "mostrare" },
   "to-explain": { "text": "spiegare" },
+  "to-tell": { "text": "raccontare" },
   "to-say": { "text": "dire" },
   "i-dont-understand": {
    "text": "Non capisco.",

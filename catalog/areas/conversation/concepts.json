@@ -13,6 +13,7 @@
  { "slug": "to-know-person", "kind": "verb", "emoji": "🤝" },
  { "slug": "to-show", "kind": "verb", "emoji": "👉" },
  { "slug": "to-explain", "kind": "verb", "emoji": "🧩" },
+ { "slug": "to-tell", "kind": "verb" },
  { "slug": "to-say", "kind": "verb", "emoji": "🗨️" },
  { "slug": "to-introduce-oneself", "kind": "verb", "emoji": "🙋" },
  { "slug": "i-dont-understand", "kind": "phrase", "emoji": "😕", "components": ["to-understand"] },

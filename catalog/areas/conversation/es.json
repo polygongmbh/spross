@@ -16,6 +16,7 @@
   "to-know-person": { "text": "conocer a alguien", "notes": { "es": "también los lugares: conocer Madrid." } },
   "to-show": { "text": "mostrar" },
   "to-explain": { "text": "explicar" },
+  "to-tell": { "text": "contar" },
   "to-say": { "text": "decir" },
   "i-dont-understand": {
    "text": "No entiendo.",

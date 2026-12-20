@@ -69,7 +69,7 @@
    "grammar": { "article": "el" },
    "notes": { "es": "El horario sirve para cualquier plan; el del colegio es el horario de clases." }
   },
-  "to-count": { "text": "contar", "notes": { "es": "contar también es narrar: cuéntame qué pasó." } },
+  "to-count": { "text": "contar" },
   "to-learn-by-heart": { "text": "aprender de memoria", "teaches": ["memorizar"] },
   "to-read-aloud": { "text": "leer en voz alta" },
   "dictionary": { "text": "diccionario", "grammar": { "article": "el" } },

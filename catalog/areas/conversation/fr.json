@@ -31,6 +31,7 @@
   "to-know-person": { "text": "connaître quelqu'un", "notes": { "fr": "aussi les lieux : connaître Paris." } },
   "to-show": { "text": "montrer" },
   "to-explain": { "text": "expliquer" },
+  "to-tell": { "text": "raconter" },
   "to-say": { "text": "dire" },
   "i-dont-understand": {
    "text": "Je ne comprends pas.",

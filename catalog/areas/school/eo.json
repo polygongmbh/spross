@@ -34,10 +34,7 @@
   "class-schedule": { "text": "horaro", "accepts": ["lerneja horaro"] },
   "to-count": {
    "text": "kalkuli",
-   "notes": {
-    "eo": "kalkuli nombrojn kaj monon · rakonti historion.",
-    "de": "kalkuli heißt zählen und rechnen; erzählen heißt rakonti."
-   }
+   "notes": { "eo": "kalkuli nombrojn kaj monon.", "de": "kalkuli heißt zählen und rechnen." }
   },
   "to-learn-by-heart": { "text": "parkere lerni", "accepts": ["lerni parkere", "parkerigi"] },
   "to-read-aloud": { "text": "laŭte legi", "accepts": ["legi laŭte", "laŭtlegi"] },

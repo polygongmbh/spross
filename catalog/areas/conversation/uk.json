@@ -16,6 +16,7 @@
   "to-know-person": { "text": "зна́ти кого́сь" },
   "to-show": { "text": "пока́зувати" },
   "to-explain": { "text": "поя́снювати" },
+  "to-tell": { "text": "розповіда́ти" },
   "to-say": { "text": "каза́ти" },
   "i-dont-understand": { "text": "Я не розумі́ю.", "accepts": ["Я вас не розумію.", "Я тебе не розумію."] },
   "can-you-repeat-that": {
