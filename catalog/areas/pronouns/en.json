@@ -4,7 +4,8 @@
  "words": {
   "i": { "text": "I" },
   "you": { "text": "you" },
-  "he": { "text": "he", "accepts": ["she"] },
+  "he": { "text": "he" },
+  "she": { "text": "she" },
   "it": { "text": "it" },
   "we": { "text": "we" },
   "you-plural": {

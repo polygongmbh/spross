@@ -5,9 +5,9 @@
   "i": { "text": "ich" },
   "you": { "text": "du", "notes": { "de": "Wie heißt du? · zu Fremden: Wie heißen Sie?" } },
   "you-formal": { "text": "Sie", "notes": { "de": "Wie heißen Sie? · Sie sprechen, nie Sie spricht." } },
-  "he": {
-   "text": "er",
-   "accepts": ["sie"],
+  "he": { "text": "er" },
+  "she": {
+   "text": "sie",
    "notes": { "de": "er, sie, es · sie lernt und sie lernen — ein Wort für beides." }
   },
   "it": { "text": "es" },

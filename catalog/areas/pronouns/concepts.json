@@ -3,6 +3,7 @@
  { "slug": "you", "kind": "adjective" },
  { "slug": "you-formal", "kind": "adjective" },
  { "slug": "he", "kind": "adjective" },
+ { "slug": "she", "kind": "adjective" },
  { "slug": "it", "kind": "adjective" },
  { "slug": "we", "kind": "adjective" },
  { "slug": "you-plural", "kind": "adjective" },

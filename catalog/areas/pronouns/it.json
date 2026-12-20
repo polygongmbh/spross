@@ -8,7 +8,8 @@
    "text": "Lei",
    "notes": { "it": "Lei è di rispetto · lui parla → Lei parla, lui dice → Lei dice." }
   },
-  "he": { "text": "lui", "accepts": ["lei"] },
+  "he": { "text": "lui" },
+  "she": { "text": "lei" },
   "we": { "text": "noi" },
   "you-plural": { "text": "voi" },
   "they": { "text": "loro" },

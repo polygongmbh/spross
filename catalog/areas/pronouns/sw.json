@@ -4,10 +4,8 @@
  "words": {
   "i": { "text": "mimi", "notes": { "sw": "ni- (ni-nasikia) na -ni- (u-na-ni-sikia)." } },
   "you": { "text": "wewe", "notes": { "sw": "u- (u-nasikia) na -ku- (ni-na-ku-sikia)." } },
-  "he": {
-   "text": "yeye",
-   "notes": { "sw": "a- (a-nasikia) na -m- (ni-na-m-sikia).", "de": "yeye heißt er und sie." }
-  },
+  "he": { "text": "yeye", "notes": { "sw": "a- (a-nasikia) na -m- (ni-na-m-sikia)." } },
+  "she": { "text": "yeye" },
   "we": { "text": "sisi", "notes": { "sw": "tu- (tu-nasikia) na -tu- (a-na-tu-sikia)." } },
   "you-plural": { "text": "ninyi", "notes": { "sw": "m(u)- (m-nasikia) na -wa- (a-na-wa-sikia)." } },
   "they": { "text": "wao", "notes": { "sw": "wa- (wa-nasikia) na -wa- (ni-na-wa-sikia)." } },

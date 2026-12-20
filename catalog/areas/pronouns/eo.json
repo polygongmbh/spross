@@ -4,7 +4,8 @@
  "words": {
   "i": { "text": "mi" },
   "you": { "text": "vi", "notes": { "eo": "vi estas unu, vi estas pluraj — unu vorto por ambaŭ." } },
-  "he": { "text": "li", "accepts": ["ŝi"] },
+  "he": { "text": "li" },
+  "she": { "text": "ŝi" },
   "it": { "text": "ĝi" },
   "we": { "text": "ni" },
   "they": { "text": "ili" },

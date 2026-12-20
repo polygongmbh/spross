@@ -9,7 +9,8 @@
    "notes": { "fr": "tu à un proche : Ça va ? · vous à un inconnu : Comment allez-vous ?" }
   },
   "you-formal": { "text": "vous" },
-  "he": { "text": "il", "accepts": ["elle"] },
+  "he": { "text": "il" },
+  "she": { "text": "elle" },
   "we": { "text": "nous" },
   "you-plural": { "text": "vous" },
   "they": { "text": "ils", "accepts": ["elles"] },
