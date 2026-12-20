@@ -22,11 +22,7 @@ data class PairsFace(val cardId: String, val side: PairsSide, val text: String, 
  * held as the cue of a wrong pick (the first of two taps that did not match) → Again;
  * picked wrongly as another card's partner → Hard;
  * matched clean → by the clock, [ChoiceGrading]'s table: the wait before the pair was found, over two picks,
- * against the time to read the faces still open.
- *
- * The clock is the point: the pairs known on sight go first and fast, and the ones left for last are found
- * by ruling the others out, so a clean pair found after a long wait is a word the learner did not know.
- * The first pair found is held to Good at worst, its wait is the board being read.
+ * against the time to read the faces still open — Easy for a pair known on sight, Good otherwise.
  */
 data class PairsBoard(
     /** The cards on the board, in the round's order. */
@@ -162,8 +158,7 @@ object PairsBoards {
     /** A pair is two picks, so each gets half the wait; the faces still open are what was read to find it. */
     private fun pace(board: PairsBoard, nowEpochMillis: Long): Rating {
         val openChars = (board.words + board.meanings).filter { it.cardId !in board.matched }.sumOf { it.text.length }
-        val rating = ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
-        return if (board.matched.isEmpty() && rating == Rating.Hard) Rating.Good else rating
+        return ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
     }
 
     private const val PICKS_PER_PAIR = 2

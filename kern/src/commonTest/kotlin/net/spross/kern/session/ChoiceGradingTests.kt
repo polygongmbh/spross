@@ -15,19 +15,18 @@ class ChoiceGradingTests {
     }
 
     @Test
-    fun `a right pick is graded by how soon it came`() {
-        val good = ChoiceGrading.budgetMs(options)
-        assertEquals(Rating.Easy, ChoiceGrading.rating(correct = true, elapsedMs = good / 4, optionChars = options))
-        assertEquals(Rating.Good, ChoiceGrading.rating(correct = true, elapsedMs = good * 3 / 4, optionChars = options))
-        assertEquals(Rating.Hard, ChoiceGrading.rating(correct = true, elapsedMs = good * 2, optionChars = options))
+    fun `a right pick is Easy when fast and Good however slow`() {
+        val window = ChoiceGrading.budgetMs(options)
+        assertEquals(Rating.Easy, ChoiceGrading.rating(correct = true, elapsedMs = window / 4, optionChars = options))
+        assertEquals(Rating.Good, ChoiceGrading.rating(correct = true, elapsedMs = window * 3, optionChars = options))
     }
 
     // Reading long options costs time before any can be picked, so the same clock grades them kinder.
     @Test
     fun `longer options give a longer window`() {
-        val elapsed = ChoiceGrading.budgetMs(options) * 3 / 2
-        assertEquals(Rating.Hard, ChoiceGrading.rating(correct = true, elapsedMs = elapsed, optionChars = options))
-        assertEquals(Rating.Good, ChoiceGrading.rating(correct = true, elapsedMs = elapsed, optionChars = options * 6))
+        val elapsed = ChoiceGrading.budgetMs(options) * 3 / 4
+        assertEquals(Rating.Good, ChoiceGrading.rating(correct = true, elapsedMs = elapsed, optionChars = options))
+        assertEquals(Rating.Easy, ChoiceGrading.rating(correct = true, elapsedMs = elapsed, optionChars = options * 6))
     }
 
     @Test

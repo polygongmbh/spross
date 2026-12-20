@@ -171,6 +171,18 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   by role resolution (section 3), the retry that follows is the typed production attempt.
   Suspension is the learner's own call -- `setSuspended`, reversible from the Box.
 - **A graduated interval floors at one day.**
+- **Hard is for an answer that came back damaged, never for a slow or lucky one** (user ruling 2026-12-20):
+  under the shipped weights a rating moves FSRS difficulty by `w6·(3−G)` damped toward 10,
+  and its pull back toward the start (`w7` = 0.001) is next to nothing --
+  so a Hard raises difficulty for good (2.1 after a first Good, 4.8 after one Hard, 6.5 after two),
+  no Good ever lowers it, and only an Easy brings it down.
+  A high difficulty both shortens every later interval and marks the word struggling (`WordStanding`, difficulty 7 and up).
+  Hard is booked only where the learner's own answer was imperfect:
+  a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
+  and on a pairs board the face wrongly picked as a partner (`PairsBoard`).
+  A right pick, however slow, is Good (`ChoiceGrading`): a slow tap on a small screen is no evidence the word is hard,
+  and Good's longer push suits breadth.
+  A game whose finds are partly luck books Good or nothing, never Hard (`MemoryGames.book`): luck evens out in stability, not in difficulty.
 - **TWO growth bars, not one**:
   `GROWING_STABILITY` (`Statistics.hasArrived`, facade `BoxEngine.hasArrived(state, cardId)`)
   is gate (a) -- stability >= 6 days, whatever the FSRS phase (user ruling 2026-10-04):
@@ -193,7 +205,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the prompt stands alone for a recall pause (`ChoiceGrading.recallPauseMs`), then four tiles come up --
   the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
   never a word that would answer the prompt too.
-  `ChoiceGrading` books Again for a wrong pick and Easy, Good or Hard for a right one by the clock from the tiles' arrival,
+  `ChoiceGrading` books Again for a wrong pick, and Easy for a right one fast by the clock from the tiles' arrival, else Good (section 5 on Hard),
   one table with the watch, so Easy is earned rather than chosen;
   a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 
@@ -201,8 +213,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   `PairsPlacement` puts one in place of the next card once enough answers have passed,
   over four to six words answered at least twice from the next stretch of the queue, mixed across struggling, learning and settled;
   `PairsBoard` grades each card once: the cue of a wrong pair Again, its wrong partner Hard,
-  a clean pair by the clock on `ChoiceGrading`'s table (two picks, the faces still open as the reading) -- Easy when found fast, Hard after a stall:
-  the words known on sight go first, the ones left for last are ruled in, and the first pair found is held to Good at worst,
+  a clean pair by the clock on `ChoiceGrading`'s table (two picks, the faces still open as the reading) -- Easy when found fast, Good otherwise,
   and `SessionIntent.AnswerBoard` books them and takes them out of the queue.
 
 - **A turn is a machine, not a screen** (`session.TurnMachine`):
@@ -330,8 +341,9 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
   The pool, the ladder, the deal, the beats and the bedtime fade are the KDoc in `net.spross.kern.listen`.
 - **The memory game plays the owner's words face down** (`net.spross.kern.memory`) --
   solo or pass-and-play, the owner's learned words beside their translations in one language the table picks.
-  A pair is found by where its cards lay, so a game books no review;
-  a finished one books its pairs to the day as drill answers, so it renews the streak.
+  The first half of a board's pairs, in the order found, are found by knowing the word, so each met word among them books Good;
+  the later pairs fall by elimination and a With Pictures pair matches by its shared picture, so those count to the day only, as do words not yet met,
+  which a game never introduces (section 5 on Hard).
   The deal, the mix, the faces and the turn rules are the KDoc on `MemoryPool` and `MemoryGame`.
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --
   at the learner's set times or the times they habitually start practicing, several a day where they practice several times;

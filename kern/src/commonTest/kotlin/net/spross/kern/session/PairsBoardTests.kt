@@ -65,11 +65,11 @@ class PairsBoardTests {
         assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Good, Rating.Good), played.ratings)
     }
 
-    /** The pairs known on sight go first and fast; the one found only after a long wait was ruled in, not recognized. */
+    /** The pairs known on sight go first and fast; a long wait still finds a pair Good. */
     @Test
     fun theClockGradesACleanPairLikeAPick() {
         val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(8, 1, 3, 20, 1))
-        assertEquals(listOf(Rating.Good, Rating.Easy, Rating.Good, Rating.Hard, Rating.Easy), played.ratings)
+        assertEquals(listOf(Rating.Good, Rating.Easy, Rating.Good, Rating.Good, Rating.Easy), played.ratings)
     }
 
     @Test
