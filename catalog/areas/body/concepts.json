@@ -28,11 +28,17 @@
  { "slug": "brain", "kind": "noun", "emoji": "🧠", "depicts": true },
  { "slug": "muscle", "kind": "noun" },
  { "slug": "nipple", "kind": "noun" },
+ { "slug": "tall", "kind": "adjective" },
+ { "slug": "thin", "kind": "adjective" },
+ { "slug": "fat", "kind": "adjective" },
+ { "slug": "ugly", "kind": "adjective" },
+ { "slug": "beard", "kind": "noun", "emoji": "🧔" },
  { "slug": "my-head-hurts", "kind": "phrase", "emoji": "🤕", "components": ["head"] },
  { "slug": "give-me-your-hand", "kind": "phrase", "emoji": "✋", "components": ["hand"] },
  { "slug": "open-your-mouth", "kind": "phrase", "emoji": "👄", "components": ["mouth"] },
  { "slug": "close-your-eyes", "kind": "phrase", "emoji": "👁️", "components": ["eye"] },
  { "slug": "i-have-long-hair", "kind": "phrase", "components": ["hair"], "emoji": "💇" },
  { "slug": "my-feet-are-cold", "kind": "phrase", "emoji": "🦶", "components": ["foot"] },
- { "slug": "my-heart-is-beating-fast", "kind": "phrase", "emoji": "🫀", "components": ["heart"] }
+ { "slug": "my-heart-is-beating-fast", "kind": "phrase", "emoji": "🫀", "components": ["heart"] },
+ { "slug": "what-does-he-look-like", "kind": "phrase", "components": [] }
 ]

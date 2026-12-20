@@ -31,12 +31,18 @@
   "brain": { "text": "Gehirn", "forms": { "pl": "die Gehirne" }, "grammar": { "article": "das" } },
   "muscle": { "text": "Muskel", "forms": { "pl": "die Muskeln" }, "grammar": { "article": "der" } },
   "nipple": { "text": "Brustwarze", "forms": { "pl": "die Brustwarzen" }, "grammar": { "article": "die" } },
+  "tall": { "text": "groß" },
+  "thin": { "text": "dünn" },
+  "fat": { "text": "dick" },
+  "ugly": { "text": "hässlich" },
+  "beard": { "text": "Bart", "forms": { "pl": "die Bärte" }, "grammar": { "article": "der" } },
   "my-head-hurts": { "text": "Mein Kopf tut weh." },
   "give-me-your-hand": { "text": "Gib mir deine Hand." },
   "open-your-mouth": { "text": "Mach den Mund auf.", "accepts": ["Öffne den Mund."] },
   "close-your-eyes": { "text": "Mach die Augen zu.", "accepts": ["Schließ die Augen."] },
   "i-have-long-hair": { "text": "Ich habe lange Haare." },
   "my-feet-are-cold": { "text": "Meine Füße sind kalt." },
-  "my-heart-is-beating-fast": { "text": "Mein Herz schlägt schnell." }
+  "my-heart-is-beating-fast": { "text": "Mein Herz schlägt schnell." },
+  "what-does-he-look-like": { "text": "Wie sieht er aus?" }
  }
 }

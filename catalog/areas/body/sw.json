@@ -45,12 +45,16 @@
   "brain": { "text": "ubongo", "grammar": { "plural": "=" } },
   "muscle": { "text": "msuli", "forms": { "pl": "misuli" } },
   "nipple": { "text": "chuchu", "grammar": { "plural": "=" } },
+  "thin": { "text": "-embamba", "teaches": ["mwembamba", "wembamba"] },
+  "fat": { "text": "-nene", "teaches": ["mnene", "wanene"] },
+  "beard": { "text": "ndevu", "grammar": { "plural": "=" } },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },
   "open-your-mouth": { "text": "Fungua mdomo." },
   "close-your-eyes": { "text": "Funga macho." },
   "i-have-long-hair": { "text": "Nina nywele ndefu." },
   "my-feet-are-cold": { "text": "Miguu yangu ina baridi." },
-  "my-heart-is-beating-fast": { "text": "Moyo wangu unapiga haraka." }
+  "my-heart-is-beating-fast": { "text": "Moyo wangu unapiga haraka." },
+  "what-does-he-look-like": { "text": "Anaonekanaje?" }
  }
 }

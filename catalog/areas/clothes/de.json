@@ -70,6 +70,7 @@
    "forms": { "pl": "die Reißverschlüsse" },
    "grammar": { "article": "der" }
   },
+  "glasses": { "text": "Brille", "forms": { "pl": "die Brillen" }, "grammar": { "article": "die" } },
   "dont-forget-your-jacket": { "text": "Vergiss deine Jacke nicht!" },
   "children-where-are-your-shoes": { "text": "Kinder, wo sind eure Schuhe?" },
   "the-pants-are-too-big": { "text": "Die Hose ist zu groß." }

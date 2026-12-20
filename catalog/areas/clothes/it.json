@@ -63,6 +63,7 @@
    "accepts": ["cerniera lampo", "lampo", "zip"],
    "grammar": { "article": "la" }
   },
+  "glasses": { "text": "occhiali", "grammar": { "article": "gli", "plural": "only" } },
   "dont-forget-your-jacket": {
    "text": "Non dimenticare la giacca!",
    "accepts": ["Non dimenticarti la giacca!", "Non dimenticare la tua giacca!"]

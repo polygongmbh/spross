@@ -58,12 +58,18 @@
   "brain": { "text": "cerveau", "forms": { "pl": "les cerveaux" }, "grammar": { "article": "le" } },
   "muscle": { "text": "muscle", "grammar": { "article": "le" } },
   "nipple": { "text": "mamelon", "grammar": { "article": "le" } },
+  "tall": { "text": "grand", "forms": { "f": "grande" } },
+  "thin": { "text": "mince" },
+  "fat": { "text": "gros", "forms": { "f": "grosse" } },
+  "ugly": { "text": "laid", "teaches": ["moche"], "forms": { "f": "laide" } },
+  "beard": { "text": "barbe", "grammar": { "article": "la" } },
   "my-head-hurts": { "text": "J'ai mal à la tête.", "accepts": ["Ma tête me fait mal."] },
   "give-me-your-hand": { "text": "Donne-moi la main.", "accepts": ["Donne-moi ta main."] },
   "open-your-mouth": { "text": "Ouvre la bouche." },
   "close-your-eyes": { "text": "Ferme les yeux." },
   "i-have-long-hair": { "text": "J'ai les cheveux longs." },
   "my-feet-are-cold": { "text": "J'ai les pieds froids.", "accepts": ["J'ai froid aux pieds."] },
-  "my-heart-is-beating-fast": { "text": "Mon cœur bat vite.", "accepts": ["Mon coeur bat vite."] }
+  "my-heart-is-beating-fast": { "text": "Mon cœur bat vite.", "accepts": ["Mon coeur bat vite."] },
+  "what-does-he-look-like": { "text": "Il est comment ?", "accepts": ["Comment est-il ?"] }
  }
 }

@@ -41,6 +41,7 @@
   "pocket": { "text": "pocket" },
   "button": { "text": "button" },
   "zipper": { "text": "zipper", "accepts": ["zip"] },
+  "glasses": { "text": "glasses", "accepts": ["eyeglasses"], "grammar": { "plural": "only" } },
   "dont-forget-your-jacket": { "text": "Don't forget your jacket!" },
   "children-where-are-your-shoes": { "text": "Children, where are your shoes?" },
   "the-pants-are-too-big": { "text": "The pants are too big.", "accepts": ["The trousers are too big."] }

@@ -87,6 +87,11 @@
   "brain": { "text": "cervello", "forms": { "pl": "i cervelli" }, "grammar": { "article": "il" } },
   "muscle": { "text": "muscolo", "forms": { "pl": "i muscoli" }, "grammar": { "article": "il" } },
   "nipple": { "text": "capezzolo", "forms": { "pl": "i capezzoli" }, "grammar": { "article": "il" } },
+  "tall": { "text": "alto", "forms": { "f": "alta" } },
+  "thin": { "text": "magro", "forms": { "f": "magra" } },
+  "fat": { "text": "grasso", "forms": { "f": "grassa" } },
+  "ugly": { "text": "brutto", "forms": { "f": "brutta" } },
+  "beard": { "text": "barba", "grammar": { "article": "la" } },
   "my-head-hurts": { "text": "Mi fa male la testa.", "orders": ["La testa mi fa male."] },
   "give-me-your-hand": { "text": "Dammi la mano.", "accepts": ["Dammi la tua mano."] },
   "open-your-mouth": { "text": "Apri la bocca." },
@@ -97,6 +102,7 @@
    "text": "Il cuore mi batte veloce.",
    "accepts": ["Il mio cuore batte veloce.", "Il cuore mi batte velocemente."],
    "orders": ["Mi batte veloce il cuore."]
-  }
+  },
+  "what-does-he-look-like": { "text": "Che aspetto ha?" }
  }
 }

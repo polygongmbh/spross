@@ -33,12 +33,18 @@
   "brain": { "text": "мо́зок", "forms": { "pl": "мі́зки" } },
   "muscle": { "text": "м'яз" },
   "nipple": { "text": "сосо́к", "forms": { "pl": "соски́" } },
+  "tall": { "text": "висо́кий", "forms": { "f": "висо́ка" } },
+  "thin": { "text": "худи́й", "forms": { "f": "худа́" } },
+  "fat": { "text": "товсти́й", "forms": { "f": "товста́" } },
+  "ugly": { "text": "нега́рний", "teaches": ["потво́рний"], "forms": { "f": "нега́рна" } },
+  "beard": { "text": "борода́" },
   "my-head-hurts": { "text": "У ме́не боли́ть голова́.", "orders": ["У мене голова болить."] },
   "give-me-your-hand": { "text": "Дай мені́ ру́ку.", "orders": ["Дай руку мені."] },
   "open-your-mouth": { "text": "Відкри́й рот." },
   "close-your-eyes": { "text": "Заплю́щ о́чі.", "accepts": ["Закрий очі."] },
   "i-have-long-hair": { "text": "У ме́не до́вге воло́сся." },
   "my-feet-are-cold": { "text": "У ме́не холо́дні но́ги.", "orders": ["У мене ноги холодні."] },
-  "my-heart-is-beating-fast": { "text": "Моє́ се́рце б'є́ться шви́дко.", "orders": ["Моє серце швидко б'ється."] }
+  "my-heart-is-beating-fast": { "text": "Моє́ се́рце б'є́ться шви́дко.", "orders": ["Моє серце швидко б'ється."] },
+  "what-does-he-look-like": { "text": "Як він вигляда́є?" }
  }
 }

@@ -41,12 +41,18 @@
   "brain": { "text": "cerbo" },
   "muscle": { "text": "muskolo" },
   "nipple": { "text": "cico" },
+  "tall": { "text": "alta" },
+  "thin": { "text": "maldika" },
+  "fat": { "text": "dika" },
+  "ugly": { "text": "malbela" },
+  "beard": { "text": "barbo" },
   "my-head-hurts": { "text": "Mia kapo doloras.", "accepts": ["Doloras al mi la kapo."] },
   "give-me-your-hand": { "text": "Donu al mi vian manon.", "orders": ["Vian manon donu al mi."] },
   "open-your-mouth": { "text": "Malfermu la buŝon.", "accepts": ["Malfermu vian buŝon."] },
   "close-your-eyes": { "text": "Fermu la okulojn.", "accepts": ["Fermu viajn okulojn."] },
   "i-have-long-hair": { "text": "Mi havas longajn harojn.", "orders": ["Longajn harojn mi havas."] },
   "my-feet-are-cold": { "text": "Miaj piedoj estas malvarmaj." },
-  "my-heart-is-beating-fast": { "text": "Mia koro batas rapide.", "orders": ["Mia koro rapide batas."] }
+  "my-heart-is-beating-fast": { "text": "Mia koro batas rapide.", "orders": ["Mia koro rapide batas."] },
+  "what-does-he-look-like": { "text": "Kiel li aspektas?" }
  }
 }

@@ -56,12 +56,18 @@
   "brain": { "text": "cerebro", "grammar": { "article": "el" } },
   "muscle": { "text": "músculo", "grammar": { "article": "el" } },
   "nipple": { "text": "pezón", "forms": { "pl": "los pezones" }, "grammar": { "article": "el" } },
+  "tall": { "text": "alto", "forms": { "f": "alta" } },
+  "thin": { "text": "delgado", "forms": { "f": "delgada" } },
+  "fat": { "text": "gordo", "forms": { "f": "gorda" } },
+  "ugly": { "text": "feo", "forms": { "f": "fea" } },
+  "beard": { "text": "barba", "grammar": { "article": "la" } },
   "my-head-hurts": { "text": "Me duele la cabeza.", "orders": ["La cabeza me duele."] },
   "give-me-your-hand": { "text": "Dame la mano.", "accepts": ["Dame tu mano."] },
   "open-your-mouth": { "text": "Abre la boca." },
   "close-your-eyes": { "text": "Cierra los ojos." },
   "i-have-long-hair": { "text": "Tengo el pelo largo." },
   "my-feet-are-cold": { "text": "Tengo los pies fríos." },
-  "my-heart-is-beating-fast": { "text": "El corazón me late rápido.", "orders": ["Me late el corazón rápido."] }
+  "my-heart-is-beating-fast": { "text": "El corazón me late rápido.", "orders": ["Me late el corazón rápido."] },
+  "what-does-he-look-like": { "text": "¿Cómo es él?", "accepts": ["¿Cómo es?"] }
  }
 }
