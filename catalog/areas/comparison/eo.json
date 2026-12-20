@@ -18,6 +18,7 @@
   "aggressive": { "text": "agresema", "accepts": ["agresiva", "agreseme"] },
   "defensive": { "text": "defenda", "accepts": ["defensiva", "defende"] },
   "equality": { "text": "egaleco" },
-  "than": { "text": "ol", "notes": { "eo": "pli granda ol mi." } }
+  "than": { "text": "ol", "notes": { "eo": "pli granda ol mi." } },
+  "like": { "text": "kiel" }
  }
 }

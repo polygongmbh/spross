@@ -32,6 +32,7 @@
   "aggressive": { "text": "agresivo", "forms": { "f": "agresiva" } },
   "defensive": { "text": "defensivo", "forms": { "f": "defensiva" } },
   "equality": { "text": "igualdad", "grammar": { "article": "la" } },
-  "than": { "text": "que", "notes": { "es": "más grande que yo." } }
+  "than": { "text": "que", "notes": { "es": "más grande que yo." } },
+  "like": { "text": "como" }
  }
 }

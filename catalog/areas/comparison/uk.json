@@ -25,6 +25,7 @@
   "aggressive": { "text": "агреси́вний", "accepts": ["агресивно"] },
   "defensive": { "text": "оборо́нний", "teaches": ["захисни́й"] },
   "equality": { "text": "рі́вність" },
-  "than": { "text": "ніж", "notes": { "uk": "більший ніж я." } }
+  "than": { "text": "ніж", "notes": { "uk": "більший ніж я." } },
+  "like": { "text": "як" }
  }
 }

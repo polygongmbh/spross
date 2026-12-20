@@ -9,10 +9,7 @@
   "if": {
    "text": "kama",
    "accepts": ["ikiwa"],
-   "notes": {
-    "sw": "kama utakuja, niambie · kubwa kama nyumba",
-    "de": "kama heißt auch „wie, als ob“ · die Frage „wann?“ ist lini."
-   }
+   "notes": { "sw": "kama utakuja, niambie", "de": "die Frage „wann?“ ist lini." }
   },
   "because": { "text": "kwa sababu" },
   "so-that": { "text": "ili" },

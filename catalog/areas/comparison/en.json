@@ -18,6 +18,7 @@
   "aggressive": { "text": "aggressive" },
   "defensive": { "text": "defensive" },
   "equality": { "text": "equality" },
-  "than": { "text": "than" }
+  "than": { "text": "than" },
+  "like": { "text": "like", "accepts": ["as"] }
  }
 }

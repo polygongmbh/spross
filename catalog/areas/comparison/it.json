@@ -35,6 +35,7 @@
    "grammar": { "article": "l'", "gender": "f" },
    "accepts": ["l'uguaglianza"]
   },
-  "than": { "text": "di", "notes": { "it": "più grande di me." } }
+  "than": { "text": "di", "notes": { "it": "più grande di me." } },
+  "like": { "text": "come" }
  }
 }

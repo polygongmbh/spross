@@ -26,6 +26,7 @@
   "positive": { "text": "chanya" },
   "negative": { "text": "hasi" },
   "equality": { "text": "usawa" },
-  "than": { "text": "kuliko", "notes": { "sw": "mkubwa kuliko mimi." } }
+  "than": { "text": "kuliko", "notes": { "sw": "mkubwa kuliko mimi." } },
+  "like": { "text": "kama" }
  }
 }

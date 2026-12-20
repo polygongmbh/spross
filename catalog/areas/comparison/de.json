@@ -18,6 +18,7 @@
   "aggressive": { "text": "aggressiv" },
   "defensive": { "text": "defensiv" },
   "equality": { "text": "Gleichheit", "grammar": { "article": "die" } },
-  "than": { "text": "als", "notes": { "de": "größer als ich." } }
+  "than": { "text": "als", "notes": { "de": "größer als ich." } },
+  "like": { "text": "wie" }
  }
 }
