@@ -7,7 +7,7 @@
   "freedom": { "text": "Freiheit", "forms": { "pl": "die Freiheiten" }, "grammar": { "article": "die" } },
   "government": { "text": "Regierung", "forms": { "pl": "die Regierungen" }, "grammar": { "article": "die" } },
   "election": { "text": "Wahl", "forms": { "pl": "die Wahlen" }, "grammar": { "article": "die" } },
-  "to-vote": { "text": "wählen", "notes": { "de": "wählen heißt auch aussuchen und eine Nummer wählen." } },
+  "to-vote": { "text": "wählen", "notes": { "de": "wählen heißt auch eine Nummer wählen." } },
   "border": { "text": "Grenze", "forms": { "pl": "die Grenzen" }, "grammar": { "article": "die" } },
   "political-party": { "text": "Partei", "forms": { "pl": "die Parteien" }, "grammar": { "article": "die" } },
   "president": {

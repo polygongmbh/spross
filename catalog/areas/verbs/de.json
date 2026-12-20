@@ -63,6 +63,7 @@
   "to-start": { "text": "anfangen" },
   "to-finish": { "text": "beenden" },
   "to-leave": { "text": "verlassen" },
+  "to-choose": { "text": "wählen" },
   "do-you-have-water": { "text": "Haben Sie Wasser?", "accepts": ["Hast du Wasser?"], "orders": ["Sie haben Wasser?"] },
   "where-are-you-from": { "text": "Woher kommen Sie?", "accepts": ["Woher kommst du?"] },
   "can-you-see-him": { "text": "Siehst du ihn?", "accepts": ["Sehen Sie ihn?"], "orders": ["Du siehst ihn?"] },

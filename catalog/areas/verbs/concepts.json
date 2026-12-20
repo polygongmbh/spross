@@ -42,6 +42,7 @@
  { "slug": "to-start", "kind": "verb", "emoji": "▶️" },
  { "slug": "to-finish", "kind": "verb", "emoji": "🏁" },
  { "slug": "to-leave", "kind": "verb", "emoji": "🚪" },
+ { "slug": "to-choose", "kind": "verb" },
  { "slug": "do-you-have-water", "kind": "phrase", "emoji": "💧", "components": ["to-have"] },
  { "slug": "where-are-you-from", "kind": "phrase", "emoji": "🌍", "components": ["to-come"] },
  { "slug": "can-you-see-him", "kind": "phrase", "emoji": "👀", "components": ["to-see"] },

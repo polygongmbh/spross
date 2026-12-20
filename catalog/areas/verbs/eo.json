@@ -72,6 +72,7 @@
   },
   "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "to-leave": { "text": "forlasi" },
+  "to-choose": { "text": "elekti" },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },
   "can-you-see-him": {

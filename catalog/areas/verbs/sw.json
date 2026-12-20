@@ -78,6 +78,7 @@
    "accepts": ["kuacha"],
    "notes": { "sw": "kutoka nyumbani, kutoka kazini · Unatoka wapi? = nchi yako" }
   },
+  "to-choose": { "text": "kuchagua" },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },

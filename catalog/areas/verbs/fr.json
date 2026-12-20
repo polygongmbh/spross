@@ -97,6 +97,7 @@
    "text": "quitter",
    "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
   },
+  "to-choose": { "text": "choisir" },
   "do-you-have-water": {
    "text": "Avez-vous de l'eau ?",
    "accepts": ["Vous avez de l'eau ?", "As-tu de l'eau ?", "Tu as de l'eau ?"],

@@ -100,6 +100,7 @@
    "teaches": ["abbandonare"],
    "notes": { "it": "lasciare il lavoro è smettere · da un posto si esce." }
   },
+  "to-choose": { "text": "scegliere" },
   "do-you-have-water": { "text": "Ha acqua?", "accepts": ["Ha dell'acqua?", "Avete acqua?", "Hai acqua?"] },
   "where-are-you-from": {
    "text": "Di dov'è?",

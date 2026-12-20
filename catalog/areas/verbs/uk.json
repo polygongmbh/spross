@@ -64,6 +64,7 @@
   "to-start": { "text": "почина́ти" },
   "to-finish": { "text": "закі́нчувати" },
   "to-leave": { "text": "залиша́ти" },
+  "to-choose": { "text": "вибира́ти" },
   "do-you-have-water": { "text": "У вас є вода́?", "accepts": ["У тебе є вода?"], "orders": ["Вода у вас є?"] },
   "where-are-you-from": { "text": "Зві́дки ви?" },
   "can-you-see-him": {
