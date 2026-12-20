@@ -19,11 +19,6 @@ import SprossKern
 @MainActor
 final class PronunciationPlayer {
 
-    /// How often one word may be put back. A tap costs one rebuild; a second is
-    /// a device changing route under a learner, and a third is a fight nobody
-    /// wins by restarting.
-    private static let rearmLimit = 2
-
     /// Built on the first word: a wired engine holds the output unit even while stopped,
     /// which on the simulator keeps the Mac's audio device open and the Mac awake.
     private var engine: AVAudioEngine?
@@ -46,30 +41,6 @@ final class PronunciationPlayer {
     /// Which playback a pending completion belongs to — a scheduled segment
     /// calls back after `stop()` as well, and that one answers to nobody.
     private var playback = 0
-    /// The word in the air, kept whole so it can be put back. The engine's I/O
-    /// is rebuilt under us on a route change, such as headphones, which drops a segment scheduled a
-    /// moment earlier without it ever sounding. Re-arming THIS word is what
-    /// spares the learner a second tap on it.
-    private var pending: Request?
-    /// Re-arms spent on `pending` — a rebuild that arrives in a run must not
-    /// become a loop of restarts.
-    private var rearms = 0
-
-    private struct Request {
-        let url: URL
-        let gainDb: Double
-        /// What the converter's peak ceiling held back from `gainDb` — spent only under a
-        /// fade, which is the one thing that opens the headroom again (`fadedGainDb`).
-        let capDb: Double
-        let leadMs: Int64
-        let endMs: Int64
-        /// The recording's noise level in dBFS of the raw file; nil plays it ungated.
-        let gate: Double?
-        /// The listening run's bedtime ramp, applied OVER the analysis index —
-        /// see `play(url:gainDb:leadMs:fadeDb:onFinish:)`.
-        let fadeDb: Double
-        let onFinish: (@MainActor () -> Void)?
-    }
 
     /// Wires the graph; nothing here touches the audio session.
     private func build(_ wiring: AVAudioFormat) -> AVAudioEngine {
@@ -81,13 +52,13 @@ final class PronunciationPlayer {
         engine.connect(node, to: gate, format: wiring)
         engine.connect(gate, to: equalizer, format: wiring)
         engine.connect(equalizer, to: engine.mainMixerNode, format: wiring)
-        // why: the engine stops itself when its I/O is rebuilt and takes any
-        // scheduled segment with it — the word is put back here rather than
-        // left for the next one to recover.
+        // why: the engine stops itself when its I/O is rebuilt, such as on headphones in,
+        // and drops the word in the air without a completion; ending it here hands the session back
+        // and lets a listening run go on.
         NotificationCenter.default.addObserver(
             forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.rearm() }
+            MainActor.assumeIsolated { self?.dropped() }
         }
         return engine
     }
@@ -103,51 +74,27 @@ final class PronunciationPlayer {
     /// a listening run.
     @discardableResult
     func play(url: URL, gainDb: Double = 0, capDb: Double = 0, leadMs: Int64 = 0, endMs: Int64 = 0,
-              gate: Double? = nil, fadeDb: Double = 0,
+              gate noise: Double? = nil, fadeDb: Double = 0,
               onFinish: (@MainActor () -> Void)? = nil) -> Bool {
-        rearms = 0
-        return play(Request(url: url, gainDb: gainDb, capDb: capDb, leadMs: leadMs, endMs: endMs, gate: gate,
-                            fadeDb: fadeDb, onFinish: onFinish))
-    }
-
-    /// The expander's shape is kern's (`Playback.GATE_*`); its compressor stage is held
-    /// where nothing decoded from a file can reach it, and it adds no gain of its own.
-    private func configureGate() {
-        let unit = gate.audioUnit
-        let set = { (id: AudioUnitParameterID, value: Double) in
-            _ = AudioUnitSetParameter(unit, id, kAudioUnitScope_Global, 0, AudioUnitParameterValue(value), 0)
-        }
-        set(kDynamicsProcessorParam_Threshold, 20)
-        set(kDynamicsProcessorParam_HeadRoom, 40)
-        set(kDynamicsProcessorParam_OverallGain, 0)
-        set(kDynamicsProcessorParam_ExpansionRatio, Playback.shared.GATE_EXPANSION_RATIO)
-        set(kDynamicsProcessorParam_AttackTime, Playback.shared.GATE_ATTACK_MS / 1000)
-        set(kDynamicsProcessorParam_ReleaseTime, Playback.shared.GATE_RELEASE_MS / 1000)
-    }
-
-    private func play(_ request: Request) -> Bool {
         stop()
-        let (url, onFinish) = (request.url, request.onFinish)
         guard let file = try? AVAudioFile(forReading: url), file.length > 0, running()
         else { return false }
-        pending = request
         let rate = file.processingFormat.sampleRate
         // How far a player may trust the analysis index is kern's (`catalog/Playback.kt`);
         // frames and the EQ's own ±24 dB headroom are this device's business.
         let durationMs = Int64(Double(file.length) / rate * 1000)
-        let headMs = Playback.shared.headMs(leadMs: request.leadMs, durationMs: durationMs)
-        let stopMs = Playback.shared.stopMs(endMs: request.endMs, headMs: headMs, durationMs: durationMs)
+        let headMs = Playback.shared.headMs(leadMs: leadMs, durationMs: durationMs)
+        let stopMs = Playback.shared.stopMs(endMs: endMs, headMs: headMs, durationMs: durationMs)
         let head = AVAudioFramePosition(Double(headMs) / 1000 * rate)
         let stop = min(file.length, AVAudioFramePosition(Double(stopMs) / 1000 * rate))
         // why: each recording carries its own noise level — a gated one expands below it,
         // an ungated one passes the unit untouched.
-        if let threshold = request.gate {
+        if let threshold = noise {
             AudioUnitSetParameter(gate.audioUnit, kDynamicsProcessorParam_ExpansionThreshold,
                                   kAudioUnitScope_Global, 0, AudioUnitParameterValue(threshold), 0)
         }
-        gate.bypass = request.gate == nil
-        equalizer.globalGain = Float(fadedGainDb(gainDb: request.gainDb, capDb: request.capDb,
-                                                 fadeDb: request.fadeDb))
+        gate.bypass = noise == nil
+        equalizer.globalGain = Float(fadedGainDb(gainDb: gainDb, capDb: capDb, fadeDb: fadeDb))
         self.onFinish = onFinish
         let current = playback
         // why: the callback lands on an audio thread, and everything it
@@ -167,6 +114,21 @@ final class PronunciationPlayer {
         }
         node.play()
         return true
+    }
+
+    /// The expander's shape is kern's (`Playback.GATE_*`); its compressor stage is held
+    /// where nothing decoded from a file can reach it, and it adds no gain of its own.
+    private func configureGate() {
+        let unit = gate.audioUnit
+        let set = { (id: AudioUnitParameterID, value: Double) in
+            _ = AudioUnitSetParameter(unit, id, kAudioUnitScope_Global, 0, AudioUnitParameterValue(value), 0)
+        }
+        set(kDynamicsProcessorParam_Threshold, 20)
+        set(kDynamicsProcessorParam_HeadRoom, 40)
+        set(kDynamicsProcessorParam_OverallGain, 0)
+        set(kDynamicsProcessorParam_ExpansionRatio, Playback.shared.GATE_EXPANSION_RATIO)
+        set(kDynamicsProcessorParam_AttackTime, Playback.shared.GATE_ATTACK_MS / 1000)
+        set(kDynamicsProcessorParam_ReleaseTime, Playback.shared.GATE_RELEASE_MS / 1000)
     }
 
     /// The frames from `head` to `stop`, their last `Playback.STOP_FADE_MS` ramped to silence —
@@ -193,7 +155,6 @@ final class PronunciationPlayer {
     func stop() {
         playback += 1
         onFinish = nil
-        pending = nil
         node.stop()
     }
 
@@ -204,22 +165,16 @@ final class PronunciationPlayer {
         engine?.stop()
     }
 
-    /// Puts the word back after the engine's I/O was rebuilt under it. Nothing
-    /// pending means nothing was dropped — a rebuild between words is exactly
-    /// the case `running()` already covers.
-    private func rearm() {
-        guard let request = pending else { return }
-        rearms += 1
-        // why: a word that cannot be put back still has to end, or a listening
-        // run waiting on it never advances and the word's session is never handed back.
-        guard rearms > Self.rearmLimit || !play(request) else { return }
+    /// Ends the word the engine's rebuild dropped; nothing sounding means nothing to end.
+    private func dropped() {
+        let finished = onFinish
         stop()
-        request.onFinish?()
+        finished?()
     }
 
     /// Whether there is an audio path at all, starting the engine where it is
     /// not running yet. A route change (headphones in) stops the engine on its
-    /// own — a word already in the air is put back by `rearm()`.
+    /// own — a word already in the air is ended by `dropped()`.
     private func running() -> Bool {
         guard let wiring else { return false }
         let engine = engine ?? build(wiring)
@@ -236,8 +191,6 @@ final class PronunciationPlayer {
     /// or a newer word has happened since) stays silent.
     private func finish(_ playback: Int) {
         guard playback == self.playback else { return }
-        // why: a word that has been heard is not put back by a later rebuild.
-        pending = nil
         let finished = onFinish
         onFinish = nil
         finished?()
