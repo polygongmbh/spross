@@ -2,6 +2,7 @@ package net.spross.kern.memory
 
 import net.spross.kern.design.ConfettiInk
 import net.spross.kern.model.Language
+import net.spross.kern.session.AnswerOutcome
 import net.spross.kern.session.Cue
 import net.spross.kern.session.ToneKind
 
@@ -19,7 +20,7 @@ import net.spross.kern.session.ToneKind
  * A finished game does count as the day's practice ([MemoryResult.dayAnswers]).
  */
 data class MemoryGame(
-    /** Every card in grid order, row by row in the window's [MemoryGrid.columns]. */
+    /** Every card, in the upright grid's order; where each lies on screen is [MemoryGrid.slots]. */
     val cards: List<MemoryCard>,
     val setup: MemorySetup,
     /** Whose turn it is, an index into [MemorySetup.players]. */
@@ -37,6 +38,9 @@ data class MemoryGame(
 ) {
     val players: List<MemoryPlayer> get() = setup.players
     val finished: Boolean get() = found.size * 2 == cards.size
+
+    /** The run's progress bar: one clean segment per found pair, the rest of the board still to go. */
+    val progress: List<AnswerOutcome> get() = List(found.size) { AnswerOutcome.Right }
 
     /** Pairs found per player, in [players] order. */
     val scores: List<Int> get() = players.indices.map { p -> found.values.count { it == p } }
@@ -64,10 +68,6 @@ data class MemoryGame(
      * null solo or while not found, where the card keeps its usual face.
      */
     fun finderInk(index: Int): ConfettiInk? = foundBy(index)?.takeIf { players.size > 1 }?.let { ink(it) }
-
-    /** The card's place as a screen reader names it in a grid of [columns] ([MemoryGrid]), both counted from 1. */
-    fun row(index: Int, columns: Int): Int = index / columns + 1
-    fun column(index: Int, columns: Int): Int = index % columns + 1
 
     companion object {
         /**

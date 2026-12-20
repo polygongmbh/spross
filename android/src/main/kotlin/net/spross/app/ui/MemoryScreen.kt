@@ -94,9 +94,19 @@ fun MemoryScreen(model: AppModel) {
     var titleHeight by remember { mutableIntStateOf(0) }
     BackHandler { model.closeMemory() }
 
+    val dealt = game
+    if (dealt != null) {
+        key(deals) {
+            MemoryBoard(model, dealt) {
+                game = pool.deal(dealt.setup, model.now())
+                deals += 1
+            }
+        }
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        // The height a board has below the title, so its cards can be sized to fit it.
-        val boardHeight = maxHeight - Theme.spacing.lg * 3 - with(LocalDensity.current) { titleHeight.toDp() }
+        // The space a board will have under the run's top bar, which the sizes on offer are measured on.
+        val boardHeight = maxHeight - Theme.spacing.lg * 2 - RUN_BAR_ESTIMATE
         val boardWidth = maxWidth - Theme.spacing.lg * 2
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
@@ -105,32 +115,22 @@ fun MemoryScreen(model: AppModel) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
-                modifier = Modifier.onSizeChanged { titleHeight = it.height },
             ) {
                 RunCloseButton({ model.closeMemory() }, model.chrome.commonClose)
                 Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             }
-            val dealt = game
-            if (dealt == null) {
-                val offered = MemorySize.offered(
-                    boardWidth.value.toDouble(), boardHeight.value.toDouble(), Theme.spacing.sm.value.toDouble(),
-                )
-                MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) {
-                    model.memoryRecords.keepTable(setup)
-                    game = pool.deal(setup, model.now())
-                    deals += 1
-                }
-            } else {
-                key(deals) {
-                    MemoryBoard(model, dealt, boardHeight) {
-                        game = pool.deal(dealt.setup, model.now())
-                        deals += 1
-                    }
-                }
+            val offered = MemorySize.offered(boardWidth.value.toDouble(), boardHeight.value.toDouble(), Theme.spacing.sm.value.toDouble())
+            MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) {
+                model.memoryRecords.keepTable(setup)
+                game = pool.deal(setup, model.now())
+                deals += 1
             }
         }
     }
 }
+
+/** The run's top bar with its close button, as the board will stand under it. */
+private val RUN_BAR_ESTIMATE = 48.dp // card-parity: the run bar's height, for sizing only
 
 /** A player's typed name, or "Player 2". */
 internal fun Chrome.memoryName(game: MemoryGame, index: Int): String =
@@ -145,7 +145,7 @@ internal fun memoryTime(ms: Long): String {
 }
 
 @Composable
-private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: () -> Unit) {
+private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit) {
     val chrome = model.chrome
     val view = LocalView.current
     var game by remember { mutableStateOf(dealt) }
@@ -211,34 +211,41 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, height: Dp, again: (
     }
 
     var headerHeight by remember { mutableIntStateOf(0) }
-    BoxWithConstraints {
-        val grid = boardGrid(game, maxWidth, height - Theme.spacing.md - with(LocalDensity.current) { headerHeight.toDp() })
-        val card = grid.card.dp
-        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-            Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
-            val columns = grid.columns
-            for (row in game.cards.indices.chunked(columns)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-                    for (index in row) MemoryCell(chrome, game, index, columns, Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
-                        reduce(MemoryIntent.Flip(index, model.now()))
+    val shared = game.players.size > 1
+    RunFrame(Theme.spacing.lg) {
+        RunTopBar(model, game.progress, { model.closeMemory() }, remaining = game.cards.size / 2 - game.found.size)
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val header = if (shared) with(LocalDensity.current) { headerHeight.toDp() } + Theme.spacing.md else 0.dp
+            val grid = boardGrid(game, maxWidth, maxHeight - header)
+            val card = grid.card.dp
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+                if (shared) Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
+                val columns = grid.columns
+                for (row in game.cards.indices.chunked(columns)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+                        for (slot in row) {
+                            val index = grid.slots[slot]
+                            MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
+                                reduce(MemoryIntent.Flip(index, model.now()))
+                            }
+                        }
                     }
-                    repeat(columns - row.size) { Spacer(Modifier.width(card)) }
+                }
+                result?.let {
+                    val reveal = remember { BringIntoViewRequester() }
+                    // why: a board sized to the screen leaves the result below it; the cleared board scrolls it into view.
+                    LaunchedEffect(Unit) { reveal.bringIntoView() }
+                    Box(
+                        Modifier.bringIntoViewRequester(reveal).clickable(interactionSource = null, indication = null) {
+                            confetti += 1
+                            model.cues.cheer()
+                        },
+                    ) { MemoryResultPanel(chrome, game, it, record, again) }
                 }
             }
-            result?.let {
-                val reveal = remember { BringIntoViewRequester() }
-                // why: a board sized to the screen leaves the result below it; the cleared board scrolls it into view.
-                LaunchedEffect(Unit) { reveal.bringIntoView() }
-                Box(
-                    Modifier.bringIntoViewRequester(reveal).clickable(interactionSource = null, indication = null) {
-                        confetti += 1
-                        model.cues.cheer()
-                    },
-                ) { MemoryResultPanel(chrome, game, it, record, again) }
-            }
+            MemoryRunBanner(chrome, runCall, game, Modifier.align(Alignment.Center))
+            if (result != null) Confetti(confetti, Modifier.matchParentSize())
         }
-        MemoryRunBanner(chrome, runCall, game, Modifier.align(Alignment.Center))
-        if (result != null) Confetti(confetti, Modifier.matchParentSize())
     }
 }
 
@@ -263,18 +270,9 @@ private fun MemoryRunBanner(chrome: Chrome, run: Int?, game: MemoryGame, modifie
 private fun boardGrid(game: MemoryGame, width: Dp, height: Dp): MemoryGrid =
     MemoryGrid.of(game.cards.size, width.value.toDouble(), height.value.toDouble(), Theme.spacing.sm.value.toDouble())
 
+/** The players' scores and whose turn it is, on a shared board. */
 @Composable
 private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
-    if (game.players.size == 1) {
-        Text(
-            "${game.scores.first()} / ${game.cards.size / 2}",
-            style = MaterialTheme.typography.titleMedium,
-            color = Theme.colors.textSecondary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },
-        )
-        return
-    }
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             for (index in game.players.indices) {

@@ -15,26 +15,28 @@ struct MemoryGameView: View {
     @State private var deals = 0
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let pool, let game {
-                    MemoryBoardView(model: model, game: game, again: {
-                        self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
-                        deals += 1
-                    })
-                    .id(deals)
-                } else if let pool, let setup {
-                    MemorySetupView(model: model, pool: pool, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
-                        model.rememberMemoryTable(setup)
-                        game = pool.deal(setup: setup, seed: Date().epochMillis)
+        Group {
+            if let pool, let game {
+                MemoryBoardView(model: model, game: game, close: { dismiss() }, again: {
+                    self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
+                    deals += 1
+                })
+                .id(deals)
+            } else {
+                NavigationStack {
+                    if let pool, let setup {
+                        MemorySetupView(model: model, pool: pool, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
+                            model.rememberMemoryTable(setup)
+                            game = pool.deal(setup: setup, seed: Date().epochMillis)
+                        }
+                        .navigationTitle(Text("memory.title"))
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(role: .close) { dismiss() }
+                            }
+                        }
                     }
-                }
-            }
-            .navigationTitle(Text("memory.title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { dismiss() }
                 }
             }
         }
@@ -51,9 +53,10 @@ struct MemoryGameView: View {
     }
 }
 
-/// One board in play, and its result once cleared.
+/// One board in play, and its result once cleared, in the session's frame: its bar fills with the pairs found.
 struct MemoryBoardView: View {
     let model: AppModel
+    let close: () -> Void
     let again: () -> Void
 
     @Environment(\.locale) private var locale
@@ -62,7 +65,6 @@ struct MemoryBoardView: View {
     @State private var hide: Task<Void, Never>?
     @State private var result: MemoryResult?
     @State private var record = false
-    @State private var viewport: CGSize?
     @State private var headerHeight: CGFloat = 0
     /// Per card index, how often it popped and shook (`MemoryCardFace.pop`, `.shake`).
     @State private var pops: [Int: Int] = [:]
@@ -73,31 +75,43 @@ struct MemoryBoardView: View {
     /// Bumped per confetti wave over a cleared board.
     @State private var confetti = 0
 
-    init(model: AppModel, game: MemoryGame, again: @escaping () -> Void) {
+    init(model: AppModel, game: MemoryGame, close: @escaping () -> Void, again: @escaping () -> Void) {
         self.model = model
+        self.close = close
         self.again = again
         _game = State(initialValue: game)
     }
 
     var body: some View {
-        ScrollViewReader { reader in
-            ScrollView {
-                VStack(spacing: Theme.spacing.lg) {
-                    header
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(grid.card), spacing: Theme.spacing.sm), count: grid.columns),
-                              spacing: Theme.spacing.sm) {
-                        ForEach(game.cards.indices, id: \.self) { cell($0) }
+        SessionScaffold(position: game.found.count + 1, total: game.cards.count / 2, outcomes: game.progress, onClose: close) {
+            // why: the reader's size is the space offered, which a grid wider than it cannot stretch; a ScrollView's own size can.
+            GeometryReader { space in
+                let grid = grid(in: space.size)
+                ScrollViewReader { reader in
+                    ScrollView {
+                        VStack(spacing: Theme.spacing.lg) {
+                            if game.players.count > 1 {
+                                header
+                                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+                            }
+                            LazyVGrid(columns: Array(repeating: GridItem(.fixed(CGFloat(grid.card)), spacing: Theme.spacing.sm),
+                                                     count: Int(grid.columns)),
+                                      spacing: Theme.spacing.sm) {
+                                ForEach(game.cards.indices, id: \.self) { slot in
+                                    cell(Int(truncating: grid.slots[slot]), at: slot, in: grid)
+                                }
+                            }
+                            .overlay { runBanner }
+                            if let result { resultPanel(result).id(Self.resultID) }
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .overlay { runBanner }
-                    if let result { resultPanel(result).id(Self.resultID) }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .onChange(of: result != nil) { _, shown in
+                        guard shown else { return }
+                        withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(Self.resultID, anchor: .bottom) }
+                    }
                 }
-                .padding(Theme.spacing.lg)
-            }
-            .onGeometryChange(for: CGSize.self) { $0.size } action: { viewport = $0 }
-            .onChange(of: result != nil) { _, shown in
-                guard shown else { return }
-                withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(Self.resultID, anchor: .bottom) }
             }
         }
         .overlay {
@@ -116,38 +130,26 @@ struct MemoryBoardView: View {
 
     private static let resultID = "result"
 
-    /// The grid that fits the whole board in the screen, laid wide or upright (`MemoryGrid`), so no board scrolls while it is played.
-    private var grid: (columns: Int, card: CGFloat) {
-        let gap = Theme.spacing.sm
-        let space = viewport ?? CGSize(width: 390, height: 700)
-        let fit = MemoryGrid.companion.of(cards: Int32(game.cards.count),
-                                          width: space.width - 2 * Theme.spacing.lg,
-                                          height: space.height - 2 * Theme.spacing.lg - headerHeight - Theme.spacing.lg,
-                                          gap: gap)
-        return (Int(fit.columns), fit.card)
+    /// The grid that fits the whole board in `space`, laid wide or upright (`MemoryGrid`), so no board scrolls while it is played.
+    private func grid(in space: CGSize) -> MemoryGrid {
+        let header = game.players.count > 1 ? headerHeight + Theme.spacing.lg : 0
+        return MemoryGrid.companion.of(cards: Int32(game.cards.count), width: space.width, height: space.height - header, gap: Theme.spacing.sm)
     }
 
     // MARK: - Header
 
-    @ViewBuilder
+    /// The players' scores and whose turn it is, on a shared board.
     private var header: some View {
-        if game.players.count == 1 {
-            Text(verbatim: "\(game.scores.first?.intValue ?? 0) / \(game.cards.count / 2)")
-                .font(Theme.typography.headline)
-                .foregroundStyle(Theme.colors.textSecondary)
-                .accessibilityHidden(true)
-        } else {
-            VStack(spacing: Theme.spacing.sm) {
-                HStack(spacing: Theme.spacing.sm) {
-                    ForEach(game.players.indices, id: \.self) { playerChip($0) }
-                }
-                if !game.finished {
-                    Text("memory.turn \(name(Int(game.turn)))")
-                        .font(Theme.typography.headline)
-                        .foregroundStyle(MemoryGame.companion.ink(player: game.turn).color)
-                        .id(game.turn)
-                        .transition(.push(from: .trailing))
-                }
+        VStack(spacing: Theme.spacing.sm) {
+            HStack(spacing: Theme.spacing.sm) {
+                ForEach(game.players.indices, id: \.self) { playerChip($0) }
+            }
+            if !game.finished {
+                Text("memory.turn \(name(Int(game.turn)))")
+                    .font(Theme.typography.headline)
+                    .foregroundStyle(MemoryGame.companion.ink(player: game.turn).color)
+                    .id(game.turn)
+                    .transition(.push(from: .trailing))
             }
         }
     }
@@ -187,7 +189,7 @@ struct MemoryBoardView: View {
 
     // MARK: - Cells
 
-    private func cell(_ index: Int) -> some View {
+    private func cell(_ index: Int, at slot: Int, in grid: MemoryGrid) -> some View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
@@ -195,7 +197,7 @@ struct MemoryBoardView: View {
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
-        .accessibilityLabel(Text("a11y.memory.cell \(Int(game.row(index: Int32(index), columns: Int32(grid.columns)))) \(Int(game.column(index: Int32(index), columns: Int32(grid.columns))))"))
+        .accessibilityLabel(Text("a11y.memory.cell \(Int(grid.row(slot: Int32(slot)))) \(Int(grid.column(slot: Int32(slot))))"))
         .accessibilityValue(value(index))
     }
 

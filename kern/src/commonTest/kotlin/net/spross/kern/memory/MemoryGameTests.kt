@@ -109,19 +109,22 @@ class MemoryGameTests {
 
     @Test
     fun aLargeWindowOffersRoomyBoards() {
-        val phone = MemorySize.offered(width = 360.0, height = 640.0, gap = 8.0)
+        val phone = MemorySize.offered(width = 320.0, height = 560.0, gap = 8.0)
         val tablet = MemorySize.offered(width = 800.0, height = 1000.0, gap = 8.0)
         assertTrue(phone.none { it.roomy })
         assertEquals(MemorySize.entries, tablet)
     }
 
+    /** 12 cards stand 3 × 4 and lie 4 × 3, each card keeping its neighbors: the first column becomes a row. */
     @Test
-    fun aBoardStandsUprightOnATallWindowAndLiesWideOnAWideOne() {
-        val cards = MemorySize.Large.pairs * 2
-        val tall = MemoryGrid.of(cards, width = 600.0, height = 900.0, gap = 8.0)
-        val wide = MemoryGrid.of(cards, width = 900.0, height = 600.0, gap = 8.0)
-        assertTrue(tall.columns < cards / tall.columns)
-        assertTrue(wide.columns > cards / wide.columns)
+    fun aWideWindowTurnsTheBoardAQuarter() {
+        val cards = MemorySize.Small.pairs * 2
+        val upright = MemoryGrid.of(cards, width = 600.0, height = 900.0, gap = 8.0)
+        val turned = MemoryGrid.of(cards, width = 900.0, height = 600.0, gap = 8.0)
+        assertEquals(3, upright.columns)
+        assertEquals((0 until cards).toList(), upright.slots)
+        assertEquals(4, turned.columns)
+        assertEquals(listOf(9, 6, 3, 0), turned.slots.take(4))
     }
 
     /** Two areas of ten, the first met through, the second three words in, and a third not yet reached. */
