@@ -13,6 +13,8 @@ struct MemoryGameView: View {
     @State private var game: MemoryGame?
     /// Bumped per deal, so a new board starts with a fresh view.
     @State private var deals = 0
+    /// The cover's size, which the board fills less the run's frame; the setup offers the sizes it fits.
+    @State private var window: CGSize?
 
     var body: some View {
         Group {
@@ -25,7 +27,7 @@ struct MemoryGameView: View {
             } else {
                 NavigationStack {
                     if let pool, let setup {
-                        MemorySetupView(model: model, pool: pool, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
+                        MemorySetupView(model: model, pool: pool, window: window, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
                             model.rememberMemoryTable(setup)
                             game = pool.deal(setup: setup, seed: Date().epochMillis)
                         }
@@ -40,6 +42,7 @@ struct MemoryGameView: View {
                 }
             }
         }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { window = $0 }
         .measuresWindowPanes()
         // why: a translation outside the pair has no recordings on the device; picking it fetches them while the setup is still open.
         .task(id: setup?.translation) {

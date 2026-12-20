@@ -8,12 +8,13 @@ import SprossKern
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
+    let window: CGSize?
     @Binding var setup: MemorySetup
     let play: () -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var space: CGSize?
+    @Environment(\.windowPanes) private var panes
 
     var body: some View {
         let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, offered: offered)
@@ -59,7 +60,6 @@ struct MemorySetupView: View {
                 if !playable { Text("memory.setup.short") }
             }
         }
-        .onGeometryChange(for: CGSize.self) { $0.size } action: { space = $0 }
         // why: a foldable closing under a roomy board would leave no segment picked; it steps down to one offered.
         .onChange(of: offered, initial: true) { _, offered in setup = setup.within(offered: offered) }
         .safeAreaInset(edge: .bottom) {
@@ -73,13 +73,18 @@ struct MemorySetupView: View {
         }
     }
 
-    /// The sizes this screen offers, measured as the board would have it: the same screen, less its margins and header.
+    /// The sizes the board would fit: the window less the run's frame (`SessionScaffold`),
+    /// whose bar stands in the system side bar on a wide window and over the board otherwise.
     private var offered: [MemorySize] {
-        guard let space else { return MemorySize.companion.offered(width: 0, height: 0, gap: 0) }
-        return MemorySize.companion.offered(width: space.width - 2 * Theme.spacing.lg,
-                                            height: space.height - 4 * Theme.spacing.lg,
+        guard let window else { return MemorySize.companion.offered(width: 0, height: 0, gap: 0) }
+        let bar: CGFloat = SystemBar.hostsChrome(wide: panes?.split == true) ? 0 : Self.topBar
+        return MemorySize.companion.offered(width: window.width - 2 * Theme.spacing.lg,
+                                            height: window.height - 5 * Theme.spacing.lg - bar,
                                             gap: Theme.spacing.sm)
     }
+
+    /// The run's top bar: its close button's height.
+    private static let topBar: CGFloat = 44
 
     // MARK: - Faces
 
