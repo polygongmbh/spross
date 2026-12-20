@@ -85,6 +85,6 @@
   "hurry-were-late": { "text": "Sbrigatevi, siamo in ritardo!", "accepts": ["Fate presto, siamo in ritardo!"] },
   "see-you-later": { "text": "A dopo!", "accepts": ["Ci vediamo dopo!", "A più tardi!"] },
   "welcome-home": { "text": "Benvenuto a casa!", "forms": { "f": "Benvenuta a casa!" } },
-  "someones-ringing-the-doorbell": { "text": "Suonano alla porta.", "accepts": ["Suonano il campanello."] }
+  "ringing": { "text": "Suona." }
  }
 }

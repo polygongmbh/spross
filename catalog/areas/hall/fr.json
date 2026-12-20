@@ -75,6 +75,6 @@
   },
   "see-you-later": { "text": "À plus tard !", "teaches": ["À tout à l'heure !", "À plus !", "À bientôt !"] },
   "welcome-home": { "text": "Bienvenue à la maison !" },
-  "someones-ringing-the-doorbell": { "text": "On sonne à la porte.", "accepts": ["Ça sonne.", "Quelqu'un sonne à la porte."] }
+  "ringing": { "text": "Ça sonne." }
  }
 }

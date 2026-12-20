@@ -44,6 +44,6 @@
   "see-you-later": { "text": "Bis später!" },
   "welcome-home": { "text": "Willkommen zu Hause!" },
   "take-off-your-shoes": { "text": "Zieh deine Schuhe aus." },
-  "someones-ringing-the-doorbell": { "text": "Es klingelt an der Tür.", "accepts": ["Es klingelt.", "Jemand klingelt an der Tür."] }
+  "ringing": { "text": "Es klingelt.", "accepts": ["Es läutet."] }
  }
 }

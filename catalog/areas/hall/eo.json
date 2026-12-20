@@ -56,6 +56,6 @@
   "hurry-were-late": { "text": "Rapidu, ni malfruas!", "accepts": ["Rapidu, ni jam malfruas!"] },
   "see-you-later": { "text": "Ĝis poste!", "accepts": ["Ĝis baldaŭ!"] },
   "welcome-home": { "text": "Bonvenon hejmen!" },
-  "someones-ringing-the-doorbell": { "text": "Oni sonorigas ĉe la pordo." }
+  "ringing": { "text": "Sonoras." }
  }
 }

@@ -70,6 +70,6 @@
   },
   "see-you-later": { "text": "¡Nos vemos luego!", "accepts": ["¡Hasta luego!", "¡Hasta después!", "¡Nos vemos!"] },
   "welcome-home": { "text": "¡Bienvenido a casa!", "forms": { "f": "¡Bienvenida a casa!" } },
-  "someones-ringing-the-doorbell": { "text": "Tocan el timbre.", "accepts": ["Suena el timbre."] }
+  "ringing": { "text": "Está sonando.", "accepts": ["Suena."] }
  }
 }

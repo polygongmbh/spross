@@ -42,6 +42,6 @@
   "see-you-later": { "text": "До зу́стрічі!" },
   "welcome-home": { "text": "Ласка́во про́симо додо́му!", "teaches": ["З пове́рненням!"] },
   "take-off-your-shoes": { "text": "Зніми́ своє́ взуття́.", "accepts": ["Роззуйся."], "orders": ["Своє взуття зніми."] },
-  "someones-ringing-the-doorbell": { "text": "Дзво́нять у две́рі.", "accepts": ["Хтось дзвонить у двері."] }
+  "ringing": { "text": "Дзво́нить." }
  }
 }

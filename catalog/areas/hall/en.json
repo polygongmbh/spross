@@ -36,9 +36,6 @@
   "see-you-later": { "text": "See you later!" },
   "welcome-home": { "text": "Welcome home!" },
   "take-off-your-shoes": { "text": "Take off your shoes." },
-  "someones-ringing-the-doorbell": {
-   "text": "Someone's ringing the doorbell.",
-   "accepts": ["Someone is ringing the doorbell.", "The doorbell is ringing."]
-  }
+  "ringing": { "text": "It's ringing.", "accepts": ["It is ringing."] }
  }
 }
