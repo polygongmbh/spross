@@ -16,6 +16,7 @@
   "star": { "text": "estrella", "grammar": { "article": "la" } },
   "stick": { "text": "palo", "grammar": { "article": "el" } },
   "shadow": { "text": "sombra", "grammar": { "article": "la" } },
+  "fire": { "text": "fuego", "grammar": { "article": "el" } },
   "we-are-going-to-the-mountains": {
    "text": "Vamos a la montaña.",
    "accepts": ["Nos vamos a la montaña.", "Vamos a las montañas."],

@@ -15,6 +15,7 @@
   "star": { "text": "зі́рка" },
   "stick": { "text": "па́лиця" },
   "shadow": { "text": "тінь" },
+  "fire": { "text": "вого́нь", "forms": { "pl": "вогні́" } },
   "we-are-going-to-the-mountains": { "text": "Ми ї́демо в го́ри.", "orders": ["В гори ми їдемо."] },
   "its-cold-in-the-mountains": {
    "text": "У го́рах хо́лодно.",

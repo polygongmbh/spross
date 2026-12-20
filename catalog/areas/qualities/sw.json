@@ -74,7 +74,7 @@
    "teaches": ["nyingine", "mwingine", "wengine", "kingine", "vingine", "mengine", "mingine"],
    "notes": { "sw": "neno jingine · meza nyingine · maji mengine = maji zaidi" }
   },
-  "hot": { "text": "moto", "notes": { "de": "dasselbe Wort heißt auch Feuer: Kuna moto." } },
+  "hot": { "text": "moto" },
   "cold-adj": { "text": "baridi", "notes": { "sw": "maji baridi, usiku baridi · Leo ni baridi." } },
   "empty": { "text": "-tupu", "teaches": ["mtupu", "watupu", "kitupu", "vitupu", "matupu", "mitupu"] },
   "full": {

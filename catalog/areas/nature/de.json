@@ -16,6 +16,7 @@
   "star": { "text": "Stern", "forms": { "pl": "die Sterne" }, "grammar": { "article": "der" } },
   "stick": { "text": "Stock", "forms": { "pl": "die Stöcke" }, "grammar": { "article": "der" } },
   "shadow": { "text": "Schatten", "grammar": { "article": "der", "plural": "=" } },
+  "fire": { "text": "Feuer", "grammar": { "article": "das", "plural": "=" } },
   "we-are-going-to-the-mountains": { "text": "Wir fahren in die Berge.", "orders": ["In die Berge fahren wir."] },
   "its-cold-in-the-mountains": {
    "text": "In den Bergen ist es kalt.",

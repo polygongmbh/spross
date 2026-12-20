@@ -16,6 +16,7 @@
   "star": { "text": "star" },
   "stick": { "text": "stick" },
   "shadow": { "text": "shadow", "teaches": ["shade"] },
+  "fire": { "text": "fire" },
   "we-are-going-to-the-mountains": { "text": "We're going to the mountains.", "orders": ["To the mountains we're going."] },
   "its-cold-in-the-mountains": {
    "text": "It's cold in the mountains.",

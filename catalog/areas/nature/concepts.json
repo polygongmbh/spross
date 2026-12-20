@@ -13,6 +13,7 @@
  { "slug": "to-grill-meat", "kind": "verb", "emoji": "🍖" },
  { "slug": "stick", "kind": "noun" },
  { "slug": "shadow", "kind": "noun" },
+ { "slug": "fire", "kind": "noun", "emoji": "🔥" },
  {
   "slug": "we-are-going-to-the-mountains",
   "kind": "phrase",

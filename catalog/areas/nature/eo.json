@@ -15,6 +15,7 @@
   "star": { "text": "stelo" },
   "stick": { "text": "bastono" },
   "shadow": { "text": "ombro" },
+  "fire": { "text": "fajro" },
   "we-are-going-to-the-mountains": {
    "text": "Ni veturas en la montaron.",
    "accepts": ["Ni veturas al la montoj.", "Ni iras en la montaron."],

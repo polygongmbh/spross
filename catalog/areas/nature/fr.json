@@ -16,6 +16,7 @@
   "star": { "text": "étoile", "accepts": ["l'étoile"], "grammar": { "article": "l'", "gender": "f" } },
   "stick": { "text": "bâton", "grammar": { "article": "le" } },
   "shadow": { "text": "ombre", "accepts": ["l'ombre"], "grammar": { "article": "l'", "gender": "f" } },
+  "fire": { "text": "feu", "forms": { "pl": "les feux" }, "grammar": { "article": "le" } },
   "we-are-going-to-the-mountains": {
    "text": "Nous allons à la montagne.",
    "accepts": ["On va à la montagne.", "Nous allons en montagne."],

@@ -21,6 +21,7 @@
   "star": { "text": "stella", "grammar": { "article": "la" } },
   "stick": { "text": "bastone", "grammar": { "article": "il" } },
   "shadow": { "text": "ombra", "accepts": ["l'ombra"], "grammar": { "article": "l'", "gender": "f" } },
+  "fire": { "text": "fuoco", "forms": { "pl": "i fuochi" }, "grammar": { "article": "il" } },
   "we-are-going-to-the-mountains": {
    "text": "Andiamo in montagna.",
    "accepts": ["Andiamo sulle montagne."],
