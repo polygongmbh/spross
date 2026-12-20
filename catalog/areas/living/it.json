@@ -56,11 +56,8 @@
    "notes": { "it": "la parete divide le stanze." }
   },
   "movie": { "text": "film", "grammar": { "article": "il", "plural": "=" } },
-  "to-sit": {
-   "text": "sedersi",
-   "accepts": ["essere seduto"],
-   "notes": { "it": "mi siedo qui · adesso sono seduto." }
-  },
+  "to-sit": { "text": "sedersi", "notes": { "it": "mi siedo qui · adesso sono seduto." } },
+  "to-be-sitting": { "text": "essere seduto", "forms": { "f": "essere seduta" } },
   "to-laugh": { "text": "ridere" },
   "furniture": {
    "text": "mobili",

@@ -61,11 +61,8 @@
   "light": { "text": "lumière", "grammar": { "article": "la" } },
   "wall": { "text": "mur", "grammar": { "article": "le" } },
   "movie": { "text": "film", "grammar": { "article": "le" } },
-  "to-sit": {
-   "text": "s'asseoir",
-   "accepts": ["être assis"],
-   "notes": { "fr": "je m'assieds sur la chaise, puis je suis assis." }
-  },
+  "to-sit": { "text": "s'asseoir", "notes": { "fr": "je m'assieds sur la chaise, puis je suis assis." } },
+  "to-be-sitting": { "text": "être assis", "forms": { "f": "être assise" } },
   "to-laugh": { "text": "rire" },
   "furniture": {
    "text": "meubles",

@@ -40,9 +40,10 @@
   "movie": { "text": "Film", "forms": { "pl": "die Filme" }, "grammar": { "article": "der" } },
   "to-sit": {
    "text": "sich setzen",
-   "accepts": ["sich hinsetzen", "sitzen"],
+   "accepts": ["sich hinsetzen"],
    "notes": { "de": "Setz dich! (die Handlung) · er sitzt (der Zustand)." }
   },
+  "to-be-sitting": { "text": "sitzen" },
   "to-laugh": { "text": "lachen" },
   "furniture": { "text": "Möbel", "grammar": { "article": "die", "plural": "only" } },
   "game": { "text": "Spiel", "forms": { "pl": "die Spiele" }, "grammar": { "article": "das" } },

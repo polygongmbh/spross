@@ -34,6 +34,7 @@
   "wall": { "text": "ukuta", "forms": { "pl": "kuta" } },
   "movie": { "text": "filamu", "grammar": { "plural": "=" } },
   "to-sit": { "text": "kukaa" },
+  "to-be-sitting": { "text": "kukaa" },
   "to-laugh": { "text": "kucheka" },
   "furniture": { "text": "samani", "grammar": { "plural": "=" } },
   "game": { "text": "mchezo", "forms": { "pl": "michezo" } },

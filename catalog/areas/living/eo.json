@@ -38,11 +38,8 @@
   "light": { "text": "lumo" },
   "wall": { "text": "muro" },
   "movie": { "text": "filmo" },
-  "to-sit": {
-   "text": "sidiĝi",
-   "accepts": ["sidi"],
-   "notes": { "eo": "sidi estas la stato · sidiĝi estas eksidi." }
-  },
+  "to-sit": { "text": "sidiĝi", "notes": { "eo": "sidi estas la stato · sidiĝi estas eksidi." } },
+  "to-be-sitting": { "text": "sidi" },
   "to-laugh": { "text": "ridi" },
   "furniture": {
    "text": "mebloj",

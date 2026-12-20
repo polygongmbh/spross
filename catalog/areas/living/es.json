@@ -54,9 +54,9 @@
   "movie": { "text": "película", "accepts": ["peli"], "grammar": { "article": "la" } },
   "to-sit": {
    "text": "sentarse",
-   "accepts": ["estar sentado"],
    "notes": { "es": "Me siento aquí (la acción) · estoy sentado (el estado)." }
   },
+  "to-be-sitting": { "text": "estar sentado", "forms": { "f": "estar sentada" } },
   "to-laugh": { "text": "reírse", "accepts": ["reír"] },
   "furniture": {
    "text": "muebles",

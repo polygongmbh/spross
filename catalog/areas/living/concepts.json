@@ -2,6 +2,7 @@
  { "slug": "room", "kind": "noun", "emoji": "🏠" },
  { "slug": "chair", "kind": "noun", "emoji": "🪑", "depicts": true },
  { "slug": "to-sit", "kind": "verb", "emoji": "💺" },
+ { "slug": "to-be-sitting", "kind": "verb" },
  { "slug": "window", "kind": "noun", "emoji": "🪟", "depicts": true },
  { "slug": "to-read", "kind": "verb", "emoji": "📖" },
  { "slug": "to-play", "kind": "verb", "emoji": "🎲" },
