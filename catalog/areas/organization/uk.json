@@ -19,6 +19,8 @@
   "urgent": { "text": "терміно́вий" },
   "list": { "text": "спи́сок" },
   "to-take-care-of": { "text": "подба́ти про", "teaches": ["зала́годити"] },
+  "to-start": { "text": "почина́ти" },
+  "to-finish": { "text": "закі́нчувати" },
   "i-would-like-to-arrange-an-appointment": { "text": "Я хо́чу записа́тися на прийо́м." },
   "the-deadline-is-tomorrow": {
    "text": "Строк закі́нчується за́втра.",

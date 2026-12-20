@@ -47,6 +47,7 @@
   "to-click": { "text": "klaki" },
   "to-break": { "text": "rompi" },
   "to-send": { "text": "sendi" },
+  "to-use": { "text": "uzi" },
   "im-in-a-meeting": {
    "text": "Mi estas en kunsido.",
    "accepts": ["Mi estas en renkontiĝo."],

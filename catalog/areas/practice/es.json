@@ -16,6 +16,7 @@
   "habit": { "text": "costumbre", "accepts": ["el hábito"], "grammar": { "article": "la" } },
   "patience": { "text": "paciencia", "grammar": { "article": "la" } },
   "to-give-up": { "text": "rendirse", "accepts": ["darse por vencido"] },
+  "to-try": { "text": "intentar", "accepts": ["probar"] },
   "you-can-do-it": { "text": "¡Seguro que lo consigues!", "accepts": ["¡Tú puedes!", "¡Seguro que lo logras!"] },
   "dont-give-up": { "text": "¡No te rindas!" }
  }

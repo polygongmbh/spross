@@ -2,7 +2,6 @@
  "title": "Akili",
  "subtitle": "Yanayopita kichwani.",
  "words": {
-  "to-think": { "text": "kufikiri", "notes": { "sw": "Nafikiri · kufikiria jambo = kulitafakari" } },
   "to-remember": { "text": "kukumbuka" },
   "to-forget": { "text": "kusahau" },
   "to-imagine-something": { "text": "kuwazia" },
@@ -18,7 +17,6 @@
   "to-notice": { "text": "kugundua", "accepts": ["kutambua"] },
   "to-concentrate": { "text": "kuzingatia" },
   "good-idea": { "text": "Wazo zuri!" },
-  "i-think-so": { "text": "Nafikiri hivyo." },
   "im-not-sure": { "text": "Sina uhakika." }
  }
 }

@@ -52,6 +52,7 @@
   "to-get-on": { "text": "salire" },
   "to-walk": { "text": "camminare" },
   "to-arrive": { "text": "arrivare" },
+  "to-carry": { "text": "portare" },
   "the-bus-is-coming-soon": {
    "text": "L'autobus arriva tra poco.",
    "accepts": ["L'autobus arriva fra poco.", "Il bus arriva tra poco."],

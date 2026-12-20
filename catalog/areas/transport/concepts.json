@@ -26,6 +26,7 @@
  { "slug": "tire", "kind": "noun" },
  { "slug": "to-walk", "kind": "verb", "emoji": "🚶" },
  { "slug": "to-arrive", "kind": "verb", "emoji": "🛬" },
+ { "slug": "to-carry", "kind": "verb" },
  { "slug": "the-bus-is-coming-soon", "kind": "phrase", "emoji": "🚌", "components": ["bus"] },
  {
   "slug": "when-does-the-train-leave",

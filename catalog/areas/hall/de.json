@@ -34,6 +34,9 @@
   "to-climb-stairs": { "text": "Treppen steigen", "accepts": ["Treppe steigen", "die Treppe hochgehen"] },
   "to-push": { "text": "schieben" },
   "to-pull": { "text": "ziehen" },
+  "to-lose": { "text": "verlieren" },
+  "to-open": { "text": "öffnen" },
+  "to-close": { "text": "schließen" },
   "do-you-have-the-keys": { "text": "Hast du die Schlüssel?", "orders": ["Du hast die Schlüssel?"] },
   "ill-be-right-back": {
    "text": "Ich komme gleich zurück!",

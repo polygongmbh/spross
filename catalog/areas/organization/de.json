@@ -19,6 +19,8 @@
   "urgent": { "text": "dringend" },
   "list": { "text": "Liste", "forms": { "pl": "die Listen" }, "grammar": { "article": "die" } },
   "to-take-care-of": { "text": "erledigen", "teaches": ["sich kümmern um"] },
+  "to-start": { "text": "anfangen" },
+  "to-finish": { "text": "beenden" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Ich möchte einen Termin vereinbaren.",
    "orders": ["Einen Termin möchte ich vereinbaren."]

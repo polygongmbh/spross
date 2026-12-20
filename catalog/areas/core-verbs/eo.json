@@ -34,31 +34,20 @@
     "de": "ĉesi steht vor dem Infinitiv: ĉesi fumi = aufhören zu rauchen."
    }
   },
-  "to-use": { "text": "uzi" },
   "to-come-back": { "text": "reveni" },
   "to-go-away": { "text": "foriri" },
-  "to-lose": { "text": "perdi" },
   "to-have-to": { "text": "devi" },
   "to-put": { "text": "meti" },
-  "to-carry": { "text": "porti" },
-  "to-happen": { "text": "okazi" },
   "to-become": { "text": "fariĝi" },
   "to-appear": { "text": "aperi" },
-  "to-open": { "text": "malfermi" },
-  "to-close": { "text": "fermi" },
-  "to-try": { "text": "provi", "accepts": ["klopodi", "peni"] },
   "to-help": { "text": "helpi" },
   "to-receive": {
    "text": "ricevi",
    "notes": { "eo": "iu donas kaj vi ricevas · akiri estas mem havigi al si ion." }
   },
   "to-bring": { "text": "kunporti" },
-  "to-start": {
-   "text": "komenci",
-   "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
-  },
-  "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "to-leave": { "text": "forlasi" },
+  "to-think": { "text": "pensi", "notes": { "eo": "pensi pri io · pensi ke io estas vera." } },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },
   "can-you-see-him": {
@@ -66,12 +55,12 @@
    "notes": { "eo": "La objekto ricevas -n: mi vidas vin, vi vidas lin." },
    "orders": ["Ĉu lin vi vidas?"]
   },
-  "what-happened": { "text": "Kio okazis?" },
   "my-parents-come-from-italy": { "text": "Miaj gepatroj venas el Italio.", "orders": ["El Italio venas miaj gepatroj."] },
   "can-you-help-me-briefly": {
    "text": "Ĉu vi povas helpi min momenton?",
    "accepts": ["Ĉu vi povus helpi min momenton?", "Ĉu vi povas mallonge helpi min?"],
    "orders": ["Ĉu momenton vi povas helpi min?"]
-  }
+  },
+  "i-think-so": { "text": "Mi pensas, ke jes." }
  }
 }

@@ -33,6 +33,7 @@
   "to-explain": { "text": "expliquer" },
   "to-tell": { "text": "raconter" },
   "to-say": { "text": "dire" },
+  "to-happen": { "text": "se passer", "accepts": ["arriver"] },
   "i-dont-understand": {
    "text": "Je ne comprends pas.",
    "accepts": ["Je ne vous comprends pas.", "Je ne te comprends pas."]
@@ -51,6 +52,7 @@
   "i-dont-know": { "text": "Je ne sais pas.", "accepts": ["Je sais pas."] },
   "i-forgot": { "text": "J'ai oublié." },
   "what-is-this-called": { "text": "Comment appelle-t-on ça ?", "accepts": ["Comment ça s'appelle ?"] },
-  "to-introduce-oneself": { "text": "se présenter" }
+  "to-introduce-oneself": { "text": "se présenter" },
+  "what-happened": { "text": "Qu'est-ce qui s'est passé ?" }
  }
 }

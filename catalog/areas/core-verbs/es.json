@@ -45,33 +45,25 @@
    "accepts": ["parar de"],
    "notes": { "es": "Con infinitivo detrás: dejar de fumar." }
   },
-  "to-use": { "text": "usar" },
   "to-come-back": { "text": "volver" },
   "to-go-away": { "text": "irse" },
-  "to-lose": { "text": "perder" },
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
   "to-put": { "text": "poner" },
-  "to-carry": { "text": "llevar" },
-  "to-happen": { "text": "pasar", "accepts": ["ocurrir"] },
   "to-become": {
    "text": "volverse",
    "teaches": ["ponerse", "hacerse"],
    "notes": { "es": "ponerse rojo · volverse loco · hacerse médico." }
   },
   "to-appear": { "text": "aparecer" },
-  "to-open": { "text": "abrir" },
-  "to-close": { "text": "cerrar" },
-  "to-try": { "text": "intentar", "accepts": ["probar"] },
   "to-help": { "text": "ayudar" },
   "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
   "to-bring": { "text": "traer" },
-  "to-start": { "text": "empezar", "teaches": ["comenzar"] },
-  "to-finish": { "text": "terminar", "teaches": ["acabar"] },
   "to-leave": {
    "text": "dejar",
    "teaches": ["abandonar"],
    "notes": { "es": "dejar el trabajo, dejar las llaves en casa." }
   },
+  "to-think": { "text": "pensar", "notes": { "es": "pensar en alguien · pensar que algo es así." } },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
   "where-are-you-from": {
    "text": "¿De dónde es usted?",
@@ -82,7 +74,6 @@
    }
   },
   "can-you-see-him": { "text": "¿Lo ves?", "accepts": ["¿Le ves?"] },
-  "what-happened": { "text": "¿Qué ha pasado?", "accepts": ["¿Qué pasó?"] },
   "my-parents-come-from-italy": {
    "text": "Mis padres vienen de Italia.",
    "accepts": ["Mis padres son de Italia."],
@@ -91,6 +82,7 @@
   "can-you-help-me-briefly": {
    "text": "¿Puede ayudarme un momento?",
    "accepts": ["¿Puedes ayudarme un momento?", "¿Me puede ayudar un momento?"]
-  }
+  },
+  "i-think-so": { "text": "Creo que sí.", "accepts": ["Pienso que sí."] }
  }
 }

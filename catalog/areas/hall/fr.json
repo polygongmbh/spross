@@ -62,6 +62,9 @@
   "to-climb-stairs": { "text": "monter les escaliers", "accepts": ["monter l'escalier"] },
   "to-push": { "text": "pousser" },
   "to-pull": { "text": "tirer" },
+  "to-lose": { "text": "perdre" },
+  "to-open": { "text": "ouvrir" },
+  "to-close": { "text": "fermer" },
   "do-you-have-the-keys": { "text": "Tu as les clés ?", "accepts": ["As-tu les clés ?"] },
   "ill-be-right-back": {
    "text": "Je reviens tout de suite !",

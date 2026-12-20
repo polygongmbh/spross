@@ -31,6 +31,8 @@
     "de": "eine Sache erledigen oder sich darum kümmern: Nitashughulikia. = Ich kümmere mich darum."
    }
   },
+  "to-start": { "text": "kuanza" },
+  "to-finish": { "text": "kumaliza" },
   "i-would-like-to-arrange-an-appointment": { "text": "Ningependa kupanga miadi." },
   "the-deadline-is-tomorrow": { "text": "Tarehe ya mwisho ni kesho.", "orders": ["Kesho ni tarehe ya mwisho."] },
   "can-we-postpone-the-appointment": { "text": "Tunaweza kuahirisha miadi?" },

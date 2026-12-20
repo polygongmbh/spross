@@ -2,7 +2,6 @@
  "title": "The Mind",
  "subtitle": "What goes on in your head.",
  "words": {
-  "to-think": { "text": "to think" },
   "to-remember": { "text": "to remember" },
   "to-forget": { "text": "to forget" },
   "to-imagine-something": { "text": "to imagine" },
@@ -18,7 +17,6 @@
   "to-notice": { "text": "to notice" },
   "to-concentrate": { "text": "to concentrate", "accepts": ["to focus"] },
   "good-idea": { "text": "Good idea!" },
-  "i-think-so": { "text": "I think so." },
   "im-not-sure": { "text": "I'm not sure." }
  }
 }

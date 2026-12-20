@@ -54,6 +54,7 @@
   "to-get-on": { "text": "subirse", "accepts": ["subir"] },
   "to-walk": { "text": "caminar", "accepts": ["andar"] },
   "to-arrive": { "text": "llegar" },
+  "to-carry": { "text": "llevar" },
   "the-bus-is-coming-soon": {
    "text": "El autobús llega enseguida.",
    "accepts": ["El autobús viene enseguida.", "Ahora viene el autobús."],

@@ -2,7 +2,6 @@
  "title": "La menso",
  "subtitle": "Kio okazas en la kapo.",
  "words": {
-  "to-think": { "text": "pensi", "notes": { "eo": "pensi pri io · pensi ke io estas vera." } },
   "to-remember": { "text": "memori" },
   "to-forget": { "text": "forgesi" },
   "to-imagine-something": { "text": "imagi" },
@@ -24,7 +23,6 @@
   "to-notice": { "text": "rimarki" },
   "to-concentrate": { "text": "koncentriĝi", "accepts": ["koncentri sin"] },
   "good-idea": { "text": "Bona ideo!" },
-  "i-think-so": { "text": "Mi pensas, ke jes." },
   "im-not-sure": { "text": "Mi ne estas certa." }
  }
 }

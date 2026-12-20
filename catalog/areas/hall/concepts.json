@@ -24,6 +24,9 @@
  { "slug": "to-climb-stairs", "kind": "verb", "emoji": "🪜" },
  { "slug": "to-push", "kind": "verb", "emoji": "🫸" },
  { "slug": "to-pull", "kind": "verb", "emoji": "👈" },
+ { "slug": "to-lose", "kind": "verb", "emoji": "🕳️" },
+ { "slug": "to-open", "kind": "verb", "emoji": "📂" },
+ { "slug": "to-close", "kind": "verb", "emoji": "📁" },
  { "slug": "do-you-have-the-keys", "kind": "phrase", "emoji": "🔑", "components": ["key"] },
  { "slug": "ill-be-right-back", "kind": "phrase", "emoji": "🔙", "components": [] },
  {

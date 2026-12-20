@@ -13,6 +13,7 @@
  { "slug": "habit", "kind": "noun" },
  { "slug": "patience", "kind": "noun", "emoji": "⏳" },
  { "slug": "to-give-up", "kind": "verb", "emoji": "🏳️" },
+ { "slug": "to-try", "kind": "verb" },
  { "slug": "you-can-do-it", "kind": "phrase", "emoji": "💪", "components": [] },
  { "slug": "dont-give-up", "kind": "phrase", "components": ["to-give-up"] }
 ]

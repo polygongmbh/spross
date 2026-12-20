@@ -36,6 +36,7 @@
   "to-click": { "text": "kubofya" },
   "to-break": { "text": "kuvunja" },
   "to-send": { "text": "kutuma", "notes": { "sw": "kutuma ujumbe · kutuma msaada" } },
+  "to-use": { "text": "kutumia" },
   "im-in-a-meeting": { "text": "Niko kwenye mkutano." },
   "dont-disturb-me": { "text": "Usinisumbue!" },
   "the-laptop-wont-charge-anymore": { "text": "Kompyuta mpakato haichaji tena." },

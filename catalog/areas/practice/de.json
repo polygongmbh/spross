@@ -21,6 +21,7 @@
   "habit": { "text": "Gewohnheit", "forms": { "pl": "die Gewohnheiten" }, "grammar": { "article": "die" } },
   "patience": { "text": "Geduld", "grammar": { "article": "die" } },
   "to-give-up": { "text": "aufgeben" },
+  "to-try": { "text": "versuchen" },
   "you-can-do-it": { "text": "Du schaffst das bestimmt!", "orders": ["Bestimmt schaffst du das!"] },
   "dont-give-up": { "text": "Gib nicht auf!" }
  }

@@ -19,6 +19,8 @@
   "urgent": { "text": "urgent" },
   "list": { "text": "list" },
   "to-take-care-of": { "text": "to take care of", "teaches": ["to deal with"] },
+  "to-start": { "text": "to start" },
+  "to-finish": { "text": "to finish" },
   "i-would-like-to-arrange-an-appointment": { "text": "I would like to arrange an appointment." },
   "the-deadline-is-tomorrow": { "text": "The deadline is tomorrow.", "orders": ["Tomorrow is the deadline."] },
   "can-we-postpone-the-appointment": { "text": "Can we postpone the appointment?" },

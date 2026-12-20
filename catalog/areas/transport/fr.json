@@ -42,6 +42,7 @@
   "to-get-on": { "text": "monter" },
   "to-walk": { "text": "marcher" },
   "to-arrive": { "text": "arriver" },
+  "to-carry": { "text": "porter" },
   "the-bus-is-coming-soon": { "text": "Le bus arrive tout de suite.", "accepts": ["Le bus arrive bientôt."] },
   "when-does-the-train-leave": {
    "text": "Quand part le train ?",

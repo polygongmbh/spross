@@ -18,6 +18,7 @@
   "to-explain": { "text": "klarigi" },
   "to-tell": { "text": "rakonti" },
   "to-say": { "text": "diri" },
+  "to-happen": { "text": "okazi" },
   "i-dont-understand": { "text": "Mi ne komprenas.", "accepts": ["Mi ne komprenas vin."] },
   "can-you-repeat-that": { "text": "Ĉu vi povas ripeti tion?", "orders": ["Ĉu tion vi povas ripeti?"] },
   "slower": { "text": "Pli malrapide!" },
@@ -39,6 +40,7 @@
    "accepts": ["Kiel tio nomiĝas?"],
    "orders": ["Kiel tion oni nomas?"]
   },
-  "to-introduce-oneself": { "text": "prezenti sin", "accepts": ["sin prezenti"] }
+  "to-introduce-oneself": { "text": "prezenti sin", "accepts": ["sin prezenti"] },
+  "what-happened": { "text": "Kio okazis?" }
  }
 }

@@ -20,6 +20,7 @@
   "habit": { "text": "kutimo" },
   "patience": { "text": "pacienco" },
   "to-give-up": { "text": "rezigni", "accepts": ["cedi"] },
+  "to-try": { "text": "provi", "accepts": ["klopodi", "peni"] },
   "you-can-do-it": { "text": "Vi certe sukcesos!", "orders": ["Certe vi sukcesos!"] },
   "dont-give-up": { "text": "Ne rezignu!" }
  }

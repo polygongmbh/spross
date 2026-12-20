@@ -38,6 +38,11 @@
   "urgent": { "text": "urĝa" },
   "list": { "text": "listo" },
   "to-take-care-of": { "text": "prizorgi" },
+  "to-start": {
+   "text": "komenci",
+   "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
+  },
+  "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Mi ŝatus aranĝi rendevuon.",
    "accepts": ["Mi volus aranĝi rendevuon.", "Mi ŝatus fiksi rendevuon."],

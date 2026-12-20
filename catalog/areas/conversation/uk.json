@@ -18,6 +18,7 @@
   "to-explain": { "text": "поя́снювати" },
   "to-tell": { "text": "розповіда́ти" },
   "to-say": { "text": "каза́ти" },
+  "to-happen": { "text": "ста́тися", "accepts": ["трапитися"] },
   "i-dont-understand": { "text": "Я не розумі́ю.", "accepts": ["Я вас не розумію.", "Я тебе не розумію."] },
   "can-you-repeat-that": {
    "text": "Чи мо́жете ви це повтори́ти?",
@@ -31,6 +32,7 @@
   "i-dont-know": { "text": "Я не зна́ю." },
   "i-forgot": { "text": "Я забу́в.", "forms": { "f": "Я забу́ла." } },
   "what-is-this-called": { "text": "Як це назива́ється?" },
-  "to-introduce-oneself": { "text": "представля́тися" }
+  "to-introduce-oneself": { "text": "представля́тися" },
+  "what-happened": { "text": "Що ста́лося?" }
  }
 }

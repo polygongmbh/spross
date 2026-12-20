@@ -53,19 +53,12 @@
    "accepts": ["s'arrêter", "arrêter de"],
    "notes": { "fr": "arrêter de fumer · le bus s'arrête ici." }
   },
-  "to-use": { "text": "utiliser" },
   "to-come-back": { "text": "revenir" },
   "to-go-away": { "text": "s'en aller", "notes": { "fr": "je m'en vais, il s'en va." } },
-  "to-lose": { "text": "perdre" },
   "to-have-to": { "text": "devoir" },
   "to-put": { "text": "mettre" },
-  "to-carry": { "text": "porter" },
-  "to-happen": { "text": "se passer", "accepts": ["arriver"] },
   "to-become": { "text": "devenir" },
   "to-appear": { "text": "apparaître" },
-  "to-open": { "text": "ouvrir" },
-  "to-close": { "text": "fermer" },
-  "to-try": { "text": "essayer", "accepts": ["tenter"] },
   "to-help": { "text": "aider" },
   "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
   "to-bring": {
@@ -75,12 +68,11 @@
     "de": "apporter für Sachen, amener für Personen."
    }
   },
-  "to-start": { "text": "commencer", "accepts": ["débuter"] },
-  "to-finish": { "text": "finir", "teaches": ["terminer"] },
   "to-leave": {
    "text": "quitter",
    "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
   },
+  "to-think": { "text": "penser", "notes": { "fr": "penser à toi · je pense que c'est vrai." } },
   "do-you-have-water": {
    "text": "Avez-vous de l'eau ?",
    "accepts": ["Vous avez de l'eau ?", "As-tu de l'eau ?", "Tu as de l'eau ?"],
@@ -91,7 +83,6 @@
    "accepts": ["Vous venez d'où ?", "D'où viens-tu ?", "Tu viens d'où ?"]
   },
   "can-you-see-him": { "text": "Tu le vois ?", "accepts": ["Vous le voyez ?"] },
-  "what-happened": { "text": "Qu'est-ce qui s'est passé ?" },
   "my-parents-come-from-italy": { "text": "Mes parents viennent d'Italie.", "orders": ["D'Italie viennent mes parents."] },
   "can-you-help-me-briefly": {
    "text": "Pouvez-vous m'aider un instant ?",
@@ -100,6 +91,7 @@
     "Tu peux m'aider un instant ?",
     "Vous pouvez m'aider un instant ?"
    ]
-  }
+  },
+  "i-think-so": { "text": "Je pense que oui.", "accepts": ["Je crois que oui."] }
  }
 }

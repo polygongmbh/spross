@@ -2,7 +2,6 @@
  "title": "La mente",
  "subtitle": "Lo que pasa por la cabeza.",
  "words": {
-  "to-think": { "text": "pensar", "notes": { "es": "pensar en alguien · pensar que algo es así." } },
   "to-remember": { "text": "recordar" },
   "to-forget": { "text": "olvidar" },
   "to-imagine-something": { "text": "imaginar" },
@@ -18,7 +17,6 @@
   "to-notice": { "text": "notar", "accepts": ["darse cuenta"] },
   "to-concentrate": { "text": "concentrarse" },
   "good-idea": { "text": "¡Buena idea!" },
-  "i-think-so": { "text": "Creo que sí.", "accepts": ["Pienso que sí."] },
   "im-not-sure": { "text": "No estoy seguro.", "forms": { "f": "No estoy segura." } }
  }
 }

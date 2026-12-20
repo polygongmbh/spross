@@ -40,6 +40,7 @@
   "to-get-on": { "text": "kupanda" },
   "to-walk": { "text": "kutembea" },
   "to-arrive": { "text": "kufika" },
+  "to-carry": { "text": "kubeba" },
   "the-bus-is-coming-soon": { "text": "Basi linakuja sasa hivi.", "orders": ["Sasa hivi basi linakuja."] },
   "when-does-the-train-leave": { "text": "Treni inaondoka lini?" },
   "how-much-is-the-fare": { "text": "Nauli ni ngapi?" },

@@ -24,6 +24,7 @@
   "habit": { "text": "habitude", "accepts": ["l'habitude"], "grammar": { "article": "l'", "gender": "f" } },
   "patience": { "text": "patience", "grammar": { "article": "la" } },
   "to-give-up": { "text": "abandonner", "accepts": ["renoncer", "laisser tomber"] },
+  "to-try": { "text": "essayer", "accepts": ["tenter"] },
   "you-can-do-it": {
    "text": "Tu vas sûrement y arriver !",
    "accepts": ["Tu vas y arriver !", "Tu y arriveras !", "Tu peux le faire !"],

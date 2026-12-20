@@ -1,5 +1,4 @@
 [
- { "slug": "to-think", "kind": "verb", "emoji": "🤔" },
  { "slug": "to-remember", "kind": "verb", "emoji": "📌" },
  { "slug": "to-forget", "kind": "verb", "emoji": "💨" },
  { "slug": "to-remind", "kind": "verb", "emoji": "🔔" },
@@ -15,6 +14,5 @@
  { "slug": "to-notice", "kind": "verb" },
  { "slug": "to-concentrate", "kind": "verb" },
  { "slug": "good-idea", "kind": "phrase", "emoji": "💡", "components": ["idea"] },
- { "slug": "i-think-so", "kind": "phrase", "emoji": "🤔", "components": ["to-think"] },
  { "slug": "im-not-sure", "kind": "phrase", "emoji": "🤷", "components": [] }
 ]

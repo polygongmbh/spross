@@ -18,6 +18,7 @@
   "to-explain": { "text": "kueleza" },
   "to-tell": { "text": "kusimulia" },
   "to-say": { "text": "kusema" },
+  "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
   "i-dont-understand": { "text": "Sielewi.", "accepts": ["Sikuelewi."] },
   "can-you-repeat-that": { "text": "Unaweza kurudia?" },
   "slower": { "text": "Polepole zaidi!" },
@@ -27,6 +28,7 @@
   "i-dont-know": { "text": "Sijui." },
   "i-forgot": { "text": "Nimesahau." },
   "what-is-this-called": { "text": "Hii inaitwaje?" },
-  "to-introduce-oneself": { "text": "kujitambulisha" }
+  "to-introduce-oneself": { "text": "kujitambulisha" },
+  "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] }
  }
 }

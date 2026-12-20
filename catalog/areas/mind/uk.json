@@ -2,7 +2,6 @@
  "title": "Розум",
  "subtitle": "Що діється в голові.",
  "words": {
-  "to-think": { "text": "ду́мати" },
   "to-remember": { "text": "пам'ята́ти" },
   "to-forget": { "text": "забува́ти" },
   "to-imagine-something": { "text": "уявля́ти" },
@@ -18,7 +17,6 @@
   "to-notice": { "text": "поміча́ти" },
   "to-concentrate": { "text": "зосере́джуватися" },
   "good-idea": { "text": "Га́рна іде́я!", "accepts": ["Добра ідея!"] },
-  "i-think-so": { "text": "Ду́маю, що так." },
   "im-not-sure": { "text": "Я не впе́внений.", "forms": { "f": "Я не впе́внена." } }
  }
 }

@@ -34,9 +34,7 @@
   "to-search": { "text": "kutafuta", "notes": { "sw": "kutafuta msaada, kutafuta jibu, kutafuta mahali" } },
   "to-look": { "text": "kuangalia", "notes": { "sw": "Angalia hapa! · Angalia mbele, si nyuma." } },
   "to-stop": { "text": "kuacha", "notes": { "sw": "Acha kelele! · kuacha kuzungumza" } },
-  "to-use": { "text": "kutumia" },
   "to-come-back": { "text": "kurudi" },
-  "to-lose": { "text": "kupoteza" },
   "to-have-to": {
    "text": "lazima",
    "notes": {
@@ -51,28 +49,22 @@
     "de": "legen, stellen, setzen: weka hapa = leg es hier hin."
    }
   },
-  "to-carry": { "text": "kubeba" },
-  "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
   "to-become": { "text": "kuwa" },
   "to-appear": { "text": "kutokea", "accepts": ["kujitokeza"] },
-  "to-open": { "text": "kufungua" },
-  "to-close": { "text": "kufunga", "notes": { "sw": "kufunga kamba, kufunga nyumba, kufunga shule" } },
-  "to-try": { "text": "kujaribu" },
   "to-help": { "text": "kusaidia" },
   "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },
-  "to-start": { "text": "kuanza" },
-  "to-finish": { "text": "kumaliza" },
   "to-leave": {
    "text": "kutoka",
    "accepts": ["kuacha"],
    "notes": { "sw": "kutoka nyumbani, kutoka kazini · Unatoka wapi? = nchi yako" }
   },
+  "to-think": { "text": "kufikiri", "notes": { "sw": "Nafikiri · kufikiria jambo = kulitafakari" } },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },
-  "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] },
   "my-parents-come-from-italy": { "text": "Wazazi wangu wanatoka Italia." },
-  "can-you-help-me-briefly": { "text": "Unaweza kunisaidia kidogo?" }
+  "can-you-help-me-briefly": { "text": "Unaweza kunisaidia kidogo?" },
+  "i-think-so": { "text": "Nafikiri hivyo." }
  }
 }

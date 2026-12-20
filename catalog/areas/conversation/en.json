@@ -18,6 +18,7 @@
   "to-explain": { "text": "to explain" },
   "to-tell": { "text": "to tell" },
   "to-say": { "text": "to say" },
+  "to-happen": { "text": "to happen" },
   "i-dont-understand": { "text": "I don't understand." },
   "can-you-repeat-that": { "text": "Can you repeat that?" },
   "slower": { "text": "Slower!" },
@@ -27,6 +28,7 @@
   "i-dont-know": { "text": "I don't know." },
   "i-forgot": { "text": "I forgot." },
   "what-is-this-called": { "text": "What is this called?" },
-  "to-introduce-oneself": { "text": "to introduce oneself" }
+  "to-introduce-oneself": { "text": "to introduce oneself" },
+  "what-happened": { "text": "What happened?" }
  }
 }

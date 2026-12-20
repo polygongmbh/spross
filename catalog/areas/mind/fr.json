@@ -2,7 +2,6 @@
  "title": "L'esprit",
  "subtitle": "Ce qui se passe dans la tête.",
  "words": {
-  "to-think": { "text": "penser", "notes": { "fr": "penser à toi · je pense que c'est vrai." } },
   "to-remember": { "text": "se souvenir" },
   "to-forget": { "text": "oublier" },
   "to-imagine-something": { "text": "imaginer" },
@@ -22,7 +21,6 @@
   "to-notice": { "text": "remarquer" },
   "to-concentrate": { "text": "se concentrer" },
   "good-idea": { "text": "Bonne idée !" },
-  "i-think-so": { "text": "Je pense que oui.", "accepts": ["Je crois que oui."] },
   "im-not-sure": { "text": "Je ne suis pas sûr.", "forms": { "f": "Je ne suis pas sûre." } }
  }
 }

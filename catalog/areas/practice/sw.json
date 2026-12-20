@@ -20,6 +20,7 @@
   "habit": { "text": "tabia", "grammar": { "plural": "=" } },
   "patience": { "text": "subira" },
   "to-give-up": { "text": "kukata tamaa" },
+  "to-try": { "text": "kujaribu" },
   "you-can-do-it": { "text": "Hakika utaweza!" },
   "dont-give-up": { "text": "Usikate tamaa!" }
  }

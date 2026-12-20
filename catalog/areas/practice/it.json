@@ -30,6 +30,7 @@
   },
   "patience": { "text": "pazienza", "grammar": { "article": "la" } },
   "to-give-up": { "text": "arrendersi", "accepts": ["mollare", "rinunciare"] },
+  "to-try": { "text": "provare", "accepts": ["tentare"] },
   "you-can-do-it": {
    "text": "Ce la farai di sicuro!",
    "accepts": ["Ce la puoi fare!"],

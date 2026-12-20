@@ -2,7 +2,6 @@
  "title": "Der Geist",
  "subtitle": "Was im Kopf vorgeht.",
  "words": {
-  "to-think": { "text": "denken" },
   "to-remember": { "text": "sich erinnern" },
   "to-forget": { "text": "vergessen" },
   "to-imagine-something": { "text": "sich etwas vorstellen" },
@@ -18,7 +17,6 @@
   "to-notice": { "text": "bemerken", "accepts": ["merken"] },
   "to-concentrate": { "text": "sich konzentrieren" },
   "good-idea": { "text": "Gute Idee!" },
-  "i-think-so": { "text": "Ich denke schon.", "accepts": ["Ich glaube schon."] },
   "im-not-sure": { "text": "Ich bin mir nicht sicher." }
  }
 }

@@ -26,23 +26,16 @@
   "to-search": { "text": "suchen" },
   "to-look": { "text": "schauen" },
   "to-stop": { "text": "aufhören" },
-  "to-use": { "text": "benutzen" },
   "to-come-back": { "text": "zurückkommen" },
   "to-go-away": { "text": "weggehen" },
-  "to-lose": { "text": "verlieren" },
   "to-have-to": { "text": "müssen" },
   "to-put": {
    "text": "legen",
    "teaches": ["stellen"],
    "notes": { "de": "legen: liegend (das Buch auf den Tisch) · stellen: stehend (die Tasse auf den Tisch)." }
   },
-  "to-carry": { "text": "tragen" },
-  "to-happen": { "text": "passieren", "accepts": ["geschehen"] },
   "to-become": { "text": "werden" },
   "to-appear": { "text": "erscheinen", "accepts": ["auftauchen"] },
-  "to-open": { "text": "öffnen" },
-  "to-close": { "text": "schließen" },
-  "to-try": { "text": "versuchen" },
   "to-help": {
    "text": "helfen",
    "notes": {
@@ -53,18 +46,17 @@
   },
   "to-receive": { "text": "bekommen" },
   "to-bring": { "text": "mitbringen" },
-  "to-start": { "text": "anfangen" },
-  "to-finish": { "text": "beenden" },
   "to-leave": { "text": "verlassen" },
+  "to-think": { "text": "denken" },
   "do-you-have-water": { "text": "Haben Sie Wasser?", "accepts": ["Hast du Wasser?"], "orders": ["Sie haben Wasser?"] },
   "where-are-you-from": { "text": "Woher kommen Sie?", "accepts": ["Woher kommst du?"] },
   "can-you-see-him": { "text": "Siehst du ihn?", "accepts": ["Sehen Sie ihn?"], "orders": ["Du siehst ihn?"] },
-  "what-happened": { "text": "Was ist passiert?" },
   "my-parents-come-from-italy": { "text": "Meine Eltern kommen aus Italien.", "orders": ["Aus Italien kommen meine Eltern."] },
   "can-you-help-me-briefly": {
    "text": "Können Sie mir kurz helfen?",
    "accepts": ["Kannst du mir kurz helfen?"],
    "orders": ["Sie können mir kurz helfen?"]
-  }
+  },
+  "i-think-so": { "text": "Ich denke schon.", "accepts": ["Ich glaube schon."] }
  }
 }

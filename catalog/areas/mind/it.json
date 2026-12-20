@@ -2,7 +2,6 @@
  "title": "La mente",
  "subtitle": "Quello che passa per la testa.",
  "words": {
-  "to-think": { "text": "pensare", "notes": { "it": "penso a te · penso che tu sia a casa." } },
   "to-remember": { "text": "ricordarsi" },
   "to-forget": { "text": "dimenticare" },
   "to-imagine-something": { "text": "immaginare" },
@@ -28,7 +27,6 @@
   "to-notice": { "text": "notare", "accepts": ["accorgersi"] },
   "to-concentrate": { "text": "concentrarsi" },
   "good-idea": { "text": "Buona idea!" },
-  "i-think-so": { "text": "Penso di sì.", "accepts": ["Credo di sì."] },
   "im-not-sure": { "text": "Non sono sicuro.", "forms": { "f": "Non sono sicura." } }
  }
 }

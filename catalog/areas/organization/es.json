@@ -27,6 +27,8 @@
   "urgent": { "text": "urgente" },
   "list": { "text": "lista", "grammar": { "article": "la" } },
   "to-take-care-of": { "text": "encargarse de", "teaches": ["ocuparse de"] },
+  "to-start": { "text": "empezar", "teaches": ["comenzar"] },
+  "to-finish": { "text": "terminar", "teaches": ["acabar"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Quiero concertar una cita.",
    "accepts": ["Quisiera concertar una cita.", "Quiero pedir cita."]

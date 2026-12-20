@@ -36,6 +36,7 @@
   "to-get-on": { "text": "eniri", "accepts": ["enbusiĝi"] },
   "to-walk": { "text": "piediri", "accepts": ["marŝi"] },
   "to-arrive": { "text": "alveni" },
+  "to-carry": { "text": "porti" },
   "the-bus-is-coming-soon": {
    "text": "La aŭtobuso tuj venas.",
    "accepts": ["La aŭtobuso baldaŭ venas.", "La buso tuj venas."],

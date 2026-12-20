@@ -32,6 +32,8 @@
   "urgent": { "text": "urgent", "forms": { "f": "urgente" } },
   "list": { "text": "liste", "grammar": { "article": "la" } },
   "to-take-care-of": { "text": "s'occuper de" },
+  "to-start": { "text": "commencer", "accepts": ["débuter"] },
+  "to-finish": { "text": "finir", "teaches": ["terminer"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Je voudrais prendre un rendez-vous.",
    "accepts": [

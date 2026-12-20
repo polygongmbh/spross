@@ -37,6 +37,8 @@
   "urgent": { "text": "urgente" },
   "list": { "text": "lista", "accepts": ["elenco"], "grammar": { "article": "la" } },
   "to-take-care-of": { "text": "occuparsi di", "teaches": ["sbrigare"] },
+  "to-start": { "text": "cominciare", "teaches": ["iniziare"] },
+  "to-finish": { "text": "finire", "teaches": ["terminare"], "accepts": ["concludere"] },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Vorrei fissare un appuntamento.",
    "accepts": ["Vorrei prendere un appuntamento.", "Voglio fissare un appuntamento."]
