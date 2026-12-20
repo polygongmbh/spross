@@ -244,10 +244,13 @@ or the deliberately narrow `core-verbs`, which admits only the verbs a beginner 
 A word that fits none of them is evidence that a shelf is missing.
 
 **The core verbs are the ones a beginner cannot get by without.**
-The test is whether a learner who knows only a few dozen words gains fluency from the verb --
-*to be*, *to have*, *to want*, *to go*, *to give*, *to wait* -- not whether it lacks a better home.
-A verb that fails the test goes to its topic or leaves the catalog, however common it is
-(*to appear* buys a beginner nothing).
+A verb earns its place when it passes all three tests:
+it cannot be mimed or pointed around, it is needed daily,
+and it buys fluency for a learner who knows only a few dozen words --
+*to be*, *to have*, *to want*, *to go*, *to give*, *to wait*.
+Whether it lacks a better home is no test.
+A verb that fails one goes to its topic or leaves the catalog, however common it is:
+*to start* and *to finish* are daily but a beginner gets by without them, and *to appear* buys a beginner nothing.
 Being a verb is no reason to be here, and a newcomer pushes a less crucial verb out.
 
 The area is the folder, and two things ride on it:
