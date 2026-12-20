@@ -24,6 +24,7 @@
   "late": { "text": "tarde" },
   "early": { "text": "temprano" },
   "soon": { "text": "pronto" },
+  "already": { "text": "ya" },
   "noon": { "text": "mediodía", "grammar": { "article": "el" } },
   "midnight": { "text": "medianoche", "grammar": { "article": "la" } },
   "morning": {

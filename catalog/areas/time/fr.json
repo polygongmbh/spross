@@ -34,6 +34,7 @@
   "early": { "text": "tôt", "accepts": ["de bonne heure"] },
   "late": { "text": "tard" },
   "soon": { "text": "bientôt" },
+  "already": { "text": "déjà" },
   "noon": { "text": "midi", "grammar": { "article": "le" } },
   "midnight": { "text": "minuit", "grammar": { "article": "le" } },
   "afternoon": {

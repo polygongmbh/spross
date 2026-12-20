@@ -14,6 +14,7 @@
  { "slug": "late", "kind": "adjective" },
  { "slug": "early", "kind": "adjective" },
  { "slug": "soon", "kind": "adjective" },
+ { "slug": "already", "kind": "adjective" },
  { "slug": "minute", "kind": "noun", "emoji": "⏲️" },
  { "slug": "month", "kind": "noun" },
  { "slug": "year", "kind": "noun" },

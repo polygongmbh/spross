@@ -17,6 +17,7 @@
   "early": { "text": "ра́но" },
   "late": { "text": "пі́зно" },
   "soon": { "text": "ско́ро", "teaches": ["незаба́ром"] },
+  "already": { "text": "вже", "accepts": ["уже"] },
   "noon": { "text": "по́лудень", "forms": { "pl": "по́лудні" } },
   "midnight": { "text": "пі́вніч" },
   "morning": { "text": "ра́нок", "forms": { "pl": "ра́нки" } },

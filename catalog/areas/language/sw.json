@@ -13,10 +13,7 @@
   "im-learning-your-language": { "text": "Ninajifunza {language}." },
   "ready-to-learn": {
    "text": "Tayari kujifunza?",
-   "notes": {
-    "sw": "Tayari kujifunza? — Ndiyo!",
-    "de": "kujifunza = lernen · tayari heißt auch „schon“, je nach Satz"
-   }
+   "notes": { "sw": "Tayari kujifunza? — Ndiyo!", "de": "kujifunza = lernen" }
   },
   "one-more-word": { "text": "Neno moja zaidi?" }
  }

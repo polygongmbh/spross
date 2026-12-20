@@ -29,6 +29,7 @@
    "accepts": ["fra poco", "presto"],
    "notes": { "it": "tra poco = fra poco · presto vuol dire anche di buon'ora." }
   },
+  "already": { "text": "già" },
   "noon": { "text": "mezzogiorno", "grammar": { "article": "il" } },
   "midnight": { "text": "mezzanotte", "grammar": { "article": "la" } },
   "afternoon": { "text": "pomeriggio", "forms": { "pl": "i pomeriggi" }, "grammar": { "article": "il" } },

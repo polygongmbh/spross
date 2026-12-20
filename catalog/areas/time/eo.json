@@ -24,6 +24,7 @@
   },
   "late": { "text": "malfrue", "accepts": ["malfrua"] },
   "soon": { "text": "baldaŭ" },
+  "already": { "text": "jam" },
   "noon": { "text": "tagmezo" },
   "midnight": { "text": "noktomezo", "accepts": ["meznokto"] },
   "afternoon": { "text": "posttagmezo" },

@@ -17,6 +17,7 @@
   "early": { "text": "early" },
   "late": { "text": "late" },
   "soon": { "text": "soon" },
+  "already": { "text": "already" },
   "noon": { "text": "noon", "accepts": ["midday"] },
   "midnight": { "text": "midnight" },
   "afternoon": { "text": "afternoon" },
