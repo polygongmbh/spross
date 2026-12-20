@@ -30,12 +30,16 @@
   "to-lose": { "text": "kupoteza" },
   "to-open": { "text": "kufungua" },
   "to-close": { "text": "kufunga", "notes": { "sw": "kufunga kamba, kufunga nyumba, kufunga shule" } },
+  "package": { "text": "kifurushi", "forms": { "pl": "vifurushi" } },
+  "stamp": { "text": "stempu", "grammar": { "plural": "=" } },
+  "envelope": { "text": "bahasha", "grammar": { "plural": "=" } },
   "do-you-have-the-keys": { "text": "Unazo funguo?" },
   "ill-be-right-back": { "text": "Narudi sasa hivi!", "orders": ["Sasa hivi narudi!"] },
   "hurry-were-late": { "text": "Fanyeni haraka, tumechelewa!" },
   "see-you-later": { "text": "Tutaonana baadaye!" },
   "welcome-home": { "text": "Karibu nyumbani!" },
   "take-off-your-shoes": { "text": "Vua viatu vyako." },
-  "ringing": { "text": "Inalia." }
+  "ringing": { "text": "Inalia." },
+  "id-like-to-send-a-package": { "text": "Ningependa kutuma kifurushi." }
  }
 }

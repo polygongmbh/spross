@@ -82,12 +82,16 @@
   "to-lose": { "text": "perdere" },
   "to-open": { "text": "aprire" },
   "to-close": { "text": "chiudere" },
+  "package": { "text": "pacco", "grammar": { "article": "il" } },
+  "stamp": { "text": "francobollo", "grammar": { "article": "il" } },
+  "envelope": { "text": "busta", "grammar": { "article": "la" } },
   "do-you-have-the-keys": { "text": "Hai le chiavi?", "accepts": ["Hai preso le chiavi?"] },
   "ill-be-right-back": { "text": "Torno subito!", "accepts": ["Torno tra un attimo!"], "orders": ["Subito torno!"] },
   "take-off-your-shoes": { "text": "Togliti le scarpe.", "accepts": ["Levati le scarpe."] },
   "hurry-were-late": { "text": "Sbrigatevi, siamo in ritardo!", "accepts": ["Fate presto, siamo in ritardo!"] },
   "see-you-later": { "text": "A dopo!", "accepts": ["Ci vediamo dopo!", "A più tardi!"] },
   "welcome-home": { "text": "Benvenuto a casa!", "forms": { "f": "Benvenuta a casa!" } },
-  "ringing": { "text": "Suona." }
+  "ringing": { "text": "Suona." },
+  "id-like-to-send-a-package": { "text": "Vorrei spedire un pacco." }
  }
 }

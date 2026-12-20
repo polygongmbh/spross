@@ -49,6 +49,9 @@
   "to-lose": { "text": "perdi" },
   "to-open": { "text": "malfermi" },
   "to-close": { "text": "fermi" },
+  "package": { "text": "pakaĵo" },
+  "stamp": { "text": "poŝtmarko" },
+  "envelope": { "text": "koverto" },
   "do-you-have-the-keys": { "text": "Ĉu vi havas la ŝlosilojn?", "orders": ["Ĉu la ŝlosilojn vi havas?"] },
   "ill-be-right-back": { "text": "Mi tuj revenos!", "accepts": ["Mi revenos tuj!"], "orders": ["Tuj mi revenos!"] },
   "take-off-your-shoes": {
@@ -59,6 +62,7 @@
   "hurry-were-late": { "text": "Rapidu, ni malfruas!", "accepts": ["Rapidu, ni jam malfruas!"] },
   "see-you-later": { "text": "Ĝis poste!", "accepts": ["Ĝis baldaŭ!"] },
   "welcome-home": { "text": "Bonvenon hejmen!" },
-  "ringing": { "text": "Sonoras." }
+  "ringing": { "text": "Sonoras." },
+  "id-like-to-send-a-package": { "text": "Mi ŝatus sendi pakaĵon." }
  }
 }

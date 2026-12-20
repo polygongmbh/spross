@@ -33,12 +33,16 @@
   "to-lose": { "text": "to lose" },
   "to-open": { "text": "to open" },
   "to-close": { "text": "to close" },
+  "package": { "text": "package", "teaches": ["parcel"] },
+  "stamp": { "text": "stamp" },
+  "envelope": { "text": "envelope" },
   "do-you-have-the-keys": { "text": "Do you have the keys?" },
   "ill-be-right-back": { "text": "I'll be right back!" },
   "hurry-were-late": { "text": "Hurry up, we're late!" },
   "see-you-later": { "text": "See you later!" },
   "welcome-home": { "text": "Welcome home!" },
   "take-off-your-shoes": { "text": "Take off your shoes." },
-  "ringing": { "text": "It's ringing.", "accepts": ["It is ringing."] }
+  "ringing": { "text": "It's ringing.", "accepts": ["It is ringing."] },
+  "id-like-to-send-a-package": { "text": "I'd like to send a package.", "accepts": ["I would like to send a package."] }
  }
 }

@@ -37,6 +37,14 @@
   "to-lose": { "text": "verlieren" },
   "to-open": { "text": "öffnen" },
   "to-close": { "text": "schließen" },
+  "package": { "text": "Paket", "forms": { "pl": "die Pakete" }, "grammar": { "article": "das" } },
+  "stamp": { "text": "Briefmarke", "forms": { "pl": "die Briefmarken" }, "grammar": { "article": "die" } },
+  "envelope": {
+   "text": "Briefumschlag",
+   "accepts": ["Umschlag"],
+   "forms": { "pl": "die Briefumschläge" },
+   "grammar": { "article": "der" }
+  },
   "do-you-have-the-keys": { "text": "Hast du die Schlüssel?", "orders": ["Du hast die Schlüssel?"] },
   "ill-be-right-back": {
    "text": "Ich komme gleich zurück!",
@@ -47,6 +55,7 @@
   "see-you-later": { "text": "Bis später!" },
   "welcome-home": { "text": "Willkommen zu Hause!" },
   "take-off-your-shoes": { "text": "Zieh deine Schuhe aus." },
-  "ringing": { "text": "Es klingelt.", "accepts": ["Es läutet."] }
+  "ringing": { "text": "Es klingelt.", "accepts": ["Es läutet."] },
+  "id-like-to-send-a-package": { "text": "Ich möchte ein Paket schicken." }
  }
 }

@@ -27,6 +27,9 @@
  { "slug": "to-lose", "kind": "verb", "emoji": "🕳️" },
  { "slug": "to-open", "kind": "verb", "emoji": "📂" },
  { "slug": "to-close", "kind": "verb", "emoji": "📁" },
+ { "slug": "package", "kind": "noun", "emoji": "📦" },
+ { "slug": "stamp", "kind": "noun" },
+ { "slug": "envelope", "kind": "noun", "emoji": "✉️" },
  { "slug": "do-you-have-the-keys", "kind": "phrase", "emoji": "🔑", "components": ["key"] },
  { "slug": "ill-be-right-back", "kind": "phrase", "emoji": "🔙", "components": [] },
  {
@@ -38,5 +41,6 @@
  { "slug": "hurry-were-late", "kind": "phrase", "emoji": "🏃", "components": [] },
  { "slug": "see-you-later", "kind": "phrase", "emoji": "👋", "components": [] },
  { "slug": "welcome-home", "kind": "phrase", "emoji": "🏡", "components": [] },
- { "slug": "ringing", "kind": "phrase", "emoji": "🔔", "components": ["to-ring"] }
+ { "slug": "ringing", "kind": "phrase", "emoji": "🔔", "components": ["to-ring"] },
+ { "slug": "id-like-to-send-a-package", "kind": "phrase", "emoji": "📦", "components": ["package"] }
 ]

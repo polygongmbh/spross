@@ -35,6 +35,9 @@
   "to-lose": { "text": "губи́ти" },
   "to-open": { "text": "відкрива́ти" },
   "to-close": { "text": "закрива́ти" },
+  "package": { "text": "поси́лка" },
+  "stamp": { "text": "ма́рка" },
+  "envelope": { "text": "конве́рт" },
   "do-you-have-the-keys": { "text": "У те́бе є ключі́?", "orders": ["Ключі у тебе є?"] },
   "ill-be-right-back": {
    "text": "Я за́раз поверну́ся!",
@@ -45,6 +48,10 @@
   "see-you-later": { "text": "До зу́стрічі!" },
   "welcome-home": { "text": "Ласка́во про́симо додо́му!", "teaches": ["З пове́рненням!"] },
   "take-off-your-shoes": { "text": "Зніми́ своє́ взуття́.", "accepts": ["Роззуйся."], "orders": ["Своє взуття зніми."] },
-  "ringing": { "text": "Дзво́нить." }
+  "ringing": { "text": "Дзво́нить." },
+  "id-like-to-send-a-package": {
+   "text": "Я хоті́в би відпра́вити поси́лку.",
+   "forms": { "f": "Я хоті́ла б відпра́вити поси́лку." }
+  }
  }
 }
