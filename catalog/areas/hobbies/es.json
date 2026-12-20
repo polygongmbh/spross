@@ -1,0 +1,23 @@
+{
+ "title": "Aficiones y deporte",
+ "subtitle": "Mente sana en cuerpo sano.",
+ "words": {
+  "hobby": {
+   "text": "afición",
+   "teaches": ["pasatiempo"],
+   "accepts": ["hobby"],
+   "grammar": { "article": "la" }
+  },
+  "free-time": { "text": "tiempo libre", "grammar": { "article": "el" } },
+  "sport": { "text": "deporte", "grammar": { "article": "el" } },
+  "team": { "text": "equipo", "grammar": { "article": "el" } },
+  "soccer": { "text": "fútbol", "grammar": { "article": "el" } },
+  "to-dance": { "text": "bailar" },
+  "to-draw": { "text": "dibujar" },
+  "swimming-pool": { "text": "piscina", "grammar": { "article": "la" } },
+  "to-win": { "text": "ganar" },
+  "what-do-you-do-in-your-free-time": { "text": "¿Qué haces en tu tiempo libre?" },
+  "i-play-soccer": { "text": "Juego al fútbol.", "accepts": ["Juego fútbol."] },
+  "do-you-like-to-dance": { "text": "¿Te gusta bailar?" }
+ }
+}

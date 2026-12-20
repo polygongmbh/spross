@@ -1,0 +1,26 @@
+{
+ "title": "Hobby e sport",
+ "subtitle": "Lo sport fa bene.",
+ "words": {
+  "hobby": {
+   "text": "hobby",
+   "teaches": ["passatempo"],
+   "accepts": ["l'hobby", "lo hobby"],
+   "grammar": { "article": "l'", "gender": "m", "plural": "=" }
+  },
+  "free-time": { "text": "tempo libero", "grammar": { "article": "il" } },
+  "sport": { "text": "sport", "grammar": { "article": "lo", "plural": "=" } },
+  "team": { "text": "squadra", "forms": { "pl": "le squadre" }, "grammar": { "article": "la" } },
+  "soccer": { "text": "calcio", "grammar": { "article": "il" } },
+  "to-dance": { "text": "ballare" },
+  "to-draw": { "text": "disegnare" },
+  "swimming-pool": { "text": "piscina", "grammar": { "article": "la" } },
+  "to-win": { "text": "vincere" },
+  "what-do-you-do-in-your-free-time": {
+   "text": "Cosa fai nel tempo libero?",
+   "accepts": ["Che cosa fai nel tempo libero?", "Che fai nel tempo libero?"]
+  },
+  "i-play-soccer": { "text": "Gioco a calcio." },
+  "do-you-like-to-dance": { "text": "Ti piace ballare?" }
+ }
+}

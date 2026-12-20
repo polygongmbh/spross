@@ -1,0 +1,18 @@
+{
+ "title": "Ŝatokupoj kaj sporto",
+ "subtitle": "Sana menso en sana korpo.",
+ "words": {
+  "hobby": { "text": "ŝatokupo", "accepts": ["hobio"] },
+  "free-time": { "text": "libera tempo" },
+  "sport": { "text": "sporto" },
+  "team": { "text": "teamo" },
+  "soccer": { "text": "futbalo" },
+  "to-dance": { "text": "danci" },
+  "to-draw": { "text": "desegni" },
+  "swimming-pool": { "text": "naĝejo" },
+  "to-win": { "text": "venki", "accepts": ["gajni"] },
+  "what-do-you-do-in-your-free-time": { "text": "Kion vi faras en via libera tempo?" },
+  "i-play-soccer": { "text": "Mi ludas futbalon." },
+  "do-you-like-to-dance": { "text": "Ĉu vi ŝatas danci?" }
+ }
+}

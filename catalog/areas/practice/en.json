@@ -9,8 +9,6 @@
   "to-achieve": { "text": "to achieve" },
   "exercise": { "text": "exercise" },
   "training": { "text": "training" },
-  "sport": { "text": "sport", "accepts": ["sports"] },
-  "team": { "text": "team" },
   "progress": { "text": "progress" },
   "success": { "text": "success" },
   "habit": { "text": "habit" },

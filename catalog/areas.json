@@ -221,7 +221,11 @@
    "sw": "Mapumziko",
    "uk": "Дозвілля"
   },
-  "areas": [{ "area": "sounds", "emoji": "🔊" }, { "area": "practice", "emoji": "🏅" }]
+  "areas": [
+   { "area": "hobbies", "emoji": "🪁" },
+   { "area": "sounds", "emoji": "🔊" },
+   { "area": "practice", "emoji": "🏅" }
+  ]
  },
  {
   "group": "official",

@@ -9,8 +9,6 @@
   "to-achieve": { "text": "lograr", "teaches": ["alcanzar"] },
   "exercise": { "text": "ejercicio", "grammar": { "article": "el" } },
   "training": { "text": "entrenamiento", "grammar": { "article": "el" } },
-  "sport": { "text": "deporte", "grammar": { "article": "el" } },
-  "team": { "text": "equipo", "grammar": { "article": "el" } },
   "progress": { "text": "progreso", "grammar": { "article": "el" } },
   "success": { "text": "éxito", "grammar": { "article": "el" } },
   "habit": { "text": "costumbre", "accepts": ["el hábito"], "grammar": { "article": "la" } },

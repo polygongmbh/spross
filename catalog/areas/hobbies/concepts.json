@@ -1,0 +1,14 @@
+[
+ { "slug": "hobby", "kind": "noun" },
+ { "slug": "free-time", "kind": "noun" },
+ { "slug": "sport", "kind": "noun" },
+ { "slug": "team", "kind": "noun" },
+ { "slug": "soccer", "kind": "noun", "emoji": "⚽" },
+ { "slug": "to-dance", "kind": "verb", "emoji": "💃" },
+ { "slug": "to-draw", "kind": "verb", "emoji": "🖍️" },
+ { "slug": "swimming-pool", "kind": "noun" },
+ { "slug": "to-win", "kind": "verb", "emoji": "🏆" },
+ { "slug": "what-do-you-do-in-your-free-time", "kind": "phrase", "components": ["free-time"] },
+ { "slug": "i-play-soccer", "kind": "phrase", "emoji": "⚽", "components": ["soccer"] },
+ { "slug": "do-you-like-to-dance", "kind": "phrase", "emoji": "💃", "components": ["to-dance"] }
+]

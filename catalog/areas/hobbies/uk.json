@@ -1,0 +1,18 @@
+{
+ "title": "Хобі та спорт",
+ "subtitle": "Ділу час, а потісі година.",
+ "words": {
+  "hobby": { "text": "хо́бі", "grammar": { "plural": "=" } },
+  "free-time": { "text": "ві́льний час" },
+  "sport": { "text": "спорт" },
+  "team": { "text": "кома́нда" },
+  "soccer": { "text": "футбо́л" },
+  "to-dance": { "text": "танцюва́ти" },
+  "to-draw": { "text": "малюва́ти" },
+  "swimming-pool": { "text": "басе́йн" },
+  "to-win": { "text": "виграва́ти" },
+  "what-do-you-do-in-your-free-time": { "text": "Що ти ро́биш у ві́льний час?" },
+  "i-play-soccer": { "text": "Я гра́ю у футбо́л.", "accepts": ["Я граю в футбол."] },
+  "do-you-like-to-dance": { "text": "Ти лю́биш танцюва́ти?" }
+ }
+}

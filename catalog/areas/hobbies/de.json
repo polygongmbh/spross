@@ -1,0 +1,23 @@
+{
+ "title": "Hobbys und Sport",
+ "subtitle": "Wer rastet, der rostet.",
+ "words": {
+  "hobby": { "text": "Hobby", "forms": { "pl": "die Hobbys" }, "grammar": { "article": "das" } },
+  "free-time": { "text": "Freizeit", "grammar": { "article": "die" } },
+  "sport": { "text": "Sport", "grammar": { "article": "der" } },
+  "team": {
+   "text": "Team",
+   "accepts": ["die Mannschaft"],
+   "forms": { "pl": "die Teams" },
+   "grammar": { "article": "das" }
+  },
+  "soccer": { "text": "Fußball", "grammar": { "article": "der" } },
+  "to-dance": { "text": "tanzen" },
+  "to-draw": { "text": "zeichnen" },
+  "swimming-pool": { "text": "Schwimmbad", "forms": { "pl": "die Schwimmbäder" }, "grammar": { "article": "das" } },
+  "to-win": { "text": "gewinnen" },
+  "what-do-you-do-in-your-free-time": { "text": "Was machst du in deiner Freizeit?" },
+  "i-play-soccer": { "text": "Ich spiele Fußball." },
+  "do-you-like-to-dance": { "text": "Tanzt du gern?", "accepts": ["Tanzt du gerne?"] }
+ }
+}

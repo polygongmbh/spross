@@ -18,8 +18,6 @@
    "accepts": ["l'allenamento"],
    "grammar": { "article": "l'", "gender": "m" }
   },
-  "sport": { "text": "sport", "grammar": { "article": "lo", "plural": "=" } },
-  "team": { "text": "squadra", "forms": { "pl": "le squadre" }, "grammar": { "article": "la" } },
   "progress": { "text": "progresso", "forms": { "pl": "i progressi" }, "grammar": { "article": "il" } },
   "success": { "text": "successo", "forms": { "pl": "i successi" }, "grammar": { "article": "il" } },
   "habit": {

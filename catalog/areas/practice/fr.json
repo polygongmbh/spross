@@ -17,8 +17,6 @@
    "accepts": ["l'entraînement"],
    "grammar": { "article": "l'", "gender": "m" }
   },
-  "sport": { "text": "sport", "grammar": { "article": "le" } },
-  "team": { "text": "équipe", "accepts": ["l'équipe"], "grammar": { "article": "l'", "gender": "f" } },
   "progress": { "text": "progrès", "grammar": { "article": "le", "plural": "=" } },
   "success": { "text": "succès", "grammar": { "article": "le", "plural": "=" } },
   "habit": { "text": "habitude", "accepts": ["l'habitude"], "grammar": { "article": "l'", "gender": "f" } },

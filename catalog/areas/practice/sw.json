@@ -13,8 +13,6 @@
    "notes": { "sw": "Mazoezi hutumika pia kwa maana ya jumla: kufanya mazoezi." }
   },
   "training": { "text": "mazoezi", "grammar": { "plural": "only" } },
-  "sport": { "text": "michezo" },
-  "team": { "text": "timu", "grammar": { "plural": "=" } },
   "progress": { "text": "maendeleo", "grammar": { "plural": "only" } },
   "success": { "text": "mafanikio", "grammar": { "plural": "only" } },
   "habit": { "text": "tabia", "grammar": { "plural": "=" } },

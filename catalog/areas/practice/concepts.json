@@ -6,8 +6,6 @@
  { "slug": "to-achieve", "kind": "verb", "emoji": "🌟" },
  { "slug": "exercise", "kind": "noun" },
  { "slug": "training", "kind": "noun", "emoji": "🏋️" },
- { "slug": "sport", "kind": "noun" },
- { "slug": "team", "kind": "noun" },
  { "slug": "progress", "kind": "noun", "emoji": "📈" },
  { "slug": "success", "kind": "noun" },
  { "slug": "habit", "kind": "noun" },

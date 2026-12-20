@@ -9,13 +9,6 @@
   "to-achieve": { "text": "erreichen" },
   "exercise": { "text": "Übung", "forms": { "pl": "die Übungen" }, "grammar": { "article": "die" } },
   "training": { "text": "Training", "forms": { "pl": "die Trainings" }, "grammar": { "article": "das" } },
-  "sport": { "text": "Sport", "grammar": { "article": "der" } },
-  "team": {
-   "text": "Team",
-   "accepts": ["die Mannschaft"],
-   "forms": { "pl": "die Teams" },
-   "grammar": { "article": "das" }
-  },
   "progress": { "text": "Fortschritt", "forms": { "pl": "die Fortschritte" }, "grammar": { "article": "der" } },
   "success": { "text": "Erfolg", "forms": { "pl": "die Erfolge" }, "grammar": { "article": "der" } },
   "habit": { "text": "Gewohnheit", "forms": { "pl": "die Gewohnheiten" }, "grammar": { "article": "die" } },

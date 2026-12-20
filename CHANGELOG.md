@@ -10,6 +10,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 - Home offers a gentle daily reminder around the time you usually practice.
 - Memory can lay every card face up for a quick round of matching, and keeps your best time for each way you play.
 - The words you match first in Memory count as practice, so a game moves them along and keeps your streak.
+- A new Hobbies and Sports shelf opens Free Time, so you can talk about soccer, dancing and what you do when you're off.
 
 ## 11.0.1 — 2026-12-15
 

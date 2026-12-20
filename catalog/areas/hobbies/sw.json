@@ -1,0 +1,18 @@
+{
+ "title": "Burudani na michezo",
+ "subtitle": "Michezo ni afya.",
+ "words": {
+  "hobby": { "text": "hobi", "grammar": { "plural": "=" } },
+  "free-time": { "text": "muda wa mapumziko" },
+  "sport": { "text": "michezo" },
+  "team": { "text": "timu", "grammar": { "plural": "=" } },
+  "soccer": { "text": "mpira wa miguu" },
+  "to-dance": { "text": "kucheza dansi" },
+  "to-draw": { "text": "kuchora" },
+  "swimming-pool": { "text": "bwawa la kuogelea", "forms": { "pl": "mabwawa ya kuogelea" } },
+  "to-win": { "text": "kushinda" },
+  "what-do-you-do-in-your-free-time": { "text": "Unafanya nini muda wa mapumziko?" },
+  "i-play-soccer": { "text": "Ninacheza mpira wa miguu." },
+  "do-you-like-to-dance": { "text": "Unapenda kucheza dansi?" }
+ }
+}

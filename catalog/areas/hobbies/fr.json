@@ -1,0 +1,21 @@
+{
+ "title": "Loisirs et sport",
+ "subtitle": "Le sport, c'est la santé !",
+ "words": {
+  "hobby": { "text": "loisir", "teaches": ["passe-temps"], "grammar": { "article": "le" } },
+  "free-time": { "text": "temps libre", "grammar": { "article": "le" } },
+  "sport": { "text": "sport", "grammar": { "article": "le" } },
+  "team": { "text": "équipe", "accepts": ["l'équipe"], "grammar": { "article": "l'", "gender": "f" } },
+  "soccer": { "text": "football", "accepts": ["foot"], "grammar": { "article": "le" } },
+  "to-dance": { "text": "danser" },
+  "to-draw": { "text": "dessiner" },
+  "swimming-pool": { "text": "piscine", "grammar": { "article": "la" } },
+  "to-win": { "text": "gagner" },
+  "what-do-you-do-in-your-free-time": {
+   "text": "Qu'est-ce que tu fais pendant ton temps libre ?",
+   "accepts": ["Que fais-tu pendant ton temps libre ?"]
+  },
+  "i-play-soccer": { "text": "Je joue au football.", "accepts": ["Je joue au foot."] },
+  "do-you-like-to-dance": { "text": "Tu aimes danser ?", "accepts": ["Est-ce que tu aimes danser ?", "Aimes-tu danser ?"] }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "title": "Hobbies and Sports",
+ "subtitle": "All work and no play makes Jack a dull boy.",
+ "words": {
+  "hobby": { "text": "hobby", "forms": { "pl": "hobbies" } },
+  "free-time": { "text": "free time" },
+  "sport": { "text": "sport", "accepts": ["sports"] },
+  "team": { "text": "team" },
+  "soccer": { "text": "soccer", "teaches": ["football"] },
+  "to-dance": { "text": "to dance" },
+  "to-draw": { "text": "to draw" },
+  "swimming-pool": { "text": "swimming pool", "accepts": ["pool"] },
+  "to-win": { "text": "to win" },
+  "what-do-you-do-in-your-free-time": { "text": "What do you do in your free time?" },
+  "i-play-soccer": { "text": "I play soccer.", "accepts": ["I play football."] },
+  "do-you-like-to-dance": { "text": "Do you like to dance?", "accepts": ["Do you like dancing?"] }
+ }
+}
