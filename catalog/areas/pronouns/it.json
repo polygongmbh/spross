@@ -28,6 +28,9 @@
   "anyone": { "text": "chiunque" },
   "our": { "text": "nostro", "forms": { "f": "nostra", "pl": "nostri", "f.pl": "nostre" } },
   "your-plural": { "text": "vostro", "forms": { "f": "vostra", "pl": "vostri", "f.pl": "vostre" } },
-  "nobody-at-all": { "text": "proprio nessuno", "accepts": ["assolutamente nessuno"] }
+  "this": { "text": "questo", "forms": { "f": "questa" } },
+  "that": { "text": "quello", "forms": { "f": "quella" } },
+  "nobody-at-all": { "text": "proprio nessuno", "accepts": ["assolutamente nessuno"] },
+  "do-you-need-this": { "text": "Ha bisogno di questo?", "accepts": ["Hai bisogno di questo?"] }
  }
 }

@@ -29,6 +29,9 @@
   "anyone": { "text": "qui que ce soit" },
   "our": { "text": "notre", "forms": { "pl": "nos" } },
   "your-plural": { "text": "votre", "forms": { "pl": "vos" } },
-  "nobody-at-all": { "text": "absolument personne" }
+  "this": { "text": "ceci" },
+  "that": { "text": "cela", "accepts": ["ça"] },
+  "nobody-at-all": { "text": "absolument personne" },
+  "do-you-need-this": { "text": "Avez-vous besoin de ceci ?", "accepts": ["As-tu besoin de ceci ?"] }
  }
 }

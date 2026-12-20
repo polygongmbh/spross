@@ -12,8 +12,6 @@
     "de": "quoi steht allein oder nach einer Präposition · vor dem Verb steht que: Que fais-tu ?"
    }
   },
-  "this": { "text": "ceci" },
-  "that": { "text": "cela", "accepts": ["ça"] },
   "when": { "text": "quand" },
   "why": { "text": "pourquoi" },
   "how": { "text": "comment" },
@@ -21,7 +19,6 @@
   "how-many": { "text": "combien", "notes": { "fr": "combien de mots ? combien de questions ?" } },
   "where-are-they": { "text": "Où sont-ils ?", "forms": { "f": "Où sont-elles ?" } },
   "who-is-there": { "text": "Qui est là ?" },
-  "do-you-need-this": { "text": "Avez-vous besoin de ceci ?", "accepts": ["As-tu besoin de ceci ?"] },
   "when-does-it-start": { "text": "Quand est-ce que ça commence ?", "accepts": ["Ça commence quand ?"] },
   "what-time-is-it": { "text": "Quelle heure est-il ?" }
  }

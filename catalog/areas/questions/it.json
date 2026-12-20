@@ -5,8 +5,6 @@
   "where": { "text": "dove" },
   "who": { "text": "chi" },
   "what": { "text": "che cosa", "accepts": ["cosa", "che"] },
-  "this": { "text": "questo", "forms": { "f": "questa" } },
-  "that": { "text": "quello", "forms": { "f": "quella" } },
   "when": { "text": "quando" },
   "why": { "text": "perché" },
   "how": { "text": "come" },
@@ -14,7 +12,6 @@
   "how-many": { "text": "quanti", "accepts": ["quanto"], "forms": { "f": "quante" } },
   "where-are-they": { "text": "Dove sono?" },
   "who-is-there": { "text": "Chi è?", "accepts": ["Chi c'è?"] },
-  "do-you-need-this": { "text": "Ha bisogno di questo?", "accepts": ["Hai bisogno di questo?"] },
   "when-does-it-start": { "text": "Quando comincia?", "accepts": ["Quando inizia?"] },
   "what-time-is-it": { "text": "Che ore sono?", "accepts": ["Che ora è?"] }
  }

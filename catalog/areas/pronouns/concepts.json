@@ -23,5 +23,8 @@
  { "slug": "anyone", "kind": "adjective" },
  { "slug": "our", "kind": "adjective" },
  { "slug": "your-plural", "kind": "adjective" },
- { "slug": "nobody-at-all", "kind": "phrase", "components": ["no-one"] }
+ { "slug": "this", "kind": "adjective" },
+ { "slug": "that", "kind": "adjective" },
+ { "slug": "nobody-at-all", "kind": "phrase", "components": ["no-one"] },
+ { "slug": "do-you-need-this", "kind": "phrase", "emoji": "👉", "components": ["this"] }
 ]

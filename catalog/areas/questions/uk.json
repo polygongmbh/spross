@@ -5,8 +5,6 @@
   "where": { "text": "де" },
   "who": { "text": "хто" },
   "what": { "text": "що" },
-  "this": { "text": "це" },
-  "that": { "text": "те" },
   "when": { "text": "коли́" },
   "why": { "text": "чому́" },
   "how": { "text": "як" },
@@ -14,7 +12,6 @@
   "how-many": { "text": "скі́льки" },
   "where-are-they": { "text": "Де вони́?" },
   "who-is-there": { "text": "Хто там?" },
-  "do-you-need-this": { "text": "Вам це потрі́бне?", "orders": ["Це вам потрібне?"] },
   "when-does-it-start": { "text": "Коли́ це почина́ється?" },
   "what-time-is-it": { "text": "Котра́ годи́на?" }
  }

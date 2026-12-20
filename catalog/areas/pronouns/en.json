@@ -28,6 +28,9 @@
   "no-one": { "text": "no one", "accepts": ["nobody"] },
   "anyone": { "text": "anyone", "accepts": ["anybody"] },
   "our": { "text": "our" },
-  "nobody-at-all": { "text": "nobody at all", "accepts": ["no one at all"] }
+  "this": { "text": "this" },
+  "that": { "text": "that" },
+  "nobody-at-all": { "text": "nobody at all", "accepts": ["no one at all"] },
+  "do-you-need-this": { "text": "Do you need this?" }
  }
 }

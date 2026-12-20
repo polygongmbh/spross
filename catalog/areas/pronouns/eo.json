@@ -23,6 +23,9 @@
   "no-one": { "text": "neniu" },
   "anyone": { "text": "iu ajn" },
   "our": { "text": "nia" },
-  "nobody-at-all": { "text": "tute neniu" }
+  "this": { "text": "ĉi tio", "accepts": ["tio ĉi"] },
+  "that": { "text": "tio" },
+  "nobody-at-all": { "text": "tute neniu" },
+  "do-you-need-this": { "text": "Ĉu vi bezonas ĉi tion?", "orders": ["Ĉu ĉi tion vi bezonas?"] }
  }
 }

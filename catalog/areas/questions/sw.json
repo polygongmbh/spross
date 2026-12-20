@@ -5,14 +5,6 @@
   "where": { "text": "wapi" },
   "who": { "text": "nani" },
   "what": { "text": "nini" },
-  "this": {
-   "text": "hii",
-   "notes": {
-    "sw": "sauti hii · msaada huu",
-    "de": "Klasse-9/10-Form (Standardform für unbestimmte Dinge) — bei anderen Nomenklassen ändert sich das Demonstrativ, z. B. kiti → hiki."
-   }
-  },
-  "that": { "text": "hiyo", "notes": { "sw": "sauti hii → sauti hiyo · msaada huu → msaada huo" } },
   "when": { "text": "lini" },
   "why": { "text": "kwa nini", "teaches": ["mbona"] },
   "how": { "text": "vipi" },
@@ -24,7 +16,6 @@
   },
   "where-are-they": { "text": "Wako wapi?" },
   "who-is-there": { "text": "Nani yuko pale?" },
-  "do-you-need-this": { "text": "Unahitaji hii?" },
   "when-does-it-start": { "text": "Inaanza lini?" },
   "what-time-is-it": { "text": "Saa ngapi?" }
  }

@@ -47,6 +47,13 @@
    "text": "euer",
    "forms": { "f": "eure", "m.acc": "euren", "dat": "eurem", "gen": "eures", "f.dat": "eurer" }
   },
-  "nobody-at-all": { "text": "gar niemand", "accepts": ["überhaupt niemand"] }
+  "this": { "text": "das hier" },
+  "that": { "text": "das dort", "accepts": ["das da"] },
+  "nobody-at-all": { "text": "gar niemand", "accepts": ["überhaupt niemand"] },
+  "do-you-need-this": {
+   "text": "Brauchen Sie das hier?",
+   "accepts": ["Brauchst du das hier?"],
+   "orders": ["Sie brauchen das hier?"]
+  }
  }
 }
