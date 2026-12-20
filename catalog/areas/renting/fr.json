@@ -1,0 +1,23 @@
+{
+ "title": "La location",
+ "subtitle": "Un chez-soi, enfin !",
+ "words": {
+  "rent": { "text": "loyer", "grammar": { "article": "le" } },
+  "to-rent": { "text": "louer" },
+  "landlord": { "text": "propriétaire", "forms": { "f": "la propriétaire" }, "grammar": { "article": "le" } },
+  "security-deposit": { "text": "caution", "grammar": { "article": "la" } },
+  "heating": { "text": "chauffage", "grammar": { "article": "le" } },
+  "elevator": { "text": "ascenseur", "accepts": ["l'ascenseur"], "grammar": { "article": "l'", "gender": "m" } },
+  "electricity": {
+   "text": "électricité",
+   "teaches": ["courant"],
+   "accepts": ["l'électricité"],
+   "grammar": { "article": "l'", "gender": "f" }
+  },
+  "there-is-no-electricity": { "text": "Il n'y a pas de courant.", "accepts": ["Il n'y a pas d'électricité."] },
+  "is-the-apartment-still-available": {
+   "text": "L'appartement est encore libre ?",
+   "accepts": ["Est-ce que l'appartement est encore libre ?"]
+  }
+ }
+}

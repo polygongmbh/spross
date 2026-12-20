@@ -1,0 +1,15 @@
+{
+ "title": "El alquiler",
+ "subtitle": "Hogar, dulce hogar.",
+ "words": {
+  "rent": { "text": "alquiler", "grammar": { "article": "el" } },
+  "to-rent": { "text": "alquilar" },
+  "landlord": { "text": "casero", "forms": { "f": "la casera" }, "grammar": { "article": "el" } },
+  "security-deposit": { "text": "fianza", "grammar": { "article": "la" } },
+  "heating": { "text": "calefacción", "grammar": { "article": "la" } },
+  "elevator": { "text": "ascensor", "grammar": { "article": "el" } },
+  "electricity": { "text": "electricidad", "grammar": { "article": "la" } },
+  "there-is-no-electricity": { "text": "No hay luz.", "accepts": ["No hay electricidad."] },
+  "is-the-apartment-still-available": { "text": "¿Todavía está libre el piso?", "accepts": ["¿El piso todavía está libre?"] }
+ }
+}

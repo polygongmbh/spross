@@ -1,0 +1,18 @@
+{
+ "title": "Renting",
+ "subtitle": "Home sweet home.",
+ "words": {
+  "rent": { "text": "rent" },
+  "to-rent": { "text": "to rent" },
+  "landlord": { "text": "landlord", "forms": { "f": "landlady" } },
+  "security-deposit": { "text": "security deposit", "accepts": ["deposit"] },
+  "heating": { "text": "heating" },
+  "elevator": { "text": "elevator", "teaches": ["lift"] },
+  "electricity": { "text": "electricity", "accepts": ["power"] },
+  "there-is-no-electricity": {
+   "text": "There's no electricity.",
+   "accepts": ["There is no electricity.", "There's no power."]
+  },
+  "is-the-apartment-still-available": { "text": "Is the apartment still available?" }
+ }
+}

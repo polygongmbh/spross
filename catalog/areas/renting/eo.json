@@ -1,0 +1,15 @@
+{
+ "title": "Luado",
+ "subtitle": "Nenie estas kiel hejme.",
+ "words": {
+  "rent": { "text": "lupago" },
+  "to-rent": { "text": "lui" },
+  "landlord": { "text": "luiganto", "forms": { "f": "luigantino" } },
+  "security-deposit": { "text": "kaŭcio" },
+  "heating": { "text": "hejtado" },
+  "elevator": { "text": "lifto" },
+  "electricity": { "text": "elektro" },
+  "there-is-no-electricity": { "text": "Ne estas elektro.", "accepts": ["Mankas elektro."] },
+  "is-the-apartment-still-available": { "text": "Ĉu la loĝejo ankoraŭ estas libera?" }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "title": "Die Miete",
+ "subtitle": "Trautes Heim, Glück allein.",
+ "words": {
+  "rent": { "text": "Miete", "forms": { "pl": "die Mieten" }, "grammar": { "article": "die" } },
+  "to-rent": { "text": "mieten" },
+  "landlord": {
+   "text": "Vermieter",
+   "forms": { "f": "die Vermieterin", "f.pl": "die Vermieterinnen" },
+   "grammar": { "article": "der", "plural": "=" }
+  },
+  "security-deposit": { "text": "Kaution", "forms": { "pl": "die Kautionen" }, "grammar": { "article": "die" } },
+  "heating": { "text": "Heizung", "forms": { "pl": "die Heizungen" }, "grammar": { "article": "die" } },
+  "elevator": {
+   "text": "Aufzug",
+   "teaches": ["Fahrstuhl"],
+   "forms": { "pl": "die Aufzüge" },
+   "grammar": { "article": "der" }
+  },
+  "electricity": { "text": "Strom", "grammar": { "article": "der" } },
+  "there-is-no-electricity": { "text": "Es gibt keinen Strom." },
+  "is-the-apartment-still-available": { "text": "Ist die Wohnung noch frei?" }
+ }
+}

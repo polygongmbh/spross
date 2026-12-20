@@ -1,0 +1,15 @@
+{
+ "title": "Оренда",
+ "subtitle": "Мій дім — моя фортеця.",
+ "words": {
+  "rent": { "text": "оре́нда" },
+  "to-rent": { "text": "орендува́ти" },
+  "landlord": { "text": "госпо́дар", "forms": { "f": "господи́ня" } },
+  "security-deposit": { "text": "заста́ва", "accepts": ["депозит"] },
+  "heating": { "text": "опа́лення" },
+  "elevator": { "text": "ліфт" },
+  "electricity": { "text": "еле́ктрика" },
+  "there-is-no-electricity": { "text": "Нема́є сві́тла.", "accepts": ["Немає електрики."] },
+  "is-the-apartment-still-available": { "text": "Кварти́ра ще ві́льна?" }
+ }
+}

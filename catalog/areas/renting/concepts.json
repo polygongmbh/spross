@@ -1,0 +1,16 @@
+[
+ { "slug": "rent", "kind": "noun" },
+ { "slug": "to-rent", "kind": "verb" },
+ { "slug": "landlord", "kind": "noun" },
+ { "slug": "security-deposit", "kind": "noun" },
+ { "slug": "heating", "kind": "noun" },
+ { "slug": "elevator", "kind": "noun", "emoji": "🛗", "depicts": true },
+ { "slug": "electricity", "kind": "noun", "emoji": "⚡" },
+ {
+  "slug": "there-is-no-electricity",
+  "kind": "phrase",
+  "emoji": "⚡",
+  "components": ["electricity"]
+ },
+ { "slug": "is-the-apartment-still-available", "kind": "phrase", "components": [] }
+]

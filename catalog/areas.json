@@ -205,7 +205,8 @@
    { "area": "bath", "emoji": "🛁" },
    { "area": "bedroom", "emoji": "🛏️" },
    { "area": "clothes", "emoji": "👕" },
-   { "area": "hall", "emoji": "🚪" }
+   { "area": "hall", "emoji": "🚪" },
+   { "area": "renting", "emoji": "🔑" }
   ]
  },
  {

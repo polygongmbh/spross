@@ -1,0 +1,24 @@
+{
+ "title": "L'affitto",
+ "subtitle": "Casa dolce casa.",
+ "words": {
+  "rent": { "text": "affitto", "accepts": ["l'affitto"], "grammar": { "article": "l'", "gender": "m" } },
+  "to-rent": { "text": "affittare", "accepts": ["prendere in affitto"] },
+  "landlord": {
+   "text": "padrone di casa",
+   "forms": { "f": "la padrona di casa" },
+   "grammar": { "article": "il" }
+  },
+  "security-deposit": { "text": "cauzione", "grammar": { "article": "la" } },
+  "heating": { "text": "riscaldamento", "grammar": { "article": "il" } },
+  "elevator": { "text": "ascensore", "accepts": ["l'ascensore"], "grammar": { "article": "l'", "gender": "m" } },
+  "electricity": {
+   "text": "elettricità",
+   "teaches": ["corrente"],
+   "accepts": ["l'elettricità"],
+   "grammar": { "article": "l'", "gender": "f" }
+  },
+  "there-is-no-electricity": { "text": "Non c'è corrente.", "accepts": ["Manca la corrente."] },
+  "is-the-apartment-still-available": { "text": "L'appartamento è ancora libero?" }
+ }
+}
