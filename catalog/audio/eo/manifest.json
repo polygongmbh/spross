@@ -5691,18 +5691,6 @@
       "sha256": "169306197650120f575ca9b0ff2f4453a64420beb7964fc3d9ec1d664bc0ecfe",
       "source": "LL-Q143 (epo)-Lepticed7-kapro.wav"
     },
-    "karesi": {
-      "author": "Robin van der Vliet",
-      "file": "words/karesi.mp3",
-      "gain": 1.0,
-      "gate": -67.4,
-      "lead": 260,
-      "matches": "karesi",
-      "mos": 3.35,
-      "pesq": 3.02,
-      "sha256": "9cebb98d0ad0d3283fdf359d552061c9cc2bee7a3163fd169eee5b6ec0b5ea17",
-      "source": "LL-Q143 (epo)-Robin van der Vliet-karesi.wav"
-    },
     "karoto": {
       "author": "Lepticed7",
       "file": "words/karoto.mp3",

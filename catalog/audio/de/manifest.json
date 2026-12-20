@@ -14533,18 +14533,6 @@
       "sha256": "5457936a52ce1d1c56898938a36b1564153346ff6f57b6da2a07dcbbb612a92b",
       "source": "De-kurz2.ogg"
     },
-    "kuscheln": {
-      "author": "Jeuwre",
-      "end": 1570,
-      "file": "words/kuscheln.mp3",
-      "gain": -3.1,
-      "lead": 440,
-      "matches": "kuscheln",
-      "mos": 3.25,
-      "pesq": 4.05,
-      "sha256": "c33883ef9bb96e68b4771c6a7e3f7117bc9a474dacfaace26abea571df199f27",
-      "source": "De-kuscheln2.ogg"
-    },
     "käse": {
       "author": "Jeuwre",
       "end": 1620,

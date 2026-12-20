@@ -20,13 +20,6 @@
    }
   },
   "to-get-up": { "text": "ellitiĝi", "accepts": ["leviĝi"] },
-  "to-cuddle": {
-   "text": "karesi",
-   "notes": {
-    "eo": "karesi = tuŝi milde per la mano · brakumi = teni en la brakoj.",
-    "de": "Esperanto hat kein eigenes Wort fürs Kuscheln: karesi ist streicheln und liebkosen, brakumi umarmen."
-   }
-  },
   "to-yawn": { "text": "oscedi" },
   "to-snore": { "text": "ronki" },
   "to-make-bed": { "text": "ordigi la liton", "accepts": ["aranĝi la liton", "fari la liton"] },

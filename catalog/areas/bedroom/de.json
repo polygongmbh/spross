@@ -18,7 +18,6 @@
   "to-sleep": { "text": "schlafen" },
   "to-wake-up": { "text": "aufwachen" },
   "to-get-up": { "text": "aufstehen" },
-  "to-cuddle": { "text": "kuscheln" },
   "to-yawn": { "text": "gähnen" },
   "to-snore": { "text": "schnarchen" },
   "to-make-bed": { "text": "das Bett machen", "accepts": ["Bett machen"] },

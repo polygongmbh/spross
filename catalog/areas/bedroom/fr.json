@@ -23,7 +23,6 @@
   "to-sleep": { "text": "dormir" },
   "to-wake-up": { "text": "se réveiller" },
   "to-get-up": { "text": "se lever" },
-  "to-cuddle": { "text": "faire un câlin", "accepts": ["se faire un câlin", "câliner"] },
   "to-yawn": { "text": "bâiller" },
   "to-snore": { "text": "ronfler" },
   "to-make-bed": { "text": "faire le lit" },

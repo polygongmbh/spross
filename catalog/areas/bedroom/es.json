@@ -18,7 +18,6 @@
   "to-sleep": { "text": "dormir" },
   "to-wake-up": { "text": "despertarse" },
   "to-get-up": { "text": "levantarse" },
-  "to-cuddle": { "text": "acurrucarse", "teaches": ["hacerse mimos"], "accepts": ["achucharse"] },
   "to-yawn": { "text": "bostezar" },
   "to-snore": { "text": "roncar" },
   "to-make-bed": { "text": "hacer la cama" },

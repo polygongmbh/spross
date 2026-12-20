@@ -3648,18 +3648,6 @@
       "sha256": "e970196476845be00b982779732b9a7a1b20f0a3698b47d9ecec0319a0057d97",
       "source": "En-us-cry.ogg"
     },
-    "cuddle": {
-      "author": "Arlo Barnes",
-      "file": "words/cuddle.mp3",
-      "gain": 8.6,
-      "gate": -89.1,
-      "lead": 240,
-      "matches": "cuddle",
-      "mos": 2.38,
-      "pesq": 3.18,
-      "sha256": "378dfe550694f81660a072cbe4d5174e6d891735f58b00cafd6d40890725d90e",
-      "source": "LL-Q1860 (eng)-Arlo Barnes-cuddle.wav"
-    },
     "cup": {
       "author": "Back ache",
       "file": "words/cup.mp3",

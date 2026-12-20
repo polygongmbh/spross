@@ -7659,18 +7659,6 @@
       "sha256": "a5aedb4c5d701a5f9a8ea318763ca0fe9d0ce6cfee5c02d03a3411d2f491141f",
       "source": "Uk-обстежувати.ogg"
     },
-    "обійма́тися": {
-      "author": "Галя Раптова, Nicolas Vion",
-      "file": "words/u043eu0431u0456u0439u043cu0430u0301u0442u0438u0441u044f.mp3",
-      "gain": 2.1,
-      "gate": -62.9,
-      "lead": 120,
-      "matches": "обійма́тися",
-      "mos": 2.84,
-      "pesq": 3.07,
-      "sha256": "0e3153f3f049dc493ced50b081ff759ae5315ee6870935fa54b899e361fcf16c",
-      "source": "Uk-обійматися.ogg"
-    },
     "одна́ковий": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u043eu0434u043du0430u0301u043au043eu0432u0438u0439.mp3",
