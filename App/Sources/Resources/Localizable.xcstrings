@@ -3610,6 +3610,38 @@
         }
       }
     },
+    "home.reminderOffer.body" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe hier, um zu deiner üblichen Übungszeit erinnert zu werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to get nudged around your usual practice time."
+          }
+        }
+      }
+    },
+    "home.reminderOffer.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möchtest du eine tägliche Erinnerung?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Want a gentle daily reminder?"
+          }
+        }
+      }
+    },
     "home.suggestion.conversation" : {
       "localizations" : {
         "de" : {

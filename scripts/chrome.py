@@ -106,8 +106,8 @@ FAMILIES = {
 # what Android has no use for, and what it still owes.
 IOS_ONLY = {
     # The voice-upgrade banner walks the reader to an iOS Settings path; Android's gap is a
-    # voice not downloaded at all (`settings.audio.voiceDownload`). `common.dismiss` is that banner's ✕.
-    'common.dismiss', 'home.voiceUpgrade.path', 'home.voiceUpgrade.title %@',
+    # voice not downloaded at all (`settings.audio.voiceDownload`).
+    'home.voiceUpgrade.path', 'home.voiceUpgrade.title %@',
     'settings.audio.voiceUpgrade %@',
     # Xcode canvas scaffolding, inside `#Preview("Palette")` in Design/Theme.swift.
     'preview.skip', 'preview.tokens',

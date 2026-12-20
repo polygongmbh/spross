@@ -7,11 +7,13 @@ import android.os.Build
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,19 +54,12 @@ internal fun ReminderSetting(model: AppModel) {
     // why: read on every composition, so a return from the system settings shows what was changed there.
     var answered by remember { mutableIntStateOf(0) }
     val allowed = answered >= 0 && context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { answered++ }
+    val choose = rememberChooseReminders(model) { answered++ }
     // why: -1 adds a time, any other index edits the time standing there.
     var editing by remember { mutableIntStateOf(NOT_EDITING) }
     val is24Hour = DateFormat.is24HourFormat(context)
     val format = DateTimeFormatter.ofPattern(if (is24Hour) "HH:mm" else "h:mm a", chrome.locale)
     fun label(minute: Int) = LocalTime.of(minute / 60, minute % 60).format(format)
-
-    fun choose(mode: ReminderMode, minutes: List<Int> = reminders.setMinutes) {
-        model.chooseReminders(mode, minutes)
-        val needsAsking = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        if (mode != ReminderMode.Off && needsAsking) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
-    }
 
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
         SettingTitle(SprossIcons.Bell, chrome.settingsRemindersTitle)
@@ -73,7 +68,7 @@ internal fun ReminderSetting(model: AppModel) {
             options.forEachIndexed { index, option ->
                 SegmentedButton(
                     selected = option == reminders.mode,
-                    onClick = { choose(option) },
+                    onClick = { choose(option, reminders.setMinutes) },
                     shape = SegmentedButtonDefaults.itemShape(index, options.size),
                 ) {
                     val text = when (option) {
@@ -129,6 +124,54 @@ internal fun ReminderSetting(model: AppModel) {
                 TextButton(onClick = { editing = NOT_EDITING }) { Text(chrome.commonCancel) }
             },
         )
+    }
+}
+
+/** Shared helper that saves the reminder choice and requests OS notification permission when turning reminders on. */
+@Composable
+internal fun rememberChooseReminders(
+    model: AppModel,
+    onResult: () -> Unit = {},
+): (ReminderMode, List<Int>) -> Unit {
+    val context = LocalContext.current
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onResult() }
+    return { mode, minutes ->
+        model.chooseReminders(mode, minutes)
+        val needsAsking = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (mode != ReminderMode.Off && needsAsking) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+}
+
+/** Quiet, dismissible Home offer to turn on usual-time practice reminders. */
+@Composable
+internal fun ReminderOfferBanner(model: AppModel) {
+    val chrome = model.chrome
+    val reminders = model.reminders
+    val choose = rememberChooseReminders(model)
+    Panel {
+        Row(
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { choose(ReminderMode.Usual, reminders.setMinutes) },
+            ) {
+                Icon(SprossIcons.Bell, contentDescription = null, tint = Theme.colors.accent)
+                Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
+                    Text(chrome.homeReminderOfferTitle, style = MaterialTheme.typography.titleMedium, color = Theme.colors.textPrimary)
+                    Text(chrome.homeReminderOfferBody, style = MaterialTheme.typography.bodySmall, color = Theme.colors.textSecondary)
+                }
+            }
+            IconButton(onClick = { reminders.dismissBanner() }) {
+                Icon(SprossIcons.Close, contentDescription = chrome.commonDismiss, tint = Theme.colors.textSecondary)
+            }
+        }
     }
 }
 

@@ -7,11 +7,13 @@ enum class PaneRole { Primary, Secondary }
  * Home's sections in the one column's order, each with the pane it takes where the window splits.
  * The primary pane holds what acts on the day: the day's card, the drills, the conversation and the rules sheet;
  * the secondary holds the rest, headed by the greeting.
- * [VoiceUpgrade] is the hint that a better voice is a free download, where the platform has one.
+ * [VoiceUpgrade] is the hint that a better voice is a free download, where the platform has one;
+ * [ReminderOffer] is the quiet offer to turn on daily reminders when no voice hint is shown.
  */
 enum class HomeSection(val role: PaneRole) {
     Header(PaneRole.Secondary),
     VoiceUpgrade(PaneRole.Secondary),
+    ReminderOffer(PaneRole.Secondary),
     Day(PaneRole.Primary),
     Listening(PaneRole.Secondary),
     Memory(PaneRole.Secondary),

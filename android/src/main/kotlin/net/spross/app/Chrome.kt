@@ -122,6 +122,9 @@ interface Chrome {
     val settingsAudioVoiceDownload: String // %s
     val settingsAudioEngineInstall: String
     val settingsRemindersTitle: String
+    val homeReminderOfferTitle: String
+    val homeReminderOfferBody: String
+    val commonDismiss: String
     val settingsRemindersOptionOff: String
     val settingsRemindersOptionUsual: String
     val settingsRemindersOptionSet: String

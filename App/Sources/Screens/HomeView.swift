@@ -110,6 +110,7 @@ struct HomeView: View {
         switch section {
         case .header: header
         case .voiceUpgrade: voiceUpgradeBanner
+        case .reminderOffer: reminderOfferBanner
         case .day: day(offer: offer, hub: hub, pick: pick, lead: lead)
         case .listening: listeningCard
         case .memory: memoryCard
@@ -230,7 +231,12 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Voice upgrade
+    // MARK: - Banners
+
+    private var voiceUpgradeVisible: Bool {
+        VoiceUpgradeHint.shared.suggestsBanner(language: model.targetLanguage,
+                                               activeCards: model.stats?.activeCards ?? 0)
+    }
 
     /// Above the day's card while the compact system voice reads the words and a better one is a free download.
     /// The path is spelled out because no public URL opens the Voices pane; a tap uses the
@@ -239,38 +245,68 @@ struct HomeView: View {
     @ViewBuilder
     private var voiceUpgradeBanner: some View {
         let hint = VoiceUpgradeHint.shared
-        if hint.suggestsBanner(language: model.targetLanguage,
-                               activeCards: model.stats?.activeCards ?? 0) {
-            HStack(alignment: .top, spacing: Theme.spacing.md) {
-                Button { hint.openSettings() } label: {
-                    HStack(alignment: .top, spacing: Theme.spacing.md) {
-                        Image(systemName: "speaker.wave.2")
-                            .foregroundStyle(Theme.colors.accent)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: Theme.spacing.xs) {
-                            Text("home.voiceUpgrade.title \(targetLanguageName ?? "?")")
-                                .font(Theme.typography.headline)
-                                .foregroundStyle(Theme.colors.textPrimary)
-                            Text("home.voiceUpgrade.path")
-                                .font(Theme.typography.caption)
-                                .foregroundStyle(Theme.colors.textSecondary)
-                        }
-                        Spacer(minLength: 0)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.plain)
-                Button {
-                    withAnimation { hint.dismissBanner() }
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
-                }
-                .accessibilityLabel(Text("common.dismiss"))
-            }
-            .panelSurface()
+        if voiceUpgradeVisible {
+            HomeBanner(icon: "speaker.wave.2",
+                       title: "home.voiceUpgrade.title \(targetLanguageName ?? "?")",
+                       subtitle: "home.voiceUpgrade.path",
+                       action: { hint.openSettings() },
+                       dismiss: { hint.dismissBanner() })
         }
+    }
+
+    /// Quiet offer to turn on usual-time reminders whenever no voice hint is shown.
+    @ViewBuilder
+    private var reminderOfferBanner: some View {
+        let reminders = ReminderStanding.shared
+        if !voiceUpgradeVisible && reminders.suggestsBanner {
+            HomeBanner(icon: "bell",
+                       title: "home.reminderOffer.title",
+                       subtitle: "home.reminderOffer.body",
+                       action: { reminders.choose(mode: .usual, setMinutes: reminders.setMinutes, model: model) },
+                       dismiss: { reminders.dismissBanner() })
+        }
+    }
+}
+
+/// A compact, dismissible Home nudge: an icon, a headline and hint, and a close button.
+private struct HomeBanner: View {
+    let icon: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+    let action: () -> Void
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Theme.spacing.md) {
+            Button(action: action) {
+                HStack(alignment: .top, spacing: Theme.spacing.md) {
+                    Image(systemName: icon)
+                        .foregroundStyle(Theme.colors.accent)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: Theme.spacing.xs) {
+                        Text(title)
+                            .font(Theme.typography.headline)
+                            .foregroundStyle(Theme.colors.textPrimary)
+                        Text(subtitle)
+                            .font(Theme.typography.caption)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Button {
+                withAnimation { dismiss() }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.caption)
+                    .foregroundStyle(Theme.colors.textSecondary)
+            }
+            .accessibilityLabel(Text("common.dismiss"))
+        }
+        .panelSurface()
     }
 }
 

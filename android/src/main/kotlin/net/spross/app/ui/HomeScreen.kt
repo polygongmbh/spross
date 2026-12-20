@@ -81,6 +81,7 @@ fun HomeScreen(model: AppModel) {
                         HomeSection.Header -> PageTitle(hello)
                         // The voice hint is iOS's alone.
                         HomeSection.VoiceUpgrade -> Unit
+                        HomeSection.ReminderOffer -> if (model.reminders.suggestsBanner) ReminderOfferBanner(model)
                         HomeSection.Day -> when (card) {
                             HomeCard.Failure -> StateCard(
                                 emoji = "🫤",

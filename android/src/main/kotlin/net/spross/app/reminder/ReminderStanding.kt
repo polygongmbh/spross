@@ -25,6 +25,17 @@ class ReminderStanding(private val context: Context, private val store: Reminder
     var paused by mutableStateOf(false)
         private set
 
+    var bannerDismissed by mutableStateOf(store.bannerDismissed)
+        private set
+
+    /** Whether Home offers to turn on reminders: off until chosen, and never asked again once dismissed. */
+    val suggestsBanner: Boolean get() = mode == ReminderMode.Off && !bannerDismissed
+
+    fun dismissBanner() {
+        bannerDismissed = true
+        store.bannerDismissed = true
+    }
+
     fun choose(mode: ReminderMode, setMinutes: List<Int>, nowEpochMillis: Long) {
         val sorted = setMinutes.distinct().sorted()
         store.set(mode, sorted, nowEpochMillis)

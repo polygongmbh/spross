@@ -20,10 +20,20 @@ final class ReminderStanding {
     private(set) var paused = false
     /// Whether the system lets the app post notifications at all.
     private(set) var allowed = true
+    private(set) var bannerDismissed: Bool
 
     private init() {
         mode = Self.storedMode
         setMinutes = Self.storedMinutes
+        bannerDismissed = UserDefaults.standard.bool(forKey: Keys.bannerDismissed)
+    }
+
+    /// Whether Home offers to turn on reminders: off until chosen, and never asked again once dismissed.
+    var suggestsBanner: Bool { mode == .off && !bannerDismissed }
+
+    func dismissBanner() {
+        bannerDismissed = true
+        UserDefaults.standard.set(true, forKey: Keys.bannerDismissed)
     }
 
     /// Takes the learner's choice, asks for the system's permission where a reminder is turned on,
@@ -110,5 +120,6 @@ final class ReminderStanding {
         static let mode = "reminder.mode"
         static let times = "reminder.times"
         static let enabledAt = "reminder.enabledAt"
+        static let bannerDismissed = "reminder.bannerDismissed"
     }
 }
