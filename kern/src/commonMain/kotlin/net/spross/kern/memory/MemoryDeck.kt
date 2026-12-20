@@ -250,7 +250,8 @@ class MemoryPool internal constructor(
             MemoryDeck.Met -> WordStanding.interleaved(box, met.mixed())
             MemoryDeck.Shaky -> {
                 val struggling = met.filter { WordStanding.of(box.scheduling.getValue(it)) == WordStanding.Struggling }.mixed()
-                (0 until maxOf(struggling.size, upcoming.size)).flatMap { listOfNotNull(struggling.getOrNull(it), upcoming.getOrNull(it)) }
+                val next = upcoming.take(UPCOMING_SHUFFLED).mixed() + upcoming.drop(UPCOMING_SHUFFLED)
+                (0 until maxOf(struggling.size, next.size)).flatMap { listOfNotNull(struggling.getOrNull(it), next.getOrNull(it)) }
             }
             MemoryDeck.Everything -> words.map { it.id }.mixed()
             MemoryDeck.Mix -> WordStanding.interleaved(box, met.mixed()) + upcoming
@@ -344,6 +345,9 @@ class MemoryPool internal constructor(
 
         /** The most areas not yet started the deck choices reach ahead to. */
         private const val NEXT_AREAS: Int = 2
+
+        /** The words up next a shaky board draws from at random, so a replay deals others: two of the largest boards. */
+        private const val UPCOMING_SHUFFLED: Int = 30
 
         /** The met words the met deck waits for before it is offered. */
         const val MET_MINIMUM: Int = 30

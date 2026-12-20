@@ -203,7 +203,9 @@ class MemoryGameTests {
     @Test
     fun theShakyDeckDealsStrugglingAndUpcomingWords() {
         val game = assertNotNull(MemoryPool.of(null, box(struggling = setOf(2, 5), met = 10)).deal(setup(deck = MemoryDeck.Shaky), seed = 6))
-        assertEquals(setOf(2, 5, 11, 12, 13, 14).map { Box.id(it) }.toSet(), game.words())
+        val words = game.words()
+        assertTrue(Box.id(2) in words && Box.id(5) in words)
+        assertTrue((words - setOf(Box.id(2), Box.id(5))).all { it in (11..20).map(Box::id) })
     }
 
     @Test
