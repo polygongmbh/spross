@@ -25,6 +25,12 @@
   "whats-your-name": { "text": "Як вас звуть?" },
   "my-name-is": { "text": "Мене́ звуть …" },
   "yes": { "text": "Так." },
-  "no": { "text": "Ні." }
+  "no": { "text": "Ні." },
+  "of-course": { "text": "Звича́йно!", "teaches": ["Зві́сно!"] },
+  "exactly": { "text": "То́чно!" },
+  "me-too": { "text": "Я теж.", "accepts": ["Я також."] },
+  "really": { "text": "Спра́вді?" },
+  "it-doesnt-matter": { "text": "Нічо́го страшно́го." },
+  "just-a-moment": { "text": "Хвили́нку!" }
  }
 }

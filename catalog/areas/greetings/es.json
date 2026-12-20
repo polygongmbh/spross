@@ -39,6 +39,12 @@
   "whats-your-name": { "text": "¿Cómo se llama usted?", "accepts": ["¿Cómo se llama?", "¿Cómo te llamas?"] },
   "my-name-is": { "text": "Me llamo …" },
   "yes": { "text": "Sí." },
-  "no": { "text": "No." }
+  "no": { "text": "No." },
+  "of-course": { "text": "¡Claro!", "teaches": ["¡Por supuesto!"] },
+  "exactly": { "text": "¡Exacto!" },
+  "me-too": { "text": "Yo también." },
+  "really": { "text": "¿De verdad?", "accepts": ["¿En serio?"] },
+  "it-doesnt-matter": { "text": "No importa.", "accepts": ["No pasa nada."] },
+  "just-a-moment": { "text": "¡Un momento!" }
  }
 }

@@ -47,6 +47,12 @@
   "whats-your-name": { "text": "Unaitwaje?", "accepts": ["Unaitwa nani?"] },
   "my-name-is": { "text": "Naitwa …" },
   "yes": { "text": "Ndiyo." },
-  "no": { "text": "Hapana." }
+  "no": { "text": "Hapana." },
+  "of-course": { "text": "Bila shaka!" },
+  "exactly": { "text": "Hasa!", "teaches": ["Kabisa!"] },
+  "me-too": { "text": "Mimi pia." },
+  "really": { "text": "Kweli?" },
+  "it-doesnt-matter": { "text": "Haidhuru." },
+  "just-a-moment": { "text": "Dakika moja!" }
  }
 }
