@@ -1728,18 +1728,6 @@
       "sha256": "543a793be5b59c0e59e85aae472e1478bc89e300431a222a92ff2451d6b68731",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-apagar.wav"
     },
-    "aparecer": {
-      "author": "AdrianAbdulBaha",
-      "file": "words/aparecer.mp3",
-      "gain": 3.4,
-      "gate": -73.1,
-      "lead": 250,
-      "matches": "aparecer",
-      "mos": 3.33,
-      "pesq": 2.74,
-      "sha256": "9aed58d9fa6088b3c7f7450983477daf927c0a19378cd3fc68d3c56a12c9c3de",
-      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-aparecer.wav"
-    },
     "apellido": {
       "author": "Anonymât",
       "file": "words/apellido.mp3",
@@ -3695,18 +3683,6 @@
       "sha256": "659a122a062561625ca955396afb33cfc2870b9acec9bb576b22e35a08a35fa4",
       "source": "LL-Q1321 (spa)-Wikipedian-walker-defensivo.wav"
     },
-    "dejar": {
-      "author": "GlyphEnjoyer",
-      "file": "words/dejar.mp3",
-      "gain": -0.6,
-      "gate": -85.1,
-      "lead": 60,
-      "matches": "dejar",
-      "mos": 2.96,
-      "pesq": 3.68,
-      "sha256": "22b6bc11b6779638bb60cb5a04e59e10e83b0896ef46980b76d97ab2c928cbad",
-      "source": "LL-Q1321 (spa)-GlyphEnjoyer-dejar.wav"
-    },
     "demasiado": {
       "author": "GlyphEnjoyer",
       "file": "words/demasiado.mp3",
@@ -5598,18 +5574,6 @@
       "pesq": 2.98,
       "sha256": "5b14e92d8a98aadab05c04289376751c0b9c6bb92e0946b9109e5aec71911d2c",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-ira.wav"
-    },
-    "irse": {
-      "author": "Marreromarco",
-      "file": "words/irse.mp3",
-      "gain": 4.6,
-      "gate": -59.1,
-      "lead": 220,
-      "matches": "irse",
-      "mos": 1.72,
-      "pesq": 1.36,
-      "sha256": "2874f9cc771cc0984c3f4510343daa4767dd82b5f4f4b726a389bc5ded25afcc",
-      "source": "LL-Q1321 (spa)-Marreromarco-irse.wav"
     },
     "isla": {
       "author": "GlyphEnjoyer",

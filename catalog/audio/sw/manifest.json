@@ -6459,18 +6459,6 @@
       "sha256": "e91594c2ba178c0a00e55744ac0ddd158d772fc3561eadb96d2a60f97d416e42",
       "source": "Sw-ke-kuthibitisha.flac"
     },
-    "kutoka": {
-      "author": "Waithera Were",
-      "file": "words/kutoka.mp3",
-      "gain": -3.9,
-      "gate": -63.1,
-      "lead": 10,
-      "matches": "kutoka",
-      "mos": 3.07,
-      "pesq": 3.82,
-      "sha256": "1d07e58441352392d56c7a3a851f49f0ffb47f8953fc5c88e50197e426b39bb5",
-      "source": "Sw-ke-Kutoka.flac"
-    },
     "kutokea": {
       "author": "Waithera Were",
       "file": "words/kutokea.mp3",

@@ -27,15 +27,12 @@
   "to-look": { "text": "schauen" },
   "to-stop": { "text": "aufhören" },
   "to-come-back": { "text": "zurückkommen" },
-  "to-go-away": { "text": "weggehen" },
   "to-have-to": { "text": "müssen" },
   "to-put": {
    "text": "legen",
    "teaches": ["stellen"],
    "notes": { "de": "legen: liegend (das Buch auf den Tisch) · stellen: stehend (die Tasse auf den Tisch)." }
   },
-  "to-become": { "text": "werden" },
-  "to-appear": { "text": "erscheinen", "accepts": ["auftauchen"] },
   "to-help": {
    "text": "helfen",
    "notes": {
@@ -46,7 +43,6 @@
   },
   "to-receive": { "text": "bekommen" },
   "to-bring": { "text": "mitbringen" },
-  "to-leave": { "text": "verlassen" },
   "to-think": { "text": "denken" },
   "do-you-have-water": { "text": "Haben Sie Wasser?", "accepts": ["Hast du Wasser?"], "orders": ["Sie haben Wasser?"] },
   "where-are-you-from": { "text": "Woher kommen Sie?", "accepts": ["Woher kommst du?"] },

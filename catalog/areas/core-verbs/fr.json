@@ -54,11 +54,8 @@
    "notes": { "fr": "arrêter de fumer · le bus s'arrête ici." }
   },
   "to-come-back": { "text": "revenir" },
-  "to-go-away": { "text": "s'en aller", "notes": { "fr": "je m'en vais, il s'en va." } },
   "to-have-to": { "text": "devoir" },
   "to-put": { "text": "mettre" },
-  "to-become": { "text": "devenir" },
-  "to-appear": { "text": "apparaître" },
   "to-help": { "text": "aider" },
   "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
   "to-bring": {
@@ -67,10 +64,6 @@
     "fr": "apporter un papier, un gâteau · amener un enfant, un ami.",
     "de": "apporter für Sachen, amener für Personen."
    }
-  },
-  "to-leave": {
-   "text": "quitter",
-   "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
   },
   "to-think": { "text": "penser", "notes": { "fr": "penser à toi · je pense que c'est vrai." } },
   "do-you-have-water": {

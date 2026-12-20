@@ -2392,19 +2392,6 @@
       "sha256": "de7f49a490d7f4ca1751f6d0dddb1a4228e8e240c70754c05200f57408db4bf7",
       "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-aperto.wav"
     },
-    "apparire": {
-      "author": "Crunchy Cloaky Crackdown",
-      "cap": 1.4,
-      "file": "words/apparire.mp3",
-      "gain": 7.5,
-      "gate": -83.6,
-      "lead": 180,
-      "matches": "apparire",
-      "mos": 3.1,
-      "pesq": 3.68,
-      "sha256": "66280a59b24935c9052df768b499cc46aa88991a1d7dfc489a244b8b885d070a",
-      "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-apparire.wav"
-    },
     "appartamento": {
       "author": "LangPao",
       "file": "words/appartamento.mp3",
@@ -6111,17 +6098,6 @@
       "pesq": 3.97,
       "sha256": "c3b405de2b620c64b378f8d9c5979cc3b7cfae12b5a54ff18ca56ef3848675d2",
       "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-lampada.wav"
-    },
-    "lasciare": {
-      "author": "LangPao",
-      "file": "words/lasciare.mp3",
-      "gain": 0.6,
-      "lead": 210,
-      "matches": "lasciare",
-      "mos": 3.31,
-      "pesq": 3.1,
-      "sha256": "59cdfef6643b1e7f593987fedc4cf238d838017c3998b84cf78f2a0f0cc760a6",
-      "source": "LL-Q652 (ita)-LangPao-lasciare.wav"
     },
     "latte": {
       "author": "Accurimbono",

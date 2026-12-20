@@ -49,16 +49,9 @@
     "de": "legen, stellen, setzen: weka hapa = leg es hier hin."
    }
   },
-  "to-become": { "text": "kuwa" },
-  "to-appear": { "text": "kutokea", "accepts": ["kujitokeza"] },
   "to-help": { "text": "kusaidia" },
   "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },
-  "to-leave": {
-   "text": "kutoka",
-   "accepts": ["kuacha"],
-   "notes": { "sw": "kutoka nyumbani, kutoka kazini · Unatoka wapi? = nchi yako" }
-  },
   "to-think": { "text": "kufikiri", "notes": { "sw": "Nafikiri · kufikiria jambo = kulitafakari" } },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },

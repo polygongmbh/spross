@@ -2542,18 +2542,6 @@
       "sha256": "6d4945838f830951989501f1b80f3e24970345ff4c186ecac2a291cfcad57489",
       "source": "LL-Q150 (fra)-Lepticed7-annuler.wav"
     },
-    "apparaître": {
-      "author": "Vion Nicolas",
-      "file": "words/apparau00eetre.mp3",
-      "gain": -4.6,
-      "gate": -64.4,
-      "lead": 160,
-      "matches": "apparaître",
-      "mos": 3.23,
-      "pesq": 3.94,
-      "sha256": "4fcb1f6b2ecf8f52def18e384880cf066394818c15c257636e04f45e5f0d124c",
-      "source": "Fr-apparaître.ogg"
-    },
     "appartement": {
       "author": "Poslovitch",
       "file": "words/appartement.mp3",
@@ -11578,19 +11566,6 @@
       "sha256": "bf38b777f25f4b2ff262c65f2c500daffa9f84a7e1c4e3576c5ee0c4df611db4",
       "source": "LL-Q150 (fra)-Mecanautes-Qui.wav"
     },
-    "quitter": {
-      "author": "Vion Nicolas",
-      "cap": 0.1,
-      "file": "words/quitter.mp3",
-      "gain": 3.8,
-      "gate": -65.2,
-      "lead": 200,
-      "matches": "quitter",
-      "mos": 3.05,
-      "pesq": 3.05,
-      "sha256": "f1e5a8e9c0333eb5dd4ad0891c6f02e0c02c677d08fdc6554d5cc5eb4474dfab",
-      "source": "Fr-quitter.ogg"
-    },
     "quoi": {
       "author": "Touam",
       "file": "words/quoi.mp3",
@@ -12256,18 +12231,6 @@
       "pesq": 2.58,
       "sha256": "14a0a3ddc2f37e1d848985c677693876b1082695f5b8aae445dae0f7065965ac",
       "source": "LL-Q150 (fra)-Poslovitch-s'asseoir.wav"
-    },
-    "s'en aller": {
-      "author": "WikiLucas00",
-      "file": "words/su0027en_aller.mp3",
-      "gain": 2.5,
-      "gate": -78.9,
-      "lead": 140,
-      "matches": "s'en aller",
-      "mos": 3.03,
-      "pesq": 2.95,
-      "sha256": "ef746a1edc430ef05bc9aa62ae0ae63092ac4e8605603ebc99f5dc233252e121",
-      "source": "LL-Q150 (fra)-WikiLucas00-s'en aller.wav"
     },
     "s'endormir": {
       "author": "Poslovitch",

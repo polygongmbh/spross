@@ -9943,18 +9943,6 @@
       "sha256": "f0048ba51903cb7dc01ae42d2e54e379b5a917dd35ff15423c7ab3c86bd77406",
       "source": "De-erreichen2.ogg"
     },
-    "erscheinen": {
-      "author": "Jeuwre",
-      "end": 1510,
-      "file": "words/erscheinen.mp3",
-      "gain": -4.7,
-      "lead": 440,
-      "matches": "erscheinen",
-      "mos": 3.4,
-      "pesq": 3.78,
-      "sha256": "eead18c81ccfe45cb761f59881884bb52101870455e6e09850a56154283640f5",
-      "source": "De-Erscheinen.ogg"
-    },
     "erste": {
       "author": "Jeuwre",
       "end": 1620,
@@ -22192,18 +22180,6 @@
       "sha256": "b6f352461e29404f1748a088813ffb3d276454e17a4f29cd762f9e9870acea02",
       "source": "De-Verkäuferinnen.ogg"
     },
-    "verlassen": {
-      "author": "Jeuwre",
-      "end": 1380,
-      "file": "words/verlassen.mp3",
-      "gain": -1.4,
-      "lead": 410,
-      "matches": "verlassen",
-      "mos": 3.19,
-      "pesq": 3.42,
-      "sha256": "f94a60b93dcb97706903123a9098e3840aa127de9e874e4a8a92e3fae177b5c2",
-      "source": "De-verlassen2.ogg"
-    },
     "verletzen": {
       "author": "Jeuwre",
       "end": 1640,
@@ -22976,19 +22952,6 @@
       "pesq": 3.06,
       "sha256": "c58c7ebe7857c830b63f333adce243304209d44de743f5fbe9659d730066677f",
       "source": "De-wegen.ogg"
-    },
-    "weggehen": {
-      "author": "Jeuwre",
-      "cap": 1.3,
-      "end": 1670,
-      "file": "words/weggehen.mp3",
-      "gain": 2.1,
-      "lead": 490,
-      "matches": "weggehen",
-      "mos": 3.01,
-      "pesq": 3.55,
-      "sha256": "1edd05a0e3c05e7b7690e70dae38f0b1d0b7d9ea8c05df6482a2495f24153b56",
-      "source": "De-weggehen2.ogg"
     },
     "wegwerfen": {
       "author": "Jeuwre",

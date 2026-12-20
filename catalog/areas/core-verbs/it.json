@@ -54,19 +54,11 @@
    "notes": { "it": "smettere di fumare · smettere di parlare." }
   },
   "to-come-back": { "text": "tornare" },
-  "to-go-away": { "text": "andare via" },
   "to-have-to": { "text": "dovere" },
   "to-put": { "text": "mettere" },
-  "to-become": { "text": "diventare" },
-  "to-appear": { "text": "apparire", "accepts": ["comparire"] },
   "to-help": { "text": "aiutare" },
   "to-receive": { "text": "ricevere", "teaches": ["ottenere"] },
   "to-bring": { "text": "portare con sé", "accepts": ["portare"] },
-  "to-leave": {
-   "text": "lasciare",
-   "teaches": ["abbandonare"],
-   "notes": { "it": "lasciare il lavoro è smettere · da un posto si esce." }
-  },
   "to-think": { "text": "pensare", "notes": { "it": "penso a te · penso che tu sia a casa." } },
   "do-you-have-water": { "text": "Ha acqua?", "accepts": ["Ha dell'acqua?", "Avete acqua?", "Hai acqua?"] },
   "where-are-you-from": {

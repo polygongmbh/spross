@@ -2168,18 +2168,6 @@
       "sha256": "fb7effb29baf41b155d48b6bd4080940504e55e9e63a75c78bbcd03b69d3735a",
       "source": "LL-Q143 (epo)-Lepticed7-apendico.wav"
     },
-    "aperi": {
-      "author": "Lepticed7",
-      "file": "words/aperi.mp3",
-      "gain": 11.7,
-      "gate": -80.9,
-      "lead": 170,
-      "matches": "aperi",
-      "mos": 2.83,
-      "pesq": 1.7,
-      "sha256": "700df6a19c973671e3b20e1ccec3f541b9a883b5ea39f17b8c40380de3d81941",
-      "source": "LL-Q143 (epo)-Lepticed7-aperi.wav"
-    },
     "apoteko": {
       "author": "Lepticed7",
       "file": "words/apoteko.mp3",
@@ -4409,19 +4397,6 @@
       "sha256": "9e6012b2028cba6224ae98c6a869684c415243fc22d9bb53fbb1d14d0a588490",
       "source": "LL-Q143 (epo)-Lepticed7-forigi.wav"
     },
-    "foriri": {
-      "author": "Lepticed7",
-      "cap": 0.1,
-      "file": "words/foriri.mp3",
-      "gain": 3.2,
-      "gate": -73.2,
-      "lead": 150,
-      "matches": "foriri",
-      "mos": 2.47,
-      "pesq": 2.93,
-      "sha256": "2814700a926c3f44ffdcb5cb73523d693bad2d9644963699485ace2a8293989b",
-      "source": "LL-Q143 (epo)-Lepticed7-foriri.wav"
-    },
     "forko": {
       "author": "Lepticed7",
       "file": "words/forko.mp3",
@@ -4433,19 +4408,6 @@
       "pesq": 3.2,
       "sha256": "a4a413f525916d25971d61edbee202d25ed5abdb360c2dcd88be5627f696a999",
       "source": "LL-Q143 (epo)-Lepticed7-forko.wav"
-    },
-    "forlasi": {
-      "author": "Lepticed7",
-      "cap": 0.4,
-      "file": "words/forlasi.mp3",
-      "gain": 4.0,
-      "gate": -73.3,
-      "lead": 210,
-      "matches": "forlasi",
-      "mos": 2.96,
-      "pesq": 1.94,
-      "sha256": "a5962739ff302607c3d64fef4d4073e1cd03a3ed85ca9ad2c6db11a43aa93c7d",
-      "source": "LL-Q143 (epo)-Lepticed7-forlasi.wav"
     },
     "formularo": {
       "author": "Lepticed7",

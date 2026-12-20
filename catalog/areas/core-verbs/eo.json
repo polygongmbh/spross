@@ -35,18 +35,14 @@
    }
   },
   "to-come-back": { "text": "reveni" },
-  "to-go-away": { "text": "foriri" },
   "to-have-to": { "text": "devi" },
   "to-put": { "text": "meti" },
-  "to-become": { "text": "fariĝi" },
-  "to-appear": { "text": "aperi" },
   "to-help": { "text": "helpi" },
   "to-receive": {
    "text": "ricevi",
    "notes": { "eo": "iu donas kaj vi ricevas · akiri estas mem havigi al si ion." }
   },
   "to-bring": { "text": "kunporti" },
-  "to-leave": { "text": "forlasi" },
   "to-think": { "text": "pensi", "notes": { "eo": "pensi pri io · pensi ke io estas vera." } },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },

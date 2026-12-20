@@ -4571,18 +4571,6 @@
       "sha256": "757d56d9ac410f34ad9bb24d3bddf02ca16a6e17a9465acab1a7e07612d40787",
       "source": "Uk-з.ogg"
     },
-    "з'яви́тися": {
-      "author": "Галя Раптова, Nicolas Vion",
-      "file": "words/u0437u0027u044fu0432u0438u0301u0442u0438u0441u044f.mp3",
-      "gain": -2.3,
-      "gate": -62.3,
-      "lead": 220,
-      "matches": "з'яви́тися",
-      "mos": 3.02,
-      "pesq": 3.62,
-      "sha256": "bacc68c17582ac7848fa6a08064ea607b81387640eb3ecc7d0c00c9e554b6848",
-      "source": "Uk-з'явитися.ogg"
-    },
     "за": {
       "author": "Галя Раптова, Nicolas Vion",
       "file": "words/u0437u0430.mp3",
@@ -4723,17 +4711,6 @@
       "pesq": 3.67,
       "sha256": "f3e4760f67abdbe5ad30e27ed9ebeed16470304da7a4a9e54a7e55a9910f8d46",
       "source": "Uk-закінчувати.ogg"
-    },
-    "залиша́ти": {
-      "author": "Галя Раптова, Nicolas Vion",
-      "file": "words/u0437u0430u043bu0438u0448u0430u0301u0442u0438.mp3",
-      "gate": -60.1,
-      "lead": 250,
-      "matches": "залиша́ти",
-      "mos": 3.31,
-      "pesq": 3.61,
-      "sha256": "83b65afa5177870812c2b7e7fcdd1de85403db4363650571aa315d51f4febcd0",
-      "source": "Uk-залишати.ogg"
     },
     "залюбки́": {
       "author": "Галя Раптова, Nicolas Vion",

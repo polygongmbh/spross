@@ -46,23 +46,11 @@
    "notes": { "es": "Con infinitivo detrás: dejar de fumar." }
   },
   "to-come-back": { "text": "volver" },
-  "to-go-away": { "text": "irse" },
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
   "to-put": { "text": "poner" },
-  "to-become": {
-   "text": "volverse",
-   "teaches": ["ponerse", "hacerse"],
-   "notes": { "es": "ponerse rojo · volverse loco · hacerse médico." }
-  },
-  "to-appear": { "text": "aparecer" },
   "to-help": { "text": "ayudar" },
   "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
   "to-bring": { "text": "traer" },
-  "to-leave": {
-   "text": "dejar",
-   "teaches": ["abandonar"],
-   "notes": { "es": "dejar el trabajo, dejar las llaves en casa." }
-  },
   "to-think": { "text": "pensar", "notes": { "es": "pensar en alguien · pensar que algo es así." } },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
   "where-are-you-from": {
