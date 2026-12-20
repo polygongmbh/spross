@@ -37,6 +37,7 @@
  { "slug": "young", "kind": "adjective" },
  { "slug": "important", "kind": "adjective", "emoji": "❗" },
  { "slug": "ready", "kind": "adjective", "emoji": "✅" },
+ { "slug": "finished", "kind": "adjective" },
  { "slug": "broken", "kind": "adjective" },
  { "slug": "possible", "kind": "adjective" },
  { "slug": "allowed", "kind": "adjective" },

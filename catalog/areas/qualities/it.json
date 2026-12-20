@@ -95,13 +95,13 @@
   "important": { "text": "importante" },
   "ready": {
    "text": "pronto",
-   "accepts": ["finito"],
    "forms": { "f": "pronta" },
    "notes": {
     "it": "sono pronto = posso partire · ho finito = ho terminato.",
     "de": "sono pronto = ich bin fertig (bereit); ho finito = ich bin fertig (damit)."
    }
   },
+  "finished": { "text": "finito", "forms": { "f": "finita" } },
   "broken": {
    "text": "rotto",
    "accepts": ["guasto"],

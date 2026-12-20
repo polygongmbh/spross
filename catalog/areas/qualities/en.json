@@ -61,6 +61,7 @@
   "young": { "text": "young" },
   "important": { "text": "important" },
   "ready": { "text": "ready" },
+  "finished": { "text": "finished", "teaches": ["done"] },
   "broken": { "text": "broken" },
   "possible": { "text": "possible" },
   "allowed": { "text": "allowed" },

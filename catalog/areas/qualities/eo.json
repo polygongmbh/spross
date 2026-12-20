@@ -75,7 +75,8 @@
   "liquid": { "text": "likva" },
   "young": { "text": "juna" },
   "important": { "text": "grava" },
-  "ready": { "text": "preta", "accepts": ["finita"] },
+  "ready": { "text": "preta" },
+  "finished": { "text": "finita" },
   "broken": {
    "text": "difektita",
    "accepts": ["rompita", "difekta"],

@@ -43,6 +43,7 @@
   "young": { "text": "jung" },
   "important": { "text": "wichtig" },
   "ready": { "text": "fertig" },
+  "finished": { "text": "fertig" },
   "broken": { "text": "kaputt", "accepts": ["defekt"] },
   "possible": { "text": "möglich" },
   "allowed": { "text": "erlaubt" },

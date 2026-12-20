@@ -104,6 +104,7 @@
   "young": { "text": "-changa", "teaches": ["mchanga", "wachanga", "kichanga", "vichanga"] },
   "important": { "text": "muhimu" },
   "ready": { "text": "tayari" },
+  "finished": { "text": "tayari" },
   "broken": { "text": "-bovu", "teaches": ["mbovu", "wabovu", "kibovu", "vibovu", "mabovu", "mibovu"] },
   "soft": { "text": "laini" },
   "round": {

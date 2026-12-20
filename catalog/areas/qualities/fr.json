@@ -107,13 +107,13 @@
   "important": { "text": "important", "forms": { "f": "importante" } },
   "ready": {
    "text": "prêt",
-   "accepts": ["fini", "finie", "terminé", "terminée"],
    "forms": { "f": "prête" },
    "notes": {
     "fr": "je suis prêt, le repas est prêt · un travail fini est terminé.",
     "de": "prêt heißt „bereit“: je suis prêt. Fertig im Sinne von beendet ist fini oder terminé."
    }
   },
+  "finished": { "text": "fini", "accepts": ["terminé", "terminée"], "forms": { "f": "finie" } },
   "broken": {
    "text": "cassé",
    "accepts": ["en panne", "abîmé"],

@@ -46,6 +46,7 @@
   "young": { "text": "молоди́й", "forms": { "f": "молода́" } },
   "important": { "text": "важли́вий" },
   "ready": { "text": "гото́вий" },
+  "finished": { "text": "закі́нчений" },
   "broken": { "text": "зла́маний", "accepts": ["поламаний"] },
   "possible": { "text": "можли́вий" },
   "allowed": { "text": "дозво́лений" },

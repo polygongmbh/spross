@@ -96,9 +96,9 @@
   "important": { "text": "importante" },
   "ready": {
    "text": "listo",
-   "accepts": ["terminado", "acabado"],
    "notes": { "es": "Con estar: ya estoy listo · ser listo es tener inteligencia." }
   },
+  "finished": { "text": "terminado", "accepts": ["acabado", "acabada"], "forms": { "f": "terminada" } },
   "broken": {
    "text": "roto",
    "accepts": ["estropeado", "averiado"],
