@@ -124,9 +124,9 @@ fun MemoryScreen(model: AppModel) {
                 Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             }
             val offered = MemorySize.offered(boardWidth.value.toDouble(), boardHeight.value.toDouble(), Theme.spacing.sm.value.toDouble())
-            MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) {
-                model.memoryRecords.keepTable(setup)
-                game = pool.deal(setup, model.now())
+            MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) { picked ->
+                model.memoryRecords.keepTable(picked)
+                game = pool.deal(picked, model.now())
                 deals += 1
             }
         }

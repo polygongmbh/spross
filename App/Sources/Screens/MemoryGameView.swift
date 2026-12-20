@@ -30,9 +30,9 @@ struct MemoryGameView: View {
             } else {
                 NavigationStack {
                     if let pool, let setup {
-                        MemorySetupView(model: model, pool: pool, window: window, setup: Binding(get: { setup }, set: { self.setup = $0 })) {
-                            model.rememberMemoryTable(setup)
-                            game = pool.deal(setup: setup, seed: Date().epochMillis)
+                        MemorySetupView(model: model, pool: pool, window: window, setup: Binding(get: { setup }, set: { self.setup = $0 })) { picked in
+                            model.rememberMemoryTable(picked)
+                            game = pool.deal(setup: picked, seed: Date().epochMillis)
                         }
                         .navigationTitle(Text("memory.title"))
                         .navigationBarTitleDisplayMode(.inline)

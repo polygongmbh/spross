@@ -33,6 +33,9 @@ enum class MemoryFaces {
     Pictures,
     ;
 
+    /** Whether an open board can show these faces: two halves sharing one picture would match at sight. */
+    val playsOpen: Boolean get() = this != WordsWithPictures
+
     /** The words picking these faces deals from: every word with pictures, the shaky and new ones by picture, the met ones by word alone. */
     val deck: MemoryDeck
         get() = when (this) {
@@ -114,9 +117,6 @@ data class MemorySetup(
         return copy(players = padded.take(seated), benched = padded.drop(seated), open = count <= 0)
     }
 
-    /** The setup in a window that [offered] these sizes ([MemorySize.offered]): a board it no longer offers steps down to the largest it does. */
-    fun within(offered: List<MemorySize>): MemorySetup = if (size in offered) this else copy(size = offered.last())
-
     /**
      * The table as the device keeps it under [TABLE_KEY] once a board is dealt, for [opening] to seat again:
      * the seat count ([seats]), then every name, the seated ones first.
@@ -141,7 +141,7 @@ data class MemorySetup(
             val lines = remembered?.split('\n') ?: return solo
             val count = lines.first().toIntOrNull() ?: return solo
             val names = lines.drop(1).take(MAX_PLAYERS).map { MemoryPlayer(it.trim().ifEmpty { null }) }
-            return solo.copy(players = emptyList(), benched = names).seating(count)
+            return pool.seating(solo.copy(players = emptyList(), benched = names), count)
         }
     }
 }
@@ -221,9 +221,25 @@ class MemoryPool internal constructor(
         return setup.copy(faces = faces, deck = deck)
     }
 
-    /** The faces [deck] can fill the smallest board with in [translation]; the platform greys the others. */
-    fun faces(deck: MemoryDeck, translation: Language): List<MemoryFaces> =
-        MemoryFaces.entries.filter { MemorySize.Small in sizes(deck, translation, it, MemorySize.entries) }
+    /**
+     * The faces [deck] can fill the smallest board with in [translation]; the platform greys the others.
+     * An [open] board leaves out [MemoryFaces.WordsWithPictures], whose halves share a picture and match at sight.
+     */
+    fun faces(deck: MemoryDeck, translation: Language, open: Boolean = false): List<MemoryFaces> =
+        MemoryFaces.entries.filter { (!open || it.playsOpen) && MemorySize.Small in sizes(deck, translation, it, MemorySize.entries) }
+
+    /** [setup] with [count] seats ([MemorySetup.seating]); opening the board turns faces it cannot show open to word and picture. */
+    fun seating(setup: MemorySetup, count: Int): MemorySetup {
+        val seated = setup.seating(count)
+        return if (seated.open && !seated.faces.playsOpen) facing(seated, MemoryFaces.Pictures) else seated
+    }
+
+    /** The game [faces] start: [setup] dealt from the words they suit ([facing]) on the largest board they fill ([fitted]). */
+    fun preset(setup: MemorySetup, faces: MemoryFaces, offered: List<MemorySize>): MemorySetup? = fitted(facing(setup, faces), offered)
+
+    /** [setup] on the largest board among [offered] its words fill; null where they fill none. */
+    fun fitted(setup: MemorySetup, offered: List<MemorySize>): MemorySetup? =
+        sizes(setup.deck, setup.translation, setup.faces, offered).lastOrNull()?.let { setup.copy(size = it) }
 
     /** Whether enough words are met for a game of them alone to feel like the owner's own. */
     private val metReady: Boolean get() = met.size >= MET_MINIMUM

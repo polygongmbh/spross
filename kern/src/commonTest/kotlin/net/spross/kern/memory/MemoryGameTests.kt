@@ -216,6 +216,22 @@ class MemoryGameTests {
     }
 
     /** On an open board every card shows, a second tap lets a picked card go, and a miss is let go sooner. */
+    /** A game's faces bring their words and the largest board those fill: nine words fill eight pairs. */
+    @Test
+    fun aPresetTakesTheLargestBoardItsWordsFill() {
+        val pool = MemoryPool.of(null, box(words = 9))
+        assertEquals(MemorySize.Medium, pool.preset(setup(), MemoryFaces.Words, MemorySize.entries)?.size)
+    }
+
+    /** Laying the board open turns word-with-picture faces, whose halves match at sight, to word and picture. */
+    @Test
+    fun anOpenBoardShowsWordAndPicture() {
+        val pool = MemoryPool.of(null, box())
+        val open = pool.seating(setup(faces = MemoryFaces.WordsWithPictures, deck = MemoryDeck.Everything), 0)
+        assertTrue(open.open)
+        assertEquals(MemoryFaces.Pictures, open.faces)
+    }
+
     @Test
     fun anOpenBoardIsPlayedByPicking() {
         val open = assertNotNull(MemoryPool.of(null, box()).deal(setup().seating(0), seed = 1))

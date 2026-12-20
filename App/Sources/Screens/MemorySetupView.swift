@@ -1,24 +1,23 @@
 import SwiftUI
 import SprossKern
 
-/// What a memory game is played with: how many players and their names, which words it is dealt from, the faces,
-/// the one language the board's translations are in, and the board size.
-/// Which sizes the words can fill is kern's (`MemoryPool.sizes`), as are the decks (`MemoryPool.areas`), the faces they fill (`MemoryPool.faces`)
-/// and the translation languages (`MemoryPool.languages`).
+/// What a memory game is played with: how many players and their names, then a game to start —
+/// one of three ready games (`MemoryPool.preset`), or the faces, translation and words picked by hand under Customize.
+/// The board is always the largest the words fill in this window (`MemoryPool.fitted`); which faces, decks and languages there are is kern's.
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
     let window: CGSize?
     @Binding var setup: MemorySetup
-    let play: () -> Void
+    let play: (MemorySetup) -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.windowPanes) private var panes
+    @State private var customizing = false
 
     var body: some View {
-        let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, offered: offered)
-        let playable = sizes.contains(setup.size)
+        let custom = pool.fitted(setup: setup, offered: offered)
         Form {
             Section {
                 LabeledContent("memory.setup.players") {
@@ -32,49 +31,44 @@ struct MemorySetupView: View {
                 if setup.players.count > 1 {
                     ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
-                if setup.faces != .pictures {
-                    Picker("memory.setup.translation", selection: translation) {
-                        ForEach(pool.languages, id: \.self) { code in
-                            Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                }
-                Picker("memory.setup.size", selection: size) {
-                    ForEach(offered, id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
-                }
-                .pickerStyle(.segmented)
             }
             Section {
-                facesTiles
-                Picker("memory.setup.deck", selection: deck) {
-                    ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
-                }
-                .pickerStyle(.wheel)
-                .frame(height: Self.wheelHeight)
-                .clipped()
-            } header: {
-                HStack {
-                    Text("memory.setup.faces")
-                    Spacer()
-                    if playable, setup.players.count == 1, let best = model.memoryBest(MemoryGames.shared.recordKey(setup: setup)) {
-                        Text("memory.setup.best \(MemoryTime.text(best))")
+                tiles { faces in presetTile(faces) }
+                Picker("memory.setup.translation", selection: translation) {
+                    ForEach(pool.languages, id: \.self) { code in
+                        Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
                     }
                 }
+                .pickerStyle(.menu)
+            }
+            Section {
+                DisclosureGroup("memory.setup.customize", isExpanded: $customizing) {
+                    tiles { option in
+                        MemoryFacesTile(title: facesKey(option),
+                                        preview: pool.preview(translation: setup.translation, faces: option) ?? [],
+                                        selected: option == setup.faces) { faces.wrappedValue = option }
+                            .disabled(!fillable.contains(option) && option != setup.faces)
+                    }
+                    Picker("memory.setup.deck", selection: deck) {
+                        ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(height: Self.wheelHeight)
+                    .clipped()
+                    Button {
+                        if let custom { play(custom) }
+                    } label: {
+                        HStack {
+                            Text("memory.setup.play")
+                            Spacer()
+                            if let custom, let best = best(custom) { Text("memory.setup.best \(best)").foregroundStyle(.secondary) }
+                        }
+                    }
+                    .disabled(custom == nil)
+                }
             } footer: {
-                if !playable { Text("memory.setup.short") }
+                if customizing, custom == nil { Text("memory.setup.short") }
             }
-        }
-        // why: a foldable closing under a roomy board would leave no segment picked; it steps down to one offered.
-        .onChange(of: offered, initial: true) { _, offered in setup = setup.within(offered: offered) }
-        .safeAreaInset(edge: .bottom) {
-            Button(action: play) {
-                ActionLabel(key: "memory.setup.play", targetLocale: model.targetChromeLocale)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(!playable)
-            .padding(Theme.spacing.lg)
         }
     }
 
@@ -94,24 +88,41 @@ struct MemorySetupView: View {
     /// The run's top bar: its close button's height.
     private static let topBar: CGFloat = 44
 
+    /// The solo best time of `game`, as "1:23".
+    private func best(_ game: MemorySetup) -> String? {
+        guard game.players.count == 1, let ms = model.memoryBest(MemoryGames.shared.recordKey(setup: game)) else { return nil }
+        return MemoryTime.text(ms)
+    }
+
+    // MARK: - Games
+
+    /// One ready game: its faces over the words they bring and the best time, played at a tap.
+    private func presetTile(_ faces: MemoryFaces) -> some View {
+        let game = pool.preset(setup: setup, faces: faces, offered: offered)
+        return MemoryFacesTile(title: facesKey(faces),
+                               detail: game.map { deckLabel($0.deck) },
+                               best: game.flatMap(best),
+                               preview: pool.preview(translation: setup.translation, faces: faces) ?? [],
+                               selected: false) { if let game { play(game) } }
+            .disabled(game == nil || (setup.open && !faces.playsOpen))
+    }
+
     // MARK: - Faces
 
-    /// The three faces side by side, each over a pair as it would lie (`MemoryPool.preview`);
-    /// stacked at the accessibility text sizes, where three captions no longer fit a row.
-    private var facesTiles: some View {
+    /// The three faces side by side, each its own tile; stacked at the accessibility text sizes, where three captions no longer fit a row.
+    private func tiles(@ViewBuilder _ tile: @escaping (MemoryFaces) -> some View) -> some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: Theme.spacing.sm))
             : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.spacing.sm))
-        let fillable = pool.faces(deck: setup.deck, translation: setup.translation)
         return layout {
-            ForEach(MemoryFaces.allCases, id: \.self) { option in
-                MemoryFacesTile(title: facesKey(option),
-                                preview: pool.preview(translation: setup.translation, faces: option) ?? [],
-                                selected: option == setup.faces) { faces.wrappedValue = option }
-                    .disabled(!fillable.contains(option) && option != setup.faces)
-            }
+            ForEach(MemoryFaces.allCases, id: \.self) { tile($0) }
         }
         .padding(.vertical, Theme.spacing.xs)
+    }
+
+    /// The faces the picked words fill a board with; an open board leaves out those matching at sight.
+    private var fillable: [MemoryFaces] {
+        pool.faces(deck: setup.deck, translation: setup.translation, open: setup.open)
     }
 
     private func facesKey(_ faces: MemoryFaces) -> LocalizedStringKey {
@@ -140,7 +151,7 @@ struct MemorySetupView: View {
     // MARK: - Bindings
 
     private var seats: Binding<Int> {
-        Binding(get: { Int(setup.seats) }, set: { setup = setup.seating(count: Int32($0)) })
+        Binding(get: { Int(setup.seats) }, set: { setup = pool.seating(setup: setup, count: Int32($0)) })
     }
 
     private var faces: Binding<MemoryFaces> {
@@ -166,15 +177,15 @@ struct MemorySetupView: View {
                 set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched, open: setup.open) })
     }
 
-    private var size: Binding<MemorySize> {
-        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched, open: setup.open) })
-    }
 }
 
 /// One choice of faces: a pair of small cards as the board would show them, over its name.
 /// The preview is the caption's picture, so a screen reader hears the name and whether it is picked.
 private struct MemoryFacesTile: View {
     let title: LocalizedStringKey
+    /// The words a ready game brings, and its best time.
+    var detail: String? = nil
+    var best: String? = nil
     let preview: [MemoryFace]
     let selected: Bool
     let pick: () -> Void
@@ -193,6 +204,18 @@ private struct MemoryFacesTile: View {
                     .foregroundStyle(selected ? Theme.colors.accent : Theme.colors.textPrimary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(Theme.typography.caption)
+                        .foregroundStyle(Theme.colors.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let best {
+                    Text("memory.setup.best \(best)")
+                        .font(Theme.typography.caption)
+                        .foregroundStyle(Theme.colors.textSecondary)
+                }
             }
             .padding(Theme.spacing.sm)
             .frame(maxWidth: .infinity)
@@ -205,6 +228,7 @@ private struct MemoryFacesTile: View {
         .buttonStyle(.plain)
         .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(verbatim: detail ?? ""))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

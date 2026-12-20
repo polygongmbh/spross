@@ -603,8 +603,6 @@ interface Chrome {
     val memoryFacesWords: String
     val memoryFacesWordsWithPictures: String
     val memoryFacesPictures: String
-    val memorySetupSize: String
-    val memorySizePairs: String          // %d
     val memoryPlayerDefault: String      // %d
     val memorySetupTranslation: String
     val memoryPlayersOpen: String
@@ -622,6 +620,7 @@ interface Chrome {
     val memoryResultTie: String          // %s
     val memoryAgain: String
     val memoryResultChange: String
+    val memorySetupCustomize: String
     val a11yMemoryCell: String           // %1$d %2$d
     val a11yMemoryDown: String
     val a11yMemoryFound: String          // %s

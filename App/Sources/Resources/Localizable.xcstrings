@@ -4904,6 +4904,22 @@
         }
       }
     },
+    "memory.setup.customize" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anpassen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize"
+          }
+        }
+      }
+    },
     "memory.setup.deck" : {
       "comment" : "Memory game setup: the menu picking which words the board is dealt from — an area, or one of the mixes.",
       "localizations" : {
@@ -4985,22 +5001,6 @@
         }
       }
     },
-    "memory.setup.size" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spielfeld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Board"
-          }
-        }
-      }
-    },
     "memory.setup.translation" : {
       "comment" : "Memory game setup: the menu picking the one language every translation on the board is in.",
       "localizations" : {
@@ -5014,22 +5014,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übersetzung"
-          }
-        }
-      }
-    },
-    "memory.size.pairs %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Paare"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld pairs"
           }
         }
       }
