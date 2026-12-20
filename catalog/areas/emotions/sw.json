@@ -21,6 +21,11 @@
   "longing": { "text": "hamu", "grammar": { "plural": "=" } },
   "to-long-for": { "text": "kuwa na hamu" },
   "to-love": { "text": "kupenda" },
-  "to-hug": { "text": "kukumbatia" }
+  "to-hug": { "text": "kukumbatia" },
+  "happy": { "text": "mwenye furaha", "forms": { "pl": "wenye furaha" } },
+  "sad": { "text": "mwenye huzuni", "forms": { "pl": "wenye huzuni" } },
+  "angry": { "text": "mwenye hasira", "forms": { "pl": "wenye hasira" } },
+  "im-scared": { "text": "Ninaogopa.", "accepts": ["Naogopa."] },
+  "are-you-sad": { "text": "Una huzuni?" }
  }
 }

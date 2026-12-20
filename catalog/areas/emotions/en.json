@@ -21,6 +21,11 @@
   "to-confuse": { "text": "to confuse" },
   "to-be-confused": { "text": "to be confused" },
   "to-love": { "text": "to love" },
-  "to-hug": { "text": "to hug" }
+  "to-hug": { "text": "to hug" },
+  "happy": { "text": "happy" },
+  "sad": { "text": "sad" },
+  "angry": { "text": "angry", "teaches": ["mad"] },
+  "im-scared": { "text": "I'm scared.", "accepts": ["I am scared.", "I'm afraid.", "I am afraid."] },
+  "are-you-sad": { "text": "Are you sad?" }
  }
 }

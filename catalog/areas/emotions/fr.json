@@ -28,6 +28,11 @@
   "to-confuse": { "text": "embrouiller" },
   "to-be-confused": { "text": "être confus" },
   "to-love": { "text": "aimer" },
-  "to-hug": { "text": "serrer dans ses bras", "accepts": ["prendre dans ses bras"] }
+  "to-hug": { "text": "serrer dans ses bras", "accepts": ["prendre dans ses bras"] },
+  "happy": { "text": "heureux", "forms": { "f": "heureuse" } },
+  "sad": { "text": "triste" },
+  "angry": { "text": "fâché", "teaches": ["en colère"], "forms": { "f": "fâchée" } },
+  "im-scared": { "text": "J'ai peur." },
+  "are-you-sad": { "text": "Tu es triste ?", "accepts": ["Es-tu triste ?"] }
  }
 }

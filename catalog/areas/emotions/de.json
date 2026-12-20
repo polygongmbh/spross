@@ -21,6 +21,11 @@
   "longing": { "text": "Sehnsucht", "forms": { "pl": "die Sehnsüchte" }, "grammar": { "article": "die" } },
   "to-long-for": { "text": "sich sehnen" },
   "to-love": { "text": "lieben" },
-  "to-hug": { "text": "umarmen" }
+  "to-hug": { "text": "umarmen" },
+  "happy": { "text": "glücklich" },
+  "sad": { "text": "traurig" },
+  "angry": { "text": "wütend", "teaches": ["sauer"] },
+  "im-scared": { "text": "Ich habe Angst." },
+  "are-you-sad": { "text": "Bist du traurig?" }
  }
 }

@@ -18,5 +18,10 @@
  { "slug": "longing", "kind": "noun", "emoji": "🥺" },
  { "slug": "to-long-for", "kind": "verb" },
  { "slug": "to-love", "kind": "verb" },
- { "slug": "to-hug", "kind": "verb", "emoji": "🫂" }
+ { "slug": "to-hug", "kind": "verb", "emoji": "🫂" },
+ { "slug": "happy", "kind": "adjective", "emoji": "😃" },
+ { "slug": "sad", "kind": "adjective", "emoji": "😞" },
+ { "slug": "angry", "kind": "adjective", "emoji": "😡" },
+ { "slug": "im-scared", "kind": "phrase", "emoji": "😨", "components": ["fear"] },
+ { "slug": "are-you-sad", "kind": "phrase", "emoji": "😞", "components": ["sad"] }
 ]

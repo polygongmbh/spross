@@ -26,6 +26,11 @@
   "to-confuse": { "text": "confondere" },
   "to-be-confused": { "text": "essere confuso" },
   "to-love": { "text": "amare", "teaches": ["voler bene"] },
-  "to-hug": { "text": "abbracciare" }
+  "to-hug": { "text": "abbracciare" },
+  "happy": { "text": "felice" },
+  "sad": { "text": "triste" },
+  "angry": { "text": "arrabbiato", "forms": { "f": "arrabbiata" } },
+  "im-scared": { "text": "Ho paura." },
+  "are-you-sad": { "text": "Sei triste?" }
  }
 }

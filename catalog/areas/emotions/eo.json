@@ -26,6 +26,11 @@
   "to-confuse": { "text": "konfuzi" },
   "to-be-confused": { "text": "esti konfuzita" },
   "to-love": { "text": "ami" },
-  "to-hug": { "text": "brakumi" }
+  "to-hug": { "text": "brakumi" },
+  "happy": { "text": "feliĉa" },
+  "sad": { "text": "malĝoja" },
+  "angry": { "text": "kolera" },
+  "im-scared": { "text": "Mi timas." },
+  "are-you-sad": { "text": "Ĉu vi estas malĝoja?", "accepts": ["Ĉu vi malĝojas?"] }
  }
 }
