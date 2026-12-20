@@ -17,6 +17,7 @@
   "sweater": { "text": "светр" },
   "coat": { "text": "пальто́", "forms": { "pl": "па́льта" } },
   "hat": { "text": "ша́пка" },
+  "brimmed-hat": { "text": "капелю́х" },
   "underwear": { "text": "спі́дня біли́зна" },
   "underpants": { "text": "труси́", "grammar": { "plural": "only" } },
   "undershirt": { "text": "ма́йка" },

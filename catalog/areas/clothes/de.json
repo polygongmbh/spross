@@ -17,6 +17,7 @@
   "sweater": { "text": "Pullover", "grammar": { "article": "der", "plural": "=" } },
   "coat": { "text": "Mantel", "forms": { "pl": "die Mäntel" }, "grammar": { "article": "der" } },
   "hat": { "text": "Mütze", "forms": { "pl": "die Mützen" }, "grammar": { "article": "die" } },
+  "brimmed-hat": { "text": "Hut", "forms": { "pl": "die Hüte" }, "grammar": { "article": "der" } },
   "underwear": { "text": "Unterwäsche", "grammar": { "article": "die" } },
   "underpants": { "text": "Unterhose", "forms": { "pl": "die Unterhosen" }, "grammar": { "article": "die" } },
   "undershirt": { "text": "Unterhemd", "forms": { "pl": "die Unterhemden" }, "grammar": { "article": "das" } },

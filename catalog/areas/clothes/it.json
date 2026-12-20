@@ -26,12 +26,8 @@
   "to-take-off": { "text": "togliersi", "accepts": ["levarsi"] },
   "sweater": { "text": "maglione", "grammar": { "article": "il" } },
   "coat": { "text": "cappotto", "grammar": { "article": "il" } },
-  "hat": {
-   "text": "berretto",
-   "teaches": ["cappello"],
-   "grammar": { "article": "il" },
-   "notes": { "it": "il berretto è morbido · il cappello ha la tesa." }
-  },
+  "hat": { "text": "berretto", "grammar": { "article": "il" } },
+  "brimmed-hat": { "text": "cappello", "grammar": { "article": "il" } },
   "underwear": { "text": "biancheria intima", "grammar": { "article": "la" } },
   "underpants": { "text": "mutande", "grammar": { "article": "le", "plural": "only" } },
   "undershirt": { "text": "canottiera", "grammar": { "article": "la" } },

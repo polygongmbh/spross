@@ -24,10 +24,11 @@
    "text": "bonnet",
    "grammar": { "article": "le" },
    "notes": {
-    "fr": "le bonnet n'a pas de visière · la casquette en a une, le chapeau des bords.",
-    "en": "le bonnet is the knit cap with no brim; a peaked cap is la casquette and a brimmed hat le chapeau."
+    "fr": "le bonnet n'a pas de visière · la casquette en a une.",
+    "en": "le bonnet is the knit cap with no brim; a peaked cap is la casquette."
    }
   },
+  "brimmed-hat": { "text": "chapeau", "forms": { "pl": "les chapeaux" }, "grammar": { "article": "le" } },
   "underwear": { "text": "sous-vêtements", "grammar": { "article": "les", "gender": "m" } },
   "underpants": { "text": "slip", "accepts": ["culotte", "caleçon"], "grammar": { "article": "le" } },
   "undershirt": { "text": "maillot de corps", "grammar": { "article": "le" } },

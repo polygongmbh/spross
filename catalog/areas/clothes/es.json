@@ -31,6 +31,7 @@
    "grammar": { "article": "el" },
    "notes": { "es": "El gorro es de lana, sin visera; con visera es la gorra." }
   },
+  "brimmed-hat": { "text": "sombrero", "grammar": { "article": "el" } },
   "underwear": { "text": "ropa interior", "grammar": { "article": "la" } },
   "underpants": {
    "text": "calzoncillos",

@@ -16,14 +16,8 @@
   "to-take-off": { "text": "demeti" },
   "sweater": { "text": "pulovero" },
   "coat": { "text": "mantelo" },
-  "hat": {
-   "text": "ĉapo",
-   "teaches": ["ĉapelo"],
-   "notes": {
-    "eo": "ĉapo estas sen rando · ĉapelo havas randon.",
-    "en": "ĉapo is a brimless cap; ĉapelo is a hat with a brim."
-   }
-  },
+  "hat": { "text": "ĉapo" },
+  "brimmed-hat": { "text": "ĉapelo" },
   "underwear": { "text": "subvestoj", "accepts": ["subvesto"] },
   "underpants": { "text": "kalsono", "accepts": ["kalsonoj"] },
   "undershirt": { "text": "subĉemizo" },

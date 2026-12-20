@@ -14,6 +14,7 @@
  { "slug": "sweater", "kind": "noun" },
  { "slug": "coat", "kind": "noun", "emoji": "🥼" },
  { "slug": "hat", "kind": "noun" },
+ { "slug": "brimmed-hat", "kind": "noun", "emoji": "👒" },
  { "slug": "underwear", "kind": "noun", "emoji": "🩲", "depicts": true },
  { "slug": "underpants", "kind": "noun" },
  { "slug": "undershirt", "kind": "noun", "emoji": "🎽" },
