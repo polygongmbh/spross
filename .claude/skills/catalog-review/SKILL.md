@@ -40,18 +40,13 @@ A card that fails gets a proposal to widen, merge or drop it (a move back or a d
 
 ## 3. Read each rendering back
 
-Render every `text` word for word into the owner's reference language (de unless the remark names another) and name its device:
-an impersonal "they ring", an agentless "the bell rings", a particle, a tense, a conditional.
-Flag the drift against the concept: longer, more formal, another construction, an element lost (the door) or added (someone, maybe, the TV).
-A rendering whose readback says something else is wrong however idiomatic.
+Render every `text` word for word into the owner's reference language (de unless the remark names another), name its device,
+and flag its drift from the concept: a rendering whose readback says something else is wrong however idiomatic.
 Read each alternate against its field too (§ How a realization is worded, the teaches and accepts list).
 
 ## 4. Pick the common core
 
-The majority baseline sets the core (§ How a realization is worded),
-and each language renders it literally where its grammar allows, with its own device where not.
-The shown text is the core alone;
-which alternates stay in `accepts` follows the accepts rule there.
+The majority baseline sets the core (§ How a realization is worded); the shown text is the core alone.
 
 ## 5. Check doubtful words
 
@@ -71,5 +66,5 @@ After the owner's go:
   one no card shows fails `CatalogAudioLintTest` and leaves through `scripts/audio/catalog.py --remove <lang> words <form>`,
   and a new word form is filled with `scripts/audio/catalog.py --fill --lang <lang>`, then `scripts/audio/coverage.py --check`.
   New takes reach the owner as one `scripts/audio/listen.py <lang>:<slug> …` line to run in their terminal.
-- The slug stays, even when the wording drifts from it: a rename orphans every schedule (`scripts/catalog-rename-slugs.py`, on request only).
+- The slug stays, since a rename orphans every schedule (`scripts/catalog-rename-slugs.py`, on request only).
 - One commit per settled card or batch, `fix(catalog)` or `enhance(catalog)`, its body naming each language's readback and what stays accepted.
