@@ -12,8 +12,8 @@ How a multi-agent wave is launched and conducted; single-agent sessions do not n
   the conductor cherry-picks them onto main, reviews and fixes there,
   and recordings wait for the minor release's sweep (`docs/release.md`).
 - The conductor merges, gates and commits; 
-  code changes and research goes through builders,
-  only small code corrections and quick lookups stay in session
+  code, catalog and research work goes through builders,
+  only small corrections and quick lookups stay in session
 - Once a builder's branch is on main, the conductor removes its worktree and branch (`git worktree remove -f -f`, `git branch -D`):
   the harness keeps a worktree that holds commits, each with its own build folders, which fill the disk.
 - A running builder gets no mid-flight amendments except a cut that saves wasted work;
