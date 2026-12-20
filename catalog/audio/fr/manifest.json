@@ -4560,18 +4560,6 @@
       "sha256": "c6e2443bf49a4ae6e424a72c3af313dd7058f44c4b5439b45586a20e9b5dbd0e",
       "source": "LL-Q150 (fra)-Poslovitch-citoyenne.wav"
     },
-    "classe": {
-      "author": "Lepticed7",
-      "file": "words/classe.mp3",
-      "gain": 6.4,
-      "gate": -84.7,
-      "lead": 240,
-      "matches": "classe",
-      "mos": 3.18,
-      "pesq": 3.54,
-      "sha256": "17771d7aff49672511922c8cce428520c521e86b1afc3956d02d03f23a7c8271",
-      "source": "LL-Q150 (fra)-Lepticed7-classe.wav"
-    },
     "clavier": {
       "author": "Poslovitch",
       "file": "words/clavier.mp3",

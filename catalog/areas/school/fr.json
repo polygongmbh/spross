@@ -66,10 +66,10 @@
   },
   "course": { "text": "cours", "grammar": { "article": "le", "plural": "=" } },
   "lesson": {
-   "text": "classe",
-   "accepts": ["leçon"],
-   "grammar": { "article": "la" },
-   "notes": { "fr": "j'ai cours aujourd'hui · la classe est aussi la salle et le groupe." }
+   "text": "cours",
+   "accepts": ["la leçon"],
+   "grammar": { "article": "le", "plural": "=" },
+   "notes": { "fr": "souvent sans article : j'ai cours aujourd'hui." }
   },
   "page": { "text": "page", "grammar": { "article": "la" } },
   "grade": { "text": "note", "grammar": { "article": "la" } },
