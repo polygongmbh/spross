@@ -24,7 +24,9 @@ final class PronunciationPlayer {
     /// wins by restarting.
     private static let rearmLimit = 2
 
-    private let engine = AVAudioEngine()
+    /// Built on the first word: a wired engine holds the output unit even while stopped,
+    /// which on the simulator keeps the Mac's audio device open and the Mac awake.
+    private var engine: AVAudioEngine?
     private let node = AVAudioPlayerNode()
     private let equalizer = AVAudioUnitEQ()
     /// A downward expander ahead of the EQ, so its threshold is the raw `gate` as measured.
@@ -69,10 +71,9 @@ final class PronunciationPlayer {
         let onFinish: (@MainActor () -> Void)?
     }
 
-    /// Builds the graph and only the graph: nothing here touches the audio
-    /// session, so a screen that merely reads the mute flag pays nothing.
-    init() {
-        guard let wiring else { return }
+    /// Wires the graph; nothing here touches the audio session.
+    private func build(_ wiring: AVAudioFormat) -> AVAudioEngine {
+        let engine = AVAudioEngine()
         engine.attach(node)
         engine.attach(gate)
         engine.attach(equalizer)
@@ -88,6 +89,7 @@ final class PronunciationPlayer {
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.rearm() }
         }
+        return engine
     }
 
     /// Plays `url` under its analysis index, replacing whatever was sounding.
@@ -199,25 +201,29 @@ final class PronunciationPlayer {
     /// the next word starts it again.
     func release() {
         stop()
-        engine.stop()
+        engine?.stop()
     }
 
     /// Puts the word back after the engine's I/O was rebuilt under it. Nothing
     /// pending means nothing was dropped — a rebuild between words is exactly
     /// the case `running()` already covers.
     private func rearm() {
-        guard let request = pending, rearms < Self.rearmLimit else { return }
+        guard let request = pending else { return }
         rearms += 1
         // why: a word that cannot be put back still has to end, or a listening
-        // run waiting on it never advances.
-        if !play(request) { request.onFinish?() }
+        // run waiting on it never advances and the word's session is never handed back.
+        guard rearms > Self.rearmLimit || !play(request) else { return }
+        stop()
+        request.onFinish?()
     }
 
     /// Whether there is an audio path at all, starting the engine where it is
     /// not running yet. A route change (headphones in) stops the engine on its
     /// own — a word already in the air is put back by `rearm()`.
     private func running() -> Bool {
-        guard wiring != nil else { return false }
+        guard let wiring else { return false }
+        let engine = engine ?? build(wiring)
+        self.engine = engine
         // why: an output reporting 0 Hz (no hardware path, as on some simulators) makes
         // scheduling raise and abort; such a device plays nothing instead.
         guard engine.outputNode.outputFormat(forBus: 0).sampleRate > 0 else { return false }
