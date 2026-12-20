@@ -14,7 +14,7 @@ struct WatchGrading: Codable, Sendable, Equatable {
     var perCharMs: Int
     var easyFactor: Double
 
-    /// The Good window over `chars` characters.
+    /// The reading window over `chars` characters.
     private func budgetMs(chars: Int) -> Int { baseMs + perCharMs * chars }
 
     /// How long a prompt stands alone before its options appear (`ChoiceGrading.recallPauseMs`).
@@ -23,10 +23,6 @@ struct WatchGrading: Codable, Sendable, Equatable {
     /// The rating kern books for this answer (`ChoiceGrading.rating`), for the wrist's own feedback.
     func rating(correct: Bool, elapsedMs: Int, optionChars: Int) -> WatchRating {
         guard correct else { return .again }
-        let good = Double(budgetMs(chars: optionChars))
-        let elapsed = Double(elapsedMs)
-        if elapsed <= good * easyFactor { return .easy }
-        if elapsed <= good { return .good }
-        return .hard
+        return Double(elapsedMs) <= Double(budgetMs(chars: optionChars)) * easyFactor ? .easy : .good
     }
 }
