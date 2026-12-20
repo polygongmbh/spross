@@ -100,7 +100,7 @@
   "to-approve": { "text": "approvare", "accepts": ["autorizzare", "concedere"] },
   "visa": { "text": "visto", "grammar": { "article": "il" } },
   "fine": { "text": "multa", "grammar": { "article": "la" } },
-  "receipt": { "text": "ricevuta", "accepts": ["scontrino"], "grammar": { "article": "la" } },
+  "receipt": { "text": "ricevuta", "grammar": { "article": "la" } },
   "authority": {
    "text": "autorità",
    "accepts": ["l'autorità", "ente pubblico"],
