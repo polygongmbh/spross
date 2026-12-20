@@ -1,6 +1,7 @@
 [
  { "slug": "loud", "kind": "adjective", "emoji": "🔊" },
  { "slug": "quiet", "kind": "adjective", "emoji": "🤫" },
+ { "slug": "silent", "kind": "adjective" },
  { "slug": "noise", "kind": "noun", "emoji": "🔉" },
  { "slug": "music", "kind": "noun", "emoji": "🎵" },
  { "slug": "radio", "kind": "noun", "emoji": "📻", "depicts": true },

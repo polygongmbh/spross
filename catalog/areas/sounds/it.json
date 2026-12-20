@@ -4,11 +4,11 @@
  "words": {
   "loud": { "text": "forte", "accepts": ["alto"], "notes": { "it": "parla più forte! · forte = robusto." } },
   "quiet": {
-   "text": "silenzioso",
-   "accepts": ["piano", "sottovoce", "a bassa voce"],
-   "forms": { "f": "silenziosa" },
-   "notes": { "it": "una stanza silenziosa · si parla piano o a bassa voce." }
+   "text": "piano",
+   "accepts": ["sottovoce", "a bassa voce"],
+   "notes": { "it": "si parla piano o a bassa voce." }
   },
+  "silent": { "text": "silenzioso", "forms": { "f": "silenziosa" } },
   "noise": { "text": "rumore", "grammar": { "article": "il" } },
   "music": { "text": "musica", "grammar": { "article": "la" } },
   "radio": { "text": "radio", "grammar": { "article": "la" } },

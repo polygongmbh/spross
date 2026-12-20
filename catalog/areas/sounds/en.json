@@ -4,6 +4,7 @@
  "words": {
   "loud": { "text": "loud" },
   "quiet": { "text": "quiet" },
+  "silent": { "text": "silent" },
   "noise": { "text": "noise" },
   "music": { "text": "music" },
   "radio": { "text": "radio" },

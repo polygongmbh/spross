@@ -5,9 +5,10 @@
   "loud": { "text": "laŭta", "accepts": ["laŭte"] },
   "quiet": {
    "text": "mallaŭta",
-   "accepts": ["kvieta", "mallaŭte"],
-   "notes": { "eo": "mallaŭta voĉo: parolu mallaŭte · kvieta ĉambro estas sen bruo." }
+   "accepts": ["mallaŭte"],
+   "notes": { "eo": "mallaŭta voĉo: parolu mallaŭte." }
   },
+  "silent": { "text": "silenta" },
   "noise": { "text": "bruo" },
   "music": { "text": "muziko" },
   "radio": { "text": "radio" },

@@ -4,6 +4,7 @@
  "words": {
   "loud": { "text": "laut" },
   "quiet": { "text": "leise" },
+  "silent": { "text": "still" },
   "noise": { "text": "Lärm", "grammar": { "article": "der" } },
   "music": { "text": "Musik", "grammar": { "article": "die" } },
   "radio": { "text": "Radio", "forms": { "pl": "die Radios" }, "grammar": { "article": "das" } },

@@ -4,6 +4,7 @@
  "words": {
   "loud": { "text": "гучни́й", "accepts": ["голосний", "гучно", "голосно"] },
   "quiet": { "text": "ти́хий" },
+  "silent": { "text": "ти́хий" },
   "noise": { "text": "шум" },
   "music": { "text": "му́зика" },
   "radio": { "text": "ра́діо" },

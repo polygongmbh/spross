@@ -11,6 +11,7 @@
    }
   },
   "quiet": { "text": "kimya" },
+  "silent": { "text": "kimya" },
   "noise": { "text": "kelele" },
   "music": { "text": "muziki" },
   "radio": { "text": "redio" },

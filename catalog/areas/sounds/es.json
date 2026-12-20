@@ -10,10 +10,10 @@
   },
   "quiet": {
    "text": "bajo",
-   "teaches": ["silencioso"],
    "accepts": ["bajito", "baja"],
-   "notes": { "es": "habla bajo, pon la tele más baja · un cuarto sin ruido es silencioso." }
+   "notes": { "es": "habla bajo, pon la tele más baja." }
   },
+  "silent": { "text": "silencioso", "forms": { "f": "silenciosa" } },
   "noise": { "text": "ruido", "grammar": { "article": "el" } },
   "music": { "text": "música", "grammar": { "article": "la" } },
   "radio": { "text": "radio", "grammar": { "article": "la" } },

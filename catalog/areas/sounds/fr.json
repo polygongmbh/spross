@@ -9,11 +9,11 @@
   },
   "quiet": {
    "text": "bas",
-   "teaches": ["silencieux"],
    "accepts": ["doucement"],
    "forms": { "f": "basse" },
-   "notes": { "fr": "parle plus bas · une machine silencieuse ne fait pas de bruit." }
+   "notes": { "fr": "parle plus bas." }
   },
+  "silent": { "text": "silencieux", "forms": { "f": "silencieuse" } },
   "noise": { "text": "bruit", "grammar": { "article": "le" } },
   "music": { "text": "musique", "grammar": { "article": "la" } },
   "radio": { "text": "radio", "grammar": { "article": "la" } },
