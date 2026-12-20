@@ -35,6 +35,7 @@
  { "slug": "firm", "kind": "adjective" },
  { "slug": "liquid", "kind": "adjective" },
  { "slug": "safe", "kind": "adjective", "emoji": "🛡️" },
+ { "slug": "peaceful", "kind": "adjective" },
  { "slug": "young", "kind": "adjective" },
  { "slug": "important", "kind": "adjective", "emoji": "❗" },
  { "slug": "ready", "kind": "adjective", "emoji": "✅" },

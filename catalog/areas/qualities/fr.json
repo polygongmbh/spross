@@ -129,6 +129,7 @@
   "square": { "text": "carré", "forms": { "f": "carrée" } },
   "flat": { "text": "plat", "forms": { "f": "plate" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
-  "safe": { "text": "sûr" }
+  "safe": { "text": "sûr" },
+  "peaceful": { "text": "paisible" }
  }
 }

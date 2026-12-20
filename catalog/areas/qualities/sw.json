@@ -116,6 +116,7 @@
    "forms": { "7": "cha mraba", "8": "vya mraba", "10": "za mraba" }
   },
   "a-lot-of-water": { "text": "maji mengi" },
-  "safe": { "text": "salama" }
+  "safe": { "text": "salama" },
+  "peaceful": { "text": "salama" }
  }
 }

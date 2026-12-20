@@ -60,6 +60,7 @@
     "es": "viel queda sin terminación ante un nombre de materia, y en plural es viele: viele Freunde."
    }
   },
-  "safe": { "text": "sicher" }
+  "safe": { "text": "sicher" },
+  "peaceful": { "text": "friedlich" }
  }
 }

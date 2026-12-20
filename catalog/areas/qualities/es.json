@@ -117,6 +117,7 @@
   "square": { "text": "cuadrado", "forms": { "f": "cuadrada" } },
   "flat": { "text": "plano", "forms": { "f": "plana" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
-  "safe": { "text": "seguro" }
+  "safe": { "text": "seguro" },
+  "peaceful": { "text": "pacífico", "forms": { "f": "pacífica" } }
  }
 }

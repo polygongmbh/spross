@@ -113,6 +113,7 @@
   "square": { "text": "quadrato", "forms": { "f": "quadrata" } },
   "flat": { "text": "piatto", "forms": { "f": "piatta" } },
   "a-lot-of-water": { "text": "molta acqua" },
-  "safe": { "text": "sicuro" }
+  "safe": { "text": "sicuro" },
+  "peaceful": { "text": "pacifico", "forms": { "f": "pacifica" } }
  }
 }
