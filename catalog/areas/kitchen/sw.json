@@ -2,6 +2,7 @@
  "title": "Jikoni",
  "subtitle": "Karibu chakula!",
  "words": {
+  "kitchen": { "text": "jiko", "forms": { "pl": "majiko" } },
   "fridge": { "text": "friji", "grammar": { "plural": "=" } },
   "stove": { "text": "jiko", "forms": { "pl": "majiko" } },
   "oven": { "text": "oveni", "grammar": { "plural": "=" } },

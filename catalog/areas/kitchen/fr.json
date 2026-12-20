@@ -2,6 +2,7 @@
  "title": "La cuisine",
  "subtitle": "Bon appétit !",
  "words": {
+  "kitchen": { "text": "cuisine", "grammar": { "article": "la" } },
   "fridge": { "text": "réfrigérateur", "accepts": ["frigo", "frigidaire"], "grammar": { "article": "le" } },
   "stove": {
    "text": "cuisinière",

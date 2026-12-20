@@ -2,6 +2,7 @@
  "title": "The Kitchen",
  "subtitle": "Let's get cooking!",
  "words": {
+  "kitchen": { "text": "kitchen" },
   "fridge": { "text": "fridge" },
   "stove": { "text": "stove" },
   "oven": { "text": "oven" },

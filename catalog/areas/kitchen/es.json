@@ -2,6 +2,7 @@
  "title": "La cocina",
  "subtitle": "¡Buen provecho!",
  "words": {
+  "kitchen": { "text": "cocina", "grammar": { "article": "la" } },
   "fridge": {
    "text": "nevera",
    "teaches": ["frigorífico"],
@@ -13,8 +14,8 @@
    "accepts": ["fogón", "estufa", "placa"],
    "grammar": { "article": "la" },
    "notes": {
-    "es": "La cocina es el aparato y también el cuarto · la olla está en el fuego.",
-    "de": "la cocina ist auch der Raum (Küche); la placa ist das Kochfeld, „auf dem Herd“ heißt en el fuego."
+    "es": "la olla está en el fuego.",
+    "de": "la placa ist das Kochfeld, „auf dem Herd“ heißt en el fuego."
    }
   },
   "oven": { "text": "horno", "grammar": { "article": "el" } },

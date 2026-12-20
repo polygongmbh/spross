@@ -2,6 +2,7 @@
  "title": "На кухні",
  "subtitle": "Смачного!",
  "words": {
+  "kitchen": { "text": "ку́хня" },
   "fridge": { "text": "холоди́льник" },
   "stove": { "text": "плита́" },
   "oven": { "text": "духо́вка" },

@@ -2,6 +2,7 @@
  "title": "La kuirejo",
  "subtitle": "Bonan apetiton!",
  "words": {
+  "kitchen": { "text": "kuirejo" },
   "fridge": { "text": "fridujo" },
   "stove": {
    "text": "fornelo",
