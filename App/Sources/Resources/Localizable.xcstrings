@@ -4775,6 +4775,23 @@
         }
       }
     },
+    "memory.players.open" : {
+      "comment" : "Memory game setup, the seat picker left of 1: every card is dealt face up and one player picks the pairs.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offen"
+          }
+        }
+      }
+    },
     "memory.result.cleared %@" : {
       "localizations" : {
         "de" : {

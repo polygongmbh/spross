@@ -553,6 +553,7 @@ internal object ChromeEn : Chrome {
     override val memorySizePairs = "%d pairs"
     override val memoryPlayerDefault = "Player %d"
     override val memorySetupTranslation = "Translation"
+    override val memoryPlayersOpen = "Open"
     override val memorySetupDeck = "Words"
     override val memoryDeckMet = "Words you've met"
     override val memoryDeckShaky = "Shaky and up next"

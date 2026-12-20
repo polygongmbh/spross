@@ -551,6 +551,7 @@ internal object ChromeDe : Chrome {
     override val memorySizePairs = "%d Paare"
     override val memoryPlayerDefault = "Spieler %d"
     override val memorySetupTranslation = "Übersetzung"
+    override val memoryPlayersOpen = "Offen"
     override val memorySetupDeck = "Wörter"
     override val memoryDeckMet = "Bekannte Wörter"
     override val memoryDeckShaky = "Wacklige und neue Wörter"

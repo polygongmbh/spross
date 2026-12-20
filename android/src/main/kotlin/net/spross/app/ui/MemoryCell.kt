@@ -44,7 +44,8 @@ import net.spross.kern.memory.MemoryGame
 internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, column: Int, modifier: Modifier, pop: Int, shake: Int, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
-    val angle = CardTurn.angle(state.shown, label = "memoryFlip")
+    val angle = CardTurn.angle(game.faceUp(index), label = "memoryFlip")
+    val picked = game.setup.open && (state == MemoryCardState.Up || state == MemoryCardState.Missed)
     val position = chrome.a11yMemoryCell.format(row, column)
     val palette = Theme.colors
     // Springs up as its pair is found, shakes as half of a miss, each once the flip has shown the face.
@@ -82,10 +83,19 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
                     else -> palette.wash(palette.accent, Palette.FACE_WASH)
                 },
             )
-            .then(if (finder != null && CardTurn.faceShows(angle)) Modifier.border(2.dp, finder, MaterialTheme.shapes.medium) else Modifier)
+            .then(
+                when {
+                    finder != null && CardTurn.faceShows(angle) -> Modifier.border(2.dp, finder, MaterialTheme.shapes.medium)
+                    picked -> Modifier.border(2.dp, palette.accent, MaterialTheme.shapes.medium)
+                    else -> Modifier
+                },
+            )
             .semantics(mergeDescendants = true) {
                 when (state) {
-                    MemoryCardState.Down -> {
+                    MemoryCardState.Down -> if (game.setup.open) {
+                        contentDescription = face.said()
+                        stateDescription = position
+                    } else {
                         contentDescription = position
                         stateDescription = chrome.a11yMemoryDown
                     }
@@ -100,7 +110,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
                     else -> stateDescription = position
                 }
             }
-            .clickable(enabled = state == MemoryCardState.Down && !game.finished, role = Role.Button, onClick = onFlip),
+            .clickable(enabled = (state == MemoryCardState.Down || picked) && !game.finished, role = Role.Button, onClick = onFlip),
         contentAlignment = Alignment.Center,
     ) {
         if (CardTurn.faceShows(angle)) {

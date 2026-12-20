@@ -14,7 +14,10 @@ import net.spross.kern.model.caseFolded
 /** One seat at a pass-and-play board: a typed name, kept on the device for the next game ([MemorySetup.remembered]; null: the platform's "Player N"). */
 data class MemoryPlayer(val name: String?)
 
-/** What the two cards of a pair show; the player picks it per game. */
+/**
+ * What the two cards of a pair show; the player picks it per game,
+ * and each brings the words it suits ([deck]): pictures carry the unknown, words alone test the known.
+ */
 enum class MemoryFaces {
     /**
      * A learned word and its translation, each card also wearing the word's picture, only for words with one,
@@ -28,6 +31,15 @@ enum class MemoryFaces {
 
     /** A word in a learned language and its picture alone, only for words whose picture depicts the meaning ([Card.depicts]). */
     Pictures,
+    ;
+
+    /** The words picking these faces deals from: every word with pictures, the shaky and new ones by picture, the met ones by word alone. */
+    val deck: MemoryDeck
+        get() = when (this) {
+            WordsWithPictures -> MemoryDeck.Everything
+            Pictures -> MemoryDeck.Shaky
+            Words -> MemoryDeck.Met
+        }
 }
 
 /**
@@ -76,7 +88,7 @@ enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
 }
 
 /**
- * What the player picks before a game: who sits at the table, the faces, the board size,
+ * What the player picks before a game: who sits at the table or whether the cards lie [open], the faces, the board size,
  * and the ONE language every translation on the board is in ([MemoryPool.languages]) —
  * the whole table reads the same two languages, so no card switches language between pairs.
  */
@@ -88,13 +100,18 @@ data class MemorySetup(
     val deck: MemoryDeck,
     /** Names of the seats a lower player count took away, kept so raising the count again brings them back. */
     val benched: List<MemoryPlayer> = emptyList(),
+    /** Every card dealt face up, for one player to pick the pairs: the game of matching rather than remembering. */
+    val open: Boolean = false,
 ) {
-    /** The table resized to [count] players (1 to [MAX_PLAYERS]): the players standing keep their seat. */
+    /** The seat count the setup shows: 0 for the [open] game, else the players at the table. */
+    val seats: Int get() = if (open) 0 else players.size
+
+    /** The table resized to [count] seats (0, the [open] game, to [MAX_PLAYERS]): the players standing keep their seat. */
     fun seating(count: Int): MemorySetup {
         val seated = count.coerceIn(1, MAX_PLAYERS)
         val everyone = players + benched
         val padded = everyone + List((seated - everyone.size).coerceAtLeast(0)) { MemoryPlayer(null) }
-        return copy(players = padded.take(seated), benched = padded.drop(seated))
+        return copy(players = padded.take(seated), benched = padded.drop(seated), open = count <= 0)
     }
 
     /** The setup in a window that [offered] these sizes ([MemorySize.offered]): a board it no longer offers steps down to the largest it does. */
@@ -102,10 +119,10 @@ data class MemorySetup(
 
     /**
      * The table as the device keeps it under [TABLE_KEY] once a board is dealt, for [opening] to seat again:
-     * the player count, then every name, the seated ones first.
+     * the seat count ([seats]), then every name, the seated ones first.
      */
     val remembered: String
-        get() = (listOf(players.size.toString()) + (players + benched).map { it.name.orEmpty().replace('\n', ' ').trim() })
+        get() = (listOf(seats.toString()) + (players + benched).map { it.name.orEmpty().replace('\n', ' ').trim() })
             .joinToString("\n")
 
     companion object {
@@ -116,10 +133,11 @@ data class MemorySetup(
 
         /**
          * The game Home opens on: the last dealt table ([remembered]; the owner alone before the first),
-         * translations in the owner's known language, words with pictures, the smallest board, dealt from the shaky and upcoming words.
+         * translations in the owner's known language, words with pictures from every word, the smallest board.
          */
         fun opening(pool: MemoryPool, remembered: String? = null): MemorySetup {
-            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, MemoryFaces.WordsWithPictures, MemorySize.Small, MemoryDeck.Shaky)
+            val faces = MemoryFaces.WordsWithPictures
+            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, faces, MemorySize.Small, faces.deck)
             val lines = remembered?.split('\n') ?: return solo
             val count = lines.first().toIntOrNull() ?: return solo
             val names = lines.drop(1).take(MAX_PLAYERS).map { MemoryPlayer(it.trim().ifEmpty { null }) }
@@ -171,17 +189,35 @@ class MemoryPool internal constructor(
     private val words: List<Card> = box.cards.values.filter { it.kind in WORD_KINDS }.sortedWith(Inventory.seedOrder)
 
     /** The areas the owner has started — met or queued a word of — and the next one the box would introduce, in the catalog's order. */
-    private val started: List<String> = run {
-        val touched = (met + box.queued + listOfNotNull(upcoming.firstOrNull())).mapNotNull { box.cards[it]?.area }.toSet()
-        words.map { it.area }.distinct().filter { it in touched }
+    /**
+     * The areas a deck can be picked from, in the catalog's order: the started ones — met or queued a word of —
+     * and up to two the box would open next, fewer the more started areas are still in progress.
+     */
+    private val reached: List<String> = run {
+        val inOrder = words.map { it.area }.distinct()
+        val touched = (met + box.queued).mapNotNull { box.cards[it]?.area }.toSet()
+        val started = inOrder.filter { it in touched }
+        val metSet = met.toSet()
+        val inProgress = started.count { area -> words.any { it.area == area && it.id !in metSet } }
+        val ahead = upcoming.mapNotNull { box.cards[it]?.area }.distinct().filter { it !in touched }
+        started + ahead.take((NEXT_AREAS + 1 - inProgress).coerceIn(0, NEXT_AREAS))
     }
 
     /**
-     * The [MemoryDeck.Area] choices for [setup]: the started areas whose own words fill more than half the smallest board
-     * with its faces and translation; a picked area stays listed whatever the faces, so the choice still shows.
+     * The deck choices for [setup], in the order the picker lists them: every word, the met ones, the shaky ones,
+     * then the reached areas from the furthest back, each only where its own words fill more than half the smallest board
+     * with the setup's faces and translation; a picked area stays listed whatever the faces, so the choice still shows.
      */
-    fun areas(setup: MemorySetup): List<String> = started.filter { area ->
-        area == (setup.deck as? MemoryDeck.Area)?.area || leads(own(area, setup.translation, setup.faces), MemorySize.Small)
+    fun decks(setup: MemorySetup): List<MemoryDeck> =
+        listOf(MemoryDeck.Everything, MemoryDeck.Met, MemoryDeck.Shaky) +
+            reached.reversed()
+                .filter { area -> area == (setup.deck as? MemoryDeck.Area)?.area || leads(own(area, setup.translation, setup.faces), MemorySize.Small) }
+                .map { MemoryDeck.Area(it) }
+
+    /** [setup] showing [faces], dealt from the words they suit ([MemoryFaces.deck]), or every word where those cannot fill a board. */
+    fun facing(setup: MemorySetup, faces: MemoryFaces): MemorySetup {
+        val deck = faces.deck.takeIf { MemorySize.Small in sizes(it, setup.translation, faces, MemorySize.entries) } ?: MemoryDeck.Everything
+        return setup.copy(faces = faces, deck = deck)
     }
 
     /** The faces [deck] can fill the smallest board with in [translation]; the platform greys the others. */
@@ -301,6 +337,9 @@ class MemoryPool internal constructor(
     companion object {
         /** Letters a face may hold and still read in a cell of a four-column grid. */
         const val MAX_FACE_CHARS: Int = 16
+
+        /** The most areas not yet started the deck choices reach ahead to. */
+        private const val NEXT_AREAS: Int = 2
 
         private val WORD_KINDS = setOf(CardKind.Noun, CardKind.Verb, CardKind.Adjective)
 

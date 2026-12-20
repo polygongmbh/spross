@@ -131,8 +131,8 @@ class MemoryGameTests {
     private val twoAreas = (1..10).map { Box.word(it, area = "home") } + (11..20).map { Box.word(it, area = "food") } +
         (21..30).map { Box.word(it, area = "later") }
 
-    private fun grown(): BoxState {
-        var state = box(cards = twoAreas, met = 13)
+    private fun grown(cards: List<Card> = twoAreas): BoxState {
+        var state = box(cards = cards, met = 13)
         for (n in 11..13) {
             val sched = state.scheduling.getValue(Box.id(n))
             state = Box.inject(state, sched.copy(log = listOf(ReviewLogEntry(Box.instant(now - 3_600_000L), Rating.Good))))
@@ -140,17 +140,20 @@ class MemoryGameTests {
         return state
     }
 
+    /** The mixes first, then the areas from the furthest ahead: food alone is in progress, so two areas ahead join it. */
     @Test
-    fun theAreaChoicesAreTheStartedAreas() {
-        val pool = MemoryPool.of(null, grown())
-        assertEquals(listOf("home", "food"), pool.areas(setup()))
+    fun theDeckChoicesReachBackFromTheAreasAhead() {
+        val cards = twoAreas + (31..40).map { Box.word(it, area = "far") }
+        val pool = MemoryPool.of(null, grown(cards))
+        val areas = listOf("far", "later", "food", "home").map { MemoryDeck.Area(it) }
+        assertEquals(listOf(MemoryDeck.Everything, MemoryDeck.Met, MemoryDeck.Shaky) + areas, pool.decks(setup()))
     }
 
     /** An area without pictures is no choice on a picture board, and a picked one leaves only the word faces. */
     @Test
     fun anAreaWithoutPicturesPlaysOnlyWithWords() {
         val pool = MemoryPool.of(null, grown())
-        assertEquals(emptyList(), pool.areas(setup(faces = MemoryFaces.WordsWithPictures)))
+        assertTrue(pool.decks(setup(faces = MemoryFaces.WordsWithPictures)).none { it is MemoryDeck.Area })
         assertEquals(listOf(MemoryFaces.Words), pool.faces(MemoryDeck.Area("food"), "de"))
     }
 
@@ -185,7 +188,7 @@ class MemoryGameTests {
     fun anAreaFillingLessThanHalfTheBoardIsNoChoice() {
         val cards = (1..2).map { Box.word(it, area = "tiny") } + (3..20).map { Box.word(it) }
         val pool = MemoryPool.of(null, box(cards = cards))
-        assertTrue("tiny" !in pool.areas(setup()))
+        assertTrue(MemoryDeck.Area("tiny") !in pool.decks(setup()))
         assertTrue(pool.sizes(MemoryDeck.Area("tiny"), "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
     }
 
@@ -200,6 +203,24 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(met = 4))
         assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
         assertEquals(MemorySize.entries, pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
+    }
+
+    /** On an open board every card shows, a second tap lets a picked card go, and a miss is let go sooner. */
+    @Test
+    fun anOpenBoardIsPlayedByPicking() {
+        val open = assertNotNull(MemoryPool.of(null, box()).deal(setup().seating(0), seed = 1))
+        assertTrue(open.cards.indices.all { open.faceUp(it) })
+        val picked = flip(open, 0).game
+        assertEquals(emptyList(), flip(picked, 0).game.up)
+        val miss = flip(open, 0, open.strangerOf(0)).effects.filterIsInstance<MemoryEffect.ArmHide>().single()
+        assertTrue(miss.delayMs < MemoryGame.MISS_SHOWN_MS)
+    }
+
+    @Test
+    fun eachSetupKeepsItsOwnBestTime() {
+        val closed = setup()
+        assertTrue(MemoryGames.recordKey(closed) != MemoryGames.recordKey(closed.seating(0)))
+        assertTrue(MemoryGames.recordKey(closed) != MemoryGames.recordKey(closed.copy(deck = MemoryDeck.Area("food"))))
     }
 
     @Test

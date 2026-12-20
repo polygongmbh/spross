@@ -8,6 +8,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 ## 11.0.2 — 2026-12-17
 - A short tour greets you after an update with what's new, and you can open it again anytime in Settings.
 - Home offers a gentle daily reminder around the time you usually practice.
+- Memory can lay every card face up for a quick round of matching, and keeps your best time for each way you play.
+
 ## 11.0.1 — 2026-12-15
 
 - The volume buttons keep one volume while a round reads words aloud.

@@ -19,27 +19,15 @@ struct MemorySetupView: View {
         let sizes = pool.sizes(deck: setup.deck, translation: setup.translation, faces: setup.faces, offered: offered)
         let playable = sizes.contains(setup.size)
         Form {
-            Section("memory.setup.players") {
-                Picker("memory.setup.players", selection: playerCount) {
+            Section {
+                Picker("memory.setup.players", selection: seats) {
+                    Text("memory.players.open").tag(0)
                     ForEach(1...Int(MemorySetup.companion.MAX_PLAYERS), id: \.self) { Text(verbatim: "\($0)").tag($0) }
                 }
                 .pickerStyle(.segmented)
                 if setup.players.count > 1 {
                     ForEach(setup.players.indices, id: \.self) { playerRow($0) }
                 }
-            }
-            Section("memory.setup.faces") {
-                Picker("memory.setup.deck", selection: deck) {
-                    Text("memory.deck.met").tag(MemoryDeck.Met.shared as MemoryDeck)
-                    Text("memory.deck.shaky").tag(MemoryDeck.Shaky.shared as MemoryDeck)
-                    Text("memory.deck.everything").tag(MemoryDeck.Everything.shared as MemoryDeck)
-                    Divider()
-                    ForEach(pool.areas(setup: setup), id: \.self) { area in
-                        Text(verbatim: "\(model.areaEmoji(area)) \(model.areaTitle(area))").tag(MemoryDeck.Area(area: area) as MemoryDeck)
-                    }
-                }
-                .pickerStyle(.menu)
-                facesTiles
                 if setup.faces != .pictures {
                     Picker("memory.setup.translation", selection: translation) {
                         ForEach(pool.languages, id: \.self) { code in
@@ -48,21 +36,27 @@ struct MemorySetupView: View {
                     }
                     .pickerStyle(.menu)
                 }
-            }
-            Section {
                 Picker("memory.setup.size", selection: size) {
                     ForEach(offered, id: \.self) { Text("memory.size.pairs \(Int($0.pairs))").tag($0) }
                 }
                 .pickerStyle(.segmented)
-            } header: {
-                Text("memory.setup.size")
-            } footer: {
-                if !playable {
-                    Text("memory.setup.short")
-                } else if setup.players.count == 1,
-                          let best = model.memoryBest(MemoryGames.shared.recordKey(size: setup.size, faces: setup.faces)) {
-                    Text("memory.setup.best \(MemoryTime.text(best))")
+            }
+            Section {
+                facesTiles
+                Picker("memory.setup.deck", selection: deck) {
+                    ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
                 }
+                .pickerStyle(.wheel)
+            } header: {
+                HStack {
+                    Text("memory.setup.faces")
+                    Spacer()
+                    if playable, setup.players.count == 1, let best = model.memoryBest(MemoryGames.shared.recordKey(setup: setup)) {
+                        Text("memory.setup.best \(MemoryTime.text(best))")
+                    }
+                }
+            } footer: {
+                if !playable { Text("memory.setup.short") }
             }
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { space = $0 }
@@ -124,7 +118,7 @@ struct MemorySetupView: View {
             set: { name in
                 var players = setup.players
                 players[index] = MemoryPlayer(name: name)
-                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched)
+                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched, open: setup.open)
             }
         ))
         .textInputAutocapitalization(.words)
@@ -132,26 +126,35 @@ struct MemorySetupView: View {
 
     // MARK: - Bindings
 
-    private var playerCount: Binding<Int> {
-        Binding(get: { setup.players.count }, set: { setup = setup.seating(count: Int32($0)) })
+    private var seats: Binding<Int> {
+        Binding(get: { Int(setup.seats) }, set: { setup = setup.seating(count: Int32($0)) })
     }
 
     private var faces: Binding<MemoryFaces> {
-        Binding(get: { setup.faces }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: $0, size: setup.size, deck: setup.deck, benched: setup.benched) })
+        Binding(get: { setup.faces }, set: { setup = pool.facing(setup: setup, faces: $0) })
+    }
+
+    private func deckLabel(_ deck: MemoryDeck) -> String {
+        switch deck {
+        case let area as MemoryDeck.Area: "\(model.areaEmoji(area.area)) \(model.areaTitle(area.area))"
+        case is MemoryDeck.Met: ChromeStrings.string("memory.deck.met", locale: locale)
+        case is MemoryDeck.Shaky: ChromeStrings.string("memory.deck.shaky", locale: locale)
+        default: ChromeStrings.string("memory.deck.everything", locale: locale)
+        }
     }
 
     private var translation: Binding<String> {
         Binding(get: { setup.translation },
-                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched) })
+                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched, open: setup.open) })
     }
 
     private var deck: Binding<MemoryDeck> {
         Binding(get: { setup.deck },
-                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched) })
+                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched, open: setup.open) })
     }
 
     private var size: Binding<MemorySize> {
-        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched) })
+        Binding(get: { setup.size }, set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched, open: setup.open) })
     }
 }
 

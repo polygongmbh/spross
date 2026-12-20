@@ -193,7 +193,7 @@ struct MemoryBoardView: View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, state: state, finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
+            MemoryCardFace(face: card.face, state: state, faceUp: game.faceUp(index: Int32(index)), finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)
@@ -210,7 +210,7 @@ struct MemoryBoardView: View {
     private func value(_ index: Int) -> Text {
         let face = game.cards[index].face
         let state = game.state(index: Int32(index))
-        guard state.shown else { return Text("a11y.memory.down") }
+        guard game.faceUp(index: Int32(index)) else { return Text("a11y.memory.down") }
         let said = faceText(face)
         guard state == .found else { return Text.spoken(said, language: face.lang) ?? Text(verbatim: said) }
         if let finder = finder(index) { return Text("a11y.memory.foundBy \(finder.name) \(said)") }

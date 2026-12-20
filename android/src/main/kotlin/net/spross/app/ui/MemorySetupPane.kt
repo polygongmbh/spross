@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.spross.kern.memory.MemoryFace
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -87,8 +88,7 @@ internal fun MemorySetupPane(
         onChange(setup.copy(players = setup.players.toMutableList().also { it[index] = player }))
 
     Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
-        SetupTitle(chrome.memorySetupPlayers)
-        Segments((1..MemorySetup.MAX_PLAYERS).toList(), setup.players.size, { "$it" }) { onChange(setup.seating(it)) }
+        Segments((0..MemorySetup.MAX_PLAYERS).toList(), setup.seats, { if (it == 0) chrome.memoryPlayersOpen else "$it" }) { onChange(setup.seating(it)) }
         if (setup.players.size > 1) {
             setup.players.forEachIndexed { index, player ->
                 OutlinedTextField(
@@ -101,32 +101,28 @@ internal fun MemorySetupPane(
                 )
             }
         }
-
-        SetupTitle(chrome.memorySetupFaces)
-        DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
-        FacesTiles(chrome, pool, setup) { onChange(setup.copy(faces = it)) }
         if (setup.faces != MemoryFaces.Pictures) {
             LanguageMenu(
                 chrome.memorySetupTranslation, setup.translation, pool.languages, catalog,
                 { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth(),
             )
         }
-
-        SetupTitle(chrome.memorySetupSize)
         Segments(offered, setup.size, { chrome.memorySizePairs.format(it.pairs) }) { onChange(setup.copy(size = it)) }
-        val best = model.memoryRecords.best(MemoryGames.recordKey(setup.size, setup.faces))
-        val note = when {
-            !playable -> chrome.memorySetupShort
-            setup.players.size == 1 && best != null -> chrome.memorySetupBest.format(memoryTime(best))
-            else -> null
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { SetupTitle(chrome.memorySetupFaces) }
+            val best = model.memoryRecords.best(MemoryGames.recordKey(setup)).takeIf { playable && setup.players.size == 1 }
+            best?.let { Text(chrome.memorySetupBest.format(memoryTime(it)), style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary) }
         }
-        note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary) }
+        FacesTiles(chrome, pool, setup) { onChange(pool.facing(setup, it)) }
+        DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
+        if (!playable) Text(chrome.memorySetupShort, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary)
 
         Button(onClick = play, enabled = playable, modifier = Modifier.fillMaxWidth()) { Text(chrome.memorySetupPlay) }
     }
 }
 
-/** Which words the board is dealt from: the three mixes, then every area by its shelf's name. */
+/** Which words the board is dealt from, in kern's order ([MemoryPool.decks]): the three mixes, then the reached areas by their shelf's name. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPick: (MemoryDeck) -> Unit) {
@@ -138,7 +134,6 @@ private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPi
         MemoryDeck.Shaky -> chrome.memoryDeckShaky
         else -> chrome.memoryDeckEverything
     }
-    val mixes = listOf(MemoryDeck.Met, MemoryDeck.Shaky, MemoryDeck.Everything)
     var open by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = Modifier.fillMaxWidth()) {
         OutlinedTextField(
@@ -160,9 +155,10 @@ private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPi
                     } else null,
                 )
             }
+            val (areas, mixes) = pool.decks(setup).partition { it is MemoryDeck.Area }
             mixes.forEach { item(it) }
             HorizontalDivider()
-            pool.areas(setup).forEach { item(MemoryDeck.Area(it)) }
+            areas.forEach { item(it) }
         }
     }
 }

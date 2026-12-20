@@ -53,6 +53,9 @@ data class MemoryGame(
             return players.indices.filter { scores[it] == top }
         }
 
+    /** Whether the card at [index] shows its face: always on an [MemorySetup.open] board, else once turned. */
+    fun faceUp(index: Int): Boolean = setup.open || state(index).shown
+
     fun state(index: Int): MemoryCardState = when {
         cards[index].cardId in found -> MemoryCardState.Found
         index !in up -> MemoryCardState.Down
@@ -81,6 +84,9 @@ data class MemoryGame(
 
         /** How long a miss stays face up before it turns back where no screen reader runs. */
         const val MISS_SHOWN_MS: Long = 1_500
+
+        /** How long a miss stays picked on an open board, where nothing needs remembering. */
+        const val OPEN_MISS_SHOWN_MS: Long = 600
     }
 }
 
@@ -93,7 +99,7 @@ enum class MemoryCardState {
 }
 
 sealed class MemoryIntent {
-    /** A tap on the card at [index]; [atMillis] times the solo score. */
+    /** A tap on the card at [index]; [atMillis] times the solo score. On an open board it picks the card, and a second tap lets it go. */
     data class Flip(val index: Int, val atMillis: Long) : MemoryIntent()
 
     /** The miss's moment elapsed: its two cards turn back. */
@@ -130,7 +136,7 @@ data class MemoryResult(
     val turns: Int,
     val scores: List<Int>,
     val winners: List<Int>,
-    /** The settings key the solo best time for this board size and faces is kept under; null for a shared board, which keeps none. */
+    /** The settings key the solo best time of this setup is kept under ([MemoryGames.recordKey]); null for a shared board, which keeps none. */
     val recordKey: String?,
     /** What the game books to today's streak (`BoxEngine.bookDrillAnswers`): one per pair the board held, no review. */
     val dayAnswers: Int,
@@ -141,8 +147,18 @@ data class MemoryResult(
 
 object MemoryGames {
 
-    /** The settings key the solo best time of [size] boards showing [faces] is kept under. */
-    fun recordKey(size: MemorySize, faces: MemoryFaces): String = "memory.best.${faces.name.lowercase()}.${size.pairs}"
+    /** The settings key the solo best time of [setup] is kept under: one per open or closed board, faces, deck and size. */
+    fun recordKey(setup: MemorySetup): String {
+        val deck = when (val deck = setup.deck) {
+            is MemoryDeck.Area -> "area-${deck.area}"
+            MemoryDeck.Met -> "met"
+            MemoryDeck.Shaky -> "shaky"
+            MemoryDeck.Everything -> "everything"
+            MemoryDeck.Mix -> "mix"
+        }
+        val board = if (setup.open) "open" else "closed"
+        return "memory.best.$board.${setup.faces.name.lowercase()}.$deck.${setup.size.pairs}"
+    }
 
     fun reduce(game: MemoryGame, intent: MemoryIntent): MemoryReduction = when (intent) {
         is MemoryIntent.Flip -> flip(game, intent.index, intent.atMillis)
@@ -153,6 +169,7 @@ object MemoryGames {
         if (before.finished || index !in before.cards.indices) return MemoryReduction(before, emptyList())
         // A flip while a miss is shown turns the miss back first.
         val game = if (before.up.size == 2) before.copy(up = emptyList()) else before
+        if (game.setup.open && game.up == listOf(index)) return MemoryReduction(game.copy(up = emptyList()), emptyList())
         if (game.state(index) != MemoryCardState.Down) return MemoryReduction(game, emptyList())
 
         val card = game.cards[index]
@@ -168,7 +185,7 @@ object MemoryGames {
             val passed = if (next != game.turn) listOf(MemoryEffect.Passed(next)) else emptyList()
             return MemoryReduction(
                 started.copy(turns = turns, turn = next, run = 0),
-                speak + MemoryEffect.ArmHide(MemoryGame.MISS_SHOWN_MS) + passed,
+                speak + MemoryEffect.ArmHide(if (game.setup.open) MemoryGame.OPEN_MISS_SHOWN_MS else MemoryGame.MISS_SHOWN_MS) + passed,
             )
         }
         val run = game.run + 1
@@ -183,7 +200,7 @@ object MemoryGames {
             turns = turns,
             scores = done.scores,
             winners = done.winners,
-            recordKey = if (solo) recordKey(game.setup.size, game.setup.faces) else null,
+            recordKey = if (solo) recordKey(game.setup) else null,
             dayAnswers = game.cards.size / 2,
         )
         return MemoryReduction(done, effects + MemoryEffect.Finished(result))

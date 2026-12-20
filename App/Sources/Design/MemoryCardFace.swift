@@ -13,6 +13,8 @@ struct MemoryCardFace: View {
 
     let face: MemoryFace
     let state: MemoryCardState
+    /// Whether the face shows: turned, or on an open board, always (`MemoryGame.faceUp`).
+    var faceUp: Bool? = nil
     var finder: Finder?
     /// Bumped as the card's pair is found: the card springs up once its face is turned.
     var pop = 0
@@ -20,7 +22,7 @@ struct MemoryCardFace: View {
     var shake = 0
 
     var body: some View {
-        FlipCard(faceUp: state.shown) { front }
+        FlipCard(faceUp: faceUp ?? state.shown) { front }
             .aspectRatio(3 / 4, contentMode: .fit)
             .keyframeAnimator(initialValue: 1.0, trigger: pop) { content, scale in
                 content.scaleEffect(scale)
@@ -61,7 +63,13 @@ struct MemoryCardFace: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .bottom) { ribbon }
         .background(shape.fill(wash.opacity(state == .found ? Palette.shared.WASH : Palette.shared.FACE_WASH)))
-        .overlay { if let finder { shape.strokeBorder(finder.color, lineWidth: 2) } }
+        .overlay {
+            if let finder {
+                shape.strokeBorder(finder.color, lineWidth: 2)
+            } else if faceUp == true, state == .up || state == .missed {
+                shape.strokeBorder(Theme.colors.accent, lineWidth: 2) // a picked card on an open board
+            }
+        }
         .clipShape(shape)
     }
 
