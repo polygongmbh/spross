@@ -23,7 +23,7 @@
   "to-have-to": { "text": "must", "teaches": ["to have to"] },
   "to-put": { "text": "to put" },
   "to-help": { "text": "to help" },
-  "to-receive": { "text": "to receive", "accepts": ["to get"] },
+  "to-get": { "text": "to get", "accepts": ["to receive"] },
   "to-bring": { "text": "to bring" },
   "to-think": { "text": "to think" },
   "do-you-have-water": { "text": "Do you have water?" },

@@ -30,7 +30,7 @@
   "to-have-to": { "text": "му́сити", "teaches": ["пови́нен"] },
   "to-put": { "text": "кла́сти", "teaches": ["ста́вити"] },
   "to-help": { "text": "допомага́ти" },
-  "to-receive": { "text": "отри́мувати" },
+  "to-get": { "text": "отри́мувати" },
   "to-bring": { "text": "бра́ти з собо́ю" },
   "to-think": { "text": "ду́мати" },
   "do-you-have-water": { "text": "У вас є вода́?", "accepts": ["У тебе є вода?"], "orders": ["Вода у вас є?"] },

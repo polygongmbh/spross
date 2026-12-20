@@ -57,7 +57,7 @@
   "to-have-to": { "text": "devoir" },
   "to-put": { "text": "mettre" },
   "to-help": { "text": "aider" },
-  "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
+  "to-get": { "text": "recevoir", "teaches": ["obtenir"] },
   "to-bring": {
    "text": "apporter",
    "notes": {

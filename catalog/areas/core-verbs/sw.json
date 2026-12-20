@@ -50,7 +50,7 @@
    }
   },
   "to-help": { "text": "kusaidia" },
-  "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
+  "to-get": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },
   "to-think": { "text": "kufikiri", "notes": { "sw": "Nafikiri · kufikiria jambo = kulitafakari" } },
   "do-you-have-water": { "text": "Una maji?" },

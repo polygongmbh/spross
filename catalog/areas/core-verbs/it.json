@@ -57,7 +57,7 @@
   "to-have-to": { "text": "dovere" },
   "to-put": { "text": "mettere" },
   "to-help": { "text": "aiutare" },
-  "to-receive": { "text": "ricevere", "teaches": ["ottenere"] },
+  "to-get": { "text": "ricevere", "teaches": ["ottenere"] },
   "to-bring": { "text": "portare con sé", "accepts": ["portare"] },
   "to-think": { "text": "pensare", "notes": { "it": "penso a te · penso che tu sia a casa." } },
   "do-you-have-water": { "text": "Ha acqua?", "accepts": ["Ha dell'acqua?", "Avete acqua?", "Hai acqua?"] },

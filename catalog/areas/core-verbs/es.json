@@ -49,7 +49,7 @@
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
   "to-put": { "text": "poner" },
   "to-help": { "text": "ayudar" },
-  "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
+  "to-get": { "text": "recibir", "teaches": ["conseguir"] },
   "to-bring": { "text": "traer" },
   "to-think": { "text": "pensar", "notes": { "es": "pensar en alguien · pensar que algo es así." } },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
