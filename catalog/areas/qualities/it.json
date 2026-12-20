@@ -65,11 +65,9 @@
   "sharp": {
    "text": "affilato",
    "forms": { "f": "affilata" },
-   "notes": {
-    "it": "affilato è la lama · piccante è il peperoncino.",
-    "de": "nur für Klingen; scharf im Geschmack ist piccante."
-   }
+   "notes": { "it": "affilato è la lama · piccante è il peperoncino." }
   },
+  "spicy": { "text": "piccante" },
   "available": { "text": "disponibile" },
   "other": { "text": "altro", "forms": { "f": "altra", "pl": "altri", "f.pl": "altre" } },
   "hot": { "text": "caldo", "forms": { "f": "calda" } },

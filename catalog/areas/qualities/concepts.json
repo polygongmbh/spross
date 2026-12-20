@@ -24,6 +24,7 @@
  { "slug": "lightweight", "kind": "adjective" },
  { "slug": "clean-adj", "kind": "adjective" },
  { "slug": "sharp", "kind": "adjective" },
+ { "slug": "spicy", "kind": "adjective", "emoji": "🌶️" },
  { "slug": "available", "kind": "adjective" },
  { "slug": "dirty", "kind": "adjective" },
  { "slug": "dry", "kind": "adjective" },

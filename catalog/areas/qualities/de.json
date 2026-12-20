@@ -26,6 +26,7 @@
   },
   "clean-adj": { "text": "sauber" },
   "sharp": { "text": "scharf" },
+  "spicy": { "text": "scharf" },
   "available": { "text": "verfügbar" },
   "other": { "text": "andere", "forms": { "m": "anderer", "n": "anderes" } },
   "hot": { "text": "heiß" },

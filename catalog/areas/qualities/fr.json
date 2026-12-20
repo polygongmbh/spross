@@ -75,11 +75,9 @@
    "teaches": ["aiguisé"],
    "accepts": ["aiguisée"],
    "forms": { "f": "tranchante" },
-   "notes": {
-    "fr": "tranchant, c'est la lame, pas le goût.",
-    "de": "nur für Klingen; scharf im Geschmack ist épicé."
-   }
+   "notes": { "fr": "tranchant, c'est la lame, pas le goût." }
   },
+  "spicy": { "text": "épicé", "teaches": ["piquant"], "forms": { "f": "épicée" } },
   "available": { "text": "disponible" },
   "other": { "text": "autre", "forms": { "pl": "autres" } },
   "hot": { "text": "chaud", "forms": { "f": "chaude" } },

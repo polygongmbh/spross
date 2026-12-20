@@ -61,11 +61,8 @@
   "to-solve": { "text": "resolver", "teaches": ["solucionar"] },
   "challenge": { "text": "desafío", "forms": { "pl": "los desafíos" }, "grammar": { "article": "el" } },
   "clean-adj": { "text": "limpio", "forms": { "f": "limpia" } },
-  "sharp": {
-   "text": "afilado",
-   "forms": { "f": "afilada" },
-   "notes": { "de": "nur für Klingen; scharf im Geschmack ist picante." }
-  },
+  "sharp": { "text": "afilado", "forms": { "f": "afilada" } },
+  "spicy": { "text": "picante" },
   "available": { "text": "disponible" },
   "other": { "text": "otro", "forms": { "f": "otra", "pl": "otros", "f.pl": "otras" } },
   "hot": { "text": "caliente" },

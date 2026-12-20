@@ -58,11 +58,9 @@
   "sharp": {
    "text": "-kali",
    "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"],
-   "notes": {
-    "sw": "mtu mkali · sauti kali",
-    "de": "gilt auch für Menschen (streng) und Essen (scharf): mwalimu mkali, pilipili kali."
-   }
+   "notes": { "sw": "mtu mkali · sauti kali", "de": "gilt auch für Menschen (streng): mwalimu mkali." }
   },
+  "spicy": { "text": "-kali", "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"] },
   "available": {
    "text": "kupatikana",
    "accepts": ["patikana"],
