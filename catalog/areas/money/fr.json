@@ -29,6 +29,7 @@
    "grammar": { "article": "la" },
    "notes": { "fr": "une pièce de deux euros · une pièce est aussi une salle." }
   },
+  "banknote": { "text": "billet", "grammar": { "article": "le" } },
   "change-money": {
    "text": "monnaie",
    "grammar": { "article": "la" },

@@ -14,6 +14,7 @@
   "bank-card": { "text": "banka karto", "accepts": ["pagokarto"] },
   "atm": { "text": "bankaŭtomato" },
   "coin": { "text": "monero" },
+  "banknote": { "text": "monbileto" },
   "change-money": { "text": "restmono", "accepts": ["redonmono"] },
   "money": { "text": "mono" },
   "to-buy": { "text": "aĉeti" },

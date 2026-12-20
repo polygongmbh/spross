@@ -15,6 +15,7 @@
   "bank-card": { "text": "bancomat", "accepts": ["la carta"], "grammar": { "article": "il" } },
   "atm": { "text": "bancomat", "grammar": { "article": "il" } },
   "coin": { "text": "moneta", "grammar": { "article": "la" } },
+  "banknote": { "text": "banconota", "grammar": { "article": "la" } },
   "change-money": { "text": "resto", "grammar": { "article": "il" } },
   "money": {
    "text": "soldi",

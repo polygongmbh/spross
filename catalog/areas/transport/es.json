@@ -23,7 +23,7 @@
    "text": "billete",
    "accepts": ["boleto", "pasaje"],
    "grammar": { "article": "el" },
-   "notes": { "es": "En España el billete, también el de dinero; en América, boleto o pasaje." }
+   "notes": { "es": "En España el billete; en América, boleto o pasaje." }
   },
   "to-ride-bike": {
    "text": "montar en bicicleta",

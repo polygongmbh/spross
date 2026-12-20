@@ -11,6 +11,7 @@
   "bank-card": { "text": "bank card", "accepts": ["card", "debit card"] },
   "atm": { "text": "ATM" },
   "coin": { "text": "coin" },
+  "banknote": { "text": "bill", "accepts": ["banknote"] },
   "change-money": { "text": "change" },
   "money": { "text": "money" },
   "to-buy": { "text": "to buy" },

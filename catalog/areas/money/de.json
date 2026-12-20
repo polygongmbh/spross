@@ -20,6 +20,12 @@
   },
   "atm": { "text": "Geldautomat", "forms": { "pl": "die Geldautomaten" }, "grammar": { "article": "der" } },
   "coin": { "text": "Münze", "forms": { "pl": "die Münzen" }, "grammar": { "article": "die" } },
+  "banknote": {
+   "text": "Geldschein",
+   "accepts": ["Schein", "Banknote"],
+   "forms": { "pl": "die Geldscheine" },
+   "grammar": { "article": "der" }
+  },
   "change-money": {
    "text": "Wechselgeld",
    "grammar": { "article": "das" },

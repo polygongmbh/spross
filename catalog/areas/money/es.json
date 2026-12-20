@@ -11,6 +11,7 @@
   "bank-card": { "text": "tarjeta", "accepts": ["tarjeta bancaria"], "grammar": { "article": "la" } },
   "atm": { "text": "cajero automático", "accepts": ["cajero"], "grammar": { "article": "el" } },
   "coin": { "text": "moneda", "grammar": { "article": "la" } },
+  "banknote": { "text": "billete", "grammar": { "article": "el" } },
   "change-money": {
    "text": "cambio",
    "accepts": ["vuelto", "vuelta"],

@@ -11,6 +11,7 @@
   "bank-card": { "text": "kadi ya benki", "forms": { "pl": "kadi za benki" } },
   "atm": { "text": "ATM", "grammar": { "plural": "=" } },
   "coin": { "text": "sarafu", "grammar": { "plural": "=" } },
+  "banknote": { "text": "noti", "grammar": { "plural": "=" } },
   "change-money": { "text": "chenji", "grammar": { "plural": "=" } },
   "money": { "text": "pesa" },
   "to-buy": { "text": "kununua" },

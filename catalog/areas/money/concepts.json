@@ -8,6 +8,7 @@
  { "slug": "bank-card", "kind": "noun", "emoji": "💳", "depicts": true },
  { "slug": "atm", "kind": "noun", "emoji": "🏧" },
  { "slug": "coin", "kind": "noun", "emoji": "🪙", "depicts": true },
+ { "slug": "banknote", "kind": "noun" },
  { "slug": "change-money", "kind": "noun" },
  { "slug": "money", "kind": "noun", "emoji": "💰" },
  { "slug": "to-buy", "kind": "verb", "emoji": "🛒" },
