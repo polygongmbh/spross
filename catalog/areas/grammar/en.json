@@ -7,9 +7,9 @@
   "adjective": { "text": "adjective" },
   "noun-class": { "text": "noun class", "forms": { "pl": "noun classes" } },
   "affix": { "text": "affix", "forms": { "pl": "affixes" } },
-  "past": { "text": "past", "accepts": ["past tense"] },
-  "present": { "text": "present", "accepts": ["present tense"] },
-  "future": { "text": "future", "accepts": ["future tense"] },
+  "past": { "text": "past tense" },
+  "present": { "text": "present tense" },
+  "future": { "text": "future tense" },
   "case": { "text": "case" },
   "conjugation": { "text": "conjugation" }
  }

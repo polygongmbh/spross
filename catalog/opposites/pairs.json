@@ -76,7 +76,7 @@
  ["day-before-yesterday", "day-after-tomorrow"],
  ["partially", "completely"],
  ["full-time", "part-time"],
- ["past", "future"],
+ ["past-time", "future-time"],
  ["to-come-back", "to-go-away"],
  ["formerly", "nowadays"]
 ]

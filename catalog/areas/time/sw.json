@@ -68,6 +68,9 @@
   },
   "formerly": { "text": "zamani", "notes": { "sw": "zamani na sasa · hadithi za zamani" } },
   "later": { "text": "baadaye" },
+  "past-time": { "text": "wakati uliopita" },
+  "present-time": { "text": "wakati uliopo" },
+  "future-time": { "text": "wakati ujao" },
   "last": {
    "text": "-a mwisho",
    "teaches": ["wa mwisho", "ya mwisho", "za mwisho", "cha mwisho", "la mwisho", "vya mwisho"],

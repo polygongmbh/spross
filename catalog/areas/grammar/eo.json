@@ -7,9 +7,9 @@
   "adjective": { "text": "adjektivo" },
   "noun-class": { "text": "substantiva klaso" },
   "affix": { "text": "afikso" },
-  "past": { "text": "pasinteco" },
-  "present": { "text": "estanteco" },
-  "future": { "text": "estonteco" },
+  "past": { "text": "preterito" },
+  "present": { "text": "prezenco" },
+  "future": { "text": "futuro" },
   "case": { "text": "kazo" },
   "conjugation": { "text": "konjugacio" }
  }

@@ -7,7 +7,7 @@
   "adjective": { "text": "adjetivo", "grammar": { "article": "el" } },
   "noun-class": { "text": "clase nominal", "grammar": { "article": "la" } },
   "affix": { "text": "afijo", "grammar": { "article": "el" } },
-  "past": { "text": "pasado", "grammar": { "article": "el" } },
+  "past": { "text": "pretérito", "grammar": { "article": "el" } },
   "present": { "text": "presente", "grammar": { "article": "el" } },
   "future": { "text": "futuro", "grammar": { "article": "el" } },
   "case": { "text": "caso", "grammar": { "article": "el" } },

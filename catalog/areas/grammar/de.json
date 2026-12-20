@@ -7,9 +7,9 @@
   "adjective": { "text": "Adjektiv", "forms": { "pl": "die Adjektive" }, "grammar": { "article": "das" } },
   "noun-class": { "text": "Nomenklasse", "forms": { "pl": "die Nomenklassen" }, "grammar": { "article": "die" } },
   "affix": { "text": "Affix", "forms": { "pl": "die Affixe" }, "grammar": { "article": "das" } },
-  "past": { "text": "Vergangenheit", "teaches": ["Präteritum"], "grammar": { "article": "die" } },
-  "present": { "text": "Gegenwart", "teaches": ["Präsens"], "grammar": { "article": "die" } },
-  "future": { "text": "Zukunft", "teaches": ["Futur"], "grammar": { "article": "die" } },
+  "past": { "text": "Präteritum", "teaches": ["Perfekt"], "grammar": { "article": "das" } },
+  "present": { "text": "Präsens", "grammar": { "article": "das" } },
+  "future": { "text": "Futur", "grammar": { "article": "das" } },
   "case": {
    "text": "Fall",
    "accepts": ["Kasus"],

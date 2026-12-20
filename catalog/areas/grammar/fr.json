@@ -9,7 +9,7 @@
   "affix": { "text": "affixe", "accepts": ["l'affixe"], "grammar": { "article": "l'", "gender": "m" } },
   "past": { "text": "passé", "grammar": { "article": "le" } },
   "present": { "text": "présent", "grammar": { "article": "le" } },
-  "future": { "text": "futur", "teaches": ["avenir"], "grammar": { "article": "le" } },
+  "future": { "text": "futur", "grammar": { "article": "le" } },
   "case": { "text": "cas", "grammar": { "article": "le" } },
   "conjugation": { "text": "conjugaison", "grammar": { "article": "la" } }
  }
