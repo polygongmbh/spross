@@ -14,6 +14,11 @@ The script owns the mechanical half (`--help`);
 two things stay yours: which number, and what the entries say.
 The tag's run submits the release for App Review by itself (`docs/distribution.md`).
 
+Recordings are swept once per minor, before its cut, when the catalog gained or changed enough texts since the last sweep:
+one pass sources and replaces takes for every new, changed or flagged text (`catalog/audio/README.md`),
+and the minor's tag uploads the changed packs.
+Between sweeps a catalog change sources no recordings; a new text plays the device voice, and a take flagged by ear waits in `catalog/backlog.md`.
+
 These rules follow the shared guidelines' `release-notes.md`, in the learner's words.
 
 ## Version numbers
