@@ -21,11 +21,14 @@
   "police": { "text": "police", "grammar": { "article": "la" } },
   "cinema": { "text": "cinéma", "accepts": ["ciné"], "grammar": { "article": "le" } },
   "bridge": { "text": "pont", "grammar": { "article": "le" } },
+  "thief": { "text": "voleur", "forms": { "f": "la voleuse" }, "grammar": { "article": "le" } },
+  "to-steal": { "text": "voler" },
   "is-there-a-bank-here": {
    "text": "Il y a une banque ici ?",
    "accepts": ["Est-ce qu'il y a une banque ici ?", "Y a-t-il une banque ici ?", "Il y a une banque par ici ?"],
    "orders": ["Ici, il y a une banque ?"]
   },
-  "i-live-in-this-neighborhood": { "text": "J'habite dans ce quartier." }
+  "i-live-in-this-neighborhood": { "text": "J'habite dans ce quartier." },
+  "someone-stole-my-phone": { "text": "On m'a volé mon téléphone.", "accepts": ["On m'a volé mon portable."] }
  }
 }

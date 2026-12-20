@@ -20,7 +20,10 @@
   "police": { "text": "polisi", "grammar": { "plural": "=" } },
   "cinema": { "text": "sinema", "grammar": { "plural": "=" } },
   "bridge": { "text": "daraja", "forms": { "pl": "madaraja" } },
+  "thief": { "text": "mwizi", "forms": { "pl": "wezi" } },
+  "to-steal": { "text": "kuiba" },
   "is-there-a-bank-here": { "text": "Kuna benki hapa?", "orders": ["Hapa kuna benki?"] },
-  "i-live-in-this-neighborhood": { "text": "Ninaishi katika mtaa huu.", "orders": ["Katika mtaa huu ninaishi."] }
+  "i-live-in-this-neighborhood": { "text": "Ninaishi katika mtaa huu.", "orders": ["Katika mtaa huu ninaishi."] },
+  "someone-stole-my-phone": { "text": "Nimeibiwa simu." }
  }
 }

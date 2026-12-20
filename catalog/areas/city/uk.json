@@ -16,7 +16,10 @@
   "police": { "text": "полі́ція" },
   "cinema": { "text": "кінотеа́тр", "accepts": ["кіно"] },
   "bridge": { "text": "міст", "forms": { "pl": "мости́" } },
+  "thief": { "text": "зло́дій", "forms": { "f": "зло́дійка" } },
+  "to-steal": { "text": "кра́сти" },
   "is-there-a-bank-here": { "text": "Тут є банк?" },
-  "i-live-in-this-neighborhood": { "text": "Я живу́ в цьому́ райо́ні.", "orders": ["В цьому районі я живу."] }
+  "i-live-in-this-neighborhood": { "text": "Я живу́ в цьому́ райо́ні.", "orders": ["В цьому районі я живу."] },
+  "someone-stole-my-phone": { "text": "У ме́не вкра́ли телефо́н." }
  }
 }

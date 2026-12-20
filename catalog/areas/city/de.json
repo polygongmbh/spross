@@ -16,10 +16,17 @@
   "police": { "text": "Polizei", "grammar": { "article": "die" } },
   "cinema": { "text": "Kino", "forms": { "pl": "die Kinos" }, "grammar": { "article": "das" } },
   "bridge": { "text": "Brücke", "forms": { "pl": "die Brücken" }, "grammar": { "article": "die" } },
+  "thief": {
+   "text": "Dieb",
+   "forms": { "pl": "die Diebe", "f": "die Diebin", "f.pl": "die Diebinnen" },
+   "grammar": { "article": "der" }
+  },
+  "to-steal": { "text": "stehlen" },
   "is-there-a-bank-here": {
    "text": "Gibt es hier eine Bank?",
    "orders": ["Es gibt hier eine Bank?", "Hier gibt es eine Bank?"]
   },
-  "i-live-in-this-neighborhood": { "text": "Ich wohne in diesem Viertel.", "orders": ["In diesem Viertel wohne ich."] }
+  "i-live-in-this-neighborhood": { "text": "Ich wohne in diesem Viertel.", "orders": ["In diesem Viertel wohne ich."] },
+  "someone-stole-my-phone": { "text": "Man hat mir das Handy gestohlen.", "accepts": ["Mir wurde das Handy gestohlen."] }
  }
 }

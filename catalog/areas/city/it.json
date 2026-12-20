@@ -26,6 +26,8 @@
   "police": { "text": "polizia", "grammar": { "article": "la" } },
   "cinema": { "text": "cinema", "grammar": { "article": "il", "plural": "=" } },
   "bridge": { "text": "ponte", "grammar": { "article": "il" } },
+  "thief": { "text": "ladro", "forms": { "f": "la ladra" }, "grammar": { "article": "il" } },
+  "to-steal": { "text": "rubare" },
   "is-there-a-bank-here": {
    "text": "C'è una banca qui?",
    "accepts": ["C'è una banca qui vicino?", "Qui c'è una banca?"],
@@ -35,6 +37,10 @@
    "text": "Abito in questo quartiere.",
    "accepts": ["Vivo in questo quartiere."],
    "orders": ["In questo quartiere abito."]
+  },
+  "someone-stole-my-phone": {
+   "text": "Mi hanno rubato il cellulare.",
+   "accepts": ["Mi hanno rubato il telefono.", "Mi hanno rubato il telefonino."]
   }
  }
 }

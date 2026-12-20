@@ -16,6 +16,8 @@
   "police": { "text": "polico" },
   "cinema": { "text": "kinejo", "accepts": ["kino"] },
   "bridge": { "text": "ponto" },
+  "thief": { "text": "ŝtelisto", "forms": { "f": "ŝtelistino" } },
+  "to-steal": { "text": "ŝteli" },
   "is-there-a-bank-here": {
    "text": "Ĉu estas banko ĉi tie?",
    "accepts": ["Ĉu ĉi tie estas banko?", "Ĉu troviĝas banko ĉi tie?"],
@@ -25,6 +27,7 @@
    "text": "Mi loĝas en ĉi tiu kvartalo.",
    "accepts": ["Mi loĝas en tiu ĉi kvartalo."],
    "orders": ["En ĉi tiu kvartalo mi loĝas."]
-  }
+  },
+  "someone-stole-my-phone": { "text": "Oni ŝtelis mian poŝtelefonon.", "accepts": ["Oni ŝtelis mian telefonon."] }
  }
 }
