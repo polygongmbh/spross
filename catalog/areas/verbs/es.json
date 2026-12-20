@@ -45,16 +45,10 @@
    "accepts": ["parar de"],
    "notes": { "es": "Con infinitivo detrás: dejar de fumar." }
   },
-  "to-stand": {
-   "text": "estar de pie",
-   "notes": { "de": "Spanisch hat kein eigenes Verb dafür · ponerse de pie = sich hinstellen." }
-  },
-  "to-walk": { "text": "caminar", "accepts": ["andar"] },
   "to-use": { "text": "usar" },
   "to-come-back": { "text": "volver" },
   "to-go-away": { "text": "irse" },
   "to-lose": { "text": "perder" },
-  "to-break": { "text": "romper" },
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
   "to-put": { "text": "poner" },
   "to-carry": { "text": "llevar" },
@@ -65,20 +59,10 @@
    "notes": { "es": "ponerse rojo · volverse loco · hacerse médico." }
   },
   "to-appear": { "text": "aparecer" },
-  "to-live": {
-   "text": "vivir",
-   "notes": {
-    "es": "vivir es tener vida y también tener casa: vivo en Madrid.",
-    "de": "vivir = wohnen und leben."
-   }
-  },
-  "to-arrive": { "text": "llegar" },
   "to-open": { "text": "abrir" },
   "to-close": { "text": "cerrar" },
   "to-try": { "text": "intentar", "accepts": ["probar"] },
   "to-help": { "text": "ayudar" },
-  "to-call-out": { "text": "llamar" },
-  "to-send": { "text": "enviar", "teaches": ["mandar"] },
   "to-receive": { "text": "recibir", "teaches": ["conseguir"] },
   "to-bring": { "text": "traer" },
   "to-start": { "text": "empezar", "teaches": ["comenzar"] },
@@ -88,7 +72,6 @@
    "teaches": ["abandonar"],
    "notes": { "es": "dejar el trabajo, dejar las llaves en casa." }
   },
-  "to-choose": { "text": "elegir" },
   "do-you-have-water": { "text": "¿Tiene agua?", "accepts": ["¿Tiene usted agua?", "¿Tienes agua?"] },
   "where-are-you-from": {
    "text": "¿De dónde es usted?",

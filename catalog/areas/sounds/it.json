@@ -30,6 +30,7 @@
   "to-listen-to-music": { "text": "ascoltare musica", "accepts": ["ascoltare la musica"] },
   "to-play-instrument": { "text": "suonare uno strumento" },
   "to-sing": { "text": "cantare" },
+  "to-call-out": { "text": "chiamare" },
   "louder": { "text": "Più forte!", "accepts": ["Più alto!"] }
  }
 }

@@ -26,45 +26,25 @@
     "de": "припиняти steht vor dem Substantiv, переставати vor dem Infinitiv: перестань курити."
    }
   },
-  "to-stand": { "text": "стоя́ти" },
-  "to-walk": { "text": "ходи́ти", "accepts": ["ходити пішки"] },
   "to-use": { "text": "використо́вувати" },
   "to-come-back": { "text": "поверта́тися" },
   "to-go-away": { "text": "йти геть", "accepts": ["піти геть"] },
   "to-lose": { "text": "губи́ти" },
-  "to-break": { "text": "лама́ти" },
   "to-have-to": { "text": "му́сити", "teaches": ["пови́нен"] },
   "to-put": { "text": "кла́сти", "teaches": ["ста́вити"] },
   "to-carry": { "text": "нести́" },
   "to-happen": { "text": "ста́тися", "accepts": ["трапитися"] },
   "to-become": { "text": "става́ти" },
   "to-appear": { "text": "з'яви́тися", "accepts": ["з'являтися"] },
-  "to-live": {
-   "text": "жи́ти",
-   "teaches": ["ме́шкати"],
-   "notes": {
-    "uk": "жити в Києві, жити з мамою · мешкати — у документах.",
-    "de": "жити = leben und wohnen (Alltag) · мешкати = wohnen, amtlich."
-   }
-  },
-  "to-arrive": {
-   "text": "приїжджа́ти",
-   "teaches": ["прибува́ти"],
-   "accepts": ["приходити"],
-   "notes": { "uk": "приїжджати потягом чи автобусом, приходити пішки." }
-  },
   "to-open": { "text": "відкрива́ти" },
   "to-close": { "text": "закрива́ти" },
   "to-try": { "text": "намага́тися", "accepts": ["пробувати"] },
   "to-help": { "text": "допомага́ти" },
-  "to-call-out": { "text": "кли́кати" },
-  "to-send": { "text": "надсила́ти", "accepts": ["посилати", "відправляти"] },
   "to-receive": { "text": "отри́мувати" },
   "to-bring": { "text": "бра́ти з собо́ю" },
   "to-start": { "text": "почина́ти" },
   "to-finish": { "text": "закі́нчувати" },
   "to-leave": { "text": "залиша́ти" },
-  "to-choose": { "text": "вибира́ти" },
   "do-you-have-water": { "text": "У вас є вода́?", "accepts": ["У тебе є вода?"], "orders": ["Вода у вас є?"] },
   "where-are-you-from": { "text": "Зві́дки ви?" },
   "can-you-see-him": {

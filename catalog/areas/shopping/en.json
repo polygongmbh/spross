@@ -13,6 +13,7 @@
   "to-deliver": { "text": "to deliver" },
   "store": { "text": "store", "teaches": ["shop"] },
   "open": { "text": "open" },
+  "to-choose": { "text": "to choose" },
   "the-store-is-still-open": { "text": "The store is still open.", "accepts": ["The shop is still open."] },
   "do-you-have-this-in-my-size": { "text": "Do you have this in my size?" }
  }

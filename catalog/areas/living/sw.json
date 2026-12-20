@@ -38,6 +38,10 @@
   "to-laugh": { "text": "kucheka" },
   "furniture": { "text": "samani", "grammar": { "plural": "=" } },
   "game": { "text": "mchezo", "forms": { "pl": "michezo" } },
+  "to-stand": {
+   "text": "kusimama",
+   "notes": { "de": "kusimama heißt stehen, aufstehen und stehen bleiben: Simama! = Halt!" }
+  },
   "come-sit-with-me": { "text": "Njoo, kaa karibu nami!" },
   "shall-we-watch-a-movie": { "text": "Tutazame filamu?" },
   "lets-hang-the-picture": { "text": "Tutundike picha!" },

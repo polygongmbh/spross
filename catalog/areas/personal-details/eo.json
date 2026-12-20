@@ -28,6 +28,13 @@
   "work": { "text": "laboro" },
   "profession": { "text": "profesio", "accepts": ["metio"] },
   "to-work": { "text": "labori" },
+  "to-live": {
+   "text": "loĝi",
+   "notes": {
+    "eo": "loĝi estas havi hejmon ie · vivi estas esti viva.",
+    "en": "loĝi is to live somewhere, to reside; being alive is vivi."
+   }
+  },
   "fill-out-the-form": { "text": "Plenigu la formularon.", "accepts": ["Plenskribu la formularon."] },
   "what-is-your-last-name": { "text": "Kio estas via familia nomo?" },
   "she-is-divorced": { "text": "Ŝi estas eksedziniĝinta." },

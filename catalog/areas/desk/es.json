@@ -72,6 +72,8 @@
   },
   "message": { "text": "mensaje", "grammar": { "article": "el" } },
   "to-click": { "text": "hacer clic", "accepts": ["clicar", "cliquear", "hacer click"] },
+  "to-break": { "text": "romper" },
+  "to-send": { "text": "enviar", "teaches": ["mandar"] },
   "im-in-a-meeting": { "text": "Estoy en una reunión." },
   "dont-disturb-me": { "text": "¡No me molestes!", "accepts": ["¡No molestar!"] },
   "the-laptop-wont-charge-anymore": {

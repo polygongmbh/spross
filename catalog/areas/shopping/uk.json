@@ -28,6 +28,7 @@
    "teaches": ["відкри́тий"],
    "forms": { "f": "відчи́нена", "n": "відчи́нене" }
   },
+  "to-choose": { "text": "вибира́ти" },
   "the-store-is-still-open": { "text": "Магази́н ще відчи́нений." },
   "do-you-have-this-in-my-size": { "text": "У вас є це мого́ ро́зміру?" }
  }

@@ -25,6 +25,7 @@
  { "slug": "work", "kind": "noun", "emoji": "💼" },
  { "slug": "profession", "kind": "noun", "emoji": "🧑‍🔧" },
  { "slug": "to-work", "kind": "verb", "emoji": "💼" },
+ { "slug": "to-live", "kind": "verb", "emoji": "🏘️" },
  { "slug": "how-old-are-you", "kind": "phrase", "components": [] },
  { "slug": "what-is-your-last-name", "kind": "phrase", "components": ["surname"] },
  { "slug": "she-is-divorced", "kind": "phrase", "components": ["divorced"] },

@@ -30,6 +30,7 @@
    "notes": { "sw": "kupiga gitaa, kupiga piano." }
   },
   "to-sing": { "text": "kuimba" },
+  "to-call-out": { "text": "kuita" },
   "louder": { "text": "Kwa sauti zaidi!", "accepts": ["Kwa sauti kubwa zaidi!"] }
  }
 }

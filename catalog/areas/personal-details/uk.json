@@ -28,6 +28,14 @@
   "work": { "text": "робо́та" },
   "profession": { "text": "профе́сія" },
   "to-work": { "text": "працюва́ти" },
+  "to-live": {
+   "text": "жи́ти",
+   "teaches": ["ме́шкати"],
+   "notes": {
+    "uk": "жити в Києві, жити з мамою · мешкати — у документах.",
+    "de": "жити = leben und wohnen (Alltag) · мешкати = wohnen, amtlich."
+   }
+  },
   "fill-out-the-form": { "text": "Запо́вніть бланк." },
   "what-is-your-last-name": { "text": "Яке́ ва́ше прі́звище?" },
   "she-is-divorced": { "text": "Вона́ розлу́чена." },

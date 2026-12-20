@@ -17,6 +17,7 @@
   "to-deliver": { "text": "liveri" },
   "store": { "text": "vendejo", "teaches": ["butiko"] },
   "open": { "text": "malfermita" },
+  "to-choose": { "text": "elekti" },
   "the-store-is-still-open": {
    "text": "La vendejo ankoraŭ estas malfermita.",
    "accepts": ["La vendejo estas ankoraŭ malfermita.", "La butiko ankoraŭ estas malfermita."],

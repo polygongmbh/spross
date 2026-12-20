@@ -46,6 +46,10 @@
    "notes": { "fr": "mon métier, c'est boulanger · la profession se met sur le formulaire." }
   },
   "to-work": { "text": "travailler" },
+  "to-live": {
+   "text": "habiter",
+   "notes": { "fr": "habiter à Paris, dans une maison · vivre, c'est être en vie." }
+  },
   "fill-out-the-form": { "text": "Remplissez le formulaire.", "accepts": ["Remplis le formulaire."] },
   "what-is-your-last-name": { "text": "Quel est votre nom de famille ?" },
   "she-is-divorced": { "text": "Elle est divorcée." },

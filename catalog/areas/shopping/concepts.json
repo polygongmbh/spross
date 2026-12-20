@@ -10,6 +10,7 @@
  { "slug": "to-deliver", "kind": "verb", "emoji": "🚚" },
  { "slug": "store", "kind": "noun" },
  { "slug": "open", "kind": "adjective" },
+ { "slug": "to-choose", "kind": "verb" },
  { "slug": "the-store-is-still-open", "kind": "phrase", "components": ["store", "open"] },
  { "slug": "do-you-have-this-in-my-size", "kind": "phrase", "components": ["size"] }
 ]

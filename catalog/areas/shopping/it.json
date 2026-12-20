@@ -28,6 +28,7 @@
   },
   "store": { "text": "negozio", "forms": { "pl": "i negozi" }, "grammar": { "article": "il" } },
   "open": { "text": "aperto", "forms": { "f": "aperta" } },
+  "to-choose": { "text": "scegliere" },
   "the-store-is-still-open": { "text": "Il negozio è ancora aperto." },
   "do-you-have-this-in-my-size": { "text": "Ce l'ha nella mia taglia?", "accepts": ["Ce l'hai nella mia taglia?"] }
  }

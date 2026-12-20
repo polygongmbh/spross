@@ -39,6 +39,7 @@
   "to-laugh": { "text": "смія́тися" },
   "furniture": { "text": "ме́блі", "grammar": { "plural": "only" } },
   "game": { "text": "гра", "forms": { "pl": "і́гри" } },
+  "to-stand": { "text": "стоя́ти" },
   "come-sit-with-me": { "text": "Ходи́ сюди́, сіда́й по́руч зі мно́ю!" },
   "shall-we-watch-a-movie": {
    "text": "Поди́вимося фільм?",

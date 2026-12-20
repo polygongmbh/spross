@@ -34,6 +34,8 @@
    "notes": { "eo": "eliri el la vagono: Mi eliras ĉe la sekva haltejo." }
   },
   "to-get-on": { "text": "eniri", "accepts": ["enbusiĝi"] },
+  "to-walk": { "text": "piediri", "accepts": ["marŝi"] },
+  "to-arrive": { "text": "alveni" },
   "the-bus-is-coming-soon": {
    "text": "La aŭtobuso tuj venas.",
    "accepts": ["La aŭtobuso baldaŭ venas.", "La buso tuj venas."],

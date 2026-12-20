@@ -64,6 +64,10 @@
    "notes": { "es": "Casi siempre en plural: los muebles · uno solo, el mueble." }
   },
   "game": { "text": "juego", "grammar": { "article": "el" } },
+  "to-stand": {
+   "text": "estar de pie",
+   "notes": { "de": "Spanisch hat kein eigenes Verb dafür · ponerse de pie = sich hinstellen." }
+  },
   "come-sit-with-me": { "text": "¡Ven, siéntate conmigo!", "accepts": ["¡Ven, siéntate a mi lado!"] },
   "shall-we-watch-a-movie": { "text": "¿Vemos una película?", "accepts": ["¿Vemos una peli?", "¿Quieres ver una película?"] },
   "lets-hang-the-picture": { "text": "¡Vamos a colgar el cuadro!", "accepts": ["¡Colguemos el cuadro!"] },

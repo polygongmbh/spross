@@ -74,6 +74,8 @@
   },
   "message": { "text": "message", "grammar": { "article": "le" } },
   "to-click": { "text": "cliquer" },
+  "to-break": { "text": "casser" },
+  "to-send": { "text": "envoyer" },
   "im-in-a-meeting": { "text": "Je suis en réunion." },
   "dont-disturb-me": { "text": "Ne me dérange pas !", "accepts": ["Ne pas déranger !"] },
   "the-laptop-wont-charge-anymore": {

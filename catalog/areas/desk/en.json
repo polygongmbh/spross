@@ -29,6 +29,8 @@
   "calendar": { "text": "calendar" },
   "message": { "text": "message" },
   "to-click": { "text": "to click" },
+  "to-break": { "text": "to break" },
+  "to-send": { "text": "to send" },
   "im-in-a-meeting": { "text": "I'm in a meeting." },
   "dont-disturb-me": { "text": "Don't disturb me!" },
   "the-laptop-wont-charge-anymore": { "text": "The laptop won't charge anymore." },

@@ -34,15 +34,9 @@
   "to-search": { "text": "kutafuta", "notes": { "sw": "kutafuta msaada, kutafuta jibu, kutafuta mahali" } },
   "to-look": { "text": "kuangalia", "notes": { "sw": "Angalia hapa! · Angalia mbele, si nyuma." } },
   "to-stop": { "text": "kuacha", "notes": { "sw": "Acha kelele! · kuacha kuzungumza" } },
-  "to-stand": {
-   "text": "kusimama",
-   "notes": { "de": "kusimama heißt stehen, aufstehen und stehen bleiben: Simama! = Halt!" }
-  },
-  "to-walk": { "text": "kutembea" },
   "to-use": { "text": "kutumia" },
   "to-come-back": { "text": "kurudi" },
   "to-lose": { "text": "kupoteza" },
-  "to-break": { "text": "kuvunja" },
   "to-have-to": {
    "text": "lazima",
    "notes": {
@@ -61,14 +55,10 @@
   "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
   "to-become": { "text": "kuwa" },
   "to-appear": { "text": "kutokea", "accepts": ["kujitokeza"] },
-  "to-live": { "text": "kuishi" },
-  "to-arrive": { "text": "kufika" },
   "to-open": { "text": "kufungua" },
   "to-close": { "text": "kufunga", "notes": { "sw": "kufunga kamba, kufunga nyumba, kufunga shule" } },
   "to-try": { "text": "kujaribu" },
   "to-help": { "text": "kusaidia" },
-  "to-call-out": { "text": "kuita" },
-  "to-send": { "text": "kutuma", "notes": { "sw": "kutuma ujumbe · kutuma msaada" } },
   "to-receive": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },
   "to-start": { "text": "kuanza" },
@@ -78,7 +68,6 @@
    "accepts": ["kuacha"],
    "notes": { "sw": "kutoka nyumbani, kutoka kazini · Unatoka wapi? = nchi yako" }
   },
-  "to-choose": { "text": "kuchagua" },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },

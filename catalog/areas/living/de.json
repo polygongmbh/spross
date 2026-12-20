@@ -47,6 +47,7 @@
   "to-laugh": { "text": "lachen" },
   "furniture": { "text": "Möbel", "grammar": { "article": "die", "plural": "only" } },
   "game": { "text": "Spiel", "forms": { "pl": "die Spiele" }, "grammar": { "article": "das" } },
+  "to-stand": { "text": "stehen" },
   "come-sit-with-me": { "text": "Komm, setz dich zu mir!" },
   "shall-we-watch-a-movie": {
    "text": "Schauen wir einen Film?",

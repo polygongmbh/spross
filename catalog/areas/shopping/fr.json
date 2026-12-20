@@ -24,6 +24,7 @@
   "to-deliver": { "text": "livrer" },
   "store": { "text": "magasin", "accepts": ["boutique"], "grammar": { "article": "le" } },
   "open": { "text": "ouvert", "forms": { "f": "ouverte" } },
+  "to-choose": { "text": "choisir" },
   "the-store-is-still-open": { "text": "Le magasin est encore ouvert." },
   "do-you-have-this-in-my-size": { "text": "Vous l'avez à ma taille ?", "accepts": ["Est-ce que vous l'avez à ma taille ?"] }
  }

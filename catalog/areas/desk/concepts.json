@@ -28,6 +28,8 @@
  { "slug": "to-repair", "kind": "verb", "emoji": "🔧" },
  { "slug": "message", "kind": "noun", "emoji": "💬" },
  { "slug": "to-click", "kind": "verb" },
+ { "slug": "to-break", "kind": "verb", "emoji": "💥" },
+ { "slug": "to-send", "kind": "verb", "emoji": "📤" },
  { "slug": "it-works", "kind": "phrase", "emoji": "✅", "components": [] },
  { "slug": "coffee-break", "kind": "phrase", "emoji": "☕", "components": ["to-take-break"] },
  { "slug": "i-have-a-lot-to-do", "kind": "phrase", "emoji": "📋", "components": [] },

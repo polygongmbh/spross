@@ -70,6 +70,13 @@
    "notes": { "fr": "au pluriel : les meubles · un meuble, c'est une chaise, une table." }
   },
   "game": { "text": "jeu", "forms": { "pl": "les jeux" }, "grammar": { "article": "le" } },
+  "to-stand": {
+   "text": "être debout",
+   "notes": {
+    "fr": "on dit être debout · elle est debout dans le train.",
+    "de": "Französisch hat kein eigenes Verb dafür · se mettre debout = sich hinstellen."
+   }
+  },
   "come-sit-with-me": {
    "text": "Viens, assieds-toi à côté de moi !",
    "accepts": ["Viens t'asseoir à côté de moi !", "Viens, assieds-toi près de moi !"]

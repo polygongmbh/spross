@@ -45,6 +45,8 @@
   "calendar": { "text": "kalendaro" },
   "message": { "text": "mesaĝo" },
   "to-click": { "text": "klaki" },
+  "to-break": { "text": "rompi" },
+  "to-send": { "text": "sendi" },
   "im-in-a-meeting": {
    "text": "Mi estas en kunsido.",
    "accepts": ["Mi estas en renkontiĝo."],

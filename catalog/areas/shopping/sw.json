@@ -13,6 +13,7 @@
   "to-deliver": { "text": "kupeleka" },
   "store": { "text": "duka", "forms": { "pl": "maduka" } },
   "open": { "text": "wazi", "notes": { "sw": "duka liko wazi · ni wazi kwamba amechelewa" } },
+  "to-choose": { "text": "kuchagua" },
   "the-store-is-still-open": { "text": "Duka bado liko wazi." },
   "do-you-have-this-in-my-size": { "text": "Una hii kwa saizi yangu?" }
  }

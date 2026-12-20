@@ -34,33 +34,20 @@
     "de": "ĉesi steht vor dem Infinitiv: ĉesi fumi = aufhören zu rauchen."
    }
   },
-  "to-stand": { "text": "stari", "notes": { "eo": "stari estas la stato · stariĝi estas ekstari." } },
-  "to-walk": { "text": "piediri", "accepts": ["marŝi"] },
   "to-use": { "text": "uzi" },
   "to-come-back": { "text": "reveni" },
   "to-go-away": { "text": "foriri" },
   "to-lose": { "text": "perdi" },
-  "to-break": { "text": "rompi" },
   "to-have-to": { "text": "devi" },
   "to-put": { "text": "meti" },
   "to-carry": { "text": "porti" },
   "to-happen": { "text": "okazi" },
   "to-become": { "text": "fariĝi" },
   "to-appear": { "text": "aperi" },
-  "to-live": {
-   "text": "loĝi",
-   "notes": {
-    "eo": "loĝi estas havi hejmon ie · vivi estas esti viva.",
-    "en": "loĝi is to live somewhere, to reside; being alive is vivi."
-   }
-  },
-  "to-arrive": { "text": "alveni" },
   "to-open": { "text": "malfermi" },
   "to-close": { "text": "fermi" },
   "to-try": { "text": "provi", "accepts": ["klopodi", "peni"] },
   "to-help": { "text": "helpi" },
-  "to-call-out": { "text": "voki" },
-  "to-send": { "text": "sendi" },
   "to-receive": {
    "text": "ricevi",
    "notes": { "eo": "iu donas kaj vi ricevas · akiri estas mem havigi al si ion." }
@@ -72,7 +59,6 @@
   },
   "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
   "to-leave": { "text": "forlasi" },
-  "to-choose": { "text": "elekti" },
   "do-you-have-water": { "text": "Ĉu vi havas akvon?", "orders": ["Ĉu akvon vi havas?"] },
   "where-are-you-from": { "text": "De kie vi venas?", "orders": ["De kie venas vi?"] },
   "can-you-see-him": {

@@ -67,6 +67,12 @@
   },
   "message": { "text": "messaggio", "grammar": { "article": "il" } },
   "to-click": { "text": "cliccare" },
+  "to-break": { "text": "rompere" },
+  "to-send": {
+   "text": "inviare",
+   "accepts": ["mandare", "spedire"],
+   "notes": { "it": "inviare e mandare sono uguali · spedire è per i pacchi." }
+  },
   "im-in-a-meeting": { "text": "Sono in riunione.", "accepts": ["Sono in una riunione."] },
   "dont-disturb-me": { "text": "Non disturbarmi!", "accepts": ["Non disturbare!"] },
   "the-laptop-wont-charge-anymore": {

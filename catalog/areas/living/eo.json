@@ -47,6 +47,7 @@
    "notes": { "eo": "unu meblo · la tuta hejma aranĝo estas la mebloj." }
   },
   "game": { "text": "ludo" },
+  "to-stand": { "text": "stari", "notes": { "eo": "stari estas la stato · stariĝi estas ekstari." } },
   "come-sit-with-me": { "text": "Venu, sidiĝu apud mi!", "accepts": ["Venu, sidiĝu ĉe mi!"] },
   "shall-we-watch-a-movie": {
    "text": "Ĉu ni spektu filmon?",

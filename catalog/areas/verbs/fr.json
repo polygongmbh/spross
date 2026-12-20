@@ -53,36 +53,20 @@
    "accepts": ["s'arrêter", "arrêter de"],
    "notes": { "fr": "arrêter de fumer · le bus s'arrête ici." }
   },
-  "to-stand": {
-   "text": "être debout",
-   "notes": {
-    "fr": "on dit être debout · elle est debout dans le train.",
-    "de": "Französisch hat kein eigenes Verb dafür · se mettre debout = sich hinstellen."
-   }
-  },
-  "to-walk": { "text": "marcher" },
   "to-use": { "text": "utiliser" },
   "to-come-back": { "text": "revenir" },
   "to-go-away": { "text": "s'en aller", "notes": { "fr": "je m'en vais, il s'en va." } },
   "to-lose": { "text": "perdre" },
-  "to-break": { "text": "casser" },
   "to-have-to": { "text": "devoir" },
   "to-put": { "text": "mettre" },
   "to-carry": { "text": "porter" },
   "to-happen": { "text": "se passer", "accepts": ["arriver"] },
   "to-become": { "text": "devenir" },
   "to-appear": { "text": "apparaître" },
-  "to-live": {
-   "text": "habiter",
-   "notes": { "fr": "habiter à Paris, dans une maison · vivre, c'est être en vie." }
-  },
-  "to-arrive": { "text": "arriver" },
   "to-open": { "text": "ouvrir" },
   "to-close": { "text": "fermer" },
   "to-try": { "text": "essayer", "accepts": ["tenter"] },
   "to-help": { "text": "aider" },
-  "to-call-out": { "text": "appeler" },
-  "to-send": { "text": "envoyer" },
   "to-receive": { "text": "recevoir", "teaches": ["obtenir"] },
   "to-bring": {
    "text": "apporter",
@@ -97,7 +81,6 @@
    "text": "quitter",
    "notes": { "fr": "toujours un objet : quitter la maison, quitter son emploi." }
   },
-  "to-choose": { "text": "choisir" },
   "do-you-have-water": {
    "text": "Avez-vous de l'eau ?",
    "accepts": ["Vous avez de l'eau ?", "As-tu de l'eau ?", "Tu as de l'eau ?"],
