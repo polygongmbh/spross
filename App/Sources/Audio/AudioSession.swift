@@ -16,6 +16,25 @@ enum AudioSession {
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: idle)
     }
 
+    /// Plays a chime of `duration` seconds via `start`, then hands the session back once it has died away:
+    /// `AVAudioPlayer.play()` activates the session on its own and nothing else would end it.
+    static func chime(lasting duration: TimeInterval, start: () -> Void) {
+        usePlayback()
+        start()
+        chimes += 1
+        let token = chimes
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(duration + chimeTail))
+            // why: a later chime, a word or a run owns the session now and hands it back itself.
+            guard token == chimes, !listening, !holding else { return }
+            change { try? $0.setActive(false, options: .notifyOthersOnDeactivation) }
+        }
+    }
+
+    private static var chimes = 0
+    /// How long after a chime the session stays up, so a quick run of answers keeps one activation.
+    private static let chimeTail: TimeInterval = 1
+
     /// Before a chime or a probe.
     static func usePlayback() {
         // why: a sound fired during a run or a word would otherwise change the session under it.

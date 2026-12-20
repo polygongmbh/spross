@@ -24,7 +24,8 @@ import UIKit
 // those levels mean anything.
 //
 // The session is the app's own, activated by the chime itself, under the same
-// `.playback` category as every word (`AudioSession`).
+// `.playback` category as every word, and handed back once the chime has died
+// away (`AudioSession.chime`).
 
 @MainActor
 enum Sound {
@@ -89,9 +90,10 @@ enum Sound {
     /// than being dropped — one player per sound, restarted on every fire.
     private static func play(_ player: AVAudioPlayer?) {
         guard let player else { return }
-        AudioSession.usePlayback()
-        player.currentTime = 0
-        player.play()
+        AudioSession.chime(lasting: player.duration) {
+            player.currentTime = 0
+            player.play()
+        }
     }
 
     #if DEBUG
@@ -109,8 +111,12 @@ enum Sound {
                     print("Sound probe: \(probe.0) MISSING from the bundle")
                     return
                 }
-                player.currentTime = 0
-                guard player.play() else {
+                var started = false
+                AudioSession.chime(lasting: player.duration) {
+                    player.currentTime = 0
+                    started = player.play()
+                }
+                guard started else {
                     print("Sound probe: \(probe.0) REFUSED to start")
                     return
                 }
