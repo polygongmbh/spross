@@ -20,6 +20,9 @@
   "to-work-overtime": { "text": "kufanya saa za ziada" },
   "to-improve": { "text": "kuboresha" },
   "to-suggest": { "text": "kupendekeza" },
+  "cook": { "text": "mpishi", "forms": { "pl": "wapishi" } },
+  "farmer": { "text": "mkulima", "forms": { "pl": "wakulima" } },
+  "hairdresser": { "text": "kinyozi", "teaches": ["msusi"], "forms": { "pl": "vinyozi" } },
   "interview": { "text": "mahojiano ya kazi", "grammar": { "plural": "only" } },
   "working-hours": { "text": "saa za kazi", "grammar": { "plural": "only" } },
   "full-time": { "text": "kazi ya muda wote" },
@@ -43,6 +46,8 @@
    "text": "Leo tunamaliza kazi saa kumi na moja.",
    "orders": ["Tunamaliza kazi saa kumi na moja leo."]
   },
+  "what-do-you-do-for-a-living": { "text": "Unafanya kazi gani?" },
+  "im-a-cook": { "text": "Mimi ni mpishi." },
   "workplace": { "text": "ofisi", "grammar": { "plural": "=" } }
  }
 }

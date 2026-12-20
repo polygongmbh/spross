@@ -28,6 +28,27 @@
   "to-work-overtime": { "text": "Überstunden machen" },
   "to-improve": { "text": "verbessern" },
   "to-suggest": { "text": "vorschlagen" },
+  "cook": {
+   "text": "Koch",
+   "forms": { "pl": "die Köche", "f": "die Köchin", "f.pl": "die Köchinnen" },
+   "grammar": { "article": "der" }
+  },
+  "farmer": {
+   "text": "Bauer",
+   "teaches": ["Landwirt"],
+   "forms": { "pl": "die Bauern", "f": "die Bäuerin", "f.pl": "die Bäuerinnen" },
+   "grammar": { "article": "der" }
+  },
+  "police-officer": {
+   "text": "Polizist",
+   "forms": { "pl": "die Polizisten", "f": "die Polizistin", "f.pl": "die Polizistinnen" },
+   "grammar": { "article": "der" }
+  },
+  "hairdresser": {
+   "text": "Friseur",
+   "forms": { "pl": "die Friseure", "f": "die Friseurin", "f.pl": "die Friseurinnen" },
+   "grammar": { "article": "der" }
+  },
   "interview": {
    "text": "Vorstellungsgespräch",
    "forms": { "pl": "die Vorstellungsgespräche" },
@@ -64,6 +85,8 @@
    "text": "Wir machen heute um 5 Feierabend.",
    "orders": ["Heute machen wir um 5 Feierabend.", "Um 5 machen wir heute Feierabend."]
   },
+  "what-do-you-do-for-a-living": { "text": "Was machen Sie beruflich?", "accepts": ["Was sind Sie von Beruf?"] },
+  "im-a-cook": { "text": "Ich bin Koch.", "forms": { "f": "Ich bin Köchin." } },
   "workplace": { "text": "Büro", "forms": { "pl": "die Büros" }, "grammar": { "article": "das" } }
  }
 }

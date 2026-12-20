@@ -25,6 +25,10 @@
  { "slug": "to-work-overtime", "kind": "verb", "emoji": "🕘" },
  { "slug": "to-improve", "kind": "verb", "emoji": "📈" },
  { "slug": "to-suggest", "kind": "verb", "emoji": "💡" },
+ { "slug": "cook", "kind": "noun", "emoji": "🧑‍🍳", "formEmoji": { "f": "👩‍🍳" } },
+ { "slug": "farmer", "kind": "noun", "emoji": "🧑‍🌾", "formEmoji": { "f": "👩‍🌾" } },
+ { "slug": "police-officer", "kind": "noun", "emoji": "👮", "formEmoji": { "f": "👮‍♀️" } },
+ { "slug": "hairdresser", "kind": "noun", "emoji": "💇" },
  {
   "slug": "tomorrow-i-have-a-job-interview",
   "kind": "phrase",
@@ -43,5 +47,7 @@
   "emoji": "📋",
   "components": ["contract"]
  },
- { "slug": "we-knock-off-at-5", "kind": "phrase", "emoji": "🕔" }
+ { "slug": "we-knock-off-at-5", "kind": "phrase", "emoji": "🕔" },
+ { "slug": "what-do-you-do-for-a-living", "kind": "phrase", "components": [] },
+ { "slug": "im-a-cook", "kind": "phrase", "emoji": "🧑‍🍳", "components": ["cook"] }
 ]

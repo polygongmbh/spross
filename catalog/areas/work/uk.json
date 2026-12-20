@@ -17,6 +17,10 @@
   "to-work-overtime": { "text": "працюва́ти понаднормо́во" },
   "to-improve": { "text": "покра́щувати" },
   "to-suggest": { "text": "пропонува́ти" },
+  "cook": { "text": "ку́хар", "forms": { "f": "ку́харка" } },
+  "farmer": { "text": "фе́рмер", "forms": { "f": "фе́рмерка" } },
+  "police-officer": { "text": "поліце́йський", "forms": { "f": "поліце́йська" } },
+  "hairdresser": { "text": "перука́р", "forms": { "f": "перука́рка" } },
   "interview": { "text": "співбе́сіда" },
   "working-hours": { "text": "робо́чий час" },
   "full-time": { "text": "по́вна за́йнятість" },
@@ -31,6 +35,8 @@
   "ill-send-the-doctors-note-right-away": { "text": "Я одра́зу надішлю́ вам лікарня́ний.", "orders": ["Я вам одразу надішлю лікарняний."] },
   "read-the-contract-carefully": { "text": "Прочитайте договір уважно!", "orders": ["Уважно прочитайте договір!"] },
   "we-knock-off-at-5": { "text": "Сього́дні закі́нчуємо о 5-ій.", "orders": ["Закінчуємо сьогодні о 5-ій."] },
+  "what-do-you-do-for-a-living": { "text": "Ким ви працю́єте?" },
+  "im-a-cook": { "text": "Я ку́хар.", "forms": { "f": "Я ку́харка." } },
   "workplace": { "text": "о́фіс" }
  }
 }

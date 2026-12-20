@@ -21,6 +21,10 @@
   "to-work-overtime": { "text": "fari kromhorojn", "accepts": ["labori kromhorojn", "fari kromlaborhorojn"] },
   "to-improve": { "text": "plibonigi" },
   "to-suggest": { "text": "proponi" },
+  "cook": { "text": "kuiristo", "forms": { "f": "kuiristino" } },
+  "farmer": { "text": "farmisto", "forms": { "f": "farmistino" } },
+  "police-officer": { "text": "policano", "accepts": ["policisto"], "forms": { "f": "policanino" } },
+  "hairdresser": { "text": "frizisto", "forms": { "f": "frizistino" } },
   "interview": {
    "text": "labora intervjuo",
    "accepts": ["dunga intervjuo", "intervjuo pri laboro", "intervjuo"]
@@ -58,6 +62,8 @@
    "text": "Hodiaŭ ni finas la laboron je la 5-a.",
    "orders": ["Ni hodiaŭ finas la laboron je la 5-a."]
   },
+  "what-do-you-do-for-a-living": { "text": "Kian laboron vi faras?" },
+  "im-a-cook": { "text": "Mi estas kuiristo.", "forms": { "f": "Mi estas kuiristino." } },
   "workplace": { "text": "oficejo" }
  }
 }

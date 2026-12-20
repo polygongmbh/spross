@@ -60,6 +60,15 @@
   "to-work-overtime": { "text": "fare gli straordinari", "accepts": ["fare straordinari"] },
   "to-improve": { "text": "migliorare" },
   "to-suggest": { "text": "suggerire" },
+  "cook": { "text": "cuoco", "forms": { "f": "la cuoca" }, "grammar": { "article": "il" } },
+  "farmer": {
+   "text": "contadino",
+   "teaches": ["agricoltore"],
+   "forms": { "f": ["la contadina", "l'agricoltrice"] },
+   "grammar": { "article": "il" }
+  },
+  "police-officer": { "text": "poliziotto", "forms": { "f": "la poliziotta" }, "grammar": { "article": "il" } },
+  "hairdresser": { "text": "parrucchiere", "forms": { "f": "la parrucchiera" }, "grammar": { "article": "il" } },
   "interview": {
    "text": "colloquio di lavoro",
    "accepts": ["colloquio"],
@@ -119,6 +128,8 @@
    "accepts": ["Leggi bene il contratto.", "Legga attentamente il contratto."]
   },
   "we-knock-off-at-5": { "text": "Oggi stacchiamo alle 5.", "orders": ["Stacchiamo oggi alle 5."] },
+  "what-do-you-do-for-a-living": { "text": "Che lavoro fa?" },
+  "im-a-cook": { "text": "Sono cuoco.", "accepts": ["Faccio il cuoco."], "forms": { "f": "Sono cuoca." } },
   "workplace": { "text": "ufficio", "grammar": { "article": "l'", "gender": "m" }, "accepts": ["l'ufficio"] }
  }
 }

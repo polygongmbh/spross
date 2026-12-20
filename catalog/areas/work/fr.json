@@ -51,6 +51,15 @@
   "to-work-overtime": { "text": "faire des heures supplémentaires", "accepts": ["faire des heures sup"] },
   "to-improve": { "text": "améliorer" },
   "to-suggest": { "text": "proposer" },
+  "cook": { "text": "cuisinier", "forms": { "f": "la cuisinière" }, "grammar": { "article": "le" } },
+  "farmer": {
+   "text": "agriculteur",
+   "accepts": ["l'agriculteur"],
+   "forms": { "f": "l'agricultrice" },
+   "grammar": { "article": "l'", "gender": "m" }
+  },
+  "police-officer": { "text": "policier", "forms": { "f": "la policière" }, "grammar": { "article": "le" } },
+  "hairdresser": { "text": "coiffeur", "forms": { "f": "la coiffeuse" }, "grammar": { "article": "le" } },
   "interview": {
    "text": "entretien d'embauche",
    "accepts": ["l'entretien d'embauche", "entretien"],
@@ -104,6 +113,11 @@
    "accepts": ["Lis bien le contrat !", "Lisez attentivement le contrat !"]
   },
   "we-knock-off-at-5": { "text": "Aujourd'hui, on débauche à 5h.", "orders": ["On débauche à 5h aujourd'hui."] },
+  "what-do-you-do-for-a-living": {
+   "text": "Qu'est-ce que vous faites dans la vie ?",
+   "accepts": ["Que faites-vous dans la vie ?"]
+  },
+  "im-a-cook": { "text": "Je suis cuisinier.", "forms": { "f": "Je suis cuisinière." } },
   "workplace": {
    "text": "bureau",
    "forms": { "pl": "les bureaux" },
