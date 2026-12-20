@@ -119,6 +119,7 @@
   },
   "areas": [
    { "area": "market", "emoji": "🧺" },
+   { "area": "measures", "emoji": "🧮" },
    { "area": "shopping", "emoji": "🛒" },
    { "area": "money", "emoji": "💶" },
    { "area": "organization", "emoji": "🗒️" }

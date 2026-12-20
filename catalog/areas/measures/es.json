@@ -1,0 +1,14 @@
+{
+ "title": "Medidas y cantidades",
+ "subtitle": "Mide dos veces, corta una.",
+ "words": {
+  "half": { "text": "mitad", "grammar": { "article": "la" } },
+  "piece": { "text": "trozo", "teaches": ["pedazo"], "grammar": { "article": "el" } },
+  "pair": { "text": "par", "grammar": { "article": "el" } },
+  "meter": { "text": "metro", "grammar": { "article": "el" } },
+  "kilometer": { "text": "kilómetro", "grammar": { "article": "el" } },
+  "degree-temperature": { "text": "grado", "grammar": { "article": "el" } },
+  "a-pair-of-shoes": { "text": "un par de zapatos" },
+  "its-twenty-degrees": { "text": "Hace veinte grados.", "accepts": ["Estamos a veinte grados."] }
+ }
+}

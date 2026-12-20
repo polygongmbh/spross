@@ -1,0 +1,24 @@
+{
+ "title": "Maße und Mengen",
+ "subtitle": "Zweimal messen, einmal schneiden.",
+ "words": {
+  "half": { "text": "Hälfte", "forms": { "pl": "die Hälften" }, "grammar": { "article": "die" } },
+  "piece": { "text": "Stück", "forms": { "pl": "die Stücke" }, "grammar": { "article": "das" } },
+  "pair": {
+   "text": "Paar",
+   "forms": { "pl": "die Paare" },
+   "grammar": { "article": "das" },
+   "notes": { "de": "ein Paar Schuhe = zwei · ein paar Tage = einige Tage." }
+  },
+  "meter": { "text": "Meter", "grammar": { "article": "der", "plural": "=" } },
+  "kilometer": { "text": "Kilometer", "grammar": { "article": "der", "plural": "=" } },
+  "degree-temperature": {
+   "text": "Grad",
+   "forms": { "pl": "die Grade" },
+   "grammar": { "article": "der" },
+   "notes": { "de": "nach einer Zahl unverändert: zwanzig Grad." }
+  },
+  "a-pair-of-shoes": { "text": "ein Paar Schuhe" },
+  "its-twenty-degrees": { "text": "Es sind zwanzig Grad." }
+ }
+}

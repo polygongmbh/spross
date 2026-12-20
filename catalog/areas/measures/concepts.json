@@ -1,0 +1,15 @@
+[
+ { "slug": "half", "kind": "noun" },
+ { "slug": "piece", "kind": "noun" },
+ { "slug": "pair", "kind": "noun" },
+ { "slug": "meter", "kind": "noun" },
+ { "slug": "kilometer", "kind": "noun" },
+ { "slug": "degree-temperature", "kind": "noun", "emoji": "🌡️" },
+ { "slug": "a-pair-of-shoes", "kind": "phrase", "emoji": "👟", "components": ["pair"] },
+ {
+  "slug": "its-twenty-degrees",
+  "kind": "phrase",
+  "emoji": "🌡️",
+  "components": ["degree-temperature"]
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "title": "Mezuroj kaj kvantoj",
+ "subtitle": "Dufoje mezuru, unufoje tranĉu.",
+ "words": {
+  "half": { "text": "duono" },
+  "piece": { "text": "peco" },
+  "pair": { "text": "paro" },
+  "meter": { "text": "metro" },
+  "kilometer": { "text": "kilometro" },
+  "degree-temperature": { "text": "grado" },
+  "a-pair-of-shoes": { "text": "paro da ŝuoj" },
+  "its-twenty-degrees": { "text": "Estas dudek gradoj." }
+ }
+}

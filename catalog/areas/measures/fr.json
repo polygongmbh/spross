@@ -1,0 +1,14 @@
+{
+ "title": "Mesures et quantités",
+ "subtitle": "Mesurer deux fois, couper une fois.",
+ "words": {
+  "half": { "text": "moitié", "grammar": { "article": "la" } },
+  "piece": { "text": "morceau", "forms": { "pl": "les morceaux" }, "grammar": { "article": "le" } },
+  "pair": { "text": "paire", "grammar": { "article": "la" } },
+  "meter": { "text": "mètre", "grammar": { "article": "le" } },
+  "kilometer": { "text": "kilomètre", "grammar": { "article": "le" } },
+  "degree-temperature": { "text": "degré", "grammar": { "article": "le" } },
+  "a-pair-of-shoes": { "text": "une paire de chaussures" },
+  "its-twenty-degrees": { "text": "Il fait vingt degrés." }
+ }
+}

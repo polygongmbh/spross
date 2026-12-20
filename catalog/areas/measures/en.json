@@ -1,0 +1,14 @@
+{
+ "title": "Measures and Amounts",
+ "subtitle": "Measure twice, cut once.",
+ "words": {
+  "half": { "text": "half", "forms": { "pl": "halves" } },
+  "piece": { "text": "piece" },
+  "pair": { "text": "pair" },
+  "meter": { "text": "meter", "accepts": ["metre"] },
+  "kilometer": { "text": "kilometer", "accepts": ["kilometre"] },
+  "degree-temperature": { "text": "degree" },
+  "a-pair-of-shoes": { "text": "a pair of shoes" },
+  "its-twenty-degrees": { "text": "It's twenty degrees.", "accepts": ["It is twenty degrees."] }
+ }
+}

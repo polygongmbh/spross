@@ -1,0 +1,14 @@
+{
+ "title": "Міри та кількість",
+ "subtitle": "Сім раз відміряй — один раз відріж.",
+ "words": {
+  "half": { "text": "полови́на" },
+  "piece": { "text": "шмато́к", "forms": { "pl": "шматки́" } },
+  "pair": { "text": "па́ра" },
+  "meter": { "text": "метр" },
+  "kilometer": { "text": "кіломе́тр" },
+  "degree-temperature": { "text": "гра́дус" },
+  "a-pair-of-shoes": { "text": "па́ра череви́ків" },
+  "its-twenty-degrees": { "text": "Два́дцять гра́дусів." }
+ }
+}

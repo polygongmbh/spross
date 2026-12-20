@@ -12,6 +12,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 - The words you match first in Memory count as practice, so a game moves them along and keeps your streak.
 - A new Hobbies and Sports shelf opens Free Time, so you can talk about soccer, dancing and what you do when you're off.
 - A Renting shelf joins At Home with the words for finding an apartment and living in it, from the rent and the deposit to a power cut.
+- A Measures and Amounts shelf follows the market: half, a piece, a pair, meters, kilometers and the degrees on the thermometer.
 
 ## 11.0.1 — 2026-12-15
 
