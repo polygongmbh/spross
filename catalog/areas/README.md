@@ -5,7 +5,11 @@ Neighbors: the file format `../README.md`.
 ## What earns a card
 
 **Every slot has to buy fluency.**
-A concept is worth a card when knowing it lets the learner say more; charm is not a qualification.
+This is the card-level test of the product frame, `../../README.md` § What sets it apart:
+a card earns its place when it lets a speaker say something they would not easily pick up from natives,
+and carries over to everyday situations, ideally several.
+Plain `Es klingelt.` beats `Es klingelt an der Tür.`, because it covers the phone too.
+Charm is not a qualification.
 Redundancy is the usual symptom:
 when two entries serve one situation, keep the one whose words go furthest elsewhere.
 Of several phrases with a single word swapped, keep one,
@@ -61,8 +65,11 @@ Deletion stays available and is the user's call to make.
 **A realization mirrors the concept, not the translator's instinct.**
 Every word in one language's text should have a visible counterpart in the others' --
 that mapping is how a learner works out which word did what.
-The replaced wording moves to `accepts` so nobody's typed answer stops grading.
-Where a language genuinely has no equivalent --
+A language without a literal match uses its own device for the same function,
+and its text, read back word for word, still says that function:
+`Bist du etwa müde?` is en `by any chance`, es a future of guessing, fr a conditional with `par hasard`, it `mica`, uk `часом`,
+while "You're not tired, are you?" reads back as *doch nicht* and teaches another word.
+Where a language has no such device either --
 a greeting formula, `Feierabend`, the Swahili clock --
 a `notes` entry carries the gap.
 
@@ -71,7 +78,7 @@ When the languages disagree, lay all eight side by side and ask which way most o
 `to-put` is one generic verb in en/fr/es/it/eo/sw, and de `legen`/`stellen` and uk
 `класти`/`ставити` are the exceptions -- so the concept stays bare and those two teach both,
 rather than every language growing a phrase to suit German.
-The same goes for a phrase: pick the wording that is idiomatic AND mirrors in the most
+The same goes for a phrase: pick the shortest everyday wording that is idiomatic AND mirrors in the most
 languages, and move the rest toward it (`Hier gibt es kein Internet.` / `There's no internet here.`,
 not `Wir haben kein Internet.` against `There's no internet.`).
 A verb card stays a verb with at most a qualifying object, never a sentence --
@@ -109,6 +116,12 @@ stops reaching the widget.
 
 **An alternate the card TEACHES is knowledge; one it only ACCEPTS is a surface**
 (the fields are `../README.md`).
+- **An accept stays only while it says what the card means.**
+  A replaced wording moves to `accepts` when it still says exactly that, so nobody's typed answer stops grading;
+  a narrower or wider sentence leaves, however correct, because accepting it grades the learner on another meaning.
+- **A second meaning answers through the text two cards share**:
+  another concept's word belongs on that concept, whose shared form already credits both (`SharedForms`, kern),
+  so no card accepts it by hand.
 - **Spell the alternate out.**
   An abbreviation of a form the card already carries teaches nothing the long form does not,
   so it goes in `accepts` (en `résumé` names *curriculum vitae*, not CV).
@@ -129,6 +142,8 @@ stops reaching the widget.
 - **An inflected form is taught.**
   An agreement or number form is something the learner meets and must recognize,
   so it is a tagged `form`, never an accept (es `blanco` → `"f": "blanca"`).
+  The other number stays an accept only where speakers use both interchangeably (es `escalera`/`escaleras`, it `pantaloni`/`pantalone`);
+  elsewhere a singular answers no plural entry, since the number is part of what the card teaches.
   A phrase's speaker-gender form is taught once its recording state matches `text`'s,
   and accepted until then.
 
