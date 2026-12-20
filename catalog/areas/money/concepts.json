@@ -6,6 +6,7 @@
  { "slug": "to-sell", "kind": "verb" },
  { "slug": "cash", "kind": "noun", "emoji": "💵" },
  { "slug": "bank-card", "kind": "noun", "emoji": "💳", "depicts": true },
+ { "slug": "atm", "kind": "noun", "emoji": "🏧" },
  { "slug": "coin", "kind": "noun", "emoji": "🪙", "depicts": true },
  { "slug": "change-money", "kind": "noun" },
  { "slug": "money", "kind": "noun", "emoji": "💰" },

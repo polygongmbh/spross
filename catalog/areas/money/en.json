@@ -9,6 +9,7 @@
   "to-sell": { "text": "to sell" },
   "cash": { "text": "cash" },
   "bank-card": { "text": "bank card", "accepts": ["card", "debit card"] },
+  "atm": { "text": "ATM" },
   "coin": { "text": "coin" },
   "change-money": { "text": "change" },
   "money": { "text": "money" },

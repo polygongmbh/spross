@@ -12,6 +12,7 @@
   "to-sell": { "text": "vendi" },
   "cash": { "text": "kontanta mono", "accepts": ["kontantmono"] },
   "bank-card": { "text": "banka karto", "accepts": ["pagokarto"] },
+  "atm": { "text": "bankaŭtomato" },
   "coin": { "text": "monero" },
   "change-money": { "text": "restmono", "accepts": ["redonmono"] },
   "money": { "text": "mono" },

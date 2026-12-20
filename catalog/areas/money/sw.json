@@ -9,6 +9,7 @@
   "to-sell": { "text": "kuuza" },
   "cash": { "text": "pesa taslimu", "accepts": ["taslimu", "fedha taslimu"] },
   "bank-card": { "text": "kadi ya benki", "forms": { "pl": "kadi za benki" } },
+  "atm": { "text": "ATM", "grammar": { "plural": "=" } },
   "coin": { "text": "sarafu", "grammar": { "plural": "=" } },
   "change-money": { "text": "chenji", "grammar": { "plural": "=" } },
   "money": { "text": "pesa" },

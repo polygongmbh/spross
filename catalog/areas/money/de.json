@@ -18,6 +18,7 @@
    "forms": { "pl": "die Bankkarten" },
    "grammar": { "article": "die" }
   },
+  "atm": { "text": "Geldautomat", "forms": { "pl": "die Geldautomaten" }, "grammar": { "article": "der" } },
   "coin": { "text": "Münze", "forms": { "pl": "die Münzen" }, "grammar": { "article": "die" } },
   "change-money": {
    "text": "Wechselgeld",

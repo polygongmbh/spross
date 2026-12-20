@@ -18,6 +18,11 @@
    "teaches": ["liquide"]
   },
   "bank-card": { "text": "carte bancaire", "accepts": ["carte", "carte bleue"], "grammar": { "article": "la" } },
+  "atm": {
+   "text": "distributeur",
+   "accepts": ["distributeur de billets", "distributeur automatique"],
+   "grammar": { "article": "le" }
+  },
   "coin": {
    "text": "pièce de monnaie",
    "accepts": ["pièce"],

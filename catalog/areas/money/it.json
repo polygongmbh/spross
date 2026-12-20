@@ -12,12 +12,8 @@
    "grammar": { "article": "i", "plural": "only" },
    "notes": { "it": "sempre al plurale: pagare in contanti." }
   },
-  "bank-card": {
-   "text": "bancomat",
-   "accepts": ["la carta"],
-   "grammar": { "article": "il" },
-   "notes": { "it": "il bancomat è la carta e anche la macchina dei soldi." }
-  },
+  "bank-card": { "text": "bancomat", "accepts": ["la carta"], "grammar": { "article": "il" } },
+  "atm": { "text": "bancomat", "grammar": { "article": "il" } },
   "coin": { "text": "moneta", "grammar": { "article": "la" } },
   "change-money": { "text": "resto", "grammar": { "article": "il" } },
   "money": {

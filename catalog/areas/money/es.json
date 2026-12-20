@@ -9,6 +9,7 @@
   "to-sell": { "text": "vender" },
   "cash": { "text": "efectivo", "grammar": { "article": "el" }, "notes": { "es": "pagar en efectivo." } },
   "bank-card": { "text": "tarjeta", "accepts": ["tarjeta bancaria"], "grammar": { "article": "la" } },
+  "atm": { "text": "cajero automático", "accepts": ["cajero"], "grammar": { "article": "el" } },
   "coin": { "text": "moneda", "grammar": { "article": "la" } },
   "change-money": {
    "text": "cambio",
