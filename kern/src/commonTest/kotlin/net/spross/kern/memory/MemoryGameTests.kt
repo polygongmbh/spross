@@ -282,7 +282,7 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aClearedSoloBoardIsTimedAndKeptAsARecordAndRenewsTheStreak() {
+    fun aClearedSoloBoardIsTimedAndKeptAsARecordAndReviewsItsWords() {
         var reduction = MemoryReduction(game(), emptyList())
         val start = now
         for (i in reduction.game.cards.indices) {
@@ -296,7 +296,9 @@ class MemoryGameTests {
         assertTrue(result.beats(null))
         assertFalse(result.beats(result.elapsedMs))
 
-        val booked = BoxEngine.bookDrillAnswers(box(words = 0), result.dayAnswers, now, Box.TZ)
+        val before = box()
+        val booked = MemoryGames.book(before, result, now, Box.TZ)
+        for (id in result.found) assertEquals(Rating.Hard, booked.scheduling.getValue(id).log.last().rating)
         assertEquals(StreakHealth.Earned, BoxEngine.statistics(booked, now, Box.TZ).streakHealth)
     }
 

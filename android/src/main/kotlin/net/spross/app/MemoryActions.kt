@@ -1,8 +1,8 @@
 package net.spross.app
 
 import android.content.SharedPreferences
-import net.spross.kern.box.BoxEngine
 import net.spross.kern.catalog.PronounceTrigger
+import net.spross.kern.memory.MemoryGames
 import net.spross.kern.memory.MemoryResult
 import net.spross.kern.memory.MemorySetup
 import net.spross.kern.model.Language
@@ -41,11 +41,11 @@ fun AppModel.speakMemoryFace(text: String, lang: Language) {
 }
 
 /**
- * Books a cleared board: its pairs to today's streak ([MemoryResult.dayAnswers]), and its time where it beats the best.
+ * Books a cleared board: its words as reviews ([MemoryGames.book]), and its time where it beats the best.
  * Returns whether the time is a new best.
  */
 fun AppModel.finishMemory(result: MemoryResult): Boolean {
-    if (result.dayAnswers > 0) updateBox { BoxEngine.bookDrillAnswers(it, result.dayAnswers, now(), tz()) }
+    updateBox { MemoryGames.book(it, result, now(), tz()) }
     val key = result.recordKey ?: return false
     if (!result.beats(memoryRecords.best(key))) return false
     memoryRecords.keep(key, result.elapsedMs)

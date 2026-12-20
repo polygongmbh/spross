@@ -1,7 +1,10 @@
 package net.spross.kern.memory
 
+import net.spross.kern.box.BoxEngine
+import net.spross.kern.box.BoxState
 import net.spross.kern.design.ConfettiInk
 import net.spross.kern.model.Language
+import net.spross.kern.model.Rating
 import net.spross.kern.session.AnswerOutcome
 import net.spross.kern.session.Cue
 import net.spross.kern.session.ToneKind
@@ -15,9 +18,9 @@ import net.spross.kern.session.ToneKind
  * Most pairs wins, a tie is shared; solo, the time from the first flip to the last pair is the score,
  * and the best one per board size and faces is a record ([MemoryResult.recordKey]).
  *
- * The game books no review: a pair is found by where its cards lay, not by knowing the word,
- * and at a shared board most flips are somebody else's — a schedule fed by position memory would stretch words nobody can recall.
- * A finished game does count as the day's practice ([MemoryResult.dayAnswers]).
+ * A cleared board books each met word it held as a Hard review ([MemoryGames.book]):
+ * finding a pair is real exposure to the word, though by where its cards lay rather than by recall, so it earns the cautious grade;
+ * FSRS's same-day handling keeps a replayed word from stretching far. The board's words not yet met stay unmet, counted to the day.
  */
 data class MemoryGame(
     /** Every card, in the upright grid's order; where each lies on screen is [MemoryGrid.slots]. */
@@ -138,14 +141,21 @@ data class MemoryResult(
     val winners: List<Int>,
     /** The settings key the solo best time of this setup is kept under ([MemoryGames.recordKey]); null for a shared board, which keeps none. */
     val recordKey: String?,
-    /** What the game books to today's streak (`BoxEngine.bookDrillAnswers`): one per pair the board held, no review. */
-    val dayAnswers: Int,
+    /** The card id of every pair the board held, which [MemoryGames.book] books. */
+    val found: List<String>,
 ) {
     /** Whether [elapsedMs] beats [bestMs], the time kept under [recordKey]; a first solo game always does. */
     fun beats(bestMs: Long?): Boolean = recordKey != null && (bestMs == null || elapsedMs < bestMs)
 }
 
 object MemoryGames {
+
+    /** [result] booked to [box]: a Hard review per met word, and a day's answer for each word not yet met. */
+    fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {
+        val (met, unmet) = result.found.partition { it in box.scheduling }
+        val reviewed = met.fold(box) { state, id -> BoxEngine.answer(state, id, Rating.Hard, nowEpochMillis) }
+        return BoxEngine.bookDrillAnswers(reviewed, unmet.size, nowEpochMillis, tzId)
+    }
 
     /** The settings key the solo best time of [setup] is kept under: one per open or closed board, faces, deck and size. */
     fun recordKey(setup: MemorySetup): String {
@@ -201,7 +211,7 @@ object MemoryGames {
             scores = done.scores,
             winners = done.winners,
             recordKey = if (solo) recordKey(game.setup) else null,
-            dayAnswers = game.cards.size / 2,
+            found = done.found.keys.toList(),
         )
         return MemoryReduction(done, effects + MemoryEffect.Finished(result))
     }

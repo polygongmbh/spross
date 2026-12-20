@@ -28,11 +28,11 @@ extension AppModel {
         UserDefaults.standard.set(setup.remembered, forKey: MemorySetup.companion.TABLE_KEY)
     }
 
-    /// Books a cleared board: its pairs to today's streak, and its time where it beats the best.
+    /// Books a cleared board: its words as reviews (`MemoryGames.book`), and its time where it beats the best.
     /// Returns whether the time is a new best.
     @discardableResult
     func finishMemory(_ result: MemoryResult) -> Bool {
-        bookDrillAnswers(Int(result.dayAnswers))
+        mutate { $0 = MemoryGames.shared.book(box: $0, result: result, nowEpochMillis: Date().epochMillis, tzId: currentTzId()) }
         guard let key = result.recordKey, result.beats(bestMs: memoryBest(key).map { KotlinLong(value: $0) })
         else { return false }
         UserDefaults.standard.set(result.elapsedMs, forKey: key)

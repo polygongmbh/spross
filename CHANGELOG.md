@@ -9,6 +9,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 - A short tour greets you after an update with what's new, and you can open it again anytime in Settings.
 - Home offers a gentle daily reminder around the time you usually practice.
 - Memory can lay every card face up for a quick round of matching, and keeps your best time for each way you play.
+- Every pair you find in Memory counts as practice for that word, so a game moves your words along and keeps your streak.
 
 ## 11.0.1 — 2026-12-15
 
