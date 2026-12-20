@@ -29,6 +29,7 @@
   "to-move-in": { "text": "einziehen" },
   "to-move-out": { "text": "ausziehen" },
   "to-water-plants": { "text": "die Pflanzen gießen" },
+  "garden": { "text": "Garten", "forms": { "pl": "die Gärten" }, "grammar": { "article": "der" } },
   "to-turn-on": { "text": "einschalten", "accepts": ["anschalten", "anmachen"] },
   "to-turn-off": { "text": "ausschalten", "accepts": ["abschalten", "ausmachen"] },
   "to-play": { "text": "spielen" },

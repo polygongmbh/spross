@@ -25,6 +25,7 @@
   "to-move-in": { "text": "в'їжджа́ти" },
   "to-move-out": { "text": "виїжджа́ти" },
   "to-water-plants": { "text": "полива́ти росли́ни" },
+  "garden": { "text": "сад", "forms": { "pl": "сади́" } },
   "to-turn-on": { "text": "вмика́ти", "accepts": ["умикати"] },
   "to-turn-off": { "text": "вимика́ти" },
   "to-play": { "text": "гра́ти" },

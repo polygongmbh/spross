@@ -3,11 +3,7 @@
  "subtitle": "Twende tukatembee!",
  "words": {
   "street": { "text": "barabara", "grammar": { "plural": "=" } },
-  "park": {
-   "text": "bustani",
-   "grammar": { "plural": "=" },
-   "notes": { "sw": "Bustani ni ya umma na ya nyumbani pia: bustani ya jiji, bustani ya mboga." }
-  },
+  "park": { "text": "bustani", "grammar": { "plural": "=" } },
   "city": {
    "text": "mji",
    "forms": { "pl": "miji" },

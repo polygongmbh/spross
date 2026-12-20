@@ -39,6 +39,7 @@
   "to-move-in": { "text": "irse a vivir", "accepts": ["entrar a vivir", "mudarse"] },
   "to-move-out": { "text": "irse de casa" },
   "to-water-plants": { "text": "regar las plantas" },
+  "garden": { "text": "jardín", "forms": { "pl": "los jardines" }, "grammar": { "article": "el" } },
   "to-turn-on": { "text": "encender", "accepts": ["prender"] },
   "to-turn-off": { "text": "apagar" },
   "to-play": { "text": "jugar" },

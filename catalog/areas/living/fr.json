@@ -44,6 +44,7 @@
   "to-move-in": { "text": "emménager" },
   "to-move-out": { "text": "déménager" },
   "to-water-plants": { "text": "arroser les plantes" },
+  "garden": { "text": "jardin", "grammar": { "article": "le" } },
   "to-turn-on": { "text": "allumer" },
   "to-turn-off": { "text": "éteindre" },
   "to-play": { "text": "jouer" },

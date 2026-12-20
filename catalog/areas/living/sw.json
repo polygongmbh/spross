@@ -24,6 +24,7 @@
   "to-move-in": { "text": "kuhamia" },
   "to-move-out": { "text": "kuhama" },
   "to-water-plants": { "text": "kumwagilia mimea" },
+  "garden": { "text": "bustani", "grammar": { "plural": "=" } },
   "to-turn-on": { "text": "kuwasha" },
   "to-turn-off": { "text": "kuzima" },
   "to-play": { "text": "kucheza" },
