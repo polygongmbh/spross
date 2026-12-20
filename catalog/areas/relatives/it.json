@@ -5,13 +5,10 @@
   "grandparents": { "text": "nonni", "grammar": { "article": "i", "plural": "only" } },
   "siblings": { "text": "fratelli", "grammar": { "article": "i", "plural": "only" } },
   "cousin": { "text": "cugino", "forms": { "f": "la cugina" }, "grammar": { "article": "il" } },
-  "nephew": {
-   "text": "nipote",
-   "notes": {
-    "it": "il nipote è il figlio del fratello, e anche il figlio del figlio: zio e nonno dicono la stessa parola."
-   },
-   "grammar": { "article": "il" }
-  },
+  "nephew": { "text": "nipote", "grammar": { "article": "il" } },
+  "niece": { "text": "nipote", "grammar": { "article": "la" } },
+  "grandson": { "text": "nipote", "grammar": { "article": "il" } },
+  "granddaughter": { "text": "nipote", "grammar": { "article": "la" } },
   "brother-in-law": { "text": "cognato", "grammar": { "article": "il" } },
   "sister-in-law": { "text": "cognata", "grammar": { "article": "la" } },
   "parents-in-law": { "text": "suoceri", "grammar": { "article": "i", "plural": "only" } },

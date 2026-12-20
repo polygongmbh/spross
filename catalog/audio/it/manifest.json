@@ -7176,18 +7176,6 @@
       "sha256": "cec924f0c5b2e0329edba6af680e2bab45be96e4dea315b783281fc9477393d2",
       "source": "LL-Q652 (ita)-XANA000-nave.wav"
     },
-    "nazione": {
-      "author": "LangPao",
-      "file": "words/nazione.mp3",
-      "gain": 5.8,
-      "gate": -94.7,
-      "lead": 230,
-      "matches": "nazione",
-      "mos": 3.1,
-      "pesq": 2.8,
-      "sha256": "a6a5dcb39b2de7100ae3caf1a257350469c8ebed106cb88b73ad39ea149a2077",
-      "source": "LL-Q652 (ita)-LangPao-nazione.wav"
-    },
     "negativo": {
       "author": "XANA000",
       "file": "words/negativo.mp3",

@@ -5,11 +5,7 @@
   "street": { "text": "strada", "grammar": { "article": "la" } },
   "park": { "text": "parco", "forms": { "pl": "i parchi" }, "grammar": { "article": "il" } },
   "city": { "text": "città", "grammar": { "article": "la", "plural": "=" } },
-  "village": {
-   "text": "paese",
-   "grammar": { "article": "il" },
-   "notes": { "it": "il paese è il piccolo centro e anche lo Stato: i paesi europei." }
-  },
+  "village": { "text": "paese", "grammar": { "article": "il" } },
   "neighborhood": { "text": "quartiere", "grammar": { "article": "il" } },
   "building": {
    "text": "edificio",

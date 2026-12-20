@@ -31,7 +31,7 @@
   },
   "far": { "text": "lontano", "forms": { "f": "lontana" } },
   "place": { "text": "posto", "teaches": ["luogo"], "grammar": { "article": "il" } },
-  "country": { "text": "nazione", "grammar": { "article": "la" } },
+  "country": { "text": "paese", "accepts": ["la nazione"], "grammar": { "article": "il" } },
   "in-front": { "text": "davanti" },
   "in-front-of": { "text": "davanti a" },
   "next-to": { "text": "accanto a" },

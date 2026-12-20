@@ -5,9 +5,10 @@
   "i": { "text": "je", "accepts": ["moi"] },
   "you": {
    "text": "tu",
-   "accepts": ["vous", "toi"],
+   "accepts": ["toi"],
    "notes": { "fr": "tu à un proche : Ça va ? · vous à un inconnu : Comment allez-vous ?" }
   },
+  "you-formal": { "text": "vous" },
   "he": { "text": "il", "accepts": ["elle"] },
   "we": { "text": "nous" },
   "you-plural": { "text": "vous" },

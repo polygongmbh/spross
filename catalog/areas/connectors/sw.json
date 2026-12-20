@@ -4,13 +4,7 @@
  "words": {
   "but": { "text": "lakini" },
   "also": { "text": "pia" },
-  "and": {
-   "text": "na",
-   "notes": {
-    "sw": "mimi na wewe · kwenda na mimi",
-    "de": "na heißt auch „mit“: chai na maziwa · njoo na mimi."
-   }
-  },
+  "and": { "text": "na", "notes": { "sw": "mimi na wewe · kwenda na mimi" } },
   "or": { "text": "au" },
   "if": {
    "text": "kama",
@@ -26,6 +20,7 @@
   "after": { "text": "baada ya" },
   "until": { "text": "mpaka", "teaches": ["hadi"] },
   "without": { "text": "bila" },
+  "with": { "text": "na" },
   "for": { "text": "kwa" },
   "because-of": { "text": "kwa sababu ya" },
   "again": { "text": "tena" },

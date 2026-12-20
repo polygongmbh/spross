@@ -8,12 +8,13 @@
   "eye": { "text": "jicho", "forms": { "pl": "macho" } },
   "ear": { "text": "sikio", "forms": { "pl": "masikio" } },
   "nose": { "text": "pua", "grammar": { "plural": "=" } },
-  "mouth": {
+  "mouth": { "text": "mdomo", "forms": { "pl": "midomo" }, "notes": { "sw": "mdomo = kinywa" } },
+  "tooth": { "text": "jino", "forms": { "pl": "meno" } },
+  "lip": {
    "text": "mdomo",
    "forms": { "pl": "midomo" },
-   "notes": { "sw": "mdomo = kinywa · pia ukingo wake: mdomo wa juu, mdomo wa chini" }
+   "notes": { "sw": "mdomo wa juu, mdomo wa chini" }
   },
-  "tooth": { "text": "jino", "forms": { "pl": "meno" } },
   "hand": {
    "text": "mkono",
    "forms": { "pl": "mikono" },
