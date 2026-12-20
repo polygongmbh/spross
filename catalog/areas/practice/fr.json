@@ -8,6 +8,7 @@
    "accepts": ["réviser"],
    "notes": { "fr": "réviser ou étudier pour un examen · apprendre une chose nouvelle." }
   },
+  "to-learn": { "text": "apprendre" },
   "goal": { "text": "but", "grammar": { "article": "le" } },
   "to-achieve": { "text": "atteindre" },
   "exercise": { "text": "exercice", "accepts": ["l'exercice"], "grammar": { "article": "l'", "gender": "m" } },

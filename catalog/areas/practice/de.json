@@ -4,6 +4,7 @@
  "words": {
   "to-practice": { "text": "üben" },
   "to-study": { "text": "lernen" },
+  "to-learn": { "text": "lernen" },
   "goal": { "text": "Ziel", "forms": { "pl": "die Ziele" }, "grammar": { "article": "das" } },
   "to-achieve": { "text": "erreichen" },
   "exercise": { "text": "Übung", "forms": { "pl": "die Übungen" }, "grammar": { "article": "die" } },

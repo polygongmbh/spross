@@ -4,6 +4,7 @@
  "words": {
   "to-practice": { "text": "to practice", "accepts": ["to practise"] },
   "to-study": { "text": "to study" },
+  "to-learn": { "text": "to learn" },
   "goal": { "text": "goal" },
   "to-achieve": { "text": "to achieve" },
   "exercise": { "text": "exercise" },

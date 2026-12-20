@@ -7,11 +7,8 @@
    "accepts": ["sin ekzerci", "ekzerciĝi"],
    "notes": { "eo": "ekzerci la vortojn · sen objekto: sin ekzerci aŭ ekzerciĝi." }
   },
-  "to-study": {
-   "text": "studi",
-   "accepts": ["lerni"],
-   "notes": { "eo": "studi por kurso aŭ ekzameno · lerni ion novan." }
-  },
+  "to-study": { "text": "studi", "notes": { "eo": "studi por kurso aŭ ekzameno · lerni ion novan." } },
+  "to-learn": { "text": "lerni" },
   "goal": { "text": "celo" },
   "to-achieve": { "text": "atingi" },
   "exercise": { "text": "ekzerco" },

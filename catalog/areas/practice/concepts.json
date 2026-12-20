@@ -1,6 +1,7 @@
 [
  { "slug": "to-practice", "kind": "verb", "emoji": "🔁" },
  { "slug": "to-study", "kind": "verb", "emoji": "📚" },
+ { "slug": "to-learn", "kind": "verb" },
  { "slug": "goal", "kind": "noun", "emoji": "🎯" },
  { "slug": "to-achieve", "kind": "verb", "emoji": "🌟" },
  { "slug": "exercise", "kind": "noun" },

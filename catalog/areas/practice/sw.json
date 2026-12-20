@@ -4,6 +4,7 @@
  "words": {
   "to-practice": { "text": "kufanya mazoezi" },
   "to-study": { "text": "kujifunza" },
+  "to-learn": { "text": "kujifunza" },
   "goal": { "text": "lengo", "forms": { "pl": "malengo" } },
   "to-achieve": { "text": "kufikia", "notes": { "sw": "kufikia lengo = kutimiza lengo." } },
   "exercise": {

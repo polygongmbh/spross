@@ -4,6 +4,7 @@
  "words": {
   "to-practice": { "text": "esercitarsi", "accepts": ["fare esercizi", "fare pratica"] },
   "to-study": { "text": "studiare", "notes": { "it": "si studia per un esame · si impara una cosa nuova." } },
+  "to-learn": { "text": "imparare" },
   "goal": {
    "text": "obiettivo",
    "accepts": ["l'obiettivo"],

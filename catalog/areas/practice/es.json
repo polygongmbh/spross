@@ -4,6 +4,7 @@
  "words": {
   "to-practice": { "text": "practicar", "accepts": ["hacer ejercicios"] },
   "to-study": { "text": "estudiar", "notes": { "es": "estudiar para un examen · aprender algo nuevo." } },
+  "to-learn": { "text": "aprender" },
   "goal": { "text": "meta", "grammar": { "article": "la" } },
   "to-achieve": { "text": "lograr", "teaches": ["alcanzar"] },
   "exercise": { "text": "ejercicio", "grammar": { "article": "el" } },
