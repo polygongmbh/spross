@@ -20,6 +20,7 @@
   "to-be-confused": { "text": "kuchanganyikiwa" },
   "longing": { "text": "hamu", "grammar": { "plural": "=" } },
   "to-long-for": { "text": "kuwa na hamu" },
-  "to-love": { "text": "kupenda" }
+  "to-love": { "text": "kupenda" },
+  "to-hug": { "text": "kukumbatia" }
  }
 }

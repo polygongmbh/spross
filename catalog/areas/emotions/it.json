@@ -25,6 +25,7 @@
   "doubt": { "text": "dubbio", "grammar": { "article": "il" } },
   "to-confuse": { "text": "confondere" },
   "to-be-confused": { "text": "essere confuso" },
-  "to-love": { "text": "amare", "teaches": ["voler bene"] }
+  "to-love": { "text": "amare", "teaches": ["voler bene"] },
+  "to-hug": { "text": "abbracciare" }
  }
 }

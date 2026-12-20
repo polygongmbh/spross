@@ -24,6 +24,7 @@
   "doubt": { "text": "duda", "grammar": { "article": "la" } },
   "to-confuse": { "text": "confundir" },
   "to-be-confused": { "text": "estar confundido" },
-  "to-love": { "text": "amar", "teaches": ["querer"] }
+  "to-love": { "text": "amar", "teaches": ["querer"] },
+  "to-hug": { "text": "abrazar" }
  }
 }

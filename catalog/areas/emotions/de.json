@@ -20,6 +20,7 @@
   "to-be-confused": { "text": "verwirrt sein" },
   "longing": { "text": "Sehnsucht", "forms": { "pl": "die Sehnsüchte" }, "grammar": { "article": "die" } },
   "to-long-for": { "text": "sich sehnen" },
-  "to-love": { "text": "lieben" }
+  "to-love": { "text": "lieben" },
+  "to-hug": { "text": "umarmen" }
  }
 }
