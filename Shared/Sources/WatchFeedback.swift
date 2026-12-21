@@ -12,13 +12,13 @@ import WatchKit
 /// already knows: that went well, or it did not.
 enum WatchFeedback {
 
-    /// A quick right answer's mark: two bolts for Easy, one for Good. A slow
-    /// right answer has the green tile alone, and a miss the red.
+    /// A right answer's pace: a bolt for Easy, an hourglass for Hard; Good, the
+    /// usual pace, has the green tile alone, and a miss the red.
     static func speedMark(forRating rating: WatchRating) -> String? {
         switch rating {
-        case .easy: return "⚡⚡"
-        case .good: return "⚡"
-        case .hard, .again: return nil
+        case .easy: return "⚡"
+        case .hard: return "⏳"
+        case .good, .again: return nil
         }
     }
 

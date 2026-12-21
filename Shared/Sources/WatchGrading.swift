@@ -13,6 +13,7 @@ struct WatchGrading: Codable, Sendable, Equatable {
     var baseMs: Int
     var perCharMs: Int
     var easyFactor: Double
+    var hardFactor: Double
 
     /// The reading window over `chars` characters.
     private func budgetMs(chars: Int) -> Int { baseMs + perCharMs * chars }
@@ -23,6 +24,8 @@ struct WatchGrading: Codable, Sendable, Equatable {
     /// The rating kern books for this answer (`ChoiceGrading.rating`), for the wrist's own feedback.
     func rating(correct: Bool, elapsedMs: Int, optionChars: Int) -> WatchRating {
         guard correct else { return .again }
-        return Double(elapsedMs) <= Double(budgetMs(chars: optionChars)) * easyFactor ? .easy : .good
+        let window = Double(budgetMs(chars: optionChars))
+        if Double(elapsedMs) <= window * easyFactor { return .easy }
+        return Double(elapsedMs) <= window * hardFactor ? .good : .hard
     }
 }

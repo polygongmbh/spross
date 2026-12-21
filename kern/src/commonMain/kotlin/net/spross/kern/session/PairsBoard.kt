@@ -155,10 +155,14 @@ object PairsBoards {
         )
     }
 
-    /** A pair is two picks, so each gets half the wait; the faces still open are what was read to find it. */
+    /**
+     * A pair is two picks, so each gets half the wait; the faces still open are what was read to find it.
+     * A slow find stays Good: the wait went to scanning the board as much as to recall.
+     */
     private fun pace(board: PairsBoard, nowEpochMillis: Long): Rating {
         val openChars = (board.words + board.meanings).filter { it.cardId !in board.matched }.sumOf { it.text.length }
-        return ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
+        val rating = ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
+        return if (rating == Rating.Hard) Rating.Good else rating
     }
 
     private const val PICKS_PER_PAIR = 2

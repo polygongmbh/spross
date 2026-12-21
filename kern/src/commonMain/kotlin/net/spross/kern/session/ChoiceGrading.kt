@@ -6,9 +6,10 @@ import net.spross.kern.model.Rating
  * A question answered by picking one of a few options → FSRS rating, by correctness and latency.
  * One table for the watch and both phones.
  *
- * A right pick is Good, or Easy when it came fast; a wrong pick is Again whatever the clock says.
- * A slow right pick stays Good rather than Hard: Hard raises a word's FSRS difficulty, which no Good lowers again,
- * so a slow tap on a small screen would mark a known word hard for good; the recall pause already makes the pick practice.
+ * A right pick is Easy when it came fast, Good at a normal pace, Hard only when it took far longer;
+ * a wrong pick is Again whatever the clock says.
+ * Hard raises a word's FSRS difficulty for good (kern README §5), so its window leaves room for a missed tap on a small screen:
+ * only a pick that took several reading windows shows a real struggle.
  * Easy is reachable on purpose: breadth over perfect single-word retention (kern README §5),
  * so effortless words stretch out fast and make room for new material.
  *
@@ -27,6 +28,9 @@ object ChoiceGrading {
     /** The Easy window is this share of the reading window ([budgetMs]). */
     const val EASY_FACTOR: Double = 0.5
 
+    /** A right pick slower than this many reading windows is Hard: four Easy windows. */
+    const val HARD_FACTOR: Double = 2.0
+
     /** The time it takes to read [chars] characters and act on them. */
     fun budgetMs(chars: Int): Long = BASE_MS + PER_CHAR_MS * chars
 
@@ -38,10 +42,11 @@ object ChoiceGrading {
      */
     fun recallPauseMs(promptChars: Int): Long = budgetMs(promptChars)
 
-    /** Again when wrong; else Easy within half the reading window of [optionChars] since the options appeared, Good after. */
+    /** Again when wrong; else by the time since the options appeared, against the reading window of [optionChars]. */
     fun rating(correct: Boolean, elapsedMs: Long, optionChars: Int): Rating = when {
         !correct -> Rating.Again
         elapsedMs <= budgetMs(optionChars) * EASY_FACTOR -> Rating.Easy
-        else -> Rating.Good
+        elapsedMs <= budgetMs(optionChars) * HARD_FACTOR -> Rating.Good
+        else -> Rating.Hard
     }
 }

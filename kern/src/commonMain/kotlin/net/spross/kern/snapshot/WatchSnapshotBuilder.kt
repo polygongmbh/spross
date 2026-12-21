@@ -114,7 +114,7 @@ object WatchSnapshotBuilder {
             pair = "${state.joinStamp.source}-${state.joinStamp.target}",
             generated = nowEpochMillis,
             entries = entries.map { offer(it, state, options, shared, prompts) },
-            grading = WatchGradingDto(ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR),
+            grading = WatchGradingDto(ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR, ChoiceGrading.HARD_FACTOR),
         )
     }
 
@@ -214,7 +214,7 @@ internal data class WatchSnapshotDoc(
  * the rating the schedule books is the phone's, from the facts the answer event carries.
  */
 @Serializable
-internal data class WatchGradingDto(val baseMs: Long, val perCharMs: Long, val easyFactor: Double)
+internal data class WatchGradingDto(val baseMs: Long, val perCharMs: Long, val easyFactor: Double, val hardFactor: Double)
 
 /**
  * One drainable card with both sides. [nextRole] "produce": prompt [sourceText],

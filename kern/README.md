@@ -171,7 +171,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   by role resolution (section 3), the retry that follows is the typed production attempt.
   Suspension is the learner's own call -- `setSuspended`, reversible from the Box.
 - **A graduated interval floors at one day.**
-- **Hard is for an answer that came back damaged, never for a slow or lucky one** (user ruling 2026-12-20):
+- **Hard is for an answer that came back damaged or a real struggle, never for a lucky one** (user ruling 2026-12-21):
   under the shipped weights a rating moves FSRS difficulty by `w6·(3−G)` damped toward 10,
   and its pull back toward the start (`w7` = 0.001) is next to nothing --
   so a Hard raises difficulty for good (2.1 after a first Good, 4.8 after one Hard, 6.5 after two),
@@ -179,9 +179,9 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   A high difficulty both shortens every later interval and marks the word struggling (`WordStanding`, difficulty 7 and up).
   Hard is booked only where the learner's own answer was imperfect:
   a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
-  and on a pairs board the face wrongly picked as a partner (`PairsBoard`).
-  A right pick, however slow, is Good (`ChoiceGrading`): a slow tap on a small screen is no evidence the word is hard,
-  and Good's longer push suits breadth.
+  on a pairs board the face wrongly picked as a partner (`PairsBoard`),
+  and a right pick that took four Easy windows (`ChoiceGrading`): a merely slow tap on a small screen is no evidence the word is hard,
+  so Good covers a wide band, and its longer push suits breadth.
   A game whose finds are partly luck books Good or nothing, never Hard (`MemoryGames.book`): luck evens out in stability, not in difficulty.
 - **TWO growth bars, not one**:
   `GROWING_STABILITY` (`Statistics.hasArrived`, facade `BoxEngine.hasArrived(state, cardId)`)
@@ -205,7 +205,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the prompt stands alone for a recall pause (`ChoiceGrading.recallPauseMs`), then four tiles come up --
   the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
   never a word that would answer the prompt too.
-  `ChoiceGrading` books Again for a wrong pick, and Easy for a right one fast by the clock from the tiles' arrival, else Good (section 5 on Hard),
+  `ChoiceGrading` books Again for a wrong pick, and a right one by the clock from the tiles' arrival: Easy when fast, Hard when far too slow, else Good (section 5 on Hard),
   one table with the watch, so Easy is earned rather than chosen;
   a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 
