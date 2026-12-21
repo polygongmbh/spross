@@ -54,7 +54,8 @@ An entry lands under `## Unreleased` with the work it describes;
 
 ## The App Store's "What's New"
 
-`marketing/whats-new.md` holds the next release's text, rewritten at each cut, which `release.sh` checks;
+`marketing/whats-new.md` holds the next release's text, rewritten at each cut, which `release.sh` checks,
+and lands in one commit with the changelog's review, right before the cut;
 the tag's run fills it into App Store Connect, one `## <locale>` section per store language.
 It is a few short bullets, each on its own line starting with "• ",
 one per new thing the version brings;
