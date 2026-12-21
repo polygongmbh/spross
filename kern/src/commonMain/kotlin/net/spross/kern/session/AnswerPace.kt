@@ -18,16 +18,16 @@ object AnswerPace {
 
     // Field-calibratable.
     /** The fixed reaction floor of every Easy window. */
-    const val BASE_MS: Long = 900
+    const val BASE_MS: Long = 1000
 
     /** What each character to read adds. */
-    const val READ_MS_PER_CHAR: Long = 8
+    const val READ_MS_PER_CHAR: Long = 10
 
     /** The floor a typed answer adds: finding the field and starting to type, so a two-letter word can be Easy too. */
-    const val TYPE_BASE_MS: Long = 1500
+    const val TYPE_BASE_MS: Long = 1000
 
     /** What each character to type adds. */
-    const val TYPE_MS_PER_CHAR: Long = 300
+    const val TYPE_MS_PER_CHAR: Long = 500
 
     /** A right pick slower than this many Easy windows is Hard. */
     const val SLOW_FACTOR: Double = 4.0
