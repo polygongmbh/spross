@@ -176,29 +176,13 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   Suspension is the learner's own call -- `setSuspended`, reversible from the Box.
 - **A graduated interval floors at one day.**
 - **Hard is for an answer that came back damaged or a real struggle, never for a lucky one** (user ruling 2026-12-21):
-  under the shipped weights a rating moves FSRS difficulty by `w6·(3−G)` damped toward 10,
-  and its pull back toward the start (`w7` = 0.001) is next to nothing --
-  so a Hard raises difficulty for good (2.1 after a first Good, 4.8 after one Hard, 6.5 after two),
-  no Good ever lowers it, and only an Easy brings it down.
-  A high difficulty both shortens every later interval and marks the word struggling until it settles (`Statistics.isStruggling`, difficulty 7 and up).
-  Hard is booked only where the learner's own answer was imperfect:
-  a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
-  on a pairs board the face wrongly picked as a partner (`PairsBoard`),
-  and a right pick that took four Easy windows (`ChoiceGrading`): a merely slow tap on a small screen is no evidence the word is hard,
-  so Good covers a wide band, and its longer push suits breadth.
-  A game whose finds are partly luck books Good or nothing, never Hard (`MemoryGames.book`): luck evens out in stability, not in difficulty.
-- **TWO growth bars, not one**:
-  `GROWING_STABILITY` (`Statistics.hasArrived`, facade `BoxEngine.hasArrived(state, cardId)`)
-  is gate (a) -- stability >= 6 days, whatever the FSRS phase (user ruling 2026-10-04):
-  one forgetting is normal, so a lapse un-lands a card only where its post-lapse stability falls under the bar.
-  That bar gates phrase unlock, the letter drill's pool (section 6),
-  and picks the support a word gets while it is still on its way in (section 3).
-  `SETTLED_STABILITY` (`Statistics.hasSettled`, facade `BoxEngine.hasSettled`)
-  is a later, stricter DISPLAY bar -- 25 days, also stability alone --
-  behind the progress-UI split, the settled badge, the area-complete mark, the day tallies,
-  the words a brief hands over as known, and the word scramble's pool.
-  Deliberately distinct.
-  `MATURED_STABILITY` (120 days) splits the settled words for the tree's fruit and nothing else.
+  a Hard raises FSRS difficulty for good, since no Good lowers it again, and a high difficulty shortens every later interval.
+  Hard is booked only for a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
+  a wrongly picked partner on a pairs board (`PairsBoard`) and a far too slow right pick (`ChoiceGrading`);
+  a game whose finds are partly luck books Good or nothing (`MemoryGames.book`).
+- **The word levels are stability bars, plus difficulty for struggling** (`box/StabilityBars.kt`, read through `Statistics`):
+  arrived gates support and unlocks, settled is the stricter display bar, deliberately distinct;
+  both read stability alone, so one lapse costs a bar only where it drops the stability under it.
 - **A placed card is the one schedule not replayed from its log alone**:
   a placement seeds the cards of the areas it covers, and the phrases built from their words, in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
 - **Weight optimization stays out of scope.**
@@ -209,9 +193,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the prompt stands alone for a recall pause (`ChoiceGrading.recallPauseMs`), then four tiles come up --
   the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
   never a word that would answer the prompt too.
-  `ChoiceGrading` books Again for a wrong pick, and a right one by the clock from the tiles' arrival: Easy when fast, Hard when far too slow, else Good (section 5 on Hard),
-  and the picked tile wears its pace (`ChoicePace`: a bolt for Easy, an hourglass for Hard) on the phones and the watch alike,
-  one table with the watch, so Easy is earned rather than chosen;
+  `ChoiceGrading` grades a pick by correctness and the clock, one table with the watch, so Easy is earned rather than chosen;
   a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 
 - **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
@@ -346,9 +328,7 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
   The pool, the ladder, the deal, the beats and the bedtime fade are the KDoc in `net.spross.kern.listen`.
 - **The memory game plays the owner's words face down** (`net.spross.kern.memory`) --
   solo or pass-and-play, the owner's learned words beside their translations in one language the table picks.
-  The first half of a board's pairs, in the order found, are found by knowing the word, so each met word among them books Good;
-  the later pairs fall by elimination and a With Pictures pair matches by its shared picture, so those count to the day only, as do words not yet met,
-  which a game never introduces (section 5 on Hard).
+  Only pairs found by knowing the word book a review, and never for a word not yet met: a game never introduces one.
   The deal, the mix, the faces and the turn rules are the KDoc on `MemoryPool` and `MemoryGame`.
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --
   at the learner's set times or the times they habitually start practicing, several a day where they practice several times;
