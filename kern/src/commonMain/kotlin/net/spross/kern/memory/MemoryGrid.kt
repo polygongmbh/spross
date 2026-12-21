@@ -8,11 +8,13 @@ import kotlin.math.min
  * the squarest grid of full rows, standing upright on a tall space and lying wide on a wide one.
  * A wide window shows the upright grid turned a quarter counterclockwise, so turning the device keeps every card among its neighbors
  * and the wide board's top left stands at the upright top right.
+ * Cards take the space whole, from upright [CARD_ASPECT] to wide [WIDEST_ASPECT], so a board fills its window either way.
  * Units are the platform's (points, dp); [card] is a card's width.
  */
 data class MemoryGrid(
     val columns: Int,
     val card: Double,
+    val cardHeight: Double,
     /** The card index in each place of the grid, row by row. */
     val slots: List<Int>,
 ) {
@@ -20,14 +22,18 @@ data class MemoryGrid(
     fun row(slot: Int): Int = slot / columns + 1
     fun column(slot: Int): Int = slot % columns + 1
 
+    /** The width of the largest upright card inside a card's space: how much a face can show, whichever way the card stretched. */
+    val upright: Double get() = min(card, cardHeight * CARD_ASPECT)
+
     companion object {
-        /** A card's width over its height. */
+        /** A card's width over its height at its most upright and at its widest: a written face reads best wide. */
         const val CARD_ASPECT: Double = 0.75
+        const val WIDEST_ASPECT: Double = 1.5
 
         /** The narrowest card a 16-letter face still reads on; a window too small for it scrolls. */
         const val MINIMUM_CARD: Double = 64.0
 
-        /** The card a [MemorySize.roomy] board needs to be offered: one that reads at a glance. */
+        /** The [upright] card a [MemorySize.roomy] board needs to be offered: one that reads at a glance. */
         const val ROOMY_CARD: Double = 72.0
 
         /** The grid for [cards] cards in [width] × [height] with [gap] between cards. */
@@ -36,9 +42,11 @@ data class MemoryGrid(
             val grid = if (width > height) counterclockwise(upright) else upright
             val columns = grid.first().size
             val rows = grid.size
-            val byWidth = (width - gap * (columns - 1)) / columns
-            val byHeight = (height - gap * (rows - 1)) / rows * CARD_ASPECT
-            return MemoryGrid(columns, max(min(byWidth, byHeight), MINIMUM_CARD), grid.flatten())
+            val column = (width - gap * (columns - 1)) / columns
+            val row = (height - gap * (rows - 1)) / rows
+            val card = max(min(column, row * WIDEST_ASPECT), MINIMUM_CARD)
+            val cardHeight = max(min(row, card / CARD_ASPECT), card / WIDEST_ASPECT)
+            return MemoryGrid(columns, card, cardHeight, grid.flatten())
         }
 
         /** [grid] turned a quarter counterclockwise: its last column, read downward, becomes the first row. */

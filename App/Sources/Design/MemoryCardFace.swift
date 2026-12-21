@@ -23,7 +23,6 @@ struct MemoryCardFace: View {
 
     var body: some View {
         FlipCard(faceUp: faceUp ?? state.shown) { front }
-            .aspectRatio(3 / 4, contentMode: .fit)
             .keyframeAnimator(initialValue: 1.0, trigger: pop) { content, scale in
                 content.scaleEffect(scale)
             } keyframes: { _ in

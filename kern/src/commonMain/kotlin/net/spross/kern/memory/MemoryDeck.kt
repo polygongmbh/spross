@@ -87,7 +87,7 @@ enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
     companion object {
         /** The sizes a board space of [width] × [height] offers, [gap] between its cards ([MemoryGrid.of]). */
         fun offered(width: Double, height: Double, gap: Double): List<MemorySize> =
-            entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, width, height, gap).card >= MemoryGrid.ROOMY_CARD }
+            entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, width, height, gap).upright >= MemoryGrid.ROOMY_CARD }
     }
 }
 

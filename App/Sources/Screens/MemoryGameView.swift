@@ -205,6 +205,7 @@ struct MemoryBoardView: View {
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
             MemoryCardFace(face: card.face, state: state, faceUp: game.faceUp(index: Int32(index)), finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
+                .frame(width: CGFloat(grid.card), height: CGFloat(grid.cardHeight))
         }
         .buttonStyle(.plain)
         .disabled(state == .found || game.finished)

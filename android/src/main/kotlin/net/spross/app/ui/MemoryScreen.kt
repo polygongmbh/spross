@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -234,7 +235,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
                     Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
                         for (slot in row) {
                             val index = grid.slots[slot]
-                            MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.width(card), pops[index] ?: 0, shakes[index] ?: 0) {
+                            MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.size(card, grid.cardHeight.dp), pops[index] ?: 0, shakes[index] ?: 0) {
                                 reduce(MemoryIntent.Flip(index, model.now()))
                             }
                         }
