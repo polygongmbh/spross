@@ -10,7 +10,7 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 
 ## Profile & onboarding
 
-- Onboarding has two pages: the name and pair, then how much of the target the learner already knows (`OnboardingPage`).
+- Onboarding has three pages: the name and pair, how much of the target the learner already knows, then the areas to start with (`OnboardingPage`).
   Only the end of the flow commits, after the placement check and starting areas (`placement.md`).
   First-round coaching teaches each review card in place, the placement check's included (`SessionCoach`, `Coaching`).
 - The feature tour (`FeatureTour`) opens once on the first arrival at Home and again after an update that ships a new highlight,

@@ -1,5 +1,6 @@
 package net.spross.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -59,7 +60,7 @@ internal fun PlacementSetting(model: AppModel, box: BoxState) {
 }
 
 /**
- * The level a box stands at, changed in place and refined by the check, then the areas to start with ([PlacementFlowSheet]):
+ * The level a box stands at, changed in place and refined by the check, then the areas to start with ([PlacementCommit]):
  * kern adds or takes back placed words and queues the picked areas ([BoxEngine.start]).
  */
 @Composable
@@ -69,21 +70,38 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
         PlacementDraft(placement.ladder.level(box.placement?.throughArea), box.placement?.throughArea)
     }
     var committing by remember { mutableStateOf(false) }
+    // The areas step's check line once it is open, else null.
+    var areas by remember { mutableStateOf<AreasStep?>(null) }
+    val catalog = model.catalog
+    val stamp = box.joinStamp
+    val place = { pick: PlacementPick ->
+        model.updateBox { BoxEngine.start(it, pick.throughArea, pick.startAreas, pick.answers, model.now()) }
+        onDismiss()
+    }
     GrowableSheet(
         onDismiss = onDismiss,
         content = {
-            Text(chrome.placementSettingsTitle, style = MaterialTheme.typography.titleLarge)
-            PlacementLevelPicker(chrome, placement, draft)
-            SettingHint(chrome.placementAdjustHint)
+            val step = areas
+            if (step != null && catalog != null) {
+                BackHandler { areas = null }
+                Text(chrome.placementShelfPick, style = MaterialTheme.typography.titleLarge)
+                PlacementAreasStep(chrome, catalog, stamp.source, placement, draft, box, step.result)
+            } else {
+                Text(chrome.placementSettingsTitle, style = MaterialTheme.typography.titleLarge)
+                PlacementLevelPicker(chrome, placement, draft)
+                SettingHint(chrome.placementAdjustHint)
+            }
         },
         action = {
-            SheetPrimary(if (draft.leadsOn(placement.ladder, box)) chrome.commonNext else chrome.placementApply) { committing = true }
+            if (areas != null) {
+                SheetPrimary(chrome.commonDone) { place(draft.pick(placement.ladder)) }
+            } else {
+                SheetPrimary(if (draft.leadsOn(placement.ladder, box)) chrome.commonNext else chrome.placementApply) { committing = true }
+            }
         },
     )
-    val catalog = model.catalog
-    val stamp = box.joinStamp
     if (committing && catalog != null) {
-        PlacementFlowSheet(
+        PlacementCommit(
             model = model,
             chrome = chrome,
             catalog = catalog,
@@ -92,18 +110,19 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
             placement = placement,
             draft = draft,
             box = box,
-            onDone = { pick ->
-                model.updateBox { BoxEngine.start(it, pick.throughArea, pick.startAreas, pick.answers, model.now()) }
-                onDismiss()
-            },
-            onDismiss = { committing = false },
+            onAreas = { committing = false; areas = AreasStep(it) },
+            onDone = { committing = false; place(it) },
+            onCancel = { committing = false },
         )
     }
 }
 
+/** A sheet's areas step, open over its level, and the line the check ended on ([PlacementCommit]). */
+private data class AreasStep(val result: String?)
+
 /**
  * A target the device holds no box for, asked about before it opens: how much of it the learner knows,
- * then the check and the areas to start with ([PlacementFlowSheet]).
+ * then the check and the areas to start with ([PlacementCommit]).
  * In the chrome of [source], the known language the box will open under.
  * Dismissing it switches nothing.
  */
@@ -120,22 +139,34 @@ internal fun NewLanguageSheet(
     val placement = rememberPlacementCards(catalog, source, target) { catalog.join(source, target) }
     val draft = rememberSaveable(source, target, saver = PlacementDraft.saver) { PlacementDraft.fresh() }
     var committing by rememberSaveable { mutableStateOf(false) }
+    var areas by remember { mutableStateOf<AreasStep?>(null) }
     GrowableSheet(
         onDismiss = onDismiss,
         content = {
-            Text(
-                chrome.onboardingLevelQuestion.format(LanguageChoices.name(target, catalog.languages[target])),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            PlacementQuestion(chrome, null, placement, draft)
+            val step = areas
+            if (step != null && placement != null) {
+                BackHandler { areas = null }
+                Text(chrome.placementShelfPick, style = MaterialTheme.typography.titleLarge)
+                PlacementAreasStep(chrome, catalog, source, placement, draft, null, step.result)
+            } else {
+                Text(
+                    chrome.onboardingLevelQuestion.format(LanguageChoices.name(target, catalog.languages[target])),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                PlacementQuestion(chrome, null, placement, draft)
+            }
         },
         action = {
-            val label = if (placement?.ladder?.let(draft::leadsOn) != false) chrome.commonNext else chrome.placementStart
-            SheetPrimary(label, enabled = placement != null) { committing = true }
+            if (areas != null && placement != null) {
+                SheetPrimary(chrome.commonDone) { onStart(draft.pick(placement.ladder)) }
+            } else {
+                val label = if (placement?.ladder?.let(draft::leadsOn) != false) chrome.commonNext else chrome.placementStart
+                SheetPrimary(label, enabled = placement != null) { committing = true }
+            }
         },
     )
     if (committing && placement != null) {
-        PlacementFlowSheet(
+        PlacementCommit(
             model = model,
             chrome = chrome,
             catalog = catalog,
@@ -143,8 +174,9 @@ internal fun NewLanguageSheet(
             target = target,
             placement = placement,
             draft = draft,
-            onDone = onStart,
-            onDismiss = { committing = false },
+            onAreas = { committing = false; areas = AreasStep(it) },
+            onDone = { committing = false; onStart(it) },
+            onCancel = { committing = false },
         )
     }
 }

@@ -2,18 +2,19 @@ package net.spross.kern.catalog
 
 /**
  * The first run's pages, in the order they are walked: the name and pair ([LanguageChoices]),
- * then how much of the learning language the learner already knows
- * ([net.spross.kern.box.PlacementFlow]).
+ * how much of the learning language the learner already knows, then the areas to start with
+ * ([net.spross.kern.box.PlacementFlow] says whether the level's check and the areas are asked).
  * Only the end of the flow commits, so the box is joined once.
  */
 enum class OnboardingPage {
-    Languages, Level;
+    Languages, Level, Areas;
 
-    /** The page the forward button turns to; null on the last, whose button runs placement and joins the box. */
+    /** The page the forward button turns to; null on the last, whose button joins the box. */
     val next: OnboardingPage?
         get() = when (this) {
             Languages -> Level
-            Level -> null
+            Level -> Areas
+            Areas -> null
         }
 
     /** The page the way back turns to; null on the first. */
@@ -21,6 +22,7 @@ enum class OnboardingPage {
         get() = when (this) {
             Languages -> null
             Level -> Languages
+            Areas -> Level
         }
 
     /** The glyph heading the page. */
@@ -28,6 +30,7 @@ enum class OnboardingPage {
         get() = when (this) {
             Languages -> "👋"
             Level -> "🪴"
+            Areas -> "🧺"
         }
 }
 

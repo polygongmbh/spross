@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// A learning language picked in settings that this device holds no box for:
-/// how much of it the learner knows, then the check and the areas to start with (`placementFlow`), asked before the switch.
+/// how much of it the learner knows, then the check and the areas to start with (`placementCommit`), asked before the switch.
 /// Cancel switches nothing.
 struct PlacementStartSheet: View {
     let model: AppModel
@@ -14,6 +14,8 @@ struct PlacementStartSheet: View {
     @State private var draft = PlacementDraft()
     @State private var pair: PlacementPair?
     @State private var committing = false
+    @State private var pickingAreas = false
+    @State private var result: Text?
 
     private var languageName: String { LanguageNames.display(target, catalog: model.catalog) }
 
@@ -27,11 +29,15 @@ struct PlacementStartSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
                                  confirm: confirm)
+            .navigationDestination(isPresented: $pickingAreas) {
+                if let pair {
+                    PlacementAreasStep(pair: pair, box: nil, draft: $draft, result: result,
+                                       confirm: BarAction("common.done", .done) { start(draft.pick(on: pair.ladder)) })
+                }
+            }
         }
-        .placementFlow(isPresented: $committing, pair: pair, languageName: languageName, draft: $draft) { pick in
-            onStart(pick)
-            dismiss()
-        }
+        .placementCommit($committing, pair: pair, languageName: languageName, draft: $draft,
+                         onAreas: { result = $0; pickingAreas = true }, onDone: start)
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
         .task {
@@ -49,6 +55,11 @@ struct PlacementStartSheet: View {
         } else {
             BarAction("placement.start", .start) { committing = true }
         }
+    }
+
+    private func start(_ pick: PlacementPick) {
+        onStart(pick)
+        dismiss()
     }
 }
 
@@ -111,7 +122,7 @@ struct PlacementSettingsRow: View {
     }
 }
 
-/// Moving an existing box to another level, refined by the check, then the areas to start with (`placementFlow`):
+/// Moving an existing box to another level, refined by the check, then the areas to start with (`placementCommit`):
 /// raising adds words, lowering takes back placed words nobody answered. `onApply` gets the pick.
 struct PlacementAdjustSheet: View {
     let pair: PlacementPair
@@ -122,6 +133,8 @@ struct PlacementAdjustSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PlacementDraft
     @State private var committing = false
+    @State private var pickingAreas = false
+    @State private var result: Text?
 
     init(pair: PlacementPair, box: BoxState?, languageName: String, onApply: @escaping (PlacementPick) -> Void) {
         self.pair = pair
@@ -154,12 +167,19 @@ struct PlacementAdjustSheet: View {
                                  confirm: draft.leadsOn(on: pair.ladder, box: box)
                                      ? BarAction("common.next", .next) { committing = true }
                                      : BarAction("placement.apply", .done) { committing = true })
+            .navigationDestination(isPresented: $pickingAreas) {
+                PlacementAreasStep(pair: pair, box: box, draft: $draft, result: result,
+                                   confirm: BarAction("common.done", .done) { apply(draft.pick(on: pair.ladder)) })
+            }
         }
-        .placementFlow(isPresented: $committing, pair: pair, box: box, languageName: languageName, draft: $draft) { pick in
-            onApply(pick)
-            dismiss()
-        }
+        .placementCommit($committing, pair: pair, box: box, languageName: languageName, draft: $draft,
+                         onAreas: { result = $0; pickingAreas = true }, onDone: apply)
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
+    }
+
+    private func apply(_ pick: PlacementPick) {
+        onApply(pick)
+        dismiss()
     }
 }

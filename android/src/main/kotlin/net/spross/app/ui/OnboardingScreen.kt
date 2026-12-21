@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
+import net.spross.app.PlacementPick
 import net.spross.app.defaultSource
 import net.spross.app.suggestedLearnerName
 import net.spross.kern.catalog.LanguageChoices
@@ -64,9 +65,9 @@ private fun gridColumns(): Int {
 }
 
 /**
- * First launch, in two pages: the name and pair, then how much of the learning language the
- * learner already knows ([PlacementFlowSheet]). Only the end of the flow commits,
- * so the box is joined once.
+ * First launch, in three pages: the name and pair, how much of the learning language the
+ * learner already knows, then the areas to start with ([OnboardingPage]), the level's check
+ * full-screen between them ([PlacementCommit]). Only the end of the flow commits, so the box is joined once.
  *
  * Chrome speaks the language being picked: the device language greets first
  * (it seeds the source pick), and every later tap re-renders in that pick —
@@ -106,6 +107,8 @@ fun OnboardingScreen(model: AppModel) {
     }
     val draft = rememberSaveable(saver = PlacementDraft.saver) { PlacementDraft.fresh() }
     var checking by rememberSaveable { mutableStateOf(false) }
+    // The line the check ended on, over the areas.
+    var areasResult by rememberSaveable { mutableStateOf<String?>(null) }
     val choices = remember(catalog, source, target) {
         LanguageChoices.targetChoices(catalog, LanguageChoices.Selection(source, target))
     }
@@ -114,6 +117,15 @@ fun OnboardingScreen(model: AppModel) {
         if (sel.source != source || sel.target != target) draft.forgetPair()
         source = sel.source
         target = sel.target
+    }
+
+    fun start(learning: String, pick: PlacementPick) {
+        // why: the join activates the profile and opens the first round when no
+        // assessment ran — the spinner stands in until that screen arrives.
+        starting = true
+        // A blank field is no name at all, which is what it looked like.
+        model.renameLearner(name)
+        model.completeOnboarding(source, learning, thenPractice = true, placement = pick)
     }
 
     val label: (String) -> String = { LanguageChoices.tileLabel(it, catalog.languages[it]) }
@@ -191,7 +203,7 @@ fun OnboardingScreen(model: AppModel) {
                     if (learning != null && placement != null) checking = true
                 }
                 if (checking && placement != null && learning != null) {
-                    PlacementFlowSheet(
+                    PlacementCommit(
                         model = model,
                         chrome = chrome,
                         catalog = catalog,
@@ -200,18 +212,32 @@ fun OnboardingScreen(model: AppModel) {
                         placement = placement,
                         draft = draft,
                         coached = true,
-                        doneLabel = chrome.onboardingStart,
+                        onAreas = {
+                            checking = false
+                            areasResult = it
+                            current.next?.let { next -> page = next }
+                        },
                         onDone = { pick ->
                             checking = false
-                            // why: the join activates the profile and opens the first round when no
-                            // assessment ran — the spinner stands in until that screen arrives.
-                            starting = true
-                            // A blank field is no name at all, which is what it looked like.
-                            model.renameLearner(name)
-                            model.completeOnboarding(source, learning, thenPractice = true, placement = pick)
+                            start(learning, pick)
                         },
-                        onDismiss = { checking = false },
+                        onCancel = { checking = false },
                     )
+                }
+            }
+
+            OnboardingPage.Areas -> OnboardingStoryPage {
+                OnboardingHero(current.emoji, chrome.placementShelfPick)
+                val learning = target
+                if (placement != null && learning != null) {
+                    PlacementAreasStep(chrome, catalog, source, placement, draft, null, areasResult)
+                }
+                OnboardingPrimary(
+                    label = chrome.onboardingStart,
+                    enabled = learning != null && placement != null,
+                    busy = starting,
+                ) {
+                    if (learning != null && placement != null) start(learning, draft.pick(placement.ladder))
                 }
             }
         }

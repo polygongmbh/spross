@@ -14,6 +14,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,7 +24,41 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import net.spross.app.Chrome
 import net.spross.kern.box.AreaNaming
+import net.spross.kern.box.BoxState
+import net.spross.kern.box.PlacementFlow
 import net.spross.kern.catalog.Catalog
+
+/**
+ * The areas [draft]'s placement leaves to start with ([PlacementFlow.startAreas]), under the line the check ended on ([result])
+ * and the question they answer; [box] is the box the pick lands in, null for one not opened yet.
+ */
+@Composable
+internal fun PlacementAreasStep(
+    chrome: Chrome,
+    catalog: Catalog,
+    source: String,
+    placement: PlacementCards,
+    draft: PlacementDraft,
+    box: BoxState?,
+    result: String?,
+) {
+    val naming = remember(catalog, source, chrome) { AreaNaming(catalog, source, chrome.boxOwnShelf, null) }
+    val areas = remember(placement, box, draft.through(placement.ladder)) {
+        PlacementFlow(placement.ladder, box).startAreas(draft.through(placement.ladder))
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+        result?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
+            Text(chrome.placementShelfQuestion, style = MaterialTheme.typography.titleLarge)
+            Text(
+                chrome.placementShelfSubtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        PlacementAreaList(chrome, catalog, source, areas, naming, draft.startAreas) { draft.toggleStart(it) }
+    }
+}
 
 /**
  * The areas a placement leaves to learn ([areas], seed order), any number to start with or none ("in order"),

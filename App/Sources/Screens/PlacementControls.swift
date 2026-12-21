@@ -149,7 +149,7 @@ struct PlacementCountLine: View {
 }
 
 /// The question a new box asks: how much of the learning language the learner knows, and what that places.
-/// Committing the level runs the check and then the areas to start with (`placementFlow`).
+/// Committing the level runs the check and then the areas to start with (`placementCommit`).
 struct PlacementSection: View {
     let pair: PlacementPair?
     /// The learning language, as the question names it.

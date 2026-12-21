@@ -217,7 +217,7 @@ private fun LevelRow(label: String, groups: String?, picked: Boolean, onClick: (
 
 /**
  * What a new language asks — how much of it the learner knows, under [heading] where the page needs one;
- * committing the level runs [PlacementFlowSheet]: the check, then the areas to start with.
+ * committing the level runs [PlacementCommit]: the check, then the areas to start with.
  */
 @Composable
 internal fun PlacementQuestion(chrome: Chrome, heading: String?, placement: PlacementCards?, draft: PlacementDraft) {

@@ -14,9 +14,9 @@ import SprossKern
 /// questions share the page with the name field without scrolling at default text size,
 /// and the pair a tap makes is visible on both sides at once.
 ///
-/// Two pages: the name and pair, then how much of the learning language the learner already knows
-/// (`OnboardingPage`). Only the end of the flow commits — after the check and starting areas
-/// (`placementFlow`) — so the box is joined once.
+/// Three pages: the name and pair, how much of the learning language the learner already knows,
+/// then the areas to start with (`OnboardingPage`), the level's check full-screen between them (`placementCommit`).
+/// Only the end of the flow commits, so the box is joined once.
 /// This view opens on `phase == .onboarding` (`RootView`), the first run;
 /// a later language change is the box's own settings, and takes none of the pages.
 struct OnboardingView: View {
@@ -35,6 +35,7 @@ struct OnboardingView: View {
     /// The pair's join and ladder, rebuilt when the pair changes.
     @State private var placementPair: PlacementPair?
     @State private var committingLevel = false
+    @State private var areasResult: Text? // the line the check ended on, over the areas
 
     @Environment(\.windowPanes) private var panes
 
@@ -81,6 +82,9 @@ struct OnboardingView: View {
                         targetSection
                     }
                 }
+            } else if page == .areas, let pair = currentPair {
+                OnboardingAreasPage(pair: pair, draft: $placement, result: areasResult, starting: starting, onStart: start(with:))
+                    .readableColumn()
             } else {
                 pages.readableColumn()
             }
@@ -110,6 +114,7 @@ struct OnboardingView: View {
                         switch page {
                         case .languages: languagesPage
                         case .level: levelPage
+                        case .areas: EmptyView()
                         }
                     }
                 }
@@ -284,8 +289,7 @@ struct OnboardingView: View {
         turn(to: page.next)
     }
 
-    /// Commits the level into the full-screen check and starting-area picker (`placementFlow`),
-    /// then joins the box with the finished pick.
+    /// Commits the level: the full-screen check, then the areas page where any are left, else joins the box at once.
     private var levelButton: some View {
         let leadsOn = currentPair.map { placement.leadsOn(on: $0.ladder) } ?? true
         let ready = target != nil && currentPair != nil && !starting
@@ -306,13 +310,8 @@ struct OnboardingView: View {
         .padding(.top, Theme.spacing.sm)
         .alsoInSystemBar(go: BarAction(leadsOn ? "common.next" : "onboarding.start", leadsOn ? .next : .start,
                                        enabled: ready, action: commit))
-        .placementFlow(isPresented: $committingLevel, pair: currentPair,
-                       languageName: learningLanguageName,
-                       draft: $placement,
-                       coached: true,
-                       doneLabel: "onboarding.start", doneSymbol: .start) { pick in
-            start(with: pick)
-        }
+        .placementCommit($committingLevel, pair: currentPair, languageName: learningLanguageName, draft: $placement, coached: true,
+                         onAreas: { areasResult = $0; turn(to: page.next) }, onDone: start(with:))
     }
 
     /// The one action that commits: it joins the box AND opens the first round when no assessment ran,

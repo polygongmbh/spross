@@ -84,6 +84,8 @@ with an assessment or just basic judgement and start with a grown orchard."
 
 - Setup, a language with no box and the settings row commit a level through the same flow (`PlacementFlow`):
   the level, the check, then the areas to start with.
+  The check alone takes the full screen; the areas are a step of the screen that asked the level
+  (onboarding's last page, a pushed step in the settings sheets), so the way back from them is back to the level (owner, 2026-12).
   Leaving the check early places by the answers given, or keeps the level where none were, and "Just starting" asks none.
   The level's button reads Next wherever a step follows it, its finishing label only where none does (owner, 2026-12):
   a check opening behind Start or Apply came without warning.
