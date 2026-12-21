@@ -47,10 +47,7 @@
    "text": "Entro quando scade il termine?",
    "accepts": ["Quando scade il termine?", "Qual è la scadenza?"]
   },
-  "can-we-postpone-the-appointment": {
-   "text": "Possiamo rimandare l'appuntamento a venerdì?",
-   "accepts": ["Possiamo spostare l'appuntamento a venerdì?", "Possiamo rinviare l'appuntamento a venerdì?"]
-  },
+  "can-we-postpone-to-friday": { "text": "Possiamo rimandare a venerdì?", "accepts": ["Possiamo rinviare a venerdì?"] },
   "i-have-an-appointment-at-ten": { "text": "Ho un appuntamento alle dieci.", "orders": ["Alle dieci ho un appuntamento."] },
   "ill-take-care-of-it": { "text": "Me ne occupo io.", "orders": ["Io me ne occupo."] }
  }

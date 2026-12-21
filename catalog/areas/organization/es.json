@@ -34,13 +34,9 @@
    "accepts": ["Quisiera concertar una cita.", "Quiero pedir cita."]
   },
   "when-is-the-deadline": { "text": "¿Hasta cuándo es el plazo?", "accepts": ["¿Cuándo termina el plazo?"] },
-  "can-we-postpone-the-appointment": {
-   "text": "¿Podemos aplazar la cita al viernes?",
-   "accepts": [
-    "¿Podemos posponer la cita al viernes?",
-    "¿Podemos pasar la cita al viernes?",
-    "¿Podemos cambiar la cita al viernes?"
-   ]
+  "can-we-postpone-to-friday": {
+   "text": "¿Podemos aplazarlo al viernes?",
+   "accepts": ["¿Podemos posponerlo al viernes?", "¿Lo podemos aplazar al viernes?"]
   },
   "i-have-an-appointment-at-ten": {
    "text": "Tengo cita a las diez.",

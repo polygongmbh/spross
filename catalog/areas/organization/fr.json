@@ -43,9 +43,9 @@
    ]
   },
   "when-is-the-deadline": { "text": "Jusqu'à quand court le délai ?", "accepts": ["Quelle est la date limite ?"] },
-  "can-we-postpone-the-appointment": {
-   "text": "Pouvons-nous reporter le rendez-vous à vendredi ?",
-   "accepts": ["Peut-on reporter le rendez-vous à vendredi ?", "On peut reporter le rendez-vous à vendredi ?"]
+  "can-we-postpone-to-friday": {
+   "text": "Pouvons-nous reporter à vendredi ?",
+   "accepts": ["Peut-on reporter à vendredi ?", "On peut reporter à vendredi ?"]
   },
   "i-have-an-appointment-at-ten": {
    "text": "J'ai rendez-vous à dix heures.",

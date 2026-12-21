@@ -29,9 +29,9 @@
    "text": "Bis wann läuft die Frist?",
    "accepts": ["Bis wann ist die Frist?", "Wann endet die Frist?"]
   },
-  "can-we-postpone-the-appointment": {
-   "text": "Können wir den Termin auf Freitag verschieben?",
-   "orders": ["Wir können den Termin auf Freitag verschieben?"]
+  "can-we-postpone-to-friday": {
+   "text": "Können wir auf Freitag verschieben?",
+   "orders": ["Wir können auf Freitag verschieben?"]
   },
   "i-have-an-appointment-at-ten": { "text": "Ich habe um zehn Uhr einen Termin.", "orders": ["Um zehn Uhr habe ich einen Termin."] },
   "ill-take-care-of-it": { "text": "Ich kümmere mich darum.", "orders": ["Darum kümmere ich mich."] }
