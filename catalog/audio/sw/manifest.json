@@ -1187,6 +1187,30 @@
       "sha256": "4b5e75ba6d5f5d41351d84f1ccbaba8ed07af90fca62375c3c417f9d7480b268",
       "source": "Sw-ke-afya.flac"
     },
+    "agiza": {
+      "author": "Waithera Were",
+      "file": "words/agiza.mp3",
+      "gain": -2.2,
+      "gate": -64.2,
+      "lead": 30,
+      "matches": "agiza",
+      "mos": 3.22,
+      "pesq": 3.79,
+      "sha256": "11f3e4354253863ca180fb85a52f957f33af6ecf6b6622cd908b0f9e3d231a81",
+      "source": "Sw-ke-agiza.flac"
+    },
+    "ahirisha": {
+      "author": "Waithera Were",
+      "file": "words/ahirisha.mp3",
+      "gain": -5.1,
+      "gate": -62.4,
+      "lead": 40,
+      "matches": "ahirisha",
+      "mos": 2.82,
+      "pesq": 3.64,
+      "sha256": "d7ccc813304a35f9f1fe70d7492cb10dae1ff184340d179013bc2893178f30cf",
+      "source": "Sw-ke-ahirisha.flac"
+    },
     "aibu": {
       "author": "Waithera Were",
       "file": "words/aibu.mp3",
@@ -1235,6 +1259,30 @@
       "sha256": "357c0e57b5d558a0365c570260641d3b768978935314b541e2ccf616e3f33b21",
       "source": "Sw-ke-alama.flac"
     },
+    "alika": {
+      "author": "Waithera Were",
+      "file": "words/alika.mp3",
+      "gain": -8.1,
+      "gate": -65.3,
+      "lead": 40,
+      "matches": "alika",
+      "mos": 3.14,
+      "pesq": 4.03,
+      "sha256": "2cbadc03ee83e7c433f2f6818d060344ec01ae131fd174953795e572f81ddcec",
+      "source": "Sw-ke-alika.flac"
+    },
+    "amana": {
+      "author": "Waithera Were",
+      "file": "words/amana.mp3",
+      "gain": -13.7,
+      "gate": -56.6,
+      "lead": 20,
+      "matches": "amana",
+      "mos": 3.07,
+      "pesq": 3.8,
+      "sha256": "765c37c7b50f6a72de1da1d3d608934b2c4c3ba463952c8152baca44d7b84020",
+      "source": "Sw-ke-amana.flac"
+    },
     "amani": {
       "author": "Waithera Were",
       "file": "words/amani.mp3",
@@ -1247,6 +1295,30 @@
       "sha256": "d0a1d8f132b6922132db3421564e20e565e9b3faf4268fd8d47f557a3d8f431c",
       "source": "Sw-ke-amani.flac"
     },
+    "amini": {
+      "author": "Waithera Were",
+      "file": "words/amini.mp3",
+      "gain": -4.5,
+      "gate": -67.4,
+      "lead": 30,
+      "matches": "amini",
+      "mos": 2.89,
+      "pesq": 3.72,
+      "sha256": "3310eb1e350f7da4f560de3884597925b8efefb246c5972c90e9f9ce0141c21e",
+      "source": "Sw-ke-amini.flac"
+    },
+    "amua": {
+      "author": "Waithera Were",
+      "file": "words/amua.mp3",
+      "gain": -4.3,
+      "gate": -64.4,
+      "lead": 30,
+      "matches": "amua",
+      "mos": 2.59,
+      "pesq": 3.96,
+      "sha256": "f1b4a0586c3475e9d04a904872ca8e9d29fd69c5a90640e422e0204075c3e4be",
+      "source": "Sw-ke-amua.flac"
+    },
     "anga": {
       "author": "Waithera Were",
       "file": "words/anga.mp3",
@@ -1258,6 +1330,18 @@
       "pesq": 4.35,
       "sha256": "df3f62e9b1411588e47420700e657534355e4ad68d1b8d27221d79eb17d06df3",
       "source": "Sw-ke-anga.flac"
+    },
+    "angalia": {
+      "author": "Waithera Were",
+      "file": "words/angalia.mp3",
+      "gain": -8.3,
+      "gate": -66.2,
+      "lead": 40,
+      "matches": "angalia",
+      "mos": 2.82,
+      "pesq": 4.08,
+      "sha256": "7c114a07771332afa5736be82ebce408ba50e2f4d99b4747214192af6b1cbec1",
+      "source": "Sw-ke-angalia.flac"
     },
     "angu": {
       "author": "Waithera Were",
@@ -1391,6 +1475,18 @@
       "sha256": "67578a9b99c4f92b6b7e8945411887214b8ace7bdcfc6b25cc8f12eee517f910",
       "source": "Sw-ke-bado.flac"
     },
+    "bafu": {
+      "author": "Waithera Were",
+      "file": "words/bafu.mp3",
+      "gain": -11.7,
+      "gate": -68.2,
+      "lead": 10,
+      "matches": "bafu",
+      "mos": 2.7,
+      "pesq": 3.31,
+      "sha256": "5b9dc00f8b84c8b4ae978829792bc96b23ae7aa42b3004561f5eec56e924c0b9",
+      "source": "Sw-ke-bafu.flac"
+    },
     "bahari": {
       "author": "Waithera Were",
       "file": "words/bahari.mp3",
@@ -1402,6 +1498,18 @@
       "pesq": 3.73,
       "sha256": "64b40b810fea2305f898ba758dfebff81277b8f24d07753d0d8227fabedc5f63",
       "source": "Sw-ke-bahari.flac"
+    },
+    "bahasha": {
+      "author": "Waithera Were",
+      "file": "words/bahasha.mp3",
+      "gain": -13.5,
+      "gate": -66.1,
+      "lead": 40,
+      "matches": "bahasha",
+      "mos": 2.79,
+      "pesq": 3.71,
+      "sha256": "8ef86e25d1149495563d9997b960906e0a11223996a2ebb834a2b79652ac5072",
+      "source": "Sw-ke-bahasha.flac"
     },
     "baiskeli": {
       "author": "Waithera Were",
@@ -1601,6 +1709,18 @@
       "sha256": "f03c81c7c02026aa8da7f6c238b78ad920055e6bc4f57337eb410bf8cdba9f14",
       "source": "Sw-ke-bila.flac"
     },
+    "bila shaka": {
+      "author": "Waithera Were",
+      "file": "words/bila_shaka.mp3",
+      "gain": -8.2,
+      "gate": -99.4,
+      "lead": 140,
+      "matches": "bila shaka",
+      "mos": 2.9,
+      "pesq": 3.67,
+      "sha256": "1b11481c38a98b6eff162a01ffd53630915588306ba63068f4d7e88d5074ed6d",
+      "source": "Sw-ke-bila shaka.flac"
+    },
     "bili": {
       "author": "Waithera Were",
       "file": "words/bili.mp3",
@@ -1696,6 +1816,17 @@
       "sha256": "476ba27ffae71218021e40b4f09d6366fb0d35a1bba8aec8c277501da95c635b",
       "source": "Sw-ke-bofya.flac"
     },
+    "boresha": {
+      "author": "Waithera Were",
+      "file": "words/boresha.mp3",
+      "gain": -5.3,
+      "gate": -61.2,
+      "matches": "boresha",
+      "mos": 2.7,
+      "pesq": 4.02,
+      "sha256": "a3d5b079276d365154813c1952860db513eda8d6a642779f048dbf93a1348f29",
+      "source": "Sw-ke-boresha.flac"
+    },
     "bosi": {
       "author": "Waithera Were",
       "file": "words/bosi.mp3",
@@ -1763,6 +1894,18 @@
       "pesq": 3.31,
       "sha256": "7376e3850702dd835172edd6233969f957e59efe51abfe95a958887a51f58295",
       "source": "Sw-ke-buti.flac"
+    },
+    "bwawa la kuogelea": {
+      "author": "Waithera Were",
+      "file": "words/bwawa_la_kuogelea.mp3",
+      "gain": -9.2,
+      "gate": -61.2,
+      "lead": 30,
+      "matches": "bwawa la kuogelea",
+      "mos": 3.16,
+      "pesq": 3.43,
+      "sha256": "4727bf6f8b37015328fa2429ffd06b9199d9ccfd9c0448e2bcdb59a190f1b675",
+      "source": "Sw-ke-bwawa la kuogelea.flac"
     },
     "chache": {
       "author": "Waithera Were",
@@ -1920,6 +2063,30 @@
       "sha256": "0843fb7bfee806340bec239af8ed1ecb1d56781426457153ae0d4b8eabe14cdb",
       "source": "Sw-ke-chanya.flac"
     },
+    "cheka": {
+      "author": "Waithera Were",
+      "file": "words/cheka.mp3",
+      "gain": -5.7,
+      "gate": -69.2,
+      "lead": 40,
+      "matches": "cheka",
+      "mos": 2.99,
+      "pesq": 3.93,
+      "sha256": "fa36e1d7ffd444eb809869559ef2023fcb3ee58a5be39bf24f10eb12509160e2",
+      "source": "Sw-ke-cheka.flac"
+    },
+    "chemsha": {
+      "author": "Waithera Were",
+      "file": "words/chemsha.mp3",
+      "gain": -7.1,
+      "gate": -67.4,
+      "lead": 30,
+      "matches": "chemsha",
+      "mos": 2.59,
+      "pesq": 3.72,
+      "sha256": "bfe0a0809735994e674186a6c2a1151b42dae1abfbccff4b8e3f3278eae76afe",
+      "source": "Sw-ke-chemsha.flac"
+    },
     "chenji": {
       "author": "Waithera Were",
       "file": "words/chenji.mp3",
@@ -2014,6 +2181,18 @@
       "pesq": 2.8,
       "sha256": "e8168b768f624185af8bd599ee79747a8095666ef79734c93baf24e0991ff2da",
       "source": "Sw-ke-chuchu.flac"
+    },
+    "chuma": {
+      "author": "Waithera Were",
+      "file": "words/chuma.mp3",
+      "gain": -5.6,
+      "gate": -66.9,
+      "lead": 20,
+      "matches": "chuma",
+      "mos": 2.61,
+      "pesq": 3.82,
+      "sha256": "5f1e41baaaaf82bdd138a74de6eec0b52cb299e01b387361f5f3dfdc29c109f9",
+      "source": "Sw-ke-chuma.flac"
     },
     "chumba": {
       "author": "Waithera Were",
@@ -2305,6 +2484,42 @@
       "sha256": "1a0e791c8f7731e5a0e7b0d741ba0465fa15f1281ed8d92d7d46170a8a712d98",
       "source": "Sw-ke-ekundu.flac"
     },
+    "eleza": {
+      "author": "Waithera Were",
+      "file": "words/eleza.mp3",
+      "gain": -5.9,
+      "gate": -69.2,
+      "lead": 40,
+      "matches": "eleza",
+      "mos": 3.06,
+      "pesq": 3.85,
+      "sha256": "9a17185331c6ba4a6e886afd149163b4108f15e2db75a73af3c99e8916696086",
+      "source": "Sw-ke-eleza.flac"
+    },
+    "embamba": {
+      "author": "Waithera Were",
+      "file": "words/embamba.mp3",
+      "gain": -10.7,
+      "gate": -65.2,
+      "lead": 40,
+      "matches": "embamba",
+      "mos": 2.71,
+      "pesq": 4.06,
+      "sha256": "e02d83b21c6614fd50c1e922c1a828dc45cff74aa0d036f6bc20c0edab0dcd73",
+      "source": "Sw-ke-embamba.flac"
+    },
+    "enda": {
+      "author": "Waithera Were",
+      "file": "words/enda.mp3",
+      "gain": -6.1,
+      "gate": -68.4,
+      "lead": 40,
+      "matches": "enda",
+      "mos": 2.74,
+      "pesq": 3.8,
+      "sha256": "ce986ff8b2cf9c1ff3e7db37e8498de62c85bc1055ef62ff7f5976c007424a75",
+      "source": "Sw-ke-enda.flac"
+    },
     "enu": {
       "author": "Waithera Were",
       "file": "words/enu.mp3",
@@ -2365,6 +2580,18 @@
       "sha256": "f8e2f8e1bed4fe598581f5c8a508fea8ec1120d61711ce932822719297d160c4",
       "source": "Sw-ke-eusi.flac"
     },
+    "fa": {
+      "author": "Waithera Were",
+      "file": "words/fa.mp3",
+      "gain": -5.0,
+      "gate": -61.6,
+      "lead": 20,
+      "matches": "fa",
+      "mos": 2.83,
+      "pesq": 3.89,
+      "sha256": "cf9597400284e6c7c725840799f4b73eb5c383a139148a55c1eba5f12ec140e3",
+      "source": "Sw-ke-fa.flac"
+    },
     "faini": {
       "author": "Waithera Were",
       "file": "words/faini.mp3",
@@ -2423,6 +2650,18 @@
       "pesq": 3.22,
       "sha256": "e2dd0e064bc03b774b25963f15a50253f78c6726b8871e861dd5dd33d8fbe203",
       "source": "Sw-ke-figo.flac"
+    },
+    "fika": {
+      "author": "Waithera Were",
+      "file": "words/fika.mp3",
+      "gain": 2.1,
+      "gate": -61.5,
+      "lead": 10,
+      "matches": "fika",
+      "mos": 2.59,
+      "pesq": 3.56,
+      "sha256": "f20b61fff5ae6bc631967575ae6c178cb0292cc63bc6d718894e45f80b49bd54",
+      "source": "Sw-ke-fika.flac"
     },
     "filamu": {
       "author": "Waithera Were",
@@ -2529,6 +2768,17 @@
       "sha256": "3510d5f01bec43bb4afdacb09a1368f58ed67646e0dc7a49528953af4afa85b8",
       "source": "Sw-ke-fulana.flac"
     },
+    "funga": {
+      "author": "Waithera Were",
+      "file": "words/funga.mp3",
+      "gain": -4.6,
+      "gate": -59.3,
+      "matches": "funga",
+      "mos": 2.54,
+      "pesq": 3.84,
+      "sha256": "5014de20ca1b0f531fe208427f6b90e5cde79e9bd3d929893725c4b0fdd5d8e5",
+      "source": "Sw-ke-funga.flac"
+    },
     "funguo": {
       "author": "Waithera Were",
       "file": "words/funguo.mp3",
@@ -2564,6 +2814,18 @@
       "pesq": 3.62,
       "sha256": "6eead38db6493eac9bd59dbdfd45f9b271771f97d36c6c6e569ac85f3a9d67d1",
       "source": "Sw-ke-furaha.flac"
+    },
+    "futa": {
+      "author": "Waithera Were",
+      "file": "words/futa.mp3",
+      "gain": -4.2,
+      "gate": -67.9,
+      "lead": 20,
+      "matches": "futa",
+      "mos": 2.73,
+      "pesq": 3.92,
+      "sha256": "975456a12eea8934495cdd1ad6053b59bd1c0f30e5334f91e16711457e8eaa49",
+      "source": "Sw-ke-futa.flac"
     },
     "gandisha": {
       "author": "Waithera Were",
@@ -2636,6 +2898,17 @@
       "sha256": "77cdda1b01c30aebcdfbc1e85c1fbd555eedcd697aa65143f891f20b3d71ee90",
       "source": "Sw-ke-gesi.flac"
     },
+    "geuka": {
+      "author": "Waithera Were",
+      "file": "words/geuka.mp3",
+      "gain": -2.5,
+      "gate": -58.2,
+      "matches": "geuka",
+      "mos": 2.85,
+      "pesq": 3.63,
+      "sha256": "2f1a887944e0f51ff9f43701695eea698ab375948131d2351949ffa9287bf75a",
+      "source": "Sw-ke-geuka.flac"
+    },
     "ghali": {
       "author": "Waithera Were",
       "file": "words/ghali.mp3",
@@ -2647,6 +2920,17 @@
       "pesq": 4.11,
       "sha256": "0acfbea47407b7ee8c7671018fdd5bca5d1dd68dea26745198981f068e22a041",
       "source": "Sw-ke-ghali.flac"
+    },
+    "gharimu": {
+      "author": "Waithera Were",
+      "file": "words/gharimu.mp3",
+      "gain": -9.0,
+      "gate": -53.5,
+      "matches": "gharimu",
+      "mos": 2.39,
+      "pesq": 3.67,
+      "sha256": "3771ee87ec85a4462d8635f8f9f29f4e5a849e19f0a0ccd021341c49a5fa9160",
+      "source": "Sw-ke-gharimu.flac"
     },
     "ghorofa": {
       "author": "Waithera Were",
@@ -2729,6 +3013,18 @@
       "pesq": 3.14,
       "sha256": "e6f1c200811cc3846405ed8fe7c7af931bbe63141066ad1b55581d36a205d243",
       "source": "Sw-ke-gumu.flac"
+    },
+    "gundua": {
+      "author": "Waithera Were",
+      "file": "words/gundua.mp3",
+      "gain": -2.8,
+      "gate": -68.1,
+      "lead": 20,
+      "matches": "gundua",
+      "mos": 2.1,
+      "pesq": 3.67,
+      "sha256": "f965042b0afce6063a3ca9b497fcf20ae237b68a64db12a40de2da97bfd96024",
+      "source": "Sw-ke-gundua.flac"
     },
     "gurudumu": {
       "author": "Waithera Were",
@@ -2826,6 +3122,18 @@
       "sha256": "8954adb06898fc4d912ee928a198cc2a5a6f75f37d6b8abf0d1430a4e3108257",
       "source": "Sw-ke-halisi.flac"
     },
+    "hamia": {
+      "author": "Waithera Were",
+      "file": "words/hamia.mp3",
+      "gain": -8.3,
+      "gate": -66.6,
+      "lead": 20,
+      "matches": "hamia",
+      "mos": 2.58,
+      "pesq": 3.76,
+      "sha256": "326e9787d7d6fe6e15f3a7a46983e9f678cab6cbe52620ffc0aac6bf9369ca5e",
+      "source": "Sw-ke-hamia.flac"
+    },
     "hamu": {
       "author": "Waithera Were",
       "file": "words/hamu.mp3",
@@ -2897,6 +3205,18 @@
       "pesq": 3.54,
       "sha256": "51529b6a66f612298988b2b19d437a358a150678ad0c6bc1b722ba1ac6b09b92",
       "source": "Sw-ke-harusi.flac"
+    },
+    "hasa": {
+      "author": "Waithera Were",
+      "file": "words/hasa.mp3",
+      "gain": -8.8,
+      "gate": -58.8,
+      "lead": 20,
+      "matches": "hasa",
+      "mos": 2.91,
+      "pesq": 3.9,
+      "sha256": "0676157a2c8a46d18f1111d2da2d9c7f699c438efc0cdca91968cf54d65d80b5",
+      "source": "Sw-ke-hasa.flac"
     },
     "hasi": {
       "author": "Waithera Were",
@@ -3054,6 +3374,18 @@
       "sha256": "d3feb527dcf507004838b75dd5a8096dcb29d7a585700f5df0ef170ba726c8f7",
       "source": "Sw-ke-huzuni.flac"
     },
+    "iba": {
+      "author": "Waithera Were",
+      "file": "words/iba.mp3",
+      "gain": -3.7,
+      "gate": -70.2,
+      "lead": 40,
+      "matches": "iba",
+      "mos": 2.69,
+      "pesq": 2.97,
+      "sha256": "9ba796339f1903173f68def60c94f95a4dd0b069112ea9915464a585024857f8",
+      "source": "Sw-ke-iba.flac"
+    },
     "ili": {
       "author": "Waithera Were",
       "file": "words/ili.mp3",
@@ -3114,6 +3446,18 @@
       "sha256": "e1ed2cc5698b10ff858fd1c46a0e22cd921fcfb2af4381025b862987509f6a4e",
       "source": "Sw-ke-ingi.flac"
     },
+    "ingia": {
+      "author": "Waithera Were",
+      "file": "words/ingia.mp3",
+      "gain": -5.7,
+      "gate": -67.3,
+      "lead": 40,
+      "matches": "ingia",
+      "mos": 2.72,
+      "pesq": 3.14,
+      "sha256": "c1690dd6848c7bd80611c969a45e789b936ac13cac0d54825cad02f80ea324c9",
+      "source": "Sw-ke-ingia.flac"
+    },
     "ingine": {
       "author": "Waithera Were",
       "file": "words/ingine.mp3",
@@ -3162,6 +3506,30 @@
       "sha256": "6ea5bcccc1a6ef823a8344517ac876be1c6ca87613dfe8b044556c355bab20e9",
       "source": "Sw-ke-intaneti.flac"
     },
+    "ishi": {
+      "author": "Waithera Were",
+      "file": "words/ishi.mp3",
+      "gain": -5.6,
+      "gate": -65.9,
+      "lead": 30,
+      "matches": "ishi",
+      "mos": 2.91,
+      "pesq": 3.97,
+      "sha256": "92abe7dcea630e2bcdb0f94c40400aefdb338d3029aa27a4db653b98a7c628b5",
+      "source": "Sw-ke-ishi.flac"
+    },
+    "itwa": {
+      "author": "Waithera Were",
+      "file": "words/itwa.mp3",
+      "gain": -1.1,
+      "gate": -69.7,
+      "lead": 40,
+      "matches": "itwa",
+      "mos": 2.96,
+      "pesq": 3.82,
+      "sha256": "c50f3fc939336177f872aac0e815598e65a478874974c90214d237562af23983",
+      "source": "Sw-ke-itwa.flac"
+    },
     "jaketi": {
       "author": "Waithera Were",
       "file": "words/jaketi.mp3",
@@ -3185,6 +3553,17 @@
       "pesq": 3.52,
       "sha256": "706ba4f9735f1fb115a32ce1923be3cb9af0fbe4574fac18f1cc09f11b79ccee",
       "source": "Sw-ke-jana.flac"
+    },
+    "jaribu": {
+      "author": "Waithera Were",
+      "file": "words/jaribu.mp3",
+      "gain": -9.0,
+      "gate": -60.3,
+      "matches": "jaribu",
+      "mos": 2.5,
+      "pesq": 3.58,
+      "sha256": "a91846512e75b40343347341d025b8ae53120a8a8b850d93f54cbef3005c2ed0",
+      "source": "Sw-ke-jaribu.flac"
     },
     "jengo": {
       "author": "Waithera Were",
@@ -3371,6 +3750,17 @@
       "sha256": "fd84c97d483a183801c3482a7c6d7f6f5a485338ebd172f2ae23c573315338ae",
       "source": "Sw-ke-jiwe.flac"
     },
+    "jozi": {
+      "author": "Waithera Were",
+      "file": "words/jozi.mp3",
+      "gain": -6.3,
+      "gate": -64.9,
+      "matches": "jozi",
+      "mos": 2.55,
+      "pesq": 3.75,
+      "sha256": "e4fe5a736d9fc5f92011c745de3d2451e12559d999addd51fd0442f96c30c508",
+      "source": "Sw-ke-jozi.flac"
+    },
     "jua": {
       "author": "Waithera Were",
       "file": "words/jua.mp3",
@@ -3452,6 +3842,18 @@
       "pesq": 3.43,
       "sha256": "ca8cb84f81ed069cac0772f8a816a4673c4cfc6daeaf1f0714c0ee2eb12d5044",
       "source": "Sw-ke-kabichi.flac"
+    },
+    "kabidhi": {
+      "author": "Waithera Were",
+      "file": "words/kabidhi.mp3",
+      "gain": -7.6,
+      "gate": -69.4,
+      "lead": 40,
+      "matches": "kabidhi",
+      "mos": 2.8,
+      "pesq": 3.77,
+      "sha256": "5227021b14dbceb9dab5511ac27e69bc3f1d9ed46750a0d61d3fba0e4e906e5f",
+      "source": "Sw-ke-kabidhi.flac"
     },
     "kabisa": {
       "author": "Waithera Were",
@@ -3690,6 +4092,18 @@
       "sha256": "e335568f8485175f6a7b417d5e0596ab65702f4c39feb4c72ca6a69fc6d86b90",
       "source": "Sw-ke-karibu chakula.flac"
     },
+    "kariri": {
+      "author": "Waithera Were",
+      "file": "words/kariri.mp3",
+      "gain": -7.6,
+      "gate": -67.8,
+      "lead": 40,
+      "matches": "kariri",
+      "mos": 2.55,
+      "pesq": 3.65,
+      "sha256": "f1233750f6ff4554f70b163c429b432800c0c97e748a1423b962892b1a1eb1f6",
+      "source": "Sw-ke-kariri.flac"
+    },
     "karne": {
       "author": "Waithera Were",
       "file": "words/karne.mp3",
@@ -3882,6 +4296,18 @@
       "sha256": "4c169f145389e1f4fb8d0d4a9e813c8c8ea6626b297cb7cf4d5d4461726f127b",
       "source": "Sw-ke-kiambishi.flac"
     },
+    "kiangazi": {
+      "author": "Waithera Were",
+      "file": "words/kiangazi.mp3",
+      "gain": -9.5,
+      "gate": -66.0,
+      "lead": 40,
+      "matches": "kiangazi",
+      "mos": 2.92,
+      "pesq": 3.77,
+      "sha256": "7f0331e79555bf14ffe7109cb2c7c1ab54937dbfc769c0d5dbf247cb5e5a5bd2",
+      "source": "Sw-ke-kiangazi.flac"
+    },
     "kiatu": {
       "author": "Waithera Were",
       "file": "words/kiatu.mp3",
@@ -4038,6 +4464,18 @@
       "sha256": "283a8fce8c8f6f6f17872bfd6b74bafb05bf1c7895933e1b174a6d7c30f88b3f",
       "source": "Sw-ke-kifungua kinywa.flac"
     },
+    "kifurushi": {
+      "author": "Waithera Were",
+      "file": "words/kifurushi.mp3",
+      "gain": -2.5,
+      "gate": -66.3,
+      "lead": 40,
+      "matches": "kifurushi",
+      "mos": 3.02,
+      "pesq": 3.76,
+      "sha256": "f87f91856d7b35d01550fc5043ffeab6644d4a2fe6c31b313fbf67e283307d60",
+      "source": "Sw-ke-kifurushi.flac"
+    },
     "kijani": {
       "author": "Waithera Were",
       "file": "words/kijani.mp3",
@@ -4192,6 +4630,18 @@
       "sha256": "752a615592c70aca2815b4125dd5f44ef6b24ea39096a2a853fab1e3e0b0e1ba",
       "source": "Sw-ke-kilo.flac"
     },
+    "kilomita": {
+      "author": "Waithera Were",
+      "file": "words/kilomita.mp3",
+      "gain": -6.8,
+      "gate": -62.2,
+      "lead": 40,
+      "matches": "kilomita",
+      "mos": 2.86,
+      "pesq": 3.91,
+      "sha256": "7a4f0dee4f2f844094bc5daef09e9965b7891b609bf3b585cd59c88fe9424377",
+      "source": "Sw-ke-kilomita.flac"
+    },
     "kimya": {
       "author": "Waithera Were",
       "file": "words/kimya.mp3",
@@ -4203,6 +4653,18 @@
       "pesq": 3.9,
       "sha256": "c9a4a7ddba177ee607dcc6043eda46c4f9634f7ee46784acd1d59084aa50b1d5",
       "source": "Sw-ke-kimya.flac"
+    },
+    "kinyozi": {
+      "author": "Waithera Were",
+      "file": "words/kinyozi.mp3",
+      "gain": -9.1,
+      "gate": -66.0,
+      "lead": 50,
+      "matches": "kinyozi",
+      "mos": 2.87,
+      "pesq": 3.35,
+      "sha256": "57bad07ff6323c3f90a58e4605891424e514a8857a9f6bcad349d80f4a75e11a",
+      "source": "Sw-ke-kinyozi.flac"
     },
     "kinyume": {
       "author": "Waithera Were",
@@ -4239,6 +4701,18 @@
       "pesq": 3.48,
       "sha256": "b5bc5026eb110c152be498cda5fd7aab254e001625885a20f24d55345c78a810",
       "source": "Sw-ke-kioo.flac"
+    },
+    "kipande": {
+      "author": "Waithera Were",
+      "file": "words/kipande.mp3",
+      "gain": -9.4,
+      "gate": -66.0,
+      "lead": 40,
+      "matches": "kipande",
+      "mos": 2.59,
+      "pesq": 3.45,
+      "sha256": "5c97a5f0542f2b852e75ead667c7314ef07d7dbb4b5b9ca7f270bbdae3cf0aaa",
+      "source": "Sw-ke-kipande.flac"
     },
     "kipanya": {
       "author": "Waithera Were",
@@ -4671,6 +5145,18 @@
       "sha256": "052a8acc660e94a8b5dbe2d9990040df648633aac41a2d81ad86a2fdc0a969b6",
       "source": "Sw-ke-krimu.flac"
     },
+    "kua": {
+      "author": "Waithera Were",
+      "file": "words/kua.mp3",
+      "gain": -2.9,
+      "gate": -70.1,
+      "lead": 30,
+      "matches": "kua",
+      "mos": 2.36,
+      "pesq": 3.45,
+      "sha256": "8bfad246fefc01ae6d866e2e101dbbbaa90c30a43f537416dcc0f8363dbd86fb",
+      "source": "Sw-ke-kua.flac"
+    },
     "kuacha": {
       "author": "Waithera Were",
       "file": "words/kuacha.mp3",
@@ -4695,30 +5181,6 @@
       "sha256": "c1ec01ae4c5e2460ccec7bda9dc3c58c1685ca0d5f941b76b139a4bd0694a085",
       "source": "Sw-ke-kuaga.flac"
     },
-    "kuagiza": {
-      "author": "Waithera Were",
-      "file": "words/kuagiza.mp3",
-      "gain": -11.0,
-      "gate": -61.5,
-      "lead": 40,
-      "matches": "kuagiza",
-      "mos": 2.79,
-      "pesq": 3.76,
-      "sha256": "b15998b91266a665cd39f48c975e49b793e2c01c35c182334bbc4c1c248aa0e0",
-      "source": "Sw-ke-kuagiza.flac"
-    },
-    "kuahirisha": {
-      "author": "Waithera Were",
-      "file": "words/kuahirisha.mp3",
-      "gain": -9.8,
-      "gate": -60.5,
-      "lead": 20,
-      "matches": "kuahirisha",
-      "mos": 2.71,
-      "pesq": 3.63,
-      "sha256": "a25b2e273f9e62e7a2db5ab99e6309fcda64dccc6860b6517229f99d70f8740c",
-      "source": "Sw-ke-kuahirisha.flac"
-    },
     "kuajiri": {
       "author": "Waithera Were",
       "file": "words/kuajiri.mp3",
@@ -4731,30 +5193,6 @@
       "sha256": "91dad284e46cc3e18d5c8c4e295a1b08ff56fffaf62cd0b1cebbd636ba1d5682",
       "source": "Sw-ke-kuajiri.flac"
     },
-    "kualika": {
-      "author": "Waithera Were",
-      "file": "words/kualika.mp3",
-      "gain": -11.4,
-      "gate": -64.5,
-      "lead": 40,
-      "matches": "kualika",
-      "mos": 2.75,
-      "pesq": 3.42,
-      "sha256": "d660b884201517a50aaf699d59ccbf3220825910d8a1f30e5cce5b5038f5f9f8",
-      "source": "Sw-ke-kualika.flac"
-    },
-    "kuamini": {
-      "author": "Waithera Were",
-      "file": "words/kuamini.mp3",
-      "gain": -11.4,
-      "gate": -63.7,
-      "lead": 40,
-      "matches": "kuamini",
-      "mos": 2.67,
-      "pesq": 3.74,
-      "sha256": "09277593fcdab5ff5cd1e9a2a584de12642b017d3f905ed34c1b0745e72bcb39",
-      "source": "Sw-ke-kuamini.flac"
-    },
     "kuamka": {
       "author": "Waithera Were",
       "file": "words/kuamka.mp3",
@@ -4765,18 +5203,6 @@
       "pesq": 4.04,
       "sha256": "cfd9b7f43eeacf719a7b3e8bf0c7db75fa27de494e1d6778c1331e24d1dd2f9f",
       "source": "Sw-ke-kuamka.flac"
-    },
-    "kuamua": {
-      "author": "Waithera Were",
-      "file": "words/kuamua.mp3",
-      "gain": -9.5,
-      "gate": -67.2,
-      "lead": 40,
-      "matches": "kuamua",
-      "mos": 2.67,
-      "pesq": 4.0,
-      "sha256": "4eaef91679d8d007d63d7783f48a621870696736bdb1dc461bb1d4cf30aa5cef",
-      "source": "Sw-ke-kuamua.flac"
     },
     "kuandika": {
       "author": "Waithera Were",
@@ -4789,18 +5215,6 @@
       "pesq": 3.44,
       "sha256": "daa222d9ad0babcb7db13f0d5d843303d831e657326f6686563ef24943727d83",
       "source": "Sw-ke-kuandika.flac"
-    },
-    "kuangalia": {
-      "author": "Waithera Were",
-      "file": "words/kuangalia.mp3",
-      "gain": -12.0,
-      "gate": -60.5,
-      "lead": 30,
-      "matches": "kuangalia",
-      "mos": 2.93,
-      "pesq": 3.88,
-      "sha256": "731f3aae1073266c1473987ed445b83c81c528c86a5fd12341b43fd83a26be6d",
-      "source": "Sw-ke-kuangalia.flac"
     },
     "kuanza": {
       "author": "Waithera Were",
@@ -4826,18 +5240,6 @@
       "sha256": "f1bb9d9e9be73774b8816ca2f8d8a7f444a00ab2bbf37ca7d2e90d1aec742f7d",
       "source": "Sw-ke-kubeba.flac"
     },
-    "kuboresha": {
-      "author": "Waithera Were",
-      "file": "words/kuboresha.mp3",
-      "gain": -13.3,
-      "gate": -62.0,
-      "lead": 40,
-      "matches": "kuboresha",
-      "mos": 2.67,
-      "pesq": 3.94,
-      "sha256": "e005acf2cac74d5f9d8017289f27bf0aec60a73bfb319105573f6daf42b23cb1",
-      "source": "Sw-ke-kuboresha.flac"
-    },
     "kubwa": {
       "author": "Waithera Were",
       "file": "words/kubwa.mp3",
@@ -4849,6 +5251,17 @@
       "pesq": 3.64,
       "sha256": "5e4cef9596993628acfb7659c7106904346805c3cc40c30713efe137f1cc9f9a",
       "source": "Sw-ke-kubwa.flac"
+    },
+    "kuchagua": {
+      "author": "Waithera Were",
+      "file": "words/kuchagua.mp3",
+      "gain": -7.1,
+      "gate": -60.0,
+      "matches": "kuchagua",
+      "mos": 2.86,
+      "pesq": 3.96,
+      "sha256": "8751c0d57d24b29928776355199a02502ee2f68d942d690f0112685d37a76507",
+      "source": "Sw-ke-kuchagua.flac"
     },
     "kuchanganya": {
       "author": "Waithera Were",
@@ -4874,18 +5287,6 @@
       "sha256": "3c1b56a1088452a729ea7ecde9d137b05f9a5346383a0374f4dae006fd05ba9e",
       "source": "Sw-ke-kuchapisha.flac"
     },
-    "kucheka": {
-      "author": "Waithera Were",
-      "file": "words/kucheka.mp3",
-      "gain": -10.6,
-      "gate": -64.5,
-      "lead": 30,
-      "matches": "kucheka",
-      "mos": 2.79,
-      "pesq": 3.69,
-      "sha256": "28aa385d7c22c177f5d2cba43c9b697cf9fbc318cd758e97f1fa6fb2113479e2",
-      "source": "Sw-ke-kucheka.flac"
-    },
     "kuchelewa": {
       "author": "Waithera Were",
       "file": "words/kuchelewa.mp3",
@@ -4897,18 +5298,6 @@
       "pesq": 3.75,
       "sha256": "abda59a568e153fa474d96e375f3ef7d76b651d8661becccb5110917c60a5298",
       "source": "Sw-ke-kuchelewa.flac"
-    },
-    "kuchemsha": {
-      "author": "Waithera Were",
-      "file": "words/kuchemsha.mp3",
-      "gain": -9.2,
-      "gate": -62.3,
-      "lead": 40,
-      "matches": "kuchemsha",
-      "mos": 2.82,
-      "pesq": 3.92,
-      "sha256": "d975256247710b8c59e7f72c53e26afa8c20d696c69f1b539078f571d12c6ec6",
-      "source": "Sw-ke-kuchemsha.flac"
     },
     "kucheza": {
       "author": "Waithera Were",
@@ -4922,6 +5311,18 @@
       "sha256": "3fdc17a7e541144929c51d6e73d2f580714f5702b2738de623a7b51f38645212",
       "source": "Sw-ke-kucheza.flac"
     },
+    "kuchora": {
+      "author": "Waithera Were",
+      "file": "words/kuchora.mp3",
+      "gain": -10.7,
+      "gate": -65.0,
+      "lead": 40,
+      "matches": "kuchora",
+      "mos": 2.96,
+      "pesq": 4.05,
+      "sha256": "12db64266b167ddd57fc4b4e9b4a42d0c45faf206d3b98342b4d80408264a008",
+      "source": "Sw-ke-kuchora.flac"
+    },
     "kuchukua": {
       "author": "Waithera Were",
       "file": "words/kuchukua.mp3",
@@ -4933,6 +5334,18 @@
       "pesq": 3.85,
       "sha256": "53d524ba01a6c35ad9d55793fcd68823f686e56f2646eb2d225e7ccbdfb78758",
       "source": "Sw-ke-kuchukua.flac"
+    },
+    "kuchuma": {
+      "author": "Waithera Were",
+      "file": "words/kuchuma.mp3",
+      "gain": -6.0,
+      "gate": -65.6,
+      "lead": 40,
+      "matches": "kuchuma",
+      "mos": 2.4,
+      "pesq": 4.13,
+      "sha256": "fbb5ef9155845a6512770d20940d572c34146a0a359da51bfb6f01a661edfef2",
+      "source": "Sw-ke-kuchuma.flac"
     },
     "kuchunguza": {
       "author": "Waithera Were",
@@ -4958,18 +5371,6 @@
       "sha256": "5eee5933fe4458122d3fee392866c107d7290eb4b91b9b52a69f64dd7fffb240",
       "source": "Sw-ke-kuelewa.flac"
     },
-    "kueleza": {
-      "author": "Waithera Were",
-      "file": "words/kueleza.mp3",
-      "gain": -12.4,
-      "gate": -63.1,
-      "lead": 30,
-      "matches": "kueleza",
-      "mos": 3.01,
-      "pesq": 3.9,
-      "sha256": "6301e32d32b9441916e310ed88415e35d5ca51a30df70ec3728a47600d5976d3",
-      "source": "Sw-ke-kueleza.flac"
-    },
     "kuendesha baiskeli": {
       "author": "Waithera Were",
       "file": "words/kuendesha_baiskeli.mp3",
@@ -4981,18 +5382,6 @@
       "pesq": 3.83,
       "sha256": "653ec98ca12139eff148be696119ab8aba4e1487eaaabee4ee007d217b8abaa3",
       "source": "Sw-ke-kuendesha baiskeli.flac"
-    },
-    "kufa": {
-      "author": "Waithera Were",
-      "file": "words/kufa.mp3",
-      "gain": -6.8,
-      "gate": -63.8,
-      "lead": 40,
-      "matches": "kufa",
-      "mos": 2.51,
-      "pesq": 3.95,
-      "sha256": "9ef7d08a8576218bf0e66193d4b17df4836656f1ab9a81347343a467812752fd",
-      "source": "Sw-ke-kufa.flac"
     },
     "kufanana": {
       "author": "Waithera Were",
@@ -5017,18 +5406,6 @@
       "pesq": 3.64,
       "sha256": "53c441fdb97a34cb4a02e08516af462a21abab543aac535d8b932efa2ebaf363",
       "source": "Sw-ke-kufanya.flac"
-    },
-    "kufika": {
-      "author": "Waithera Were",
-      "file": "words/kufika.mp3",
-      "gain": -9.6,
-      "gate": -99.0,
-      "lead": 230,
-      "matches": "kufika",
-      "mos": 2.3,
-      "pesq": 3.76,
-      "sha256": "1ccf5a1c0d9554e9e7c3cea8a3c1a11e539e7de834e7731f7df6d711a0c6a5b2",
-      "source": "Sw-ke-kufika.flac"
     },
     "kufikia": {
       "author": "Waithera Were",
@@ -5078,17 +5455,6 @@
       "sha256": "4f7eba63f23d6f7593037ae958ba82493698c7955a814b864136c665ed22baa8",
       "source": "Sw-ke-kufundisha.flac"
     },
-    "kufunga": {
-      "author": "Waithera Were",
-      "file": "words/kufunga.mp3",
-      "gain": -9.1,
-      "gate": -60.7,
-      "matches": "kufunga",
-      "mos": 2.28,
-      "pesq": 3.94,
-      "sha256": "c78b67b9ff870346b0c52dad23cfdc8977134b5d68f420463d4589dc40f65ec2",
-      "source": "Sw-ke-kufunga.flac"
-    },
     "kufungua": {
       "author": "Waithera Were",
       "file": "words/kufungua.mp3",
@@ -5100,30 +5466,6 @@
       "pesq": 3.59,
       "sha256": "9acc6821595f54e83f4a5fbc1e0cc78e01cab0593a52b12b97644c9b24c5cb79",
       "source": "Sw-ke-kufungua.flac"
-    },
-    "kufuta": {
-      "author": "Waithera Were",
-      "file": "words/kufuta.mp3",
-      "gain": -7.2,
-      "gate": -61.8,
-      "lead": 30,
-      "matches": "kufuta",
-      "mos": 2.36,
-      "pesq": 4.06,
-      "sha256": "339e66b6f651d460c6d8511fc7cbb216dc3a46e37f1cd16315499dbc1951046f",
-      "source": "Sw-ke-kufuta.flac"
-    },
-    "kugeuka": {
-      "author": "Waithera Were",
-      "file": "words/kugeuka.mp3",
-      "gain": -10.3,
-      "gate": -61.1,
-      "lead": 40,
-      "matches": "kugeuka",
-      "mos": 2.71,
-      "pesq": 3.71,
-      "sha256": "4de39beae148461d4e1285a9db61ea92ab2bf6ae93fb9c9c0c96e5ee3a6ac840",
-      "source": "Sw-ke-kugeuka.flac"
     },
     "kughairi": {
       "author": "Waithera Were",
@@ -5137,30 +5479,6 @@
       "sha256": "609f9da405ab7d47f029abd1b3231768f1d3eea7aacae7cc244adf83d440dcd5",
       "source": "Sw-ke-kughairi.flac"
     },
-    "kugharimu": {
-      "author": "Waithera Were",
-      "file": "words/kugharimu.mp3",
-      "gain": -13.1,
-      "gate": -62.1,
-      "lead": 40,
-      "matches": "kugharimu",
-      "mos": 2.78,
-      "pesq": 3.73,
-      "sha256": "a0947ef6fc887ac9a498ef1e590dddbbe3108a468897874f8fadd16d7ffdea94",
-      "source": "Sw-ke-kugharimu.flac"
-    },
-    "kugundua": {
-      "author": "Waithera Were",
-      "file": "words/kugundua.mp3",
-      "gain": -8.4,
-      "gate": -62.8,
-      "lead": 40,
-      "matches": "kugundua",
-      "mos": 2.23,
-      "pesq": 3.64,
-      "sha256": "3220a76af37ca5cf73bccececb1025a2caf98af8e7f4752718075c74dc616610",
-      "source": "Sw-ke-kugundua.flac"
-    },
     "kuhama": {
       "author": "Waithera Were",
       "file": "words/kuhama.mp3",
@@ -5172,18 +5490,6 @@
       "pesq": 3.89,
       "sha256": "d05ba77ffae3102641c0c58fa6fd73cbe5db7f869e79f25a71417aee29f617cd",
       "source": "Sw-ke-kuhama.flac"
-    },
-    "kuhamia": {
-      "author": "Waithera Were",
-      "file": "words/kuhamia.mp3",
-      "gain": -10.6,
-      "gate": -63.7,
-      "lead": 30,
-      "matches": "kuhamia",
-      "mos": 2.55,
-      "pesq": 4.05,
-      "sha256": "44bedfe35cb5abb9d69218609fd6691547e8af6acbd1e97de56357b5532c32f8",
-      "source": "Sw-ke-kuhamia.flac"
     },
     "kuhesabu": {
       "author": "Waithera Were",
@@ -5245,18 +5551,6 @@
       "sha256": "94d5f14ddac8d4c73de5587309c2f8815626429346438abd95a3e5e43574b30b",
       "source": "Sw-ke-kuidhinisha.flac"
     },
-    "kuingia": {
-      "author": "Waithera Were",
-      "file": "words/kuingia.mp3",
-      "gain": -10.2,
-      "gate": -99.6,
-      "lead": 210,
-      "matches": "kuingia",
-      "mos": 2.61,
-      "pesq": 3.72,
-      "sha256": "f4183af0a58666650048b55fea30cc1124adbd4fcc35272281ce4f230a8f4332",
-      "source": "Sw-ke-kuingia.flac"
-    },
     "kuinuka": {
       "author": "Waithera Were",
       "file": "words/kuinuka.mp3",
@@ -5269,29 +5563,17 @@
       "sha256": "336525bd3331a4fd39c7b18f59d228d3b6a5c14d67986d7d9faf0362e299049c",
       "source": "Sw-ke-kuinuka.flac"
     },
-    "kuishi": {
+    "kuita": {
       "author": "Waithera Were",
-      "file": "words/kuishi.mp3",
-      "gain": -7.3,
-      "gate": -63.4,
+      "file": "words/kuita.mp3",
+      "gain": -5.9,
+      "gate": -64.5,
       "lead": 40,
-      "matches": "kuishi",
-      "mos": 2.99,
-      "pesq": 3.71,
-      "sha256": "23b33fd122e9521c8bb4f5c2d1f3e07fec1c848485839e2a3b8221a74c70dd88",
-      "source": "Sw-ke-kuishi.flac"
-    },
-    "kuitwa": {
-      "author": "Waithera Were",
-      "file": "words/kuitwa.mp3",
-      "gain": -6.7,
-      "gate": -65.3,
-      "lead": 30,
-      "matches": "kuitwa",
-      "mos": 2.55,
+      "matches": "kuita",
+      "mos": 2.65,
       "pesq": 3.68,
-      "sha256": "8bf70c13ea43eae64a2b75bf75064e1fd29ccc10fe3136e37c56284c365495f1",
-      "source": "Sw-ke-kuitwa.flac"
+      "sha256": "81f12a30e0d431a20b479823f1f1bba4d723f4aaac2db60ffa2b3903813f9d58",
+      "source": "Sw-ke-kuita.flac"
     },
     "kuja": {
       "author": "Waithera Were",
@@ -5316,18 +5598,6 @@
       "pesq": 3.61,
       "sha256": "bf9dc4db91a16e090260f5632bdfa6471be1c05c82b61eae58163c2da1a47dd2",
       "source": "Sw-ke-kujaa.flac"
-    },
-    "kujaribu": {
-      "author": "Waithera Were",
-      "file": "words/kujaribu.mp3",
-      "gain": -13.2,
-      "gate": -61.1,
-      "lead": 30,
-      "matches": "kujaribu",
-      "mos": 2.59,
-      "pesq": 3.86,
-      "sha256": "6378d1f278bc40185dc0e6deef8166b8e69efe6f3f55f2883a2ac8e816074f74",
-      "source": "Sw-ke-kujaribu.flac"
     },
     "kujaza": {
       "author": "Waithera Were",
@@ -5400,30 +5670,6 @@
       "pesq": 4.05,
       "sha256": "894f59aa70873ab43b0d908764117cfff8665fe5c76f3517bfc17e6ce28e4825",
       "source": "Sw-ke-kukaanga.flac"
-    },
-    "kukabidhi": {
-      "author": "Waithera Were",
-      "file": "words/kukabidhi.mp3",
-      "gain": -11.5,
-      "gate": -63.6,
-      "lead": 40,
-      "matches": "kukabidhi",
-      "mos": 2.97,
-      "pesq": 3.01,
-      "sha256": "53fb4ac4de70070381693bd3b0fd87d7e55447e3cdbf624deaf34f07730a7a65",
-      "source": "Sw-ke-kukabidhi.flac"
-    },
-    "kukariri": {
-      "author": "Waithera Were",
-      "file": "words/kukariri.mp3",
-      "gain": -11.1,
-      "gate": -62.1,
-      "lead": 40,
-      "matches": "kukariri",
-      "mos": 2.77,
-      "pesq": 3.88,
-      "sha256": "dfe33d9de782310fe4203280d2361703ce2a68ca61a3ab71273830bc5e9e347b",
-      "source": "Sw-ke-kukariri.flac"
     },
     "kukata": {
       "author": "Waithera Were",
@@ -5509,18 +5755,6 @@
       "sha256": "878fb41483757492cc20f4a170d8d3d96a6c0b6190d563cfef8e408be39e2250",
       "source": "Sw-ke-kuku.flac"
     },
-    "kukua": {
-      "author": "Waithera Were",
-      "file": "words/kukua.mp3",
-      "gain": -9.5,
-      "gate": -65.8,
-      "lead": 30,
-      "matches": "kukua",
-      "mos": 2.26,
-      "pesq": 3.88,
-      "sha256": "bed255a8e02249044a45ace0472c72c50d34dc46c172b8f155eae7613627e9c3",
-      "source": "Sw-ke-kukua.flac"
-    },
     "kukumbuka": {
       "author": "Waithera Were",
       "file": "words/kukumbuka.mp3",
@@ -5569,18 +5803,6 @@
       "sha256": "6e860470f19fd2c379affea04300fc057fd814401a3d20df707e77e0d463676b",
       "source": "Sw-ke-kukutana.flac"
     },
-    "kula": {
-      "author": "Waithera Were",
-      "file": "words/kula.mp3",
-      "gain": -9.7,
-      "gate": -61.9,
-      "lead": 30,
-      "matches": "kula",
-      "mos": 2.37,
-      "pesq": 3.4,
-      "sha256": "04b583fac431569f4a054a46f4bfa86a19f642160d44edd04a615dd90b4d0cd6",
-      "source": "Sw-ke-kula.flac"
-    },
     "kulala": {
       "author": "Waithera Were",
       "file": "words/kulala.mp3",
@@ -5592,18 +5814,6 @@
       "pesq": 3.88,
       "sha256": "69589fbae42bb85e1a9b84a9b818c24b839d99e0bb03fc6d7ab81f533cc71b9f",
       "source": "Sw-ke-kulala.flac"
-    },
-    "kuleta": {
-      "author": "Waithera Were",
-      "file": "words/kuleta.mp3",
-      "gain": -12.7,
-      "gate": -63.1,
-      "lead": 30,
-      "matches": "kuleta",
-      "mos": 3.18,
-      "pesq": 3.37,
-      "sha256": "61cae504c3c357e826bf955e5e8657194f443e15ae05645e02aeb70f930071a8",
-      "source": "Sw-ke-kuleta.flac"
     },
     "kulia": {
       "author": "Goethe-Institut Cameroon",
@@ -5642,29 +5852,17 @@
       "sha256": "7e616a706c6db3f6251e503b4d679bff0092e998b8881ff7366dab3b30a98973",
       "source": "Sw-ke-kulinganisha.flac"
     },
-    "kulipa": {
+    "kumbatia": {
       "author": "Waithera Were",
-      "file": "words/kulipa.mp3",
-      "gain": -9.4,
-      "gate": -62.1,
+      "file": "words/kumbatia.mp3",
+      "gain": -5.5,
+      "gate": -64.6,
       "lead": 40,
-      "matches": "kulipa",
-      "mos": 2.62,
-      "pesq": 3.5,
-      "sha256": "400061933d0bd4d79e69a24213b31d097be0435c709e30ed6ad992809cac975b",
-      "source": "Sw-ke-kulipa.flac"
-    },
-    "kumaliza": {
-      "author": "Waithera Were",
-      "file": "words/kumaliza.mp3",
-      "gain": -9.4,
-      "gate": -62.4,
-      "lead": 20,
-      "matches": "kumaliza",
-      "mos": 2.78,
-      "pesq": 3.88,
-      "sha256": "cc3041d84f11079a8c77f94985cef0093a05b7767bbffee6e2e37ca281e97952",
-      "source": "Sw-ke-kumaliza.flac"
+      "matches": "kumbatia",
+      "mos": 2.79,
+      "pesq": 4.08,
+      "sha256": "abcae5249cc7c5ca0155ba4a3221b177c6545c86c5d527617f3b3ff3ec0418ee",
+      "source": "Sw-ke-kumbatia.flac"
     },
     "kumbukumbu": {
       "author": "Waithera Were",
@@ -5690,42 +5888,6 @@
       "sha256": "9e10e77701064f726632eb6c985c1a32ea6d847974afa48969d889747f73eaf3",
       "source": "Sw-ke-kumenya.flac"
     },
-    "kunakili": {
-      "author": "Waithera Were",
-      "file": "words/kunakili.mp3",
-      "gain": -9.8,
-      "gate": -60.6,
-      "lead": 40,
-      "matches": "kunakili",
-      "mos": 2.63,
-      "pesq": 3.54,
-      "sha256": "fef7cf21ae6fd1b2083ea0ca673171e35bf2baa71b6b70639a676a418d8b43e7",
-      "source": "Sw-ke-kunakili.flac"
-    },
-    "kununua": {
-      "author": "Waithera Were",
-      "file": "words/kununua.mp3",
-      "gain": -9.5,
-      "gate": -62.1,
-      "lead": 40,
-      "matches": "kununua",
-      "mos": 2.39,
-      "pesq": 3.77,
-      "sha256": "1fa12e63e9a7c5f42e46831d133f5963148c2f08d670f5b2412de32e50b81463",
-      "source": "Sw-ke-kununua.flac"
-    },
-    "kunywa": {
-      "author": "Waithera Were",
-      "file": "words/kunywa.mp3",
-      "gain": -9.4,
-      "gate": -61.0,
-      "lead": 40,
-      "matches": "kunywa",
-      "mos": 2.7,
-      "pesq": 3.61,
-      "sha256": "5493878c1a722741aecac9c73ab13a9a59c6d05a76078338c0fa5148d7cfc4aa",
-      "source": "Sw-ke-kunywa.flac"
-    },
     "kuoa": {
       "author": "Waithera Were",
       "file": "words/kuoa.mp3",
@@ -5737,18 +5899,6 @@
       "pesq": 3.74,
       "sha256": "f9ba5fba50146a4dd2fae24af5b465f2e4302b1e9d558c8381402019d9a15569",
       "source": "Sw-ke-kuoa.flac"
-    },
-    "kuoga": {
-      "author": "Waithera Were",
-      "file": "words/kuoga.mp3",
-      "gain": -7.5,
-      "gate": -62.6,
-      "lead": 20,
-      "matches": "kuoga",
-      "mos": 2.67,
-      "pesq": 4.04,
-      "sha256": "a09ab9d79845dcf60c225ce864499d06e4cb6c9c3fc459bc00b7538126d4300d",
-      "source": "Sw-ke-kuoga.flac"
     },
     "kuogelea": {
       "author": "Waithera Were",
@@ -5858,18 +6008,6 @@
       "sha256": "068012a9e413728fdb047d78d558bc2be7ca2b3365fe32d21c0b70b0f77056d4",
       "source": "Sw-ke-kupa.flac"
     },
-    "kupanda": {
-      "author": "Waithera Were",
-      "file": "words/kupanda.mp3",
-      "gain": -13.6,
-      "gate": -62.8,
-      "lead": 40,
-      "matches": "kupanda",
-      "mos": 2.69,
-      "pesq": 3.96,
-      "sha256": "c0a48a01a4e2f24e46d10ae3dce986f51c7b3a6cae4bcd90d880254c7b2b823a",
-      "source": "Sw-ke-kupanda.flac"
-    },
     "kupanga": {
       "author": "Waithera Were",
       "file": "words/kupanga.mp3",
@@ -5894,54 +6032,6 @@
       "sha256": "78bab92b62f42e87e3a70871bb47c4035a15678a372411fcf3bd4949e3403695",
       "source": "Sw-ke-kupata.flac"
     },
-    "kupatikana": {
-      "author": "Waithera Were",
-      "file": "words/kupatikana.mp3",
-      "gain": -10.5,
-      "gate": -63.4,
-      "lead": 40,
-      "matches": "kupatikana",
-      "mos": 3.18,
-      "pesq": 3.9,
-      "sha256": "a9411ae10d8fb1a01a67ded77909ef4a735b5666524dbd6518f3fe799456e7d9",
-      "source": "Sw-ke-kupatikana.flac"
-    },
-    "kupeleka": {
-      "author": "Waithera Were",
-      "file": "words/kupeleka.mp3",
-      "gain": -12.1,
-      "gate": -62.6,
-      "lead": 40,
-      "matches": "kupeleka",
-      "mos": 3.15,
-      "pesq": 3.28,
-      "sha256": "a166ab53432d8292e508e85d34b56b2389898b628a9af6f909de440ecad97537",
-      "source": "Sw-ke-kupeleka.flac"
-    },
-    "kupenda": {
-      "author": "Waithera Were",
-      "file": "words/kupenda.mp3",
-      "gain": -12.4,
-      "gate": -65.2,
-      "lead": 40,
-      "matches": "kupenda",
-      "mos": 2.89,
-      "pesq": 3.69,
-      "sha256": "e070d8aeac2104cf6e2d1cd10a8bde148efc4d8b535b393e229819457af6309d",
-      "source": "Sw-ke-kupenda.flac"
-    },
-    "kupendekeza": {
-      "author": "Waithera Were",
-      "file": "words/kupendekeza.mp3",
-      "gain": -11.1,
-      "gate": -61.1,
-      "lead": 40,
-      "matches": "kupendekeza",
-      "mos": 3.09,
-      "pesq": 3.13,
-      "sha256": "72cbc1c5ffeeabcb0dac25824f23ae9b28e03c1f5ee80cd41819659e7575e34a",
-      "source": "Sw-ke-kupendekeza.flac"
-    },
     "kupika": {
       "author": "Waithera Were",
       "file": "words/kupika.mp3",
@@ -5953,30 +6043,6 @@
       "pesq": 3.55,
       "sha256": "4c20cc043c2381891745cfaa832a253c361fde6b28d70421a087e1f5f78331a0",
       "source": "Sw-ke-kupika.flac"
-    },
-    "kupima": {
-      "author": "Waithera Were",
-      "file": "words/kupima.mp3",
-      "gain": -8.2,
-      "gate": -99.4,
-      "lead": 140,
-      "matches": "kupima",
-      "mos": 2.25,
-      "pesq": 3.6,
-      "sha256": "b4b60e4de03eb21a823caf879e190ef2901cd74f453dcf12917d2e605d9ff77b",
-      "source": "Sw-ke-kupima.flac"
-    },
-    "kupokea": {
-      "author": "Waithera Were",
-      "file": "words/kupokea.mp3",
-      "gain": -10.2,
-      "gate": -62.6,
-      "lead": 40,
-      "matches": "kupokea",
-      "mos": 2.12,
-      "pesq": 3.73,
-      "sha256": "f99c69d312ecffcc9bdfd07e7c9b3f9746f42415f869b67eb921d270d52e4460",
-      "source": "Sw-ke-kupokea.flac"
     },
     "kupona": {
       "author": "Waithera Were",
@@ -6074,6 +6140,18 @@
       "sha256": "13fb338dd21606c8f3cd9ff67b018c4122d7cd0f282c5fbad50a08c76aa9528e",
       "source": "Sw-ke-kurudi.flac"
     },
+    "kuruhusiwa": {
+      "author": "Waithera Were",
+      "file": "words/kuruhusiwa.mp3",
+      "gain": -2.9,
+      "gate": -58.3,
+      "lead": 40,
+      "matches": "kuruhusiwa",
+      "mos": 2.65,
+      "pesq": 3.53,
+      "sha256": "bc02a123ad0b4df3da75865fda0952e0aa8825957a466d5aa62d99478f30bb08",
+      "source": "Sw-ke-kuruhusiwa.flac"
+    },
     "kusafiri": {
       "author": "Waithera Were",
       "file": "words/kusafiri.mp3",
@@ -6109,30 +6187,6 @@
       "pesq": 3.84,
       "sha256": "92033312637f940607e9ee090da79ea2ec21adf7f2e0d4bcbb908eafd7d2ea57",
       "source": "Sw-ke-kusahau.flac"
-    },
-    "kusahihisha": {
-      "author": "Waithera Were",
-      "file": "words/kusahihisha.mp3",
-      "gain": -10.2,
-      "gate": -64.1,
-      "lead": 40,
-      "matches": "kusahihisha",
-      "mos": 2.22,
-      "pesq": 3.86,
-      "sha256": "877a2a9cf9a639e07ea791e0750388e8758a797846ec8a06c1f9c97563f1ecaa",
-      "source": "Sw-ke-kusahihisha.flac"
-    },
-    "kusaidia": {
-      "author": "Waithera Were",
-      "file": "words/kusaidia.mp3",
-      "gain": -12.5,
-      "gate": -60.3,
-      "lead": 40,
-      "matches": "kusaidia",
-      "mos": 2.31,
-      "pesq": 3.83,
-      "sha256": "7f40d8bf97ac5f12be1a6e8635c5d674740cec16e816e7b33dd0a65eab27dbfb",
-      "source": "Sw-ke-kusaidia.flac"
     },
     "kusalimia": {
       "author": "Waithera Were",
@@ -6170,6 +6224,18 @@
       "sha256": "9403654991fc07f04b48db34894d63d741d3eaf25c6909c653fa5b40e9ecbec9",
       "source": "Sw-ke-kusherehekea.flac"
     },
+    "kushinda": {
+      "author": "Waithera Were",
+      "file": "words/kushinda.mp3",
+      "gain": -1.9,
+      "gate": -61.8,
+      "lead": 40,
+      "matches": "kushinda",
+      "mos": 2.78,
+      "pesq": 4.02,
+      "sha256": "5330e331e5f297c3c137e02e4f0ef9fcfcf7849ad6bd503cb0b1b7c30c9c1dfe",
+      "source": "Sw-ke-kushinda.flac"
+    },
     "kushoto": {
       "author": "Goethe-Institut Cameroon",
       "end": 2000,
@@ -6183,18 +6249,6 @@
       "sha256": "f99f9cfebd66fbcc48ed491ed54052d25cb876950aa26a9c1db1dc3fb9693c50",
       "source": "LL-Q13196750(swa)-Mndetatsin-kushoto(Gauche).wav"
     },
-    "kushughulikia": {
-      "author": "Waithera Were",
-      "file": "words/kushughulikia.mp3",
-      "gain": -8.5,
-      "gate": -60.3,
-      "lead": 30,
-      "matches": "kushughulikia",
-      "mos": 1.89,
-      "pesq": 3.08,
-      "sha256": "9e6fcecfd9925c3917934a81aad1e72698a33ac2fd8a6b007d376b36b209cd55",
-      "source": "Sw-ke-kushughulikia.flac"
-    },
     "kushuka": {
       "author": "Waithera Were",
       "file": "words/kushuka.mp3",
@@ -6206,18 +6260,6 @@
       "pesq": 4.08,
       "sha256": "c0104ef533f9423e2a6b7ecaa5dd04715e9a4a02b87515dbbfcf7b8ac99a158b",
       "source": "Sw-ke-kushuka.flac"
-    },
-    "kushukuru": {
-      "author": "Waithera Were",
-      "file": "words/kushukuru.mp3",
-      "gain": -8.8,
-      "gate": -62.8,
-      "lead": 40,
-      "matches": "kushukuru",
-      "mos": 2.94,
-      "pesq": 3.75,
-      "sha256": "d8b2e252ae141b1f809fdfa2835c85b80f9826a784003916be902972230c9686",
-      "source": "Sw-ke-kushukuru.flac"
     },
     "kusikia": {
       "author": "Waithera Were",
@@ -6255,6 +6297,18 @@
       "sha256": "924b425521bed3e181952e8767fa11bcc4206bb62c9c7f96c715173fd30baf5d",
       "source": "Sw-ke-kusimama.flac"
     },
+    "kusimulia": {
+      "author": "Waithera Were",
+      "file": "words/kusimulia.mp3",
+      "gain": -7.9,
+      "gate": -59.4,
+      "lead": 40,
+      "matches": "kusimulia",
+      "mos": 2.64,
+      "pesq": 3.52,
+      "sha256": "8d70408029e9761d14a3baeeb1b3cae048ada974e55f41d535ed95b4b18d02a8",
+      "source": "Sw-ke-kusimulia.flac"
+    },
     "kusini": {
       "author": "Waithera Were",
       "file": "words/kusini.mp3",
@@ -6266,18 +6320,6 @@
       "pesq": 3.38,
       "sha256": "a5f4527efbdd1cf46d44bfce6d6969b04a9688978718382758dd2601ad64bd9e",
       "source": "Sw-ke-kusini.flac"
-    },
-    "kusoma": {
-      "author": "Waithera Were",
-      "file": "words/kusoma.mp3",
-      "gain": -7.6,
-      "gate": -62.5,
-      "lead": 20,
-      "matches": "kusoma",
-      "mos": 2.72,
-      "pesq": 3.72,
-      "sha256": "548c61bf59ec1daf811e9e8973795f483d7a9249443b17fcdcc02b03984150fc",
-      "source": "Sw-ke-kusoma.flac"
     },
     "kusubiri": {
       "author": "Waithera Were",
@@ -6387,18 +6429,6 @@
       "sha256": "c2ba1810c5ce728e58360fa576515cc2e2c2cefd3578bd018c295722f3fdbce3",
       "source": "Sw-ke-kutamka.flac"
     },
-    "kutatua": {
-      "author": "Waithera Were",
-      "file": "words/kutatua.mp3",
-      "gain": -9.6,
-      "gate": -63.1,
-      "lead": 30,
-      "matches": "kutatua",
-      "mos": 3.1,
-      "pesq": 3.79,
-      "sha256": "558fe4216c53cb99b57c4e9e28fcb0e5a041aa79a3d11890b7ac4698fb3c1396",
-      "source": "Sw-ke-kutatua.flac"
-    },
     "kutawala": {
       "author": "Waithera Were",
       "file": "words/kutawala.mp3",
@@ -6423,30 +6453,6 @@
       "sha256": "42320fe64db564c8d8b5f93f43cddb770566107ec4e590393d3b7b68f26496ad",
       "source": "Sw-ke-kutembea.flac"
     },
-    "kutembelea": {
-      "author": "Waithera Were",
-      "file": "words/kutembelea.mp3",
-      "gain": -11.5,
-      "gate": -62.4,
-      "lead": 30,
-      "matches": "kutembelea",
-      "mos": 3.14,
-      "pesq": 3.69,
-      "sha256": "ea3cc21d575c749a74145f13375e9c6bb56d24b0c5584a82f3fb7999b0b560bd",
-      "source": "Sw-ke-kutembelea.flac"
-    },
-    "kutengeneza": {
-      "author": "Waithera Were",
-      "file": "words/kutengeneza.mp3",
-      "gain": -11.3,
-      "gate": -60.5,
-      "lead": 30,
-      "matches": "kutengeneza",
-      "mos": 2.88,
-      "pesq": 3.43,
-      "sha256": "a498b44accedc19d3aa0408c4d99965fe30417c33643726e97bc6bba5f047f1b",
-      "source": "Sw-ke-kutengeneza.flac"
-    },
     "kuthibitisha": {
       "author": "Waithera Were",
       "file": "words/kuthibitisha.mp3",
@@ -6458,30 +6464,6 @@
       "pesq": 3.06,
       "sha256": "e91594c2ba178c0a00e55744ac0ddd158d772fc3561eadb96d2a60f97d416e42",
       "source": "Sw-ke-kuthibitisha.flac"
-    },
-    "kutokea": {
-      "author": "Waithera Were",
-      "file": "words/kutokea.mp3",
-      "gain": -10.2,
-      "gate": -63.1,
-      "lead": 40,
-      "matches": "kutokea",
-      "mos": 3.02,
-      "pesq": 3.81,
-      "sha256": "62832aa44e10983b49b878cf1b5d80235789bb17e6f32a6e60978b1880636991",
-      "source": "Sw-ke-kutokea.flac"
-    },
-    "kutuma": {
-      "author": "Waithera Were",
-      "file": "words/kutuma.mp3",
-      "gain": -8.4,
-      "gate": -64.2,
-      "lead": 30,
-      "matches": "kutuma",
-      "mos": 2.49,
-      "pesq": 3.84,
-      "sha256": "05f4b39a01820475a565274041f3b288d5ba538e9ef831db0da89cf92557f038",
-      "source": "Sw-ke-kutuma.flac"
     },
     "kutumaini": {
       "author": "Waithera Were",
@@ -6518,18 +6500,6 @@
       "pesq": 4.06,
       "sha256": "7030ec00d711d61c4a8308b16a8a9924b47f90dc82036ea88683c2a9cf14fa17",
       "source": "Sw-ke-kutunza.flac"
-    },
-    "kuuliza": {
-      "author": "Waithera Were",
-      "file": "words/kuuliza.mp3",
-      "gain": -7.0,
-      "gate": -61.5,
-      "lead": 40,
-      "matches": "kuuliza",
-      "mos": 2.75,
-      "pesq": 3.79,
-      "sha256": "470d6444cc655c2835e5efa996b71e931468ccc58030e02221faa2259247bebe",
-      "source": "Sw-ke-kuuliza.flac"
     },
     "kuuma": {
       "author": "Waithera Were",
@@ -6615,6 +6585,17 @@
       "sha256": "66249322e31237cfb4d8a6fb8b83f2731d804213f72d15a1eaf319fd2a337998",
       "source": "Sw-ke-kuvuta.flac"
     },
+    "kuwa": {
+      "author": "Ismail Ibn Ahmed",
+      "file": "words/kuwa.mp3",
+      "gain": 8.4,
+      "lead": 180,
+      "matches": "kuwa",
+      "mos": 2.95,
+      "pesq": 2.02,
+      "sha256": "981b21c4bab12efa7bb8005b096000739b967d86025c9cfa1d75c9061ea27bc3",
+      "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-kuwa.wav"
+    },
     "kuwa na": {
       "author": "Waithera Were",
       "file": "words/kuwa_na.mp3",
@@ -6626,18 +6607,6 @@
       "pesq": 3.53,
       "sha256": "4bec57d74bde56d4b08f0f7e0caeb1eca7a2ebc937ea91e8adebd5cff0d0a0f8",
       "source": "Sw-ke-kuwa na.flac"
-    },
-    "kuwazia": {
-      "author": "Waithera Were",
-      "file": "words/kuwazia.mp3",
-      "gain": -8.9,
-      "gate": -63.1,
-      "lead": 40,
-      "matches": "kuwazia",
-      "mos": 2.45,
-      "pesq": 3.59,
-      "sha256": "0ca8e2cf84fb423dd5f98cafd114be16971fa0171afdd04d90293c69fe4b7afa",
-      "source": "Sw-ke-kuwazia.flac"
     },
     "kuweka": {
       "author": "Waithera Were",
@@ -6675,30 +6644,6 @@
       "sha256": "2daea046ceee0e6322ce663484ce9933d4de6317abfbec944529a81b47a031a0",
       "source": "Sw-ke-kuweza.flac"
     },
-    "kuzaliwa": {
-      "author": "Waithera Were",
-      "file": "words/kuzaliwa.mp3",
-      "gain": -11.1,
-      "gate": -61.8,
-      "lead": 40,
-      "matches": "kuzaliwa",
-      "mos": 2.42,
-      "pesq": 3.66,
-      "sha256": "7366715394f3d1b2e52fb03cf01c481d938474f493cc9ced916690eeaa70da4d",
-      "source": "Sw-ke-kuzaliwa.flac"
-    },
-    "kuzeeka": {
-      "author": "Waithera Were",
-      "file": "words/kuzeeka.mp3",
-      "gain": -9.8,
-      "gate": -64.9,
-      "lead": 40,
-      "matches": "kuzeeka",
-      "mos": 2.9,
-      "pesq": 3.74,
-      "sha256": "c5d7709ac77c9a4a05ddb21c4b6f804663360f0e374acfb911f3003de13cb46c",
-      "source": "Sw-ke-kuzeeka.flac"
-    },
     "kuzika": {
       "author": "Waithera Were",
       "file": "words/kuzika.mp3",
@@ -6710,18 +6655,6 @@
       "pesq": 4.08,
       "sha256": "7310e2fb49dc4d941e1e39a592de0cc7a252b70d58e4b07ac620a0ac577ff351",
       "source": "Sw-ke-kuzika.flac"
-    },
-    "kuzungumza": {
-      "author": "Waithera Were",
-      "file": "words/kuzungumza.mp3",
-      "gain": -6.9,
-      "gate": -61.6,
-      "lead": 40,
-      "matches": "kuzungumza",
-      "mos": 2.92,
-      "pesq": 3.21,
-      "sha256": "2ecc6f43bebed1ff512c69d66dc9de5b82b8081b60b1f73a344f16c3fa999b93",
-      "source": "Sw-ke-kuzungumza.flac"
     },
     "kwa": {
       "author": "Ismail Ibn Ahmed",
@@ -6819,17 +6752,28 @@
       "sha256": "f0a25c370109498f39d1c668195d2c1ef580ca032b38c5b03f20d04e16736602",
       "source": "Sw-ke-kwanza.flac"
     },
-    "kwenda": {
+    "kweli": {
       "author": "Waithera Were",
-      "file": "words/kwenda.mp3",
-      "gain": -9.8,
-      "gate": -64.4,
-      "lead": 20,
-      "matches": "kwenda",
-      "mos": 2.74,
-      "pesq": 4.02,
-      "sha256": "cb3e4821d55acb7411c670d5dc5e56b00585cd0ca374193d74c0b397cad61518",
-      "source": "Sw-ke-kwenda.flac"
+      "file": "words/kweli.mp3",
+      "gain": -8.5,
+      "gate": -68.9,
+      "lead": 40,
+      "matches": "kweli",
+      "mos": 2.52,
+      "pesq": 3.44,
+      "sha256": "c5c5fb9ddc477159279729b7952e5f0de49089e59a7841a6f31d909dc09e848f",
+      "source": "Sw-ke-kweli.flac"
+    },
+    "la": {
+      "author": "Ismail Ibn Ahmed",
+      "file": "words/la.mp3",
+      "gain": 1.0,
+      "lead": 180,
+      "matches": "la",
+      "mos": 2.87,
+      "pesq": 4.25,
+      "sha256": "3b2ba7a187cb0c99a16241bbddb27c3fcc9367e2b0083bd0d51b91832b83a5ba",
+      "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-la.wav"
     },
     "labda": {
       "author": "Waithera Were",
@@ -6915,6 +6859,30 @@
       "sha256": "ad11247f0e00b5f5ebfcbf54c7cb20bdaeae7d59928a8bf5dac7199026dfa9d5",
       "source": "Sw-ke-leo.flac"
     },
+    "leta": {
+      "author": "Waithera Were",
+      "file": "words/leta.mp3",
+      "gain": -6.0,
+      "gate": -68.8,
+      "lead": 40,
+      "matches": "leta",
+      "mos": 3.14,
+      "pesq": 3.73,
+      "sha256": "83a2ec7d4d441b70dec0a6b0c8b904c1fa359c5d891015557b2011dbc8986e0a",
+      "source": "Sw-ke-leta.flac"
+    },
+    "lifti": {
+      "author": "Waithera Were",
+      "file": "words/lifti.mp3",
+      "gain": -4.8,
+      "gate": -66.0,
+      "lead": 30,
+      "matches": "lifti",
+      "mos": 2.64,
+      "pesq": 3.46,
+      "sha256": "769d8c2aabacd01a122bd3812398b5315d8ea58c3327f9cae20edb0f221dc73e",
+      "source": "Sw-ke-lifti.flac"
+    },
     "likizo": {
       "author": "Waithera Were",
       "file": "words/likizo.mp3",
@@ -6938,6 +6906,18 @@
       "pesq": 2.36,
       "sha256": "a073372f54bd7229928d4123d449d1ae507937bc3f0615b060a9f85cc408310e",
       "source": "LL-Q20656450(swa)-Mndetatsin-Lini(Quand).wav"
+    },
+    "lipa": {
+      "author": "Waithera Were",
+      "file": "words/lipa.mp3",
+      "gain": -7.3,
+      "gate": -67.1,
+      "lead": 40,
+      "matches": "lipa",
+      "mos": 3.04,
+      "pesq": 3.99,
+      "sha256": "57e1e12e9b60a38ac717b1c2da54786c1f0de39ae36ef151c4644408d481d67c",
+      "source": "Sw-ke-lipa.flac"
     },
     "lita": {
       "author": "Waithera Were",
@@ -7070,6 +7050,18 @@
       "pesq": 4.08,
       "sha256": "5d73387da4ce4e93d970c06db849e2531a839b61af6cb1a6ce2b4d6e45a7d4a6",
       "source": "Sw-ke-mabuti.flac"
+    },
+    "mabwawa ya kuogelea": {
+      "author": "Waithera Were",
+      "file": "words/mabwawa_ya_kuogelea.mp3",
+      "gain": -9.2,
+      "gate": -55.9,
+      "lead": 30,
+      "matches": "mabwawa ya kuogelea",
+      "mos": 3.21,
+      "pesq": 3.79,
+      "sha256": "eaa7efae7882f52348f87e5e9a22195da60773d5c46e2598801d79c656b75b66",
+      "source": "Sw-ke-mabwawa ya kuogelea.flac"
     },
     "macho": {
       "author": "Waithera Were",
@@ -7455,6 +7447,18 @@
       "sha256": "1d72334c01264315b28e7ece845350bd017a06b3810c8e99a1fd830536903969",
       "source": "Sw-ke-majiko.flac"
     },
+    "majimaji": {
+      "author": "Waithera Were",
+      "file": "words/majimaji.mp3",
+      "gain": -8.9,
+      "gate": -66.4,
+      "lead": 30,
+      "matches": "majimaji",
+      "mos": 2.82,
+      "pesq": 3.05,
+      "sha256": "c7a19d32fff8105b4d9c44deb300bce497b2513fcb967efd6e62a65582149f64",
+      "source": "Sw-ke-majimaji.flac"
+    },
     "majina": {
       "author": "Waithera Were",
       "file": "words/majina.mp3",
@@ -7599,6 +7603,18 @@
       "sha256": "be15fb395e69d0e6f93aee152e0c39d203dd061733a3d19b53e21fef778132df",
       "source": "Sw-ke-malengo.flac"
     },
+    "maliza": {
+      "author": "Waithera Were",
+      "file": "words/maliza.mp3",
+      "gain": -6.9,
+      "gate": -64.3,
+      "lead": 40,
+      "matches": "maliza",
+      "mos": 3.18,
+      "pesq": 4.01,
+      "sha256": "1f126cf558ec4bdbab35e47e2e2b0992bd5a88b90492519a0d11d75c6ede6663",
+      "source": "Sw-ke-maliza.flac"
+    },
     "malori": {
       "author": "Waithera Were",
       "file": "words/malori.mp3",
@@ -7728,6 +7744,18 @@
       "pesq": 4.05,
       "sha256": "edaf62e2600e567af45a61844eb7e153f161b434bbb79f477d0df2e1f76a1c5a",
       "source": "Sw-ke-mapema.flac"
+    },
+    "mapishi": {
+      "author": "Waithera Were",
+      "file": "words/mapishi.mp3",
+      "gain": -5.6,
+      "gate": -69.2,
+      "lead": 30,
+      "matches": "mapishi",
+      "mos": 3.16,
+      "pesq": 4.03,
+      "sha256": "6e4ab3aaac2506f48c9e440857512642ff98cb7760adb3672b55c84065afc4b4",
+      "source": "Sw-ke-mapishi.flac"
     },
     "mapumziko": {
       "author": "Waithera Were",
@@ -7872,6 +7900,18 @@
       "pesq": 3.65,
       "sha256": "57228799f98909fe67b8ef7efb52b7746699971e0c2f962665c3d53920aef00a",
       "source": "Sw-ke-mashua.flac"
+    },
+    "masika": {
+      "author": "Waithera Were",
+      "file": "words/masika.mp3",
+      "gain": -6.4,
+      "gate": -66.1,
+      "lead": 40,
+      "matches": "masika",
+      "mos": 2.67,
+      "pesq": 4.17,
+      "sha256": "50e1a5377835550adc2e5c097bfdf6ffb53215ad63650a97b41d8d540aefb81c",
+      "source": "Sw-ke-masika.flac"
     },
     "masikio": {
       "author": "Waithera Were",
@@ -8844,6 +8884,18 @@
       "sha256": "5508d5df80bcac4efe9ec1b2121482d8daf4faa8a1bcfd17923fd8ac5d4b8830",
       "source": "Sw-ke-mishahara.flac"
     },
+    "mishipa": {
+      "author": "Waithera Were",
+      "file": "words/mishipa.mp3",
+      "gain": -6.6,
+      "gate": -63.4,
+      "lead": 30,
+      "matches": "mishipa",
+      "mos": 3.02,
+      "pesq": 3.59,
+      "sha256": "c950596c866a35660ac9d0b9a10e07165f9f59096ae9812245e22e08844d2fca",
+      "source": "Sw-ke-mishipa.flac"
+    },
     "misikiti": {
       "author": "Waithera Were",
       "file": "words/misikiti.mp3",
@@ -8855,6 +8907,18 @@
       "pesq": 3.93,
       "sha256": "132638c382493a86fb977e232fd6413ed4f3f0d7420a0cd52d9b4883c1589f82",
       "source": "Sw-ke-misikiti.flac"
+    },
+    "misimu": {
+      "author": "Waithera Were",
+      "file": "words/misimu.mp3",
+      "gain": -7.3,
+      "gate": -61.8,
+      "lead": 30,
+      "matches": "misimu",
+      "mos": 2.8,
+      "pesq": 2.58,
+      "sha256": "896d6cc451d679ea0754d1685c036ccbaed7dcec304fe47e43e39ed2bb3b6ff0",
+      "source": "Sw-ke-misimu.flac"
     },
     "misitu": {
       "author": "Waithera Were",
@@ -8891,6 +8955,18 @@
       "pesq": 3.26,
       "sha256": "7a5885c36c64d9c8a94481fb1b12b24b7b54957c8b463b730413ef97af068f5e",
       "source": "Sw-ke-miswaki.flac"
+    },
+    "mita": {
+      "author": "Waithera Were",
+      "file": "words/mita.mp3",
+      "gain": -0.4,
+      "gate": -70.0,
+      "lead": 40,
+      "matches": "mita",
+      "mos": 2.82,
+      "pesq": 3.15,
+      "sha256": "3638d64520f03bb76c1ece69a0bc2204571cab60e6360ab72977fd204121a74c",
+      "source": "Sw-ke-mita.flac"
     },
     "mitaa": {
       "author": "Waithera Were",
@@ -8939,6 +9015,18 @@
       "pesq": 3.78,
       "sha256": "14d1b631d87d03eb1c41a9be02a2b3a0b1872a226f8ad19dbdc8e0a9f818438b",
       "source": "Sw-ke-mito.flac"
+    },
+    "miwani": {
+      "author": "Waithera Were",
+      "file": "words/miwani.mp3",
+      "gain": -11.3,
+      "gate": -65.2,
+      "lead": 30,
+      "matches": "miwani",
+      "mos": 2.73,
+      "pesq": 3.99,
+      "sha256": "121ab6229d5aedede53d3678b509f58fb133744d2081f5d510bcbbcc2fee9f3d",
+      "source": "Sw-ke-miwani.flac"
     },
     "mizani": {
       "author": "Waithera Were",
@@ -9095,6 +9183,18 @@
       "sha256": "3050f952d6291d2167eeb3b9b35be4ad3ed4d6df105c5947eda54b159ba8bb02",
       "source": "Sw-ke-mkono.flac"
     },
+    "mkulima": {
+      "author": "Waithera Were",
+      "file": "words/mkulima.mp3",
+      "gain": -1.5,
+      "gate": -66.6,
+      "lead": 30,
+      "matches": "mkulima",
+      "mos": 2.8,
+      "pesq": 3.34,
+      "sha256": "0a3d7da4d9657d02fd0ff4d6668b24ba3815f2ef8f1a96f3e9610ac09c21b3b6",
+      "source": "Sw-ke-mkulima.flac"
+    },
     "mlango": {
       "author": "Waithera Were",
       "file": "words/mlango.mp3",
@@ -9227,6 +9327,30 @@
       "sha256": "06161d69154a1d0e8a2a2fbed42501d7e3d851c17e02e53abe5ae03d39becd2e",
       "source": "Sw-ke-mpango.flac"
     },
+    "mpira wa miguu": {
+      "author": "Waithera Were",
+      "file": "words/mpira_wa_miguu.mp3",
+      "gain": -5.9,
+      "gate": -64.6,
+      "lead": 30,
+      "matches": "mpira wa miguu",
+      "mos": 2.87,
+      "pesq": 3.99,
+      "sha256": "9040f802df457b28cbd2228047581c6bd7504dacf511556c85bfda2cbc9f5f6f",
+      "source": "Sw-ke-mpira wa miguu.flac"
+    },
+    "mpishi": {
+      "author": "Waithera Were",
+      "file": "words/mpishi.mp3",
+      "gain": -4.8,
+      "gate": -66.1,
+      "lead": 30,
+      "matches": "mpishi",
+      "mos": 2.32,
+      "pesq": 3.89,
+      "sha256": "1127b3635916707a52e3f04b77a392751ce274fd17fd325dc35b3f44bbbc572e",
+      "source": "Sw-ke-mpishi.flac"
+    },
     "mpwa": {
       "author": "Waithera Were",
       "file": "words/mpwa.mp3",
@@ -9275,6 +9399,18 @@
       "sha256": "f0a84b549159c8011f30cee2fd13ae2f187001120754ca598a282db4a4bed123",
       "source": "Sw-ke-mshangao.flac"
     },
+    "mshipa": {
+      "author": "Waithera Were",
+      "file": "words/mshipa.mp3",
+      "gain": -0.7,
+      "gate": -64.4,
+      "lead": 30,
+      "matches": "mshipa",
+      "mos": 2.55,
+      "pesq": 3.86,
+      "sha256": "08d49735e42acf7ff49814b644365ea29fe8e6925bbb80a8d3b4ae4a6525550d",
+      "source": "Sw-ke-mshipa.flac"
+    },
     "msichana": {
       "author": "Waithera Were",
       "file": "words/msichana.mp3",
@@ -9298,6 +9434,18 @@
       "pesq": 3.97,
       "sha256": "16646f4b702a0244e8b91b22a82bdcb9c78b877c153853b5203b7ef1fdec07e9",
       "source": "Sw-ke-msikiti.flac"
+    },
+    "msimu": {
+      "author": "Waithera Were",
+      "file": "words/msimu.mp3",
+      "gain": -2.0,
+      "gate": -62.6,
+      "lead": 30,
+      "matches": "msimu",
+      "mos": 2.44,
+      "pesq": 3.15,
+      "sha256": "a5c47723626a91e56d26eec5a562b952cce28eb6cf9cde66b41ea77519ec2aaf",
+      "source": "Sw-ke-msimu.flac"
     },
     "msitu": {
       "author": "Waithera Were",
@@ -9696,6 +9844,18 @@
       "sha256": "8d478e4e3a0b3d1761346f3c97dd14b26106d9ed589b43c681a5b1810bbe707e",
       "source": "Sw-ke-mwezi.flac"
     },
+    "mwizi": {
+      "author": "Waithera Were",
+      "file": "words/mwizi.mp3",
+      "gain": -0.3,
+      "gate": -67.9,
+      "lead": 40,
+      "matches": "mwizi",
+      "mos": 2.8,
+      "pesq": 2.65,
+      "sha256": "7b8654c75eb81ef3823605dbb881ba1f28f925703d4d5e790b51db10fc4b701a",
+      "source": "Sw-ke-mwizi.flac"
+    },
     "mwongo": {
       "author": "Waithera Were",
       "file": "words/mwongo.mp3",
@@ -9742,6 +9902,18 @@
       "pesq": 2.93,
       "sha256": "90ab9fe3be4a0da1a3a049c3bdc20b769ed0205abbc4f51ad18f951e1d59a7aa",
       "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-na.wav"
+    },
+    "nakili": {
+      "author": "Waithera Were",
+      "file": "words/nakili.mp3",
+      "gain": -5.5,
+      "gate": -68.7,
+      "lead": 30,
+      "matches": "nakili",
+      "mos": 3.03,
+      "pesq": 3.48,
+      "sha256": "c6fc7e25a9fa27a974dd6196fe9329771019f2133ed3ee4be8d0af68bb2092ec",
+      "source": "Sw-ke-nakili.flac"
     },
     "nakupenda": {
       "author": "Goethe-Institut Cameroon",
@@ -9817,6 +9989,17 @@
       "sha256": "8a6d832a25b21724d9084481a333748f19f4368dd76901a9f4920f341f17f90c",
       "source": "Sw-ke-ndege.flac"
     },
+    "ndevu": {
+      "author": "Waithera Were",
+      "file": "words/ndevu.mp3",
+      "gain": -12.0,
+      "lead": 160,
+      "matches": "ndevu",
+      "mos": 2.73,
+      "pesq": 3.87,
+      "sha256": "9e4bed2299e2cb09db0b40aaf9ccbbeb5cfa4007b0d93cc4140979ca2361f6ce",
+      "source": "Sw-ke-ndevu.flac"
+    },
     "ndimi": {
       "author": "Waithera Were",
       "file": "words/ndimi.mp3",
@@ -9877,6 +10060,18 @@
       "sha256": "902d673a8eacd957541d87da9bb02820d2e50660c1faf8f43aaa5e063c75f3c4",
       "source": "Sw-ke-ndugu.flac"
     },
+    "nene": {
+      "author": "Waithera Were",
+      "file": "words/nene.mp3",
+      "gain": -12.3,
+      "gate": -64.1,
+      "lead": 30,
+      "matches": "nene",
+      "mos": 2.94,
+      "pesq": 3.55,
+      "sha256": "71291d173d51b2fa8b6d55bd378b1dce04f2479b49745628a404269b0e6523b4",
+      "source": "Sw-ke-nene.flac"
+    },
     "neno": {
       "author": "Waithera Were",
       "file": "words/neno.mp3",
@@ -9888,6 +10083,18 @@
       "pesq": 3.52,
       "sha256": "10c3e30c69066ac6ba5f565b5b29fc59e2f7504581909aee945aa9e9c8528014",
       "source": "Sw-ke-neno.flac"
+    },
+    "neva": {
+      "author": "Waithera Were",
+      "file": "words/neva.mp3",
+      "gain": -9.1,
+      "gate": -69.4,
+      "lead": 40,
+      "matches": "neva",
+      "mos": 2.97,
+      "pesq": 3.98,
+      "sha256": "2ca8bacc3779f6e6a4d061355b24a48f0f24c1dfb37af90d372f917dddf49c61",
+      "source": "Sw-ke-neva.flac"
     },
     "ng'ombe": {
       "author": "Waithera Were",
@@ -10080,6 +10287,42 @@
       "sha256": "a1e56126b3a549d60735b2e236c24f18b376b74bebd84e7e5597c8d7d23290bd",
       "source": "Sw-ke-nomino.flac"
     },
+    "noti": {
+      "author": "Waithera Were",
+      "file": "words/noti.mp3",
+      "gain": -2.7,
+      "gate": -68.4,
+      "lead": 40,
+      "matches": "noti",
+      "mos": 3.15,
+      "pesq": 3.85,
+      "sha256": "6fb3bbb0b314ec0d9b421230ca89df5cc87045d1ac47089f7632bcff24ddfcb5",
+      "source": "Sw-ke-noti.flac"
+    },
+    "nunua": {
+      "author": "Waithera Were",
+      "file": "words/nunua.mp3",
+      "gain": -2.4,
+      "gate": -67.6,
+      "lead": 30,
+      "matches": "nunua",
+      "mos": 2.55,
+      "pesq": 3.27,
+      "sha256": "3c1654ba2e83d066e147b23d9668a10e81944a67178fa56f7a41004cbba60465",
+      "source": "Sw-ke-nunua.flac"
+    },
+    "nusu": {
+      "author": "Waithera Were",
+      "file": "words/nusu.mp3",
+      "gain": -4.9,
+      "gate": -66.7,
+      "lead": 40,
+      "matches": "nusu",
+      "mos": 3.31,
+      "pesq": 3.32,
+      "sha256": "4a61f08fc973023b9d184a81f863cbb2b430ad3ab6e46456589a9d073d85b224",
+      "source": "Sw-ke-nusu.flac"
+    },
     "nyakati": {
       "author": "Waithera Were",
       "file": "words/nyakati.mp3",
@@ -10200,6 +10443,30 @@
       "sha256": "0140c58dff5e34a0472b7600f605363e322c146ee8dfbfd193a87fcf06d80d17",
       "source": "Sw-ke-nyumba.flac"
     },
+    "nyumba ya uzazi": {
+      "author": "Waithera Were",
+      "file": "words/nyumba_ya_uzazi.mp3",
+      "gain": -10.6,
+      "gate": -60.6,
+      "lead": 30,
+      "matches": "nyumba ya uzazi",
+      "mos": 2.74,
+      "pesq": 4.01,
+      "sha256": "25a4393b121391a491bf40175b3621d76e5dcabe24c7adcfaf96fea722cb7f13",
+      "source": "Sw-ke-nyumba ya uzazi.flac"
+    },
+    "nyumba za uzazi": {
+      "author": "Waithera Were",
+      "file": "words/nyumba_za_uzazi.mp3",
+      "gain": -9.0,
+      "gate": -59.6,
+      "lead": 30,
+      "matches": "nyumba za uzazi",
+      "mos": 3.04,
+      "pesq": 3.83,
+      "sha256": "6e5faa247adf4cb241cbe153763f232685a47e63e0768eb3f882595811b36f9b",
+      "source": "Sw-ke-nyumba za uzazi.flac"
+    },
     "nyumbani": {
       "author": "Waithera Were",
       "file": "words/nyumbani.mp3",
@@ -10222,6 +10489,30 @@
       "pesq": 2.87,
       "sha256": "c1ecc2a6c92e467b9f845baeecaf6fb0c0c66e01bdd37c94dcba274049b977b3",
       "source": "Sw-ke-nyuso.flac"
+    },
+    "nyuzi": {
+      "author": "Waithera Were",
+      "file": "words/nyuzi.mp3",
+      "gain": -6.3,
+      "gate": -69.6,
+      "lead": 30,
+      "matches": "nyuzi",
+      "mos": 2.63,
+      "pesq": 3.64,
+      "sha256": "9c7f182768030809b8f6eb81c8e7fb8142f0bef79944092f73466e464dcbc120",
+      "source": "Sw-ke-nyuzi.flac"
+    },
+    "nywa": {
+      "author": "Waithera Were",
+      "file": "words/nywa.mp3",
+      "gain": -3.4,
+      "gate": -71.1,
+      "lead": 30,
+      "matches": "nywa",
+      "mos": 2.69,
+      "pesq": 3.54,
+      "sha256": "b3c12dbe91a4a52000a274e4c632ad1246472b4c2b3fde5a1c451cf48df7e85e",
+      "source": "Sw-ke-nywa.flac"
     },
     "nywele": {
       "author": "Waithera Were",
@@ -10246,6 +10537,18 @@
       "pesq": 3.71,
       "sha256": "3ea509e392bd420be66690c10e42ad14aa0be125dac646554b794432e94875f8",
       "source": "Sw-ke-ofisi.flac"
+    },
+    "oga": {
+      "author": "Waithera Were",
+      "file": "words/oga.mp3",
+      "gain": -3.8,
+      "gate": -63.6,
+      "lead": 40,
+      "matches": "oga",
+      "mos": 2.65,
+      "pesq": 4.12,
+      "sha256": "18156cb6d876eea1e732644c0733c7a3da486d6207662095622272c0707f562d",
+      "source": "Sw-ke-oga.flac"
     },
     "ombi": {
       "author": "Waithera Were",
@@ -10366,6 +10669,18 @@
       "sha256": "6fcecd16696982caa57447ab40f504b7e91fd5b439acacb6219a04b8ea869ee7",
       "source": "Sw-ke-pamoja.flac"
     },
+    "panda": {
+      "author": "Waithera Were",
+      "file": "words/panda.mp3",
+      "gain": -6.2,
+      "gate": -67.7,
+      "lead": 30,
+      "matches": "panda",
+      "mos": 3.04,
+      "pesq": 3.32,
+      "sha256": "15ba8ef1f523df3c2ceeba6f08837342c326691711928eb15683f9bf9d3d92fd",
+      "source": "Sw-ke-panda.flac"
+    },
     "pasipoti": {
       "author": "Waithera Were",
       "file": "words/pasipoti.mp3",
@@ -10378,6 +10693,18 @@
       "sha256": "93f387e6f25369ae55da49038e6fd8e3cce76d8ba9065e198f977458bb46ff1b",
       "source": "Sw-ke-pasipoti.flac"
     },
+    "patikana": {
+      "author": "Waithera Were",
+      "file": "words/patikana.mp3",
+      "gain": -4.3,
+      "gate": -67.2,
+      "lead": 40,
+      "matches": "patikana",
+      "mos": 3.19,
+      "pesq": 3.7,
+      "sha256": "5922ed0ec37ab1a8b8947fba3ef3d011d2bc5a21fdfa430920b399dc7cf1b99a",
+      "source": "Sw-ke-patikana.flac"
+    },
     "pazia": {
       "author": "Waithera Were",
       "file": "words/pazia.mp3",
@@ -10389,6 +10716,42 @@
       "pesq": 3.7,
       "sha256": "3fb4d38c05ace8bb12645728567d446a8686785cf0921813fa1e9e9b6e9a5b65",
       "source": "Sw-ke-pazia.flac"
+    },
+    "peleka": {
+      "author": "Waithera Were",
+      "file": "words/peleka.mp3",
+      "gain": -7.7,
+      "gate": -65.5,
+      "lead": 40,
+      "matches": "peleka",
+      "mos": 3.13,
+      "pesq": 3.91,
+      "sha256": "a24bf9685acf6c8f1df7d1bda467aa46d2486af49b6ab3152e0d31bd05dffb86",
+      "source": "Sw-ke-peleka.flac"
+    },
+    "penda": {
+      "author": "Waithera Were",
+      "file": "words/penda.mp3",
+      "gain": -7.9,
+      "gate": -63.4,
+      "lead": 30,
+      "matches": "penda",
+      "mos": 2.72,
+      "pesq": 3.69,
+      "sha256": "fbfa7b42bb49800508474c0884a2661a4dcf1b29440a7cc38003a49eb7588f97",
+      "source": "Sw-ke-penda.flac"
+    },
+    "pendekeza": {
+      "author": "Waithera Were",
+      "file": "words/pendekeza.mp3",
+      "gain": -7.6,
+      "gate": -66.8,
+      "lead": 40,
+      "matches": "pendekeza",
+      "mos": 3.04,
+      "pesq": 4.1,
+      "sha256": "fea52d224748ecf930a661279ce909f4c2c0c26f16c4aaa0accd53c22fe9232d",
+      "source": "Sw-ke-pendekeza.flac"
     },
     "penseli": {
       "author": "Waithera Were",
@@ -10569,6 +10932,18 @@
       "sha256": "3df099fba608678723682a173837185a7eac353eb46b84966af44ea45bf4b77d",
       "source": "Sw-ke-pili.flac"
     },
+    "pima": {
+      "author": "Waithera Were",
+      "file": "words/pima.mp3",
+      "gain": -3.9,
+      "gate": -69.9,
+      "lead": 40,
+      "matches": "pima",
+      "mos": 2.77,
+      "pesq": 3.74,
+      "sha256": "df3e1a26fdaae18b3010ca3d3d84a14469d63b8720135061ca29eb2f5620f6e9",
+      "source": "Sw-ke-pima.flac"
+    },
     "plagi": {
       "author": "Waithera Were",
       "file": "words/plagi.mp3",
@@ -10593,6 +10968,18 @@
       "sha256": "e07a256db76b3f721ac0ab9e92c9e3e25580b9585ddbf631a8acb86ab03a03fa",
       "source": "Sw-ke-plasta.flac"
     },
+    "plastiki": {
+      "author": "Waithera Were",
+      "file": "words/plastiki.mp3",
+      "gain": -8.9,
+      "gate": -62.5,
+      "lead": 40,
+      "matches": "plastiki",
+      "mos": 3.11,
+      "pesq": 2.66,
+      "sha256": "71f41a4ce51e909dd8fad9234facf1af5062b0ce2a159c11ec80dc4c572b80bf",
+      "source": "Sw-ke-plastiki.flac"
+    },
     "pochi": {
       "author": "Waithera Were",
       "file": "words/pochi.mp3",
@@ -10604,6 +10991,18 @@
       "pesq": 4.06,
       "sha256": "27321153466223e72ac5f612eb2412cd623e7d3cfda61e276356c56ccaed3e48",
       "source": "Sw-ke-pochi.flac"
+    },
+    "pokea": {
+      "author": "Waithera Were",
+      "file": "words/pokea.mp3",
+      "gain": -4.9,
+      "gate": -69.5,
+      "lead": 40,
+      "matches": "pokea",
+      "mos": 2.8,
+      "pesq": 4.05,
+      "sha256": "1ffb1ab2102b5ccbd679f59abec5dee5e6bb6223970f1f92fe190cff3d88e5f7",
+      "source": "Sw-ke-pokea.flac"
     },
     "pole": {
       "author": "Waithera Were",
@@ -10977,6 +11376,30 @@
       "sha256": "9ed110bfbc1a9a221d2f5bf3f1911f1a13f40116d082803bccd36049779a1f43",
       "source": "Sw-ke-sahihi.flac"
     },
+    "sahihisha": {
+      "author": "Waithera Were",
+      "file": "words/sahihisha.mp3",
+      "gain": -8.1,
+      "gate": -66.4,
+      "lead": 30,
+      "matches": "sahihisha",
+      "mos": 2.93,
+      "pesq": 3.49,
+      "sha256": "e7c2f3e5f53e56924961e0a71adfa9d48e4166cafc367b3d868a46e165fb40fe",
+      "source": "Sw-ke-sahihisha.flac"
+    },
+    "saidia": {
+      "author": "Waithera Were",
+      "file": "words/saidia.mp3",
+      "gain": -7.2,
+      "gate": -68.2,
+      "lead": 30,
+      "matches": "saidia",
+      "mos": 2.52,
+      "pesq": 3.41,
+      "sha256": "37ffa9586bd987d6efb0646afc6633b560c9502765b544c182ee343f0ba5184c",
+      "source": "Sw-ke-saidia.flac"
+    },
     "saizi": {
       "author": "Waithera Were",
       "file": "words/saizi.mp3",
@@ -11263,6 +11686,30 @@
       "sha256": "007d007ce206f8271bcc2d2d755b0afe41c66b49404d11d11354e22d92d3946a",
       "source": "Sw-ke-shingo.flac"
     },
+    "shughulikia": {
+      "author": "Waithera Were",
+      "file": "words/shughulikia.mp3",
+      "gain": -6.5,
+      "gate": -61.2,
+      "lead": 30,
+      "matches": "shughulikia",
+      "mos": 2.47,
+      "pesq": 3.59,
+      "sha256": "34554b112cf859756c2748919f26febff52f7394d960cb0150be1d0ed8f2c316",
+      "source": "Sw-ke-shughulikia.flac"
+    },
+    "shukuru": {
+      "author": "Waithera Were",
+      "file": "words/shukuru.mp3",
+      "gain": -4.3,
+      "gate": -66.0,
+      "lead": 20,
+      "matches": "shukuru",
+      "mos": 2.6,
+      "pesq": 3.74,
+      "sha256": "a5ab6713408083f9c77edb75e833487c458085c4db6eccdb2e0696a37dbb1a85",
+      "source": "Sw-ke-shukuru.flac"
+    },
     "shule": {
       "author": "Waithera Were",
       "file": "words/shule.mp3",
@@ -11492,6 +11939,18 @@
       "sha256": "9eed3f41838de32d56b36aae43b0d6cf44f61180f10242068c0d8ce338de91e2",
       "source": "Sw-ke-soksi.flac"
     },
+    "soma": {
+      "author": "Waithera Were",
+      "file": "words/soma.mp3",
+      "gain": -1.5,
+      "gate": -69.2,
+      "lead": 10,
+      "matches": "soma",
+      "mos": 2.91,
+      "pesq": 3.46,
+      "sha256": "5065f851d0fc66c98a8ac3e2cdad17e347f6c9cb1ed542936855bdf1cdc93337",
+      "source": "Sw-ke-soma.flac"
+    },
     "soma kwa sauti": {
       "author": "Waithera Were",
       "file": "words/soma_kwa_sauti.mp3",
@@ -11527,6 +11986,18 @@
       "pesq": 3.33,
       "sha256": "e3838a66ae143e7f5ad13b8a4a101e98bd02a39737e044a6d61e71935e2071da",
       "source": "Sw-ke-spika.flac"
+    },
+    "stempu": {
+      "author": "Waithera Were",
+      "file": "words/stempu.mp3",
+      "gain": -5.7,
+      "gate": -64.9,
+      "lead": 30,
+      "matches": "stempu",
+      "mos": 2.67,
+      "pesq": 3.43,
+      "sha256": "b5cc41d0ff2626b6e097a815ece25991e6e2837d1f3e10a1480755531084d91a",
+      "source": "Sw-ke-stempu.flac"
     },
     "stesheni ya treni": {
       "author": "Waithera Were",
@@ -11804,6 +12275,18 @@
       "sha256": "7d90d03b0e645ebeac7a0b19c50c090d807ab2586f3de19bc5c17cdc67b2f16d",
       "source": "Sw-ke-tatizo.flac"
     },
+    "tatua": {
+      "author": "Waithera Were",
+      "file": "words/tatua.mp3",
+      "gain": -7.6,
+      "gate": -65.0,
+      "lead": 40,
+      "matches": "tatua",
+      "mos": 3.15,
+      "pesq": 3.88,
+      "sha256": "f2ea90aef6b14bd154023442bd8181cd83af71bafccb2b4ed8ab03f3a61e8cce",
+      "source": "Sw-ke-tatua.flac"
+    },
     "taulo": {
       "author": "Waithera Were",
       "file": "words/taulo.mp3",
@@ -11852,6 +12335,18 @@
       "sha256": "34f0fc414a75b39680389431fe87b6fcc0dad893721d39fda88254700e0c0818",
       "source": "Sw-ke-televisheni.flac"
     },
+    "tembelea": {
+      "author": "Waithera Were",
+      "file": "words/tembelea.mp3",
+      "gain": -6.1,
+      "gate": -67.6,
+      "lead": 40,
+      "matches": "tembelea",
+      "mos": 3.06,
+      "pesq": 4.3,
+      "sha256": "960034dcb835ee5dbe35aae71e1d92376b4913166b4778abe1f7c1c0053284df",
+      "source": "Sw-ke-tembelea.flac"
+    },
     "tembo": {
       "author": "Waithera Were",
       "file": "words/tembo.mp3",
@@ -11875,6 +12370,18 @@
       "pesq": 4.28,
       "sha256": "67949632f27ac81972d5a8a8d57bbb67d6aa482a7d17ae521169c10a6420f5f0",
       "source": "Sw-ke-tena.flac"
+    },
+    "tengeneza": {
+      "author": "Waithera Were",
+      "file": "words/tengeneza.mp3",
+      "gain": -4.1,
+      "gate": -67.9,
+      "lead": 40,
+      "matches": "tengeneza",
+      "mos": 2.85,
+      "pesq": 3.6,
+      "sha256": "764237619f1478a24d0a7887c4b6ff0e374dce95244519a05e46ec47b94ed3ae",
+      "source": "Sw-ke-tengeneza.flac"
     },
     "tezi": {
       "author": "Waithera Were",
@@ -11936,6 +12443,18 @@
       "sha256": "bd59f2b05889799ce6410bb872a0d88ffe288e7b3d4a3aeed306884eb4e282aa",
       "source": "Sw-ke-tofauti.flac"
     },
+    "tokea": {
+      "author": "Waithera Were",
+      "file": "words/tokea.mp3",
+      "gain": -6.9,
+      "gate": -70.0,
+      "lead": 40,
+      "matches": "tokea",
+      "mos": 2.84,
+      "pesq": 3.85,
+      "sha256": "1be3acc29143b381e332a65efea9b67ffde4cbba3d0187ef10905e13eedf66f9",
+      "source": "Sw-ke-tokea.flac"
+    },
     "toroli": {
       "author": "Waithera Were",
       "file": "words/toroli.mp3",
@@ -11995,6 +12514,18 @@
       "pesq": 4.03,
       "sha256": "41aa40c8d34e1f3549a7f6164a231696f433a9f1d539107cd4c748b6352a2b74",
       "source": "Sw-ke-tukia.flac"
+    },
+    "tuma": {
+      "author": "Waithera Were",
+      "file": "words/tuma.mp3",
+      "gain": -6.8,
+      "gate": -66.4,
+      "lead": 40,
+      "matches": "tuma",
+      "mos": 2.78,
+      "pesq": 3.72,
+      "sha256": "90d91433a9e441dcbb48eab3f9233a3a3325de4d7a9853edf3855cfaffbb3c3c",
+      "source": "Sw-ke-tuma.flac"
     },
     "tumbili": {
       "author": "Waithera Were",
@@ -12245,6 +12776,18 @@
       "pesq": 2.23,
       "sha256": "a64b041fb363bbc460edce58c36a67dff0fdbc09d70ef63dce0197805886bb19",
       "source": "Sw-ke-ulimi.flac"
+    },
+    "uliza": {
+      "author": "Waithera Were",
+      "file": "words/uliza.mp3",
+      "gain": -0.7,
+      "gate": -67.8,
+      "lead": 40,
+      "matches": "uliza",
+      "mos": 2.56,
+      "pesq": 3.44,
+      "sha256": "bf70565c3166790c010f8805fe0a9f60b5cbf94ae093649112f7e50cd8c27fe4",
+      "source": "Sw-ke-uliza.flac"
     },
     "uma": {
       "author": "Waithera Were",
@@ -12606,6 +13149,18 @@
       "sha256": "a728de7d5ba7dbb9507008ec57baebd4594551bd58f8aaebcd7eda9ca34e36c6",
       "source": "Sw-ke-vifungo.flac"
     },
+    "vifurushi": {
+      "author": "Waithera Were",
+      "file": "words/vifurushi.mp3",
+      "gain": -6.7,
+      "gate": -66.8,
+      "lead": 30,
+      "matches": "vifurushi",
+      "mos": 2.85,
+      "pesq": 3.37,
+      "sha256": "35cb331061a52103e9df8a08ab23c855fe518f5fc72a93a72cd43bc7f8e44f96",
+      "source": "Sw-ke-vifurushi.flac"
+    },
     "vijiji": {
       "author": "Waithera Were",
       "file": "words/vijiji.mp3",
@@ -12678,6 +13233,18 @@
       "sha256": "5e0538d265bcec8df85adf017762ebfc2a7adb4c87da5fd380103390a389a52f",
       "source": "Sw-ke-vikombe.flac"
     },
+    "vinyozi": {
+      "author": "Waithera Were",
+      "file": "words/vinyozi.mp3",
+      "gain": -9.2,
+      "gate": -69.5,
+      "lead": 30,
+      "matches": "vinyozi",
+      "mos": 2.73,
+      "pesq": 3.53,
+      "sha256": "ae762208308b17ad9eb4bec507be7ba89cc72d72c8776161f9ddf21bc7361938",
+      "source": "Sw-ke-vinyozi.flac"
+    },
     "vinywaji": {
       "author": "Waithera Were",
       "file": "words/vinywaji.mp3",
@@ -12701,6 +13268,17 @@
       "pesq": 3.86,
       "sha256": "5c60e0db6c9a0bc0b6603e36970e42909de62a3db522bd99458e49914235b3c5",
       "source": "Sw-ke-vioo.flac"
+    },
+    "vipande": {
+      "author": "Waithera Were",
+      "file": "words/vipande.mp3",
+      "gain": -10.5,
+      "gate": -61.8,
+      "matches": "vipande",
+      "mos": 2.8,
+      "pesq": 3.65,
+      "sha256": "2408288881f998b6b173d15cbac5a0db0107bb5e1e108d90e3ba60a32a9ae60e",
+      "source": "Sw-ke-vipande.flac"
     },
     "vipanya": {
       "author": "Waithera Were",
@@ -12834,6 +13412,18 @@
       "sha256": "a157d41a4d574b8a07a33a5815082520b9ffbe7288210677031c232a6292d46e",
       "source": "Sw-ke-viti.flac"
     },
+    "vitu": {
+      "author": "Waithera Were",
+      "file": "words/vitu.mp3",
+      "gain": -6.8,
+      "gate": -67.7,
+      "lead": 30,
+      "matches": "vitu",
+      "mos": 3.24,
+      "pesq": 3.84,
+      "sha256": "81731ee76929ac6a5f0a79fa341e890f79d5ff7bdf8ac02475aa43e1311bf67d",
+      "source": "Sw-ke-vitu.flac"
+    },
     "vitunguu": {
       "author": "Waithera Were",
       "file": "words/vitunguu.mp3",
@@ -12930,6 +13520,18 @@
       "sha256": "9c758f8e4ae1e3ab9c47a9615bc3337a73c8e76e0a624165bd7c7c83b0c7bdbf",
       "source": "Sw-ke-vizunguzungu.flac"
     },
+    "vuli": {
+      "author": "Waithera Were",
+      "file": "words/vuli.mp3",
+      "gain": -3.1,
+      "gate": -69.5,
+      "lead": 30,
+      "matches": "vuli",
+      "mos": 2.5,
+      "pesq": 2.94,
+      "sha256": "747ef8a1dbe9937c1dd7689044a9034639e5f89110811ef9d9d8a0f9bd555ee4",
+      "source": "Sw-ke-vuli.flac"
+    },
     "vyakula": {
       "author": "Waithera Were",
       "file": "words/vyakula.mp3",
@@ -12975,6 +13577,17 @@
       "pesq": 3.72,
       "sha256": "a416700a4a4139902108e9d93c110262383bfb46c61c35857be7527b9083ff1c",
       "source": "Sw-ke-vyoo.flac"
+    },
+    "vyuma": {
+      "author": "Waithera Were",
+      "file": "words/vyuma.mp3",
+      "gain": -3.8,
+      "gate": -62.9,
+      "matches": "vyuma",
+      "mos": 2.53,
+      "pesq": 3.68,
+      "sha256": "f50d4ecaf56fc4b7e83220ca185d8d9647940451bd2495dce77a64be951a21a4",
+      "source": "Sw-ke-vyuma.flac"
     },
     "vyumba": {
       "author": "Waithera Were",
@@ -13118,6 +13731,18 @@
       "sha256": "fa662592cc5168426f2d47480ebd19ed67b2693ad7d5c8b9fcd4ea9655be980f",
       "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-wake.wav"
     },
+    "wakulima": {
+      "author": "Waithera Were",
+      "file": "words/wakulima.mp3",
+      "gain": -8.1,
+      "gate": -66.3,
+      "lead": 40,
+      "matches": "wakulima",
+      "mos": 2.57,
+      "pesq": 3.43,
+      "sha256": "7a2461c6532d716d22a6a646b46a0830eac5e21ac6d8a3170f60af7e6b50c71c",
+      "source": "Sw-ke-wakulima.flac"
+    },
     "wakwe": {
       "author": "Waithera Were",
       "file": "words/wakwe.mp3",
@@ -13259,6 +13884,18 @@
       "pesq": 3.79,
       "sha256": "1985dba7eadeb7d5bdbc3ec3276534fa772f8abbffa8d6d28a7e4e9b8b0e1e61",
       "source": "Sw-ke-wapi.flac"
+    },
+    "wapishi": {
+      "author": "Waithera Were",
+      "file": "words/wapishi.mp3",
+      "gain": -7.2,
+      "gate": -62.6,
+      "lead": 40,
+      "matches": "wapishi",
+      "mos": 2.59,
+      "pesq": 3.63,
+      "sha256": "78c1841574cdad1b7389662bc8fc74af776a41b28ab933959c08c705fcf30890",
+      "source": "Sw-ke-wapishi.flac"
     },
     "wapwa": {
       "author": "Waithera Were",
@@ -13450,6 +14087,18 @@
       "sha256": "797bc6fb57952e3a4fe847ddf6a12a94a159fa19e5d876a72d568d2317d64845",
       "source": "Sw-ke-wazi.flac"
     },
+    "wazia": {
+      "author": "Waithera Were",
+      "file": "words/wazia.mp3",
+      "gain": -7.7,
+      "gate": -66.7,
+      "lead": 40,
+      "matches": "wazia",
+      "mos": 2.68,
+      "pesq": 3.81,
+      "sha256": "82f59d13c491ec4172bab97d6dadca9299e62e7879a9a6e5ad18a67b8b78bfba",
+      "source": "Sw-ke-wazia.flac"
+    },
     "waziri": {
       "author": "Waithera Were",
       "file": "words/waziri.mp3",
@@ -13509,6 +14158,18 @@
       "pesq": 3.42,
       "sha256": "c0556cea72a27b1ee63b948906f94ee71ae6bdd73ad0aa4973f8c053014525e3",
       "source": "Sw-ke-wewe.flac"
+    },
+    "wezi": {
+      "author": "Waithera Were",
+      "file": "words/wezi.mp3",
+      "gain": -11.4,
+      "gate": -67.8,
+      "lead": 40,
+      "matches": "wezi",
+      "mos": 2.77,
+      "pesq": 3.52,
+      "sha256": "4598fcc1cfd6585c3370d32503d572ade064f7072571b6057906922fcf5c19da",
+      "source": "Sw-ke-wezi.flac"
     },
     "wikendi": {
       "author": "Waithera Were",
@@ -13642,6 +14303,18 @@
       "sha256": "97cfe815806768ba8891afeb3296023eb99828c2ff0a20ef6c2951fc36d52fb6",
       "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-zaidi.wav"
     },
+    "zaliwa": {
+      "author": "Waithera Were",
+      "file": "words/zaliwa.mp3",
+      "gain": -7.0,
+      "gate": -66.3,
+      "lead": 20,
+      "matches": "zaliwa",
+      "mos": 2.46,
+      "pesq": 3.73,
+      "sha256": "60235bb46d405d3f4ed08b577effdd3b8b2d848b187f0df863bded03d4e7872e",
+      "source": "Sw-ke-zaliwa.flac"
+    },
     "zamani": {
       "author": "Waithera Were",
       "file": "words/zamani.mp3",
@@ -13701,6 +14374,18 @@
       "pesq": 3.32,
       "sha256": "22a331d22ce61188144794c60c8cf73a7face7664853d1ec74a569cd3e90c933",
       "source": "Sw-ke-zee.flac"
+    },
+    "zeeka": {
+      "author": "Waithera Were",
+      "file": "words/zeeka.mp3",
+      "gain": -7.1,
+      "gate": -69.6,
+      "lead": 30,
+      "matches": "zeeka",
+      "mos": 3.1,
+      "pesq": 3.74,
+      "sha256": "01834a2f62f0d9a34d33149f8780e79414b8177ca52e6a3358091e3b482e9cb5",
+      "source": "Sw-ke-zeeka.flac"
     },
     "zima": {
       "author": "Waithera Were",
@@ -13773,6 +14458,18 @@
       "pesq": 3.24,
       "sha256": "11f1650ff29ab12db03627212b6c91df96bd07c6d22125dc470e36d561ba2ac6",
       "source": "Sw-ke-zulia.flac"
+    },
+    "zungumza": {
+      "author": "Waithera Were",
+      "file": "words/zungumza.mp3",
+      "gain": -4.3,
+      "gate": -64.0,
+      "lead": 30,
+      "matches": "zungumza",
+      "mos": 2.99,
+      "pesq": 3.16,
+      "sha256": "bb9f69c28e3866767111c20d09a4af12bcd6b345e03620b7db250d7cee3b0669",
+      "source": "Sw-ke-zungumza.flac"
     },
     "zuri": {
       "author": "Waithera Were",
