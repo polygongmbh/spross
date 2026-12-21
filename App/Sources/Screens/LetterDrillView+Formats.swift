@@ -65,7 +65,7 @@ extension LetterDrillView {
         // A prompt size rather than a ramp entry: a letterform is the thing
         // being READ here, so it is set at picture size the way an emoji face is — and a bare Cyrillic glyph read by a German engine is a
         // guess where "Buchstabe ч" is not.
-        DrillChoiceGrid(options: options,
+        ChoiceGrid(options: options,
                         answer: answer,
                         chosen: run.chosen,
                         font: \.letter,

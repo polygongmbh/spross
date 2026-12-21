@@ -87,7 +87,7 @@ fun TypedDrillScreen(model: AppModel, reverse: Boolean, fast: Boolean, page: Typ
 
 /**
  * Kern's controls on the shared answer area — a field where the question is written out,
- * kern's four tiles where it is tapped ([DrillChoiceGrid]). A calendar name is prose: it is
+ * kern's four tiles where it is tapped ([ChoiceGrid]). A calendar name is prose: it is
  * set as prose, and a screen reader saying it needs no help.
  */
 @Composable
@@ -97,7 +97,7 @@ private fun Controls(model: AppModel, flow: TypedDrill, chrome: Chrome, inputFoc
         model, flow, inputFocus, onStop = onFinish,
         speakCorrection = { form -> lang?.let { model.speakFormOnTap(form, it) } },
     ) { options, answer ->
-        DrillChoiceGrid(
+        ChoiceGrid(
             options = options,
             answer = answer,
             chosen = flow.chosen,

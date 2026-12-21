@@ -7,7 +7,7 @@ import SprossKern
 /// What is shared is the VERDICT skin — the tints an answered tile takes, the
 /// mark that carries correctness for anyone who cannot tell those tints apart,
 /// the tile going dead once a pick has landed, and what VoiceOver hears. That
-/// half must never drift between two drills; a learner reading a wrong pick as
+/// half must never drift between two screens; a learner reading a wrong pick as
 /// right on one screen and not the other is one app behaving as two.
 ///
 /// What is NOT shared is how an option is SET, which is the only real
@@ -15,7 +15,7 @@ import SprossKern
 /// name is prose. `label` covers the other one — a bare Cyrillic glyph read by
 /// a German engine is a guess where "Buchstabe ч" is not, while a name needs no
 /// help being read as itself.
-struct DrillChoiceGrid: View {
+struct ChoiceGrid: View {
     /// The options in kern's own shuffled order — both platforms render the
     /// same draw, so a seeded run is reproducible.
     let options: [String]

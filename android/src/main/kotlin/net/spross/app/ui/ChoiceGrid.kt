@@ -40,7 +40,7 @@ import androidx.compose.foundation.layout.size
  * What is shared is the VERDICT skin — the fill an answered tile takes, the mark that
  * carries correctness for anyone who cannot tell the two tints apart, the tile going dead
  * once a pick has landed, and what TalkBack hears. That half must never drift between two
- * drills; a learner reading a wrong pick as right on one screen and not the other is one
+ * screens; a learner reading a wrong pick as right on one screen and not the other is one
  * app behaving as two.
  *
  * What is NOT shared is how an option is SET, which is the only real difference: a
@@ -49,7 +49,7 @@ import androidx.compose.foundation.layout.size
  * guess where "Buchstabe ч" is not, while a name needs no help being read as itself.
  */
 @Composable
-fun DrillChoiceGrid(
+fun ChoiceGrid(
     /** The options in kern's own shuffled order — both platforms render the same draw. */
     options: List<String>,
     /** Which of them is right; the grid marks it once a pick has landed. */

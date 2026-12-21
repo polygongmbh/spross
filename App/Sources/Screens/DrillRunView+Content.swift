@@ -35,7 +35,7 @@ extension DrillRunView {
                               pronounce: { model.pronounceAction(for: $0, lang: language) },
                               isPlaying: { model.isPronouncing($0, lang: language) }),
                           nextLocale: model.targetChromeLocale) { options, answer in
-            DrillChoiceGrid(options: options, answer: answer, chosen: chosen,
+            ChoiceGrid(options: options, answer: answer, chosen: chosen,
                             font: { _ in Theme.typography.headline }, pick: choose)
         }
     }

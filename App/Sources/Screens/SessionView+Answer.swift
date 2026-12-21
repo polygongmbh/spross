@@ -24,7 +24,7 @@ extension SessionView {
 
     /// The choice turn's tiles, face down for the recall pause; what each pick earns is kern's.
     private func choiceTiles(_ options: [String], answer: String) -> some View {
-        DrillChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen, pace: turn?.choicePace?.mark,
+        ChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen, pace: turn?.choicePace?.mark,
                         font: { _ in Theme.typography.headline },
                         held: turn?.optionsHeld ?? false,
                         showOptions: { dispatch(TurnIntent.ShowOptions.shared) },

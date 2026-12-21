@@ -59,7 +59,7 @@ fun ReviewAnswer(
         nextSubtitle = nextSubtitle,
         caption = Coaching.controlsLine(coached, writing)?.let { SessionCoach.line(chrome, it) },
     ) { options, answer ->
-        DrillChoiceGrid(
+        ChoiceGrid(
             options = options,
             answer = answer,
             chosen = flow.state.tilesChosen,

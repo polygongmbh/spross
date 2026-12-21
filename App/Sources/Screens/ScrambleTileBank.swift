@@ -16,7 +16,7 @@ import SprossKern
 /// separate answer card read as two answers to one question.
 ///
 /// What is parametrized is how a word is SET and what a screen reader hears of
-/// it — `DrillChoiceGrid`'s split, for the same reason: the verdict skin and the
+/// it — `ChoiceGrid`'s split, for the same reason: the verdict skin and the
 /// interaction are shared, the typesetting of one option is not.
 struct ScrambleTileBank<Reveal: View>: View {
 
