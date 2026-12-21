@@ -24,6 +24,6 @@
   "to-steal": { "text": "kuiba" },
   "is-there-a-bank-here": { "text": "Kuna benki hapa?", "orders": ["Hapa kuna benki?"] },
   "i-live-in-this-neighborhood": { "text": "Ninaishi katika mtaa huu.", "orders": ["Katika mtaa huu ninaishi."] },
-  "someone-stole-my-phone": { "text": "Nimeibiwa simu." }
+  "phone-stolen": { "text": "Nimeibiwa simu." }
  }
 }

@@ -18,7 +18,7 @@
    "grammar": { "article": "der" }
   },
   "electricity": { "text": "Strom", "grammar": { "article": "der" } },
-  "there-is-no-electricity": { "text": "Es gibt keinen Strom." },
-  "is-the-apartment-still-available": { "text": "Ist die Wohnung noch frei?" }
+  "no-electricity": { "text": "Es gibt keinen Strom." },
+  "still-available": { "text": "Ist die Wohnung noch frei?" }
  }
 }

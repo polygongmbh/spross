@@ -9,7 +9,7 @@
   "heating": { "text": "hejtado" },
   "elevator": { "text": "lifto" },
   "electricity": { "text": "elektro" },
-  "there-is-no-electricity": { "text": "Ne estas elektro.", "accepts": ["Mankas elektro."] },
-  "is-the-apartment-still-available": { "text": "Ĉu la loĝejo ankoraŭ estas libera?" }
+  "no-electricity": { "text": "Ne estas elektro.", "accepts": ["Mankas elektro."] },
+  "still-available": { "text": "Ĉu la loĝejo ankoraŭ estas libera?" }
  }
 }

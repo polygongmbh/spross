@@ -40,5 +40,5 @@
  { "slug": "i-have-long-hair", "kind": "phrase", "components": ["hair"], "emoji": "💇" },
  { "slug": "my-feet-are-cold", "kind": "phrase", "emoji": "🦶", "components": ["foot"] },
  { "slug": "my-heart-is-beating-fast", "kind": "phrase", "emoji": "🫀", "components": ["heart"] },
- { "slug": "what-does-he-look-like", "kind": "phrase", "components": [] }
+ { "slug": "looks-like", "kind": "phrase", "components": [] }
 ]

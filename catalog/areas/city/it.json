@@ -38,7 +38,7 @@
    "accepts": ["Vivo in questo quartiere."],
    "orders": ["In questo quartiere abito."]
   },
-  "someone-stole-my-phone": {
+  "phone-stolen": {
    "text": "Mi hanno rubato il cellulare.",
    "accepts": ["Mi hanno rubato il telefono.", "Mi hanno rubato il telefonino."]
   }

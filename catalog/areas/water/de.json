@@ -17,7 +17,7 @@
   "to-dive": { "text": "tauchen" },
   "to-fish": { "text": "angeln" },
   "can-you-swim": { "text": "Kannst du schwimmen?", "accepts": ["Können Sie schwimmen?"] },
-  "the-waves-are-too-high": { "text": "Die Wellen sind zu hoch zum Schwimmen." },
+  "high-waves": { "text": "Die Wellen sind zu hoch zum Schwimmen." },
   "we-sailed-to-the-island": { "text": "Wir sind zur Insel gesegelt.", "orders": ["Zur Insel sind wir gesegelt."] }
  }
 }

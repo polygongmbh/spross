@@ -69,6 +69,6 @@
   "i-have-long-hair": { "text": "Tengo el pelo largo." },
   "my-feet-are-cold": { "text": "Tengo los pies fríos." },
   "my-heart-is-beating-fast": { "text": "El corazón me late rápido.", "orders": ["Me late el corazón rápido."] },
-  "what-does-he-look-like": { "text": "¿Cómo es él?", "accepts": ["¿Cómo es?"] }
+  "looks-like": { "text": "¿Cómo es él?", "accepts": ["¿Cómo es?"] }
  }
 }

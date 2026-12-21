@@ -11,11 +11,11 @@
   "to-draw": { "text": "dessiner" },
   "swimming-pool": { "text": "piscine", "grammar": { "article": "la" } },
   "to-win": { "text": "gagner" },
-  "what-do-you-do-in-your-free-time": {
+  "your-free-time": {
    "text": "Qu'est-ce que tu fais pendant ton temps libre ?",
    "accepts": ["Que fais-tu pendant ton temps libre ?"]
   },
-  "i-play-soccer": { "text": "Je joue au football.", "accepts": ["Je joue au foot."] },
-  "do-you-like-to-dance": { "text": "Tu aimes danser ?", "accepts": ["Est-ce que tu aimes danser ?", "Aimes-tu danser ?"] }
+  "play-soccer": { "text": "Je joue au football.", "accepts": ["Je joue au foot."] },
+  "like-dancing": { "text": "Tu aimes danser ?", "accepts": ["Est-ce que tu aimes danser ?", "Aimes-tu danser ?"] }
  }
 }

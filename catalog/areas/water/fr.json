@@ -22,7 +22,7 @@
   "to-dive": { "text": "plonger" },
   "to-fish": { "text": "pêcher" },
   "can-you-swim": { "text": "Tu sais nager ?", "accepts": ["Vous savez nager ?"] },
-  "the-waves-are-too-high": { "text": "Les vagues sont trop hautes pour nager." },
+  "high-waves": { "text": "Les vagues sont trop hautes pour nager." },
   "we-sailed-to-the-island": {
    "text": "Nous avons navigué jusqu'à l'île.",
    "accepts": ["On a navigué jusqu'à l'île."],

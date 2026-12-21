@@ -11,8 +11,8 @@
   "to-draw": { "text": "to draw" },
   "swimming-pool": { "text": "swimming pool", "accepts": ["pool"] },
   "to-win": { "text": "to win" },
-  "what-do-you-do-in-your-free-time": { "text": "What do you do in your free time?" },
-  "i-play-soccer": { "text": "I play soccer.", "accepts": ["I play football."] },
-  "do-you-like-to-dance": { "text": "Do you like to dance?", "accepts": ["Do you like dancing?"] }
+  "your-free-time": { "text": "What do you do in your free time?" },
+  "play-soccer": { "text": "I play soccer.", "accepts": ["I play football."] },
+  "like-dancing": { "text": "Do you like to dance?", "accepts": ["Do you like dancing?"] }
  }
 }

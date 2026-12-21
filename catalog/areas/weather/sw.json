@@ -50,6 +50,6 @@
    "text": "Kwa sababu ya mvua tunabaki nyumbani.",
    "orders": ["Tunabaki nyumbani kwa sababu ya mvua."]
   },
-  "its-hot-in-summer": { "text": "Wakati wa kiangazi kuna joto." }
+  "hot-summer": { "text": "Wakati wa kiangazi kuna joto." }
  }
 }

@@ -85,7 +85,7 @@
    "text": "Wir machen heute um 5 Feierabend.",
    "orders": ["Heute machen wir um 5 Feierabend.", "Um 5 machen wir heute Feierabend."]
   },
-  "what-do-you-do-for-a-living": { "text": "Was machen Sie beruflich?", "accepts": ["Was sind Sie von Beruf?"] },
+  "for-a-living": { "text": "Was machen Sie beruflich?", "accepts": ["Was sind Sie von Beruf?"] },
   "im-a-cook": { "text": "Ich bin Koch.", "forms": { "f": "Ich bin Köchin." } },
   "workplace": { "text": "Büro", "forms": { "pl": "die Büros" }, "grammar": { "article": "das" } }
  }

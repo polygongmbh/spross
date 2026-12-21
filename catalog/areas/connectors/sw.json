@@ -38,7 +38,7 @@
   "although": { "text": "ingawa", "teaches": ["japo"] },
   "that-conj": { "text": "kwamba", "notes": { "sw": "Najua (kwamba) unakuja." } },
   "if-you-want": { "text": "Kama unataka, nitakusaidia.", "accepts": ["Ukitaka, nitakusaidia."] },
-  "finally-youre-here": { "text": "Hatimaye uko hapa!", "accepts": ["Hatimaye upo!"] },
+  "finally-here": { "text": "Hatimaye uko hapa!", "accepts": ["Hatimaye upo!"] },
   "usually": { "text": "kwa kawaida" },
   "from-monday-to-friday": {
    "text": "Kutoka Jumatatu hadi Ijumaa.",

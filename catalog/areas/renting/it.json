@@ -18,7 +18,7 @@
    "accepts": ["l'elettricità"],
    "grammar": { "article": "l'", "gender": "f" }
   },
-  "there-is-no-electricity": { "text": "Non c'è corrente.", "accepts": ["Manca la corrente."] },
-  "is-the-apartment-still-available": { "text": "L'appartamento è ancora libero?" }
+  "no-electricity": { "text": "Non c'è corrente.", "accepts": ["Manca la corrente."] },
+  "still-available": { "text": "L'appartamento è ancora libero?" }
  }
 }

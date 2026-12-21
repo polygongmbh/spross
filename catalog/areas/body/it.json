@@ -104,6 +104,6 @@
    "accepts": ["Il mio cuore batte veloce.", "Il cuore mi batte velocemente."],
    "orders": ["Mi batte veloce il cuore."]
   },
-  "what-does-he-look-like": { "text": "Che aspetto ha?" }
+  "looks-like": { "text": "Che aspetto ha?" }
  }
 }

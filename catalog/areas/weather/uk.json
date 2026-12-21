@@ -24,6 +24,6 @@
   "the-sun-is-shining": { "text": "Світи́ть со́нце!" },
   "what-a-beautiful-day": { "text": "Яки́й га́рний день!" },
   "we-are-staying-home-because-of-the-rain": { "text": "Че́рез дощ ми залиша́ємося вдо́ма.", "orders": ["Ми залишаємося вдома через дощ."] },
-  "its-hot-in-summer": { "text": "Влі́тку жа́рко.", "orders": ["Жа́рко влі́тку."] }
+  "hot-summer": { "text": "Влі́тку жа́рко.", "orders": ["Жа́рко влі́тку."] }
  }
 }

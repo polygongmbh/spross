@@ -9,10 +9,10 @@
   "heating": { "text": "heating" },
   "elevator": { "text": "elevator", "teaches": ["lift"] },
   "electricity": { "text": "electricity", "accepts": ["power"] },
-  "there-is-no-electricity": {
+  "no-electricity": {
    "text": "There's no electricity.",
    "accepts": ["There is no electricity.", "There's no power."]
   },
-  "is-the-apartment-still-available": { "text": "Is the apartment still available?" }
+  "still-available": { "text": "Is the apartment still available?" }
  }
 }

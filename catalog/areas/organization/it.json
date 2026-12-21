@@ -43,11 +43,11 @@
    "text": "Vorrei fissare un appuntamento.",
    "accepts": ["Vorrei prendere un appuntamento.", "Voglio fissare un appuntamento."]
   },
-  "when-is-the-deadline": {
+  "ask-deadline": {
    "text": "Entro quando scade il termine?",
    "accepts": ["Quando scade il termine?", "Qual è la scadenza?"]
   },
-  "can-we-postpone-to-friday": { "text": "Possiamo rimandare a venerdì?", "accepts": ["Possiamo rinviare a venerdì?"] },
+  "lets-postpone": { "text": "Possiamo rimandare a venerdì?", "accepts": ["Possiamo rinviare a venerdì?"] },
   "i-have-an-appointment-at-ten": { "text": "Ho un appuntamento alle dieci.", "orders": ["Alle dieci ho un appuntamento."] },
   "ill-take-care-of-it": { "text": "Me ne occupo io.", "orders": ["Io me ne occupo."] }
  }

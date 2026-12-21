@@ -71,6 +71,6 @@
   "i-have-long-hair": { "text": "J'ai les cheveux longs." },
   "my-feet-are-cold": { "text": "J'ai les pieds froids.", "accepts": ["J'ai froid aux pieds."] },
   "my-heart-is-beating-fast": { "text": "Mon cœur bat vite.", "accepts": ["Mon coeur bat vite."] },
-  "what-does-he-look-like": { "text": "Il est comment ?", "accepts": ["Comment est-il ?"] }
+  "looks-like": { "text": "Il est comment ?", "accepts": ["Comment est-il ?"] }
  }
 }

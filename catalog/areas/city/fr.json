@@ -29,6 +29,6 @@
    "orders": ["Ici, il y a une banque ?"]
   },
   "i-live-in-this-neighborhood": { "text": "J'habite dans ce quartier." },
-  "someone-stole-my-phone": { "text": "On m'a volé mon téléphone.", "accepts": ["On m'a volé mon portable."] }
+  "phone-stolen": { "text": "On m'a volé mon téléphone.", "accepts": ["On m'a volé mon portable."] }
  }
 }

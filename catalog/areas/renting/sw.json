@@ -9,7 +9,7 @@
   "heating": { "text": "hita", "grammar": { "plural": "=" } },
   "elevator": { "text": "lifti", "grammar": { "plural": "=" } },
   "electricity": { "text": "umeme" },
-  "there-is-no-electricity": { "text": "Hakuna umeme." },
-  "is-the-apartment-still-available": { "text": "Fleti bado inapatikana?" }
+  "no-electricity": { "text": "Hakuna umeme." },
+  "still-available": { "text": "Fleti bado inapatikana?" }
  }
 }

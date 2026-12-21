@@ -9,7 +9,7 @@
   "heating": { "text": "calefacción", "grammar": { "article": "la" } },
   "elevator": { "text": "ascensor", "grammar": { "article": "el" } },
   "electricity": { "text": "electricidad", "grammar": { "article": "la" } },
-  "there-is-no-electricity": { "text": "No hay luz.", "accepts": ["No hay electricidad."] },
-  "is-the-apartment-still-available": { "text": "¿Todavía está libre el piso?", "accepts": ["¿El piso todavía está libre?"] }
+  "no-electricity": { "text": "No hay luz.", "accepts": ["No hay electricidad."] },
+  "still-available": { "text": "¿Todavía está libre el piso?", "accepts": ["¿El piso todavía está libre?"] }
  }
 }

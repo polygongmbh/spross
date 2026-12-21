@@ -24,13 +24,8 @@
   "emoji": "📅",
   "components": ["appointment"]
  },
- { "slug": "when-is-the-deadline", "kind": "phrase", "emoji": "⏳", "components": ["deadline"] },
- {
-  "slug": "can-we-postpone-to-friday",
-  "kind": "phrase",
-  "emoji": "⏭️",
-  "components": ["to-postpone"]
- },
+ { "slug": "ask-deadline", "kind": "phrase", "emoji": "⏳", "components": ["deadline"] },
+ { "slug": "lets-postpone", "kind": "phrase", "emoji": "⏭️", "components": ["to-postpone"] },
  {
   "slug": "i-have-an-appointment-at-ten",
   "kind": "phrase",

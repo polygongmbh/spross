@@ -20,7 +20,7 @@
   "to-steal": { "text": "robar" },
   "is-there-a-bank-here": { "text": "¿Hay un banco por aquí?", "orders": ["¿Por aquí hay un banco?"] },
   "i-live-in-this-neighborhood": { "text": "Vivo en este barrio.", "orders": ["En este barrio vivo."] },
-  "someone-stole-my-phone": {
+  "phone-stolen": {
    "text": "Me han robado el móvil.",
    "accepts": ["Me robaron el móvil.", "Me robaron el celular.", "Me han robado el celular."]
   }

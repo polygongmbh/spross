@@ -33,8 +33,8 @@
    "text": "Quiero concertar una cita.",
    "accepts": ["Quisiera concertar una cita.", "Quiero pedir cita."]
   },
-  "when-is-the-deadline": { "text": "¿Hasta cuándo es el plazo?", "accepts": ["¿Cuándo termina el plazo?"] },
-  "can-we-postpone-to-friday": {
+  "ask-deadline": { "text": "¿Hasta cuándo es el plazo?", "accepts": ["¿Cuándo termina el plazo?"] },
+  "lets-postpone": {
    "text": "¿Podemos aplazarlo al viernes?",
    "accepts": ["¿Podemos posponerlo al viernes?", "¿Lo podemos aplazar al viernes?"]
   },

@@ -28,6 +28,6 @@
    "accepts": ["Mi loĝas en tiu ĉi kvartalo."],
    "orders": ["En ĉi tiu kvartalo mi loĝas."]
   },
-  "someone-stole-my-phone": { "text": "Oni ŝtelis mian poŝtelefonon.", "accepts": ["Oni ŝtelis mian telefonon."] }
+  "phone-stolen": { "text": "Oni ŝtelis mian poŝtelefonon.", "accepts": ["Oni ŝtelis mian telefonon."] }
  }
 }

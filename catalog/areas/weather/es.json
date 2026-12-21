@@ -42,6 +42,6 @@
    "text": "Por la lluvia nos quedamos en casa.",
    "orders": ["Nos quedamos en casa por la lluvia."]
   },
-  "its-hot-in-summer": { "text": "En verano hace calor.", "orders": ["Hace calor en verano."] }
+  "hot-summer": { "text": "En verano hace calor.", "orders": ["Hace calor en verano."] }
  }
 }

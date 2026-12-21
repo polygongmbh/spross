@@ -48,6 +48,6 @@
   "components": ["contract"]
  },
  { "slug": "we-knock-off-at-5", "kind": "phrase", "emoji": "🕔" },
- { "slug": "what-do-you-do-for-a-living", "kind": "phrase", "components": [] },
+ { "slug": "for-a-living", "kind": "phrase", "components": [] },
  { "slug": "im-a-cook", "kind": "phrase", "emoji": "🧑‍🍳", "components": ["cook"] }
 ]

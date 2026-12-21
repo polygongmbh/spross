@@ -16,11 +16,11 @@
   "to-draw": { "text": "disegnare" },
   "swimming-pool": { "text": "piscina", "grammar": { "article": "la" } },
   "to-win": { "text": "vincere" },
-  "what-do-you-do-in-your-free-time": {
+  "your-free-time": {
    "text": "Cosa fai nel tempo libero?",
    "accepts": ["Che cosa fai nel tempo libero?", "Che fai nel tempo libero?"]
   },
-  "i-play-soccer": { "text": "Gioco a calcio." },
-  "do-you-like-to-dance": { "text": "Ti piace ballare?" }
+  "play-soccer": { "text": "Gioco a calcio." },
+  "like-dancing": { "text": "Ti piace ballare?" }
  }
 }

@@ -40,7 +40,7 @@
   },
   "what-a-beautiful-day": { "text": "Che bella giornata!", "accepts": ["Che bel giorno!"] },
   "we-are-staying-home-because-of-the-rain": { "text": "Per la pioggia restiamo a casa.", "orders": ["Restiamo a casa per la pioggia."] },
-  "its-hot-in-summer": {
+  "hot-summer": {
    "text": "D'estate fa caldo.",
    "accepts": ["In estate fa caldo."],
    "orders": ["Fa caldo d'estate."]

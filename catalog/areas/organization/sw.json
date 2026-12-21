@@ -34,8 +34,8 @@
   "to-start": { "text": "kuanza" },
   "to-finish": { "text": "kumaliza" },
   "i-would-like-to-arrange-an-appointment": { "text": "Ningependa kupanga miadi." },
-  "when-is-the-deadline": { "text": "Tarehe ya mwisho ni lini?" },
-  "can-we-postpone-to-friday": { "text": "Tunaweza kuahirisha hadi Ijumaa?", "accepts": ["Tunaweza kuahirisha mpaka Ijumaa?"] },
+  "ask-deadline": { "text": "Tarehe ya mwisho ni lini?" },
+  "lets-postpone": { "text": "Tunaweza kuahirisha hadi Ijumaa?", "accepts": ["Tunaweza kuahirisha mpaka Ijumaa?"] },
   "i-have-an-appointment-at-ten": {
    "text": "Nina miadi saa nne asubuhi.",
    "notes": {

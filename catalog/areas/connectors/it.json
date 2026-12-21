@@ -36,7 +36,7 @@
   "although": { "text": "anche se", "teaches": ["sebbene"] },
   "that-conj": { "text": "che" },
   "if-you-want": { "text": "Se vuoi, ti aiuto.", "accepts": ["Se vuole, l'aiuto."] },
-  "finally-youre-here": { "text": "Finalmente sei qui!" },
+  "finally-here": { "text": "Finalmente sei qui!" },
   "usually": { "text": "di solito" },
   "from-monday-to-friday": { "text": "Dal lunedì al venerdì." }
  }

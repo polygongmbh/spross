@@ -26,6 +26,6 @@
  { "slug": "that-conj", "kind": "adjective" },
  { "slug": "usually", "kind": "adjective" },
  { "slug": "if-you-want", "kind": "phrase", "components": ["if"] },
- { "slug": "finally-youre-here", "kind": "phrase", "components": ["finally"] },
+ { "slug": "finally-here", "kind": "phrase", "components": ["finally"] },
  { "slug": "from-monday-to-friday", "kind": "phrase", "emoji": "📅", "components": ["until"] }
 ]

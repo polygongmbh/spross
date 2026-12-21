@@ -28,7 +28,7 @@
    "accepts": ["Because of the rain we are staying home."],
    "orders": ["We're staying home because of the rain."]
   },
-  "its-hot-in-summer": {
+  "hot-summer": {
    "text": "It's hot in summer.",
    "accepts": ["It is hot in summer."],
    "orders": ["In summer it's hot."]

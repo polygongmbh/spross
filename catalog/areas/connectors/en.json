@@ -28,7 +28,7 @@
   "although": { "text": "although", "teaches": ["even though"] },
   "that-conj": { "text": "that" },
   "if-you-want": { "text": "If you want, I'll help you.", "accepts": ["If you want, I will help you."] },
-  "finally-youre-here": { "text": "Finally, you're here!", "accepts": ["Finally, you are here!"] },
+  "finally-here": { "text": "Finally, you're here!", "accepts": ["Finally, you are here!"] },
   "usually": { "text": "usually" },
   "from-monday-to-friday": { "text": "From Monday to Friday.", "accepts": ["Monday through Friday."] }
  }

@@ -5,11 +5,6 @@
  { "slug": "meter", "kind": "noun" },
  { "slug": "kilometer", "kind": "noun" },
  { "slug": "degree-temperature", "kind": "noun", "emoji": "🌡️" },
- { "slug": "a-pair-of-shoes", "kind": "phrase", "emoji": "👟", "components": ["pair"] },
- {
-  "slug": "its-twenty-degrees",
-  "kind": "phrase",
-  "emoji": "🌡️",
-  "components": ["degree-temperature"]
- }
+ { "slug": "pair-of-shoes", "kind": "phrase", "emoji": "👟", "components": ["pair"] },
+ { "slug": "twenty-degrees", "kind": "phrase", "emoji": "🌡️", "components": ["degree-temperature"] }
 ]

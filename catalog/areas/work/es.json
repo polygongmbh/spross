@@ -113,7 +113,7 @@
    "text": "Hoy salimos del trabajo a las cinco.",
    "orders": ["Salimos del trabajo a las cinco hoy."]
   },
-  "what-do-you-do-for-a-living": { "text": "¿En qué trabaja?", "accepts": ["¿A qué se dedica?"] },
+  "for-a-living": { "text": "¿En qué trabaja?", "accepts": ["¿A qué se dedica?"] },
   "im-a-cook": { "text": "Soy cocinero.", "forms": { "f": "Soy cocinera." } },
   "workplace": { "text": "oficina", "forms": { "pl": "las oficinas" }, "grammar": { "article": "la" } }
  }

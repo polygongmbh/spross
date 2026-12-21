@@ -18,7 +18,7 @@
    "grammar": { "article": "der" },
    "notes": { "de": "nach einer Zahl unverändert: zwanzig Grad." }
   },
-  "a-pair-of-shoes": { "text": "ein Paar Schuhe" },
-  "its-twenty-degrees": { "text": "Es sind zwanzig Grad." }
+  "pair-of-shoes": { "text": "ein Paar Schuhe" },
+  "twenty-degrees": { "text": "Es sind zwanzig Grad." }
  }
 }

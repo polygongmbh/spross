@@ -8,7 +8,7 @@
   "meter": { "text": "metro", "grammar": { "article": "el" } },
   "kilometer": { "text": "kilómetro", "grammar": { "article": "el" } },
   "degree-temperature": { "text": "grado", "grammar": { "article": "el" } },
-  "a-pair-of-shoes": { "text": "un par de zapatos" },
-  "its-twenty-degrees": { "text": "Hace veinte grados.", "accepts": ["Estamos a veinte grados."] }
+  "pair-of-shoes": { "text": "un par de zapatos" },
+  "twenty-degrees": { "text": "Hace veinte grados.", "accepts": ["Estamos a veinte grados."] }
  }
 }

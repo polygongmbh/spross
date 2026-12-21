@@ -31,6 +31,6 @@
   "the-sun-is-shining": { "text": "La suno brilas!" },
   "what-a-beautiful-day": { "text": "Kia bela tago!" },
   "we-are-staying-home-because-of-the-rain": { "text": "Pro la pluvo ni restas hejme.", "orders": ["Ni restas hejme pro la pluvo."] },
-  "its-hot-in-summer": { "text": "Somere estas varmege.", "orders": ["Estas varmege somere."] }
+  "hot-summer": { "text": "Somere estas varmege.", "orders": ["Estas varmege somere."] }
  }
 }

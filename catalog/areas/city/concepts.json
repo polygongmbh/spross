@@ -17,5 +17,5 @@
  { "slug": "to-steal", "kind": "verb" },
  { "slug": "is-there-a-bank-here", "kind": "phrase", "emoji": "🏦", "components": ["bank"] },
  { "slug": "i-live-in-this-neighborhood", "kind": "phrase", "components": ["neighborhood"] },
- { "slug": "someone-stole-my-phone", "kind": "phrase", "components": ["to-steal"] }
+ { "slug": "phone-stolen", "kind": "phrase", "components": ["to-steal"] }
 ]

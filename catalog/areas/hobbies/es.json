@@ -16,8 +16,8 @@
   "to-draw": { "text": "dibujar" },
   "swimming-pool": { "text": "piscina", "grammar": { "article": "la" } },
   "to-win": { "text": "ganar" },
-  "what-do-you-do-in-your-free-time": { "text": "¿Qué haces en tu tiempo libre?" },
-  "i-play-soccer": { "text": "Juego al fútbol.", "accepts": ["Juego fútbol."] },
-  "do-you-like-to-dance": { "text": "¿Te gusta bailar?" }
+  "your-free-time": { "text": "¿Qué haces en tu tiempo libre?" },
+  "play-soccer": { "text": "Juego al fútbol.", "accepts": ["Juego fútbol."] },
+  "like-dancing": { "text": "¿Te gusta bailar?" }
  }
 }

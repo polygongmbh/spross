@@ -47,6 +47,6 @@
   "i-have-long-hair": { "text": "У ме́не до́вге воло́сся." },
   "my-feet-are-cold": { "text": "У ме́не холо́дні но́ги.", "orders": ["У мене ноги холодні."] },
   "my-heart-is-beating-fast": { "text": "Моє́ се́рце б'є́ться шви́дко.", "orders": ["Моє серце швидко б'ється."] },
-  "what-does-he-look-like": { "text": "Як він вигляда́є?" }
+  "looks-like": { "text": "Як він вигляда́є?" }
  }
 }

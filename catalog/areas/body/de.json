@@ -43,6 +43,6 @@
   "i-have-long-hair": { "text": "Ich habe lange Haare." },
   "my-feet-are-cold": { "text": "Meine Füße sind kalt." },
   "my-heart-is-beating-fast": { "text": "Mein Herz schlägt schnell." },
-  "what-does-he-look-like": { "text": "Wie sieht er aus?" }
+  "looks-like": { "text": "Wie sieht er aus?" }
  }
 }

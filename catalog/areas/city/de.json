@@ -27,6 +27,6 @@
    "orders": ["Es gibt hier eine Bank?", "Hier gibt es eine Bank?"]
   },
   "i-live-in-this-neighborhood": { "text": "Ich wohne in diesem Viertel.", "orders": ["In diesem Viertel wohne ich."] },
-  "someone-stole-my-phone": { "text": "Man hat mir das Handy gestohlen.", "accepts": ["Mir wurde das Handy gestohlen."] }
+  "phone-stolen": { "text": "Man hat mir das Handy gestohlen.", "accepts": ["Mir wurde das Handy gestohlen."] }
  }
 }

@@ -16,8 +16,8 @@
   "to-draw": { "text": "zeichnen" },
   "swimming-pool": { "text": "Schwimmbad", "forms": { "pl": "die Schwimmbäder" }, "grammar": { "article": "das" } },
   "to-win": { "text": "gewinnen" },
-  "what-do-you-do-in-your-free-time": { "text": "Was machst du in deiner Freizeit?" },
-  "i-play-soccer": { "text": "Ich spiele Fußball." },
-  "do-you-like-to-dance": { "text": "Tanzt du gern?", "accepts": ["Tanzt du gerne?"] }
+  "your-free-time": { "text": "Was machst du in deiner Freizeit?" },
+  "play-soccer": { "text": "Ich spiele Fußball." },
+  "like-dancing": { "text": "Tanzt du gern?", "accepts": ["Tanzt du gerne?"] }
  }
 }

@@ -62,7 +62,7 @@
    "text": "Hodiaŭ ni finas la laboron je la 5-a.",
    "orders": ["Ni hodiaŭ finas la laboron je la 5-a."]
   },
-  "what-do-you-do-for-a-living": { "text": "Kian laboron vi faras?" },
+  "for-a-living": { "text": "Kian laboron vi faras?" },
   "im-a-cook": { "text": "Mi estas kuiristo.", "forms": { "f": "Mi estas kuiristino." } },
   "workplace": { "text": "oficejo" }
  }

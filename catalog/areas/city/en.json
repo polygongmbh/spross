@@ -20,6 +20,6 @@
   "to-steal": { "text": "to steal" },
   "is-there-a-bank-here": { "text": "Is there a bank here?" },
   "i-live-in-this-neighborhood": { "text": "I live in this neighborhood.", "accepts": ["I live in this neighbourhood."] },
-  "someone-stole-my-phone": { "text": "Someone stole my phone.", "accepts": ["My phone was stolen.", "My phone got stolen."] }
+  "phone-stolen": { "text": "Someone stole my phone.", "accepts": ["My phone was stolen.", "My phone got stolen."] }
  }
 }

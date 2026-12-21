@@ -17,7 +17,7 @@
   "to-dive": { "text": "plonĝi" },
   "to-fish": { "text": "fiŝkapti", "accepts": ["fiŝi"] },
   "can-you-swim": { "text": "Ĉu vi povas naĝi?", "accepts": ["Ĉu vi scipovas naĝi?"] },
-  "the-waves-are-too-high": { "text": "La ondoj estas tro altaj por naĝi." },
+  "high-waves": { "text": "La ondoj estas tro altaj por naĝi." },
   "we-sailed-to-the-island": { "text": "Ni velveturis al la insulo." }
  }
 }

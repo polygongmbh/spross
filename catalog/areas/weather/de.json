@@ -27,6 +27,6 @@
    "text": "Wegen des Regens bleiben wir zu Hause.",
    "orders": ["Wir bleiben wegen des Regens zu Hause."]
   },
-  "its-hot-in-summer": { "text": "Im Sommer ist es heiß." }
+  "hot-summer": { "text": "Im Sommer ist es heiß." }
  }
 }

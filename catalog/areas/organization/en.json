@@ -22,8 +22,8 @@
   "to-start": { "text": "to start" },
   "to-finish": { "text": "to finish" },
   "i-would-like-to-arrange-an-appointment": { "text": "I would like to arrange an appointment." },
-  "when-is-the-deadline": { "text": "When is the deadline?", "accepts": ["What's the deadline?"] },
-  "can-we-postpone-to-friday": { "text": "Can we postpone to Friday?", "accepts": ["Can we postpone until Friday?"] },
+  "ask-deadline": { "text": "When is the deadline?", "accepts": ["What's the deadline?"] },
+  "lets-postpone": { "text": "Can we postpone to Friday?", "accepts": ["Can we postpone until Friday?"] },
   "i-have-an-appointment-at-ten": { "text": "I have an appointment at ten.", "orders": ["At ten, I have an appointment."] },
   "ill-take-care-of-it": { "text": "I'll take care of it." }
  }

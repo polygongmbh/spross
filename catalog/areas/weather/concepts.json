@@ -26,5 +26,5 @@
   "emoji": "🌧️",
   "components": ["rain"]
  },
- { "slug": "its-hot-in-summer", "kind": "phrase", "emoji": "🌻", "components": ["summer"] }
+ { "slug": "hot-summer", "kind": "phrase", "emoji": "🌻", "components": ["summer"] }
 ]

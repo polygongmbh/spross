@@ -17,7 +17,7 @@
   "to-dive": { "text": "kupiga mbizi" },
   "to-fish": { "text": "kuvua samaki" },
   "can-you-swim": { "text": "Unajua kuogelea?", "accepts": ["Unaweza kuogelea?"] },
-  "the-waves-are-too-high": { "text": "Mawimbi ni makubwa mno kwa kuogelea." },
+  "high-waves": { "text": "Mawimbi ni makubwa mno kwa kuogelea." },
   "we-sailed-to-the-island": { "text": "Tulisafiri kwa meli hadi kisiwani." }
  }
 }

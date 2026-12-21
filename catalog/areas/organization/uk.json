@@ -22,8 +22,8 @@
   "to-start": { "text": "почина́ти" },
   "to-finish": { "text": "закі́нчувати" },
   "i-would-like-to-arrange-an-appointment": { "text": "Я хо́чу записа́тися на прийо́м." },
-  "when-is-the-deadline": { "text": "До коли́ трива́є строк?" },
-  "can-we-postpone-to-friday": { "text": "Чи мо́жемо перенести́ на п'я́тницю?" },
+  "ask-deadline": { "text": "До коли́ трива́є строк?" },
+  "lets-postpone": { "text": "Чи мо́жемо перенести́ на п'я́тницю?" },
   "i-have-an-appointment-at-ten": { "text": "У ме́не за́пис на деся́ту годи́ну.", "orders": ["На десяту годину у мене запис."] },
   "ill-take-care-of-it": { "text": "Я про це подба́ю.", "orders": ["Про це я подбаю."] }
  }

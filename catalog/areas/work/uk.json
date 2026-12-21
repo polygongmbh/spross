@@ -35,7 +35,7 @@
   "ill-send-the-doctors-note-right-away": { "text": "Я одра́зу надішлю́ вам лікарня́ний.", "orders": ["Я вам одразу надішлю лікарняний."] },
   "read-the-contract-carefully": { "text": "Прочитайте договір уважно!", "orders": ["Уважно прочитайте договір!"] },
   "we-knock-off-at-5": { "text": "Сього́дні закі́нчуємо о 5-ій.", "orders": ["Закінчуємо сьогодні о 5-ій."] },
-  "what-do-you-do-for-a-living": { "text": "Ким ви працю́єте?" },
+  "for-a-living": { "text": "Ким ви працю́єте?" },
   "im-a-cook": { "text": "Я ку́хар.", "forms": { "f": "Я ку́харка." } },
   "workplace": { "text": "о́фіс" }
  }

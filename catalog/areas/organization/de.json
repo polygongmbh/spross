@@ -25,11 +25,11 @@
    "text": "Ich möchte einen Termin vereinbaren.",
    "orders": ["Einen Termin möchte ich vereinbaren."]
   },
-  "when-is-the-deadline": {
+  "ask-deadline": {
    "text": "Bis wann läuft die Frist?",
    "accepts": ["Bis wann ist die Frist?", "Wann endet die Frist?"]
   },
-  "can-we-postpone-to-friday": {
+  "lets-postpone": {
    "text": "Können wir auf Freitag verschieben?",
    "orders": ["Wir können auf Freitag verschieben?"]
   },

@@ -48,7 +48,7 @@
    "text": "Leo tunamaliza kazi saa kumi na moja.",
    "orders": ["Tunamaliza kazi saa kumi na moja leo."]
   },
-  "what-do-you-do-for-a-living": { "text": "Unafanya kazi gani?" },
+  "for-a-living": { "text": "Unafanya kazi gani?" },
   "im-a-cook": { "text": "Mimi ni mpishi." },
   "workplace": { "text": "ofisi", "grammar": { "plural": "=" } }
  }

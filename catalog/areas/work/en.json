@@ -42,7 +42,7 @@
   },
   "read-the-contract-carefully": { "text": "Read the contract carefully!", "orders": ["Carefully, read the contract!"] },
   "we-knock-off-at-5": { "text": "We knock off at 5 today.", "orders": ["Today, we knock off at 5."] },
-  "what-do-you-do-for-a-living": { "text": "What do you do for a living?", "accepts": ["What do you do for work?"] },
+  "for-a-living": { "text": "What do you do for a living?", "accepts": ["What do you do for work?"] },
   "im-a-cook": { "text": "I'm a cook.", "accepts": ["I am a cook."] },
   "workplace": { "text": "office" }
  }

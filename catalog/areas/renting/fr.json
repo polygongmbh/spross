@@ -14,8 +14,8 @@
    "accepts": ["l'électricité"],
    "grammar": { "article": "l'", "gender": "f" }
   },
-  "there-is-no-electricity": { "text": "Il n'y a pas de courant.", "accepts": ["Il n'y a pas d'électricité."] },
-  "is-the-apartment-still-available": {
+  "no-electricity": { "text": "Il n'y a pas de courant.", "accepts": ["Il n'y a pas d'électricité."] },
+  "still-available": {
    "text": "L'appartement est encore libre ?",
    "accepts": ["Est-ce que l'appartement est encore libre ?"]
   }

@@ -14,7 +14,7 @@
  { "slug": "to-dive", "kind": "verb", "emoji": "🤿" },
  { "slug": "to-fish", "kind": "verb", "emoji": "🎣" },
  { "slug": "can-you-swim", "kind": "phrase", "emoji": "🏊", "components": ["to-swim"] },
- { "slug": "the-waves-are-too-high", "kind": "phrase", "components": ["wave", "to-swim"] },
+ { "slug": "high-waves", "kind": "phrase", "components": ["wave", "to-swim"] },
  {
   "slug": "we-sailed-to-the-island",
   "kind": "phrase",

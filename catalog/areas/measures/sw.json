@@ -8,7 +8,7 @@
   "meter": { "text": "mita", "grammar": { "plural": "=" } },
   "kilometer": { "text": "kilomita", "grammar": { "plural": "=" } },
   "degree-temperature": { "text": "nyuzi", "grammar": { "plural": "=" } },
-  "a-pair-of-shoes": { "text": "jozi ya viatu" },
-  "its-twenty-degrees": { "text": "Ni nyuzi ishirini." }
+  "pair-of-shoes": { "text": "jozi ya viatu" },
+  "twenty-degrees": { "text": "Ni nyuzi ishirini." }
  }
 }

@@ -8,7 +8,7 @@
   "meter": { "text": "метр" },
   "kilometer": { "text": "кіломе́тр" },
   "degree-temperature": { "text": "гра́дус" },
-  "a-pair-of-shoes": { "text": "па́ра череви́ків" },
-  "its-twenty-degrees": { "text": "Два́дцять гра́дусів." }
+  "pair-of-shoes": { "text": "па́ра череви́ків" },
+  "twenty-degrees": { "text": "Два́дцять гра́дусів." }
  }
 }

@@ -42,8 +42,8 @@
     "Je voudrais fixer un rendez-vous."
    ]
   },
-  "when-is-the-deadline": { "text": "Jusqu'à quand court le délai ?", "accepts": ["Quelle est la date limite ?"] },
-  "can-we-postpone-to-friday": {
+  "ask-deadline": { "text": "Jusqu'à quand court le délai ?", "accepts": ["Quelle est la date limite ?"] },
+  "lets-postpone": {
    "text": "Pouvons-nous reporter à vendredi ?",
    "accepts": ["Peut-on reporter à vendredi ?", "On peut reporter à vendredi ?"]
   },

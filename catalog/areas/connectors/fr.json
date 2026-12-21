@@ -34,7 +34,7 @@
   "although": { "text": "bien que" },
   "that-conj": { "text": "que" },
   "if-you-want": { "text": "Si tu veux, je t'aide.", "accepts": ["Si vous voulez, je vous aide."] },
-  "finally-youre-here": { "text": "Enfin, tu es là !", "accepts": ["Te voilà enfin !"] },
+  "finally-here": { "text": "Enfin, tu es là !", "accepts": ["Te voilà enfin !"] },
   "usually": { "text": "normalement" },
   "from-monday-to-friday": { "text": "Du lundi au vendredi." }
  }
