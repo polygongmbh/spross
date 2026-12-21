@@ -1,0 +1,9 @@
+{
+ "title": "Réactions",
+ "subtitle": "Pour que la conversation continue.",
+ "words": {
+  "of-course": { "text": "Bien sûr !" },
+  "exactly": { "text": "Exactement !" },
+  "really": { "text": "Vraiment ?" }
+ }
+}

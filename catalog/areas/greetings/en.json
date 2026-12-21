@@ -27,11 +27,7 @@
   "my-name-is": { "text": "My name is …" },
   "yes": { "text": "Yes." },
   "no": { "text": "No." },
-  "of-course": { "text": "Of course!" },
-  "exactly": { "text": "Exactly!" },
   "me-too": { "text": "Me too." },
-  "really": { "text": "Really?" },
-  "it-doesnt-matter": { "text": "It doesn't matter.", "accepts": ["It does not matter.", "Never mind."] },
   "just-a-moment": { "text": "Just a moment!", "accepts": ["One moment!"] }
  }
 }

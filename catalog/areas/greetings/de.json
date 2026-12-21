@@ -31,11 +31,7 @@
   "my-name-is": { "text": "Ich heiße …" },
   "yes": { "text": "Ja." },
   "no": { "text": "Nein." },
-  "of-course": { "text": "Natürlich!", "teaches": ["Klar!"] },
-  "exactly": { "text": "Genau!" },
   "me-too": { "text": "Ich auch." },
-  "really": { "text": "Wirklich?" },
-  "it-doesnt-matter": { "text": "Das macht nichts." },
   "just-a-moment": { "text": "Einen Moment!" }
  }
 }

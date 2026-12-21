@@ -48,11 +48,7 @@
   "my-name-is": { "text": "Mi chiamo …" },
   "yes": { "text": "Sì." },
   "no": { "text": "No." },
-  "of-course": { "text": "Certo!", "teaches": ["Naturalmente!"] },
-  "exactly": { "text": "Esatto!" },
   "me-too": { "text": "Anch'io." },
-  "really": { "text": "Davvero?" },
-  "it-doesnt-matter": { "text": "Non importa.", "accepts": ["Non fa niente."] },
   "just-a-moment": { "text": "Un attimo!", "accepts": ["Un momento!"] }
  }
 }

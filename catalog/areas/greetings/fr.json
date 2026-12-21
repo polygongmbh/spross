@@ -29,11 +29,7 @@
   "my-name-is": { "text": "Je m'appelle …" },
   "yes": { "text": "Oui.", "notes": { "fr": "Tu n'y vas pas ? — Si ! · Si, pas Oui." } },
   "no": { "text": "Non." },
-  "of-course": { "text": "Bien sûr !" },
-  "exactly": { "text": "Exactement !" },
   "me-too": { "text": "Moi aussi." },
-  "really": { "text": "Vraiment ?" },
-  "it-doesnt-matter": { "text": "Ce n'est pas grave.", "accepts": ["C'est pas grave."] },
   "just-a-moment": { "text": "Un instant !", "accepts": ["Un moment !"] }
  }
 }

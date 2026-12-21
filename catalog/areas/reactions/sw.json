@@ -1,0 +1,9 @@
+{
+ "title": "Miitikio",
+ "subtitle": "Mazungumzo yaendelee.",
+ "words": {
+  "of-course": { "text": "Bila shaka!" },
+  "exactly": { "text": "Hasa!", "teaches": ["Kabisa!"] },
+  "really": { "text": "Kweli?" }
+ }
+}

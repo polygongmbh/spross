@@ -42,11 +42,7 @@
   "my-name-is": { "text": "Mi nomiĝas …" },
   "yes": { "text": "Jes." },
   "no": { "text": "Ne." },
-  "of-course": { "text": "Kompreneble!" },
-  "exactly": { "text": "Ĝuste!" },
   "me-too": { "text": "Ankaŭ mi." },
-  "really": { "text": "Ĉu vere?" },
-  "it-doesnt-matter": { "text": "Ne gravas." },
   "just-a-moment": { "text": "Momenton!" }
  }
 }

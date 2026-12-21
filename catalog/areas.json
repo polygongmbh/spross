@@ -264,6 +264,10 @@
    "sw": "Undani",
    "uk": "Тонкощі"
   },
-  "areas": [{ "area": "grammar", "emoji": "📐" }, { "area": "idioms", "emoji": "🎭" }]
+  "areas": [
+   { "area": "reactions", "emoji": "👍" },
+   { "area": "grammar", "emoji": "📐" },
+   { "area": "idioms", "emoji": "🎭" }
+  ]
  }
 ]

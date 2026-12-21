@@ -1,0 +1,9 @@
+{
+ "title": "Reaktionen",
+ "subtitle": "Damit das Gespräch weiterläuft.",
+ "words": {
+  "of-course": { "text": "Natürlich!", "teaches": ["Klar!"] },
+  "exactly": { "text": "Genau!" },
+  "really": { "text": "Wirklich?" }
+ }
+}
