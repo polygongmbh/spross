@@ -151,7 +151,7 @@ private extension WatchAnswerEvent {
     }
 }
 
-private extension WatchRating {
+private extension ChoiceRating {
     var kernRating: Rating {
         switch self {
         case .again: return .again

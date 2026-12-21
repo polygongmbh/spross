@@ -2,10 +2,10 @@ import SwiftUI
 
 /// The one watch practice screen: a role-aware multiple-choice question over
 /// the due batch or a free-practice lap. Correctness + response time derive the
-/// FSRS rating (`WatchGrading`) — no self-grading. Instant feedback on four
+/// FSRS rating (`ChoiceClock`) — no self-grading. Instant feedback on four
 /// channels (green right / red wrong plus a red wash, a light click for a right
-/// answer and the retry buzz for a miss, a quick answer's speed marked on
-/// the tile — `WatchFeedback` — and the answered tile's verdict spoken as its
+/// answer and the retry buzz for a miss, a right answer's pace marked on
+/// the tile (`ChoiceClock.mark`), and the answered tile's verdict spoken as its
 /// accessibility value), then auto-advance.
 /// One progress indicator, in the title: a round counts to its end,
 /// free practice shows the answer streak (having no total to count toward).
@@ -172,11 +172,10 @@ struct WatchQuizView: View {
         .accessibilityValue(verdict(for: index, question))
     }
 
-    /// How quick the tap was, on the tile that earned it (`WatchFeedback`).
+    /// How quick or slow the tap was, on the tile that earned it (`ChoiceClock.mark`).
     @ViewBuilder
     private func ratingBadge(_ index: Int) -> some View {
-        if index == model.selectedIndex, let rating = model.lastRating,
-           let mark = WatchFeedback.speedMark(forRating: rating) {
+        if index == model.selectedIndex, let mark = model.paceMark {
             Text(mark)
                 .font(.system(size: 13))
                 // why: inset rather than offset out — a badge hanging past the

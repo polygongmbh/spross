@@ -23,6 +23,8 @@ struct DrillChoiceGrid: View {
     let answer: String
     /// What was picked, or nil while the question is still owed.
     let chosen: String?
+    /// The mark a right pick wears for its pace (kern `ChoiceGrading.pace`), nil where the pick is not timed.
+    var pace: String? = nil
     /// How one option is set on its tile, from the question's sizes where it is read as a picture.
     let font: (Theme.Prompt) -> Font
     /// What a screen reader hears in place of the bare text, where the bare
@@ -69,6 +71,7 @@ struct DrillChoiceGrid: View {
                             .fill(fill(state))
                     )
                     .overlay(alignment: .topTrailing) { mark(state) }
+                    .overlay(alignment: .topLeading) { paceMark(option) }
             }
         }
         .buttonStyle(ChipButtonStyle())
@@ -96,6 +99,16 @@ struct DrillChoiceGrid: View {
     private func mark(_ state: ChoiceTile) -> some View {
         if let mark = state.mark {
             markImage(mark)
+        }
+    }
+
+    @ViewBuilder
+    private func paceMark(_ option: String) -> some View {
+        if option == chosen, let pace {
+            Text(verbatim: pace)
+                .font(.footnote)
+                .padding(Theme.spacing.sm)
+                .accessibilityHidden(true)
         }
     }
 

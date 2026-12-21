@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.text.style.TextAlign
@@ -55,6 +56,8 @@ fun DrillChoiceGrid(
     answer: String,
     /** What was picked, or null while the question is still owed. */
     chosen: String?,
+    /** The mark a right pick wears for its pace (kern `ChoiceGrading.pace`), null where the pick is not timed. */
+    pace: String? = null,
     /** How one option is set on its tile. */
     optionStyle: TextStyle,
     chrome: Chrome,
@@ -73,7 +76,7 @@ fun DrillChoiceGrid(
         for (row in options.chunked(2)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
                 for (option in row) {
-                    Tile(option, answer, chosen, optionStyle, chrome, describe(option), held,
+                    Tile(option, answer, chosen, pace.takeIf { option == chosen }, optionStyle, chrome, describe(option), held,
                         Modifier.weight(1f)) { if (held) onShowOptions() else onPick(option) }
                 }
                 // why: an odd last row keeps the grid's column width instead of stretching
@@ -89,6 +92,7 @@ private fun Tile(
     option: String,
     answer: String,
     chosen: String?,
+    pace: String?,
     optionStyle: TextStyle,
     chrome: Chrome,
     described: String?,
@@ -143,6 +147,10 @@ private fun Tile(
             // why: pinned to the tile's corner rather than appended after the word, and
             // faded in rather than snapping in alongside the fill.
             mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).size(20.dp).alpha(markAlpha)) }
+            pace?.let {
+                Text(it, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.align(Alignment.TopStart).alpha(markAlpha).clearAndSetSemantics {})
+            }
             if (!faceShows) CardTurn.BackMark()
         }
     }

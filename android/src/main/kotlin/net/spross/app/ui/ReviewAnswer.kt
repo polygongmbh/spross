@@ -63,6 +63,7 @@ fun ReviewAnswer(
             options = options,
             answer = answer,
             chosen = flow.state.tilesChosen,
+            pace = flow.state.choicePace?.mark,
             optionStyle = MaterialTheme.typography.titleMedium,
             chrome = chrome,
             held = flow.state.optionsHeld,

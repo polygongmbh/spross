@@ -5,8 +5,8 @@ import WatchKit
 
 /// Watch app state: holds the latest phone snapshot and drains it as a graded
 /// multiple-choice run. Each tap is scored from correctness + response time
-/// (`WatchGrading`), answered back in the shape of that rating (`WatchFeedback`
-/// — a haptic always, a red wash on a miss), and queued to the phone as an FSRS
+/// (`ChoiceClock`), answered back in the shape of that rating
+/// (a haptic always, a red wash on a miss), and queued to the phone as an FSRS
 /// review. No watch-local FSRS — the phone reschedules; an answered card simply
 /// leaves the local due list until the next snapshot.
 ///
@@ -34,8 +34,11 @@ final class WatchModel {
     /// The tapped option index; non-nil freezes the tiles into feedback state.
     private(set) var selectedIndex: Int?
     /// The rating the last tap earned (raw FSRS 1–4), for the tile's badge —
-    /// the quiz marks a quick one's speed, never names it (`WatchFeedback`).
-    private(set) var lastRating: WatchRating?
+    /// the quiz marks its pace, never names it.
+    private(set) var lastRating: ChoiceRating?
+
+    /// The pace mark the last pick wears on its tile (`ChoiceClock.mark`).
+    var paceMark: String? { lastRating.flatMap { snapshot?.grading.mark(for: $0) } }
     /// False while a prompt stands alone for its recall pause
     /// (kern `ChoiceGrading.recallPauseMs`); a tap or the pause running out shows the options.
     private(set) var optionsShown = true
@@ -194,7 +197,8 @@ final class WatchModel {
         lastRating = rating
         // why: every answer answers back, and in the shape of the rating it
         // earned — a silent correct tap would feel the same as no tap at all.
-        WKInterfaceDevice.current().play(WatchFeedback.haptic(forRating: rating))
+        // why: a right answer comes all the time, so it gets the lightest tap there is; a miss gets the gentler of the two miss types.
+        WKInterfaceDevice.current().play(rating == .again ? .retry : .click)
         if !correct { raiseWrongFlash() }
 
         connectivity.send(WatchAnswerEvent(cardId: id, rating: rating, date: Date(), correct: correct,

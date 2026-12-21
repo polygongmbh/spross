@@ -9,7 +9,7 @@ import Foundation
 /// elapsed time stays honest.
 struct WatchAnswerEvent: Sendable, Equatable {
     var cardId: String
-    var rating: WatchRating
+    var rating: ChoiceRating
     var date: Date
     var correct: Bool?
     var elapsedMs: Int?
@@ -46,7 +46,7 @@ struct WatchAnswerEvent: Sendable, Equatable {
         guard let entries = userInfo[Key.events] as? [[String: Any]] else { return [] }
         return entries.compactMap { entry in
             guard let cardId = entry[Key.cardId] as? String,
-                  let name = entry[Key.rating] as? String, let rating = WatchRating(rawValue: name),
+                  let name = entry[Key.rating] as? String, let rating = ChoiceRating(rawValue: name),
                   let date = entry[Key.date] as? Date else { return nil }
             return WatchAnswerEvent(cardId: cardId, rating: rating, date: date,
                                     correct: entry[Key.correct] as? Bool,

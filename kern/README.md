@@ -206,6 +206,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
   never a word that would answer the prompt too.
   `ChoiceGrading` books Again for a wrong pick, and a right one by the clock from the tiles' arrival: Easy when fast, Hard when far too slow, else Good (section 5 on Hard),
+  and the picked tile wears its pace (`ChoicePace`: a bolt for Easy, an hourglass for Hard) on the phones and the watch alike,
   one table with the watch, so Easy is earned rather than chosen;
   a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 

@@ -18,6 +18,7 @@ import net.spross.kern.model.emojiCue
 import net.spross.kern.model.presentationRole
 import net.spross.kern.model.recognitionPromptForm
 import net.spross.kern.session.ChoiceGrading
+import net.spross.kern.session.ChoicePace
 import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.MultipleChoice
 import net.spross.kern.session.SharedForms
@@ -37,7 +38,7 @@ import net.spross.kern.trainer.letters
  * cannot hold.
  */
 object WatchSnapshotBuilder {
-    const val SCHEMA_VERSION: Int = 9
+    const val SCHEMA_VERSION: Int = 10
     const val ENTRY_CAP: Int = 120
 
     /**
@@ -114,7 +115,10 @@ object WatchSnapshotBuilder {
             pair = "${state.joinStamp.source}-${state.joinStamp.target}",
             generated = nowEpochMillis,
             entries = entries.map { offer(it, state, options, shared, prompts) },
-            grading = WatchGradingDto(ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR, ChoiceGrading.HARD_FACTOR),
+            grading = ChoiceClockDto(
+                ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR, ChoiceGrading.HARD_FACTOR,
+                ChoicePace.Quick.mark, ChoicePace.Slow.mark,
+            ),
         )
     }
 
@@ -206,7 +210,7 @@ internal data class WatchSnapshotDoc(
     val pair: String,
     val generated: Long,
     val entries: List<WatchEntryDto>,
-    val grading: WatchGradingDto,
+    val grading: ChoiceClockDto,
 )
 
 /**
@@ -214,7 +218,14 @@ internal data class WatchSnapshotDoc(
  * the rating the schedule books is the phone's, from the facts the answer event carries.
  */
 @Serializable
-internal data class WatchGradingDto(val baseMs: Long, val perCharMs: Long, val easyFactor: Double, val hardFactor: Double)
+internal data class ChoiceClockDto(
+    val baseMs: Long,
+    val perCharMs: Long,
+    val easyFactor: Double,
+    val hardFactor: Double,
+    val quickMark: String,
+    val slowMark: String,
+)
 
 /**
  * One drainable card with both sides. [nextRole] "produce": prompt [sourceText],

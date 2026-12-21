@@ -42,6 +42,13 @@ object ChoiceGrading {
      */
     fun recallPauseMs(promptChars: Int): Long = budgetMs(promptChars)
 
+    /** The mark a right pick wears for its pace, on the phones and the watch alike; Good, the usual pace, wears none. */
+    fun pace(rating: Rating): ChoicePace? = when (rating) {
+        Rating.Easy -> ChoicePace.Quick
+        Rating.Hard -> ChoicePace.Slow
+        else -> null
+    }
+
     /** Again when wrong; else by the time since the options appeared, against the reading window of [optionChars]. */
     fun rating(correct: Boolean, elapsedMs: Long, optionChars: Int): Rating = when {
         !correct -> Rating.Again
@@ -49,4 +56,10 @@ object ChoiceGrading {
         elapsedMs <= budgetMs(optionChars) * HARD_FACTOR -> Rating.Good
         else -> Rating.Hard
     }
+}
+
+/** A right pick's pace beyond the usual, drawn as [mark] on the picked tile: it says why a pick earned more or less than Good. */
+enum class ChoicePace(val mark: String) {
+    Quick("⚡"),
+    Slow("⏳"),
 }

@@ -210,6 +210,10 @@ data class TurnState(
     val tilesChosen: String?
         get() = if (revealed) chosen ?: "" else null
 
+    /** The pace mark a right pick wears on its tile ([ChoiceGrading.pace]). */
+    val choicePace: ChoicePace?
+        get() = if (revealed && chosen != null && chosen == choices?.answer) pendingRating?.let(ChoiceGrading::pace) else null
+
     /**
      * The word the card owes back is on screen and the turn is waiting on the learner:
      * either the card carries it, or an [TurnFeedback.Almost] hold's correction does.
