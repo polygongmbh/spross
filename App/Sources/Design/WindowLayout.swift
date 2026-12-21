@@ -41,8 +41,9 @@ struct PanesReader<Content: View>: View {
         }
         // The proxy's size stops at the safe area, so the window is its width plus the insets.
         .onGeometryChange(for: PaneMeasure.self) { proxy in
-            PaneMeasure(width: proxy.size.width,
-                        leading: proxy.safeAreaInsets.leading, trailing: proxy.safeAreaInsets.trailing)
+            // Whole points: a sheet's padding beside the bar shifts the insets by a sub-point remainder each pass.
+            PaneMeasure(width: proxy.size.width.rounded(),
+                        leading: proxy.safeAreaInsets.leading.rounded(), trailing: proxy.safeAreaInsets.trailing.rounded())
         } action: { measure = $0 }
     }
 }
@@ -160,7 +161,8 @@ private struct ClearsWindowBars: ViewModifier {
         content
             .safeAreaPadding(covered)
             // why: the sheet's move to its placement lays nothing out again, so only its geometry sees it.
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { safeArea = $0 }
+            // Whole points, since the padding moves the frame by a sub-point remainder that otherwise never settles.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global).integral } action: { safeArea = $0 }
             .background { WindowSafeAreaProbe { windowSafeArea = $0 }.ignoresSafeArea() }
     }
 }
