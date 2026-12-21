@@ -217,7 +217,6 @@ class MemoryGameTests {
         assertEquals(MemorySize.entries, pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
     }
 
-    /** On an open board every card shows, a second tap lets a picked card go, and a miss is let go sooner. */
     /** A board takes the largest size its words fill: nine words fill eight pairs. */
     @Test
     fun aBoardTakesTheLargestSizeItsWordsFill() {
@@ -234,6 +233,7 @@ class MemoryGameTests {
         assertEquals(MemoryFaces.Pictures, open.faces)
     }
 
+    /** On an open board every card shows, a second tap lets a picked card go, and a miss is let go sooner. */
     @Test
     fun anOpenBoardIsPlayedByPicking() {
         val open = assertNotNull(MemoryPool.of(null, box()).deal(setup().seating(0), seed = 1))
