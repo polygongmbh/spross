@@ -5,7 +5,6 @@
   "celebration": { "text": "fiesta", "teaches": ["celebración"], "grammar": { "article": "la" } },
   "to-celebrate": { "text": "celebrar" },
   "birthday": { "text": "cumpleaños", "grammar": { "article": "el", "plural": "=" } },
-  "birthday-party": { "text": "fiesta de cumpleaños", "grammar": { "article": "la" } },
   "gift": { "text": "regalo", "grammar": { "article": "el" } },
   "to-give-a-present": { "text": "regalar" },
   "to-congratulate": { "text": "felicitar" },

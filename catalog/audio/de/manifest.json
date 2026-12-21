@@ -11302,30 +11302,6 @@
       "sha256": "623508e367201305c54d22abee4c2a78788680df0bdd806958b790929a6f3722",
       "source": "De-Geburtstage.ogg"
     },
-    "geburtstagsfeier": {
-      "author": "Jeuwre",
-      "end": 1970,
-      "file": "words/geburtstagsfeier.mp3",
-      "gain": -0.2,
-      "lead": 440,
-      "matches": "geburtstagsfeier",
-      "mos": 3.37,
-      "pesq": 3.84,
-      "sha256": "aea4e86b812c2a7ab1fdcbffa3f88cbe7e8073f842336b59b54184951ab4184b",
-      "source": "De-Geburtstagsfeier.ogg"
-    },
-    "geburtstagsfeiern": {
-      "author": "Jeuwre",
-      "end": 2340,
-      "file": "words/geburtstagsfeiern.mp3",
-      "gain": -3.9,
-      "lead": 440,
-      "matches": "geburtstagsfeiern",
-      "mos": 3.13,
-      "pesq": 3.68,
-      "sha256": "7d2841e318aec50836cf9dd2ad3415ee2fb0d347feab11e447dc7a095f5b339b",
-      "source": "De-Geburtstagsfeiern.ogg"
-    },
     "geburtsurkunde": {
       "author": "Jeuwre",
       "end": 1920,

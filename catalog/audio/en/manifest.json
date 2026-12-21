@@ -2233,18 +2233,6 @@
       "sha256": "b580fa11b885225da6503219288f543d42214e0d3197fda30687d695e3a8ba1a",
       "source": "En-us-birthday.ogg"
     },
-    "birthday party": {
-      "author": "Flame, not lame",
-      "file": "words/birthday_party.mp3",
-      "gain": 6.4,
-      "gate": -79.2,
-      "lead": 180,
-      "matches": "birthday party",
-      "mos": 3.03,
-      "pesq": 3.07,
-      "sha256": "83c8336fbd8bb0b0a5894368295af6cc79b374ae5758a65aa80d4b579b166def",
-      "source": "LL-Q1860 (eng)-Flame, not lame-birthday party.wav"
-    },
     "black": {
       "author": "Wodencafe",
       "file": "words/black.mp3",

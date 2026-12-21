@@ -10,11 +10,6 @@
   },
   "to-celebrate": { "text": "feiern" },
   "birthday": { "text": "Geburtstag", "forms": { "pl": "die Geburtstage" }, "grammar": { "article": "der" } },
-  "birthday-party": {
-   "text": "Geburtstagsfeier",
-   "forms": { "pl": "die Geburtstagsfeiern" },
-   "grammar": { "article": "die" }
-  },
   "gift": { "text": "Geschenk", "forms": { "pl": "die Geschenke" }, "grammar": { "article": "das" } },
   "to-give-a-present": { "text": "schenken" },
   "to-congratulate": { "text": "gratulieren" },

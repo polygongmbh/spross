@@ -5,7 +5,6 @@
   "celebration": { "text": "festa", "grammar": { "article": "la" } },
   "to-celebrate": { "text": "festeggiare" },
   "birthday": { "text": "compleanno", "grammar": { "article": "il" } },
-  "birthday-party": { "text": "festa di compleanno", "grammar": { "article": "la" } },
   "gift": { "text": "regalo", "grammar": { "article": "il" } },
   "to-give-a-present": { "text": "regalare" },
   "to-congratulate": { "text": "congratularsi" },

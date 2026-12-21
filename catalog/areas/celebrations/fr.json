@@ -9,7 +9,6 @@
    "accepts": ["l'anniversaire"],
    "grammar": { "article": "l'", "gender": "m" }
   },
-  "birthday-party": { "text": "fête d'anniversaire", "grammar": { "article": "la" } },
   "gift": { "text": "cadeau", "grammar": { "article": "le" } },
   "to-give-a-present": { "text": "offrir" },
   "to-congratulate": { "text": "féliciter" },

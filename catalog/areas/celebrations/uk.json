@@ -5,7 +5,6 @@
   "celebration": { "text": "свя́то", "teaches": ["святкува́ння"] },
   "to-celebrate": { "text": "святкува́ти" },
   "birthday": { "text": "день наро́дження", "forms": { "pl": "дні наро́дження" } },
-  "birthday-party": { "text": "святкува́ння дня наро́дження" },
   "gift": { "text": "подару́нок" },
   "to-give-a-present": { "text": "дарува́ти" },
   "to-congratulate": { "text": "віта́ти", "accepts": ["поздоровляти"] },
