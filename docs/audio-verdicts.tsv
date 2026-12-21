@@ -687,3 +687,25 @@ date	lang	word	speaker	source	sha256	verdict	note	mos	context	heard_on
 2026-12-15	es	preocupación	Marreromarco	LL-Q1321 (spa)-Marreromarco-preocupación.wav	26f0b3548e8169e7bbc1df0fa2f312a71a54254affe5a3f9f2a4bd71fc9b30ef	okay			2026-12-13 Marreromarco ruling recheck	AirPods Pro
 2026-12-15	es	contratar	Marreromarco	LL-Q1321 (spa)-Marreromarco-contratar.wav	9463f20b9d7ef814c2b9d0a384f11ef9002b1a108faf5abe6db3d72b4b2b66e4	okay			2026-12-13 Marreromarco ruling recheck	AirPods Pro
 2026-12-15	es	viva	Marreromarco	LL-Q1321 (spa)-Marreromarco-viva.wav	6d2f35dcd6418613a1c877a5f8331a3565098c1799a06f310c3b546cb70480d2	okay			2026-12-13 Marreromarco ruling recheck	AirPods Pro
+2026-12-21	de	passieren	Jeuwre	De-passieren2.ogg	73e193b1b6662a6d622959a275edb7b76750b3b8c394a4427fb37a3c713a1c86	good		3.03	2026-12-21 by word (words, mos 3.03)	MacBook Air Speakers
+2026-12-21	de	oben	Jeuwre	De-oben2.ogg	389da04b8135ceafbfb14716d3759d765b6f7d274a7f249794afcc5745af073a	good		3.07	2026-12-21 by word (words, mos 3.07)	MacBook Air Speakers
+2026-12-21	sw	juu	Waithera Were	Sw-ke-juu.flac	f4422bc1b6768ba994b46b097082d75cf55f0da75513d07a26b3a671e6ebf9f2	good		2.73	2026-12-21 by word (words, mos 2.73)	MacBook Air Speakers
+2026-12-21	sw	la	Ismail Ibn Ahmed	LL-Q7838 (swa)-Ismail Ibn Ahmed-la.wav	3b2ba7a187cb0c99a16241bbddb27c3fcc9367e2b0083bd0d51b91832b83a5ba	okay	a bit crackly	2.87	2026-12-21 by word (words, mos 2.87)	MacBook Air Speakers
+2026-12-21	sw	kuwa	Ismail Ibn Ahmed	LL-Q7838 (swa)-Ismail Ibn Ahmed-kuwa.wav	981b21c4bab12efa7bb8005b096000739b967d86025c9cfa1d75c9061ea27bc3	okay		2.95	2026-12-21 by word (words, mos 2.95)	MacBook Air Speakers
+2026-12-21	sw	penda	Waithera Were	Sw-ke-penda.flac	fbfa7b42bb49800508474c0884a2661a4dcf1b29440a7cc38003a49eb7588f97	good		2.72	2026-12-21 by word (words, mos 2.72)	MacBook Air Speakers
+2026-12-21	sw	shughulikia	Waithera Were	Sw-ke-shughulikia.flac	34554b112cf859756c2748919f26febff52f7394d960cb0150be1d0ed8f2c316	good		2.47	2026-12-21 by word (words, mos 2.47)	MacBook Air Speakers
+2026-12-21	de	polizisten	Jeuwre	De-Polizisten2.ogg	a7b328257b2cc2e5016f834855e9501108bd1d43349b630301f6bfc76d48abcd	good		3.16	2026-12-21 by word (words, mos 3.16)	MacBook Air Speakers
+2026-12-21	de	grün	Jeuwre	De-Grün.ogg	6826581d0380c312ea000643bb7d33ddd367904eb25dd4eef2da8c13a678411a	good		3.01	2026-12-21 by word (words, mos 3.01)	MacBook Air Speakers
+2026-12-21	de	Polen	Jeuwre	De-polen.ogg	c18e7bff3e92c2e64371e722a570c7988ae8b18226c9e5f8fe35fc5bc0eb7541	good		2.71	2026-12-21 by word (countries, mos 2.71)	MacBook Air Speakers
+2026-12-21	en	soccer	StalJosA	LL-Q1860 (eng)-StalJosA-Soccer.wav	32b086062e32e3532322262fb142c920140e4419f9e2b5ca54424391cd0857d1	mediocre	s is cut off	2.72	2026-12-21 by word (words, mos 2.72)	MacBook Air Speakers
+2026-12-21	en	old	Nattes à chat	LL-Q1860 (eng)-Nattes à chat-old.wav	fe5105bd877cc1072c9a11df34ec8e49c81fc13d36a1e74ededce30ae5bc5d1c	great		2.75	2026-12-21 by word (words, mos 2.75)	MacBook Air Speakers
+2026-12-21	en	we	Wodencafe	LL-Q1860 (eng)-Wodencafe-we.wav	92628de293bbce4cb8f49e10bc80ca3d865133d5716b2d01311138ce16676f2f	good		3.02	2026-12-21 by word (words, mos 3.02)	MacBook Air Speakers
+2026-12-21	fr	pomme	LoquaxFR	LL-Q150 (fra)-LoquaxFR-pomme.wav	638cb2fc9c6c6a540c00636de00ea9741b72e3d98ad298214a840785ac68e9c7	good		2.73	2026-12-21 by word (words, mos 2.73)	MacBook Air Speakers
+2026-12-21	fr	doux	Sartus85	LL-Q150 (fra)-Sartus85-doux.wav	9d84ef518c18a6cb20ceb7559bbe51337d47a006e2fcf79491a4b90f3a3399c3	good		2.59	2026-12-21 by word (words, mos 2.59)	MacBook Air Speakers
+2026-12-21	fr	son	Sartus85	LL-Q150 (fra)-Sartus85-son.wav	38b369af592234c6feb13918788d71db2e3a542d8cdbb97aaa3aae928ba2610b	good		2.80	2026-12-21 by word (words, mos 2.8)	MacBook Air Speakers
+2026-12-21	fr	équipe	LoquaxFR	LL-Q150 (fra)-LoquaxFR-équipe.wav	2eb306395b6d412a2cb26cd40b8bc0393582b72a8111f80d1ea2d3fbf15522e0	okay		3.01	2026-12-21 by word (words, mos 3.01)	MacBook Air Speakers
+2026-12-21	es	ministro	Precision27	LL-Q1321 (spa)-Precision27-ministro.wav	badb92dc3e055193a9f5f9454b656b9b5bd9a156d3a5ff998a64cf5218e11f9e	okay		1.88	2026-12-21 by word (words, mos 1.88)	MacBook Air Speakers
+2026-12-21	es	alto	GlyphEnjoyer	LL-Q1321 (spa)-GlyphEnjoyer-alto.wav	9cd843c7f8977efcb90220b364e4fe0803c0ae265a1016463ed845f34e65e753	good		2.71	2026-12-21 by word (words, mos 2.71)	MacBook Air Speakers
+2026-12-21	it	magro	Valeriocd	It-magro.oga	cac1d42977780c6052cebbfc2e587e75e761427dc151f42a98ba3d600dfb14d3	mediocre		2.72	2026-12-21 by word (words, mos 2.72)	MacBook Air Speakers
+2026-12-21	it	ciao	XANA000	LL-Q652 (ita)-XANA000-ciao.wav	b6418c3b63b27b8e3c6ff3ae318ad41e91b2e24b912bb4acd1a101713c8a93a8	okay		2.56	2026-12-21 by word (words, mos 2.56)	MacBook Air Speakers
+2026-12-21	eo	kiu	Robin van der Vliet	LL-Q143 (epo)-Robin van der Vliet-kiu.wav	4b9be51275ee64d888233694f08d40934ed03ff57060ada4f712c5685a271bdd	okay		3.01	2026-12-21 by word (words, mos 3.01)	MacBook Air Speakers
