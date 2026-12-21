@@ -80,7 +80,6 @@
    "text": "Il portatile non si carica più.",
    "accepts": ["Il portatile non carica più.", "Il computer portatile non si carica più."]
   },
-  "the-internet-is-gone": { "text": "Qui non c'è internet.", "accepts": ["Non c'è internet.", "Internet non funziona."] },
   "it-works": { "text": "Funziona.", "accepts": ["Ora funziona.", "Funziona di nuovo."] },
   "i-have-a-lot-to-do": { "text": "Ho molto da fare." },
   "send-him-the-email": { "text": "Mandagli l'e-mail.", "accepts": ["Inviagli l'e-mail.", "Mandagli la mail."] },

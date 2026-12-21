@@ -35,7 +35,6 @@
   },
   "counseling": { "text": "Beratung", "forms": { "pl": "die Beratungen" }, "grammar": { "article": "die" } },
   "skills": { "text": "Kenntnisse", "grammar": { "article": "die", "plural": "only" } },
-  "to-finish-training": { "text": "die Ausbildung abschließen" },
   "she-completed-her-training-in-2015": {
    "text": "Sie hat ihre Ausbildung 2015 abgeschlossen.",
    "orders": ["2015 hat sie ihre Ausbildung abgeschlossen."]

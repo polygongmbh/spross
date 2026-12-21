@@ -83,10 +83,6 @@
    "text": "L'ordinateur portable ne charge plus.",
    "accepts": ["L'ordinateur portable ne se recharge plus.", "Le portable ne charge plus."]
   },
-  "the-internet-is-gone": {
-   "text": "Il n'y a pas d'internet ici.",
-   "accepts": ["Il n'y a pas d'internet.", "Il n'y a plus d'internet."]
-  },
   "it-works": { "text": "Ça marche.", "accepts": ["Ça fonctionne.", "Ça remarche."] },
   "i-have-a-lot-to-do": { "text": "J'ai beaucoup à faire.", "accepts": ["J'ai beaucoup de choses à faire."] },
   "send-him-the-email": { "text": "Envoie-lui l'e-mail.", "accepts": ["Envoie-lui le mail.", "Envoie-lui le courriel."] },

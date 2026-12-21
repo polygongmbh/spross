@@ -27,10 +27,6 @@
   "further-training": { "text": "formazione continua", "grammar": { "article": "la" } },
   "counseling": { "text": "consulenza", "grammar": { "article": "la" } },
   "skills": { "text": "conoscenze", "grammar": { "article": "le", "plural": "only" } },
-  "to-finish-training": {
-   "text": "finire la formazione",
-   "accepts": ["completare la formazione", "terminare la formazione"]
-  },
   "she-completed-her-training-in-2015": {
    "text": "Ha finito la sua formazione nel 2015.",
    "accepts": ["Lei ha finito la sua formazione nel 2015."],

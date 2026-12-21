@@ -44,10 +44,6 @@
   "im-in-a-meeting": { "text": "Ich bin in einem Meeting." },
   "dont-disturb-me": { "text": "Stör mich nicht!", "accepts": ["Nicht stören!"] },
   "the-laptop-wont-charge-anymore": { "text": "Der Laptop lädt nicht mehr." },
-  "the-internet-is-gone": {
-   "text": "Hier gibt es kein Internet.",
-   "accepts": ["Wir haben kein Internet.", "Das Internet ist weg."]
-  },
   "it-works": { "text": "Es funktioniert.", "accepts": ["Es geht wieder."] },
   "i-have-a-lot-to-do": { "text": "Ich habe viel zu tun." },
   "send-him-the-email": { "text": "Schick ihm die E-Mail." },

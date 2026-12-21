@@ -59,10 +59,6 @@
    "accepts": ["La portebla komputilo ne plu ŝargiĝas."],
    "orders": ["Ne plu ŝargiĝas la tekokomputilo."]
   },
-  "the-internet-is-gone": {
-   "text": "Ĉi tie ne estas interreto.",
-   "accepts": ["Ne estas interreto.", "La interreto malaperis."]
-  },
   "it-works": { "text": "Ĝi funkcias.", "accepts": ["Ĝi denove funkcias.", "Funkcias."] },
   "i-have-a-lot-to-do": {
    "text": "Mi havas multon por fari.",

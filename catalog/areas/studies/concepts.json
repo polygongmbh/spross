@@ -11,12 +11,11 @@
  { "slug": "further-training", "kind": "noun", "emoji": "📈" },
  { "slug": "counseling", "kind": "noun" },
  { "slug": "skills", "kind": "noun" },
- { "slug": "to-finish-training", "kind": "verb", "emoji": "🏁" },
  {
   "slug": "she-completed-her-training-in-2015",
   "kind": "phrase",
   "emoji": "🏁",
-  "components": ["vocational-training", "to-finish-training"]
+  "components": ["vocational-training"]
  },
  { "slug": "are-you-doing-an-internship", "kind": "phrase", "components": ["internship"] },
  { "slug": "the-lecture-is-canceled-today", "kind": "phrase", "components": ["lecture"] },

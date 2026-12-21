@@ -82,7 +82,6 @@
    "accepts": ["El portátil ya no se carga.", "El ordenador portátil ya no carga."],
    "orders": ["Ya no carga el portátil."]
   },
-  "the-internet-is-gone": { "text": "Aquí no hay internet.", "accepts": ["No hay internet.", "No hay wifi."] },
   "it-works": { "text": "Funciona.", "accepts": ["Ya funciona.", "Sí funciona."] },
   "i-have-a-lot-to-do": { "text": "Tengo mucho que hacer." },
   "send-him-the-email": {

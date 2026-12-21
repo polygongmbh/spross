@@ -14,7 +14,6 @@
   "further-training": { "text": "further training", "accepts": ["continuing education"] },
   "counseling": { "text": "counseling", "accepts": ["counselling", "guidance", "advice"] },
   "skills": { "text": "skills", "accepts": ["knowledge"], "grammar": { "plural": "only" } },
-  "to-finish-training": { "text": "to complete the training", "accepts": ["to finish the training"] },
   "she-completed-her-training-in-2015": {
    "text": "She completed her training in 2015.",
    "accepts": ["She finished her training in 2015."],

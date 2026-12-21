@@ -36,7 +36,6 @@
   "further-training": { "text": "formation continue", "grammar": { "article": "la" } },
   "counseling": { "text": "conseil", "accepts": ["orientation"], "grammar": { "article": "le" } },
   "skills": { "text": "connaissances", "grammar": { "article": "les", "gender": "f", "plural": "only" } },
-  "to-finish-training": { "text": "terminer la formation", "accepts": ["finir la formation"] },
   "she-completed-her-training-in-2015": {
    "text": "Elle a terminé sa formation en 2015.",
    "orders": ["En 2015, elle a terminé sa formation."]
