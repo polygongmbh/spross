@@ -13,7 +13,7 @@ package net.spross.kern.box
  * answer does not read as landed while a genuinely known-on-sight Easy one does.
  * That gap is the whole point: a first answer of Good is as easily an emoji
  * recognized as a word recalled, and the word keeps its support until a second
- * answer says otherwise — where Easy, which only a fast right pick or a clean typed answer
+ * answer says otherwise — where Easy, which only a fast right pick
  * can earn ([net.spross.kern.session.ChoiceGrading]), clears the bar on the spot.
  *
  * This bar alone gates presentation support.
