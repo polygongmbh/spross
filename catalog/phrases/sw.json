@@ -50,14 +50,8 @@
    "text": "Ninajifunza {language} tangu mwaka {slot}.",
    "notes": { "de": "Jahreszahl als Kardinalzahl gelesen — mwaka = Jahr" }
   },
-  "repeat-the-year": {
-   "text": "Rudia, tafadhali: {slot}.",
-   "accepts": ["Tafadhali rudia: {slot}."],
-   "notes": {
-    "de": "Diktat-Rahmen ohne „Datum“: mwaka/tarehe vor der blanken Kardinalzahl liest sich nicht als Jahresangabe."
-   }
-  },
-  "write-the-year": { "text": "Andika, tafadhali: {slot}.", "accepts": ["Tafadhali andika: {slot}."] },
+  "repeat-the-year": { "text": "Rudia mwaka, tafadhali: {slot}.", "accepts": ["Tafadhali rudia mwaka: {slot}."] },
+  "write-the-year": { "text": "Andika mwaka, tafadhali: {slot}.", "accepts": ["Tafadhali andika mwaka: {slot}."] },
   "my-phone-number-is": { "text": "Namba yangu ya simu ni {slot}." }
  }
 }
