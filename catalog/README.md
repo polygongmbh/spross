@@ -14,6 +14,10 @@ Wiktionary dumps, FreeDict and Tatoeba, inventoried in its `reference/README.md`
 - A **concept** is language-neutral:
   a `slug`, a `kind` (`noun` | `verb` | `adjective` | `phrase` | `idiom`), and an optional `emoji`.
   Words and phrases live in one ordered list.
+  A slug is short and names the card's core, so rewording a phrase keeps it:
+  the slug is the schedule key, and renaming it restarts the card for every learner who has it.
+  A phrase's slug names its topic in two or three words, free of details a rewording could change;
+  a one-word phrase takes its word as slug, since a word card for it would only duplicate the phrase.
 - A **realization** is one concept rendered in one language (`text` + grammar + notes).
 - A **pair** (any two of the languages `languages.json` declares) is a **runtime join** on slug —
   never stored.
