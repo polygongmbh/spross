@@ -53,6 +53,19 @@
       "source": "Fr-l'élection.ogg",
       "word": "élection"
     },
+    "la barbe": {
+      "author": "LoquaxFR",
+      "file": "articles/la_barbe.mp3",
+      "gain": 2.2,
+      "gate": -89.1,
+      "lead": 180,
+      "matches": "la barbe",
+      "mos": 2.84,
+      "pesq": 3.74,
+      "sha256": "593205222a1a8b70e930526f9f5d9781ecd59d3664c481cda5ae2b3ac48cfa55",
+      "source": "LL-Q150 (fra)-LoquaxFR-la barbe.wav",
+      "word": "barbe"
+    },
     "la bouche": {
       "author": "Julien Baley",
       "end": 1320,
@@ -300,24 +313,17 @@
     "0x010C": "CC BY-SA 4.0",
     "Adem M.": "CC BY-SA 4.0",
     "Aemines1": "CC BY-SA 4.0",
-    "Aemines5": "CC BY 4.0",
-    "Ash Crow": "CC BY-SA 4.0",
-    "Azio at English Wikipedia": "CC BY-SA 3.0",
     "Bananax47": "CC0",
     "Benoît Prieur": "CC0",
     "DSwissK": "CC BY-SA 4.0",
     "Damian B.": "CC BY-SA 4.0",
-    "Demo2021": "CC BY-SA 4.0",
     "DenisdeShawi": "CC BY-SA 4.0",
     "Didierwiki": "CC BY-SA 4.0",
-    "Dorveille": "CC BY-SA 4.0",
     "Eihel": "CC BY-SA 3.0",
     "FASETECLO": "CC BY-SA 4.0",
-    "Fabe56": "CC BY-SA 4.0",
     "Flavie": "CC BY-SA 4.0",
     "GrandCelinien": "CC BY-SA 4.0",
     "Guilhelma": "CC BY-SA 4.0",
-    "Hanavaï C.": "CC BY-SA 4.0",
     "Helenou66": "CC0",
     "Issakaf": "CC0",
     "Jules78120": "CC0",
@@ -329,20 +335,17 @@
     "Lepticed7": "CC BY-SA 4.0",
     "LoquaxFR": "CC BY-SA 4.0",
     "Lyokoï": "CC BY-SA 4.0",
-    "Mathieu Kappler": "CC BY-SA 4.0",
     "Mecanautes": "CC0",
-    "Opsylac": "CC BY-SA 4.0",
-    "Orion1256987": "CC BY 4.0",
     "Pamputt": "CC0",
     "Penegal": "CC BY-SA 4.0",
     "Poslovitch": "CC0",
     "ProjetSamantha": "CC BY-SA 4.0",
     "Roptat": "CC BY-SA 4.0",
+    "Sagnamadr": "CC BY-SA 4.0",
     "Sarah2149": "CC BY-SA 4.0",
     "Sartus85": "CC BY-SA 4.0",
     "Sayoxime": "CC BY-SA 4.0",
     "Taousert": "CC BY-SA 4.0",
-    "Tokçon": "CC BY-SA 4.0",
     "Touam": "CC BY-SA 4.0",
     "Vaulque": "CC BY-SA 4.0",
     "VictorDtmtc": "CC BY-SA 4.0",
@@ -350,7 +353,6 @@
     "Vive la Rosière": "CC0",
     "Webfil": "CC BY-SA 4.0",
     "WikiLucas00": "CC BY-SA 4.0",
-    "XANA000": "CC0",
     "Yug": "CC BY 4.0"
   },
   "calendar": {
@@ -2315,6 +2317,30 @@
       "sha256": "ae4546210fff9f61d931e0093217e90e112331be7d7a26f7455614edb0bdc266",
       "source": "LL-Q150 (fra)-Sartus85-agressive.wav"
     },
+    "agriculteur": {
+      "author": "Poslovitch",
+      "file": "words/agriculteur.mp3",
+      "gain": -1.7,
+      "gate": -68.9,
+      "lead": 250,
+      "matches": "agriculteur",
+      "mos": 3.28,
+      "pesq": 3.52,
+      "sha256": "f5b66769f97f737dcdb7210832ecf003e9285a0506197bccb4f2c0d4325cdf9d",
+      "source": "LL-Q150 (fra)-Poslovitch-agriculteur.wav"
+    },
+    "agricultrice": {
+      "author": "Poslovitch",
+      "file": "words/agricultrice.mp3",
+      "gain": 2.6,
+      "gate": -71.4,
+      "lead": 240,
+      "matches": "agricultrice",
+      "mos": 3.21,
+      "pesq": 2.9,
+      "sha256": "fd179a6d6ad81e34bf049e5fe9815fcb5a3c475760940f995453343898c54d8f",
+      "source": "LL-Q150 (fra)-Poslovitch-agricultrice.wav"
+    },
     "aide": {
       "author": "Sartus85",
       "file": "words/aide.mp3",
@@ -2590,6 +2616,18 @@
       "sha256": "844d87fdcb7fc74cbbbdbac3620d9acb1e7a92952cfd1ca67b0a619330c35733",
       "source": "LL-Q150 (fra)-Sartus85-apporter.wav"
     },
+    "apprendre": {
+      "author": "Poslovitch",
+      "file": "words/apprendre.mp3",
+      "gain": 2.1,
+      "gate": -70.7,
+      "lead": 200,
+      "matches": "apprendre",
+      "mos": 3.25,
+      "pesq": 2.77,
+      "sha256": "000a6083682deab247e43598da177bb2f1eab5b34f0b78f74f5216826b20c166",
+      "source": "LL-Q150 (fra)-Poslovitch-apprendre.wav"
+    },
     "apprendre par cœur": {
       "author": "LoquaxFR",
       "cap": 2.7,
@@ -2700,16 +2738,16 @@
       "source": "LL-Q150 (fra)-Lyokoï-arrêt de bus.wav"
     },
     "arrêt de travail": {
-      "author": "Tokçon",
+      "author": "DenisdeShawi",
       "file": "words/arru00eat_de_travail.mp3",
-      "gain": -2.2,
-      "gate": -78.0,
+      "gain": 1.0,
+      "gate": -81.4,
       "lead": 190,
       "matches": "arrêt de travail",
-      "mos": 3.16,
-      "pesq": 3.22,
-      "sha256": "f9eca8ceb2daf5f635fe5566c3d05e36dd954b77f6c73cd6b8360ecfadc0b1e3",
-      "source": "LL-Q150 (fra)-Tokçon (DenisdeShawi)-arrêt de travail.wav"
+      "mos": 2.72,
+      "pesq": 3.15,
+      "sha256": "d364378492e1d352b81992b75bc2da103ccce815591eb03224b9aca173c593d6",
+      "source": "LL-Q150 (fra)-DenisdeShawi-arrêt de travail.wav"
     },
     "arrêter": {
       "author": "Poslovitch",
@@ -2747,6 +2785,18 @@
       "pesq": 3.98,
       "sha256": "f0e5016663dc25fe0fb9dd7300392fbd1f09dddb7cbb6062526a22506fc55a52",
       "source": "LL-Q150 (fra)-LoquaxFR-artère.wav"
+    },
+    "ascenseur": {
+      "author": "Poslovitch",
+      "file": "words/ascenseur.mp3",
+      "gain": 4.4,
+      "gate": -74.0,
+      "lead": 110,
+      "matches": "ascenseur",
+      "mos": 3.31,
+      "pesq": 2.53,
+      "sha256": "7774101266e3d0ece2020c70736aa087d8d7a2cd1c34f4182aa8b2cfae843790",
+      "source": "LL-Q150 (fra)-Poslovitch-ascenseur.wav"
     },
     "assaisonner": {
       "author": "LoquaxFR",
@@ -2890,6 +2940,18 @@
       "sha256": "d22024d8dae29d492e801de81d83b737abb715f7d0e1ab81f2396ddc30bb950e",
       "source": "LL-Q150 (fra)-Poslovitch-aussi.wav"
     },
+    "automne": {
+      "author": "LoquaxFR",
+      "file": "words/automne.mp3",
+      "gain": 8.4,
+      "gate": -98.8,
+      "lead": 190,
+      "matches": "automne",
+      "mos": 3.08,
+      "pesq": 4.13,
+      "sha256": "10503dc30b8d98c0898b6230c6bcc948fd060f44f21141de7d2ea7be3525f881",
+      "source": "LL-Q150 (fra)-LoquaxFR-automne.wav"
+    },
     "autorité": {
       "author": "Poslovitch",
       "file": "words/autoritu00e9.mp3",
@@ -2974,6 +3036,18 @@
       "sha256": "c7980e267004acc603a0203f049a9183a4515fbf197b97d285ae5a4c4c0b7a28",
       "source": "LL-Q150 (fra)-Poslovitch-avec.wav"
     },
+    "avenir": {
+      "author": "Poslovitch",
+      "file": "words/avenir.mp3",
+      "gain": 0.5,
+      "gate": -70.5,
+      "lead": 180,
+      "matches": "avenir",
+      "mos": 2.89,
+      "pesq": 3.08,
+      "sha256": "a3eea6c41e7dedb17dc77c71adc0af8914e38b40f41242bae2f6ae1b0b7314ef",
+      "source": "LL-Q150 (fra)-Poslovitch-avenir.wav"
+    },
     "avion": {
       "author": "Vion Nicolas",
       "file": "words/avion.mp3",
@@ -2987,16 +3061,16 @@
       "source": "Fr-avion.ogg"
     },
     "avis": {
-      "author": "Poslovitch",
+      "author": "Sartus85",
       "file": "words/avis.mp3",
-      "gain": 3.5,
-      "gate": -68.9,
-      "lead": 180,
+      "gain": 3.7,
+      "gate": -88.0,
+      "lead": 100,
       "matches": "avis",
-      "mos": 2.79,
-      "pesq": 2.34,
-      "sha256": "084cbd6c011777968fd72777e4870b84946c9634eb0915c66f0e24601db443ab",
-      "source": "LL-Q150 (fra)-Poslovitch-avis.wav"
+      "mos": 2.97,
+      "pesq": 3.24,
+      "sha256": "8489f8d7b7608edffe22e5ecd4a2e5acbac0c92b1707d357ab56a6ab34cf7845",
+      "source": "LL-Q150 (fra)-Sartus85-avis.wav"
     },
     "avoir": {
       "author": "Vion Nicolas",
@@ -3104,6 +3178,17 @@
       "pesq": 3.68,
       "sha256": "70a5cfb12ff8858d72280ffba8d848c1dcac86a8535bc83905ce854c872cfc9e",
       "source": "LL-Q150 (fra)-0x010C-banque.wav"
+    },
+    "barbe": {
+      "author": "LoquaxFR",
+      "file": "words/barbe.mp3",
+      "gain": 2.4,
+      "gate": -96.8,
+      "matches": "barbe",
+      "mos": 2.66,
+      "pesq": 4.02,
+      "sha256": "eb0632d3c3054d8119ae0ee549e82d8683ac5c2d08042352a048ed9b1d8eed66",
+      "source": "LL-Q150 (fra)-LoquaxFR-barbe.wav"
     },
     "barque": {
       "author": "Vion Nicolas",
@@ -3355,6 +3440,18 @@
       "sha256": "51ffb0edda9d067d25e5a20739cd284cd3800e01be9e2d4fd2b922e0af2c52f2",
       "source": "Fr-bien que.ogg"
     },
+    "bien sûr": {
+      "author": "Poslovitch",
+      "file": "words/bien_su00fbr.mp3",
+      "gain": 1.0,
+      "gate": -71.4,
+      "lead": 170,
+      "matches": "bien sûr",
+      "mos": 2.99,
+      "pesq": 3.12,
+      "sha256": "1e71c6c52d8a5ac7dec567c218ae77d7214c57c09f0125d6623e8d86ab46ba10",
+      "source": "LL-Q150 (fra)-Poslovitch-bien sûr.wav"
+    },
     "bientôt": {
       "author": "Vion Nicolas",
       "file": "words/bientu00f4t.mp3",
@@ -3368,16 +3465,16 @@
       "source": "Fr-bientôt.ogg"
     },
     "bienvenue": {
-      "author": "XANA000",
+      "author": "Vion Nicolas",
       "file": "words/bienvenue.mp3",
-      "gain": -2.7,
-      "gate": -74.5,
-      "lead": 160,
+      "gain": -2.2,
+      "gate": -69.8,
+      "lead": 170,
       "matches": "bienvenue",
-      "mos": 2.8,
-      "pesq": 3.04,
-      "sha256": "288e33807e8f0923e35b3ebfe81f5fe93541c795f64831a73b7c215e70a4b7a7",
-      "source": "LL-Q150 (fra)-XANA000-bienvenue.wav"
+      "mos": 2.86,
+      "pesq": 3.06,
+      "sha256": "0051487a7c6683ee56f98ac3ec190ac95111a8d8fb858afaaea22e492d64556f",
+      "source": "Fr-bienvenue.ogg"
     },
     "bile": {
       "author": "Roptat",
@@ -3993,6 +4090,29 @@
       "sha256": "ad7700571ef31e43df63b9a8d1c616e5922a5a70a009cb6f736c3e9ca3b182d3",
       "source": "LL-Q150 (fra)-LoquaxFR-carrefour.wav"
     },
+    "carré": {
+      "author": "Poslovitch",
+      "file": "words/carru00e9.mp3",
+      "gain": -5.1,
+      "gate": -72.0,
+      "lead": 80,
+      "matches": "carré",
+      "mos": 3.15,
+      "pesq": 3.64,
+      "sha256": "4876b9d24964860712c36b4e6e935ad66e9e9e69aa40160c90081a0927fa7ea2",
+      "source": "LL-Q150 (fra)-Poslovitch-carré.wav"
+    },
+    "carrée": {
+      "author": "LoquaxFR",
+      "file": "words/carru00e9e.mp3",
+      "gain": 1.3,
+      "lead": 140,
+      "matches": "carrée",
+      "mos": 3.21,
+      "pesq": 4.17,
+      "sha256": "d1567fbe65cb5e98332cb3f4587f20d04f5de7667f7669fdadcd547bda97d97a",
+      "source": "LL-Q150 (fra)-LoquaxFR-carrée.wav"
+    },
     "carte": {
       "author": "Vion Nicolas",
       "file": "words/carte.mp3",
@@ -4112,6 +4232,18 @@
       "sha256": "6eb2af714a81cadd69c18495ab90034fe2bff2336b846781a22e077e01d820c2",
       "source": "LL-Q150 (fra)-Poslovitch-cassée.wav"
     },
+    "caution": {
+      "author": "Sartus85",
+      "file": "words/caution.mp3",
+      "gain": 9.8,
+      "gate": -96.3,
+      "lead": 160,
+      "matches": "caution",
+      "mos": 3.0,
+      "pesq": 3.63,
+      "sha256": "dc92c0cc7c877eaeabb82607cf8890d52c8ebe3a9a11eee718d56c980b254b19",
+      "source": "LL-Q150 (fra)-Sartus85-caution.wav"
+    },
     "ceci": {
       "author": "LoquaxFR",
       "file": "words/ceci.mp3",
@@ -4229,6 +4361,30 @@
       "sha256": "a64ec161349afb7d093f5bbeaa105637f1ec3410a082c730468e40ff0c8a3160",
       "source": "LL-Q150 (fra)-Lepticed7-chanter.wav"
     },
+    "chapeau": {
+      "author": "Poslovitch",
+      "file": "words/chapeau.mp3",
+      "gain": 3.8,
+      "gate": -76.3,
+      "lead": 230,
+      "matches": "chapeau",
+      "mos": 3.16,
+      "pesq": 3.14,
+      "sha256": "3a335d8a5379e3285bb9dca97d92ed68d8daeb1e0f846504f00e5c4294aa381f",
+      "source": "LL-Q150 (fra)-Poslovitch-chapeau.wav"
+    },
+    "chapeaux": {
+      "author": "WikiLucas00",
+      "cap": 3.0,
+      "file": "words/chapeaux.mp3",
+      "gain": 4.2,
+      "lead": 40,
+      "matches": "chapeaux",
+      "mos": 2.7,
+      "pesq": 1.15,
+      "sha256": "ac1c54597e1ad43f01b1c115e36abbd9fdffe71d7a8999e91ac9c18dd231c760",
+      "source": "LL-Q150 (fra)-WikiLucas00-chapeaux.wav"
+    },
     "chaque": {
       "author": "DenisdeShawi",
       "file": "words/chaque.mp3",
@@ -4266,16 +4422,16 @@
       "source": "LL-Q150 (fra)-Jérémy-Günther-Heinz Jähnick-chariot.wav"
     },
     "chat": {
-      "author": "Hanavaï C.",
+      "author": "Poslovitch",
       "file": "words/chat.mp3",
-      "gain": 2.8,
-      "gate": -87.2,
-      "lead": 140,
+      "gain": -0.5,
+      "gate": -76.0,
+      "lead": 210,
       "matches": "chat",
-      "mos": 3.32,
-      "pesq": 2.4,
-      "sha256": "5c95570fa7d3a8126845b2575687eb9b9de608c2305f7bf245785f0534effd22",
-      "source": "LL-Q150 (fra)-Hanavaï C. (BiblioCanet66)-chat.wav"
+      "mos": 2.95,
+      "pesq": 2.19,
+      "sha256": "75c5199c68858162c4283a1213dcc363ff387adb1ca955a4d88f8bd2cd2f716c",
+      "source": "LL-Q150 (fra)-Poslovitch-chat.wav"
     },
     "chaud": {
       "author": "Mecanautes",
@@ -4300,6 +4456,18 @@
       "pesq": 2.61,
       "sha256": "91e88a73d4804f0d024c52241047f8ee638c4213c1feaecaf9d9baf6ba32ca7f",
       "source": "LL-Q150 (fra)-Poslovitch-chaude.wav"
+    },
+    "chauffage": {
+      "author": "Sartus85",
+      "file": "words/chauffage.mp3",
+      "gain": 6.0,
+      "gate": -93.6,
+      "lead": 80,
+      "matches": "chauffage",
+      "mos": 3.29,
+      "pesq": 3.81,
+      "sha256": "ad57c750c000a6d654efcbb1f30fa57243a4cb0a0070f87cbc6cd49015d65c20",
+      "source": "LL-Q150 (fra)-Sartus85-chauffage.wav"
     },
     "chaussette": {
       "author": "WikiLucas00",
@@ -4452,6 +4620,30 @@
       "pesq": 3.72,
       "sha256": "c0794b2ac56fffc546f7dcbeb4ab9434755ca682380e2b4f92a19f9371878cfc",
       "source": "LL-Q150 (fra)-DSwissK-chien.wav"
+    },
+    "choisir": {
+      "author": "Poslovitch",
+      "file": "words/choisir.mp3",
+      "gain": -1.8,
+      "gate": -58.2,
+      "lead": 100,
+      "matches": "choisir",
+      "mos": 2.83,
+      "pesq": 3.19,
+      "sha256": "417f281803676e7a98017405c6e3cf08b8858d27b0c205e8622badeb65c81509",
+      "source": "LL-Q150 (fra)-Poslovitch-choisir.wav"
+    },
+    "chose": {
+      "author": "Lepticed7",
+      "file": "words/chose.mp3",
+      "gain": 0.2,
+      "gate": -81.8,
+      "lead": 160,
+      "matches": "chose",
+      "mos": 2.93,
+      "pesq": 3.68,
+      "sha256": "86dbb7ef0739737a4102416d89895c95d592e8b7b24150bb163e838f378a5b5c",
+      "source": "LL-Q150 (fra)-Lepticed7-chose.wav"
     },
     "chou": {
       "author": "Poslovitch",
@@ -4607,6 +4799,30 @@
       "sha256": "2d91a5c9beb35c90807ee552cefad6811a5e0eb382c31b9dcef213d7cd3eb53b",
       "source": "LL-Q150 (fra)-Lyokoï-code postal.wav"
     },
+    "coiffeur": {
+      "author": "Poslovitch",
+      "file": "words/coiffeur.mp3",
+      "gain": -1.1,
+      "gate": -61.1,
+      "lead": 260,
+      "matches": "coiffeur",
+      "mos": 2.9,
+      "pesq": 3.38,
+      "sha256": "b5de2fbdbbe01870997ad74335ddb8ea6d129aaf4b0981ba1f21cd76d2550534",
+      "source": "LL-Q150 (fra)-Poslovitch-coiffeur.wav"
+    },
+    "coiffeuse": {
+      "author": "Lepticed7",
+      "file": "words/coiffeuse.mp3",
+      "gain": 6.7,
+      "gate": -81.6,
+      "lead": 190,
+      "matches": "coiffeuse",
+      "mos": 3.28,
+      "pesq": 3.29,
+      "sha256": "7c405755f875e390832330e5ef16940cc5e55df74d25e61a60dcb186f68450cc",
+      "source": "LL-Q150 (fra)-Lepticed7-coiffeuse.wav"
+    },
     "coin": {
       "author": "LoquaxFR",
       "file": "words/coin.mp3",
@@ -4618,6 +4834,18 @@
       "pesq": 2.58,
       "sha256": "04275973244629308dd3e622b79811cd4f6169766d7f291c8491b4c5cd9d7d8a",
       "source": "LL-Q150 (fra)-LoquaxFR-coin.wav"
+    },
+    "colis": {
+      "author": "Sartus85",
+      "file": "words/colis.mp3",
+      "gain": 6.8,
+      "gate": -89.5,
+      "lead": 120,
+      "matches": "colis",
+      "mos": 2.82,
+      "pesq": 3.15,
+      "sha256": "21a934d6512f011e164853ffec264f16750f50810fd474ce4e1ff669f7612f98",
+      "source": "LL-Q150 (fra)-Sartus85-colis.wav"
     },
     "collègue": {
       "author": "Vion Nicolas",
@@ -4644,16 +4872,16 @@
       "source": "LL-Q150 (fra)-Sartus85-colère.wav"
     },
     "combien": {
-      "author": "Azio at English Wikipedia",
+      "author": "WikiLucas00",
       "file": "words/combien.mp3",
-      "gain": 12.0,
-      "gate": -74.3,
-      "lead": 430,
+      "gain": 5.2,
+      "gate": -84.2,
+      "lead": 230,
       "matches": "combien",
-      "mos": 2.98,
-      "pesq": 3.61,
-      "sha256": "688f4c8fd2aa832cb2658e7c957d1a9a0391a5d57739421641bd007e8eac16bb",
-      "source": "Fr-Combien.oga"
+      "mos": 2.95,
+      "pesq": 2.65,
+      "sha256": "8afd25d2114a2bbcf8fecd946d97fbeba1f3ddb087488effdbee3c8c6dbba533",
+      "source": "LL-Q150 (fra)-WikiLucas00-combien.wav"
     },
     "commander": {
       "author": "Sartus85",
@@ -4666,6 +4894,18 @@
       "pesq": 3.77,
       "sha256": "2a484f6d20db76c72b7ddba9fb80678dc4a1d51d76295114dcb0e1665fe18f81",
       "source": "LL-Q150 (fra)-Sartus85-commander.wav"
+    },
+    "comme": {
+      "author": "Mecanautes",
+      "file": "words/comme.mp3",
+      "gain": 6.2,
+      "gate": -95.8,
+      "lead": 210,
+      "matches": "comme",
+      "mos": 3.1,
+      "pesq": 3.73,
+      "sha256": "e025d5e8c1626c1e9cdecf99f4aa18d11063aaab43a259c86eb8ef6ff2e6edfd",
+      "source": "LL-Q150 (fra)-Mecanautes-comme.wav"
     },
     "commencer": {
       "author": "Sartus85",
@@ -4774,6 +5014,18 @@
       "sha256": "05b04864cbe14c0ff4886d5d5b38a2da998047523c00aa72c463fb6fc866b180",
       "source": "LL-Q150 (fra)-WikiLucas00-compter.wav"
     },
+    "concentrer": {
+      "author": "Sartus85",
+      "file": "words/concentrer.mp3",
+      "gain": 7.5,
+      "gate": -91.7,
+      "lead": 150,
+      "matches": "concentrer",
+      "mos": 3.23,
+      "pesq": 3.75,
+      "sha256": "3ac0884e31ad9a1352b2dc9680dfcba7d1c1f256d72a5903051a1a5ce3c78e8a",
+      "source": "LL-Q150 (fra)-Sartus85-concentrer.wav"
+    },
     "conducteur": {
       "author": "Poslovitch",
       "file": "words/conducteur.mp3",
@@ -4869,6 +5121,30 @@
       "pesq": 2.82,
       "sha256": "eac7a7bf1f78d605c923a12864fd9c81704f112af3f63c0d632511974009e71e",
       "source": "Fr-copier.ogg"
+    },
+    "correct": {
+      "author": "LoquaxFR",
+      "file": "words/correct.mp3",
+      "gain": 1.0,
+      "gate": -86.4,
+      "lead": 270,
+      "matches": "correct",
+      "mos": 2.8,
+      "pesq": 3.79,
+      "sha256": "22153ed189e4dfd8478e1c80cf9746c359a9ecd82e29a9d1a1015c2168383cab",
+      "source": "LL-Q150 (fra)-LoquaxFR-correct.wav"
+    },
+    "correcte": {
+      "author": "WikiLucas00",
+      "file": "words/correcte.mp3",
+      "gain": 3.3,
+      "gate": -95.1,
+      "lead": 230,
+      "matches": "correcte",
+      "mos": 2.8,
+      "pesq": 4.12,
+      "sha256": "92c8a85114eda98b5c14aff8fbe59785c86e7429430ac9d1446bd681b87b3a5d",
+      "source": "LL-Q150 (fra)-WikiLucas00-correcte.wav"
     },
     "corriger": {
       "author": "LoquaxFR",
@@ -5100,16 +5376,16 @@
       "source": "LL-Q150 (fra)-Roptat-crayons.wav"
     },
     "croire": {
-      "author": "Poslovitch",
+      "author": "Sartus85",
       "file": "words/croire.mp3",
-      "gain": -1.1,
-      "gate": -71.7,
-      "lead": 80,
+      "gain": -2.7,
+      "gate": -87.0,
+      "lead": 30,
       "matches": "croire",
-      "mos": 2.85,
-      "pesq": 2.77,
-      "sha256": "df8ef3435eb6587df92ece33ca43b438912fdfe7572cd67bd1d9921a91c30cb2",
-      "source": "LL-Q150 (fra)-Poslovitch-croire.wav"
+      "mos": 3.07,
+      "pesq": 3.64,
+      "sha256": "b7d9833a2a5100dea61addb45e0766deda1ea5b460f45b2632e133aff9d27592",
+      "source": "LL-Q150 (fra)-Sartus85-croire.wav"
     },
     "crème": {
       "author": "Helenou66",
@@ -5146,6 +5422,30 @@
       "sha256": "fcf4cd43d864d29da3932ad5f767fe17bfa7696add07501c7bbe4deb565f05c6",
       "source": "Fr-cuillère.ogg"
     },
+    "cuir": {
+      "author": "LoquaxFR",
+      "file": "words/cuir.mp3",
+      "gain": 10.8,
+      "gate": -97.1,
+      "lead": 130,
+      "matches": "cuir",
+      "mos": 3.18,
+      "pesq": 3.64,
+      "sha256": "22f26241850e00e5df70040f617febb0484f88de13e49eb843321a61ff74cf9e",
+      "source": "LL-Q150 (fra)-LoquaxFR-cuir.wav"
+    },
+    "cuisine": {
+      "author": "Poslovitch",
+      "file": "words/cuisine.mp3",
+      "gain": 4.8,
+      "gate": -72.3,
+      "lead": 170,
+      "matches": "cuisine",
+      "mos": 3.22,
+      "pesq": 2.69,
+      "sha256": "c2788d311f62a31597bfcf4b0c8aebf87dc06a5fb7b80caba55cdbcb2dafbad4",
+      "source": "LL-Q150 (fra)-Poslovitch-cuisine.wav"
+    },
     "cuisiner": {
       "author": "LoquaxFR",
       "file": "words/cuisiner.mp3",
@@ -5156,6 +5456,18 @@
       "pesq": 3.21,
       "sha256": "167dd59095f51329905e38a000799f021979487cbab982d0cdd7f7790426b808",
       "source": "LL-Q150 (fra)-LoquaxFR-cuisiner.wav"
+    },
+    "cuisinier": {
+      "author": "Poslovitch",
+      "file": "words/cuisinier.mp3",
+      "gain": 5.3,
+      "gate": -71.5,
+      "lead": 230,
+      "matches": "cuisinier",
+      "mos": 3.06,
+      "pesq": 2.36,
+      "sha256": "e2c2b242590d0819c1b48d3fd2dfb18f40670c1ba829489fcc4537c2d9ecde0f",
+      "source": "LL-Q150 (fra)-Poslovitch-cuisinier.wav"
     },
     "cuisinière": {
       "author": "Poslovitch",
@@ -5241,6 +5553,19 @@
       "sha256": "a1fe80ad4275355bf90689250fb4538b9e530a8712bb8428297bc55ffed943b9",
       "source": "LL-Q150 (fra)-Poslovitch-dans.wav"
     },
+    "danser": {
+      "author": "Sartus85",
+      "cap": 1.3,
+      "file": "words/danser.mp3",
+      "gain": 4.9,
+      "gate": -86.7,
+      "lead": 150,
+      "matches": "danser",
+      "mos": 3.06,
+      "pesq": 3.75,
+      "sha256": "8a4b9aa3f0140bcbf80b8f0c7e5873e6f937ac5e0ff9ee02c56b3e7656a2f5ad",
+      "source": "LL-Q150 (fra)-Sartus85-danser.wav"
+    },
     "date": {
       "author": "Vion Nicolas",
       "file": "words/date.mp3",
@@ -5300,6 +5625,18 @@
       "pesq": 2.8,
       "sha256": "933bb56b3b4ce998984a989f69613303fddb83c644886471a77818bad82060c2",
       "source": "Fr-dedans.ogg"
+    },
+    "degré": {
+      "author": "Poslovitch",
+      "file": "words/degru00e9.mp3",
+      "gain": 4.2,
+      "gate": -74.3,
+      "lead": 170,
+      "matches": "degré",
+      "mos": 2.9,
+      "pesq": 2.7,
+      "sha256": "b3c12849f9012f606037dfa7086e962a3e1f2682116a2d4da720c9700f524606",
+      "source": "LL-Q150 (fra)-Poslovitch-degré.wav"
     },
     "dehors": {
       "author": "WikiLucas00",
@@ -5455,6 +5792,18 @@
       "pesq": 3.91,
       "sha256": "5d3ee6566804f8ab59c7cb79b28a62dde8c52af770a0207b302e39af6e976053",
       "source": "LL-Q150 (fra)-Poslovitch-dessert.wav"
+    },
+    "dessiner": {
+      "author": "Poslovitch",
+      "file": "words/dessiner.mp3",
+      "gain": 7.9,
+      "gate": -75.1,
+      "lead": 150,
+      "matches": "dessiner",
+      "mos": 3.28,
+      "pesq": 2.9,
+      "sha256": "4b6d96595ff02d3878e7e0d60975d531e9264b8511fb3b5023b6d11d7afa5030",
+      "source": "LL-Q150 (fra)-Poslovitch-dessiner.wav"
     },
     "deuxième": {
       "author": "Poslovitch",
@@ -5623,6 +5972,18 @@
       "sha256": "7aab90a3ee90a854db90de7a16085dedd6eaa295396a3198f2aa4793601a7c5f",
       "source": "LL-Q150 (fra)-LoquaxFR-disponible.wav"
     },
+    "distributeur": {
+      "author": "Poslovitch",
+      "file": "words/distributeur.mp3",
+      "gain": 9.3,
+      "gate": -69.2,
+      "lead": 200,
+      "matches": "distributeur",
+      "mos": 3.26,
+      "pesq": 2.53,
+      "sha256": "d9705744ad777a38d4281285e81fe605cdd12847d9d241d8f2d770ab90b9a3d6",
+      "source": "LL-Q150 (fra)-Poslovitch-distributeur.wav"
+    },
     "divorcé": {
       "author": "Poslovitch",
       "file": "words/divorcu00e9.mp3",
@@ -5789,17 +6150,16 @@
       "source": "LL-Q150 (fra)-Sartus85-doute.wav"
     },
     "doux": {
-      "author": "Mathieu Kappler",
-      "cap": 0.4,
+      "author": "Sartus85",
       "file": "words/doux.mp3",
       "gain": 7.7,
-      "gate": -87.1,
-      "lead": 110,
+      "gate": -83.2,
+      "lead": 50,
       "matches": "doux",
-      "mos": 2.89,
-      "pesq": 2.64,
-      "sha256": "6ecdf8411bda971b68df9a643967ab2f863ec5bed71c660816fc5aaf9844ab21",
-      "source": "LL-Q150 (fra)-Mathieu Kappler-Doux.wav"
+      "mos": 2.59,
+      "pesq": 2.24,
+      "sha256": "9d84ef518c18a6cb20ceb7559bbe51337d47a006e2fcf79491a4b90f3a3399c3",
+      "source": "LL-Q150 (fra)-Sartus85-doux.wav"
     },
     "durer": {
       "author": "Jérémy-Günther-Heinz Jähnick",
@@ -5895,6 +6255,18 @@
       "pesq": 2.49,
       "sha256": "e882ff1f6454b29f07207f0d5a738b2c298760776150a46301685f40fe9b53f1",
       "source": "LL-Q150 (fra)-Sartus85-défi.wav"
+    },
+    "déjà": {
+      "author": "Poslovitch",
+      "file": "words/du00e9ju00e0.mp3",
+      "gain": 2.8,
+      "gate": -66.9,
+      "lead": 150,
+      "matches": "déjà",
+      "mos": 2.75,
+      "pesq": 3.79,
+      "sha256": "26cc5eca9324a1178342fe39eea0dd07990220b77da93bd6a876942528f08305",
+      "source": "LL-Q150 (fra)-Poslovitch-déjà.wav"
     },
     "délai": {
       "author": "Sartus85",
@@ -6003,6 +6375,17 @@
       "pesq": 2.67,
       "sha256": "c7bcdba7465feaad1dd5e910c1f307b79a724d941ed54a971efbdae7e74ac681",
       "source": "Fr-eau.ogg"
+    },
+    "elle": {
+      "author": "WikiLucas00",
+      "file": "words/elle.mp3",
+      "gain": 6.2,
+      "lead": 230,
+      "matches": "elle",
+      "mos": 2.97,
+      "pesq": 4.36,
+      "sha256": "7cc2ba5ab411545799a3c6f1f86ec4472dcddefd20a6b1fdf1305f937677dc1b",
+      "source": "LL-Q150 (fra)-WikiLucas00-elle.wav"
     },
     "embaucher": {
       "author": "Lepticed7",
@@ -6295,16 +6678,16 @@
       "source": "LL-Q150 (fra)-Sartus85-entraîner.wav"
     },
     "entre": {
-      "author": "Guilhelma",
+      "author": "Sartus85",
       "file": "words/entre.mp3",
-      "gain": 12.4,
-      "gate": -85.0,
-      "lead": 170,
+      "gain": 7.8,
+      "gate": -88.7,
+      "lead": 200,
       "matches": "entre",
-      "mos": 3.13,
-      "pesq": 2.32,
-      "sha256": "a93eb21a6b145d7e7e194f6caa88fc7431a1aa73f29dec002ad53541c79abb07",
-      "source": "LL-Q150 (fra)-Guilhelma-entre.wav"
+      "mos": 2.52,
+      "pesq": 3.07,
+      "sha256": "3201b1520f5b4570efd377beef8bc018bdb98f10b9fe7966c977b5848ef1c01f",
+      "source": "LL-Q150 (fra)-Sartus85-entre.wav"
     },
     "entreprise": {
       "author": "Sartus85",
@@ -6354,6 +6737,18 @@
       "pesq": 3.57,
       "sha256": "5bbaca69d5218215b25ee27e5c36059ea0c5a1f0ffdeab3a0415f57cd8f0f31a",
       "source": "LL-Q150 (fra)-Lepticed7-entrée.wav"
+    },
+    "enveloppe": {
+      "author": "Aemines1",
+      "file": "words/enveloppe.mp3",
+      "gain": 5.0,
+      "gate": -80.6,
+      "lead": 240,
+      "matches": "enveloppe",
+      "mos": 3.02,
+      "pesq": 3.84,
+      "sha256": "d9af9ba1ad2435616f4bce9c2e4a82ef935e5fa011868df927f3a30a0036f802",
+      "source": "LL-Q150 (fra)-Aemines1-enveloppe.wav"
     },
     "environ": {
       "author": "Sartus85",
@@ -6473,6 +6868,18 @@
       "pesq": 2.36,
       "sha256": "7976dff2d38357684388737c739c55d5e98d77c2a2cb739611c22ce80f88c1ff",
       "source": "Fr-et.ogg"
+    },
+    "exactement": {
+      "author": "Poslovitch",
+      "file": "words/exactement.mp3",
+      "gain": 0.7,
+      "gate": -75.8,
+      "lead": 270,
+      "matches": "exactement",
+      "mos": 3.12,
+      "pesq": 3.55,
+      "sha256": "7b452de4c969975bea40f2b18f32a63363c6d33294cd6406197c0cb96ec7acd1",
+      "source": "LL-Q150 (fra)-Poslovitch-exactement.wav"
     },
     "examen": {
       "author": "WikiLucas00",
@@ -6702,6 +7109,30 @@
       "sha256": "80a4d1d831b50a050d5800621748e41034d8d49374b9ac9c304bc2fc1bccf3b6",
       "source": "LL-Q150 (fra)-WikiLucas00-fatiguée.wav"
     },
+    "fausse": {
+      "author": "Sartus85",
+      "file": "words/fausse.mp3",
+      "gain": 6.6,
+      "gate": -95.1,
+      "lead": 100,
+      "matches": "fausse",
+      "mos": 2.5,
+      "pesq": 3.34,
+      "sha256": "c01966d22f968c5763943e6508e40756b529db8d86ab331d64babe45dbc35b4b",
+      "source": "LL-Q150 (fra)-Sartus85-fausse.wav"
+    },
+    "faux": {
+      "author": "Roptat",
+      "file": "words/faux.mp3",
+      "gain": 6.5,
+      "gate": -79.5,
+      "lead": 150,
+      "matches": "faux",
+      "mos": 2.95,
+      "pesq": 3.37,
+      "sha256": "c2f5df5800f90d7b790116e3268139c817fe90db74706840a8acb90cd6f5fba3",
+      "source": "LL-Q150 (fra)-Roptat-faux.wav"
+    },
     "femme": {
       "author": "Lepticed7",
       "file": "words/femme.mp3",
@@ -6774,6 +7205,17 @@
       "sha256": "38cfc301c326d58019971f4adf44135353bf7d71c9527badd15c658b17e01d58",
       "source": "LL-Q150 (fra)-Mecanautes-feu.wav"
     },
+    "feuille": {
+      "author": "DSwissK",
+      "file": "words/feuille.mp3",
+      "gain": -2.5,
+      "lead": 120,
+      "matches": "feuille",
+      "mos": 2.75,
+      "pesq": 4.12,
+      "sha256": "b726ed849fbac33148c271caa61e4995a835982055d8e43e931dff39a588e942",
+      "source": "LL-Q150 (fra)-DSwissK-feuille.wav"
+    },
     "feux": {
       "author": "Roptat",
       "file": "words/feux.mp3",
@@ -6844,6 +7286,30 @@
       "sha256": "e9eb962f2c6ea95ccc418a0652ea4d3757906e354fa3f7e5a63ef04c93eac4af",
       "source": "LL-Q150 (fra)-WikiLucas00-fils.wav"
     },
+    "fini": {
+      "author": "Sartus85",
+      "file": "words/fini.mp3",
+      "gain": 8.1,
+      "gate": -87.3,
+      "lead": 140,
+      "matches": "fini",
+      "mos": 2.64,
+      "pesq": 2.79,
+      "sha256": "162cf88a34209bb3c3cdfdd513a42b8c970550dfd500ef46be62502377587c15",
+      "source": "LL-Q150 (fra)-Sartus85-fini.wav"
+    },
+    "finie": {
+      "author": "Roptat",
+      "file": "words/finie.mp3",
+      "gain": 8.9,
+      "gate": -68.2,
+      "lead": 90,
+      "matches": "finie",
+      "mos": 2.97,
+      "pesq": 2.41,
+      "sha256": "40284b8e17434933dfb01a55d3495205af0c0cb8665782fbcd8b6acfab7f3d71",
+      "source": "LL-Q150 (fra)-Roptat-finie.wav"
+    },
     "finir": {
       "author": "Sartus85",
       "file": "words/finir.mp3",
@@ -6880,28 +7346,40 @@
       "source": "Fr-fièvre.ogg"
     },
     "fleur": {
-      "author": "Aemines1",
+      "author": "Poslovitch",
       "file": "words/fleur.mp3",
-      "gain": 7.5,
-      "gate": -84.9,
-      "lead": 160,
+      "gain": -0.7,
+      "gate": -68.8,
+      "lead": 70,
       "matches": "fleur",
-      "mos": 3.13,
-      "pesq": 3.62,
-      "sha256": "899ee4814bba4b7f6a7520b2c4e385f132b2dcd5d9c995d3db794a175e71cbb5",
-      "source": "LL-Q150 (fra)-Aemines1-fleur.wav"
+      "mos": 2.75,
+      "pesq": 3.46,
+      "sha256": "b7ad68ec6b9ad0bb31481aa126f065cace3e2f8e4350b92fb8ed962dfe21b990",
+      "source": "LL-Q150 (fra)-Poslovitch-fleur.wav"
     },
     "foie": {
-      "author": "Ash Crow",
+      "author": "Sartus85",
       "file": "words/foie.mp3",
-      "gain": 12.0,
-      "gate": -87.8,
-      "lead": 120,
+      "gain": 6.6,
+      "gate": -84.1,
+      "lead": 60,
       "matches": "foie",
-      "mos": 3.1,
-      "pesq": 2.99,
-      "sha256": "fcb789ef6b71f095f45e19310427d99ed9e20d47629f095e4b607ec04b90a8f5",
-      "source": "LL-Q150 (fra)-Ash Crow-foie.wav"
+      "mos": 2.46,
+      "pesq": 3.77,
+      "sha256": "06fa5d7ea5869e3da14c48dddb8cfd26530bddf15acc398f610ccaa4f4e07054",
+      "source": "LL-Q150 (fra)-Sartus85-foie.wav"
+    },
+    "football": {
+      "author": "Poslovitch",
+      "file": "words/football.mp3",
+      "gain": 5.0,
+      "gate": -71.3,
+      "lead": 80,
+      "matches": "football",
+      "mos": 2.93,
+      "pesq": 3.12,
+      "sha256": "7933b2df6dca7f904e7fa5784802b54d10ec48010802a64c34d3090b4790bf09",
+      "source": "LL-Q150 (fra)-Poslovitch-football.wav"
     },
     "formation continue": {
       "author": "WikiLucas00",
@@ -6964,16 +7442,16 @@
       "source": "LL-Q150 (fra)-WikiLucas00-forêt.wav"
     },
     "four": {
-      "author": "Aemines5",
+      "author": "Sartus85",
       "file": "words/four.mp3",
-      "gain": 9.2,
-      "gate": -79.5,
-      "lead": 130,
+      "gain": 9.5,
+      "gate": -79.4,
+      "lead": 40,
       "matches": "four",
-      "mos": 2.98,
-      "pesq": 3.18,
-      "sha256": "2c3736c069ca8ae2b90ca510e1db0d73ccf356255f1f1c250df63ff5fa23fae9",
-      "source": "LL-Q150 (fra)-Aemines5-four.wav"
+      "mos": 2.62,
+      "pesq": 3.33,
+      "sha256": "92b6b5d2f694b22becba6936062c113881c2cba1770bfb5c836f1d0902bb7d27",
+      "source": "LL-Q150 (fra)-Sartus85-four.wav"
     },
     "fourchette": {
       "author": "Vion Nicolas",
@@ -7105,6 +7583,18 @@
       "pesq": 2.79,
       "sha256": "eaf9e39dcacdb6524df478f0c0669030587f938609f791c62e02b24c47bf0097",
       "source": "LL-Q150 (fra)-Helenou66-futur.wav"
+    },
+    "fâché": {
+      "author": "Poslovitch",
+      "file": "words/fu00e2chu00e9.mp3",
+      "gain": -4.8,
+      "gate": -68.9,
+      "lead": 90,
+      "matches": "fâché",
+      "mos": 2.94,
+      "pesq": 3.13,
+      "sha256": "706f2de5107d7bb714539baccda3d00a691d57ef3f2a9e56bdee055efabb9cf1",
+      "source": "LL-Q150 (fra)-Poslovitch-fâché.wav"
     },
     "féliciter": {
       "author": "Poslovitch",
@@ -7441,6 +7931,29 @@
       "sha256": "f7c1a14f65c8e93b22ab94a26d480a9317a66fde4028de24f5396fd6ab4da41a",
       "source": "LL-Q150 (fra)-Poslovitch-grise.wav"
     },
+    "gros": {
+      "author": "LoquaxFR",
+      "file": "words/gros.mp3",
+      "gain": 6.2,
+      "gate": -84.4,
+      "matches": "gros",
+      "mos": 2.83,
+      "pesq": 3.49,
+      "sha256": "530a631a4cdf46084cfb23c3b9156e2cf617500d8ca7f4194c843d7aed232fd1",
+      "source": "LL-Q150 (fra)-LoquaxFR-gros.wav"
+    },
+    "grosse": {
+      "author": "Poslovitch",
+      "file": "words/grosse.mp3",
+      "gain": 5.9,
+      "gate": -75.5,
+      "lead": 210,
+      "matches": "grosse",
+      "mos": 2.75,
+      "pesq": 3.21,
+      "sha256": "92169b41a64722695d0e59c823520b4b5e767453e5267f0019987fa7de79b366",
+      "source": "LL-Q150 (fra)-Poslovitch-grosse.wav"
+    },
     "guerre": {
       "author": "Poslovitch",
       "file": "words/guerre.mp3",
@@ -7524,6 +8037,30 @@
       "sha256": "8178bdbfb171fe659fba32519bc55cbc3c139b000245f68d615958b45aa37b5b",
       "source": "LL-Q150 (fra)-Sartus85-heure.wav"
     },
+    "heureuse": {
+      "author": "Sartus85",
+      "file": "words/heureuse.mp3",
+      "gain": 3.2,
+      "gate": -94.9,
+      "lead": 180,
+      "matches": "heureuse",
+      "mos": 3.08,
+      "pesq": 3.16,
+      "sha256": "8cb94e2fd1b00307a5e98099af68bd2646cc1af54ce1cab95ed3e752475db06d",
+      "source": "LL-Q150 (fra)-Sartus85-heureuse.wav"
+    },
+    "heureux": {
+      "author": "Poslovitch",
+      "file": "words/heureux.mp3",
+      "gain": -0.2,
+      "gate": -71.4,
+      "lead": 190,
+      "matches": "heureux",
+      "mos": 2.96,
+      "pesq": 2.0,
+      "sha256": "4656571a4afa96bb2bef5ed214cdbff9efeb03dd509a591ae6b10e4e00f839ef",
+      "source": "LL-Q150 (fra)-Poslovitch-heureux.wav"
+    },
     "hier": {
       "author": "Sartus85",
       "file": "words/hier.mp3",
@@ -7535,6 +8072,17 @@
       "pesq": 3.95,
       "sha256": "63f97d510d081680bc8d556a22a73131c62dfddd684c6b47fb16481d181dad43",
       "source": "LL-Q150 (fra)-Sartus85-hier.wav"
+    },
+    "hiver": {
+      "author": "LoquaxFR",
+      "file": "words/hiver.mp3",
+      "gain": 4.9,
+      "lead": 170,
+      "matches": "hiver",
+      "mos": 2.87,
+      "pesq": 3.78,
+      "sha256": "d912e10bd467350f2795351266a58412cc12b7b83a8529025c25c4281682aa0d",
+      "source": "LL-Q150 (fra)-LoquaxFR-hiver.wav"
     },
     "homme": {
       "author": "LoquaxFR",
@@ -7631,28 +8179,27 @@
       "source": "LL-Q150 (fra)-Sartus85-hôtel.wav"
     },
     "ici": {
-      "author": "Opsylac",
+      "author": "LoquaxFR",
       "file": "words/ici.mp3",
-      "gain": 13.0,
-      "gate": -78.1,
-      "lead": 250,
+      "gain": 10.7,
+      "gate": -90.2,
+      "lead": 190,
       "matches": "ici",
-      "mos": 2.97,
-      "pesq": 3.07,
-      "sha256": "42291945d6ca8d17f434d6e0e7e9124da75a25a9f4808b2a21b47c169663598c",
-      "source": "LL-Q150 (fra)-Opsylac-ici.wav"
+      "mos": 2.89,
+      "pesq": 2.65,
+      "sha256": "1791dc01680a97aa859b926e6c0b576c811043e6874922519176149bb963ef29",
+      "source": "LL-Q150 (fra)-LoquaxFR-ici.wav"
     },
     "idée": {
-      "author": "Poslovitch",
+      "author": "LoquaxFR",
       "file": "words/idu00e9e.mp3",
-      "gain": 1.2,
-      "gate": -60.8,
-      "lead": 130,
+      "gain": 9.0,
+      "gate": -87.9,
       "matches": "idée",
-      "mos": 2.64,
-      "pesq": 3.17,
-      "sha256": "dec8f1714141f091b22c60952bec8471713601a3fb145a795454bc5ed72029b8",
-      "source": "LL-Q150 (fra)-Poslovitch-idée.wav"
+      "mos": 2.91,
+      "pesq": 4.31,
+      "sha256": "63bbe64e747b4026dbda73722b83b4bf8d9cc1b164a89e3fc3f14a0cec05358b",
+      "source": "LL-Q150 (fra)-LoquaxFR-idée.wav"
     },
     "il": {
       "author": "Poslovitch",
@@ -7951,6 +8498,18 @@
       "sha256": "b68f6642d608563f10f78692c2ebc6756353cb9953bd14accc7633c8376445a7",
       "source": "Fr-jambe.ogg"
     },
+    "jardin": {
+      "author": "Sartus85",
+      "file": "words/jardin.mp3",
+      "gain": 3.0,
+      "gate": -96.1,
+      "lead": 80,
+      "matches": "jardin",
+      "mos": 3.28,
+      "pesq": 3.84,
+      "sha256": "e5bc9193b9bd6e8b032170f0b5a12d1f65dcf71d52250e5b9a862370ab9a8ee3",
+      "source": "LL-Q150 (fra)-Sartus85-jardin.wav"
+    },
     "jaune": {
       "author": "LoquaxFR",
       "file": "words/jaune.mp3",
@@ -8189,6 +8748,18 @@
       "sha256": "03c39b8c5e9a7f6696c6cefa7c9d0bb9eda164e974ffae05bf7ba86ff3b3c646",
       "source": "LL-Q150 (fra)-LoquaxFR-kilo.wav"
     },
+    "kilomètre": {
+      "author": "WikiLucas00",
+      "file": "words/kilomu00e8tre.mp3",
+      "gain": 4.4,
+      "gate": -81.2,
+      "lead": 220,
+      "matches": "kilomètre",
+      "mos": 3.03,
+      "pesq": 3.7,
+      "sha256": "db947067159b583375e3da0fe0ce9522f6a82fd66f8b3ae3189ee9b921c975b6",
+      "source": "LL-Q150 (fra)-WikiLucas00-kilomètre.wav"
+    },
     "l'addition, s'il vous plaît": {
       "author": "Jérémy-Günther-Heinz Jähnick",
       "file": "words/lu0027additionu002c_su0027il_vous_plau00eet.mp3",
@@ -8202,16 +8773,38 @@
       "source": "LL-Q150 (fra)-Jérémy-Günther-Heinz Jähnick-l’addition, s’il vous plaît.wav"
     },
     "lac": {
-      "author": "Opsylac",
+      "author": "Mecanautes",
       "file": "words/lac.mp3",
-      "gain": 1.9,
-      "gate": -85.4,
-      "lead": 240,
+      "gain": 1.1,
+      "gate": -85.7,
+      "lead": 210,
       "matches": "lac",
-      "mos": 3.09,
-      "pesq": 3.87,
-      "sha256": "322bada5ad6453d54a4814e449fb622c32a926b11c7acdf79a5c4009fdda99ae",
-      "source": "LL-Q150 (fra)-Opsylac-lac.wav"
+      "mos": 2.98,
+      "pesq": 3.48,
+      "sha256": "5d811da084fa3ae15f7f310e447dd0d2773c7003b9021f5a995fd77ec3c1cb5d",
+      "source": "LL-Q150 (fra)-Mecanautes-lac.wav"
+    },
+    "laid": {
+      "author": "DSwissK",
+      "file": "words/laid.mp3",
+      "gain": 6.6,
+      "lead": 220,
+      "matches": "laid",
+      "mos": 2.6,
+      "pesq": 3.27,
+      "sha256": "d2ec05353e9f4064f74c861369fe16d077fd13c9ea4419bbd0a78d1f1d65e8ff",
+      "source": "LL-Q150 (fra)-DSwissK-laid.wav"
+    },
+    "laide": {
+      "author": "LoquaxFR",
+      "file": "words/laide.mp3",
+      "gain": -2.2,
+      "gate": -95.7,
+      "matches": "laide",
+      "mos": 2.97,
+      "pesq": 4.37,
+      "sha256": "e932d2853daed1547842b2f12c9c82fa32a74881ee346c6db69e99d83cee6eda",
+      "source": "LL-Q150 (fra)-LoquaxFR-laide.wav"
     },
     "lait": {
       "author": "Poslovitch",
@@ -8403,16 +8996,15 @@
       "source": "LL-Q150 (fra)-Helenou66-liste.wav"
     },
     "lit": {
-      "author": "Webfil",
+      "author": "Lyokoï",
       "file": "words/lit.mp3",
-      "gain": 14.2,
-      "gate": -82.6,
-      "lead": 120,
+      "gain": 3.9,
+      "lead": 200,
       "matches": "lit",
-      "mos": 2.93,
-      "pesq": 3.45,
-      "sha256": "11d39a2ba4ac0f78c33ae2f6c8d11c93925d6411aef7c694e53bbc86f29f7c94",
-      "source": "LL-Q150 (fra)-Webfil-lit.wav"
+      "mos": 2.53,
+      "pesq": 3.26,
+      "sha256": "884b307bf3fd259e8f35995f990bc1c5219e5738e75bcf8178d0451dd508fa61",
+      "source": "LL-Q150 (fra)-Lyokoï-lit.wav"
     },
     "litre": {
       "author": "Vion Nicolas",
@@ -8438,16 +9030,16 @@
       "source": "LL-Q150 (fra)-Flavie (Lyokoï)-livre.wav"
     },
     "livrer": {
-      "author": "Penegal",
+      "author": "Sartus85",
       "file": "words/livrer.mp3",
-      "gain": 1.6,
-      "gate": -72.0,
-      "lead": 240,
+      "gain": 8.6,
+      "gate": -87.0,
+      "lead": 10,
       "matches": "livrer",
-      "mos": 3.12,
-      "pesq": 2.96,
-      "sha256": "5416e61958b3117e2fe93209ee7ffc5f059579bda97f8aadde62f0a6f444104c",
-      "source": "LL-Q150 (fra)-Penegal-livrer.wav"
+      "mos": 2.65,
+      "pesq": 3.06,
+      "sha256": "72d8b36061e8a0627b81a1b2512be771a2b908adb93e88403ff296f68d94015a",
+      "source": "LL-Q150 (fra)-Sartus85-livrer.wav"
     },
     "loi": {
       "author": "Sartus85",
@@ -8471,6 +9063,18 @@
       "pesq": 4.27,
       "sha256": "d69fd0040471a1f0bab2336a99e811dc7535c476c8b77cc22531a54fa4f2d08a",
       "source": "LL-Q150 (fra)-LoquaxFR-loin.wav"
+    },
+    "loisir": {
+      "author": "Sartus85",
+      "file": "words/loisir.mp3",
+      "gain": 2.2,
+      "gate": -88.9,
+      "lead": 120,
+      "matches": "loisir",
+      "mos": 3.0,
+      "pesq": 3.86,
+      "sha256": "fff48c3395ad48bae9d18d00a42c0dbb638825879ece05ea53501806ab9e79b4",
+      "source": "LL-Q150 (fra)-Sartus85-loisir.wav"
     },
     "long": {
       "author": "Sartus85",
@@ -8496,6 +9100,18 @@
       "sha256": "33396e3fe1e7f16eb9c5efbbc485461edf72846b98b89578e0e9027090703d67",
       "source": "LL-Q150 (fra)-Sartus85-longue.wav"
     },
+    "louer": {
+      "author": "Sartus85",
+      "file": "words/louer.mp3",
+      "gain": 3.7,
+      "gate": -91.9,
+      "lead": 160,
+      "matches": "louer",
+      "mos": 3.14,
+      "pesq": 3.51,
+      "sha256": "87a2dd15ed64994a3f3db350c3fab0ac2f77443e8a35b61cda681a4fdff08125",
+      "source": "LL-Q150 (fra)-Sartus85-louer.wav"
+    },
     "lourd": {
       "author": "Sartus85",
       "file": "words/lourd.mp3",
@@ -8520,6 +9136,18 @@
       "sha256": "701da9654c070ae0345b5f8f074d1362484b60e9245e6b3ba936c7dc611cc65b",
       "source": "LL-Q150 (fra)-Sartus85-lourde.wav"
     },
+    "loyer": {
+      "author": "Sartus85",
+      "file": "words/loyer.mp3",
+      "gain": 3.6,
+      "gate": -92.0,
+      "lead": 60,
+      "matches": "loyer",
+      "mos": 2.87,
+      "pesq": 3.51,
+      "sha256": "41c3a1f4be8386c212823a190180d36277fdf20d3f813d4d673ae03effd40531",
+      "source": "LL-Q150 (fra)-Sartus85-loyer.wav"
+    },
     "lumière": {
       "author": "WikiLucas00",
       "file": "words/lumiu00e8re.mp3",
@@ -8543,6 +9171,17 @@
       "pesq": 2.61,
       "sha256": "25c84e23f90687fe4cbcdd4304b37636e2a52cfc4e0bd621040ddba71560c507",
       "source": "LL-Q150 (fra)-Sartus85-lune.wav"
+    },
+    "lunettes": {
+      "author": "Helenou66",
+      "file": "words/lunettes.mp3",
+      "gain": -2.8,
+      "lead": 140,
+      "matches": "lunettes",
+      "mos": 3.19,
+      "pesq": 3.87,
+      "sha256": "0f6d695a1eb642783128d0c0ef818db21e3041e98b971819b9b5eb4d6af4230f",
+      "source": "LL-Q150 (fra)-Helenou66-lunettes.wav"
     },
     "lycée professionnel": {
       "author": "WikiLucas00",
@@ -9064,17 +9703,29 @@
       "sha256": "82f3031d01f6844095cebfa130ca46044f0f7b539cf2572ea54f1f2498cea56b",
       "source": "LL-Q150 (fra)-Sartus85-millénaire.wav"
     },
+    "mince": {
+      "author": "LoquaxFR",
+      "file": "words/mince.mp3",
+      "gain": 6.9,
+      "gate": -97.4,
+      "lead": 10,
+      "matches": "mince",
+      "mos": 3.02,
+      "pesq": 3.63,
+      "sha256": "e13597f7cd7959a1c5ae382ddc1452c9c49399b69fef754f4a1660fd3f1fffc5",
+      "source": "LL-Q150 (fra)-LoquaxFR-mince.wav"
+    },
     "ministre": {
-      "author": "Poslovitch",
+      "author": "Sartus85",
       "file": "words/ministre.mp3",
-      "gain": 1.3,
-      "gate": -68.1,
-      "lead": 280,
+      "gain": 10.7,
+      "gate": -87.9,
+      "lead": 150,
       "matches": "ministre",
-      "mos": 2.67,
-      "pesq": 1.48,
-      "sha256": "1842ab6e7dae0293203c358ce9e3839b0b9789f611db17ad05ef8306609cd2eb",
-      "source": "LL-Q150 (fra)-Poslovitch-ministre.wav"
+      "mos": 3.21,
+      "pesq": 3.29,
+      "sha256": "1902cac53e056c9e3edf63d34e9c406ae4cac4a1af6106538385862fb5298812",
+      "source": "LL-Q150 (fra)-Sartus85-ministre.wav"
     },
     "minuit": {
       "author": "Poslovitch",
@@ -9133,6 +9784,18 @@
       "pesq": 4.05,
       "sha256": "ca563dd01495ee31a27f318cf9630143d2d0314d4234d6c76904bf9d90babad5",
       "source": "LL-Q150 (fra)-LoquaxFR-mois.wav"
+    },
+    "moitié": {
+      "author": "Sartus85",
+      "file": "words/moitiu00e9.mp3",
+      "gain": 7.2,
+      "gate": -84.8,
+      "lead": 150,
+      "matches": "moitié",
+      "mos": 3.23,
+      "pesq": 2.56,
+      "sha256": "9e5589637f6ae109421f1592a3c5ab5b72e3780a430d92eea5bb7425e6c33444",
+      "source": "LL-Q150 (fra)-Sartus85-moitié.wav"
     },
     "mon": {
       "author": "Penegal",
@@ -9193,6 +9856,30 @@
       "pesq": 3.3,
       "sha256": "34357ec09e4c8e52ae33966a1d16e82cc0c4e0e42003329a275a9ad519c8447a",
       "source": "LL-Q150 (fra)-Poslovitch-montrer.wav"
+    },
+    "morceau": {
+      "author": "Poslovitch",
+      "file": "words/morceau.mp3",
+      "gain": 5.3,
+      "gate": -72.7,
+      "lead": 260,
+      "matches": "morceau",
+      "mos": 2.92,
+      "pesq": 3.28,
+      "sha256": "71500294972c9302109a89caef89188a66e48eaf2c204930bbae7d73ca45cd0c",
+      "source": "LL-Q150 (fra)-Poslovitch-morceau.wav"
+    },
+    "morceaux": {
+      "author": "0x010C",
+      "file": "words/morceaux.mp3",
+      "gain": 0.6,
+      "gate": -75.8,
+      "lead": 190,
+      "matches": "morceaux",
+      "mos": 2.91,
+      "pesq": 2.66,
+      "sha256": "95e54c22ca98f48fb47d568b8edff96616a689d7a7cb0be94d336a2bb0dd4001",
+      "source": "LL-Q150 (fra)-0x010C-morceaux.wav"
     },
     "mort": {
       "author": "Poslovitch",
@@ -9336,6 +10023,18 @@
       "sha256": "0d6cd4917f6f426594c1cb70ae8507cea21e12cf06d4bdf7e26f2aab7575607c",
       "source": "Fr-mère.ogg"
     },
+    "mètre": {
+      "author": "Poslovitch",
+      "file": "words/mu00e8tre.mp3",
+      "gain": 1.7,
+      "gate": -70.2,
+      "lead": 210,
+      "matches": "mètre",
+      "mos": 2.75,
+      "pesq": 3.85,
+      "sha256": "1cf9146b4cff5cce9a99105565ecd44944a884c94f6e09bbaafd3c3a100d1072",
+      "source": "LL-Q150 (fra)-Poslovitch-mètre.wav"
+    },
     "médecin": {
       "author": "LoquaxFR",
       "file": "words/mu00e9decin.mp3",
@@ -9358,6 +10057,30 @@
       "pesq": 2.8,
       "sha256": "5d15acbba6ed1bc5b7d47dfa05727b09ea63b535680f931f2aa81b98d72a6cc7",
       "source": "LL-Q150 (fra)-WikiLucas00-médicament.wav"
+    },
+    "métal": {
+      "author": "Poslovitch",
+      "file": "words/mu00e9tal.mp3",
+      "gain": 2.6,
+      "gate": -71.3,
+      "lead": 200,
+      "matches": "métal",
+      "mos": 3.34,
+      "pesq": 2.76,
+      "sha256": "ceec7f27993b4d6518d089e7e80bcda4ab82c1dfa28afcb64e3fa18aad34976e",
+      "source": "LL-Q150 (fra)-Poslovitch-métal.wav"
+    },
+    "métaux": {
+      "author": "Sartus85",
+      "file": "words/mu00e9taux.mp3",
+      "gain": 7.4,
+      "gate": -84.2,
+      "lead": 130,
+      "matches": "métaux",
+      "mos": 3.1,
+      "pesq": 2.59,
+      "sha256": "82c7145fb00ee0873031a6a8028597677a04f09b66659c5259a5db1a25b2d0f3",
+      "source": "LL-Q150 (fra)-Sartus85-métaux.wav"
     },
     "métier": {
       "author": "Sartus85",
@@ -9552,16 +10275,15 @@
       "source": "LL-Q150 (fra)-LoquaxFR-nez.wav"
     },
     "nièce": {
-      "author": "Dorveille",
+      "author": "WikiLucas00",
       "file": "words/niu00e8ce.mp3",
-      "gain": 4.3,
-      "gate": -96.0,
+      "gain": 5.1,
       "lead": 230,
       "matches": "nièce",
-      "mos": 3.01,
-      "pesq": 3.87,
-      "sha256": "9c00a77d13c6dcf6a43502626b6df8d0e59fb89dd22601ef74938062f34340bd",
-      "source": "LL-Q150 (fra)-Dorveille (Nucleos)-nièce.wav"
+      "mos": 2.87,
+      "pesq": 3.16,
+      "sha256": "4f9ad21a14fcc4ec40a38f68146942141884d37dc2a1e8c2437fe9cde93091cd",
+      "source": "LL-Q150 (fra)-WikiLucas00-nièce.wav"
     },
     "noir": {
       "author": "Lyokoï",
@@ -10075,6 +10797,29 @@
       "sha256": "a4db5a8e3df9d7f64f3a56409ec3ca22965bebb50734c39b0e5a4c70d8a1846c",
       "source": "LL-Q150 (fra)-Sartus85-pain.wav"
     },
+    "paire": {
+      "author": "WikiLucas00",
+      "file": "words/paire.mp3",
+      "gate": -74.0,
+      "lead": 210,
+      "matches": "paire",
+      "mos": 3.13,
+      "pesq": 3.24,
+      "sha256": "c7bc217dd5b22d25b3823f217721868d3b27dca3d157f7cf8de68fe266c9d61a",
+      "source": "LL-Q150 (fra)-WikiLucas00-paire.wav"
+    },
+    "paisible": {
+      "author": "Sartus85",
+      "file": "words/paisible.mp3",
+      "gain": 10.7,
+      "gate": -94.6,
+      "lead": 150,
+      "matches": "paisible",
+      "mos": 2.65,
+      "pesq": 4.0,
+      "sha256": "1cd2c8396876be7909d4353439acb280b4e7c0a7b26969ddecec39241ecfbdd7",
+      "source": "LL-Q150 (fra)-Sartus85-paisible.wav"
+    },
     "paix": {
       "author": "LoquaxFR",
       "file": "words/paix.mp3",
@@ -10232,15 +10977,16 @@
       "source": "LL-Q150 (fra)-Sartus85-parfois.wav"
     },
     "parler": {
-      "author": "Demo2021",
+      "author": "Poslovitch",
       "file": "words/parler.mp3",
-      "gain": -0.8,
-      "lead": 200,
+      "gain": -3.3,
+      "gate": -72.5,
+      "lead": 270,
       "matches": "parler",
-      "mos": 2.67,
-      "pesq": 4.23,
-      "sha256": "86f67a83d20e52acc19f789cc4008ae40b05cf1687dd362e4028724540fa375c",
-      "source": "LL-Q150 (fra)-Demo2021-parler.wav"
+      "mos": 2.9,
+      "pesq": 3.18,
+      "sha256": "03048037289ab365bfaa5f97311522f9e0d56369c13a94a4ded55c62702b5b4a",
+      "source": "LL-Q150 (fra)-Poslovitch-parler.wav"
     },
     "parti": {
       "author": "Poslovitch",
@@ -10338,16 +11084,16 @@
       "source": "LL-Q150 (fra)-Poslovitch-passé.wav"
     },
     "patience": {
-      "author": "Poslovitch",
+      "author": "Eihel",
       "file": "words/patience.mp3",
-      "gain": 9.1,
-      "gate": -79.0,
-      "lead": 200,
+      "gain": 2.5,
+      "gate": -71.4,
+      "lead": 270,
       "matches": "patience",
-      "mos": 2.88,
-      "pesq": 1.9,
-      "sha256": "184d336f1f9378401495d015fb85ba75e877eb29ea2df3c23404ddcf284ef14d",
-      "source": "LL-Q150 (fra)-Poslovitch-patience.wav"
+      "mos": 3.14,
+      "pesq": 2.96,
+      "sha256": "24777a90d24c913d887c7077e7b6ac8040ab3dc0d3ff0b84117c0db212400ebc",
+      "source": "LL-Q150 (fra)-Eihel-patience.wav"
     },
     "pauvre": {
       "author": "Sartus85",
@@ -10431,6 +11177,31 @@
       "pesq": 2.96,
       "sha256": "010157c5cfbd093f85ad851e47d2a342d3427899b8038549ff685886bb3877d4",
       "source": "LL-Q150 (fra)-Poslovitch-perdre.wav"
+    },
+    "permis": {
+      "author": "Sartus85",
+      "file": "words/permis.mp3",
+      "gain": 3.6,
+      "gate": -94.0,
+      "lead": 150,
+      "matches": "permis",
+      "mos": 2.91,
+      "pesq": 4.03,
+      "sha256": "9bf51997a23bc2343ae842ea3c61479321d86fa105998e79579700f3e31afc35",
+      "source": "LL-Q150 (fra)-Sartus85-permis.wav"
+    },
+    "permise": {
+      "author": "Lyokoï",
+      "cap": 1.0,
+      "file": "words/permise.mp3",
+      "gain": 2.2,
+      "gate": -84.2,
+      "lead": 260,
+      "matches": "permise",
+      "mos": 2.91,
+      "pesq": 2.02,
+      "sha256": "45ca8367d0c7bdc3b1be3d7b3a94e92815881b7d952cb98ee2a8628698204884",
+      "source": "LL-Q150 (fra)-Lyokoï-permise.wav"
     },
     "personne": {
       "author": "Vion Nicolas",
@@ -10626,6 +11397,18 @@
       "sha256": "1b58f22b8d565a7430ecad21987272caa991b17a85b5e30af4455eb484b920fc",
       "source": "Fr-pierre.ogg"
     },
+    "piscine": {
+      "author": "WikiLucas00",
+      "file": "words/piscine.mp3",
+      "gain": 6.0,
+      "gate": -86.9,
+      "lead": 210,
+      "matches": "piscine",
+      "mos": 3.26,
+      "pesq": 3.68,
+      "sha256": "684b3bcc5077b1798776d5f2342f33324c64707365ccae71bac6ce3be1eed558",
+      "source": "LL-Q150 (fra)-WikiLucas00-piscine.wav"
+    },
     "pièce": {
       "author": "Lepticed7",
       "file": "words/piu00e8ce.mp3",
@@ -10673,6 +11456,41 @@
       "pesq": 3.71,
       "sha256": "5b42f1cc218a4451cfeb2bf99572178b59c4bb431af00587d00026d4a0b3b998",
       "source": "LL-Q150 (fra)-Poslovitch-plante.wav"
+    },
+    "plastique": {
+      "author": "Sartus85",
+      "file": "words/plastique.mp3",
+      "gain": 8.2,
+      "gate": -95.8,
+      "lead": 170,
+      "matches": "plastique",
+      "mos": 2.74,
+      "pesq": 2.98,
+      "sha256": "0fb26e467787b1945836dece9a8f68d78de748f8fa9cc6d9b984aa01ef222882",
+      "source": "LL-Q150 (fra)-Sartus85-plastique.wav"
+    },
+    "plat": {
+      "author": "Poslovitch",
+      "file": "words/plat.mp3",
+      "gain": -0.6,
+      "gate": -62.4,
+      "lead": 230,
+      "matches": "plat",
+      "mos": 2.8,
+      "pesq": 3.26,
+      "sha256": "2ee0bc21b4196799fff635f00f739fa59fb38b5603dee647f486b1cbf068ad50",
+      "source": "LL-Q150 (fra)-Poslovitch-plat.wav"
+    },
+    "plate": {
+      "author": "Lepticed7",
+      "file": "words/plate.mp3",
+      "gain": 3.3,
+      "lead": 210,
+      "matches": "plate",
+      "mos": 2.97,
+      "pesq": 4.22,
+      "sha256": "f4ec5c5f241eba478f5f17fbac09e6f655bbdcd57c0f205a8bcaf9dd9c24672f",
+      "source": "LL-Q150 (fra)-Lepticed7-plate.wav"
     },
     "plein": {
       "author": "Vion Nicolas",
@@ -10827,17 +11645,40 @@
       "sha256": "b4e1dfece5dded3fde7f6e6eecca6cd41763d7897ec6c9882ff0573bad5e6513",
       "source": "Fr-police.ogg"
     },
+    "policier": {
+      "author": "Poslovitch",
+      "file": "words/policier.mp3",
+      "gain": 3.5,
+      "gate": -69.6,
+      "lead": 130,
+      "matches": "policier",
+      "mos": 2.78,
+      "pesq": 3.39,
+      "sha256": "daa3b75ec0fa896e28e2e6e08feda70662412fd87ecd16492078bbdff86827c2",
+      "source": "LL-Q150 (fra)-Poslovitch-policier.wav"
+    },
+    "policière": {
+      "author": "Lepticed7",
+      "file": "words/policiu00e8re.mp3",
+      "gain": 12.9,
+      "gate": -84.2,
+      "lead": 170,
+      "matches": "policière",
+      "mos": 3.2,
+      "pesq": 2.62,
+      "sha256": "6cffb1f3f85930c0abbe322cdf4781b20642baaa5f94c60ea357de4c1bda6d02",
+      "source": "LL-Q150 (fra)-Lepticed7-policière.wav"
+    },
     "pomme": {
-      "author": "Orion1256987",
+      "author": "LoquaxFR",
       "file": "words/pomme.mp3",
-      "gain": 5.8,
-      "gate": -73.9,
-      "lead": 160,
+      "gain": 6.3,
+      "lead": 180,
       "matches": "pomme",
-      "mos": 3.21,
-      "pesq": 3.85,
-      "sha256": "287a59923374f2b448ea1825c6423aa8b893d45b25268a4aa3060bdf9759a7bb",
-      "source": "LL-Q150 (fra)-Orion1256987-pomme.wav"
+      "mos": 2.73,
+      "pesq": 3.91,
+      "sha256": "638cb2fc9c6c6a540c00636de00ea9741b72e3d98ad298214a840785ac68e9c7",
+      "source": "LL-Q150 (fra)-LoquaxFR-pomme.wav"
     },
     "pomme de terre": {
       "author": "Poslovitch",
@@ -10958,6 +11799,18 @@
       "pesq": 3.87,
       "sha256": "100298b4667643bebc755e48758033ea9ec645346cf653911fc028495ac8e71f",
       "source": "LL-Q150 (fra)-Sartus85-positive.wav"
+    },
+    "possible": {
+      "author": "Poslovitch",
+      "file": "words/possible.mp3",
+      "gain": 1.5,
+      "gate": -71.6,
+      "lead": 250,
+      "matches": "possible",
+      "mos": 3.27,
+      "pesq": 3.3,
+      "sha256": "0bc041ecd4a03233b58a69f48521b7efb81b30e4e9e405f6ce6cae75f9e4ef2d",
+      "source": "LL-Q150 (fra)-Poslovitch-possible.wav"
     },
     "poste": {
       "author": "Vion Nicolas",
@@ -11140,6 +11993,18 @@
       "sha256": "47c67a1236fb72ddd26c6fb27edd082ddbd1d53c3aa193bdbd57831598935373",
       "source": "Fr-presque.ogg"
     },
+    "printemps": {
+      "author": "Poslovitch",
+      "file": "words/printemps.mp3",
+      "gain": 4.0,
+      "gate": -71.7,
+      "lead": 150,
+      "matches": "printemps",
+      "mos": 3.34,
+      "pesq": 2.92,
+      "sha256": "972eba87833430c9e911e096aad83ab8d78a89440f8d6859a009c4493aa9df29",
+      "source": "LL-Q150 (fra)-Poslovitch-printemps.wav"
+    },
     "prise": {
       "author": "LoquaxFR",
       "file": "words/prise.mp3",
@@ -11281,6 +12146,18 @@
       "pesq": 3.16,
       "sha256": "33358a06cc77e7894621b04bd828916033019b80ef0bc6069107c1f293a4eefd",
       "source": "Fr-propre.ogg"
+    },
+    "propriétaire": {
+      "author": "Sartus85",
+      "file": "words/propriu00e9taire.mp3",
+      "gain": 3.8,
+      "gate": -83.7,
+      "lead": 50,
+      "matches": "propriétaire",
+      "mos": 2.9,
+      "pesq": 3.31,
+      "sha256": "344cb770133632c1a216b486b3bb389491217d28d74c83ec4e2256441d88481f",
+      "source": "LL-Q150 (fra)-Sartus85-propriétaire.wav"
     },
     "près": {
       "author": "Eihel",
@@ -11426,15 +12303,16 @@
       "source": "LL-Q150 (fra)-Sartus85-pêcher.wav"
     },
     "quand": {
-      "author": "XANA000",
+      "author": "Lyokoï",
       "file": "words/quand.mp3",
-      "gain": -0.5,
-      "lead": 170,
+      "gain": 0.4,
+      "gate": -71.0,
+      "lead": 200,
       "matches": "quand",
-      "mos": 2.82,
-      "pesq": 3.97,
-      "sha256": "3d58cd586381805bc6328532d7bcbe392e2fc9807f13761e27ab0b8b57143c64",
-      "source": "LL-Q150 (fra)-XANA000-quand.wav"
+      "mos": 2.81,
+      "pesq": 3.24,
+      "sha256": "2de8db4394173dcf1533f5f697c557b6d558308300594eb4d20ae4c046cf9c8c",
+      "source": "LL-Q150 (fra)-Lyokoï-quand.wav"
     },
     "quartier": {
       "author": "LoquaxFR",
@@ -11567,16 +12445,28 @@
       "source": "LL-Q150 (fra)-Mecanautes-Qui.wav"
     },
     "quoi": {
-      "author": "Touam",
+      "author": "Mecanautes",
       "file": "words/quoi.mp3",
-      "gain": -5.7,
-      "gate": -85.5,
-      "lead": 160,
+      "gain": 5.1,
+      "gate": -90.3,
+      "lead": 200,
       "matches": "quoi",
-      "mos": 2.77,
-      "pesq": 4.0,
-      "sha256": "9535306d50e4a50560563359a636407a0b231adb5c166c27f1b8167e74cd6bd1",
-      "source": "LL-Q150 (fra)-Touam-quoi.wav"
+      "mos": 2.72,
+      "pesq": 3.04,
+      "sha256": "98778503a4558193ce0fcb979701df27df20465a37f20ae7f4a0030909e0705e",
+      "source": "LL-Q150 (fra)-Mecanautes-quoi.wav"
+    },
+    "raconter": {
+      "author": "Poslovitch",
+      "file": "words/raconter.mp3",
+      "gain": -1.2,
+      "gate": -69.5,
+      "lead": 180,
+      "matches": "raconter",
+      "mos": 2.99,
+      "pesq": 3.32,
+      "sha256": "e0a07c938aae4d8b12ba656889375a31ef6df379849b0c8efbd071f0c52b1c02",
+      "source": "LL-Q150 (fra)-Poslovitch-raconter.wav"
     },
     "radio": {
       "author": "Poslovitch",
@@ -11674,6 +12564,18 @@
       "pesq": 3.15,
       "sha256": "d5efa9e63e2cbb929ee91142b228c29f10835c10fd74310cab7a5579a3796ce7",
       "source": "LL-Q150 (fra)-Poslovitch-rate.wav"
+    },
+    "recette": {
+      "author": "Sartus85",
+      "file": "words/recette.mp3",
+      "gain": 10.3,
+      "gate": -83.7,
+      "lead": 170,
+      "matches": "recette",
+      "mos": 2.85,
+      "pesq": 3.02,
+      "sha256": "0a6ff14373e35ac27ef6640401cdfd39fe791e82f634eea1b400b5a5561798ba",
+      "source": "LL-Q150 (fra)-Sartus85-recette.wav"
     },
     "recevoir": {
       "author": "Poslovitch",
@@ -12026,6 +12928,29 @@
       "sha256": "95f0f433e3b563e0a8a6b5eb2ed24f443a166cc8f4557f5e1d491e7d06abacda",
       "source": "LL-Q150 (fra)-LoquaxFR-robinet.wav"
     },
+    "rond": {
+      "author": "Jules78120",
+      "file": "words/rond.mp3",
+      "gain": 9.2,
+      "lead": 220,
+      "matches": "rond",
+      "mos": 2.77,
+      "pesq": 3.06,
+      "sha256": "fe478e7c2769f4ea30de6e32c993b928e11ac983c3766d13f8147d37447db601",
+      "source": "LL-Q150 (fra)-Jules78120-rond.wav"
+    },
+    "ronde": {
+      "author": "Sartus85",
+      "file": "words/ronde.mp3",
+      "gain": 6.0,
+      "gate": -93.3,
+      "lead": 40,
+      "matches": "ronde",
+      "mos": 3.04,
+      "pesq": 3.89,
+      "sha256": "ca3ed97d037d03ef2d36b4086fe0db5f4af25482335f79c4ae8212ae7e272226",
+      "source": "LL-Q150 (fra)-Sartus85-ronde.wav"
+    },
     "ronfler": {
       "author": "Vion Nicolas",
       "file": "words/ronfler.mp3",
@@ -12063,16 +12988,16 @@
       "source": "LL-Q150 (fra)-Sartus85-rouge.wav"
     },
     "rue": {
-      "author": "Aemines1",
+      "author": "Sartus85",
       "file": "words/rue.mp3",
-      "gain": 11.2,
-      "gate": -83.0,
-      "lead": 230,
+      "gain": 5.9,
+      "gate": -87.8,
+      "lead": 30,
       "matches": "rue",
-      "mos": 2.76,
-      "pesq": 4.14,
-      "sha256": "20a0e864735bc6dd0bf8cba5613ae87d8aea8a8fd7ae8153283699082b7a89da",
-      "source": "LL-Q150 (fra)-Aemines1-rue.wav"
+      "mos": 2.87,
+      "pesq": 3.61,
+      "sha256": "e3dba9503bb70674b49b5a8881f0db4d8cfd9e430d4ee358409a09f80a86459b",
+      "source": "LL-Q150 (fra)-Sartus85-rue.wav"
     },
     "réchauffer": {
       "author": "Vion Nicolas",
@@ -12327,6 +13252,18 @@
       "sha256": "8f84a998913b75833891bdec15bf8dd5666b9e29f93b88b960b30aed9f978dcf",
       "source": "LL-Q150 (fra)-Sartus85-saine.wav"
     },
+    "saison": {
+      "author": "DenisdeShawi",
+      "file": "words/saison.mp3",
+      "gain": -2.9,
+      "gate": -83.2,
+      "lead": 210,
+      "matches": "saison",
+      "mos": 3.02,
+      "pesq": 3.53,
+      "sha256": "9b7952fb3ff00ef770157971127eac6e7bbb255e516a3053873242a53ddba312",
+      "source": "LL-Q150 (fra)-DenisdeShawi-saison.wav"
+    },
     "salaire": {
       "author": "Sartus85",
       "file": "words/salaire.mp3",
@@ -12387,15 +13324,16 @@
       "source": "LL-Q150 (fra)-LoquaxFR-saluer.wav"
     },
     "salut": {
-      "author": "XANA000",
+      "author": "Sartus85",
       "file": "words/salut.mp3",
-      "gain": -1.4,
-      "gate": -96.4,
+      "gain": 10.3,
+      "gate": -96.3,
+      "lead": 130,
       "matches": "salut",
-      "mos": 2.49,
-      "pesq": 3.92,
-      "sha256": "fd8e725a037bb342dd1554ad89ea30872dc17f90e57836f5b3d4a41fd15d47ae",
-      "source": "LL-Q150 (fra)-XANA000-salut.wav"
+      "mos": 2.77,
+      "pesq": 3.75,
+      "sha256": "ff7d967492e7b359800d1737369ed31eb518d878d91570c1e4979668fc6bc550",
+      "source": "LL-Q150 (fra)-Sartus85-salut.wav"
     },
     "sandale": {
       "author": "ProjetSamantha",
@@ -12502,18 +13440,6 @@
       "pesq": 3.09,
       "sha256": "5f625d143e74218b7dbf1e2dd768f899b357d5e22728d4d756036bf407a12350",
       "source": "LL-Q150 (fra)-Poslovitch-se changer.wav"
-    },
-    "se concentrer": {
-      "author": "Jérémy-Günther-Heinz Jähnick",
-      "file": "words/se_concentrer.mp3",
-      "gain": 5.5,
-      "gate": -72.1,
-      "lead": 160,
-      "matches": "se concentrer",
-      "mos": 2.96,
-      "pesq": 1.63,
-      "sha256": "109f917234fb71eaea65d21ffb339244a9374e7c19afede28e2c4c57da02edf3",
-      "source": "LL-Q150 (fra)-Jérémy-Günther-Heinz Jähnick-se concentrer.wav"
     },
     "se doucher": {
       "author": "Sartus85",
@@ -12778,15 +13704,16 @@
       "source": "LL-Q150 (fra)-Lyokoï-seaux.wav"
     },
     "sec": {
-      "author": "Fabe56",
+      "author": "Sartus85",
       "file": "words/sec.mp3",
-      "gain": 3.9,
-      "lead": 180,
+      "gain": 5.8,
+      "gate": -85.6,
+      "lead": 90,
       "matches": "sec",
-      "mos": 3.08,
-      "pesq": 3.44,
-      "sha256": "4120933c701a0cfd31eafe1259af77738dd88945549abea3681b1a1bd37fced1",
-      "source": "LL-Q150 (fra)-Fabe56-sec.wav"
+      "mos": 2.59,
+      "pesq": 3.91,
+      "sha256": "83d0c625b4b0a26a75ba154a3affc4876c074f9be332041f7b1c97d4d04ae9b6",
+      "source": "LL-Q150 (fra)-Sartus85-sec.wav"
     },
     "sel": {
       "author": "LoquaxFR",
@@ -12963,6 +13890,30 @@
       "sha256": "bedd1a1ff052bc8965ecf4d9aaf3ec1108a31ed36831dd5e1fce2a3ad612b524",
       "source": "LL-Q150 (fra)-LoquaxFR-signer.wav"
     },
+    "silencieuse": {
+      "author": "Sagnamadr",
+      "file": "words/silencieuse.mp3",
+      "gain": 14.3,
+      "gate": -93.5,
+      "lead": 200,
+      "matches": "silencieuse",
+      "mos": 2.92,
+      "pesq": 2.84,
+      "sha256": "d0d644b6764ab0e5ca943b697fe4a8c3d4de7c6430a6190378707bf60d709c76",
+      "source": "LL-Q150 (fra)-Sagnamadr-silencieuse.wav"
+    },
+    "silencieux": {
+      "author": "WikiLucas00",
+      "file": "words/silencieux.mp3",
+      "gain": 0.6,
+      "gate": -73.4,
+      "lead": 160,
+      "matches": "silencieux",
+      "mos": 3.09,
+      "pesq": 2.88,
+      "sha256": "144c273ddb0b67988839eb3db250fbb04a7c258948c9fc92a9969842f1e12891",
+      "source": "LL-Q150 (fra)-WikiLucas00-silencieux.wav"
+    },
     "similaire": {
       "author": "Sartus85",
       "file": "words/similaire.mp3",
@@ -13094,17 +14045,16 @@
       "source": "LL-Q150 (fra)-LoquaxFR-solide.wav"
     },
     "son": {
-      "author": "Mathieu Kappler",
-      "cap": 1.0,
+      "author": "Sartus85",
       "file": "words/son.mp3",
-      "gain": 6.1,
-      "gate": -91.3,
-      "lead": 160,
+      "gain": 11.7,
+      "gate": -84.5,
+      "lead": 130,
       "matches": "son",
-      "mos": 2.98,
-      "pesq": 2.71,
-      "sha256": "a87bd2a5207bf821b4b5cb5d7eb6b327e64bc0e7afe442fd1a7ca45b269f9c53",
-      "source": "LL-Q150 (fra)-Mathieu Kappler-Son.wav"
+      "mos": 2.8,
+      "pesq": 2.17,
+      "sha256": "38b369af592234c6feb13918788d71db2e3a542d8cdbb97aaa3aae928ba2610b",
+      "source": "LL-Q150 (fra)-Sartus85-son.wav"
     },
     "sonner": {
       "author": "LoquaxFR",
@@ -13363,16 +14313,16 @@
       "source": "LL-Q150 (fra)-Sartus85-supermarché.wav"
     },
     "supprimer": {
-      "author": "Benoît Prieur",
+      "author": "Poslovitch",
       "file": "words/supprimer.mp3",
-      "gain": -0.8,
-      "gate": -93.0,
-      "lead": 230,
+      "gain": 11.0,
+      "gate": -68.6,
+      "lead": 160,
       "matches": "supprimer",
-      "mos": 3.29,
-      "pesq": 2.43,
-      "sha256": "1d1c832355cd8deb5a2be9b651796eebda797e506d7427dd4a170c559ab08868",
-      "source": "LL-Q150 (fra)-Benoît Prieur-supprimer.wav"
+      "mos": 3.18,
+      "pesq": 1.58,
+      "sha256": "f1997ee4a6d3668fc09a3839241a3b473bbeffa8e634d51169c7d1e5437afc5a",
+      "source": "LL-Q150 (fra)-Poslovitch-supprimer.wav"
     },
     "sur": {
       "author": "Poslovitch",
@@ -13661,6 +14611,18 @@
       "pesq": 3.31,
       "sha256": "401597d029b990e6390b7b4505ea1e8abec5eecab7075dd4bed583b63bc2c5b0",
       "source": "LL-Q150 (fra)-Aemines1-thé.wav"
+    },
+    "timbre": {
+      "author": "Sartus85",
+      "file": "words/timbre.mp3",
+      "gain": 6.7,
+      "gate": -96.1,
+      "lead": 170,
+      "matches": "timbre",
+      "mos": 3.07,
+      "pesq": 3.98,
+      "sha256": "a671b9f9c4af286331ba64a58e53f763942652d0bd135e36dd2eef41d6fb18c8",
+      "source": "LL-Q150 (fra)-Sartus85-timbre.wav"
     },
     "tirer": {
       "author": "Sartus85",
@@ -13964,6 +14926,18 @@
       "sha256": "1ef264720feddaa9aa8cc0040ddce2e7e4ccd0abf20b1fbe85252b442c706aaa",
       "source": "LL-Q150 (fra)-Sartus85-traverser.wav"
     },
+    "triste": {
+      "author": "LoquaxFR",
+      "file": "words/triste.mp3",
+      "gain": 5.7,
+      "gate": -94.3,
+      "lead": 130,
+      "matches": "triste",
+      "mos": 2.94,
+      "pesq": 3.33,
+      "sha256": "9833d16fe04398f0003dcc3cd1d7be79c6806f551ca4e76c1de5eda8bf495c24",
+      "source": "LL-Q150 (fra)-LoquaxFR-triste.wav"
+    },
     "tristesse": {
       "author": "Poslovitch",
       "file": "words/tristesse.mp3",
@@ -14107,6 +15081,19 @@
       "pesq": 2.25,
       "sha256": "bc978a3c740d20cd478822e42f6989f4d0a2ed05ed721c98b47f795878e8d6d0",
       "source": "LL-Q150 (fra)-Lyokoï-une fois.wav"
+    },
+    "une paire de chaussures": {
+      "author": "Vion Nicolas",
+      "end": 1700,
+      "file": "words/une_paire_de_chaussures.mp3",
+      "gain": -1.5,
+      "gate": -69.1,
+      "lead": 90,
+      "matches": "une paire de chaussures",
+      "mos": 3.12,
+      "pesq": 4.04,
+      "sha256": "b43087420b63b156c99cb772aa437d56a8583af55332eebdf9a217c6b2d4a9f5",
+      "source": "Fr-une paire de chaussures.ogg"
     },
     "université": {
       "author": "Poslovitch",
@@ -14659,6 +15646,42 @@
       "sha256": "ec7c5e2e932b0ce2947669641f6f0a1b5ee5d56cacc66bf217fa81bcf43eb76c",
       "source": "LL-Q150 (fra)-Poslovitch-voiture.wav"
     },
+    "voler": {
+      "author": "Poslovitch",
+      "file": "words/voler.mp3",
+      "gain": 0.1,
+      "gate": -71.2,
+      "lead": 170,
+      "matches": "voler",
+      "mos": 2.83,
+      "pesq": 2.99,
+      "sha256": "09a25d283c29f152070ba40f5ac1cd39e02965a51ee7637e20f40cb117ff35c4",
+      "source": "LL-Q150 (fra)-Poslovitch-voler.wav"
+    },
+    "voleur": {
+      "author": "Lepticed7",
+      "file": "words/voleur.mp3",
+      "gain": 5.5,
+      "gate": -84.2,
+      "lead": 180,
+      "matches": "voleur",
+      "mos": 3.16,
+      "pesq": 2.89,
+      "sha256": "3c859cffd051e2f3636a575cfb0dc4de53f8541868da0ee8944c7a5bce4e0a2d",
+      "source": "LL-Q150 (fra)-Lepticed7-voleur.wav"
+    },
+    "voleuse": {
+      "author": "WikiLucas00",
+      "file": "words/voleuse.mp3",
+      "gain": 1.8,
+      "gate": -75.2,
+      "lead": 250,
+      "matches": "voleuse",
+      "mos": 2.94,
+      "pesq": 2.52,
+      "sha256": "a53da6c35163a2b4dfdce4e949655e4c0b5ede054d06949af2829ca6e1946cc0",
+      "source": "LL-Q150 (fra)-WikiLucas00-voleuse.wav"
+    },
     "volontiers": {
       "author": "WikiLucas00",
       "file": "words/volontiers.mp3",
@@ -14763,6 +15786,41 @@
       "pesq": 2.74,
       "sha256": "b3cc560a873e41e1f160dfeb5f51e9aaa68cdf4851ea89fe804acac4fa95e029",
       "source": "LL-Q150 (fra)-WikiLucas00-voyager.wav"
+    },
+    "vrai": {
+      "author": "Poslovitch",
+      "file": "words/vrai.mp3",
+      "gain": 1.4,
+      "gate": -73.7,
+      "lead": 180,
+      "matches": "vrai",
+      "mos": 2.89,
+      "pesq": 3.57,
+      "sha256": "0f24a62c5fafedc28b5eb327ca2f148dcd2c3249a0af27bafe4533113d4c9252",
+      "source": "LL-Q150 (fra)-Poslovitch-vrai.wav"
+    },
+    "vraie": {
+      "author": "Vaulque",
+      "file": "words/vraie.mp3",
+      "gain": -4.3,
+      "lead": 190,
+      "matches": "vraie",
+      "mos": 2.71,
+      "pesq": 3.74,
+      "sha256": "08aff481613d5a9c778031caf9b745c620f2c570388c6354cc007035b10cd593",
+      "source": "LL-Q150 (fra)-Vaulque-vraie.wav"
+    },
+    "vraiment": {
+      "author": "Poslovitch",
+      "file": "words/vraiment.mp3",
+      "gain": -0.9,
+      "gate": -69.6,
+      "lead": 130,
+      "matches": "vraiment",
+      "mos": 2.95,
+      "pesq": 2.65,
+      "sha256": "426be6a06078fc6a79cf8e6ba937d0f6d5c659eb16785be3d32fe8b02eca853d",
+      "source": "LL-Q150 (fra)-Poslovitch-vraiment.wav"
     },
     "vélo": {
       "author": "LoquaxFR",
@@ -15035,6 +16093,18 @@
       "sha256": "70eb1a8facccd91d11eb95132b719b55f1d555154ada1dad417707ea0726043d",
       "source": "LL-Q150 (fra)-Sartus85-élection.wav"
     },
+    "électricité": {
+      "author": "Poslovitch",
+      "file": "words/u00e9lectricitu00e9.mp3",
+      "gain": 3.6,
+      "gate": -72.1,
+      "lead": 220,
+      "matches": "électricité",
+      "mos": 3.08,
+      "pesq": 3.14,
+      "sha256": "23e004ebae268d24e930340bfd3722646a13b92469faf1ef6ae43f0d88bc0169",
+      "source": "LL-Q150 (fra)-Poslovitch-électricité.wav"
+    },
     "élève": {
       "author": "Vion Nicolas",
       "file": "words/u00e9lu00e8ve.mp3",
@@ -15071,6 +16141,18 @@
       "pesq": 3.41,
       "sha256": "3eb9fc316df34c255e75be2eb4cc3c73cdf4abb0a42e4773b43317ddd2ca7233",
       "source": "LL-Q150 (fra)-Poslovitch-épaule.wav"
+    },
+    "épicé": {
+      "author": "Pamputt",
+      "file": "words/u00e9picu00e9.mp3",
+      "gain": 12.7,
+      "gate": -71.8,
+      "lead": 260,
+      "matches": "épicé",
+      "mos": 3.08,
+      "pesq": 1.95,
+      "sha256": "063857b4c2c63ea71d71d02aa801fc2cc60c0af9d54b133676b27a49f63e1de0",
+      "source": "LL-Q150 (fra)-Pamputt-épicé.wav"
     },
     "éplucher": {
       "author": "Sartus85",
@@ -15110,16 +16192,16 @@
       "source": "LL-Q150 (fra)-Poslovitch-épouse.wav"
     },
     "équipe": {
-      "author": "Sartus85",
+      "author": "LoquaxFR",
       "file": "words/u00e9quipe.mp3",
-      "gain": 11.5,
-      "gate": -85.7,
-      "lead": 180,
+      "gain": 10.4,
+      "gate": -95.9,
+      "lead": 190,
       "matches": "équipe",
-      "mos": 1.88,
-      "pesq": 2.45,
-      "sha256": "44e2a57db019cc5ac1bb409198b5681b858bb64407c9d44f3b3747098a062383",
-      "source": "LL-Q150 (fra)-Sartus85-équipe.wav"
+      "mos": 3.01,
+      "pesq": 3.84,
+      "sha256": "2eb306395b6d412a2cb26cd40b8bc0393582b72a8111f80d1ea2d3fbf15522e0",
+      "source": "LL-Q150 (fra)-LoquaxFR-équipe.wav"
     },
     "étage": {
       "author": "Poslovitch",
@@ -15229,6 +16311,41 @@
       "pesq": 2.82,
       "sha256": "3bc4628cbc90083d20992d5ed81ca461a37bcf73753c7bda6456247cd2a14fa1",
       "source": "LL-Q150 (fra)-Sartus85-étudier.wav"
+    },
+    "été": {
+      "author": "LoquaxFR",
+      "file": "words/u00e9tu00e9.mp3",
+      "gain": 1.9,
+      "gate": -96.1,
+      "matches": "été",
+      "mos": 3.17,
+      "pesq": 4.21,
+      "sha256": "ec3b48c8cf68e9af9e73749cc877c8a0eb4e27354fdf760f19164e5695ce1b6c",
+      "source": "LL-Q150 (fra)-LoquaxFR-été.wav"
+    },
+    "être": {
+      "author": "Poslovitch",
+      "file": "words/u00eatre.mp3",
+      "gain": 0.6,
+      "gate": -74.2,
+      "lead": 200,
+      "matches": "être",
+      "mos": 3.16,
+      "pesq": 2.37,
+      "sha256": "bd8eabf7915fc760d798e74ef259764ec4c566c9bf8a9e250a13432b27896d03",
+      "source": "LL-Q150 (fra)-Poslovitch-être.wav"
+    },
+    "être assis": {
+      "author": "Poslovitch",
+      "file": "words/u00eatre_assis.mp3",
+      "gain": 2.6,
+      "gate": -71.1,
+      "lead": 100,
+      "matches": "être assis",
+      "mos": 3.05,
+      "pesq": 2.4,
+      "sha256": "79f9ceb01e1d2bac0c3c538aca556d0fe45d9b57074551e7c261160ccff7d8da",
+      "source": "LL-Q150 (fra)-Poslovitch-être assis.wav"
     },
     "être debout": {
       "author": "WikiLucas00",
