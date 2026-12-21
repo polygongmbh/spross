@@ -40,6 +40,15 @@ echo "$VERSION" | awk -F. '
     print "error: minor and patch stay under 100 — versionCode packs them two digits wide" > "/dev/stderr"; exit 1 }
 '
 
+# why: a release cut on a stale base would tag a build missing what another device already pushed.
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+git fetch --quiet --tags origin
+if git rev-parse -q --verify "refs/remotes/origin/$BRANCH" >/dev/null \
+  && ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+  echo "error: origin/$BRANCH has commits this branch lacks — rebase onto it first" >&2
+  exit 1
+fi
+
 # A rule of thumb: two feat commits or a sweep of dozens usually means a minor
 # A feat that only sharpens behavior already there reads as a patch just as easily,
 # so the call is the releaser's and this only prints the counts.
@@ -135,7 +144,8 @@ fi
 # --only: another party's work may be staged or in flight, and none of it is this release.
 git commit -m "chore: release $VERSION" --only CHANGELOG.md project.yml marketing/whats-new.md
 git tag "v$VERSION"
-git push origin "$(git rev-parse --abbrev-ref HEAD)" "v$VERSION"
+# --atomic: the tag starts the store run, so it goes up only together with its branch.
+git push --atomic origin "$BRANCH" "v$VERSION"
 
 cat <<DONE
 
