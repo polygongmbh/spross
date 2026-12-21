@@ -11080,19 +11080,6 @@
       "sha256": "861cf85b255642c46cf972c8764afea859bbbd608c573dc1f460002fe61f3c3c",
       "source": "LL-Q1860 (eng)-Grendelkhan-soap.wav"
     },
-    "soccer": {
-      "author": "Vealhurl",
-      "cap": 4.8,
-      "file": "words/soccer.mp3",
-      "gain": 3.7,
-      "gate": -75.9,
-      "lead": 170,
-      "matches": "soccer",
-      "mos": 2.0,
-      "pesq": 1.2,
-      "sha256": "19ff2fc19065c850cabbfe1503a6a1d88ffef34c4ef7f2dd306a64e0ec5c4b5f",
-      "source": "LL-Q1860 (eng)-Vealhurl-soccer.wav"
-    },
     "sock": {
       "author": "Nattes à chat",
       "end": 870,

@@ -709,3 +709,12 @@ date	lang	word	speaker	source	sha256	verdict	note	mos	context	heard_on
 2026-12-21	it	magro	Valeriocd	It-magro.oga	cac1d42977780c6052cebbfc2e587e75e761427dc151f42a98ba3d600dfb14d3	mediocre		2.72	2026-12-21 by word (words, mos 2.72)	MacBook Air Speakers
 2026-12-21	it	ciao	XANA000	LL-Q652 (ita)-XANA000-ciao.wav	b6418c3b63b27b8e3c6ff3ae318ad41e91b2e24b912bb4acd1a101713c8a93a8	okay		2.56	2026-12-21 by word (words, mos 2.56)	MacBook Air Speakers
 2026-12-21	eo	kiu	Robin van der Vliet	LL-Q143 (epo)-Robin van der Vliet-kiu.wav	4b9be51275ee64d888233694f08d40934ed03ff57060ada4f712c5685a271bdd	okay		3.01	2026-12-21 by word (words, mos 3.01)	MacBook Air Speakers
+2026-12-21	en	soccer	Vealhurl	LL-Q1860 (eng)-Vealhurl-soccer.wav	19ff2fc19065c850cabbfe1503a6a1d88ffef34c4ef7f2dd306a64e0ec5c4b5f	mediocre		2.00	2026-12-21 by word (words, mos 2.0)	MacBook Air Speakers
+2026-12-21	fr	seau	DSwissK	LL-Q150 (fra)-DSwissK-seau.wav	33e970a06c9e0e300a4a3fc5c80d90792d1debd5bcccb5fa158242c257703d4b	okay		2.86	2026-12-21 by word (words, mos 2.86)	MacBook Air Speakers
+2026-12-21	fr	vos	Sartus85	LL-Q150 (fra)-Sartus85-vos.wav	f48c5a26ba039cd5feefcdc41b0bc8ace06e91c5a32cb9180f2d43d903d61095	good		3.11	2026-12-21 by word (words, mos 3.11)	MacBook Air Speakers
+2026-12-21	uk	ф	Tabrus	Фф – ukrainian.ogg	46b5db6ffd987be7016c6c77004905e886b25a94e8e1847ce9cea9e8a788fb0d	okay		2.34	2026-12-21 by word (letters, mos 2.34)	MacBook Air Speakers
+2026-12-21	uk	щ	Tabrus	Щщ – ukrainian.ogg	d3d685624edd930369a66fb33bd7463be93ec63ae0b6ead88f1b017edc427444	good		2.90	2026-12-21 by word (letters, mos 2.9)	MacBook Air Speakers
+2026-12-21	en	funeral	Wodencafe	LL-Q1860 (eng)-Wodencafe-funeral.wav	5de99c2d3e6dd2b5c416850acedce2493b5757bbf3fc49e0c0e4748af393e6df	good		2.96	2026-12-21 by word (words, mos 2.96)	MacBook Air Speakers
+2026-12-21	en	free time	Vealhurl	LL-Q1860 (eng)-Vealhurl-free time.wav	14067430dd83afdcee004cd492d003a3ed0ebc693d9ee897faf15c11f9254ea6	okay	slight background hiss	2.58	2026-12-21 by word (words, mos 2.58)	MacBook Air Speakers
+2026-12-21	it	femminile	Crunchy Cloaky Crackdown	LL-Q652 (ita)-Crunchy Cloaky Crackdown-femminile.wav	859f5fe13ddbc5fd8e9df196f05ca1203158a9b589d6ab0fb635cb425075037a	good		2.69	2026-12-21 by word (words, mos 2.69)	MacBook Air Speakers
+2026-12-21	eo	fermi	Lepticed7	LL-Q143 (epo)-Lepticed7-fermi.wav	104afab20d73daf75f8f881ad04ca837fd00bc63f09c98aecb96ab38a5caad79	good		2.45	2026-12-21 by word (words, mos 2.45)	MacBook Air Speakers
