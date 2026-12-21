@@ -7024,17 +7024,15 @@
       "source": "LL-Q652 (ita)-XANA000-Maglione.wav"
     },
     "magro": {
-      "author": "Valeriocd",
-      "end": 2010,
+      "author": "LangPao",
       "file": "words/magro.mp3",
-      "gain": -0.5,
-      "gate": -65.5,
-      "lead": 950,
+      "gain": 3.3,
+      "lead": 260,
       "matches": "magro",
-      "mos": 2.72,
-      "pesq": 2.75,
-      "sha256": "cac1d42977780c6052cebbfc2e587e75e761427dc151f42a98ba3d600dfb14d3",
-      "source": "It-magro.oga"
+      "mos": 2.39,
+      "pesq": 1.77,
+      "sha256": "484aa24d4f74611ee349d30bb410518f7c13a0310850f487bcdaf532219339ac",
+      "source": "LL-Q652 (ita)-LangPao-magro.wav"
     },
     "mai": {
       "author": "XANA000",
