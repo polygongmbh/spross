@@ -21,6 +21,7 @@ final class VoiceUpgradeHint {
     /// `App-prefs:` URL reaches the Voices pane; from iOS 26 on it ignores the
     /// path, while `prefs:` and `settings-navigation:` are private to Settings,
     /// so only the public app-settings URL remains.
+    /// Apple has rejected apps that ship these private schemes.
     private static var settingsURLs: [URL] {
         let publicURL = URL(string: UIApplication.openSettingsURLString)!
         let system = ProcessInfo.processInfo.operatingSystemVersion

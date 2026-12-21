@@ -239,8 +239,6 @@ struct HomeView: View {
     }
 
     /// Above the day's card while the compact system voice reads the words and a better one is a free download.
-    /// The path is spelled out because no public URL opens the Voices pane; a tap uses the
-    /// private path before iOS 26 and Spross's own Settings page from iOS 26 on.
     /// Dismissing is permanent; the settings row keeps the hint.
     @ViewBuilder
     private var voiceUpgradeBanner: some View {
