@@ -37,6 +37,7 @@ LISTEN_FADE_S = 0.03
 KEYS = [
     ('1-5', '1 bad  2 mediocre  3 okay  4 good  5 great', 'rate it bad, mediocre, okay, good, great — and move on'),
     ('r', 'r replay', 'play it again (space too)'),
+    ('w', 'w whole', 'play the whole file as recorded, uncut and at its own volume, to tell a clipped word from a cut one'),
     ('n', 'n note', 'add a note first, Enter ends it'),
     ('s', 's skip', 'skip it'),
     ('b', 'b back', 'go back one row, withdrawing its rating — across runs too'),
@@ -200,10 +201,10 @@ def heard(path):
     return ['-ss', '%.3f' % head, '-t', '%.3f' % length, '-af', 'volume=%.1fdB,%s' % (gain, fades), path]
 
 
-def play(path, player):
+def play(path, player, whole=False):
     if player:
         player.terminate()
-    return subprocess.Popen(['ffplay', '-nodisp', '-autoexit', '-loglevel', 'quiet'] + heard(path),
+    return subprocess.Popen(['ffplay', '-nodisp', '-autoexit', '-loglevel', 'quiet'] + ([path] if whole else heard(path)),
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -373,6 +374,8 @@ def listen(listed, base, row_named=None, path=None, every=False):
             pressed = key()
             if pressed in ('r', ' '):
                 player = play(audio, player)
+            elif pressed == 'w':
+                player = play(audio, player, whole=True)
             elif pressed == 'n':
                 note = input('\n      note: ').strip()
                 print('      rate 1-5: ', end='', flush=True)
