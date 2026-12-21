@@ -3,6 +3,7 @@ package net.spross.kern.memory
 import kotlin.random.Random
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.Inventory
+import net.spross.kern.box.Statistics
 import net.spross.kern.box.WordStanding
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.model.Card
@@ -262,7 +263,7 @@ class MemoryPool internal constructor(
             }
             MemoryDeck.Met -> WordStanding.interleaved(box, met.mixed())
             MemoryDeck.Shaky -> {
-                val struggling = met.filter { WordStanding.of(box.scheduling.getValue(it)) == WordStanding.Struggling }.mixed()
+                val struggling = met.filter { Statistics.isStruggling(box.scheduling.getValue(it)) }.mixed()
                 val next = upcoming.take(UPCOMING_SHUFFLED).mixed() + upcoming.drop(UPCOMING_SHUFFLED)
                 (0 until maxOf(struggling.size, next.size)).flatMap { listOfNotNull(struggling.getOrNull(it), next.getOrNull(it)) }
             }

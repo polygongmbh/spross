@@ -180,7 +180,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   and its pull back toward the start (`w7` = 0.001) is next to nothing --
   so a Hard raises difficulty for good (2.1 after a first Good, 4.8 after one Hard, 6.5 after two),
   no Good ever lowers it, and only an Easy brings it down.
-  A high difficulty both shortens every later interval and marks the word struggling (`WordStanding`, difficulty 7 and up).
+  A high difficulty both shortens every later interval and marks the word struggling until it settles (`Statistics.isStruggling`, difficulty 7 and up).
   Hard is booked only where the learner's own answer was imperfect:
   a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
   on a pairs board the face wrongly picked as a partner (`PairsBoard`),

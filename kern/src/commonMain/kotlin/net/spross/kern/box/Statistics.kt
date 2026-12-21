@@ -77,6 +77,14 @@ internal object Statistics {
         (sched.memory?.stability ?: 0.0) >= SETTLED_STABILITY
 
     /**
+     * Difficulty at or above [STRUGGLING_DIFFICULTY] and not yet settled:
+     * difficulty barely falls on its own, so a word the learner has since come to hold leaves the struggling words,
+     * and comes back when a lapse sets it back.
+     */
+    fun isStruggling(sched: CardScheduling): Boolean =
+        (sched.memory?.difficulty ?: 0.0) >= STRUGGLING_DIFFICULTY && !hasSettled(sched)
+
+    /**
      * Stability at or above [GROWING_STABILITY], whatever the phase —
      * one forgetting is normal, and the support is for words that are not properly down.
      * Gates phrase unlock, the drill pools and the in-session support (emoji cue, sound-only prompt).

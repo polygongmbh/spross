@@ -1,7 +1,11 @@
 package net.spross.kern.box
 
+import net.spross.kern.model.CardScheduling
+import net.spross.kern.model.MemoryState
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /** Statistics: the streak, its health, and the headline counts. */
 class BoxStatisticsTests {
@@ -73,5 +77,12 @@ class BoxStatisticsTests {
         val stats = BoxEngine.statistics(state, now, Box.TZ)
         assertEquals(2, stats.activeCount)
         assertEquals(1, stats.dueCount)
+    }
+
+    @Test
+    fun aHardWordStrugglesUntilItSettles() {
+        fun word(stability: Double) = CardScheduling("w", memory = MemoryState(stability = stability, difficulty = 9.0))
+        assertTrue(Statistics.isStruggling(word(stability = 3.0)))
+        assertFalse(Statistics.isStruggling(word(stability = 60.0)))
     }
 }
