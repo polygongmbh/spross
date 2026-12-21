@@ -143,6 +143,19 @@
       "source": "LL-Q188 (deu)-Natschoba-das Büro.wav",
       "word": "Büro"
     },
+    "das Ding": {
+      "author": "Natschoba",
+      "file": "articles/das_ding.mp3",
+      "gain": 7.3,
+      "gate": -83.7,
+      "lead": 200,
+      "matches": "das Ding",
+      "mos": 2.29,
+      "pesq": 3.28,
+      "sha256": "6f93e4217c0b62aad5f5b77a797e95997d33599e65327edc1166347aef6ed2f1",
+      "source": "LL-Q188 (deu)-Natschoba-das Ding.wav",
+      "word": "Ding"
+    },
     "das Dorf": {
       "author": "Natschoba",
       "file": "articles/das_dorf.mp3",
@@ -206,6 +219,18 @@
       "sha256": "e9549ccb72fa990857fcdfc1aa0052e3af37fd76aa48bbe2b68604a7e0bf94a4",
       "source": "LL-Q188 (deu)-Natschoba-das Fenster.wav",
       "word": "Fenster"
+    },
+    "das Feuer": {
+      "author": "Natschoba",
+      "file": "articles/das_feuer.mp3",
+      "gain": 6.0,
+      "lead": 200,
+      "matches": "das Feuer",
+      "mos": 3.17,
+      "pesq": 4.15,
+      "sha256": "d95da37109cbf8b023d16e6c41b3b926f465aeae45e9c3e4807ebb6cc82253d0",
+      "source": "LL-Q188 (deu)-Natschoba-das Feuer.wav",
+      "word": "Feuer"
     },
     "das Fleisch": {
       "author": "Natschoba",
@@ -836,6 +861,19 @@
       "source": "LL-Q188 (deu)-Natschoba-das Schiff.wav",
       "word": "Schiff"
     },
+    "das Schwimmbad": {
+      "author": "Natschoba",
+      "file": "articles/das_schwimmbad.mp3",
+      "gain": 2.5,
+      "gate": -79.5,
+      "lead": 100,
+      "matches": "das Schwimmbad",
+      "mos": 3.06,
+      "pesq": 2.92,
+      "sha256": "6de9f33fe8030bbb31cdad2d8dbf54044bd20704c9cfe26eea4487ceea6ed90c",
+      "source": "LL-Q188 (deu)-Natschoba-das Schwimmbad.wav",
+      "word": "Schwimmbad"
+    },
     "das Souvenir": {
       "author": "Natschoba",
       "file": "articles/das_souvenir.mp3",
@@ -874,6 +912,19 @@
       "sha256": "880f03147288ec8200eefdd1d3b316bf617193023228016d09948fc075f6d546",
       "source": "LL-Q188 (deu)-Natschoba-das Studium.wav",
       "word": "Studium"
+    },
+    "das Stück": {
+      "author": "Natschoba",
+      "file": "articles/das_stu00fcck.mp3",
+      "gain": 8.8,
+      "gate": -93.5,
+      "lead": 200,
+      "matches": "das Stück",
+      "mos": 2.53,
+      "pesq": 2.8,
+      "sha256": "b932e81fd001c7185ee486d0910bcfce644af17500f5b1c0e2295024a96d56b4",
+      "source": "LL-Q188 (deu)-Natschoba-das Stück.wav",
+      "word": "Stück"
     },
     "das Taxi": {
       "author": "Natschoba",
@@ -1159,6 +1210,19 @@
       "sha256": "0bcf0a459b237152abc28747c88dd36afd37eb3463c1f919e80b1a571117534b",
       "source": "LL-Q188 (deu)-Natschoba-der Bauch.wav",
       "word": "Bauch"
+    },
+    "der Bauer": {
+      "author": "Natschoba",
+      "file": "articles/der_bauer.mp3",
+      "gain": 3.3,
+      "gate": -89.9,
+      "lead": 180,
+      "matches": "der Bauer",
+      "mos": 2.58,
+      "pesq": 3.39,
+      "sha256": "c28222fb38c4fcbf1632bfcf729492dd5ac1910257cd290ec2505f759af131de",
+      "source": "LL-Q188 (deu)-Natschoba-der Bauer.wav",
+      "word": "Bauer"
     },
     "der Baum": {
       "author": "Natschoba",
@@ -1490,6 +1554,32 @@
       "source": "LL-Q188 (deu)-Natschoba-der Friedhof.wav",
       "word": "Friedhof"
     },
+    "der Friseur": {
+      "author": "Natschoba",
+      "file": "articles/der_friseur.mp3",
+      "gain": 3.9,
+      "gate": -83.6,
+      "lead": 250,
+      "matches": "der Friseur",
+      "mos": 3.21,
+      "pesq": 3.18,
+      "sha256": "3fe3d56c86d059fefe71f5fd7bf369d65dfbdf7b4e546ca2341c8010445c522b",
+      "source": "LL-Q188 (deu)-Natschoba-der Friseur.wav",
+      "word": "Friseur"
+    },
+    "der Frühling": {
+      "author": "Natschoba",
+      "file": "articles/der_fru00fchling.mp3",
+      "gain": 5.8,
+      "gate": -84.3,
+      "lead": 200,
+      "matches": "der Frühling",
+      "mos": 2.79,
+      "pesq": 2.47,
+      "sha256": "b77004b6b62634c485b66ee19280ac62b0840502e81254cab7627a7942f5990c",
+      "source": "LL-Q188 (deu)-Natschoba-der Frühling.wav",
+      "word": "Frühling"
+    },
     "der Fuß": {
       "author": "Natschoba",
       "file": "articles/der_fuu00df.mp3",
@@ -1502,6 +1592,19 @@
       "sha256": "ffbdfc52419aa6a8edc8cfa34b095d53f31929c03ee8be5693c1d4b3029227a4",
       "source": "LL-Q188 (deu)-Natschoba-der Fuß.wav",
       "word": "Fuß"
+    },
+    "der Garten": {
+      "author": "Natschoba",
+      "file": "articles/der_garten.mp3",
+      "gain": 1.7,
+      "gate": -85.4,
+      "lead": 40,
+      "matches": "der Garten",
+      "mos": 3.02,
+      "pesq": 3.47,
+      "sha256": "befde5d9cf51fac5b52a2939e5727a9f513454c4c60bb35043b19cdaafc4f807",
+      "source": "LL-Q188 (deu)-Natschoba-der Garten.wav",
+      "word": "Garten"
     },
     "der Gast": {
       "author": "Natschoba",
@@ -1529,6 +1632,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Geburtstag.wav",
       "word": "Geburtstag"
     },
+    "der Grad": {
+      "author": "Natschoba",
+      "file": "articles/der_grad.mp3",
+      "gain": -1.2,
+      "gate": -82.7,
+      "lead": 190,
+      "matches": "der Grad",
+      "mos": 3.02,
+      "pesq": 2.76,
+      "sha256": "daad8f04dd42c4718787c3893abc7448d8e3e8e747f6a396ffed125d34e0ef56",
+      "source": "LL-Q188 (deu)-Natschoba-der Grad.wav",
+      "word": "Grad"
+    },
     "der Großvater": {
       "author": "Natschoba",
       "file": "articles/der_grou00dfvater.mp3",
@@ -1554,6 +1670,19 @@
       "sha256": "fa060d669d6424bb2e806c5c384d7dc9a5b352cef8c3afb97a380785ffa8ffd7",
       "source": "LL-Q188 (deu)-Natschoba-der Hals.wav",
       "word": "Hals"
+    },
+    "der Herbst": {
+      "author": "Natschoba",
+      "file": "articles/der_herbst.mp3",
+      "gain": 3.3,
+      "gate": -82.2,
+      "lead": 200,
+      "matches": "der Herbst",
+      "mos": 2.56,
+      "pesq": 3.01,
+      "sha256": "68f07d21e6101a37008020c3fb48669325e910aa4fe7618f0b586e9148b11142",
+      "source": "LL-Q188 (deu)-Natschoba-der Herbst.wav",
+      "word": "Herbst"
     },
     "der Himmel": {
       "author": "Natschoba",
@@ -1644,6 +1773,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Kalender.wav",
       "word": "Kalender"
     },
+    "der Kilometer": {
+      "author": "Natschoba",
+      "file": "articles/der_kilometer.mp3",
+      "gain": 6.7,
+      "gate": -80.3,
+      "lead": 220,
+      "matches": "der Kilometer",
+      "mos": 3.04,
+      "pesq": 3.29,
+      "sha256": "164aef87429581b30a02cade5c05113c99607c04f77ba0c3d6f1363c07d60dd6",
+      "source": "LL-Q188 (deu)-Natschoba-der Kilometer.wav",
+      "word": "Kilometer"
+    },
     "der Knoblauch": {
       "author": "Natschoba",
       "file": "articles/der_knoblauch.mp3",
@@ -1680,6 +1822,19 @@
       "sha256": "052dc323ce7f53c4e2da3020ff89cd17bf05d85f9db3f8b8ca63d18c63416383",
       "source": "LL-Q188 (deu)-Natschoba-der Knopf.wav",
       "word": "Knopf"
+    },
+    "der Koch": {
+      "author": "Natschoba",
+      "file": "articles/der_koch.mp3",
+      "gain": 3.5,
+      "gate": -83.1,
+      "lead": 200,
+      "matches": "der Koch",
+      "mos": 2.64,
+      "pesq": 2.94,
+      "sha256": "a028cdb9b5bb91cee722dd70043361fab7298dd1ff7413ebc993dbc6060eb9e7",
+      "source": "LL-Q188 (deu)-Natschoba-der Koch.wav",
+      "word": "Koch"
     },
     "der Kohl": {
       "author": "Natschoba",
@@ -1888,6 +2043,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Mensch.wav",
       "word": "Mensch"
     },
+    "der Meter": {
+      "author": "Natschoba",
+      "file": "articles/der_meter.mp3",
+      "gain": 3.1,
+      "gate": -83.0,
+      "lead": 210,
+      "matches": "der Meter",
+      "mos": 2.85,
+      "pesq": 3.02,
+      "sha256": "8e7ef5a4aa70aa1ea06aeb8fc2bae99eed98dd5930d27d98a090296ac344b11a",
+      "source": "LL-Q188 (deu)-Natschoba-der Meter.wav",
+      "word": "Meter"
+    },
     "der Minister": {
       "author": "Natschoba",
       "file": "articles/der_minister.mp3",
@@ -2052,6 +2220,19 @@
       "sha256": "573055d2b3faa6a4a37d09aa8609543b194e1c98f7a5ac7c3af8a03f7f7aa86d",
       "source": "LL-Q188 (deu)-Natschoba-der Plan.wav",
       "word": "Plan"
+    },
+    "der Polizist": {
+      "author": "Natschoba",
+      "file": "articles/der_polizist.mp3",
+      "gain": 7.8,
+      "gate": -76.9,
+      "lead": 230,
+      "matches": "der Polizist",
+      "mos": 3.0,
+      "pesq": 2.92,
+      "sha256": "8487aca1d9fde283f079f53bf89bf46b513cf2aebfb97516734530755afadcf0",
+      "source": "LL-Q188 (deu)-Natschoba-der Polizist.wav",
+      "word": "Polizist"
     },
     "der Preis": {
       "author": "Natschoba",
@@ -2243,6 +2424,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Sohn.wav",
       "word": "Sohn"
     },
+    "der Sommer": {
+      "author": "Natschoba",
+      "file": "articles/der_sommer.mp3",
+      "gain": 4.0,
+      "gate": -83.1,
+      "lead": 240,
+      "matches": "der Sommer",
+      "mos": 3.07,
+      "pesq": 3.26,
+      "sha256": "f4992b912a9f6f2d01d777133deb9c1293507898703fa2d67624ce8261268ac0",
+      "source": "LL-Q188 (deu)-Natschoba-der Sommer.wav",
+      "word": "Sommer"
+    },
     "der Spiegel": {
       "author": "Natschoba",
       "file": "articles/der_spiegel.mp3",
@@ -2306,6 +2500,19 @@
       "sha256": "6d98705fe7859e034487b6e1987945bba92dde932111dca403aa773fccaee09a",
       "source": "LL-Q188 (deu)-Natschoba-der Strand.wav",
       "word": "Strand"
+    },
+    "der Strom": {
+      "author": "Natschoba",
+      "file": "articles/der_strom.mp3",
+      "gain": 7.0,
+      "gate": -70.7,
+      "lead": 250,
+      "matches": "der Strom",
+      "mos": 2.95,
+      "pesq": 2.86,
+      "sha256": "24385dd3881497980efc939d0e356ace459ed95451047d6997d232abd0d5ad7a",
+      "source": "LL-Q188 (deu)-Natschoba-der Strom.wav",
+      "word": "Strom"
     },
     "der Stuhl": {
       "author": "Natschoba",
@@ -2616,6 +2823,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Wind.wav",
       "word": "Wind"
     },
+    "der Winter": {
+      "author": "Natschoba",
+      "file": "articles/der_winter.mp3",
+      "gain": 1.1,
+      "gate": -82.3,
+      "lead": 230,
+      "matches": "der Winter",
+      "mos": 2.96,
+      "pesq": 3.21,
+      "sha256": "dce375cff55c614dcc6a0454a910989eb8a83878e24a4f784c710c0dc6678c0f",
+      "source": "LL-Q188 (deu)-Natschoba-der Winter.wav",
+      "word": "Winter"
+    },
     "der Zahn": {
       "author": "Natschoba",
       "file": "articles/der_zahn.mp3",
@@ -2793,6 +3013,32 @@
       "sha256": "8e8567180a05ded5fb3f6c6a3a34000194cc810ef17da11544cf81692c14b9eb",
       "source": "LL-Q188 (deu)-Natschoba-die Blume.wav",
       "word": "Blume"
+    },
+    "die Briefmarke": {
+      "author": "Natschoba",
+      "file": "articles/die_briefmarke.mp3",
+      "gain": 6.4,
+      "gate": -91.6,
+      "lead": 200,
+      "matches": "die Briefmarke",
+      "mos": 2.73,
+      "pesq": 1.5,
+      "sha256": "ee6e8420bfab26678527da66f00b303cf119e9acf90a212200d3e09148834e41",
+      "source": "LL-Q188 (deu)-Natschoba-die Briefmarke.wav",
+      "word": "Briefmarke"
+    },
+    "die Brille": {
+      "author": "Natschoba",
+      "file": "articles/die_brille.mp3",
+      "gain": 4.6,
+      "gate": -99.3,
+      "lead": 160,
+      "matches": "die Brille",
+      "mos": 3.07,
+      "pesq": 3.77,
+      "sha256": "6c8554ed8c76c339bcc7238e07b1ac3d91a7900856313c87404a570c904f2bd8",
+      "source": "LL-Q188 (deu)-Natschoba-die Brille.wav",
+      "word": "Brille"
     },
     "die Brust": {
       "author": "Natschoba",
@@ -3112,6 +3358,18 @@
       "source": "LL-Q188 (deu)-Natschoba-die Hand.wav",
       "word": "Hand"
     },
+    "die Heizung": {
+      "author": "Natschoba",
+      "file": "articles/die_heizung.mp3",
+      "gain": 2.1,
+      "lead": 200,
+      "matches": "die Heizung",
+      "mos": 3.03,
+      "pesq": 4.02,
+      "sha256": "bd57017f00619f5c66056d8679d4afcefe65559a4267d80eabe720d3c149fdc8",
+      "source": "LL-Q188 (deu)-Natschoba-die Heizung.wav",
+      "word": "Heizung"
+    },
     "die Hilfe": {
       "author": "Natschoba",
       "file": "articles/die_hilfe.mp3",
@@ -3279,6 +3537,19 @@
       "sha256": "7a1f74eeb1b84a600bcc8db7a2b7e9d0134365c7e0f23868121db68546a3fe48",
       "source": "LL-Q188 (deu)-Natschoba-die Kuh.wav",
       "word": "Kuh"
+    },
+    "die Küche": {
+      "author": "Natschoba",
+      "file": "articles/die_ku00fcche.mp3",
+      "gain": 4.7,
+      "gate": -82.0,
+      "lead": 170,
+      "matches": "die Küche",
+      "mos": 2.28,
+      "pesq": 3.17,
+      "sha256": "4f82f0c0e19e9ca27223f641b547460b16072671aef2f8a6d3ae08f7a1dbadab",
+      "source": "LL-Q188 (deu)-Natschoba-die Küche.wav",
+      "word": "Küche"
     },
     "die Küste": {
       "author": "Natschoba",
@@ -4164,17 +4435,11 @@
   },
   "authors": {
     "Anhezu": "CC BY 3.0",
-    "Bleibein": "CC BY-SA 3.0",
     "Dinock90": "CC BY-SA 4.0",
-    "Hedwig von Ebbel": "CC BY 3.0",
     "Holunder Gabriel": "CC BY-SA 4.0",
     "Jeuwre": "CC BY-SA 4.0",
     "Kampy": "CC BY-SA 3.0",
-    "Katrin Boxberger, Bernadette Perrin-Riou": "CC BY 3.0 us",
-    "Mathieu Kappler": "CC BY-SA 4.0",
-    "MiER": "CC BY-SA 3.0",
     "Natschoba": "CC BY-SA 4.0",
-    "Patrick Strasser-Mikhail": "CC0",
     "Sebastian Wallroth": "CC0",
     "StMH": "CC BY-SA 3.0",
     "T.Voekler": "CC BY-SA 3.0",
@@ -4446,16 +4711,16 @@
       "source": "De-Amerikaner.ogg"
     },
     "Angola": {
-      "author": "Hedwig von Ebbel",
+      "author": "Jeuwre",
+      "end": 1520,
       "file": "countries/angola.mp3",
-      "gain": 10.0,
-      "gate": -90.1,
-      "lead": 110,
+      "gain": -1.7,
+      "lead": 430,
       "matches": "Angola",
-      "mos": 3.11,
-      "pesq": 2.96,
-      "sha256": "49d593e93d4ce051514edf6027f0af334a671a74a61d1dbfae8692b312134ba8",
-      "source": "De-Angola.ogg"
+      "mos": 3.12,
+      "pesq": 4.03,
+      "sha256": "6a905afa084517c229621e1031abb3af018b5edeaf86e8c1af739b6fdca177ad",
+      "source": "De-Angola2.ogg"
     },
     "Angolaner": {
       "author": "Jeuwre",
@@ -4834,16 +5099,16 @@
       "source": "De-Griechenland.ogg"
     },
     "Großbritannien": {
-      "author": "Hedwig von Ebbel",
+      "author": "Jeuwre",
+      "end": 2080,
       "file": "countries/grou00dfbritannien.mp3",
-      "gain": 13.3,
-      "gate": -87.3,
-      "lead": 150,
+      "gain": -1.4,
+      "lead": 550,
       "matches": "Großbritannien",
-      "mos": 3.17,
-      "pesq": 2.62,
-      "sha256": "096ef6b32f05f8507376cd91701366f69254e5d858c6559c871a6b64e09d5aa0",
-      "source": "De-Großbritannien.ogg"
+      "mos": 3.21,
+      "pesq": 3.1,
+      "sha256": "e758c4252bb97227ad9ba417394d50b8800d2f38366389fa661a06b8dc4d2964",
+      "source": "De-Großbritannien2.ogg"
     },
     "Inder": {
       "author": "Jeuwre",
@@ -4944,15 +5209,16 @@
       "source": "De-Israelis.ogg"
     },
     "Italien": {
-      "author": "MiER",
+      "author": "Jeuwre",
+      "end": 1780,
       "file": "countries/italien.mp3",
-      "gain": -2.2,
-      "gate": -56.1,
+      "gain": -3.6,
+      "lead": 500,
       "matches": "Italien",
-      "mos": 3.15,
-      "pesq": 3.14,
-      "sha256": "febe6c28bf804da197b2c2179dbe42f358ba303389f02ca7d9dc047a98d12ed2",
-      "source": "De-Italien.ogg"
+      "mos": 3.17,
+      "pesq": 3.85,
+      "sha256": "fd677c1bb323bd22091423e37d303582ae726002b60cd10bd1155331aa23999d",
+      "source": "De-Italien2.ogg"
     },
     "Italiener": {
       "author": "Jeuwre",
@@ -5327,16 +5593,16 @@
       "source": "De-Peruaner.ogg"
     },
     "Polen": {
-      "author": "Hedwig von Ebbel",
+      "author": "Jeuwre",
+      "end": 1540,
       "file": "countries/polen.mp3",
-      "gain": 9.4,
-      "gate": -91.3,
-      "lead": 180,
+      "gain": -3.6,
+      "lead": 440,
       "matches": "Polen",
-      "mos": 2.83,
-      "pesq": 3.04,
-      "sha256": "81b44b61f3780e2ab272490a5f14038ba77edb50da2b73fa29be856dfc30732c",
-      "source": "De-Polen.ogg"
+      "mos": 2.71,
+      "pesq": 3.26,
+      "sha256": "c18e7bff3e92c2e64371e722a570c7988ae8b18226c9e5f8fe35fc5bc0eb7541",
+      "source": "De-polen.ogg"
     },
     "Portugal": {
       "author": "Jeuwre",
@@ -5856,15 +6122,17 @@
       "source": "De-Vietnamesen.ogg"
     },
     "Ägypten": {
-      "author": "MiER",
+      "author": "Jeuwre",
+      "cap": 3.5,
+      "end": 1490,
       "file": "countries/u00e4gypten.mp3",
-      "gain": -1.6,
-      "gate": -55.8,
+      "gain": 2.3,
+      "lead": 430,
       "matches": "Ägypten",
-      "mos": 2.99,
-      "pesq": 3.23,
-      "sha256": "134e095efc9b609d00f465a52d454800fa6ab6b24f4b0e0fd427356c8829a149",
-      "source": "De-Ägypten.ogg"
+      "mos": 2.73,
+      "pesq": 3.88,
+      "sha256": "4099d91f421fd5ef0d91181ea2762e3403d111c533fd06f894fd9b5385f99498",
+      "source": "De-Ägypten2.ogg"
     },
     "Ägypter": {
       "author": "Jeuwre",
@@ -6022,7 +6290,6 @@
   },
   "licenses": {
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
-    "CC BY 3.0 us": "https://creativecommons.org/licenses/by/3.0/us/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -6115,16 +6382,17 @@
       "source": "De-aber.ogg"
     },
     "abfahren": {
-      "author": "Mathieu Kappler",
+      "author": "Jeuwre",
+      "cap": 1.8,
+      "end": 1730,
       "file": "words/abfahren.mp3",
-      "gain": 7.2,
-      "gate": -75.2,
-      "lead": 250,
+      "gain": 1.9,
+      "lead": 580,
       "matches": "abfahren",
-      "mos": 3.22,
-      "pesq": 3.06,
-      "sha256": "ccdc76ea470b3af86241aeb2baf666ffb4ef6593dd3aa6b36391878f902b763a",
-      "source": "LL-Q188 (deu)-Mathieu Kappler-abfahren.wav"
+      "mos": 2.72,
+      "pesq": 3.34,
+      "sha256": "6be70139d3bc85ecc885cf6b3bbef1d3f9cc03083d8bfe69888b94980e49fa14",
+      "source": "De-Abfahren.ogg"
     },
     "abgeben": {
       "author": "Kampy",
@@ -6991,6 +7259,28 @@
       "sha256": "7685393b24cb14756cb33bc1bb088daa671128fd3a64663c519526730aa3b1c6",
       "source": "De-aufwärmen.ogg"
     },
+    "aufzug": {
+      "author": "Jeuwre",
+      "file": "words/aufzug.mp3",
+      "gain": 1.9,
+      "lead": 40,
+      "matches": "aufzug",
+      "mos": 2.89,
+      "pesq": 3.94,
+      "sha256": "9cde863c463fc3eaed1945b596e5fd52c9fd647ad5e5ef23f4db78aa8d01e55c",
+      "source": "De-Aufzug.ogg"
+    },
+    "aufzüge": {
+      "author": "Jeuwre",
+      "file": "words/aufzu00fcge.mp3",
+      "gain": 1.7,
+      "lead": 70,
+      "matches": "aufzüge",
+      "mos": 2.88,
+      "pesq": 4.22,
+      "sha256": "a0a28bc41b9d8589f121884da8a66c5939fa27f412060b1366dea9cf16b7a257",
+      "source": "De-Aufzüge.ogg"
+    },
     "auge": {
       "author": "Jeuwre",
       "end": 1290,
@@ -7408,6 +7698,18 @@
       "sha256": "0c26ba3466a5175ec8021dccbac5fa94082c95354881bf0be0448f53abe0c36a",
       "source": "De-Bargeld2.ogg"
     },
+    "bart": {
+      "author": "Kampy",
+      "file": "words/bart.mp3",
+      "gain": 1.9,
+      "gate": -73.7,
+      "lead": 50,
+      "matches": "bart",
+      "mos": 2.9,
+      "pesq": 3.2,
+      "sha256": "bf0c9dee2df44b4dcb3779a1728ee8f4831172f6b8f1efab7c6866523c8a33ae",
+      "source": "De-Bart.ogg"
+    },
     "bauch": {
       "author": "Jeuwre",
       "end": 1480,
@@ -7443,6 +7745,28 @@
       "pesq": 4.21,
       "sha256": "5c07812d76b1e26b620ecd00bd4620ea868c193affcd0896d5b5159148354697",
       "source": "De-Bauchspeicheldrüsen.ogg"
+    },
+    "bauer": {
+      "author": "Kampy",
+      "file": "words/bauer.mp3",
+      "gain": 0.5,
+      "gate": -71.2,
+      "matches": "bauer",
+      "mos": 2.78,
+      "pesq": 4.15,
+      "sha256": "c28aea319e51e8668cad70392ab364ce4240c96a920807db278117a292f9dc1e",
+      "source": "De-Bauer.ogg"
+    },
+    "bauern": {
+      "author": "Kampy",
+      "file": "words/bauern.mp3",
+      "gain": -0.5,
+      "gate": -66.0,
+      "matches": "bauern",
+      "mos": 2.92,
+      "pesq": 4.06,
+      "sha256": "ba21e3b7158512b7f93f37ef6ee68c41d948b9a46452068fd92f2bfb9b29f1f7",
+      "source": "De-Bauern.ogg"
     },
     "baum": {
       "author": "Jeuwre",
@@ -8044,6 +8368,18 @@
       "sha256": "1cf9087348eac6a73796ef26ed10eb47d49ecfc2c98f428fa2bfd4629f882733",
       "source": "De-Blasen.ogg"
     },
+    "blatt": {
+      "author": "Jeuwre",
+      "end": 1290,
+      "file": "words/blatt.mp3",
+      "gain": -5.6,
+      "lead": 440,
+      "matches": "blatt",
+      "mos": 2.56,
+      "pesq": 4.16,
+      "sha256": "de50aa6caffa58c68df3e8dc0fcea358c225e2e1c3f8297b6034ec51cdbb813e",
+      "source": "De-blatt.ogg"
+    },
     "blau": {
       "author": "Jeuwre",
       "end": 1250,
@@ -8176,16 +8512,29 @@
       "source": "De-Blusen.ogg"
     },
     "blut": {
-      "author": "Patrick Strasser-Mikhail",
+      "author": "Jeuwre",
+      "cap": 0.6,
+      "end": 1270,
       "file": "words/blut.mp3",
-      "gain": 14.0,
-      "gate": -89.1,
-      "lead": 160,
+      "gain": 1.7,
+      "lead": 430,
       "matches": "blut",
-      "mos": 3.12,
-      "pesq": 2.87,
-      "sha256": "07477bcd07374e37f5c990da630676647501ba22211df205b9e99da3aa6a2077",
-      "source": "LL-Q188 (deu)-Patrick Strasser-Mikhail (Past)-Blut.wav"
+      "mos": 2.68,
+      "pesq": 3.7,
+      "sha256": "d35dd4f489d1599129f56e19e65cff51f05750b9371f3c4aaeb44721043c841e",
+      "source": "De-Blut2.ogg"
+    },
+    "blätter": {
+      "author": "Jeuwre",
+      "end": 1430,
+      "file": "words/blu00e4tter.mp3",
+      "gain": -4.4,
+      "lead": 440,
+      "matches": "blätter",
+      "mos": 3.31,
+      "pesq": 3.94,
+      "sha256": "8246e9b117896cde9334cbf107b89ed069dc30782c6198532a96a748ba047130",
+      "source": "De-blätter.ogg"
     },
     "boden": {
       "author": "Jeuwre",
@@ -8331,6 +8680,75 @@
       "pesq": 3.23,
       "sha256": "897e853046df7f1616bbf4028d10ab6030fa1a7ebb37a1657231f4349f5ef757",
       "source": "De-Briefkästen.ogg"
+    },
+    "briefmarke": {
+      "author": "Jeuwre",
+      "file": "words/briefmarke.mp3",
+      "gain": -1.3,
+      "lead": 320,
+      "matches": "briefmarke",
+      "mos": 3.27,
+      "pesq": 3.9,
+      "sha256": "ddd88b3831f6e4fc9a93118981ece7154a8315e63d2b9ec2ce765a9e29a0c444",
+      "source": "De-Briefmarke.ogg"
+    },
+    "briefmarken": {
+      "author": "Jeuwre",
+      "end": 2200,
+      "file": "words/briefmarken.mp3",
+      "gain": -2.4,
+      "lead": 790,
+      "matches": "briefmarken",
+      "mos": 3.24,
+      "pesq": 3.9,
+      "sha256": "ec2acb16e1417c138e599de2b30dcb64110e1fda34871bb84dc81bcefda71044",
+      "source": "De-Briefmarken.ogg"
+    },
+    "briefumschlag": {
+      "author": "Jeuwre",
+      "file": "words/briefumschlag.mp3",
+      "gain": -2.0,
+      "lead": 340,
+      "matches": "briefumschlag",
+      "mos": 3.26,
+      "pesq": 4.02,
+      "sha256": "cebc7fd2f76e2efb0848f65807e2618a24a7be9d5a7739afe78628eb9aba944c",
+      "source": "De-Briefumschlag.ogg"
+    },
+    "briefumschläge": {
+      "author": "Jeuwre",
+      "end": 2070,
+      "file": "words/briefumschlu00e4ge.mp3",
+      "gain": -3.2,
+      "lead": 430,
+      "matches": "briefumschläge",
+      "mos": 3.07,
+      "pesq": 3.99,
+      "sha256": "ac6e09bf06389f212c855f73322647fd84c3b65500c7173f1bd1e01d8e8de6f4",
+      "source": "De-Briefumschläge.ogg"
+    },
+    "brille": {
+      "author": "Jeuwre",
+      "file": "words/brille.mp3",
+      "gain": -4.2,
+      "lead": 340,
+      "matches": "brille",
+      "mos": 3.01,
+      "pesq": 4.11,
+      "sha256": "4bfdeab269f81a32dd0441c704b6d90c8eb52368fe0ec93cf74077d540568a88",
+      "source": "De-Brille.ogg"
+    },
+    "brillen": {
+      "author": "Jeuwre",
+      "end": 1410,
+      "file": "words/brillen.mp3",
+      "gain": -5.4,
+      "lead": 370,
+      "matches": "brillen",
+      "mos": 2.94,
+      "pesq": 3.67,
+      "sha256": "63165f47fd8f65f882911b5a6e3ffc82f64b32ee2349b3c35b022f03e8952c03",
+      "source": "De-Brillen.ogg"
     },
     "brot": {
       "author": "Jeuwre",
@@ -8546,6 +8964,17 @@
       "sha256": "03ee7b87e24800d2ed0f217d0856b29a4ce3d5661658de789ee5e16586430830",
       "source": "De-Bußgelder.ogg"
     },
+    "bärte": {
+      "author": "Kampy",
+      "file": "words/bu00e4rte.mp3",
+      "gain": -2.8,
+      "gate": -66.7,
+      "matches": "bärte",
+      "mos": 2.92,
+      "pesq": 4.28,
+      "sha256": "9b2097b7760e4806dbe17b459ed5718715b99026dc4d6a6d521ed7ddeea949ce",
+      "source": "De-Bärte.ogg"
+    },
     "bäuche": {
       "author": "StMH",
       "file": "words/bu00e4uche.mp3",
@@ -8556,6 +8985,29 @@
       "pesq": 2.51,
       "sha256": "c1e3c15091a6809152cd5458f858e1b8f1b301daff5cf2fe3e58c417eb1f8b57",
       "source": "De-Bäuche.ogg"
+    },
+    "bäuerin": {
+      "author": "Jeuwre",
+      "file": "words/bu00e4uerin.mp3",
+      "gain": -6.9,
+      "lead": 340,
+      "matches": "bäuerin",
+      "mos": 3.03,
+      "pesq": 4.26,
+      "sha256": "f257014e028ee08d5ae7f8c9c2b9009f2a531be4475daabd99991ebfbbb32fe1",
+      "source": "De-Bäuerin.ogg"
+    },
+    "bäuerinnen": {
+      "author": "Jeuwre",
+      "end": 1810,
+      "file": "words/bu00e4uerinnen.mp3",
+      "gain": -5.8,
+      "lead": 440,
+      "matches": "bäuerinnen",
+      "mos": 3.24,
+      "pesq": 4.1,
+      "sha256": "5e581ba23d0dc06e82bbec2dcd36c32e9c59325d26f897a13f6a5f5fa2c02513",
+      "source": "De-Bäuerinnen.ogg"
     },
     "bäume": {
       "author": "joni",
@@ -9013,16 +9465,16 @@
       "source": "De-deines.ogg"
     },
     "demokratie": {
-      "author": "Kampy",
+      "author": "Jeuwre",
+      "end": 1890,
       "file": "words/demokratie.mp3",
-      "gain": 1.8,
-      "gate": -46.1,
-      "lead": 240,
+      "gain": -1.9,
+      "lead": 440,
       "matches": "demokratie",
-      "mos": 2.77,
-      "pesq": 1.84,
-      "sha256": "415cd947f7506e49d4e1635903bbe8b3b6d28b0f0bd25e18afa66cea469f5a4e",
-      "source": "De-Demokratie.ogg"
+      "mos": 3.18,
+      "pesq": 4.23,
+      "sha256": "3f297c1590e1bb0702cd7999ecb45d77d58afc35d53bd7db39c4af69b079bca2",
+      "source": "De-Demokratie2.ogg"
     },
     "demokratien": {
       "author": "Jeuwre",
@@ -9060,6 +9512,91 @@
       "sha256": "782b3d2dd60218cc0f61343e56e25589c89bda0c9b092f86725a138ee9b8a421",
       "source": "De-deshalb2.ogg"
     },
+    "dick": {
+      "author": "Jeuwre",
+      "end": 1170,
+      "file": "words/dick.mp3",
+      "gain": -1.3,
+      "lead": 430,
+      "matches": "dick",
+      "mos": 2.53,
+      "pesq": 3.82,
+      "sha256": "8d48efd0bf95ab1787cd06ef836ddbd072d2c130820ac5d951da2b744b883c56",
+      "source": "De-dick2.ogg"
+    },
+    "dieb": {
+      "author": "Jeuwre",
+      "file": "words/dieb.mp3",
+      "gain": -0.8,
+      "gate": -78.4,
+      "lead": 60,
+      "matches": "dieb",
+      "mos": 2.05,
+      "pesq": 2.6,
+      "sha256": "6f03e77093c9b01dc1419ee4dcd1e451b58b71e216d53a432bb8fa82c128a6f7",
+      "source": "De-Dieb.ogg"
+    },
+    "diebe": {
+      "author": "Jeuwre",
+      "end": 1280,
+      "file": "words/diebe.mp3",
+      "gain": -0.3,
+      "lead": 430,
+      "matches": "diebe",
+      "mos": 2.48,
+      "pesq": 3.98,
+      "sha256": "8f6424003bb0ad43d861da8543f1cac13156d7cc9f0e383f927969b775d3d127",
+      "source": "De-Diebe.ogg"
+    },
+    "diebin": {
+      "author": "Jeuwre",
+      "file": "words/diebin.mp3",
+      "gain": 0.2,
+      "gate": -89.5,
+      "lead": 110,
+      "matches": "diebin",
+      "mos": 2.72,
+      "pesq": 3.39,
+      "sha256": "961f57287dacfa9ab7ddf3bd626a404710b2f50e70d6d6d893a6a6d9ecf6a92a",
+      "source": "De-Diebin.ogg"
+    },
+    "diebinnen": {
+      "author": "Jeuwre",
+      "cap": 0.8,
+      "end": 1600,
+      "file": "words/diebinnen.mp3",
+      "gain": 1.7,
+      "lead": 440,
+      "matches": "diebinnen",
+      "mos": 3.04,
+      "pesq": 3.71,
+      "sha256": "6ca577d7df80728091b7095b0f0b5a5771f3a477720883d609b36d31d8267cd9",
+      "source": "De-Diebinnen.ogg"
+    },
+    "ding": {
+      "author": "Jeuwre",
+      "end": 1210,
+      "file": "words/ding.mp3",
+      "gain": 1.3,
+      "lead": 440,
+      "matches": "ding",
+      "mos": 2.63,
+      "pesq": 3.58,
+      "sha256": "9d94e43b85bd4789bc9ee92e871724f9dab740aceca4c28e8c93f9864948ce9c",
+      "source": "De-ding.ogg"
+    },
+    "dinge": {
+      "author": "Jeuwre",
+      "end": 1320,
+      "file": "words/dinge.mp3",
+      "gain": -0.2,
+      "lead": 440,
+      "matches": "dinge",
+      "mos": 2.97,
+      "pesq": 2.74,
+      "sha256": "a87aac9467a2009e2cae97fa37706a865e04522bce6865e84c85a9715d4b9181",
+      "source": "De-dinge.ogg"
+    },
     "donner": {
       "author": "Jeuwre",
       "end": 1260,
@@ -9085,15 +9622,17 @@
       "source": "De-Dorf2.ogg"
     },
     "dort": {
-      "author": "Bleibein",
+      "author": "Dinock90",
+      "end": 1290,
       "file": "words/dort.mp3",
-      "gain": 0.9,
-      "gate": -59.2,
+      "gain": 9.8,
+      "gate": -93.4,
+      "lead": 430,
       "matches": "dort",
-      "mos": 3.13,
-      "pesq": 4.18,
-      "sha256": "79419f9df84734ee0d90d79801017249bcc912c25d97eec0d8595708c33c781c",
-      "source": "De-dort.ogg"
+      "mos": 2.76,
+      "pesq": 4.01,
+      "sha256": "b61cab016651f0e5342de2826ca5b286d6aedd741961a2a0c1635c5e3e45cbc3",
+      "source": "De-dort2.ogg"
     },
     "dose": {
       "author": "Jeuwre",
@@ -9272,6 +9811,31 @@
       "pesq": 3.49,
       "sha256": "6f5da2f6f60f5963b8c838ecaf468d37491c7e54a981901dd260af9fbcc18ae3",
       "source": "De-Dörfer.ogg"
+    },
+    "dünn": {
+      "author": "Jeuwre",
+      "end": 1230,
+      "file": "words/du00fcnn.mp3",
+      "gain": -0.4,
+      "lead": 440,
+      "matches": "dünn",
+      "mos": 2.14,
+      "pesq": 4.15,
+      "sha256": "4d17b0f5d0bd99789cfab63418b99f7e66e06422c79d2c32459390b0489febd0",
+      "source": "De-dünn2.ogg"
+    },
+    "dürfen": {
+      "author": "Jeuwre",
+      "end": 1230,
+      "file": "words/du00fcrfen.mp3",
+      "gain": -4.7,
+      "gate": -84.4,
+      "lead": 160,
+      "matches": "dürfen",
+      "mos": 2.94,
+      "pesq": 3.87,
+      "sha256": "40340f6178202ddfa10dc3aeca8663f7b35f5fcbe7123f105a7e64d9bef82ce8",
+      "source": "De-dürfen.ogg"
     },
     "e-mail": {
       "author": "Jeuwre",
@@ -9802,16 +10366,16 @@
       "source": "De-entgegengesetzt.ogg"
     },
     "entscheiden": {
-      "author": "Katrin Boxberger, Bernadette Perrin-Riou",
+      "author": "Jeuwre",
+      "end": 1810,
       "file": "words/entscheiden.mp3",
-      "gain": -4.5,
-      "gate": -62.9,
-      "lead": 250,
+      "gain": -2.9,
+      "lead": 440,
       "matches": "entscheiden",
-      "mos": 2.83,
-      "pesq": 3.51,
-      "sha256": "7c25ba32ef984ca2611fb328ab7601832ee7192ed56e6beecb0e40e8dfb6585a",
-      "source": "De-entscheiden.ogg"
+      "mos": 3.18,
+      "pesq": 3.55,
+      "sha256": "5034f50513a60179fbe871b4ee5a8c4ccdd3950c005cf5e52043eb24babcfcd2",
+      "source": "De-Entscheiden.ogg"
     },
     "entschuldigung": {
       "author": "Jeuwre",
@@ -9919,6 +10483,18 @@
       "sha256": "e20fbef6b2e420bcf04e498177d9aeeff9a62e0e59d5547fd6fca09c74d6fbbe",
       "source": "De-Erkältungen.ogg"
     },
+    "erlaubt": {
+      "author": "Jeuwre",
+      "end": 1330,
+      "file": "words/erlaubt.mp3",
+      "gain": -3.3,
+      "lead": 440,
+      "matches": "erlaubt",
+      "mos": 2.82,
+      "pesq": 4.31,
+      "sha256": "49a4cc0c7f206a12d643e1155c236adab1fce8a07a3a39e74f1d701e58769ab8",
+      "source": "De-erlaubt.ogg"
+    },
     "erledigen": {
       "author": "Jeuwre",
       "file": "words/erledigen.mp3",
@@ -9978,6 +10554,18 @@
       "pesq": 3.31,
       "sha256": "167f9f396e811c8442843f5efa801dd991bf0082d30dbcadefffa87009acc600",
       "source": "De-erstes.ogg"
+    },
+    "erzählen": {
+      "author": "Jeuwre",
+      "end": 1570,
+      "file": "words/erzu00e4hlen.mp3",
+      "gain": -4.2,
+      "lead": 430,
+      "matches": "erzählen",
+      "mos": 3.3,
+      "pesq": 3.68,
+      "sha256": "73d1053a4b27cf0356386dbbeb0f829cbdde0ace0dcd52a5a255ba903934b0d0",
+      "source": "De-erzählen2.ogg"
     },
     "es": {
       "author": "Jeuwre",
@@ -10232,6 +10820,17 @@
       "sha256": "71fbf355342d1462d7cf8b7f15516f967240dee09a1759aa10ff3dcb74cea0b0",
       "source": "De-fall.ogg"
     },
+    "falsch": {
+      "author": "joni",
+      "file": "words/falsch.mp3",
+      "gain": 0.7,
+      "gate": -62.9,
+      "matches": "falsch",
+      "mos": 3.13,
+      "pesq": 3.5,
+      "sha256": "672dc1cf4ef6302c8c9d1141a849848ff9baf246e1f7b33c5826b30e0fa18a7a",
+      "source": "De-falsch.ogg"
+    },
     "familie": {
       "author": "Jeuwre",
       "end": 1590,
@@ -10474,6 +11073,18 @@
       "sha256": "4babe462d0ea010dcb3653575bbb6306743fc73194edc53f90127bc20e903e93",
       "source": "De-feucht.ogg"
     },
+    "feuer": {
+      "author": "Jeuwre",
+      "end": 1420,
+      "file": "words/feuer.mp3",
+      "gain": -3.5,
+      "lead": 380,
+      "matches": "feuer",
+      "mos": 3.18,
+      "pesq": 3.48,
+      "sha256": "c953b41776b3e43764517d6de1b0b24c4437bf869475ac00cca69bd9e8538249",
+      "source": "De-feuer.ogg"
+    },
     "fieber": {
       "author": "Jeuwre",
       "end": 1440,
@@ -10582,6 +11193,17 @@
       "pesq": 3.66,
       "sha256": "89fc56f5c1f9d3c7bb87e2d79c158be7aa4fa14283d758687fa52a4b84cfd411",
       "source": "De-fische.ogg"
+    },
+    "flach": {
+      "author": "Jeuwre",
+      "file": "words/flach.mp3",
+      "gain": -3.8,
+      "lead": 290,
+      "matches": "flach",
+      "mos": 2.84,
+      "pesq": 4.0,
+      "sha256": "ffdb73679cc46b18c2d9b9c3a8a8c5de8b14e3e56f77194d0e364724e753893e",
+      "source": "De-flach.ogg"
     },
     "fleisch": {
       "author": "Jeuwre",
@@ -10847,6 +11469,17 @@
       "sha256": "3b152549cc80b011b797fd158dbd05e70e15f665000487b74799eed2db3b8337",
       "source": "De-Freiheiten.ogg"
     },
+    "freizeit": {
+      "author": "Jeuwre",
+      "file": "words/freizeit.mp3",
+      "gain": -4.2,
+      "lead": 410,
+      "matches": "freizeit",
+      "mos": 3.21,
+      "pesq": 4.25,
+      "sha256": "802d16a55b87ae882673721c05f4074c6daeb7eca2a18c435feeff451c8b29fc",
+      "source": "De-Freizeit.ogg"
+    },
     "freude": {
       "author": "Jeuwre",
       "end": 1520,
@@ -10945,6 +11578,18 @@
       "sha256": "08a5c06e3f6bab06cb81401a708edb68db4b0dd22c6a90a147fdee719929b09f",
       "source": "De-Friedhöfe.ogg"
     },
+    "friedlich": {
+      "author": "Jeuwre",
+      "file": "words/friedlich.mp3",
+      "gain": -1.9,
+      "gate": -78.8,
+      "lead": 210,
+      "matches": "friedlich",
+      "mos": 3.04,
+      "pesq": 3.4,
+      "sha256": "b0b2652d50ac9f91883292ace4135b013d797105850718dafe1d0815978758c3",
+      "source": "De-friedlich.ogg"
+    },
     "frisch": {
       "author": "Jeuwre",
       "end": 1380,
@@ -10956,6 +11601,54 @@
       "pesq": 4.05,
       "sha256": "0d45c565baf9a230ea931f8d5be50da6b2036eb924c9af82bf0a9db0c09d684b",
       "source": "De-frisch2.ogg"
+    },
+    "friseur": {
+      "author": "Jeuwre",
+      "end": 1740,
+      "file": "words/friseur.mp3",
+      "gain": -4.8,
+      "lead": 420,
+      "matches": "friseur",
+      "mos": 3.07,
+      "pesq": 3.64,
+      "sha256": "615dec646e774a8287009646f865d25ab6fc68ac148e299568fbfa79cf861961",
+      "source": "De-Friseur.ogg"
+    },
+    "friseure": {
+      "author": "Jeuwre",
+      "end": 1920,
+      "file": "words/friseure.mp3",
+      "gain": -3.3,
+      "lead": 410,
+      "matches": "friseure",
+      "mos": 3.15,
+      "pesq": 3.51,
+      "sha256": "c03689295b7c012ffc6b234f1bf9a046a294c2415f0701650c4dc4db26765871",
+      "source": "De-Friseure.ogg"
+    },
+    "friseurin": {
+      "author": "Jeuwre",
+      "end": 1980,
+      "file": "words/friseurin.mp3",
+      "gain": -4.3,
+      "lead": 420,
+      "matches": "friseurin",
+      "mos": 3.11,
+      "pesq": 3.81,
+      "sha256": "6ee05fb998be1a58457398f5b6d88a40e114c54ac293abf786971b656fd08ad1",
+      "source": "De-Friseurin.ogg"
+    },
+    "friseurinnen": {
+      "author": "Jeuwre",
+      "end": 2040,
+      "file": "words/friseurinnen.mp3",
+      "gain": -3.5,
+      "lead": 410,
+      "matches": "friseurinnen",
+      "mos": 3.12,
+      "pesq": 3.4,
+      "sha256": "0f52ad19fd77c2596ac43fb339dbdc9d6e340ddf15081f0e6331b6ff4e6f6b98",
+      "source": "De-Friseurinnen.ogg"
     },
     "frist": {
       "author": "Jeuwre",
@@ -11005,6 +11698,30 @@
       "sha256": "613bdecd09db2b4ab0b84818bab1e9a95d4ac07b36b60fe5760e6fe09fa7607a",
       "source": "De-früher.ogg"
     },
+    "frühling": {
+      "author": "Jeuwre",
+      "end": 1640,
+      "file": "words/fru00fchling.mp3",
+      "gain": 0.6,
+      "lead": 420,
+      "matches": "frühling",
+      "mos": 2.95,
+      "pesq": 2.29,
+      "sha256": "f04f79b9ee06f711bbb90e9d5c956f53cf467879c726b0aa175a43ef130843f6",
+      "source": "De-Frühling2.ogg"
+    },
+    "frühlinge": {
+      "author": "Jeuwre",
+      "end": 1660,
+      "file": "words/fru00fchlinge.mp3",
+      "gain": -0.1,
+      "lead": 370,
+      "matches": "frühlinge",
+      "mos": 2.95,
+      "pesq": 3.13,
+      "sha256": "9e8531bf5816f56f8406928feb455ef9de01170ea35625e08d0303afd655d63f",
+      "source": "De-Frühlinge2.ogg"
+    },
     "frühstück": {
       "author": "Jeuwre",
       "end": 1720,
@@ -11029,6 +11746,18 @@
       "sha256": "6a416df01d29e2c862d05bd6ee6527952dae80777ff5f64206000fabd446ed24",
       "source": "De-Frühstücke.ogg"
     },
+    "futur": {
+      "author": "Jeuwre",
+      "end": 1590,
+      "file": "words/futur.mp3",
+      "gain": -0.9,
+      "lead": 420,
+      "matches": "futur",
+      "mos": 3.07,
+      "pesq": 3.61,
+      "sha256": "a7bd53e3d4acfff4b546e828db232e13e581fff57ad45b4fffe8ca2501bd5f3e",
+      "source": "De-Futur.ogg"
+    },
     "fuß": {
       "author": "Jeuwre",
       "end": 1490,
@@ -11040,6 +11769,17 @@
       "pesq": 3.05,
       "sha256": "e0b8733c7d2ce5b708957ff40b03bf8c352cc12c38041553c69cf467114a0ac7",
       "source": "De-fuß.ogg"
+    },
+    "fußball": {
+      "author": "Kampy",
+      "file": "words/fuu00dfball.mp3",
+      "gain": -3.1,
+      "gate": -58.6,
+      "matches": "fußball",
+      "mos": 3.05,
+      "pesq": 4.15,
+      "sha256": "4d76b761de087df31fa2f6051c96745dad777843559518369c73827f0683c34d",
+      "source": "De-Fußball.ogg"
     },
     "fälle": {
       "author": "Jeuwre",
@@ -11148,6 +11888,18 @@
       "pesq": 4.2,
       "sha256": "d4b4d9c16e771f56ab9bdc644f6ceecaad990f4f10116fbe44567fc9078202e6",
       "source": "De-galle.ogg"
+    },
+    "garten": {
+      "author": "Jeuwre",
+      "end": 1790,
+      "file": "words/garten.mp3",
+      "gain": -4.6,
+      "lead": 420,
+      "matches": "garten",
+      "mos": 3.22,
+      "pesq": 4.01,
+      "sha256": "28e799bc1338451148d7b9b62768af97fd476d5f276e42dd1933210e944d73f9",
+      "source": "De-garten.ogg"
     },
     "gas": {
       "author": "Jeuwre",
@@ -11493,6 +12245,29 @@
       "sha256": "830fab3535a12e64550a398a6243ee8271aa4c75a19f242628054f9127322852",
       "source": "De-Geld2.ogg"
     },
+    "geldautomat": {
+      "author": "Jeuwre",
+      "end": 1800,
+      "file": "words/geldautomat.mp3",
+      "gain": -1.6,
+      "lead": 440,
+      "matches": "geldautomat",
+      "mos": 3.44,
+      "pesq": 4.16,
+      "sha256": "689b3435ef63708d5c0a3afdb5dab2ebdd2d551dfa0ca4e0a02f70e4ce4a9629",
+      "source": "De-Geldautomat.ogg"
+    },
+    "geldautomaten": {
+      "author": "Jeuwre",
+      "file": "words/geldautomaten.mp3",
+      "gain": -3.9,
+      "lead": 320,
+      "matches": "geldautomaten",
+      "mos": 3.26,
+      "pesq": 3.8,
+      "sha256": "1956aa69f7d5a4259182168c7d2a91ff04269c7c6fe06611d525e04f20173b37",
+      "source": "De-Geldautomaten.ogg"
+    },
     "geldbeutel": {
       "author": "Jeuwre",
       "end": 1660,
@@ -11504,6 +12279,30 @@
       "pesq": 4.13,
       "sha256": "2a44c135eb4151a8cc3491de403063146153c8faca23cfd16d76ca946a1c2741",
       "source": "De-Geldbeutel.ogg"
+    },
+    "geldschein": {
+      "author": "Jeuwre",
+      "file": "words/geldschein.mp3",
+      "gain": -4.0,
+      "gate": -84.3,
+      "lead": 80,
+      "matches": "geldschein",
+      "mos": 3.28,
+      "pesq": 3.69,
+      "sha256": "7bfd1c12310fbc450732e8662932e7d4466933dc78a426623ed8cd727934bf71",
+      "source": "De-Geldschein.ogg"
+    },
+    "geldscheine": {
+      "author": "Jeuwre",
+      "end": 1690,
+      "file": "words/geldscheine.mp3",
+      "gain": -1.0,
+      "lead": 430,
+      "matches": "geldscheine",
+      "mos": 3.39,
+      "pesq": 3.78,
+      "sha256": "0e21b7399bd5f9f868a92b8b0568780641ca6b8cac5c29b518d02b4f2b5f8cc8",
+      "source": "De-Geldscheine.ogg"
     },
     "gelenk": {
       "author": "Jeuwre",
@@ -11541,6 +12340,17 @@
       "pesq": 3.71,
       "sha256": "a044604c0bc37776a975b2e637baf8df42c4869ea2bc7ca6e7b6f51dc1e40361",
       "source": "De-Gemüse2.ogg"
+    },
+    "genau": {
+      "author": "User:Tosca",
+      "file": "words/genau.mp3",
+      "gain": 2.5,
+      "gate": -60.7,
+      "matches": "genau",
+      "mos": 2.98,
+      "pesq": 3.08,
+      "sha256": "278629fb52b17b7cf2ac5ae35f26406c218c24e6b4a1144c0bdf08de295f98d3",
+      "source": "De-genau.ogg"
     },
     "genehmigen": {
       "author": "Jeuwre",
@@ -11781,6 +12591,18 @@
       "sha256": "742ceae837aa9d0bd8b1f0581a96ddf1c1ce2be2d37db864f8b7cca207e49f57",
       "source": "De-Getränke.ogg"
     },
+    "gewinnen": {
+      "author": "Jeuwre",
+      "end": 1470,
+      "file": "words/gewinnen.mp3",
+      "gain": -2.9,
+      "lead": 440,
+      "matches": "gewinnen",
+      "mos": 3.16,
+      "pesq": 3.88,
+      "sha256": "80fdedfac16577c64030846e89191a79e5868cf0000cbf04c21e6378086c679c",
+      "source": "De-Gewinnen.ogg"
+    },
     "gewohnheit": {
       "author": "Jeuwre",
       "file": "words/gewohnheit.mp3",
@@ -11863,6 +12685,18 @@
       "sha256": "56e2ff6ba31e1ffc7e6bc5432293a181e49088d1a23b3ccbc185a07e03a9bc4f",
       "source": "LL-Q188 (deu)-Sebastian Wallroth-Gläser.wav"
     },
+    "glücklich": {
+      "author": "Jeuwre",
+      "end": 1560,
+      "file": "words/glu00fccklich.mp3",
+      "gain": 0.9,
+      "lead": 440,
+      "matches": "glücklich",
+      "mos": 3.24,
+      "pesq": 4.18,
+      "sha256": "bb2dc6d3da9f47109c3c64483d465b1cf230d3d7e13e31f6f0e00cfa113d7298",
+      "source": "De-glücklich2.ogg"
+    },
     "grab": {
       "author": "Jeuwre",
       "end": 1490,
@@ -11874,6 +12708,29 @@
       "pesq": 4.14,
       "sha256": "9302fc913eda5cc471b09ca27eff86f03e927947535c6f858abcb7c01a2abe6e",
       "source": "De-grab.ogg"
+    },
+    "grad": {
+      "author": "Jeuwre",
+      "end": 1530,
+      "file": "words/grad.mp3",
+      "gain": -3.1,
+      "lead": 440,
+      "matches": "grad",
+      "mos": 3.25,
+      "pesq": 3.95,
+      "sha256": "e50872cb6bdc33290c1aa7d620501218173c71c5bfb01ba4e9e72e509c8e0781",
+      "source": "De-Grad.ogg"
+    },
+    "grade": {
+      "author": "Jeuwre",
+      "file": "words/grade.mp3",
+      "gain": -6.3,
+      "gate": -65.6,
+      "matches": "grade",
+      "mos": 2.9,
+      "pesq": 3.64,
+      "sha256": "5b7bff07b76738fd75258a2e3ba239b2b08c196efad10c9f5f0e20518c9d4089",
+      "source": "De-Grade.ogg"
     },
     "gramm": {
       "author": "Jeuwre",
@@ -11995,16 +12852,17 @@
       "source": "De-Größen.ogg"
     },
     "grün": {
-      "author": "Patrick Strasser-Mikhail",
+      "author": "Jeuwre",
+      "end": 1450,
       "file": "words/gru00fcn.mp3",
-      "gain": 9.2,
-      "gate": -73.9,
-      "lead": 80,
+      "gain": -2.4,
+      "gate": -100.0,
+      "lead": 430,
       "matches": "grün",
-      "mos": 2.98,
-      "pesq": 3.33,
-      "sha256": "f2d4a30061b3c77931de2467d50b79f653c7d0076f34e108c2852bcb31961718",
-      "source": "LL-Q188 (deu)-Patrick Strasser-Mikhail (Past)-grün.wav"
+      "mos": 3.01,
+      "pesq": 2.64,
+      "sha256": "6826581d0380c312ea000643bb7d33ddd367904eb25dd4eef2da8c13a678411a",
+      "source": "De-Grün.ogg"
     },
     "gut": {
       "author": "Jeuwre",
@@ -12089,6 +12947,18 @@
       "pesq": 3.92,
       "sha256": "c8eeb8bcbf4719589412f5e329706e3ad9c9ff8344cb888f1a7547c87572c759",
       "source": "De-gähnen.ogg"
+    },
+    "gärten": {
+      "author": "Jeuwre",
+      "end": 1650,
+      "file": "words/gu00e4rten.mp3",
+      "gain": -6.4,
+      "lead": 440,
+      "matches": "gärten",
+      "mos": 3.22,
+      "pesq": 4.29,
+      "sha256": "e0e1791da9733a51e6f01d3c8db5a56e46d8cfec13dad04deb91f67f9b2d34ad",
+      "source": "De-gärten.ogg"
     },
     "gäste": {
       "author": "Jeuwre",
@@ -12415,6 +13285,30 @@
       "sha256": "061978878fe9b17e27bcbd7e5797dc435b3e88d83919f47775e87b14c98d0117",
       "source": "De-heiraten2.ogg"
     },
+    "heizung": {
+      "author": "Jeuwre",
+      "end": 1300,
+      "file": "words/heizung.mp3",
+      "gain": 0.2,
+      "lead": 390,
+      "matches": "heizung",
+      "mos": 3.34,
+      "pesq": 3.44,
+      "sha256": "502cf15949e86c976f6648b9f4f559f6f535e459d067fe58a00f852a9f03e931",
+      "source": "De-Heizung2.ogg"
+    },
+    "heizungen": {
+      "author": "Jeuwre",
+      "end": 1430,
+      "file": "words/heizungen.mp3",
+      "gain": -0.5,
+      "lead": 400,
+      "matches": "heizungen",
+      "mos": 3.25,
+      "pesq": 3.56,
+      "sha256": "54dd4ee1318a6ae13d55754c985363acddd7d11558b4acf1d24e30a0f84a3f5c",
+      "source": "De-Heizungen.ogg"
+    },
     "heiß": {
       "author": "Jeuwre",
       "end": 1210,
@@ -12498,6 +13392,30 @@
       "pesq": 3.83,
       "sha256": "039cdc25c50632ae6ab8562d4522f88574e2fe777d8ff25e7606426cf68bfe72",
       "source": "De-Herausforderungen.ogg"
+    },
+    "herbst": {
+      "author": "Jeuwre",
+      "end": 1480,
+      "file": "words/herbst.mp3",
+      "gain": -3.5,
+      "lead": 390,
+      "matches": "herbst",
+      "mos": 3.27,
+      "pesq": 4.02,
+      "sha256": "a195e699e1c86d51142a317d97895c72a97191803f8fdc4baa79c9d77f5c87f8",
+      "source": "De-herbst.ogg"
+    },
+    "herbste": {
+      "author": "Jeuwre",
+      "end": 1670,
+      "file": "words/herbste.mp3",
+      "gain": -2.8,
+      "lead": 410,
+      "matches": "herbste",
+      "mos": 3.25,
+      "pesq": 4.36,
+      "sha256": "76f46b7327694933b86891889d68d8bd830cc3041940490c19dec3f7ecce44f8",
+      "source": "De-herbste.ogg"
     },
     "herd": {
       "author": "Jeuwre",
@@ -12655,6 +13573,30 @@
       "sha256": "2d6af960bc7ba5d7bee2c16ed57088957ccf3417ed5181c47e6a3a3cc3912401",
       "source": "De-hinter2.ogg"
     },
+    "hobby": {
+      "author": "Jeuwre",
+      "cap": 0.2,
+      "end": 1120,
+      "file": "words/hobby.mp3",
+      "gain": 2.3,
+      "lead": 340,
+      "matches": "hobby",
+      "mos": 2.7,
+      "pesq": 4.09,
+      "sha256": "2b1932ccadb9d3dfc8adbb78d2332406cb161956b69019c058494773cf848c7e",
+      "source": "De-Hobby.ogg"
+    },
+    "hobbys": {
+      "author": "Jeuwre",
+      "file": "words/hobbys.mp3",
+      "gain": 3.0,
+      "gate": -77.5,
+      "matches": "hobbys",
+      "mos": 2.99,
+      "pesq": 4.08,
+      "sha256": "e8541001da8268774d223ed51b959ccb3e8c229d0a5ffb7ea1767c5219d69eb1",
+      "source": "De-Hobbys.ogg"
+    },
     "hochzeit": {
       "author": "Jeuwre",
       "file": "words/hochzeit.mp3",
@@ -12800,6 +13742,18 @@
       "sha256": "14deeb99e5c439d8127111ca9f0d1a68a61c78cda06af440f4c9f3dd1ea52e8b",
       "source": "De-Husten.ogg"
     },
+    "hut": {
+      "author": "Jeuwre",
+      "end": 1320,
+      "file": "words/hut.mp3",
+      "gain": 5.1,
+      "lead": 370,
+      "matches": "hut",
+      "mos": 2.78,
+      "pesq": 3.08,
+      "sha256": "07e84bbcd8b4f0506844bb1bbe0ffe4738bb0621eeac6d42c569ff3acb289965",
+      "source": "De-Hut2.ogg"
+    },
     "häfen": {
       "author": "Kampy",
       "file": "words/hu00e4fen.mp3",
@@ -12822,6 +13776,30 @@
       "pesq": 4.04,
       "sha256": "6ab746f6690420578360523013801fba6b2149f72bed9311b1dc1ad7ca5af825",
       "source": "De-Hähnchen2.ogg"
+    },
+    "hälfte": {
+      "author": "Jeuwre",
+      "end": 1630,
+      "file": "words/hu00e4lfte.mp3",
+      "gain": -2.5,
+      "lead": 410,
+      "matches": "hälfte",
+      "mos": 3.39,
+      "pesq": 3.91,
+      "sha256": "5a0e416be58add1b21770d0c8fe1d52b1da807a6cb45e94ffc0e283e98dc2316",
+      "source": "De-hälfte.ogg"
+    },
+    "hälften": {
+      "author": "Jeuwre",
+      "end": 1750,
+      "file": "words/hu00e4lften.mp3",
+      "gain": -3.0,
+      "lead": 410,
+      "matches": "hälften",
+      "mos": 3.02,
+      "pesq": 3.94,
+      "sha256": "a122c4a9976a9289b67a26cebb41b47b5f1bed78519cb3d0aea9ba40a9d6f95c",
+      "source": "De-hälften.ogg"
     },
     "hälse": {
       "author": "Jeuwre",
@@ -12883,6 +13861,18 @@
       "sha256": "9bc80e69c856714f906ba731a6527c657825e43947484fc512a5c4d2fb91c2e9",
       "source": "De-Händlerinnen.ogg"
     },
+    "hässlich": {
+      "author": "Jeuwre",
+      "end": 1530,
+      "file": "words/hu00e4sslich.mp3",
+      "gain": 0.2,
+      "lead": 470,
+      "matches": "hässlich",
+      "mos": 3.27,
+      "pesq": 3.7,
+      "sha256": "0dd3ca524aee0bcf62b0f6b66a08c4aafe9c4a4b4fcb9cb6e91c218343b286e3",
+      "source": "De-hässlich2.ogg"
+    },
     "häuser": {
       "author": "Kampy",
       "file": "words/hu00e4user.mp3",
@@ -12941,6 +13931,18 @@
       "pesq": 3.26,
       "sha256": "8a3834fdb0c5a16fb9c76c9f0dc79fa6c97d8bc40da2985717aa51a0c1b763b7",
       "source": "De-hören2.ogg"
+    },
+    "hüte": {
+      "author": "Jeuwre",
+      "end": 1470,
+      "file": "words/hu00fcte.mp3",
+      "gain": -2.0,
+      "lead": 410,
+      "matches": "hüte",
+      "mos": 3.11,
+      "pesq": 3.03,
+      "sha256": "335402d2ac75ec75c361db818f761bcb4549753035a9d1fcd16d43e71f1049e1",
+      "source": "De-hüte.ogg"
     },
     "ich": {
       "author": "Jeuwre",
@@ -13001,6 +14003,65 @@
       "pesq": 3.98,
       "sha256": "761f10678b3cde7392a327fe6feeac4ac0cc156a6c5698c1be3a276fcd01f9b7",
       "source": "De-ihr2.ogg"
+    },
+    "ihre": {
+      "author": "Dinock90",
+      "file": "words/ihre.mp3",
+      "gain": 13.4,
+      "gate": -82.7,
+      "lead": 100,
+      "matches": "ihre",
+      "mos": 2.8,
+      "pesq": 2.6,
+      "sha256": "b4ef81d6c559a82a3b9d8b6e8ff2e1bacee378244213c0388c7fd3a13ba4d6a8",
+      "source": "De-ihre.ogg"
+    },
+    "ihrem": {
+      "author": "Dinock90",
+      "file": "words/ihrem.mp3",
+      "gain": 8.6,
+      "gate": -88.1,
+      "lead": 220,
+      "matches": "ihrem",
+      "mos": 2.94,
+      "pesq": 2.68,
+      "sha256": "0157ccd71687f6acff60985a82b5faa4a31d83644e6b5e278641b1f7314e2101",
+      "source": "De-ihrem.ogg"
+    },
+    "ihren": {
+      "author": "Jeuwre",
+      "end": 1560,
+      "file": "words/ihren.mp3",
+      "gain": -2.0,
+      "lead": 430,
+      "matches": "ihren",
+      "mos": 3.04,
+      "pesq": 3.64,
+      "sha256": "54f4a693d272d5d63b10103170504d1fce1be88a7c87cd996dde49d6dc9651d4",
+      "source": "De-Ihren.ogg"
+    },
+    "ihrer": {
+      "author": "joni",
+      "file": "words/ihrer.mp3",
+      "gain": 0.2,
+      "gate": -57.5,
+      "matches": "ihrer",
+      "mos": 2.93,
+      "pesq": 3.82,
+      "sha256": "bdca04e80abe3369bf5b17bbaa1b4c1936a2a5d98303b4b891a529e15bb527d8",
+      "source": "De-ihrer.ogg"
+    },
+    "ihres": {
+      "author": "Jeuwre",
+      "end": 1340,
+      "file": "words/ihres.mp3",
+      "gain": -0.2,
+      "lead": 410,
+      "matches": "ihres",
+      "mos": 3.05,
+      "pesq": 2.68,
+      "sha256": "58050d2ef56071a37460f524b7f4553a6954d4b43a4a9c2e80f3b71b01bf1e8b",
+      "source": "De-ihres.ogg"
     },
     "immer": {
       "author": "Dinock90",
@@ -13205,6 +14266,29 @@
       "pesq": 3.87,
       "sha256": "330c80321766bedeb8c7eb30863cc765b7de0374a33d02376a1720bb22bbcd59",
       "source": "De-Jahre2.ogg"
+    },
+    "jahreszeit": {
+      "author": "Jeuwre",
+      "end": 1720,
+      "file": "words/jahreszeit.mp3",
+      "gain": -1.7,
+      "lead": 410,
+      "matches": "jahreszeit",
+      "mos": 3.2,
+      "pesq": 4.23,
+      "sha256": "e053d4aafa21de14a4cc11f276efb13fe538ad3e3e942560fa348caa9547bbad",
+      "source": "De-Jahreszeit2.ogg"
+    },
+    "jahreszeiten": {
+      "author": "Kampy",
+      "file": "words/jahreszeiten.mp3",
+      "gain": -2.1,
+      "gate": -54.0,
+      "matches": "jahreszeiten",
+      "mos": 2.88,
+      "pesq": 3.15,
+      "sha256": "d0adf19d0155b55c1ff4b0892786002592915745c40e25f1de5af19ebb986248",
+      "source": "De-Jahreszeiten.ogg"
     },
     "jahrhundert": {
       "author": "Jeuwre",
@@ -13615,6 +14699,31 @@
       "sha256": "5fb3b4d34d0879ebfc5fd69414b1919baa96347aeaa6eaa4eb73b4db487cd86e",
       "source": "De-kaufen2.ogg"
     },
+    "kaution": {
+      "author": "Jeuwre",
+      "end": 1570,
+      "file": "words/kaution.mp3",
+      "gain": -3.4,
+      "gate": -82.8,
+      "lead": 230,
+      "matches": "kaution",
+      "mos": 2.87,
+      "pesq": 3.73,
+      "sha256": "34d834505c1b90551d05880b25538ba98ae3d7953217ecab9783b6649e9c0d4c",
+      "source": "De-Kaution.ogg"
+    },
+    "kautionen": {
+      "author": "Jeuwre",
+      "end": 2060,
+      "file": "words/kautionen.mp3",
+      "gain": -3.4,
+      "lead": 440,
+      "matches": "kautionen",
+      "mos": 3.28,
+      "pesq": 3.92,
+      "sha256": "0b4ceed0130582a5ae59d4797f4c4c91b999dfac91c6db33018056c140c2fe94",
+      "source": "De-Kautionen.ogg"
+    },
     "kellner": {
       "author": "Jeuwre",
       "end": 1600,
@@ -13674,6 +14783,17 @@
       "pesq": 3.27,
       "sha256": "b7a6707aff0247ce0bf7a08bfc01a8a474277c2329a2bd0e748ff95ab3304ff2",
       "source": "De-Kilo.ogg"
+    },
+    "kilometer": {
+      "author": "Jeuwre",
+      "file": "words/kilometer.mp3",
+      "gain": -3.3,
+      "lead": 240,
+      "matches": "kilometer",
+      "mos": 3.18,
+      "pesq": 4.06,
+      "sha256": "8fc39f3ed3ca4cc52459280e1d1c925e02a225ba647d4b31b3a744ace1e38727",
+      "source": "De-Kilometer.ogg"
     },
     "kind": {
       "author": "Jeuwre",
@@ -13951,6 +15071,17 @@
       "sha256": "0b397d2ec52f80a886f19bc66ffc2d19385302e4695bbb4e716cabb58e3997fb",
       "source": "De-knöpfe.ogg"
     },
+    "koch": {
+      "author": "Jeuwre",
+      "file": "words/koch.mp3",
+      "gain": -1.5,
+      "lead": 340,
+      "matches": "koch",
+      "mos": 2.8,
+      "pesq": 4.12,
+      "sha256": "210af2b93bd212954dbe9c5e1ac954b0b9f890473284b3308f4b5c5cd83a0933",
+      "source": "De-koch.ogg"
+    },
     "kochen": {
       "author": "Jeuwre",
       "end": 1480,
@@ -14062,15 +15193,16 @@
       "source": "De-Konjugationen.ogg"
     },
     "konzentrieren": {
-      "author": "Kampy",
+      "author": "Jeuwre",
+      "end": 1780,
       "file": "words/konzentrieren.mp3",
-      "gain": 0.1,
-      "gate": -46.2,
+      "gain": -1.2,
+      "lead": 430,
       "matches": "konzentrieren",
-      "mos": 2.72,
-      "pesq": 1.98,
-      "sha256": "7fbabdb607dbc0b188ef31dda5f13a11b96f4dcb627432320853f056d348cee0",
-      "source": "De-konzentrieren.ogg"
+      "mos": 3.32,
+      "pesq": 3.59,
+      "sha256": "8fce7be4e107dbebf82c3a9e630b1e670e967cdbc603aba15be6a0344fb13942",
+      "source": "De-konzentrieren2.ogg"
     },
     "kopf": {
       "author": "Jeuwre",
@@ -14497,6 +15629,41 @@
       "sha256": "3e9669b2ed1c18ad770e6c1c94186e78ba2adab54e13fbcbfa0fe5b76622d617",
       "source": "De-käse.ogg"
     },
+    "köche": {
+      "author": "Jeuwre",
+      "end": 1460,
+      "file": "words/ku00f6che.mp3",
+      "gain": -3.3,
+      "lead": 440,
+      "matches": "köche",
+      "mos": 3.34,
+      "pesq": 3.89,
+      "sha256": "e2536c291234045278a15dacfb05387dfee124e800f9f109b54d64f7faaaf563",
+      "source": "De-Köche.ogg"
+    },
+    "köchin": {
+      "author": "Jeuwre",
+      "file": "words/ku00f6chin.mp3",
+      "gain": -4.5,
+      "lead": 340,
+      "matches": "köchin",
+      "mos": 3.06,
+      "pesq": 4.2,
+      "sha256": "ae279927db98517f42b75d6e84270d3e70c23020e966bc676552e46ad1183ebd",
+      "source": "De-Köchin.ogg"
+    },
+    "köchinnen": {
+      "author": "Jeuwre",
+      "end": 1700,
+      "file": "words/ku00f6chinnen.mp3",
+      "gain": -3.9,
+      "lead": 440,
+      "matches": "köchinnen",
+      "mos": 3.29,
+      "pesq": 3.37,
+      "sha256": "2dbe621fcf618d0c479bc859eac3b09e81b3c238a55980da0729f2b11c22d29f",
+      "source": "De-Köchinnen.ogg"
+    },
     "können": {
       "author": "Jeuwre",
       "end": 1340,
@@ -14531,6 +15698,30 @@
       "pesq": 4.09,
       "sha256": "3fe78710d8070d3f0b818fb77e326a61826217206e77399d7d7822fde66adad1",
       "source": "De-Körbe.ogg"
+    },
+    "küche": {
+      "author": "Jeuwre",
+      "end": 1380,
+      "file": "words/ku00fcche.mp3",
+      "gain": -1.0,
+      "lead": 440,
+      "matches": "küche",
+      "mos": 3.42,
+      "pesq": 4.04,
+      "sha256": "889f7661c57f237603f0c99811edab97eeb9ece3ab5edd236c61376e6519d5cb",
+      "source": "De-Küche.ogg"
+    },
+    "küchen": {
+      "author": "Jeuwre",
+      "end": 1490,
+      "file": "words/ku00fcchen.mp3",
+      "gain": -2.5,
+      "lead": 440,
+      "matches": "küchen",
+      "mos": 3.38,
+      "pesq": 3.5,
+      "sha256": "281c2065b3a3f06bdc70b252b79ede1b3bb446c375350cb6fdd95fd6294270a2",
+      "source": "De-Küchen.ogg"
     },
     "kühe": {
       "author": "Jeuwre",
@@ -14922,6 +16113,18 @@
       "pesq": 3.64,
       "sha256": "10b8af65a6b2be5bd92e1213596636ab0d80fc32baa8a3b5125c241a42e6779f",
       "source": "De-lecker.ogg"
+    },
+    "leder": {
+      "author": "Jeuwre",
+      "end": 1520,
+      "file": "words/leder.mp3",
+      "gain": -3.4,
+      "lead": 410,
+      "matches": "leder",
+      "mos": 3.16,
+      "pesq": 3.74,
+      "sha256": "2a7bd1e1d25ca849141370d4b41bff29b20b3aaa5a22b2db7f629ac5a48e80f6",
+      "source": "De-leder.ogg"
     },
     "ledig": {
       "author": "Jeuwre",
@@ -15701,6 +16904,66 @@
       "sha256": "ea0531f9b2aba9f05ec1759b9338a11df6c56cc7ce3ad8ebf6a661063d20b81d",
       "source": "De-messer.ogg"
     },
+    "metall": {
+      "author": "Jeuwre",
+      "end": 1340,
+      "file": "words/metall.mp3",
+      "gain": -1.9,
+      "lead": 430,
+      "matches": "metall",
+      "mos": 3.18,
+      "pesq": 4.1,
+      "sha256": "2fc5198eb226a72e597a373ec57051b981ab2b1039e3f801b061fc05d7f49d6e",
+      "source": "De-Metall.ogg"
+    },
+    "metalle": {
+      "author": "Jeuwre",
+      "end": 1520,
+      "file": "words/metalle.mp3",
+      "gain": -0.9,
+      "lead": 430,
+      "matches": "metalle",
+      "mos": 3.08,
+      "pesq": 3.56,
+      "sha256": "56c9365292e556a1e3a932bfcf519a6a589794d5230737829a79a4be6c791986",
+      "source": "De-Metalle.ogg"
+    },
+    "meter": {
+      "author": "Jeuwre",
+      "file": "words/meter.mp3",
+      "gain": -3.6,
+      "lead": 230,
+      "matches": "meter",
+      "mos": 3.17,
+      "pesq": 4.0,
+      "sha256": "f0658809a3aed6f5a0da92da7a1df7d3dab6837f1e8927f1aacfa62029399b0c",
+      "source": "De-Meter.ogg"
+    },
+    "miete": {
+      "author": "Jeuwre",
+      "end": 1600,
+      "file": "words/miete.mp3",
+      "gain": -3.0,
+      "lead": 430,
+      "matches": "miete",
+      "mos": 3.11,
+      "pesq": 3.75,
+      "sha256": "d9731dde1588d0cbf996be399c9ac738c16cfb2d4ac10e4126499b39f9459c6a",
+      "source": "De-miete.ogg"
+    },
+    "mieten": {
+      "author": "Kampy",
+      "end": 1370,
+      "file": "words/mieten.mp3",
+      "gain": 0.5,
+      "gate": -99.3,
+      "lead": 430,
+      "matches": "mieten",
+      "mos": 2.81,
+      "pesq": 2.64,
+      "sha256": "87eeb167fb0879a8f4f5e147f8e1b84a7365d84f989f5505327bdf45116d0cfd",
+      "source": "De-mieten.ogg"
+    },
     "mikrofon": {
       "author": "Jeuwre",
       "end": 1760,
@@ -16228,6 +17491,18 @@
       "sha256": "1d7aaa3dc67367260cc6380c24f3f28180bcb9dad81ac34c91fcfbe9cd1e985e",
       "source": "De-mögen2.ogg"
     },
+    "möglich": {
+      "author": "Jeuwre",
+      "end": 1490,
+      "file": "words/mu00f6glich.mp3",
+      "gain": 2.1,
+      "lead": 430,
+      "matches": "möglich",
+      "mos": 3.29,
+      "pesq": 3.49,
+      "sha256": "bf8352ce326e7449724ab28c32a07d84c08f1ab5ed1208355949f2181f54c390",
+      "source": "De-möglich.ogg"
+    },
     "müde": {
       "author": "Jeuwre",
       "end": 1570,
@@ -16551,6 +17826,18 @@
       "pesq": 3.88,
       "sha256": "e383ac841be7f9bd6fb307f0343712a0da97916906602a0623f64f2c6c22604c",
       "source": "De-Nasen2.ogg"
+    },
+    "natürlich": {
+      "author": "User:Tosca",
+      "file": "words/natu00fcrlich.mp3",
+      "gain": 9.5,
+      "gate": -58.5,
+      "lead": 40,
+      "matches": "natürlich",
+      "mos": 3.0,
+      "pesq": 3.05,
+      "sha256": "756003b7673f4dba46006ee3e42eec171d9407ae22e0087221410958e5f1f53e",
+      "source": "De-natürlich.ogg"
     },
     "neben": {
       "author": "Jeuwre",
@@ -17176,6 +18463,30 @@
       "sha256": "eb5d077a9c43b9608b8721cb9f01d15a45e586497408014885ef6cda270bbf8a",
       "source": "De-osten2.ogg"
     },
+    "paar": {
+      "author": "Jeuwre",
+      "end": 1290,
+      "file": "words/paar.mp3",
+      "gain": -1.8,
+      "lead": 440,
+      "matches": "paar",
+      "mos": 2.92,
+      "pesq": 3.84,
+      "sha256": "b8067a5c92e484f81255d50c8bd9fc26c380c420acccaf5b5f1177d5a87b0917",
+      "source": "De-paar.ogg"
+    },
+    "paare": {
+      "author": "Jeuwre",
+      "end": 1500,
+      "file": "words/paare.mp3",
+      "gain": -4.0,
+      "lead": 430,
+      "matches": "paare",
+      "mos": 3.19,
+      "pesq": 4.05,
+      "sha256": "06e9c09c19eb657c272ebf17fb8f9520a2b121189e0960873e7394705f1a2789",
+      "source": "De-paare.ogg"
+    },
     "packen": {
       "author": "Jeuwre",
       "end": 1490,
@@ -17188,6 +18499,30 @@
       "pesq": 3.68,
       "sha256": "0ec33462e16307fe1346d6f11885984e9fedded90c8b0fe4a7c7420ebf3be103",
       "source": "De-packen2.ogg"
+    },
+    "paket": {
+      "author": "Jeuwre",
+      "end": 1420,
+      "file": "words/paket.mp3",
+      "gain": 0.2,
+      "lead": 440,
+      "matches": "paket",
+      "mos": 3.15,
+      "pesq": 4.32,
+      "sha256": "3fda3b5bce8fe4cba8a553da5a7cb9f6f6c6b710778438a338b5113312fe1ed3",
+      "source": "De-Paket.ogg"
+    },
+    "pakete": {
+      "author": "Jeuwre",
+      "end": 1490,
+      "file": "words/pakete.mp3",
+      "gain": -0.7,
+      "lead": 430,
+      "matches": "pakete",
+      "mos": 3.26,
+      "pesq": 4.14,
+      "sha256": "953110183b3b456488207cb38bc777892a63185975eee9618b2f381bc7371e8b",
+      "source": "De-Pakete.ogg"
     },
     "papier": {
       "author": "Jeuwre",
@@ -17486,6 +18821,19 @@
       "sha256": "bfb48996e9b270dbb5b166b2f1fe87dcaa4cc7988126f5720cf39791c0a925a4",
       "source": "De-plan.ogg"
     },
+    "plastik": {
+      "author": "Jeuwre",
+      "end": 1310,
+      "file": "words/plastik.mp3",
+      "gain": -2.6,
+      "gate": -86.3,
+      "lead": 290,
+      "matches": "plastik",
+      "mos": 3.07,
+      "pesq": 3.16,
+      "sha256": "236ce161e761e27cb5a9407c5668408283625354508e23d6e929b7fbeba2930e",
+      "source": "De-Plastik.ogg"
+    },
     "pläne": {
       "author": "joni",
       "file": "words/plu00e4ne.mp3",
@@ -17509,6 +18857,56 @@
       "pesq": 3.8,
       "sha256": "c2862c352bb016cbe2f6ca364ec7ae33dbccf92a713e670f7276f4f592a85292",
       "source": "De-Polizei.ogg"
+    },
+    "polizist": {
+      "author": "Jeuwre",
+      "end": 1630,
+      "file": "words/polizist.mp3",
+      "gain": -0.1,
+      "lead": 500,
+      "matches": "polizist",
+      "mos": 3.17,
+      "pesq": 4.16,
+      "sha256": "be28286f6ecb4707d9fab431c040894b705e72230172c09a0ccb5c9da320fd96",
+      "source": "De-Polizist2.ogg"
+    },
+    "polizisten": {
+      "author": "Jeuwre",
+      "cap": 0.8,
+      "end": 1800,
+      "file": "words/polizisten.mp3",
+      "gain": 2.0,
+      "gate": -99.5,
+      "lead": 500,
+      "matches": "polizisten",
+      "mos": 3.16,
+      "pesq": 3.29,
+      "sha256": "a7b328257b2cc2e5016f834855e9501108bd1d43349b630301f6bfc76d48abcd",
+      "source": "De-Polizisten2.ogg"
+    },
+    "polizistin": {
+      "author": "Jeuwre",
+      "end": 1770,
+      "file": "words/polizistin.mp3",
+      "gain": -0.1,
+      "lead": 450,
+      "matches": "polizistin",
+      "mos": 3.23,
+      "pesq": 3.87,
+      "sha256": "e961fd9173a1d606bf3ab140e69c7615dd20ce519861af90d5d593f3340816dd",
+      "source": "De-Polizistin.ogg"
+    },
+    "polizistinnen": {
+      "author": "Jeuwre",
+      "end": 1900,
+      "file": "words/polizistinnen.mp3",
+      "gain": 0.2,
+      "lead": 500,
+      "matches": "polizistinnen",
+      "mos": 2.85,
+      "pesq": 3.72,
+      "sha256": "2553b0d9eed8067fc7db4a075b59ce9769945387bfcdd3a55244ed61d7846ab4",
+      "source": "De-Polizistinnen.ogg"
     },
     "positiv": {
       "author": "Jeuwre",
@@ -17692,6 +19090,18 @@
       "sha256": "21e324be7305f20d08ced3eb0e70e4f073ec58640df4bb13bf1162bad0ac8ab5",
       "source": "De-Proteste.ogg"
     },
+    "präsens": {
+      "author": "Jeuwre",
+      "end": 1770,
+      "file": "words/pru00e4sens.mp3",
+      "gain": -4.9,
+      "lead": 440,
+      "matches": "präsens",
+      "mos": 3.13,
+      "pesq": 3.74,
+      "sha256": "c1884ddc7f12678f10a588b6f5cb3110d80b45f81cfa1c3c01f9e7a52eb05449",
+      "source": "De-Präsens.ogg"
+    },
     "präsident": {
       "author": "Jeuwre",
       "end": 1690,
@@ -17739,6 +19149,18 @@
       "pesq": 4.0,
       "sha256": "ab9d29b305d88dbecac35866076dfa98103ab11d7a848978dd665625eb57c313",
       "source": "De-Präsidentinnen.ogg"
+    },
+    "präteritum": {
+      "author": "Jeuwre",
+      "end": 1790,
+      "file": "words/pru00e4teritum.mp3",
+      "gain": -1.3,
+      "lead": 440,
+      "matches": "präteritum",
+      "mos": 3.22,
+      "pesq": 3.79,
+      "sha256": "22a14d1020a75d53fe711311cac32075f39be8ec33f0ce682559e9b7671a37db",
+      "source": "De-Präteritum.ogg"
     },
     "prüfung": {
       "author": "Jeuwre",
@@ -17802,6 +19224,18 @@
       "pesq": 3.33,
       "sha256": "9e5622a058d05b34f545bb9cbb42250ec4194bc542b4a18226a57c066e6927f5",
       "source": "De-pünktlich.ogg"
+    },
+    "quadratisch": {
+      "author": "Jeuwre",
+      "file": "words/quadratisch.mp3",
+      "gain": -4.1,
+      "gate": -81.9,
+      "lead": 140,
+      "matches": "quadratisch",
+      "mos": 3.31,
+      "pesq": 3.95,
+      "sha256": "c9ff07cab5030d423aa7546ce6b0171bb69db0c28801770fb05c10fb5fe7629f",
+      "source": "De-quadratisch.ogg"
     },
     "quittung": {
       "author": "Jeuwre",
@@ -18021,6 +19455,18 @@
       "sha256": "8b5dab03b6332600144309c41e88ea33aee6d174d3cc2bdda1197c43dfb15b27",
       "source": "De-Regenschirme.ogg"
     },
+    "regieren": {
+      "author": "Jeuwre",
+      "end": 1700,
+      "file": "words/regieren.mp3",
+      "gain": 0.9,
+      "lead": 400,
+      "matches": "regieren",
+      "mos": 3.12,
+      "pesq": 2.63,
+      "sha256": "4ecb4a909ae244a9a551d664c42d4332e0fae81fbb807725da06c1319dc9a885",
+      "source": "De-regieren2.ogg"
+    },
     "regierung": {
       "author": "Jeuwre",
       "end": 1660,
@@ -18239,6 +19685,18 @@
       "sha256": "f434a12877b07e75eb18e963b5ca74d01264df4766daee249570f5aa31884e1d",
       "source": "De-Rezepte.ogg"
     },
+    "richtig": {
+      "author": "Jeuwre",
+      "end": 1710,
+      "file": "words/richtig.mp3",
+      "gain": -1.6,
+      "lead": 440,
+      "matches": "richtig",
+      "mos": 3.17,
+      "pesq": 4.2,
+      "sha256": "843c6bede79e2e21ddf52880631a10970e3a26e7737a885bcc708560d62339e4",
+      "source": "De-richtig2.ogg"
+    },
     "richtung": {
       "author": "Jeuwre",
       "end": 1480,
@@ -18287,6 +19745,31 @@
       "pesq": 3.87,
       "sha256": "179b981d6871f2c81c0630cf6f3d1c3d90c798796a05346e1c47d18fbdf5fe8f",
       "source": "De-Rot.ogg"
+    },
+    "rufen": {
+      "author": "Jeuwre",
+      "end": 1610,
+      "file": "words/rufen.mp3",
+      "gain": -0.7,
+      "lead": 430,
+      "matches": "rufen",
+      "mos": 3.03,
+      "pesq": 3.12,
+      "sha256": "60120d7a6cdc8a15f4918270c0d864598c6bf84648191c479d7a5596b29076f4",
+      "source": "De-Rufen.ogg"
+    },
+    "rund": {
+      "author": "Jeuwre",
+      "end": 1550,
+      "file": "words/rund.mp3",
+      "gain": -0.1,
+      "gate": -94.2,
+      "lead": 630,
+      "matches": "rund",
+      "mos": 2.83,
+      "pesq": 3.85,
+      "sha256": "41c43a27df7e091044cc0570e85d74bf36dc27db704938e710f9f63d9f3b9fc7",
+      "source": "De-rund.ogg"
     },
     "räder": {
       "author": "Jeuwre",
@@ -18863,6 +20346,18 @@
       "sha256": "4148ffb62166931df973c59888b034b5a2e6ea3f4412bbbdfb88a0ae6c8dbd8c",
       "source": "De-schnell2.ogg"
     },
+    "schon": {
+      "author": "Jeuwre",
+      "end": 1280,
+      "file": "words/schon.mp3",
+      "gain": -0.5,
+      "lead": 410,
+      "matches": "schon",
+      "mos": 3.07,
+      "pesq": 3.62,
+      "sha256": "b67f42f13a53eea3cf2a2925712e752cd0835d8a48b16cf163a2517ecdcc0218",
+      "source": "De-schon2.ogg"
+    },
     "schreiben": {
       "author": "Jeuwre",
       "end": 1430,
@@ -19150,6 +20645,30 @@
       "pesq": 3.57,
       "sha256": "64a3d69924ede2a483af00d527802f95e17592adadeb2e1f831de3f8ce769f51",
       "source": "De-schwierig.ogg"
+    },
+    "schwimmbad": {
+      "author": "Jeuwre",
+      "end": 1580,
+      "file": "words/schwimmbad.mp3",
+      "gain": 1.4,
+      "lead": 420,
+      "matches": "schwimmbad",
+      "mos": 3.08,
+      "pesq": 4.01,
+      "sha256": "3e9bcba5702879eb255d9d0da9e335ed9fda3ee10dd9270ca93bd8d3134b77f6",
+      "source": "De-Schwimmbad.ogg"
+    },
+    "schwimmbäder": {
+      "author": "Jeuwre",
+      "end": 1650,
+      "file": "words/schwimmbu00e4der.mp3",
+      "gain": 0.6,
+      "lead": 420,
+      "matches": "schwimmbäder",
+      "mos": 3.0,
+      "pesq": 4.18,
+      "sha256": "ecee8a5bf145d6503135122a1e83aac2aa460f816fd6f074b7cda1968156c542",
+      "source": "De-Schwimmbäder.ogg"
     },
     "schwimmen": {
       "author": "Jeuwre",
@@ -19642,15 +21161,16 @@
       "source": "De-sie.ogg"
     },
     "singen": {
-      "author": "MiER",
+      "author": "Jeuwre",
+      "end": 1580,
       "file": "words/singen.mp3",
-      "gain": -1.4,
-      "gate": -48.5,
+      "gain": -3.4,
+      "lead": 430,
       "matches": "singen",
-      "mos": 2.95,
-      "pesq": 2.87,
-      "sha256": "07b75fd03b5bca784f18363a5ec010bbc046f778942aa02322e4f705edaade09",
-      "source": "De-singen.ogg"
+      "mos": 3.08,
+      "pesq": 3.53,
+      "sha256": "43904d4307b9d37b8240f85ac05585cb775506971989a424ca36946c47f19b1b",
+      "source": "De-singen2.ogg"
     },
     "sitzen": {
       "author": "Jeuwre",
@@ -19793,6 +21313,17 @@
       "pesq": 4.27,
       "sha256": "74090f48067abfb6f0b406b6d94c4f10dd5111b40ba7c40b881659399705520e",
       "source": "De-Soldatinnen.ogg"
+    },
+    "sommer": {
+      "author": "T.Voekler",
+      "file": "words/sommer.mp3",
+      "gain": -4.7,
+      "gate": -79.0,
+      "matches": "sommer",
+      "mos": 2.88,
+      "pesq": 3.4,
+      "sha256": "967d32930b4187d53fb396db543d3a4225cdb4068dfd17d90bf1cafff0645a2e",
+      "source": "De-Sommer.ogg"
     },
     "sonne": {
       "author": "Jeuwre",
@@ -20240,6 +21771,18 @@
       "sha256": "5f367cf24ab3944626181c5fd97d69d92702e7afc630e7e01f6cd2f1c1a849a1",
       "source": "De-stehen2.ogg"
     },
+    "stehlen": {
+      "author": "Jeuwre",
+      "end": 1620,
+      "file": "words/stehlen.mp3",
+      "gain": -2.6,
+      "lead": 480,
+      "matches": "stehlen",
+      "mos": 2.87,
+      "pesq": 2.78,
+      "sha256": "d1d2921041d398850479c6c47e44acb929bdca6ec0e05f019fef6844395532f6",
+      "source": "De-Stehlen.ogg"
+    },
     "stein": {
       "author": "Jeuwre",
       "end": 1600,
@@ -20383,6 +21926,18 @@
       "sha256": "a74e8b61a30a0c5a1daeec0a479efb21eab54bab65658c5e225482f8a7e92c8c",
       "source": "De-stifte.ogg"
     },
+    "still": {
+      "author": "Jeuwre",
+      "file": "words/still.mp3",
+      "gain": 3.6,
+      "gate": -77.0,
+      "lead": 240,
+      "matches": "still",
+      "mos": 2.73,
+      "pesq": 3.78,
+      "sha256": "d7eb4101e33b1029ca0dd792822dc157736acc7ff27bd660556a613b4d30aedf",
+      "source": "De-still.ogg"
+    },
     "stock": {
       "author": "Jeuwre",
       "end": 1460,
@@ -20442,6 +21997,18 @@
       "pesq": 3.4,
       "sha256": "940b0651b0af9d69aec8e3099812df02c1c1dbb1e8c9d05ebbadab953ce6fd15",
       "source": "De-Straßen2.ogg"
+    },
+    "strom": {
+      "author": "Jeuwre",
+      "file": "words/strom.mp3",
+      "gain": -1.4,
+      "gate": -85.7,
+      "lead": 240,
+      "matches": "strom",
+      "mos": 2.96,
+      "pesq": 3.05,
+      "sha256": "109f8e447d5d379a83b947b98cdf92a81a019a8c70c5d650bf9b3445461cc993",
+      "source": "De-Strom.oga"
     },
     "strände": {
       "author": "Jeuwre",
@@ -20617,6 +22184,31 @@
       "pesq": 3.72,
       "sha256": "ea45d44f30d2dcfbe1124bd1811843a08f1014840520672063ac75b825226726",
       "source": "De-Stöcke.ogg"
+    },
+    "stück": {
+      "author": "Jeuwre",
+      "cap": 1.2,
+      "end": 1380,
+      "file": "words/stu00fcck.mp3",
+      "gain": 2.2,
+      "lead": 420,
+      "matches": "stück",
+      "mos": 2.61,
+      "pesq": 3.97,
+      "sha256": "662001c0ce9e98cb9c6db5aa79772dcc2dd33e366ff3462d546a98e8d1d83616",
+      "source": "De-stück.ogg"
+    },
+    "stücke": {
+      "author": "Jeuwre",
+      "end": 1490,
+      "file": "words/stu00fccke.mp3",
+      "gain": -0.9,
+      "lead": 420,
+      "matches": "stücke",
+      "mos": 3.27,
+      "pesq": 4.1,
+      "sha256": "8b374a9f1fdcbe7c93a2109688cd40758003105e83a02895adb56b12d360ef91",
+      "source": "De-stücke.ogg"
     },
     "stühle": {
       "author": "Jeuwre",
@@ -20875,6 +22467,18 @@
       "pesq": 3.5,
       "sha256": "3c63e0050356108684c0e7bbc1df9392224ef89d3e98f00003268bf8e21e45d4",
       "source": "De-Tanten.ogg"
+    },
+    "tanzen": {
+      "author": "Jeuwre",
+      "file": "words/tanzen.mp3",
+      "gain": -2.2,
+      "gate": -76.0,
+      "lead": 120,
+      "matches": "tanzen",
+      "mos": 3.21,
+      "pesq": 2.47,
+      "sha256": "53c55a31d53c6aa6415ce9e30732f81a91ff1b3967cbc9cc96f7995799908b49",
+      "source": "De-tanzen.ogg"
     },
     "tasche": {
       "author": "Jeuwre",
@@ -21357,6 +22961,17 @@
       "sha256": "4f6b5d9c1b2302bac2d20b1a326ce9bfdb017b16c5dd5b5f80f54488a06b17bd",
       "source": "De-Trainings.ogg"
     },
+    "traurig": {
+      "author": "Kampy",
+      "file": "words/traurig.mp3",
+      "gain": -5.0,
+      "gate": -55.9,
+      "matches": "traurig",
+      "mos": 2.78,
+      "pesq": 3.43,
+      "sha256": "c8c4f18ca2d367957a07c6b9ec267b195bb6efc5a73ff32a1f933ed033d8284d",
+      "source": "De-traurig.ogg"
+    },
     "traurigkeit": {
       "author": "Jeuwre",
       "end": 2020,
@@ -21475,6 +23090,18 @@
       "sha256": "ff363ed964659e6baf581d1f40f727422e944e521d1f88331a874510e8238da6",
       "source": "De-tschüss.ogg"
     },
+    "tun": {
+      "author": "Jeuwre",
+      "end": 1310,
+      "file": "words/tun.mp3",
+      "gain": 1.4,
+      "lead": 440,
+      "matches": "tun",
+      "mos": 2.77,
+      "pesq": 2.25,
+      "sha256": "c225bbcce9028544469cdc7286ae09031a6fd2e403e2a57f59d8ef2ea5876657",
+      "source": "De-Tun.ogg"
+    },
     "töchter": {
       "author": "Natschoba",
       "file": "words/tu00f6chter.mp3",
@@ -21545,6 +23172,18 @@
       "pesq": 1.72,
       "sha256": "d408ace0394b324cc4a265af3105ac1c946a4dd78b8e8eb2ae16453d2a20aed8",
       "source": "De-Uhren.ogg"
+    },
+    "umarmen": {
+      "author": "Jeuwre",
+      "file": "words/umarmen.mp3",
+      "gain": -0.6,
+      "gate": -85.0,
+      "lead": 130,
+      "matches": "umarmen",
+      "mos": 2.76,
+      "pesq": 3.18,
+      "sha256": "9d96cd8e9c4422630b191023e71e177960957b166c791533903073b3e49fc2ac",
+      "source": "De-umarmen2.ogg"
     },
     "umrühren": {
       "author": "Jeuwre",
@@ -22181,6 +23820,40 @@
       "sha256": "7789d003633e884d6097bbd65a38f0f246d618c879c7f356c000f666658693cb",
       "source": "De-verlängern.ogg"
     },
+    "vermieter": {
+      "author": "Kampy",
+      "file": "words/vermieter.mp3",
+      "gain": -2.0,
+      "gate": -55.8,
+      "matches": "vermieter",
+      "mos": 3.05,
+      "pesq": 3.49,
+      "sha256": "26c81ffb6eb2a143e5d409854b0eda51937386fb2fdb1504b3edd97bd60619ba",
+      "source": "De-Vermieter.ogg"
+    },
+    "vermieterin": {
+      "author": "Jeuwre",
+      "end": 1690,
+      "file": "words/vermieterin.mp3",
+      "gain": 0.3,
+      "lead": 380,
+      "matches": "vermieterin",
+      "mos": 3.27,
+      "pesq": 3.24,
+      "sha256": "151e5f037037ca8d4f33386eceaa2ffe9568fe83068189c6afbe890de942330c",
+      "source": "De-Vermieterin.ogg"
+    },
+    "vermieterinnen": {
+      "author": "Jeuwre",
+      "end": 1690,
+      "file": "words/vermieterinnen.mp3",
+      "lead": 400,
+      "matches": "vermieterinnen",
+      "mos": 3.06,
+      "pesq": 3.13,
+      "sha256": "ad0642b67d62d515e3cac8220b5e548bcb0b959cceb9d0ca4d4c521337b95a49",
+      "source": "De-Vermieterinnen.ogg"
+    },
     "verschieben": {
       "author": "Jeuwre",
       "end": 1680,
@@ -22689,6 +24362,17 @@
       "pesq": 3.71,
       "sha256": "cb709245d98c5ef2aa1bbb8ac7a1185885b7604e6fad585b1b8766431c621218",
       "source": "De-Wahlen.ogg"
+    },
+    "wahr": {
+      "author": "joni",
+      "file": "words/wahr.mp3",
+      "gain": 1.3,
+      "gate": -76.3,
+      "matches": "wahr",
+      "mos": 3.0,
+      "pesq": 3.46,
+      "sha256": "27ca579d0e46cb518c44e81deee313afc20403c751dda2ccac2c4c2265672f45",
+      "source": "De-wahr.ogg"
     },
     "wald": {
       "author": "Jeuwre",
@@ -23276,6 +24960,18 @@
       "sha256": "360dc27462631c985250a2168345c17fb0f7cdea0413602479d70b849d7df8c9",
       "source": "De-Winde.ogg"
     },
+    "winter": {
+      "author": "Jeuwre",
+      "end": 1600,
+      "file": "words/winter.mp3",
+      "gain": -2.4,
+      "lead": 430,
+      "matches": "winter",
+      "mos": 3.2,
+      "pesq": 3.83,
+      "sha256": "735b77c8f3525830cfa467e26eed5851b08371ccba25ec3a9ed9d7810cb3feb4",
+      "source": "De-Winter2.ogg"
+    },
     "wir": {
       "author": "Jeuwre",
       "end": 1240,
@@ -23287,6 +24983,19 @@
       "pesq": 3.52,
       "sha256": "80c50ce236b9de7e814d40073b9f477ce3ce9297d28b54b9b0c1d0b886932bae",
       "source": "De-wir2.ogg"
+    },
+    "wirklich": {
+      "author": "Jeuwre",
+      "end": 2060,
+      "file": "words/wirklich.mp3",
+      "gain": -0.2,
+      "gate": -82.0,
+      "lead": 810,
+      "matches": "wirklich",
+      "mos": 3.23,
+      "pesq": 3.83,
+      "sha256": "e566e50793857794a3972b9d8f1d245dc0fd602b34c50b973281015a33ed9307",
+      "source": "De-wirklich.ogg"
     },
     "wissen": {
       "author": "Jeuwre",
@@ -23634,6 +25343,19 @@
       "sha256": "078c0a9d50abea491005b75699bde047abbed101df2a7eeff7677a92c2a0854e",
       "source": "De-würzen.ogg"
     },
+    "wütend": {
+      "author": "Jeuwre",
+      "cap": 0.3,
+      "file": "words/wu00fctend.mp3",
+      "gain": 4.7,
+      "gate": -70.7,
+      "lead": 210,
+      "matches": "wütend",
+      "mos": 3.22,
+      "pesq": 2.93,
+      "sha256": "f943ec66c753f4dab096ea0b10090406f95a49782cd57b7cd51fcfea777e2308",
+      "source": "De-wütend.ogg"
+    },
     "zahn": {
       "author": "Jeuwre",
       "end": 1500,
@@ -23717,6 +25439,18 @@
       "pesq": 4.18,
       "sha256": "1b27c83a49ce181063a99864c023eacfbbc0d54eb79d9c7e95c4410dfc1a5a9e",
       "source": "De-Zahnärzte2.ogg"
+    },
+    "zeichnen": {
+      "author": "Jeuwre",
+      "end": 1490,
+      "file": "words/zeichnen.mp3",
+      "gain": -3.5,
+      "lead": 440,
+      "matches": "zeichnen",
+      "mos": 3.26,
+      "pesq": 3.87,
+      "sha256": "aa1edd604a563f4818ee558790783eef2497fb21513e9370bbfaad455debc413",
+      "source": "De-zeichnen2.ogg"
     },
     "zeigen": {
       "author": "Jeuwre",
@@ -23899,16 +25633,16 @@
       "source": "De-zucker.ogg"
     },
     "zug": {
-      "author": "Mathieu Kappler",
+      "author": "Jeuwre",
+      "end": 1250,
       "file": "words/zug.mp3",
-      "gain": 1.8,
-      "gate": -66.1,
-      "lead": 160,
+      "gain": 1.7,
+      "lead": 430,
       "matches": "zug",
-      "mos": 3.01,
-      "pesq": 1.76,
-      "sha256": "85fc42799748d27ab6a16704c07b9c9656702992419c6557c8d6226a3c61b13b",
-      "source": "LL-Q188 (deu)-Mathieu Kappler-Zug.wav"
+      "mos": 2.66,
+      "pesq": 3.77,
+      "sha256": "e784a2b0b148cc8c36ee99b11b7bd8e7e7033cb79911b5d91a110c59f0fe25b3",
+      "source": "De-Zug2.ogg"
     },
     "zuhören": {
       "author": "Jeuwre",
