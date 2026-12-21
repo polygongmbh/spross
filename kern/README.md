@@ -72,9 +72,8 @@ the rules the declarations cannot state are here.
 - **Merges**: a prompt more than one concept shows stands for all of them, from either side --
   sw `ndege` is Vogel AND Flugzeug, de `gehen` is kwenda AND kutembea --
   so every concept it stands for answers it fully (`TurnGrading.grade`),
-  and the review credits every met card showing that prompt in that direction with the same rating (`TurnState.sharers`, `SessionRun`).
-  Where both sides are shared (fr→es `langue` → `lengua`) the cards move together;
-  where only the answer is shared (Arm → mkono, Hand → mkono) each prompt stays its own card's review.
+  and the review credits every met card showing that prompt in that direction with the same rating (`TurnState.sharers`, `SessionRun`);
+  a shared answer alone leaves each prompt its own card's review.
   Keyed on what the learner SEES, so citation conventions
   (de noun capitals, en `"to "`, sw `ku-`) keep noun/verb homographs apart.
 - **Grammar display is target-side only**:

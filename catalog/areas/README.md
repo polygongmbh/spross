@@ -8,10 +8,9 @@ Neighbors: the file format `../README.md`.
 A card earns its place when it says something hard to pick up from natives and carries over to several everyday situations (`../../README.md` § What sets it apart);
 of two entries serving one situation, keep the one whose words go furthest elsewhere.
 Each card teaches something distinct: a word or phrase its neighbors already teach between them gives up its slot.
-A phrase adds to its components: a word best learned inside the construction, or a grammatical form such as a case, a possessive or an inflection.
 
 **A phrase has to teach more than its words** —
-an agreement, the form a construction forces, an idiomatic turn or one small function word,
+a word best learned inside the construction, an agreement, a case, possessive or inflection the construction forces, an idiomatic turn or one small function word —
 since a phrase made only of known words is known already.
 
 **Split a word out of a phrase rather than inflating the phrase**:

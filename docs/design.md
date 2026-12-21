@@ -10,14 +10,11 @@ Neighbors: the review card `review.md`, drills `drills.md`, the wrist and the ti
 
 ## Profile & onboarding
 
-- Onboarding has two pages: the name and pair (fitting without scrolling at default text size),
-  then how much of the target the learner already knows (`OnboardingPage`).
+- Onboarding has two pages: the name and pair, then how much of the target the learner already knows (`OnboardingPage`).
   Only the end of the flow commits, after the placement check and starting areas (`placement.md`).
-  First-round coaching teaches each review card in place (`SessionCoach`, `Coaching`),
-  including during the onboarding placement check.
-- A compact feature tour popover (`FeatureTour`, `FeatureTourSheet`) opens once on first arrival at Home,
-  and after future app updates that ship a new highlight (`FeatureHighlight.since`),
-  listing the mini-games, Memory, Listening (exposure by ear) and the Box, reopenable from Settings.
+  First-round coaching teaches each review card in place, the placement check's included (`SessionCoach`, `Coaching`).
+- The feature tour (`FeatureTour`) opens once on the first arrival at Home and again after an update that ships a new highlight,
+  and stays reopenable from Settings.
 - Onboarding copy teaches where things are and what to do there, not what the app believes,
   naming each stop by its screen's name (`OnboardingTourStop`).
 - An imported word list (Anki, Quizlet, CSV) is reviewed like the companion's words before it goes in as own words.

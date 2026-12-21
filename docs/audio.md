@@ -25,11 +25,7 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   The app checks the answering quality (`Speaker.voiceQuality`)
   and points at the download while the compact voice is active:
   a line in the audio setting and one dismissible notice on Home,
-  each opening Settings through the private `App-prefs:` URL for the Voices pane before iOS 26,
-  and Spross's own page from iOS 26 on, where `App-prefs:` ignores its path,
-  `prefs:` and `settings-navigation:` are private to Settings,
-  and no public URL reaches the pane.
-  Apple has rejected apps that ship these schemes.
+  each opening Settings as close to the Voices pane as the system allows (`VoiceUpgradeHint`).
   The voice table is dropped on every foreground.
   Android's Google engine has no such tiers;
   its gap is a language whose voice is not downloaded yet (`Speaker.voiceMissing`),
@@ -70,7 +66,7 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   iOS plays every sound under `.playback`, so words and chimes share the media volume (`AudioSession`):
   `.ambient`, the one category the silent switch mutes, plays at the ringer volume and cannot duck.
   As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends,
-  and a chime hands it back a second after it has died away.
+  and a chime hands it back once it has died away.
 - **A run that reads aloud keeps the volume keys on the media volume from its start to its end.**
   The keys follow the ringer whenever the app holds no audio, so between words they would flip from one volume to the other.
   On iOS such a run holds the session for its length (`AudioSession.holdRun`):
