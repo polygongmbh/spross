@@ -66,9 +66,9 @@ extension AppModel {
         if run?.active == true { sessionPresented = true }
     }
 
-    /// Apply one answer (every answer event is an FSRS review), then advance.
-    func answerCurrent(_ rating: Rating) {
-        reduce(SessionIntent.Answer(rating: rating))
+    /// Apply one answer (every answer event is an FSRS review) to the card and its sharers, then advance.
+    func answerCurrent(_ rating: Rating, sharers: [String]) {
+        reduce(SessionIntent.Answer(rating: rating, sharers: sharers))
     }
 
     /// Apply a cleared board's answers, one per card in its order, then advance.

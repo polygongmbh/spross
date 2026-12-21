@@ -38,6 +38,8 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
         /// its dash, a verb without its citation prefix (kern `MultipleChoice`).
         /// Absent for every other card, and for the reveal, which teaches.
         var optionForm: String?
+        /// The cards whose prompt in this role is this entry's own: an answer books each of them too.
+        var sharers: [String]?
 
         var id: String { cardId }
 

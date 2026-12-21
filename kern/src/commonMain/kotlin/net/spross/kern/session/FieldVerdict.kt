@@ -12,8 +12,7 @@ import net.spross.kern.design.VerdictMotion
  * The answer is never on screen twice, and never in the field:
  * an accepted answer stands in the learner's own text and the card stays closed,
  * a miss or a reveal opens the card onto it ([Question.opens]).
- * Green is the clean answer's alone; a near miss runs amber at the edge, the checkmark and the box alike,
- * a merged meaning with full credit included — it sounds correct ([ToneKind.chime]) and still owes this card's word back.
+ * Green is the clean answer's alone; a near miss runs amber at the edge, the checkmark and the box alike.
  * Correctness is never color alone: the checkmark and the spoken verdict say it too.
  */
 enum class FieldVerdict {

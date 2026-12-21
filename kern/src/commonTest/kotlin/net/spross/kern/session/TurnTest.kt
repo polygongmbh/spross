@@ -105,19 +105,26 @@ class TurnTest {
         assertEquals(TurnFeedback.Correct, TurnFixture.state(written, TurnIntent.Submit("Auto")).feedback)
     }
 
-    /** sw kuacha is verlassen AND aufhören: what the word means is what the turn asked. */
+    /** sw kuacha is verlassen AND aufhören: heard, either meaning is right, and the answer credits both cards. */
     @Test
-    fun aMergedWordsOtherMeaningIsFullCredit() {
-        val held = TurnFixture.state(byEar(TurnFixture.leave), TurnIntent.Submit("aufhören"))
-        assertEquals(TurnFeedback.Almost("verlassen", AlmostReason.Merged), held.feedback)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(held, TurnIntent.ConfirmPending).effects)
+    fun aSharedPromptTakesEitherAnswerAndCreditsBoth() {
+        val right = TurnFixture.state(byEar(TurnFixture.leave), TurnIntent.Submit("aufhören"))
+        assertEquals(TurnFeedback.Correct, right.feedback)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Good, listOf("quit"))), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
     }
 
     /** de gehen is to go AND to walk: either Swahili word answers the prompt. */
     @Test
-    fun aPromptTwoConceptsShareTakesEitherAnswer() {
-        val held = TurnFixture.state(TurnFixture.produce(TurnFixture.walk), TurnIntent.Submit("kwenda"))
-        assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(held, TurnIntent.ConfirmPending).effects)
+    fun aSharedSourcePromptTakesEitherAnswer() {
+        val right = TurnFixture.state(TurnFixture.produce(TurnFixture.walk), TurnIntent.Submit("kwenda"))
+        assertEquals(TurnFeedback.Correct, right.feedback)
+    }
+
+    /** verlassen prompts kuacha alone: the answer quit shares is no shared prompt, so the review is this card's alone. */
+    @Test
+    fun aSharedAnswerAloneCreditsOnlyThisCard() {
+        val right = TurnFixture.state(TurnFixture.produce(TurnFixture.leave), TurnIntent.Submit("kuacha"))
+        assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
     }
 
     /** ONE primary action: with nothing typed the press shows the answer, and not knowing books what a miss does. */

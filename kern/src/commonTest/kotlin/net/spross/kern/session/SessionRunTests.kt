@@ -135,6 +135,22 @@ class SessionRunTests {
         assertTrue(SessionEffect.DayBooked in closed.effects)
     }
 
+    /** A card showing the same prompt shares the review where the learner has met it; one never met stays new. */
+    @Test
+    fun aSharedPromptCreditsEveryMetCardShowingIt() {
+        val run = started(Box.backlogged(), now)
+        val sharer = run.queue[1]
+        val unmet = run.box.cards.keys.first { it !in run.box.scheduling }
+        val logged = run.box.scheduling.getValue(sharer).log.size
+
+        val after = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good, listOf(sharer, unmet)), now, Box.TZ).state
+
+        assertEquals(logged + 1, after.box.scheduling.getValue(sharer).log.size)
+        assertFalse(sharer in after.queue)
+        assertFalse(unmet in after.box.scheduling)
+        assertEquals(2, after.answered)
+    }
+
     /** Answers are saved as they land, the box alone; only the fold carries the snapshots. */
     @Test
     fun everyAnswerAsksForASave() {

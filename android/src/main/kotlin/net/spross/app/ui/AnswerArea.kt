@@ -274,7 +274,6 @@ val AppModel.targetChrome: Chrome?
 /** Which of the ambers a hold was, in the learner's own words. */
 fun almostCaption(reason: AlmostReason, chrome: Chrome): String = when (reason) {
     AlmostReason.Typo -> chrome.sessionAlmostTypo
-    AlmostReason.Merged -> chrome.sessionAlmostMerged
     AlmostReason.Family -> chrome.sessionAlmostFamily
 }
 

@@ -28,12 +28,12 @@ private fun AppModel.begin(intent: SessionIntent) {
     navigate(Screen.Session)
 }
 
-fun AppModel.answerCurrent(rating: Rating) {
+fun AppModel.answerCurrent(rating: Rating, sharers: List<String>) {
     sessionRun ?: return
     // why: the card is leaving — a word still sounding must not follow the learner
     // onto the next one, the same cut iOS makes in resetCardState().
     pronouncer.stop()
-    dispatch(SessionIntent.Answer(rating))
+    dispatch(SessionIntent.Answer(rating, sharers))
 }
 
 /** Book a cleared pairs board, one answer per card in its order. */

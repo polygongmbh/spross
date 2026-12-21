@@ -39,7 +39,7 @@ object SessionRun {
         )
         SessionIntent.StartExtra -> startExtra(state, nowEpochMillis, tzId)
         SessionIntent.StartShort -> startShort(state, nowEpochMillis, tzId)
-        is SessionIntent.Answer -> answer(state, intent.rating, nowEpochMillis, tzId)
+        is SessionIntent.Answer -> answer(state, intent.rating, intent.sharers, nowEpochMillis, tzId)
         is SessionIntent.AnswerBoard -> answerBoard(state, intent.ratings, nowEpochMillis, tzId)
         SessionIntent.SuspendCurrent -> suspendCurrent(state, nowEpochMillis, tzId)
         SessionIntent.CannotListen -> unchanged(state.copy(cannotListen = state.active))
@@ -89,18 +89,22 @@ object SessionRun {
         tzId,
     )
 
-    /** Apply one answer — every answer event is an FSRS review — then advance. */
-    private fun answer(state: SessionRunState, rating: Rating, nowEpochMillis: Long, tzId: String): SessionReduction {
+    /**
+     * Apply one answer — every answer event is an FSRS review — then advance.
+     * A sharer the learner has met is booked alike and leaves the queue as a board's cards do;
+     * one never met stays new, to be taught as its own card.
+     */
+    private fun answer(
+        state: SessionRunState,
+        rating: Rating,
+        sharers: List<String>,
+        nowEpochMillis: Long,
+        tzId: String,
+    ): SessionReduction {
         val cardId = state.currentCardId ?: return unchanged(state)
-        val before = state.box.scheduling[cardId] ?: CardScheduling(cardId = cardId)
-        val box = BoxEngine.answer(state.box, cardId, rating, nowEpochMillis)
-        val kind = box.scheduling[cardId]?.let { tallyKind(before, it) } ?: TallyPartKind.Reviewed
-        val next = state.copy(
-            box = box,
-            tally = state.tally + RoundAnswer(cardId, rating, kind),
-            queue = state.queue.drop(1),
-        )
-        return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
+        val met = sharers.filter { id -> state.box.scheduling[id]?.let { it.memory != null && !it.suspended } == true }
+        val booked = (listOf(cardId) + met).distinct()
+        return advance(booking(state, booked.map { it to rating }, nowEpochMillis), listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
     }
 
     /**
@@ -110,22 +114,32 @@ object SessionRun {
     private fun answerBoard(state: SessionRunState, ratings: List<Rating>, nowEpochMillis: Long, tzId: String): SessionReduction {
         val ids = state.boardCardIds ?: return unchanged(state)
         if (ratings.size != ids.size) return unchanged(state)
+        val booked = booking(state, ids.zip(ratings), nowEpochMillis)
+        val next = booked.copy(boardDueAt = booked.tally.answered + PairsPlacement.SPACING)
+        return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
+    }
+
+    /**
+     * One FSRS review per card, in order; each leaves the queue wherever it stood and counts in the tally,
+     * and one from outside the queue joins the total, so the count on screen keeps adding up.
+     */
+    private fun booking(state: SessionRunState, answers: List<Pair<String, Rating>>, nowEpochMillis: Long): SessionRunState {
         var box = state.box
         var tally = state.tally
-        for ((cardId, rating) in ids.zip(ratings)) {
+        for ((cardId, rating) in answers) {
             val before = box.scheduling[cardId] ?: CardScheduling(cardId = cardId)
             box = BoxEngine.answer(box, cardId, rating, nowEpochMillis)
             val kind = box.scheduling[cardId]?.let { tallyKind(before, it) } ?: TallyPartKind.Reviewed
             tally += RoundAnswer(cardId, rating, kind)
         }
-        val board = ids.toSet()
-        val next = state.copy(
+        val done = answers.map { it.first }.toSet()
+        val queued = state.queue.toSet()
+        return state.copy(
             box = box,
             tally = tally,
-            queue = state.queue.filterNot { it in board },
-            boardDueAt = tally.answered + PairsPlacement.SPACING,
+            queue = state.queue.filterNot { it in done },
+            total = state.total + done.count { it !in queued },
         )
-        return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
     }
 
     /**

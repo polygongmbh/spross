@@ -38,17 +38,18 @@ internal class TurnGrading(
     }
 
     /**
-     * The other concepts a choice turn's option would ALSO rightly answer, by id — never offered as wrong:
-     * asked what a target form means, every concept that prints it ([alsoMeans]'s);
+     * The other concepts whose card shows this turn's prompt in this direction, by id:
+     * each answers it rightly, and the review credits each ([TurnState.sharers]).
+     * Asked what a target form means, every concept that prints it ([alsoMeans]'s);
      * asked for the word, every concept whose source shows the same prompt (de `gehen` is to go AND to walk).
      */
-    fun alsoRight(card: Card, shape: TurnShape, promptForm: String): Set<String> {
+    fun sharers(card: Card, shape: TurnShape, promptForm: String): List<String> {
         val sharers = if (shape.asks == PromptSide.Source) {
             grader.promptSharers(card, meaningNormalizer.answerLanguage)
         } else {
             grader.conceptsSharing(promptForm, card)
         }
-        return sharers.map { it.id }.toSet()
+        return sharers.map { it.id }.distinct()
     }
 
     /**
@@ -68,11 +69,7 @@ internal class TurnGrading(
         return if (kept.isEmpty()) "" else "$kept "
     }
 
-    /**
-     * Live green is THIS card's answer and no other: a borrowed meaning is right, but it
-     * holds on the word the card teaches ([TurnMachine]), and a beat armed here would carry the
-     * turn away before that word was ever seen.
-     */
+    /** Live green is an exact answer for any concept the prompt stands for, never a held one. */
     fun isExact(state: TurnState, text: String): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return false
@@ -91,42 +88,42 @@ internal class TurnGrading(
      * Either way the prompt may stand for more than one concept: the target writes alike what
      * the source splits (sw `kuacha` is verlassen AND aufhören), or the source writes alike what
      * the target splits (de `gehen` is kwenda AND kutembea), and every concept the prompt stands
-     * for answers it. The prompted card leads — its own verdict wins where it has one — and a
-     * borrowed one comes back held as [AlmostReason.Merged].
+     * for answers it fully. The prompted card leads — its own verdict wins where it has one.
      *
      * The word whose source differs from the prompt only by its capital is almost: typed for de `Husten`,
      * sw `kukohoa` (`husten`) is held as [AlmostReason.Family] on this card's own answer.
      */
     fun grade(state: TurnState, text: String): Graded {
         if (state.answersInTarget) {
-            val graded = merged(
+            val match = merged(
                 own = grader.grade(text, state.card, state.promptTag),
                 shared = grader.promptSharers(state.card, meaningNormalizer.answerLanguage).map { grader.grade(text, it, state.promptTag) },
             )
-            if (graded.match !is Match.OtherWord || grader.otherOwners(text, state.card).none { family(it, state.card) }) return graded
+            if (match !is Match.OtherWord || grader.otherOwners(text, state.card).none { family(it, state.card) }) return Graded(match)
             return Graded(Match.Typo(corrected = state.answerText), hold = AlmostReason.Family)
         }
-        return merged(
-            own = meaningNormalizer.evaluate(text, meaningSide(state.card)),
-            shared = grader.conceptsSharing(state.promptForm, state.card).map { meaningNormalizer.evaluate(text, meaningSide(it)) },
+        return Graded(
+            merged(
+                own = meaningNormalizer.evaluate(text, meaningSide(state.card)),
+                shared = grader.conceptsSharing(state.promptForm, state.card).map { meaningNormalizer.evaluate(text, meaningSide(it)) },
+            ),
         )
     }
 
-    private fun merged(own: Match, shared: List<Match>): Graded {
-        if (own == Match.Exact) return Graded(own)
-        shared.firstOrNull { it == Match.Exact }?.let { return Graded(it, AlmostReason.Merged) }
+    private fun merged(own: Match, shared: List<Match>): Match = when {
+        own == Match.Exact -> own
+        Match.Exact in shared -> Match.Exact
         // A slip is forgiven against the word it was aiming at, and the prompted card owns
         // its own slips first — the same order the normalizer keeps a card's text ahead of
         // its `accepts` in.
-        if (own is Match.Typo) return Graded(own)
-        shared.firstOrNull { it is Match.Typo }?.let { return Graded(it, AlmostReason.Merged) }
-        return Graded(own)
+        own is Match.Typo -> own
+        else -> shared.firstOrNull { it is Match.Typo } ?: own
     }
 
     /** The other concept's source is the prompt's word but for its capital (de `Husten`/`husten`), which is easy to miss. */
     private fun family(other: Card, card: Card): Boolean =
         other.source.text != card.source.text && other.source.text.equals(card.source.text, ignoreCase = true)
 
-    /** A verdict, plus the hold it earns where it is not this card's own clean answer: a merged meaning, or the family's other word. */
+    /** A verdict, plus the hold the family's other word earns. */
     data class Graded(val match: Match, val hold: AlmostReason? = null)
 }

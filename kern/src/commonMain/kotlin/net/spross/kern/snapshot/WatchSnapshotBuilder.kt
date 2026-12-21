@@ -153,20 +153,20 @@ object WatchSnapshotBuilder {
         val card = state.cards.getValue(entry.cardId)
         val answer = options.own(role == RECOGNIZE, card)
         // why: a concept the prompt stands for as well answers it too — offered as the wrong tile,
-        // it marks a right answer wrong. Asked what a word means, that is every concept printing
-        // the word (sw `ndege`); asked for the word, every concept whose meaning shows alike
-        // (de `gehen` is to go AND to walk) — the phone's rule (`TurnGrading.alsoRight`).
-        val alsoRight = if (role == RECOGNIZE) {
+        // it marks a right answer wrong — and shares the review. Asked what a word means, that is every concept printing
+        // the word; asked for the word, every concept whose meaning shows alike — the phone's rule (`TurnGrading.sharers`).
+        val sharers = if (role == RECOGNIZE) {
             shared.concepts(entry.promptForm, card)
         } else {
             prompts.concepts(card.source.text, card)
-        }.map { it.id }.toSet()
+        }.map { it.id }.distinct()
         return entry.copy(
             optionForm = answer.text.takeIf { it != sideText(entry, role) },
             distractors = MultipleChoice.distractors(
                 answer = answer,
-                candidates = options.candidates(role == RECOGNIZE, entry.cardId, alsoRight),
+                candidates = options.candidates(role == RECOGNIZE, entry.cardId, sharers.toSet()),
             ),
+            sharers = sharers,
         )
     }
 
@@ -264,4 +264,6 @@ internal data class WatchEntryDto(
      * two agree. The reveal keeps the taught form.
      */
     val optionForm: String? = null,
+    /** The met cards whose prompt in this role is this entry's own: the watch books its answer for each too. */
+    val sharers: List<String> = emptyList(),
 )

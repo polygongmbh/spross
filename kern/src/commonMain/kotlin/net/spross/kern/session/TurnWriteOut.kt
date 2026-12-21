@@ -79,7 +79,7 @@ internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
      * which would divert the same Again into a second write-out, forever.
      */
     private fun applyPending(state: TurnState, step: CopyStep, cues: List<TurnEffect>): TurnReduction =
-        TurnReduction(state, cues + TurnEffect.Answer(step.pendingRating))
+        TurnReduction(state, cues + TurnEffect.Answer(step.pendingRating, state.sharers))
 
     private fun unchanged(state: TurnState) = TurnReduction(state, emptyList())
 }

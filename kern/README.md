@@ -71,7 +71,10 @@ the rules the declarations cannot state are here.
 - **Join rule**: emit iff both TARGET and source realize the concept.
 - **Merges**: a prompt more than one concept shows stands for all of them, from either side --
   sw `ndege` is Vogel AND Flugzeug, de `gehen` is kwenda AND kutembea --
-  so every concept it stands for answers it (`TurnGrading.grade`).
+  so every concept it stands for answers it fully (`TurnGrading.grade`),
+  and the review credits every met card showing that prompt in that direction with the same rating (`TurnState.sharers`, `SessionRun`).
+  Where both sides are shared (fr→es `langue` → `lengua`) the cards move together;
+  where only the answer is shared (Arm → mkono, Hand → mkono) each prompt stays its own card's review.
   Keyed on what the learner SEES, so citation conventions
   (de noun capitals, en `"to "`, sw `ku-`) keep noun/verb homographs apart.
 - **Grammar display is target-side only**:
@@ -86,7 +89,8 @@ the rules the declarations cannot state are here.
 
 ## 3. One schedule per card, cycling presentation   (user ruling 2026-07-22)
 
-**ONE FSRS schedule per card, keyed by card id** (ids never contain `|`).
+**ONE FSRS schedule per card, keyed by card id** (ids never contain `|`);
+a shared prompt books its answer on each card that shows it (section 2, Merges).
 No per-role or per-form scheduling --
 production, recognition and hearing are PRESENTATIONS of the same memory,
 all feeding the one schedule ("every answer event is an FSRS review" holds).
@@ -462,7 +466,7 @@ What was built and later removed is git's to remember.
   leaving the cue silent exactly where the ambiguity bites.
   Also rejected: cluster-wide grading leniency IN THE PRODUCE DIRECTION
   (accepting any cluster member teaches away the distinction).
-  The meaning direction credits every owner (section 3): the merge is the target language's own.
+  A shared prompt credits every owner (section 2): the merge is that language's own.
   Also rejected: suppressing/deferring a cluster member
   (breaks composition determinism, and the collision returns once both are learned).
 - **Number word tables in the catalog** (`catalog/numbers/<lang>.json`), assessed 2026-08:

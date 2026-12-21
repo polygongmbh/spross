@@ -201,11 +201,15 @@ final class WatchModel {
         WKInterfaceDevice.current().play(rating == .again ? .retry : .click)
         if !correct { raiseWrongFlash() }
 
-        connectivity.send(WatchAnswerEvent(cardId: id, rating: rating, date: Date(), correct: correct,
-                                           elapsedMs: elapsedMs, optionChars: optionChars))
-        // Every answer is an FSRS review, second lap included; locally only the
-        // latest rating stays — the due count skips the card, practice orders by it.
-        snap.answers[id] = rating
+        // why: a card showing the very same prompt shares the review (kern `WatchEntryDto.sharers`).
+        let booked = [id] + (snap.entry(id: id)?.sharers ?? [])
+        for cardId in booked {
+            connectivity.send(WatchAnswerEvent(cardId: cardId, rating: rating, date: Date(), correct: correct,
+                                               elapsedMs: elapsedMs, optionChars: optionChars))
+            // Every answer is an FSRS review, second lap included; locally only the
+            // latest rating stays — the due count skips the card, practice orders by it.
+            snap.answers[cardId] = rating
+        }
         snapshot = snap
         WatchSnapshotStore.save(snap)
         WidgetCenter.shared.reloadAllTimelines()

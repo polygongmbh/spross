@@ -50,13 +50,6 @@ enum class AlmostReason {
     Typo,
 
     /**
-     * An answer the prompt really carries, owned by another concept —
-     * one language writes alike what the other splits (`TurnGrading.grade`). Full credit;
-     * what is owed back is THIS card's own answer, which is the one still to be learned.
-     */
-    Merged,
-
-    /**
      * Another concept's word whose source differs from the prompt only by its capital
      * (sw `kukohoa` for de `Husten`, `TurnGrading.grade`); rated as a slip, and what is owed back is THIS card's answer.
      */
@@ -138,6 +131,11 @@ data class TurnState(
      * (`box.ReportedIssue.learnerInput`). Null until an answer is rejected.
      */
     val rejectedAnswer: String? = null,
+    /**
+     * The other concepts whose card shows this same prompt in this direction, by id
+     * (`TurnGrading.sharers`): each one's answer is right, and the review credits each ([TurnEffect.Answer]).
+     */
+    val sharers: List<String> = emptyList(),
     /**
      * What the prompted form means BESIDES this card, seed order — the other side of the
      * merge the grading rule credits. Empty unless the turn asks what a word means, and
@@ -307,8 +305,8 @@ sealed class TurnIntent {
 
 /** What a reduction asks the platform to do about the world outside the turn. */
 sealed class TurnEffect {
-    /** Terminal: hand the rating to the run ([SessionIntent.Answer]). The turn is over. */
-    data class Answer(val rating: Rating) : TurnEffect()
+    /** Terminal: hand the rating, and the cards it also credits ([TurnState.sharers]), to the run ([SessionIntent.Answer]). The turn is over. */
+    data class Answer(val rating: Rating, val sharers: List<String> = emptyList()) : TurnEffect()
 
     /** The verdict's cue around the turn — the beat, the sound, the keyboard. */
     data class Cued(val cue: Cue) : TurnEffect()

@@ -112,7 +112,7 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
         var out = WebEffects()
         for (effect in reduction.effects) {
             out = when (effect) {
-                is TurnEffect.Answer -> booked(SessionIntent.Answer(effect.rating), nowMillis, out)
+                is TurnEffect.Answer -> booked(SessionIntent.Answer(effect.rating, effect.sharers), nowMillis, out)
                 is TurnEffect.PrimeField -> out.copy(primeField = effect.text)
                 is TurnEffect.Cued -> cued(effect.cue, out)
             }

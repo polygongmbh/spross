@@ -56,17 +56,19 @@ class TurnMachine(
         cannotListen: Boolean = false,
     ): TurnState {
         val resolved = if (role.shape.typable) answer else TurnAnswer.Chosen
+        val sharers = grading.sharers(card, role.shape, promptForm.text)
         val choices = if (resolved == TurnAnswer.Chosen) {
             pool.question(
                 card,
                 meaningSide = role.shape.asks == PromptSide.Target,
-                alsoRight = grading.alsoRight(card, role.shape, promptForm.text),
+                alsoRight = sharers.toSet(),
                 random = Random(nowEpochMillis),
             )
         } else {
             null
         }
         return opened(card, role, resolved, promptForm, firstExposure, arrived, nowEpochMillis, cannotListen, choices)
+            .copy(sharers = sharers)
     }
 
     private fun opened(
@@ -188,8 +190,8 @@ class TurnMachine(
         if (state.answer == TurnAnswer.Chosen || state.feedback != TurnFeedback.Neutral) return unchanged(state)
         if (trimmed.isEmpty()) return unanswered(state)
         val graded = grading.grade(state, trimmed)
-        // why: an answer borrowed from the concept next door, or its family's other word, books
-        // what it earned, but the word this card teaches has still not been said — so it holds on it (§3).
+        // why: the family's other word books what it earned, but the word this card teaches
+        // has still not been said — so it holds on it (§3).
         graded.hold?.let { return holding(state, state.answerText, it, graded.match.producedRating()) }
         return when (val verdict = graded.match) {
             Match.Exact -> accepted(state)
@@ -204,10 +206,7 @@ class TurnMachine(
         listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit))),
     )
 
-    /**
-     * An accepted-but-not-clean answer pauses on what it owes back; no beat may take it away.
-     * A merged meaning (full credit) sounds correct, everything else almost.
-     */
+    /** An accepted-but-not-clean answer pauses on what it owes back; no beat may take it away. */
     private fun holding(
         state: TurnState,
         correctForm: String,
@@ -217,7 +216,7 @@ class TurnMachine(
     ): TurnReduction = TurnReduction(
         state.copy(feedback = TurnFeedback.Almost(correctForm, reason, shownForm), pendingRating = rating),
         listOf(
-            TurnEffect.Cued(Cue.Tone(if (reason == AlmostReason.Merged) ToneKind.Correct else ToneKind.Almost)),
+            TurnEffect.Cued(Cue.Tone(ToneKind.Almost)),
             TurnEffect.Cued(Cue.ReleaseFocus),
         ),
     )
@@ -311,7 +310,7 @@ class TurnMachine(
     private fun giveUp(state: TurnState): TurnReduction {
         if (state.feedback != TurnFeedback.Revealed) return unchanged(state)
         if (state.choices != null) return rate(state, Rating.Again)
-        return TurnReduction(state, listOf(TurnEffect.Answer(Rating.Again)))
+        return TurnReduction(state, listOf(TurnEffect.Answer(Rating.Again, state.sharers)))
     }
 
     /**
@@ -328,7 +327,7 @@ class TurnMachine(
                 emptyList(),
             )
         }
-        return TurnReduction(state, listOf(TurnEffect.Answer(rating)))
+        return TurnReduction(state, listOf(TurnEffect.Answer(rating, state.sharers)))
     }
 
     private fun unchanged(state: TurnState) = TurnReduction(state, emptyList())

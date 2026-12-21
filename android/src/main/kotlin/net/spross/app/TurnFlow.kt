@@ -4,7 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import net.spross.kern.catalog.Catalog
-import net.spross.kern.model.Rating
 import net.spross.app.ui.AnswerActions
 import net.spross.kern.session.AdvanceBeat
 import net.spross.kern.session.AnswerControls
@@ -37,7 +36,7 @@ class TurnFlow(
     private val machine: TurnMachine,
     start: TurnState,
     private val nowMillis: () -> Long,
-    private val onAnswer: (Rating) -> Unit,
+    private val onAnswer: (TurnEffect.Answer) -> Unit,
     /** The verdict's cue. What it feels or sounds like is the platform's. */
     onTone: (ToneKind) -> Unit = {},
     onReleaseFocus: () -> Unit = {},
@@ -194,7 +193,7 @@ class TurnFlow(
         when (effect) {
             is TurnEffect.Answer -> {
                 beat.cancel()
-                onAnswer(effect.rating)
+                onAnswer(effect)
             }
             is TurnEffect.Cued -> cues.carryOut(effect.cue)
             // why: the field the turn owns here is the answer field — a miss never hides
@@ -238,7 +237,7 @@ fun AppModel.newTurn(
             cannotListen = ui.cannotListen,
         ),
         nowMillis = { System.currentTimeMillis() },
-        onAnswer = { rating -> answerCurrent(rating) },
+        onAnswer = { answer -> answerCurrent(answer.rating, answer.sharers) },
         onTone = onTone,
         onReleaseFocus = onReleaseFocus,
         screenReaderOn = { pronouncer.readsScreenAloud },

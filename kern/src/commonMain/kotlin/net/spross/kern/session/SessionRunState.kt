@@ -42,7 +42,11 @@ sealed class SessionIntent {
 
     /** Today's round taken short — due work alone; a no-op when nothing is due. */
     data object StartShort : SessionIntent()
-    data class Answer(val rating: Rating) : SessionIntent()
+    /**
+     * The card on screen answered — and every card in [sharers] booked with the same rating where the learner has met it,
+     * since their cards show the very prompt it was asked on ([TurnEffect.Answer]).
+     */
+    data class Answer(val rating: Rating, val sharers: List<String> = emptyList()) : SessionIntent()
 
     /** A cleared board's ratings, one per card in [SessionStep.Board.cardIds] order — each an FSRS review. */
     data class AnswerBoard(val ratings: List<Rating>) : SessionIntent()

@@ -51,7 +51,8 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   every rule about what an answer is worth, how long an accepted answer stands,
   and that an explicit button replaces a beat where no timer may run, is kern's.
 - What each branch earns:
-  a clean answer its exact rating, a typo or a borrowed meaning an almost held until the owed form has been seen,
+  a clean answer its exact rating — any concept the prompt shows alike answers it, and every met card showing that prompt is booked with it (`TurnState.sharers`) —
+  a typo or the family's other word an almost held until the owed form has been seen,
   a finished retype after a miss Hard, a given-up retype or a blank check an honest Again, a pick `ChoiceGrading`'s.
 - **A miss keeps the field open**, primed to the words already right,
   and keeps the refused word whole for a report (`TurnState.rejectedAnswer`).
