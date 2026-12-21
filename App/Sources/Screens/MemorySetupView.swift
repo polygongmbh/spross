@@ -13,11 +13,14 @@ struct MemorySetupView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.windowPanes) private var panes
 
     var body: some View {
-        let game = pool.fitted(setup: setup, offered: offered)
-        Form {
+        VerticalBarReader { form(inBar: $0) }
+    }
+
+    private func form(inBar: Bool) -> some View {
+        let game = pool.fitted(setup: setup, offered: offered(inBar: inBar))
+        return Form {
             Section {
                 LabeledContent("memory.setup.players") {
                     Picker("memory.setup.players", selection: seats) {
@@ -76,10 +79,10 @@ struct MemorySetupView: View {
     }
 
     /// The sizes the board would fit: the window less the run's frame (`SessionScaffold`),
-    /// whose bar stands in the system side bar on a wide window and over the board otherwise.
-    private var offered: [MemorySize] {
+    /// whose bar stands in the system's vertical bar where there is one and over the board otherwise.
+    private func offered(inBar: Bool) -> [MemorySize] {
         guard let window else { return MemorySize.companion.offered(width: 0, height: 0, gap: 0) }
-        let bar: CGFloat = SystemBar.hostsChrome(wide: panes?.split == true) ? 0 : Self.topBar
+        let bar: CGFloat = inBar ? 0 : Self.topBar
         return MemorySize.companion.offered(width: window.width - 2 * Theme.spacing.lg,
                                             height: window.height - 5 * Theme.spacing.lg - bar,
                                             gap: Theme.spacing.sm)

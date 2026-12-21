@@ -5,15 +5,6 @@ import SwiftUI
 // On iOS 27.1 a wide window can show a presentation's toolbar as an upright bar at its trailing edge.
 // Each call into those APIs is one helper here behind its `#available`; older systems keep the layout without the bar.
 
-enum SystemBar {
-    /// Whether a session's chrome goes into the system's toolbar.
-    static func hostsChrome(wide: Bool) -> Bool {
-        guard wide else { return false }
-        if #available(iOS 27.1, *) { return true }
-        return false
-    }
-}
-
 /// Passes `content` whether its toolbar is upright.
 struct VerticalBarReader<Content: View>: View {
     @ViewBuilder var content: (Bool) -> Content

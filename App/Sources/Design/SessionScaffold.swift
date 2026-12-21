@@ -4,7 +4,7 @@ import SwiftUI
 // MARK: - SessionScaffold
 //
 // Session container chrome: close button + session progress bar on top,
-// arbitrary content below — or, in a wide window, the same chrome as items in the
+// arbitrary content below — or, where the system shows its vertical bar, the same chrome as items in the
 // system's toolbar (`SystemBar`), the content taking the full width. Pure chrome — knows nothing about cards.
 
 struct SessionScaffold<Content: View>: View {
@@ -33,9 +33,9 @@ struct SessionScaffold<Content: View>: View {
     }
 
     var body: some View {
-        NavigationStack {
-            PanesReader { panes in
-                let inBar = SystemBar.hostsChrome(wide: panes?.split == true)
+        // why: read outside the stack, whose own toolbar this switches, so the answer cannot flip it back.
+        VerticalBarReader { inBar in NavigationStack {
+            PanesReader { _ in
                 VStack(spacing: 0) {
                     if !inBar { topBar }
                     volumeHint
@@ -63,6 +63,7 @@ struct SessionScaffold<Content: View>: View {
             if hold { AudioSession.holdRun() } else { AudioSession.releaseRun() }
         }
         .onDisappear { AudioSession.releaseRun() }
+        }
     }
 
     /// Whether this run makes a sound by itself right now.
