@@ -33,7 +33,7 @@
   "few": { "text": "malmultaj" },
   "once": { "text": "unufoje" },
   "more-or-less": { "text": "pli-malpli", "accepts": ["pli aŭ malpli", "pli malpli"] },
-  "i-am-always-there": { "text": "Mi ĉiam estas tie.", "orders": ["Ĉiam mi estas tie."] },
+  "i-am-always-there": { "text": "Mi ĉiam estas tie por vi." },
   "hang-it-higher": {
    "text": "Pendigu ĝin pli alte.",
    "notes": { "eo": "-ig- = fari tia: klara → klarigi · Pendigu ĝin pli alte!" },

@@ -27,7 +27,7 @@
   "few": { "text": "ма́ло", "teaches": ["небага́то"] },
   "once": { "text": "оди́н раз" },
   "more-or-less": { "text": "більш-менш" },
-  "i-am-always-there": { "text": "Я завжди там.", "orders": ["Я там завжди."] },
+  "i-am-always-there": { "text": "Я завжди поруч." },
   "hang-it-higher": { "text": "Пові́сь це ви́ще." },
   "is-that-enough": { "text": "Цього́ доста́тньо?" }
  }

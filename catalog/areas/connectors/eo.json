@@ -48,8 +48,8 @@
   "even": { "text": "eĉ" },
   "although": { "text": "kvankam" },
   "that-conj": { "text": "ke" },
-  "if-you-want": { "text": "Se vi volas." },
-  "finally-done": { "text": "Fine finita!" },
+  "if-you-want": { "text": "Se vi volas, mi helpos vin." },
+  "finally-youre-here": { "text": "Fine vi estas ĉi tie!" },
   "usually": { "text": "kutime" },
   "from-monday-to-friday": { "text": "De lundo ĝis vendredo." }
  }

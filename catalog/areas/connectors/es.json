@@ -31,8 +31,8 @@
   "even": { "text": "incluso" },
   "although": { "text": "aunque" },
   "that-conj": { "text": "que" },
-  "if-you-want": { "text": "Si quiere.", "accepts": ["Si quieres."] },
-  "finally-done": { "text": "¡Por fin terminado!", "forms": { "f": "¡Por fin terminada!" } },
+  "if-you-want": { "text": "Si quieres, te ayudo.", "accepts": ["Si quiere, le ayudo."] },
+  "finally-youre-here": { "text": "¡Por fin estás aquí!" },
   "usually": { "text": "normalmente" },
   "from-monday-to-friday": { "text": "De lunes a viernes.", "accepts": ["Desde el lunes hasta el viernes."] }
  }

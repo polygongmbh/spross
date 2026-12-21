@@ -17,7 +17,7 @@
   "to-dive": { "text": "to dive" },
   "to-fish": { "text": "to fish" },
   "can-you-swim": { "text": "Can you swim?" },
-  "the-waves-are-big-today": { "text": "The waves are big today.", "orders": ["Today the waves are big."] },
+  "the-waves-are-too-high": { "text": "The waves are too high for swimming.", "accepts": ["The waves are too high to swim."] },
   "we-sailed-to-the-island": { "text": "We sailed to the island.", "orders": ["To the island we sailed."] }
  }
 }

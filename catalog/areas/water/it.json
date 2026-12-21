@@ -17,7 +17,7 @@
   "to-dive": { "text": "tuffarsi", "accepts": ["immergersi"] },
   "to-fish": { "text": "pescare" },
   "can-you-swim": { "text": "Sai nuotare?", "accepts": ["Sa nuotare?"] },
-  "the-waves-are-big-today": { "text": "Le onde sono grandi oggi.", "orders": ["Oggi le onde sono grandi."] },
+  "the-waves-are-too-high": { "text": "Le onde sono troppo alte per nuotare." },
   "we-sailed-to-the-island": { "text": "Abbiamo navigato fino all'isola.", "orders": ["Fino all'isola abbiamo navigato."] }
  }
 }

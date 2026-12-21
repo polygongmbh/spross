@@ -48,15 +48,8 @@
    "accepts": ["Mi volus aranĝi rendevuon.", "Mi ŝatus fiksi rendevuon."],
    "orders": ["Rendevuon mi ŝatus aranĝi."]
   },
-  "the-deadline-is-tomorrow": {
-   "text": "La limdato estas morgaŭ.",
-   "accepts": ["La templimo estas morgaŭ."],
-   "orders": ["Morgaŭ estas la limdato."]
-  },
-  "can-we-postpone-the-appointment": {
-   "text": "Ĉu ni povas prokrasti la rendevuon?",
-   "orders": ["Ĉu la rendevuon ni povas prokrasti?"]
-  },
+  "when-is-the-deadline": { "text": "Kiam estas la limdato?" },
+  "can-we-postpone-the-appointment": { "text": "Ĉu ni povas prokrasti la rendevuon ĝis vendredo?" },
   "i-have-an-appointment-at-ten": {
    "text": "Mi havas rendevuon je la deka.",
    "accepts": ["Mi havas rendevuon je la deka horo."],

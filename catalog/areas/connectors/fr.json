@@ -33,8 +33,8 @@
   "even": { "text": "même" },
   "although": { "text": "bien que" },
   "that-conj": { "text": "que" },
-  "if-you-want": { "text": "Si vous voulez.", "accepts": ["Si tu veux."] },
-  "finally-done": { "text": "Enfin fini !", "forms": { "f": "Enfin finie !" } },
+  "if-you-want": { "text": "Si tu veux, je t'aide.", "accepts": ["Si vous voulez, je vous aide."] },
+  "finally-youre-here": { "text": "Enfin, tu es là !", "accepts": ["Te voilà enfin !"] },
   "usually": { "text": "normalement" },
   "from-monday-to-friday": { "text": "Du lundi au vendredi." }
  }

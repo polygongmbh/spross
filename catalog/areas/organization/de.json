@@ -25,8 +25,14 @@
    "text": "Ich möchte einen Termin vereinbaren.",
    "orders": ["Einen Termin möchte ich vereinbaren."]
   },
-  "the-deadline-is-tomorrow": { "text": "Die Frist ist morgen.", "orders": ["Morgen ist die Frist."] },
-  "can-we-postpone-the-appointment": { "text": "Können wir den Termin verschieben?", "orders": ["Wir können den Termin verschieben?"] },
+  "when-is-the-deadline": {
+   "text": "Bis wann läuft die Frist?",
+   "accepts": ["Bis wann ist die Frist?", "Wann endet die Frist?"]
+  },
+  "can-we-postpone-the-appointment": {
+   "text": "Können wir den Termin auf Freitag verschieben?",
+   "orders": ["Wir können den Termin auf Freitag verschieben?"]
+  },
   "i-have-an-appointment-at-ten": { "text": "Ich habe um zehn Uhr einen Termin.", "orders": ["Um zehn Uhr habe ich einen Termin."] },
   "ill-take-care-of-it": { "text": "Ich kümmere mich darum.", "orders": ["Darum kümmere ich mich."] }
  }

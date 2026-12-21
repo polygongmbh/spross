@@ -27,7 +27,7 @@
   "few": { "text": "pocos", "forms": { "f": "pocas" } },
   "once": { "text": "una vez" },
   "more-or-less": { "text": "más o menos" },
-  "i-am-always-there": { "text": "Siempre estoy ahí.", "orders": ["Estoy siempre ahí."] },
+  "i-am-always-there": { "text": "Siempre estoy aquí para ti.", "accepts": ["Siempre estoy ahí para ti."] },
   "hang-it-higher": { "text": "Cuélguelo más alto.", "accepts": ["Cuélgalo más alto."] },
   "is-that-enough": { "text": "¿Eso es suficiente?", "orders": ["¿Es eso suficiente?"] }
  }

@@ -48,8 +48,8 @@
   "even": { "text": "sogar" },
   "although": { "text": "obwohl" },
   "that-conj": { "text": "dass" },
-  "if-you-want": { "text": "Wenn Sie wollen.", "accepts": ["Wenn du willst."] },
-  "finally-done": { "text": "Endlich fertig!" },
+  "if-you-want": { "text": "Wenn du willst, helfe ich dir.", "accepts": ["Wenn Sie wollen, helfe ich Ihnen."] },
+  "finally-youre-here": { "text": "Endlich bist du da!" },
   "usually": { "text": "normalerweise" },
   "from-monday-to-friday": { "text": "Von Montag bis Freitag." }
  }

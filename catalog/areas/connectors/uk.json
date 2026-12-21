@@ -27,8 +27,8 @@
   "even": { "text": "на́віть" },
   "although": { "text": "хоча́" },
   "that-conj": { "text": "що" },
-  "if-you-want": { "text": "Якщо́ хо́чете.", "accepts": ["Якщо хочеш."] },
-  "finally-done": { "text": "Нарешті закінчив!", "forms": { "f": "Нарешті закінчила!" } },
+  "if-you-want": { "text": "Якщо́ хо́чеш, я тобі́ допоможу́.", "accepts": ["Якщо хочете, я вам допоможу."] },
+  "finally-youre-here": { "text": "Наре́шті ти тут!" },
   "usually": { "text": "зазвича́й" },
   "from-monday-to-friday": { "text": "З понеді́лка до п'я́тниці.", "accepts": ["Від понеділка до п'ятниці."] }
  }

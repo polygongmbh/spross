@@ -24,7 +24,7 @@
   "emoji": "📅",
   "components": ["appointment"]
  },
- { "slug": "the-deadline-is-tomorrow", "kind": "phrase", "emoji": "⏳", "components": ["deadline"] },
+ { "slug": "when-is-the-deadline", "kind": "phrase", "emoji": "⏳", "components": ["deadline"] },
  {
   "slug": "can-we-postpone-the-appointment",
   "kind": "phrase",

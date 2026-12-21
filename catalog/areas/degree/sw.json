@@ -46,7 +46,11 @@
   "few": { "text": "-chache", "teaches": ["wachache", "vichache", "machache", "michache"] },
   "once": { "text": "mara moja", "notes": { "sw": "mara moja, mara nyingi · mara moja pia = papo hapo" } },
   "more-or-less": { "text": "zaidi au pungufu" },
-  "i-am-always-there": { "text": "Niko pale daima.", "orders": ["Daima niko pale."] },
+  "i-am-always-there": {
+   "text": "Nipo kwa ajili yako daima.",
+   "accepts": ["Niko kwa ajili yako daima."],
+   "orders": ["Daima nipo kwa ajili yako."]
+  },
   "hang-it-higher": { "text": "Itundike juu zaidi." },
   "is-that-enough": { "text": "Inatosha?" }
  }

@@ -39,7 +39,7 @@
   "few": { "text": "few" },
   "once": { "text": "once" },
   "more-or-less": { "text": "more or less" },
-  "i-am-always-there": { "text": "I am always there." },
+  "i-am-always-there": { "text": "I'm always there for you.", "accepts": ["I am always there for you."] },
   "hang-it-higher": { "text": "Hang it higher." },
   "is-that-enough": { "text": "Is that enough?" }
  }
