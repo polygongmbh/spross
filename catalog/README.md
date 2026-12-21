@@ -20,8 +20,8 @@ Wiktionary dumps, FreeDict and Tatoeba, inventoried in its `reference/README.md`
   Each language file is authored once and serves every pair it joins.
 - **Coverage may be non-uniform.**
   A concept without a realization in a language never appears in pairs involving that language.
-  This is how pair-specific content works:
-  `relax` has `de`, `en` and `uk` realizations and no `sw`, because the Swahili word would be the same as for `rest`.
+  A language realizes every concept it has a word for, also one another card already prints, since the shared form credits either meaning (`SharedForms`);
+  it leaves out only what it has no word for.
 - **Homonyms & merges.** Slugs are unique, but realization *texts* are not:
   one text may serve two concepts, in one area or two —
   usually because one language merges a distinction another draws (sw `kuacha` = `verlassen` AND `aufhören`, and with an object `kuacha kazi` = `kündigen`).

@@ -28,6 +28,7 @@
   "to-wash-the-dishes": { "text": "Geschirr spülen" },
   "to-taste": { "text": "probieren" },
   "to-fry": { "text": "braten" },
+  "to-boil": { "text": "kochen" },
   "to-reheat": { "text": "aufwärmen" },
   "to-stir": { "text": "umrühren" },
   "to-take-out-trash": { "text": "den Müll rausbringen", "accepts": ["Müll rausbringen"] },

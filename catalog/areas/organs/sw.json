@@ -8,6 +8,7 @@
   "intestine": { "text": "utumbo", "forms": { "pl": "matumbo" } },
   "bladder": { "text": "kibofu", "forms": { "pl": "vibofu" } },
   "to-breathe": { "text": "kupumua" },
+  "stomach-organ": { "text": "tumbo", "forms": { "pl": "matumbo" } },
   "artery": { "text": "ateri", "grammar": { "plural": "=" } },
   "joint": { "text": "kiungo", "forms": { "pl": "viungo" } },
   "gland": { "text": "tezi", "grammar": { "plural": "=" } },

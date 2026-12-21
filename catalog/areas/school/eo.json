@@ -27,6 +27,7 @@
    "teaches": ["instruado"],
    "notes": { "eo": "leciono estas unu instruhoro · instruado estas la tuta lernado." }
   },
+  "period": { "text": "leciono" },
   "page": { "text": "paĝo" },
   "grade": { "text": "noto", "notes": { "eo": "noto estas kaj la lerneja takso kaj skribita memorigo." } },
   "to-correct": { "text": "korekti" },

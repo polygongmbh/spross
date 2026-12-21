@@ -20,6 +20,7 @@
   "mouth": { "text": "bouche", "grammar": { "article": "la" } },
   "tooth": { "text": "dent", "grammar": { "article": "la" } },
   "lip": { "text": "lèvre", "grammar": { "article": "la" } },
+  "tongue": { "text": "langue", "grammar": { "article": "la" } },
   "hand": { "text": "main", "grammar": { "article": "la" } },
   "arm": { "text": "bras", "grammar": { "article": "le", "plural": "=" } },
   "foot": { "text": "pied", "grammar": { "article": "le" } },

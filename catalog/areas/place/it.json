@@ -34,6 +34,7 @@
   "country": { "text": "paese", "accepts": ["la nazione"], "grammar": { "article": "il" } },
   "in-front": { "text": "davanti" },
   "in-front-of": { "text": "davanti a" },
+  "at-the-back": { "text": "dietro" },
   "next-to": { "text": "accanto a" },
   "to-be-there": { "text": "esserci" },
   "on-the-table": { "text": "sopra il tavolo", "accepts": ["sul tavolo"] },

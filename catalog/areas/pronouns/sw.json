@@ -4,6 +4,7 @@
  "words": {
   "i": { "text": "mimi", "notes": { "sw": "ni- (ni-nasikia) na -ni- (u-na-ni-sikia)." } },
   "you": { "text": "wewe", "notes": { "sw": "u- (u-nasikia) na -ku- (ni-na-ku-sikia)." } },
+  "you-formal": { "text": "wewe" },
   "he": { "text": "yeye", "notes": { "sw": "a- (a-nasikia) na -m- (ni-na-m-sikia)." } },
   "she": { "text": "yeye" },
   "we": { "text": "sisi", "notes": { "sw": "tu- (tu-nasikia) na -tu- (a-na-tu-sikia)." } },
@@ -29,6 +30,7 @@
   "nothing": { "text": "hakuna kitu" },
   "everything": { "text": "kila kitu" },
   "anything": { "text": "chochote" },
+  "thing": { "text": "kitu", "forms": { "pl": "vitu" } },
   "someone": { "text": "mtu fulani" },
   "everyone": { "text": "kila mtu" },
   "no-one": { "text": "hakuna mtu", "notes": { "sw": "Hakuna mtu. · Sioni mtu yeyote." } },

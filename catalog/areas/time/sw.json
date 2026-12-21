@@ -46,6 +46,7 @@
   "morning": { "text": "asubuhi", "grammar": { "plural": "=" } },
   "evening": { "text": "jioni", "grammar": { "plural": "=" } },
   "night": { "text": "usiku", "grammar": { "plural": "=" } },
+  "late": { "text": "kuchelewa" },
   "first": {
    "text": "kwanza",
    "accepts": ["wa kwanza", "ya kwanza"],

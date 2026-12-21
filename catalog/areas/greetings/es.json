@@ -13,6 +13,7 @@
     "de": "bis zum Mittagessen · danach ¡Buenas tardes!, nach Einbruch der Dunkelheit ¡Buenas noches!"
    }
   },
+  "good-morning": { "text": "¡Buenos días!", "accepts": ["¡Buen día!"] },
   "good-evening": { "text": "¡Buenas tardes!" },
   "good-night": {
    "text": "¡Buenas noches!",

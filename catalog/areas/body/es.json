@@ -16,6 +16,7 @@
   "mouth": { "text": "boca", "grammar": { "article": "la" } },
   "tooth": { "text": "diente", "grammar": { "article": "el" } },
   "lip": { "text": "labio", "grammar": { "article": "el" } },
+  "tongue": { "text": "lengua", "grammar": { "article": "la" } },
   "hand": {
    "text": "mano",
    "grammar": { "article": "la" },

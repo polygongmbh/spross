@@ -87,6 +87,10 @@
   },
   "dirty": { "text": "chafu" },
   "dry": { "text": "-kavu", "teaches": ["mkavu", "wakavu", "kikavu", "vikavu", "makavu", "mikavu"] },
+  "pretty": {
+   "text": "-zuri",
+   "teaches": ["nzuri", "mzuri", "wazuri", "kizuri", "vizuri", "mazuri", "mizuri"]
+  },
   "beautiful": {
    "text": "-rembo",
    "teaches": ["mrembo", "warembo", "mirembo", "kirembo", "virembo", "marembo"],

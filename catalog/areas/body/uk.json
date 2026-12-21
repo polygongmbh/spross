@@ -5,6 +5,8 @@
   "head": { "text": "голова́" },
   "hair": { "text": "воло́сся" },
   "face": { "text": "обли́ччя", "grammar": { "plural": "=" } },
+  "arm": { "text": "рука́" },
+  "leg": { "text": "нога́" },
   "eye": { "text": "о́ко", "forms": { "pl": "о́чі" } },
   "ear": { "text": "ву́хо" },
   "nose": { "text": "ніс", "forms": { "pl": "носи́" } },

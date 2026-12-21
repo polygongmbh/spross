@@ -71,6 +71,7 @@
    "grammar": { "article": "le", "plural": "=" },
    "notes": { "fr": "souvent sans article : j'ai cours aujourd'hui." }
   },
+  "period": { "text": "cours", "grammar": { "article": "le", "plural": "=" } },
   "page": { "text": "page", "grammar": { "article": "la" } },
   "grade": { "text": "note", "grammar": { "article": "la" } },
   "to-correct": { "text": "corriger" },

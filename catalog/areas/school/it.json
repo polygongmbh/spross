@@ -58,6 +58,7 @@
    "grammar": { "article": "la" },
    "notes": { "it": "di solito al singolare: oggi ho lezione." }
   },
+  "period": { "text": "ora", "accepts": ["l'ora"], "grammar": { "article": "l'", "gender": "f" } },
   "page": { "text": "pagina", "grammar": { "article": "la" } },
   "grade": { "text": "voto", "grammar": { "article": "il" } },
   "to-correct": { "text": "correggere" },

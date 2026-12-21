@@ -60,6 +60,7 @@
    "grammar": { "article": "la" },
    "notes": { "es": "Casi siempre en singular: hoy tengo clase." }
   },
+  "period": { "text": "clase", "grammar": { "article": "la" } },
   "page": { "text": "página", "grammar": { "article": "la" } },
   "grade": { "text": "nota", "grammar": { "article": "la" } },
   "to-correct": { "text": "corregir" },

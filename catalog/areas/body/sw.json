@@ -5,6 +5,8 @@
   "head": { "text": "kichwa", "forms": { "pl": "vichwa" } },
   "hair": { "text": "nywele", "grammar": { "plural": "only" } },
   "face": { "text": "uso", "forms": { "pl": "nyuso" } },
+  "arm": { "text": "mkono", "forms": { "pl": "mikono" } },
+  "leg": { "text": "mguu", "forms": { "pl": "miguu" } },
   "eye": { "text": "jicho", "forms": { "pl": "macho" } },
   "ear": { "text": "sikio", "forms": { "pl": "masikio" } },
   "nose": { "text": "pua", "grammar": { "plural": "=" } },
@@ -45,8 +47,13 @@
   "brain": { "text": "ubongo", "grammar": { "plural": "=" } },
   "muscle": { "text": "msuli", "forms": { "pl": "misuli" } },
   "nipple": { "text": "chuchu", "grammar": { "plural": "=" } },
+  "tall": {
+   "text": "-refu",
+   "teaches": ["ndefu", "mrefu", "warefu", "kirefu", "virefu", "marefu", "mirefu"]
+  },
   "thin": { "text": "-embamba", "teaches": ["mwembamba", "wembamba"] },
   "fat": { "text": "-nene", "teaches": ["mnene", "wanene"] },
+  "ugly": { "text": "-baya", "teaches": ["mbaya", "wabaya", "kibaya", "vibaya", "mabaya", "mibaya"] },
   "beard": { "text": "ndevu", "grammar": { "plural": "=" } },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },

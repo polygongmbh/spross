@@ -4,6 +4,7 @@
  "words": {
   "i": { "text": "I" },
   "you": { "text": "you" },
+  "you-formal": { "text": "you" },
   "he": { "text": "he" },
   "she": { "text": "she" },
   "it": { "text": "it" },
@@ -28,6 +29,7 @@
   "no-one": { "text": "no one", "accepts": ["nobody"] },
   "anyone": { "text": "anyone", "accepts": ["anybody"] },
   "our": { "text": "our" },
+  "your-plural": { "text": "your" },
   "this": { "text": "this" },
   "that": { "text": "that" },
   "nobody-at-all": { "text": "nobody at all", "accepts": ["no one at all"] },

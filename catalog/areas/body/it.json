@@ -32,6 +32,7 @@
    "grammar": { "article": "il" },
    "notes": { "it": "un labbro → due labbra." }
   },
+  "tongue": { "text": "lingua", "grammar": { "article": "la" } },
   "hand": {
    "text": "mano",
    "forms": { "pl": "le mani" },

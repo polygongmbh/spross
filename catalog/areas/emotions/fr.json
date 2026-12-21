@@ -20,6 +20,7 @@
    "grammar": { "article": "le" },
    "notes": { "fr": "Le verbe est le même mot : sourire." }
   },
+  "to-smile": { "text": "sourire" },
   "to-feel": { "text": "se sentir" },
   "to-cry": { "text": "pleurer" },
   "longing": { "text": "nostalgie", "grammar": { "article": "la" } },

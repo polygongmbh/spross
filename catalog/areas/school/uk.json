@@ -15,6 +15,7 @@
   "pupil": { "text": "у́чень", "forms": { "f": "учени́ця", "pl": "у́чні" } },
   "course": { "text": "курс" },
   "lesson": { "text": "уро́к" },
+  "period": { "text": "уро́к" },
   "page": { "text": "сторі́нка" },
   "grade": { "text": "оці́нка" },
   "to-correct": { "text": "виправля́ти" },

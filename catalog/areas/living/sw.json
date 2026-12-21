@@ -37,6 +37,7 @@
   "to-sit": { "text": "kukaa" },
   "to-be-sitting": { "text": "kukaa" },
   "to-laugh": { "text": "kucheka" },
+  "to-relax": { "text": "kupumzika" },
   "furniture": { "text": "samani", "grammar": { "plural": "=" } },
   "game": { "text": "mchezo", "forms": { "pl": "michezo" } },
   "to-stand": {

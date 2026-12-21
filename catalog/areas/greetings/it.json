@@ -11,6 +11,7 @@
    "accepts": ["Buon giorno!"],
    "notes": { "it": "Buongiorno! · dalle 14, Buonasera! (= buona sera)." }
   },
+  "good-morning": { "text": "Buongiorno!", "accepts": ["Buon giorno!"] },
   "good-evening": { "text": "Buonasera!", "accepts": ["Buona sera!"] },
   "good-night": { "text": "Buonanotte!", "accepts": ["Buona notte!"] },
   "goodbye": { "text": "Arrivederci!" },

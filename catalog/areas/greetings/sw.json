@@ -16,6 +16,7 @@
   "good-evening": { "text": "Habari za jioni!" },
   "good-night": { "text": "Usiku mwema!" },
   "goodbye": { "text": "Kwaheri!" },
+  "bye": { "text": "Kwaheri!" },
   "welcome": {
    "text": "Karibu!",
    "accepts": ["Karibuni!"],

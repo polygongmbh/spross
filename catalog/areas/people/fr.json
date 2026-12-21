@@ -37,6 +37,7 @@
    "notes": { "fr": "ma femme, c'est mon épouse · une femme passe dans la rue." }
   },
   "boy": { "text": "garçon", "grammar": { "article": "le" } },
+  "girl": { "text": "fille", "grammar": { "article": "la" } },
   "baby": { "text": "bébé", "grammar": { "article": "le" } },
   "friend": {
    "text": "ami",

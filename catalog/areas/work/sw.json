@@ -22,6 +22,7 @@
   "to-suggest": { "text": "kupendekeza" },
   "cook": { "text": "mpishi", "forms": { "pl": "wapishi" } },
   "farmer": { "text": "mkulima", "forms": { "pl": "wakulima" } },
+  "police-officer": { "text": "polisi", "grammar": { "plural": "=" } },
   "hairdresser": { "text": "kinyozi", "teaches": ["msusi"], "forms": { "pl": "vinyozi" } },
   "interview": { "text": "mahojiano ya kazi", "grammar": { "plural": "only" } },
   "working-hours": { "text": "saa za kazi", "grammar": { "plural": "only" } },
