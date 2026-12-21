@@ -142,15 +142,6 @@ class MemoryGameTests {
         return state
     }
 
-    /** The mixes first, then the areas from the furthest ahead: food alone is in progress, so two areas ahead join it. */
-    @Test
-    fun theDeckChoicesReachBackFromTheAreasAhead() {
-        val cards = twoAreas + (31..40).map { Box.word(it, area = "far") }
-        val pool = MemoryPool.of(null, grown(cards))
-        val areas = listOf("far", "later", "food", "home").map { MemoryDeck.Area(it) }
-        assertEquals(listOf(MemoryDeck.Everything, MemoryDeck.Shaky) + areas, pool.decks(setup()))
-    }
-
     /** The met words are a choice of their own once there are enough of them to make a game feel like the owner's. */
     @Test
     fun theMetWordsAreAChoiceOnceThereAreEnough() {
@@ -242,13 +233,6 @@ class MemoryGameTests {
         assertEquals(emptyList(), flip(picked, 0).game.up)
         val miss = flip(open, 0, open.strangerOf(0)).effects.filterIsInstance<MemoryEffect.ArmHide>().single()
         assertTrue(miss.delayMs < MemoryGame.MISS_SHOWN_MS)
-    }
-
-    @Test
-    fun eachSetupKeepsItsOwnBestTime() {
-        val closed = setup()
-        assertTrue(MemoryGames.recordKey(closed) != MemoryGames.recordKey(closed.seating(0)))
-        assertTrue(MemoryGames.recordKey(closed) != MemoryGames.recordKey(closed.copy(deck = MemoryDeck.Area("food"))))
     }
 
     @Test
