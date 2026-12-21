@@ -8,6 +8,7 @@
   "sink": { "text": "sinki la kunawa", "forms": { "pl": "masinki ya kunawa" } },
   "mirror": { "text": "kioo", "forms": { "pl": "vioo" } },
   "toothbrush": { "text": "mswaki", "forms": { "pl": "miswaki" } },
+  "bathtub": { "text": "bafu", "grammar": { "plural": "=" } },
   "toothpaste": { "text": "dawa ya meno", "forms": { "pl": "dawa za meno" } },
   "towel": { "text": "taulo", "grammar": { "plural": "=" } },
   "soap": { "text": "sabuni", "grammar": { "plural": "=" } },

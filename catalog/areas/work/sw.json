@@ -10,6 +10,7 @@
   "cv": { "text": "wasifu" },
   "contract": { "text": "mkataba", "forms": { "pl": "mikataba" } },
   "salary": { "text": "mshahara", "forms": { "pl": "mishahara" } },
+  "to-earn": { "text": "kuchuma" },
   "colleague": { "text": "mfanyakazi mwenza", "forms": { "pl": "wafanyakazi wenza" } },
   "boss": { "text": "bosi", "forms": { "pl": "mabosi" } },
   "shift": { "text": "zamu", "grammar": { "plural": "=" } },

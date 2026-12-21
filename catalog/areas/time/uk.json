@@ -9,6 +9,7 @@
   "minute": { "text": "хвили́на" },
   "month": { "text": "мі́сяць" },
   "year": { "text": "рік", "forms": { "pl": "роки" }, "notes": { "uk": "2 роки, 5 років." } },
+  "afternoon": { "text": "пополу́день", "accepts": ["пополудні"] },
   "now": { "text": "за́раз" },
   "today": { "text": "сього́дні" },
   "tomorrow": { "text": "за́втра" },

@@ -6,6 +6,7 @@
   "to-rent": { "text": "kukodi", "teaches": ["kupanga"] },
   "landlord": { "text": "mwenye nyumba", "forms": { "pl": "wenye nyumba" } },
   "security-deposit": { "text": "amana", "grammar": { "plural": "=" } },
+  "heating": { "text": "hita", "grammar": { "plural": "=" } },
   "elevator": { "text": "lifti", "grammar": { "plural": "=" } },
   "electricity": { "text": "umeme" },
   "there-is-no-electricity": { "text": "Hakuna umeme." },

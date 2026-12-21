@@ -103,11 +103,14 @@
    "notes": { "sw": "mzima = mwenye afya · nyumba nzima = nyumba yote" }
   },
   "firm": { "text": "imara", "notes": { "sw": "nyumba imara, msimamo imara, afya imara" } },
+  "liquid": { "text": "majimaji" },
   "young": { "text": "-changa", "teaches": ["mchanga", "wachanga", "kichanga", "vichanga"] },
   "important": { "text": "muhimu" },
   "ready": { "text": "tayari" },
   "finished": { "text": "tayari" },
   "broken": { "text": "-bovu", "teaches": ["mbovu", "wabovu", "kibovu", "vibovu", "mabovu", "mibovu"] },
+  "possible": { "text": "inawezekana" },
+  "allowed": { "text": "inaruhusiwa" },
   "soft": { "text": "laini" },
   "round": {
    "text": "ya mviringo",
