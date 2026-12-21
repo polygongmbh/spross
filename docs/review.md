@@ -27,7 +27,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   The prompt stands alone for a recall pause, so the answer is recalled before it can be spotted (the tiles lie face down until it ends; a tap on one brings them early, a screen reader gets them at once);
   then the answer and three words the learner has met, ranked so that only meaning tells them apart (`MultipleChoice`), in the language the answer is in;
   a lure the learner has met makes a wrong pick link two known words, which the reveal corrects, rather than plant a new false fact.
-  A pick is graded by correctness and latency (`ChoiceGrading`, Easy reachable), never by the learner's own word, which overrates what they know;
+  A pick is graded by correctness and latency (`AnswerPace`, Easy reachable), never by the learner's own word, which overrates what they know;
   a pick is the only way on, with no "don't know" (owner ruling 2026-12): a guess adds some fun where more buttons would daunt,
   a wrong one books Again and shows the answer, and a lucky one is caught by the word's next typed turn;
   the card opens on the answer after every pick — picture, synonyms, notes — which removes most of what a wrong pick would teach.
@@ -53,7 +53,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 - What each branch earns:
   a clean answer its exact rating, on every card the prompt stands for (`../kern/README.md` § 2, Merges),
   a typo or the family's other word an almost held until the owed form has been seen,
-  a finished retype after a miss Hard, a given-up retype or a blank check an honest Again, a pick `ChoiceGrading`'s.
+  a finished retype after a miss Hard, a given-up retype or a blank check an honest Again, a pick `AnswerPace`'s.
 - **A miss keeps the field open**, primed to the words already right,
   and keeps the refused word whole for a report (`TurnState.rejectedAnswer`).
 - **A missed word that has not settled is written out once with the answer in view** (`CopyStep`):

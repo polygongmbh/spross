@@ -1,5 +1,6 @@
 package net.spross.app.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -7,6 +8,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -17,11 +19,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
@@ -65,6 +69,8 @@ fun AnswerField(
     numberPad: Boolean = false,
     /** Keeps what was written and takes no more. */
     locked: Boolean = false,
+    /** The mark a right answer wears for its pace (kern `AnswerPace.pace`), null where the answer is not timed. */
+    pace: String? = null,
 ) {
     val verdict = FieldVerdict.of(feedback)
     // why: an open field keeps Material's own focused and resting outline.
@@ -108,7 +114,11 @@ fun AnswerField(
         textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Center),
         // why: mirrors the mark so the answer stays centered under the card when a verdict lands.
         leadingIcon = if (verdict.check) {
-            { Spacer(Modifier.size(24.dp)) }
+            {
+                Box(Modifier.size(24.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+                    pace?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                }
+            }
         } else {
             null
         },

@@ -23,7 +23,7 @@ struct ChoiceGrid: View {
     let answer: String
     /// What was picked, or nil while the question is still owed.
     let chosen: String?
-    /// The mark a right pick wears for its pace (kern `ChoiceGrading.pace`), nil where the pick is not timed.
+    /// The mark a right pick wears for its pace (kern `AnswerPace.pace`), nil where the pick is not timed.
     var pace: String? = nil
     /// How one option is set on its tile, from the question's sizes where it is read as a picture.
     let font: (Theme.Prompt) -> Font

@@ -96,6 +96,6 @@ class ChoicePool internal constructor(
 
 /** The tiles of one choice turn, in the order they stand; [answer] is the one the verdict marks right. */
 data class TurnChoices(val options: List<String>, val answer: String) {
-    /** What has to be read before a pick: every option's characters ([ChoiceGrading]'s windows scale with it). */
+    /** What has to be read before a pick: every option's characters ([AnswerPace]'s windows scale with it). */
     val optionChars: Int get() = options.sumOf { it.length }
 }

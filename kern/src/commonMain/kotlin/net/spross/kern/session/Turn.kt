@@ -153,11 +153,12 @@ data class TurnState(
      * every later card asked by ear goes up in writing, still said aloud — silencing is the mute switch's.
      */
     val promptInText: Boolean,
+    /** Where a typed answer's clock starts: the card's arrival, or the end of a prompt heard by ear ([TurnIntent.PromptHeard]). */
     val promptShownAtMillis: Long,
     /** The tiles of a [TurnAnswer.Chosen] turn; null on a typed one. */
     val choices: TurnChoices? = null,
     /**
-     * When the options came up, which starts [ChoiceGrading]'s clock;
+     * When the options came up, which starts [AnswerPace]'s clock;
      * null while the prompt still stands alone for its recall pause ([recallPauseMs]).
      */
     val optionsShownAtMillis: Long? = null,
@@ -195,7 +196,7 @@ data class TurnState(
      * where a screen reader runs it shows them at once, since hidden tiles cannot be found.
      */
     val recallPauseMs: Long
-        get() = ChoiceGrading.recallPauseMs(promptChars)
+        get() = AnswerPace.recallPauseMs(promptChars)
 
     /** The options are still held back for the recall pause. */
     val optionsHeld: Boolean
@@ -208,9 +209,9 @@ data class TurnState(
     val tilesChosen: String?
         get() = if (revealed) chosen ?: "" else null
 
-    /** The pace mark a right pick wears on its tile ([ChoiceGrading.pace]). */
-    val choicePace: ChoicePace?
-        get() = if (revealed && chosen != null && chosen == choices?.answer) pendingRating?.let(ChoiceGrading::pace) else null
+    /** The pace mark a right answer wears, on its tile or in its field ([AnswerPace.pace]). */
+    val pace: Pace?
+        get() = if (feedback == TurnFeedback.Correct) pendingRating?.let(AnswerPace::pace) else null
 
     /**
      * The word the card owes back is on screen and the turn is waiting on the learner:
@@ -301,6 +302,9 @@ sealed class TurnIntent {
 
     /** "Can't listen right now?" — put the sound prompt's word on screen as text. */
     data object ShowPromptText : TurnIntent()
+
+    /** The prompt's autoplay ended, or never sounded: a prompt asked by ear is only heard from here. */
+    data object PromptHeard : TurnIntent()
 }
 
 /** What a reduction asks the platform to do about the world outside the turn. */

@@ -47,7 +47,7 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
     }
 
     /// The one version this build reads (kern `WatchSnapshotBuilder.SCHEMA_VERSION`).
-    static let currentSchemaVersion = 10
+    static let currentSchemaVersion = 11
 
     var schemaVersion: Int
     /// The language the watch's and the complication's chrome is written in,
@@ -58,7 +58,7 @@ struct WatchSnapshot: Codable, Sendable, Equatable {
     /// Epoch milliseconds of the build.
     var generated: Int64
     var entries: [Entry]
-    /// Kern's `ChoiceGrading` figures — what the pause and the rating's preview read.
+    /// Kern's `AnswerPace` figures — what the pause and the rating's preview read.
     var grading: ChoiceClock
     /// The last rating the watch gave each card answered against THIS snapshot
     /// (queued as events, removed from the local due list) — what practice

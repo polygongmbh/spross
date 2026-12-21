@@ -17,10 +17,10 @@ import net.spross.kern.model.article
 import net.spross.kern.model.emojiCue
 import net.spross.kern.model.presentationRole
 import net.spross.kern.model.recognitionPromptForm
-import net.spross.kern.session.ChoiceGrading
-import net.spross.kern.session.ChoicePace
+import net.spross.kern.session.AnswerPace
 import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.MultipleChoice
+import net.spross.kern.session.Pace
 import net.spross.kern.session.SharedForms
 import net.spross.kern.store.StoreJson
 import net.spross.kern.trainer.letters
@@ -38,7 +38,7 @@ import net.spross.kern.trainer.letters
  * cannot hold.
  */
 object WatchSnapshotBuilder {
-    const val SCHEMA_VERSION: Int = 10
+    const val SCHEMA_VERSION: Int = 11
     const val ENTRY_CAP: Int = 120
 
     /**
@@ -116,8 +116,8 @@ object WatchSnapshotBuilder {
             generated = nowEpochMillis,
             entries = entries.map { offer(it, state, options, shared, prompts) },
             grading = ChoiceClockDto(
-                ChoiceGrading.BASE_MS, ChoiceGrading.PER_CHAR_MS, ChoiceGrading.EASY_FACTOR, ChoiceGrading.HARD_FACTOR,
-                ChoicePace.Quick.mark, ChoicePace.Slow.mark,
+                AnswerPace.BASE_MS, AnswerPace.READ_MS_PER_CHAR, AnswerPace.SLOW_FACTOR, AnswerPace.RECALL_FACTOR,
+                Pace.Quick.mark, Pace.Slow.mark,
             ),
         )
     }
@@ -214,15 +214,15 @@ internal data class WatchSnapshotDoc(
 )
 
 /**
- * [ChoiceGrading]'s figures, so the wrist's pause, haptic and speed mark read kern's numbers;
+ * [AnswerPace]'s figures, so the wrist's pause, haptic and speed mark read kern's numbers;
  * the rating the schedule books is the phone's, from the facts the answer event carries.
  */
 @Serializable
 internal data class ChoiceClockDto(
     val baseMs: Long,
     val perCharMs: Long,
-    val easyFactor: Double,
-    val hardFactor: Double,
+    val slowFactor: Double,
+    val recallFactor: Double,
     val quickMark: String,
     val slowMark: String,
 )

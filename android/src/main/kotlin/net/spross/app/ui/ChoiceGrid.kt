@@ -56,7 +56,7 @@ fun ChoiceGrid(
     answer: String,
     /** What was picked, or null while the question is still owed. */
     chosen: String?,
-    /** The mark a right pick wears for its pace (kern `ChoiceGrading.pace`), null where the pick is not timed. */
+    /** The mark a right pick wears for its pace (kern `AnswerPace.pace`), null where the pick is not timed. */
     pace: String? = null,
     /** How one option is set on its tile. */
     optionStyle: TextStyle,

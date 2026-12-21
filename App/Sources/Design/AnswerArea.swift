@@ -19,6 +19,8 @@ struct AnswerArea<Tiles: View>: View {
     var nextLocale: Locale?
     /// The line under the slot: the coaching under the write-out.
     var caption: LocalizedStringKey?
+    /// The mark a right typed answer wears for its pace; nil where the answer is not timed.
+    var pace: String?
     var actions: AnswerActions
     @ViewBuilder var tiles: (_ options: [String], _ answer: String) -> Tiles
 
@@ -66,6 +68,7 @@ struct AnswerArea<Tiles: View>: View {
     private func field(keyboard: UIKeyboardType, locked: Bool) -> some View {
         AnswerInputView(text: $text,
                         feedback: feedback,
+                        pace: pace,
                         placeholder: placeholder,
                         focus: focus,
                         locked: locked,

@@ -21,7 +21,7 @@ import net.spross.kern.session.Reading
  * answer is never cut off by its own advance. The iOS twin is `Reader`.
  */
 @Composable
-fun rememberReadAloud(model: AppModel, reading: Reading?): () -> Boolean {
+fun rememberReadAloud(model: AppModel, reading: Reading?, onPromptHeard: () -> Unit = {}): () -> Boolean {
     val key = reading?.key
     // why: once per key — an approval withdrawn by typing past it and given again must not
     // say the word a second time.
@@ -29,7 +29,7 @@ fun rememberReadAloud(model: AppModel, reading: Reading?): () -> Boolean {
     var answerSounding by remember(key) { mutableStateOf(false) }
     val prompt = reading?.prompt
     LaunchedEffect(key, prompt != null) {
-        if (prompt != null && said.add(false)) model.say(prompt)
+        if (prompt != null && said.add(false)) model.say(prompt, onPromptHeard)
     }
     val answer = reading?.answer
     LaunchedEffect(key, answer != null) {

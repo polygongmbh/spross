@@ -146,7 +146,7 @@ private extension WatchAnswerEvent {
     /// Kern grades the answer from its facts; an event queued before they traveled books the wrist's rating.
     var kernRating: Rating {
         guard let correct, let elapsedMs, let optionChars else { return rating.kernRating }
-        return ChoiceGrading.shared.rating(correct: correct, elapsedMs: Int64(elapsedMs),
+        return AnswerPace.shared.chosen(correct: correct, elapsedMs: Int64(elapsedMs),
                                            optionChars: Int32(optionChars))
     }
 }

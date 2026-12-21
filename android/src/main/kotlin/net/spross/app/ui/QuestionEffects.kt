@@ -19,7 +19,7 @@ import net.spross.kern.session.READING_CEILING_MS
 @Composable
 fun QuestionEffects(flow: QuestionDriver, model: AppModel) {
     val hasTargetVoice = model.box?.joinStamp?.target?.let(model.pronouncer::canSpeak) ?: false
-    val answerSounding = rememberReadAloud(model, flow.reading(model.catalog, hasTargetVoice))
+    val answerSounding = rememberReadAloud(model, flow.reading(model.catalog, hasTargetVoice), flow::promptHeard)
     BeatEffect(flow.beatToken, flow.armedBeat, flow::advanceElapsed, holding = answerSounding)
 }
 

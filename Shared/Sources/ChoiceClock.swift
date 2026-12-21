@@ -5,33 +5,33 @@ enum ChoiceRating: String, Codable, Sendable {
     case again, hard, good, easy
 }
 
-/// Kern's `ChoiceGrading` figures and pace marks as the watch snapshot ships them (`WatchSnapshot.grading`),
+/// Kern's `AnswerPace` figures and pace marks as the watch snapshot ships them (`WatchSnapshot.grading`),
 /// for the wrist, which runs without kern.
 /// The rating the schedule books is the phone's kern's, from the facts the answer event carries (`WatchAnswerEvent`);
 /// the wrist reads the same figures for its recall pause and the pace mark it answers with at once.
 struct ChoiceClock: Codable, Sendable, Equatable {
     var baseMs: Int
     var perCharMs: Int
-    var easyFactor: Double
-    var hardFactor: Double
+    var slowFactor: Double
+    var recallFactor: Double
     var quickMark: String
     var slowMark: String
 
-    /// The reading window over `chars` characters.
-    private func budgetMs(chars: Int) -> Int { baseMs + perCharMs * chars }
+    /// The Easy window over `chars` characters (`AnswerPace.easyMs`).
+    private func easyMs(chars: Int) -> Int { baseMs + perCharMs * chars }
 
-    /// How long a prompt stands alone before its options appear (`ChoiceGrading.recallPauseMs`).
-    func recallPauseMs(promptChars: Int) -> Int { budgetMs(chars: promptChars) }
+    /// How long a prompt stands alone before its options appear (`AnswerPace.recallPauseMs`).
+    func recallPauseMs(promptChars: Int) -> Int { Int(Double(easyMs(chars: promptChars)) * recallFactor) }
 
-    /// The rating kern books for this answer (`ChoiceGrading.rating`).
+    /// The rating kern books for this answer (`AnswerPace.rating`).
     func rating(correct: Bool, elapsedMs: Int, optionChars: Int) -> ChoiceRating {
         guard correct else { return .again }
-        let window = Double(budgetMs(chars: optionChars))
-        if Double(elapsedMs) <= window * easyFactor { return .easy }
-        return Double(elapsedMs) <= window * hardFactor ? .good : .hard
+        let easy = easyMs(chars: optionChars)
+        if elapsedMs <= easy { return .easy }
+        return Double(elapsedMs) <= Double(easy) * slowFactor ? .good : .hard
     }
 
-    /// The mark a right pick wears for its pace (`ChoiceGrading.pace`).
+    /// The mark a right pick wears for its pace (`AnswerPace.pace`).
     func mark(for rating: ChoiceRating) -> String? {
         switch rating {
         case .easy: return quickMark

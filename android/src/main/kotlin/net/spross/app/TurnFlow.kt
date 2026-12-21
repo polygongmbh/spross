@@ -3,14 +3,15 @@ package net.spross.app
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import net.spross.kern.catalog.Catalog
 import net.spross.app.ui.AnswerActions
+import net.spross.kern.catalog.Catalog
 import net.spross.kern.session.AdvanceBeat
 import net.spross.kern.session.AnswerControls
+import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.CopyStep
+import net.spross.kern.session.Pace
 import net.spross.kern.session.Question
 import net.spross.kern.session.Reading
-import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.ToneKind
 import net.spross.kern.session.TurnEffect
 import net.spross.kern.session.TurnFeedback
@@ -134,6 +135,10 @@ class TurnFlow(
 
     /** The recall pause ran out, or a held tile was tapped: the options come up and kern's clock starts. */
     fun showOptions() = dispatch(TurnIntent.ShowOptions)
+
+    override val pace: Pace? get() = state.pace
+
+    override fun promptHeard() = dispatch(TurnIntent.PromptHeard)
 
     fun choose(option: String) = dispatch(TurnIntent.Choose(option))
 

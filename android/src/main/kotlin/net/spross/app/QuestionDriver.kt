@@ -4,6 +4,7 @@ import net.spross.app.ui.AnswerActions
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.session.AdvanceBeat
 import net.spross.kern.session.AnswerControls
+import net.spross.kern.session.Pace
 import net.spross.kern.session.Question
 import net.spross.kern.session.Reading
 
@@ -41,6 +42,12 @@ interface QuestionDriver {
 
     /** The armed beat elapsed; it is spent whether or not there was anything to book. */
     fun advanceElapsed()
+
+    /** The pace mark a right answer wears; null where the question is not timed. */
+    val pace: Pace? get() = null
+
+    /** The prompt's autoplay ended, or never sounded. */
+    fun promptHeard() {}
 
     /**
      * Where each control under the card hands its tap — the intents put to kern.

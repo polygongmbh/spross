@@ -21,7 +21,7 @@ data class PairsFace(val cardId: String, val side: PairsSide, val text: String, 
  * Every card is graded once, when the board is cleared ([ratings]):
  * held as the cue of a wrong pick (the first of two taps that did not match) → Again;
  * picked wrongly as another card's partner → Hard;
- * matched clean → by the clock, [ChoiceGrading]'s table: the wait before the pair was found, over two picks,
+ * matched clean → by the clock, [AnswerPace]'s table: the wait before the pair was found, over two picks,
  * against the time to read the faces still open — Easy for a pair known on sight, Good otherwise.
  */
 data class PairsBoard(
@@ -161,7 +161,7 @@ object PairsBoards {
      */
     private fun pace(board: PairsBoard, nowEpochMillis: Long): Rating {
         val openChars = (board.words + board.meanings).filter { it.cardId !in board.matched }.sumOf { it.text.length }
-        val rating = ChoiceGrading.rating(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
+        val rating = AnswerPace.chosen(true, (nowEpochMillis - board.paceFrom) / PICKS_PER_PAIR, openChars)
         return if (rating == Rating.Hard) Rating.Good else rating
     }
 

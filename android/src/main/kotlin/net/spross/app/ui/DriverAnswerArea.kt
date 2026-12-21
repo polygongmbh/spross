@@ -33,6 +33,7 @@ fun AnswerArea(
         correctionVoice = correctionVoice,
         caption = caption,
         nextSubtitle = nextSubtitle,
+        pace = flow.pace?.mark,
         tiles = tiles,
     )
 }

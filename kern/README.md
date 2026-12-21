@@ -177,7 +177,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
 - **Hard is for an answer that came back damaged or a real struggle, never for a lucky one** (user ruling 2026-12-21):
   a Hard raises FSRS difficulty for good, since no Good lowers it again, and a high difficulty shortens every later interval.
   Hard is booked only for a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
-  a wrongly picked partner on a pairs board (`PairsBoard`) and a far too slow right pick (`ChoiceGrading`);
+  a wrongly picked partner on a pairs board (`PairsBoard`) and a far too slow right pick (`AnswerPace`);
   a game whose finds are partly luck books Good or nothing (`MemoryGames.book`).
 - **The word levels are stability bars, plus difficulty for struggling** (`box/StabilityBars.kt`, read through `Statistics`):
   arrived gates support and unlocks, settled is the stricter display bar, deliberately distinct;
@@ -189,17 +189,17 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
 ## 6. Box / Session semantics
 
 - **A turn that is not typed is picked, never self-graded** (user ruling 2026-12):
-  the prompt stands alone for a recall pause (`ChoiceGrading.recallPauseMs`), then four tiles come up --
+  the prompt stands alone for a recall pause (`AnswerPace.recallPauseMs`), then four tiles come up --
   the answer and three box words ranked so only meaning tells them apart (`ChoicePool`, `MultipleChoice`),
   never a word that would answer the prompt too.
-  `ChoiceGrading` grades a pick by correctness and the clock, one table with the watch, so Easy is earned rather than chosen;
+  `AnswerPace` grades a pick by correctness and the clock, one table with the watch, so Easy is earned rather than chosen;
   a pick is the only way on (no "don't know": a guess is an answer), and the card opens on the answer after every pick.
 
 - **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
   `PairsPlacement` puts one in place of the next card once enough answers have passed,
   over four to six words answered at least twice from the next stretch of the queue, mixed across struggling, learning and settled;
   `PairsBoard` grades each card once: the cue of a wrong pair Again, its wrong partner Hard,
-  a clean pair by the clock on `ChoiceGrading`'s table (two picks, the faces still open as the reading) -- Easy when found fast, Good otherwise,
+  a clean pair by the clock on `AnswerPace`'s table (two picks, the faces still open as the reading) -- Easy when found fast, Good otherwise,
   and `SessionIntent.AnswerBoard` books them and takes them out of the queue.
 
 - **A turn is a machine, not a screen** (`session.TurnMachine`):

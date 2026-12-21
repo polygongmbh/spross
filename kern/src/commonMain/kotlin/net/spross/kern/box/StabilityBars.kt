@@ -14,7 +14,7 @@ package net.spross.kern.box
  * That gap is the whole point: a first answer of Good is as easily an emoji
  * recognized as a word recalled, and the word keeps its support until a second
  * answer says otherwise — where Easy, which a fast right pick or a word written out fluently earns
- * ([net.spross.kern.session.ChoiceGrading], [net.spross.kern.session.TypedGrading]), clears the bar on the spot.
+ * ([net.spross.kern.session.AnswerPace]), clears the bar on the spot.
  *
  * This bar alone gates presentation support.
  * A separate, faster bar below S0(Good) would let a single Good — the emoji-lucky case included —

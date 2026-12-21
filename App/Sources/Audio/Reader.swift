@@ -28,8 +28,8 @@ final class Reader {
     /// hook that may see a new question or a verdict calls it, and only the
     /// first sight of each side sounds. `.auto` throughout, so the read-aloud
     /// switch and VoiceOver both still veto it — a tap outranks the mute, this
-    /// does not. A nil `model` (a preview) says nothing.
-    func follow(_ reading: Reading?, model: AppModel?) {
+    /// does not. A nil `model` (a preview) says nothing. `promptHeard` fires once the prompt has been said.
+    func follow(_ reading: Reading?, model: AppModel?, promptHeard: @escaping @MainActor () -> Void = {}) {
         guard let reading, let model else { return }
         if reading.key != key {
             key = reading.key
@@ -38,7 +38,7 @@ final class Reader {
         // why: once per key — an approval withdrawn by typing past it and
         // given again must not say the word a second time.
         if let prompt = reading.prompt, said.insert(false).inserted {
-            model.pronounceAloud(prompt.form, lang: prompt.lang, article: prompt.article)
+            model.pronounceAloud(prompt.form, lang: prompt.lang, article: prompt.article, onFinish: promptHeard)
         }
         if let answer = reading.answer, said.insert(true).inserted {
             sayAnswer(answer, via: model)

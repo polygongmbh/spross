@@ -30,13 +30,21 @@ protocol QuestionDriving {
     var autoAdvance: Task<Void, Never>? { get nonmutating set }
     /// Dropping the keyboard for a pause that waits for a tap.
     func releaseFocus()
+    /// The pace mark a right answer wears; nil where the question is not timed.
+    var pace: Pace? { get }
+    /// The prompt's autoplay ended, or never sounded.
+    func promptHeard()
 }
 
 extension QuestionDriving {
 
+    var pace: Pace? { nil }
+
+    func promptHeard() {}
+
     /// Says whatever of the reading has not been said yet; the reader fires each side once.
     func readAloud() {
-        reader.follow(reading, model: voiceModel)
+        reader.follow(reading, model: voiceModel, promptHeard: promptHeard)
     }
 
     /// Arms kern's beat. AutoAdvance skips the timer under a screen reader — it truncates
@@ -105,7 +113,7 @@ extension AnswerArea {
          @ViewBuilder tiles: @escaping (_ options: [String], _ answer: String) -> Tiles) {
         self.init(controls: controls, text: driver.answerText, placeholder: placeholder,
                   focus: focus, correctionVoice: correctionVoice, nextLocale: nextLocale,
-                  caption: caption, actions: driver.answerActions, tiles: tiles)
+                  caption: caption, pace: driver.pace?.mark, actions: driver.answerActions, tiles: tiles)
     }
 }
 

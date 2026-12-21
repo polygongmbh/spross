@@ -24,13 +24,17 @@ extension SessionView {
 
     /// The choice turn's tiles, face down for the recall pause; what each pick earns is kern's.
     private func choiceTiles(_ options: [String], answer: String) -> some View {
-        ChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen, pace: turn?.choicePace?.mark,
+        ChoiceGrid(options: options, answer: answer, chosen: turn?.tilesChosen, pace: turn?.pace?.mark,
                         font: { _ in Theme.typography.headline },
                         held: turn?.optionsHeld ?? false,
                         showOptions: { dispatch(TurnIntent.ShowOptions.shared) },
                         wraps: true,
                         pick: { dispatch(TurnIntent.Choose(option: $0)) })
     }
+
+    var pace: Pace? { turn?.pace }
+
+    func promptHeard() { dispatch(TurnIntent.PromptHeard.shared) }
 
     /// The write-out step stands: its field, not the answer's, is the one on screen.
     private var writing: Bool { turn?.copyStep != nil }

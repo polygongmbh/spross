@@ -84,7 +84,7 @@ enum class TurnAnswer {
 
     /**
      * Picked off options once the prompt has stood alone for a recall pause, graded by
-     * correctness and latency (`ChoiceGrading`); "don't know" is an honest Again. No field.
+     * correctness and latency (`AnswerPace`); "don't know" is an honest Again. No field.
      */
     Chosen,
 }

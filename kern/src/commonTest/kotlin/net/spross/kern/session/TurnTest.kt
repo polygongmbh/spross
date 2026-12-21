@@ -13,7 +13,7 @@ import net.spross.kern.model.TurnAnswer
  */
 class TurnTest {
 
-    /** A quick right pick books what ChoiceGrading's clock says, after the beat that shows the reveal. */
+    /** A quick right pick books what AnswerPace's clock says, after the beat that shows the reveal. */
     @Test
     fun aRightPickBooksItsClocksRating() {
         val picked = TurnFixture.pick(TurnFixture.recognize(TurnFixture.knife), "Messer", afterMs = 300)
@@ -60,6 +60,14 @@ class TurnTest {
     fun aWordWrittenOutFluentlyIsEasy() {
         val typed = TurnFixture.state(TurnFixture.produce(TurnFixture.knife), TurnIntent.InputChanged("kisu"), TurnFixture.T0 + 1_000)
         assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(typed, TurnIntent.AdvanceElapsed).effects)
+    }
+
+    // A long recording is no slower answer: the clock starts once the prompt has been heard out.
+    @Test
+    fun aPromptByEarIsTimedFromItsEnd() {
+        val heard = TurnFixture.state(byEar(), TurnIntent.PromptHeard, TurnFixture.T0 + 30_000)
+        val typed = TurnFixture.state(heard, TurnIntent.Submit("Auto"), TurnFixture.T0 + 31_000)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(typed, TurnIntent.ConfirmPending).effects.take(1))
     }
 
     /** Where a screen reader runs no timer, the button that replaces the beat books the same rating. */

@@ -70,6 +70,8 @@ fun AnswerArea(
     caption: String? = null,
     /** The Next button's line in the language being learned ([targetChrome]); null drops it. */
     nextSubtitle: String? = null,
+    /** The mark a right typed answer wears for its pace; null where the answer is not timed. */
+    pace: String? = null,
     tiles: @Composable (options: List<String>, answer: String) -> Unit = { _, _ -> },
 ) {
     Column(
@@ -81,7 +83,7 @@ fun AnswerArea(
             // show and cannot be typed into, so its placeholder would be an invitation it cannot honor.
             is Slot.Typed -> if (slot.editable || !AnswerNormalizer.isBlankAnswer(text)) {
                 key(Slot.Typed::class) {
-                    Field(controls, text, chrome, actions, placeholder, focus, numberPad = slot.numberPad, locked = !slot.editable)
+                    Field(controls, text, chrome, actions, placeholder, focus, numberPad = slot.numberPad, locked = !slot.editable, pace = pace)
                 }
             }
             is Slot.WriteOut -> {
@@ -153,6 +155,7 @@ private fun Field(
     focus: FocusRequester?,
     numberPad: Boolean,
     locked: Boolean,
+    pace: String? = null,
 ) {
     AnswerField(
         value = text,
@@ -164,6 +167,7 @@ private fun Field(
         focus = focus,
         numberPad = numberPad,
         locked = locked,
+        pace = pace,
     )
 }
 

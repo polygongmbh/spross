@@ -3,7 +3,7 @@ import Foundation
 /// One watch answer, sent watch → phone via `transferUserInfo` (queued,
 /// guaranteed delivery).
 /// It carries the answer's facts — right or wrong, how soon, over how much option text —
-/// and the phone's kern grades them (`ChoiceGrading`); `rating` is the wrist's own reading,
+/// and the phone's kern grades them (`AnswerPace`); `rating` is the wrist's own reading,
 /// booked only for an event queued before the facts traveled. The phone applies
 /// events ON RECEIPT in date order with `now` = the event's date, so FSRS
 /// elapsed time stays honest.

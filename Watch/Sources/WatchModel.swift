@@ -40,7 +40,7 @@ final class WatchModel {
     /// The pace mark the last pick wears on its tile (`ChoiceClock.mark`).
     var paceMark: String? { lastRating.flatMap { snapshot?.grading.mark(for: $0) } }
     /// False while a prompt stands alone for its recall pause
-    /// (kern `ChoiceGrading.recallPauseMs`); a tap or the pause running out shows the options.
+    /// (kern `AnswerPace.recallPauseMs`); a tap or the pause running out shows the options.
     private(set) var optionsShown = true
     /// Raised for a moment after a wrong pick; the quiz washes the screen red.
     private(set) var wrongFlash = false

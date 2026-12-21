@@ -12,6 +12,8 @@ struct AnswerInputView: View {
     @Binding var text: String
     /// Where kern says the answer stands.
     var feedback: TurnFeedback = TurnFeedbackNeutral.shared
+    /// The mark a right answer wears for its pace (kern `AnswerPace.pace`), nil where the answer is not timed.
+    var pace: String?
     /// Resolved by the caller — the String Catalog is the one home for it,
     /// so there is no default to fall through to.
     var placeholder: String
@@ -69,7 +71,14 @@ struct AnswerInputView: View {
         HStack(spacing: Theme.spacing.sm) {
             // why: mirrors the checkmark so the answer stays centered under the card
             // when a verdict lands.
-            statusIcon.hidden()
+            ZStack {
+                statusIcon.hidden()
+                if let pace {
+                    Text(verbatim: pace)
+                        .font(.footnote)
+                        .accessibilityHidden(true)
+                }
+            }
             // why: a long answer wraps instead of ending in "…" once the field
             // stops editing, so the learner still sees all they typed.
             TextField(placeholder, text: singleLine, axis: .vertical)

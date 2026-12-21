@@ -113,6 +113,7 @@ class TurnMachine(
             TurnIntent.AdvanceElapsed -> advanceElapsed(state)
             TurnIntent.GiveUp -> giveUp(state)
             TurnIntent.ShowPromptText -> showPromptText(state)
+            TurnIntent.PromptHeard -> promptHeard(state, nowEpochMillis)
             is TurnIntent.CopySubmit, TurnIntent.SkipCopy -> unchanged(state)
         }
     }
@@ -207,7 +208,7 @@ class TurnMachine(
     )
 
     private fun typedRating(state: TurnState, nowEpochMillis: Long): Rating =
-        TypedGrading.rating(nowEpochMillis - state.promptShownAtMillis, state.promptChars, state.answerText.length)
+        AnswerPace.typed(nowEpochMillis - state.promptShownAtMillis, state.promptChars, state.answerText.length)
 
     /** An accepted-but-not-clean answer pauses on what it owes back; no beat may take it away. */
     private fun holding(
@@ -254,9 +255,15 @@ class TurnMachine(
         return TurnReduction(state.copy(promptInText = true), emptyList())
     }
 
+    /** A typed answer's clock starts once a prompt asked by ear has been heard out, so a long recording costs no Easy. */
+    private fun promptHeard(state: TurnState, nowEpochMillis: Long): TurnReduction {
+        if (!state.shape.byEar || state.promptInText || state.feedback != TurnFeedback.Neutral) return unchanged(state)
+        return TurnReduction(state.copy(promptShownAtMillis = nowEpochMillis), emptyList())
+    }
+
     // MARK: - Choosing
 
-    /** The options come up once, and [ChoiceGrading]'s clock starts with them. */
+    /** The options come up once, and [AnswerPace]'s clock starts with them. */
     private fun showOptions(state: TurnState, nowEpochMillis: Long): TurnReduction {
         if (state.choices == null || state.optionsShownAtMillis != null || state.revealed) return unchanged(state)
         return TurnReduction(state.copy(optionsShownAtMillis = nowEpochMillis), emptyList())
@@ -271,7 +278,7 @@ class TurnMachine(
         val shownAt = state.optionsShownAtMillis ?: return unchanged(state)
         if (state.revealed || option !in choices.options) return unchanged(state)
         val correct = option == choices.answer
-        val rating = ChoiceGrading.rating(correct, nowEpochMillis - shownAt, choices.optionChars)
+        val rating = AnswerPace.chosen(correct, nowEpochMillis - shownAt, choices.optionChars)
         val answered = state.copy(
             chosen = option,
             revealed = true,

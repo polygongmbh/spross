@@ -104,7 +104,7 @@ class TurnWiringTest {
 
         assertEquals(TurnFeedback.Correct, flow.feedback)
         flow.advanceElapsed()
-        assertEquals(listOf(Rating.Good), platform.booked)
+        assertEquals(listOf(Rating.Easy), platform.booked)
     }
 
     /**
@@ -149,7 +149,7 @@ class TurnWiringTest {
         assertNull(flow.armedBeat)
         assertTrue(flow.awaitsConfirm)
         flow.confirm()
-        assertEquals(listOf(Rating.Good), platform.booked)
+        assertEquals(listOf(Rating.Easy), platform.booked)
     }
 
     /** An amber hold hands the keyboard back: it would cover the button it waits for. */
@@ -175,7 +175,7 @@ class TurnWiringTest {
         assertTrue(flow.promptInText)
         flow.type("Auto")
         flow.advanceElapsed()
-        assertEquals(listOf(Rating.Good), platform.booked)
+        assertEquals(listOf(Rating.Easy), platform.booked)
     }
 
     /**
@@ -215,7 +215,7 @@ class TurnWiringTest {
     private companion object {
         const val T0 = 1_700_000_000_000L
 
-        /** Every read of the clock moves it, so a pick measures a real span. */
+        /** Every read of the clock moves it, so a pick measures a real span; a word typed this fast is Easy. */
         const val TICK_MS = 1_000L
     }
 }
