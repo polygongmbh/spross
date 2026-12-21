@@ -1,11 +1,9 @@
 # Changelog
 Curated user-facing changes by version, newest first: one sentence per entry, with `Summary:` and `Zusammenfassung:` lines only on versions of three or more bullets.
-Curated user-facing changes by version, newest first.
 Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-## 11.0.2 — 2026-12-17
 Summary: The words got a thorough pass: the first verbs are the ones you need every day, each phrase teaches something its words don't, new words arrive across the catalog with fresh recordings, and new areas cover hobbies, renting, measures and quick reactions.
 Zusammenfassung: Die Wörter wurden gründlich überarbeitet: Die ersten Verben sind die, die du jeden Tag brauchst, jeder Satz lehrt etwas, das seine Wörter allein nicht können, neue Wörter kommen mit frischen Aufnahmen dazu, und neue Bereiche decken Hobbys, Mieten, Maße und schnelle Reaktionen ab.
 
@@ -18,7 +16,7 @@ Zusammenfassung: Die Wörter wurden gründlich überarbeitet: Die ersten Verben 
 - A Reactions area in Finer Points teaches the quick replies that keep a conversation going, like "Exactly!" and "Really?".
 - A Measures and Amounts area follows the market: half, a piece, a pair, meters, kilometers and the degrees on the thermometer.
 
-## 11.0.1 — 2026-12-15
+## 11.0.2 — 2026-12-17
 
 - The volume buttons keep one volume while a round reads words aloud.
 
