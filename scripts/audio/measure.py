@@ -38,6 +38,18 @@ SPAN_HEAD_CLICK_MS = 40
 SPAN_TAIL_CLICK_MS = 100
 SPAN_RATE = 16000
 
+# FRICATIVES — an s, f, h, sch or th at a word's edge carries its energy above FRICATIVE_BAND_HZ at too low a
+# peak for the bar (en soccer's s, 200 ms at -35 dBFS, read as edge noise), so the span widens over the
+# frames next to it whose upper band stands FRICATIVE_OVER_DB over the file's quietest non-silent frames
+# and within FRICATIVE_UNDER_TOP_DB of its loudest: room noise sits far under the word, digital silence
+# says nothing about it. A run longer than FRICATIVE_MAX_MS is steady hiss, not a sound, and widens nothing.
+FRICATIVE_BAND_HZ = 3000
+FRICATIVE_FLOOR_PERCENTILE = 10
+FRICATIVE_OVER_DB = 15
+FRICATIVE_MAX_MS = 400
+FRICATIVE_UNDER_TOP_DB = 30
+FRICATIVE_SILENCE_DB = -100
+
 # why: the catalog is ~1100 files and each pass is a full decode — measuring them ten at a
 # time keeps the analysis stage off the converter's wall clock (seconds, not minutes).
 WORKERS = 10
@@ -131,7 +143,29 @@ def speech_span(binary, path):
         groups.pop(0)
     while len(groups) > 1 and len(groups[-1]) * SPAN_FRAME_MS < SPAN_TAIL_CLICK_MS:
         groups.pop()
-    return (float(groups[0][0] * SPAN_FRAME_MS) / 1000, float((groups[-1][-1] + 1) * SPAN_FRAME_MS) / 1000, duration)
+    start, stop = _fricative_edges(frames, groups[0][0], groups[-1][-1] + 1)
+    return float(start * SPAN_FRAME_MS) / 1000, float(stop * SPAN_FRAME_MS) / 1000, duration
+
+
+def _fricative_edges(frames, start, stop):
+    """[start, stop) in frames, widened over a fricative or breath the peak level missed (FRICATIVES)."""
+    hiss = np.abs(np.fft.rfft(frames * np.hanning(frames.shape[1]), axis=1)) ** 2
+    hz = np.fft.rfftfreq(frames.shape[1], 1 / SPAN_RATE)
+    db = 10 * np.log10(hiss[:, hz >= FRICATIVE_BAND_HZ].sum(axis=1) + 1e-12)
+    heard = db[db > FRICATIVE_SILENCE_DB]
+    if not len(heard):
+        return start, stop
+    over = db > max(np.percentile(heard, FRICATIVE_FLOOR_PERCENTILE) + FRICATIVE_OVER_DB,
+                    heard.max() - FRICATIVE_UNDER_TOP_DB)
+    most = FRICATIVE_MAX_MS // SPAN_FRAME_MS
+
+    def run(frame, step):
+        reach = 0
+        while 0 <= frame + step * (reach + 1) < len(over) and over[frame + step * (reach + 1)]:
+            reach += 1
+        return reach if reach <= most else 0
+
+    return start - run(start, -1), stop + run(stop - 1, 1)
 
 
 # POPS — breath striking the microphone. A 10 ms frame inside the speech (±POP_MARGIN_MS) is a breath
