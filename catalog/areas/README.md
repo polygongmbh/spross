@@ -7,6 +7,7 @@ Neighbors: the file format `../README.md`.
 **Every slot has to buy fluency.**
 A card earns its place when it says something hard to pick up from natives and carries over to several everyday situations (`../../README.md` § What sets it apart);
 of two entries serving one situation, keep the one whose words go furthest elsewhere.
+Each card teaches something distinct: a word or phrase its neighbors already teach between them gives up its slot.
 
 **A phrase has to teach more than its words** —
 an agreement, the form a construction forces, an idiomatic turn or one small function word,

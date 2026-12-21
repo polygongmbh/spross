@@ -36,6 +36,7 @@ Every file joins every pair, so each `text` is both a prompt someone reads and a
 ## 2. Weigh whether the card earns its place
 
 Before any wording, test the card against § What earns a card.
+Lay it beside the cards that share its words (same area, compounds, phrases built on it): it must teach something they don't.
 A card that fails gets a proposal to widen, merge or drop it (a move back or a deletion is the owner's call) instead of a rewording.
 
 ## 3. Read each rendering back
