@@ -86,6 +86,7 @@ struct OnboardingView: View {
             }
         }
         .background(Theme.colors.background.ignoresSafeArea())
+        .systemBarHost()
         .task(id: "\(source)-\(target ?? "")") { await loadPlacementPair() }
         // why: the OUTERMOST view, above the switch — inside a branch, the story pages
         // would fall back to the persisted profile's locale, empty on a first run.
@@ -267,10 +268,7 @@ struct OnboardingView: View {
 
     /// The pair's own button: it commits nothing, it turns to the level page.
     private var nextButton: some View {
-        Button {
-            guard target != nil else { return }
-            turn(to: page.next)
-        } label: {
+        Button(action: turnOn) {
             Text("common.next")
                 .frame(maxWidth: .infinity)
         }
@@ -278,16 +276,21 @@ struct OnboardingView: View {
         .controlSize(.large)
         .disabled(target == nil)
         .padding(.top, Theme.spacing.sm)
+        .alsoInSystemBar(go: BarAction("common.next", .next, enabled: target != nil, action: turnOn))
+    }
+
+    private func turnOn() {
+        guard target != nil else { return }
+        turn(to: page.next)
     }
 
     /// Commits the level into the full-screen check and starting-area picker (`placementFlow`),
     /// then joins the box with the finished pick.
     private var levelButton: some View {
         let leadsOn = currentPair.map { placement.leadsOn(on: $0.ladder) } ?? true
-        return Button {
-            guard target != nil, currentPair != nil, !starting else { return }
-            committingLevel = true
-        } label: {
+        let ready = target != nil && currentPair != nil && !starting
+        let commit = { if ready { committingLevel = true } }
+        return Button(action: commit) {
             Group {
                 if starting {
                     ProgressView().tint(Theme.colors.onAccent)
@@ -299,13 +302,15 @@ struct OnboardingView: View {
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
-        .disabled(target == nil || currentPair == nil || starting)
+        .disabled(!ready)
         .padding(.top, Theme.spacing.sm)
+        .alsoInSystemBar(go: BarAction(leadsOn ? "common.next" : "onboarding.start", leadsOn ? .next : .start,
+                                       enabled: ready, action: commit))
         .placementFlow(isPresented: $committingLevel, pair: currentPair,
                        languageName: learningLanguageName,
                        draft: $placement,
                        coached: true,
-                       doneLabel: "onboarding.start") { pick in
+                       doneLabel: "onboarding.start", doneSymbol: .start) { pick in
             start(with: pick)
         }
     }

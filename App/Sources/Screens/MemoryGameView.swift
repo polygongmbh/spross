@@ -263,8 +263,10 @@ struct MemoryBoardView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            .alsoInSystemBar(go: BarAction("memory.again", .again, action: again))
             Button("memory.result.change", action: change)
                 .controlSize(.large)
+                .alsoInSystemBar(back: BarAction("memory.result.change", .back, action: change))
         }
         .homeCard()
         .contentShape(Rectangle())

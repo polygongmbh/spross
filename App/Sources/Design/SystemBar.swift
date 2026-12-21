@@ -130,6 +130,8 @@ enum BarSymbol: String {
     case start = "play.fill"
     case next = "arrow.right"
     case send = "paperplane"
+    case back = "chevron.backward"
+    case again = "arrow.counterclockwise"
 }
 
 /// A toolbar action: its title, and the symbol it shows in the system's bar, which holds symbols only.
@@ -148,14 +150,39 @@ struct BarAction {
 }
 
 extension View {
-    /// A presentation's close, confirm and go actions as toolbar items in the system's order.
+    /// A presentation's close, back, confirm and go actions as toolbar items in the system's order.
     /// In the system's vertical bar they show as symbols, close on top (HIG, Designing for iPhone Duo);
     /// elsewhere they keep their corners and titles, and `closeAsIcon` draws close as ✕.
-    func presentationActions(close: BarAction? = nil, closeAsIcon: Bool = false,
+    func presentationActions(close: BarAction? = nil, closeAsIcon: Bool = false, back: BarAction? = nil,
                              confirm: BarAction? = nil, go: BarAction? = nil) -> some View {
         VerticalBarReader { inBar in
-            self.modifier(PresentationActions(items: ActionItems(close: close, closeAsIcon: closeAsIcon,
+            self.modifier(PresentationActions(items: ActionItems(close: close, closeAsIcon: closeAsIcon, back: back,
                                                                  confirm: confirm, go: go, inBar: inBar)))
+        }
+    }
+}
+
+extension View {
+    /// A button in the content that the system's vertical bar repeats as a symbol where it stands;
+    /// elsewhere the button alone. Needs a `NavigationStack` above it, which `systemBarHost` gives a page without one.
+    func alsoInSystemBar(back: BarAction? = nil, confirm: BarAction? = nil, go: BarAction? = nil) -> some View {
+        VerticalBarReader { inBar in
+            if inBar {
+                self.presentationActions(back: back, confirm: confirm, go: go)
+            } else {
+                self
+            }
+        }
+    }
+
+    /// Hosts the system's vertical bar over a presentation without a `NavigationStack` of its own.
+    func systemBarHost() -> some View {
+        VerticalBarReader { inBar in
+            if inBar {
+                NavigationStack { self }
+            } else {
+                self
+            }
         }
     }
 }
@@ -176,6 +203,7 @@ private struct PresentationActions: ViewModifier {
 private struct ActionItems: ToolbarContent {
     let close: BarAction?
     let closeAsIcon: Bool
+    let back: BarAction?
     let confirm: BarAction?
     let go: BarAction?
     let inBar: Bool
@@ -183,6 +211,9 @@ private struct ActionItems: ToolbarContent {
     var body: some ToolbarContent {
         if let close {
             ToolbarItem(placement: .cancellationAction) { button(close, symbol: inBar || closeAsIcon) }
+        }
+        if let back {
+            ToolbarItem(placement: .navigation) { button(back, symbol: inBar) }
         }
         if let confirm {
             ToolbarItem(placement: .confirmationAction) { button(confirm, symbol: inBar) }

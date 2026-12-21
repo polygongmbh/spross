@@ -12,6 +12,7 @@ struct PlacementFlowSheet: View {
     @Binding var draft: PlacementDraft
     var coached: Bool = false
     var doneLabel: LocalizedStringKey = "common.done"
+    var doneSymbol: BarSymbol = .done
     let onDone: (PlacementPick) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -57,7 +58,7 @@ struct PlacementFlowSheet: View {
                         .navigationTitle("placement.shelf.pick")
                         .navigationBarTitleDisplayMode(.inline)
                         .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
-                                             confirm: BarAction(doneLabel, .done) { finish() })
+                                             confirm: BarAction(doneLabel, doneSymbol) { finish() })
                 }
             case nil:
                 Theme.colors.background.ignoresSafeArea()
@@ -105,10 +106,11 @@ extension View {
     /// `onDone` gets the pick once the cover has left.
     func placementFlow(isPresented: Binding<Bool>, pair: PlacementPair?, box: BoxState? = nil, languageName: String,
                        draft: Binding<PlacementDraft>, coached: Bool = false,
-                       doneLabel: LocalizedStringKey = "common.done",
+                       doneLabel: LocalizedStringKey = "common.done", doneSymbol: BarSymbol = .done,
                        onDone: @escaping (PlacementPick) -> Void) -> some View {
         modifier(PlacementFlowPresenter(isPresented: isPresented, pair: pair, box: box, languageName: languageName,
-                                        draft: draft, coached: coached, doneLabel: doneLabel, onDone: onDone))
+                                        draft: draft, coached: coached, doneLabel: doneLabel, doneSymbol: doneSymbol,
+                                        onDone: onDone))
     }
 }
 
@@ -120,6 +122,7 @@ private struct PlacementFlowPresenter: ViewModifier {
     @Binding var draft: PlacementDraft
     let coached: Bool
     let doneLabel: LocalizedStringKey
+    let doneSymbol: BarSymbol
     let onDone: (PlacementPick) -> Void
 
     @Environment(\.locale) private var locale
@@ -134,7 +137,7 @@ private struct PlacementFlowPresenter: ViewModifier {
         }) {
             if let pair {
                 PlacementFlowSheet(pair: pair, box: box, languageName: languageName, draft: $draft,
-                                   coached: coached, doneLabel: doneLabel) { picked = $0 }
+                                   coached: coached, doneLabel: doneLabel, doneSymbol: doneSymbol) { picked = $0 }
                     .environment(\.locale, locale)
                     .measuresWindowPanes()
             }
