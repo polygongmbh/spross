@@ -52,7 +52,7 @@ The majority baseline sets the core (§ How a realization is worded); the shown 
 
 The content workspace's dictionaries first (`../data/reference/README.md`: kaikki, FreeDict, Tatoeba, ReVo),
 then a Sonnet agent with web access where they are inconclusive.
-Mark what stays unverified in the table rather than guessing.
+Name what stays unverified in the commit message body, its one home: native users report as they come on.
 
 ## 6. Propose, then apply
 

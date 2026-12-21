@@ -56,11 +56,3 @@ saying it is the respectful word — the fact a learner most needs here.
 No emoji, no phrases, no audio: no honest picture exists, bare vocabulary is
 easier to defend than sentences, and a recording would be read aloud by
 Listening.
-
-## Open before shipping
-
-- sw `testicle` ships `pumbu`, which kaikki glosses "testicle" (pl. mapumbu).
-  `korodani` appears in the ipa-dict wordlist and may be the better clinical
-  register, but no vendored source glosses it — worth one native check.
-- de `Vaginen` is the plural given by Duden; wikidata records no plural for
-  `Vagina` at all, so it is the one form here with a single source.
