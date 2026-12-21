@@ -59,7 +59,7 @@ A session ends with at most one simulator or emulator running, the one the owner
 - Keep `README.md` / `docs/` in step with behavior changes, in the same commit as the code they describe;
   a backlog ruling or pruning without code stays uncommitted and rides along with the commit that acts on it.
 - `CHANGELOG.md` is curated, grouped by version, written in ENGLISH;
-  an entry is for what the learner needs to know — a new shelf, a capability, a major change;
+  an entry is for what the learner needs to know — a new area, a capability, a major change;
   small corrections to the catalog, behavior, audio, layout or naming live in commit messages.
   New entries go under the top `## Unreleased` heading; `docs/release.md` reviews them at the cut.
 - Changelog and backlog entries are one line with one sentence,

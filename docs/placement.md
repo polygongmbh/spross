@@ -32,13 +32,13 @@ with an assessment or just basic judgement and start with a grown orchard."
   Learners misjudge what they know (Dunlosky & Rawson 2012, *Learning and Instruction* 22(4)),
   so the chosen level is where the check starts and the answers move it.
 - **It searches from the baseline**: down by bisection, as far as nothing known;
-  up in doubling strides, with no level ceiling, halving instead once a stride would reach the top shelf
+  up in doubling strides, with no level ceiling, halving instead once a stride would reach the top area
   (owner, 2026-12, reversing a ceiling at the next level: "simple and effective without lots of hardcoded constraints" —
   going a bit further up for a learner who knows everything costs little).
   Sampling a few words per band is how vocabulary size tests work
   (Nation & Beglar 2007, "A vocabulary size test", *The Language Teacher* 31(7)),
-  and the bands here are the shelves, since the catalog's order is the box's progression.
-  A walk one shelf at a time could not reach the bottom from a high baseline in a few words.
+  and the bands here are the areas, since the catalog's order is the box's progression.
+  A walk one area at a time could not reach the bottom from a high baseline in a few words.
 - **It asks on the session's card**, as a review's typed produce turn (owner, 2026-12: never a second review interface),
   graded, inked and revealed as a review does it.
   Production is the harder test: a word recognized but not yet produced is met again as a new word, not lost.

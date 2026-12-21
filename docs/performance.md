@@ -49,7 +49,7 @@ All of it off the main thread; a profile switch is the only time any of it is al
 Everything that can move the box ends there:
 a mutation, a language switch, a booked day, a foreground.
 
-It holds the statistics, the activity strip, the browser's shelf counts and kern's `HomeStanding` (the day's offer and report, what tomorrow holds, whether another round would yield anything), and it retires the typed-answer grader so the next turn rebuilds it against the box standing then.
+It holds the statistics, the activity strip, the browser's area counts and kern's `HomeStanding` (the day's offer and report, what tomorrow holds, whether another round would yield anything), and it retires the typed-answer grader so the next turn rebuilds it against the box standing then.
 The offer's headline turns on the clock, so each platform reads it off the offer when it draws.
 iOS also takes the growth ladder and the trees there;
 Android has no ladder and `remember`s its trees on the box.

@@ -101,14 +101,14 @@ on a concept the other targets also draw a line through, so it is worth a slot i
 
 ## Which area a concept lives in
 
-**An area holds a few dozen cards**, a shelf a learner can hold in mind and pull forward;
+**An area holds a few dozen cards**, a set a learner can hold in mind and pull forward;
 one past `CatalogLintTest.noAreaGrowsIntoADrawer` is cut along the seam a learner would name, which no schedule notices since slugs carry no area.
 
 **A front-group slot is earned by first-day use**, since group order in `areas.json` is card order:
 a fixed formula exchanged with a person belongs in `start`, a word to compose sentences from in `compose`.
 
-**Every area's name states a test for belonging that can say no** — a room, an errand, a kind of word, a shelf of sentence machinery —
-since a name without one becomes the leftover bin; a word that fits no area marks a missing shelf.
+**Every area's name states a test for belonging that can say no** — a room, an errand, a kind of word, a kind of sentence machinery —
+since a name without one becomes the leftover bin; a word that fits no area marks a missing area.
 
 **A core verb is one a beginner needs first:**
 impossible to mime, needed daily, and a gain in fluency for a learner who knows a few dozen words.
@@ -136,4 +136,4 @@ Beginner word lists and their licenses: the workspace's `data/reference/core-voc
 - Communication strategies (Tarone 1977; Dörnyei 1995): circumlocution names a thing by color, size, shape, material, function and place.
 - Defining vocabularies (Longman, about 2000 words; *unchecked*).
 - Frequency lists (GSL 1953, NGSL 2013; *unchecked*): their top is function words and light verbs.
-- Concreteness (de Groot & Keijzer 2000): concrete words are learned faster, so a late pointable shelf is cheap.
+- Concreteness (de Groot & Keijzer 2000): concrete words are learned faster, so a late area of pointable things is cheap.

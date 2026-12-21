@@ -6,14 +6,17 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 ## Unreleased
 
 ## 11.0.2 — 2026-12-17
+Summary: The words got a thorough pass: the first verbs are the ones you need every day, each phrase teaches something its words don't, new words arrive across the catalog with fresh recordings, and new areas cover hobbies, renting, measures and quick reactions.
+Zusammenfassung: Die Wörter wurden gründlich überarbeitet: Die ersten Verben sind die, die du jeden Tag brauchst, jeder Satz lehrt etwas, das seine Wörter allein nicht können, neue Wörter kommen mit frischen Aufnahmen dazu, und neue Bereiche decken Hobbys, Mieten, Maße und schnelle Reaktionen ab.
+
 - A short tour greets you after an update with what's new, and you can open it again anytime in Settings.
 - Home offers a gentle daily reminder around the time you usually practice.
 - Memory can lay every card face up for a quick round of matching, and keeps your best time for each way you play.
 - The words you match first in Memory count as practice, so a game moves them along and keeps your streak.
-- A new Hobbies and Sports shelf opens Free Time, so you can talk about soccer, dancing and what you do when you're off.
-- A Renting shelf joins At Home with the words for finding an apartment and living in it, from the rent and the deposit to a power cut.
-- A Reactions shelf in Finer Points teaches the quick replies that keep a conversation going, like "Exactly!" and "Really?".
-- A Measures and Amounts shelf follows the market: half, a piece, a pair, meters, kilometers and the degrees on the thermometer.
+- A new Hobbies and Sports area opens Free Time, so you can talk about soccer, dancing and what you do when you're off.
+- A Renting area joins At Home with the words for finding an apartment and living in it, from the rent and the deposit to a power cut.
+- A Reactions area in Finer Points teaches the quick replies that keep a conversation going, like "Exactly!" and "Really?".
+- A Measures and Amounts area follows the market: half, a piece, a pair, meters, kilometers and the degrees on the thermometer.
 
 ## 11.0.1 — 2026-12-15
 
