@@ -56,6 +56,12 @@ class TurnTest {
         )
     }
 
+    @Test
+    fun aWordWrittenOutFluentlyIsEasy() {
+        val typed = TurnFixture.state(TurnFixture.produce(TurnFixture.knife), TurnIntent.InputChanged("kisu"), TurnFixture.T0 + 1_000)
+        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(typed, TurnIntent.AdvanceElapsed).effects)
+    }
+
     /** Where a screen reader runs no timer, the button that replaces the beat books the same rating. */
     @Test
     fun theExplicitButtonBooksWhatTheBeatWouldHave() {

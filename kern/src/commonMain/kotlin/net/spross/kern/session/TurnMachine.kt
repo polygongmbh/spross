@@ -105,8 +105,8 @@ class TurnMachine(
         val copying = state.copyStep
         if (copying != null) return writeOut.reduce(state, copying, intent)
         return when (intent) {
-            is TurnIntent.InputChanged -> typed(state, intent.text)
-            is TurnIntent.Submit -> submit(state, intent.text)
+            is TurnIntent.InputChanged -> typed(state, intent.text, nowEpochMillis)
+            is TurnIntent.Submit -> submit(state, intent.text, nowEpochMillis)
             TurnIntent.ShowOptions -> showOptions(state, nowEpochMillis)
             is TurnIntent.Choose -> choose(state, intent.option, nowEpochMillis)
             TurnIntent.ConfirmPending -> confirmPending(state)
@@ -119,7 +119,7 @@ class TurnMachine(
 
     // MARK: - Typing
 
-    private fun typed(state: TurnState, text: String): TurnReduction = when {
+    private fun typed(state: TurnState, text: String, nowEpochMillis: Long): TurnReduction = when {
         // A choice turn has no field; the write-out is the one it can carry, and that is reduced before this.
         state.answer == TurnAnswer.Chosen -> unchanged(state)
         state.retypes -> approveRetry(state, text)
@@ -127,7 +127,7 @@ class TurnMachine(
         state.feedback == TurnFeedback.Revealed -> unchanged(state)
         // An almost hold waits for its tap: the correction is the point of the pause.
         state.feedback is TurnFeedback.Almost -> unchanged(state)
-        else -> approveTyped(state, text)
+        else -> approveTyped(state, text, nowEpochMillis)
     }
 
     /**
@@ -138,20 +138,20 @@ class TurnMachine(
      * a letter early and grade the word before it was finished, and a real slip has to pause
      * on its correction anyway.
      */
-    private fun approveTyped(state: TurnState, text: String): TurnReduction {
+    private fun approveTyped(state: TurnState, text: String, nowEpochMillis: Long): TurnReduction {
         if (!grading.isExact(state, text)) {
             // why: backing out of a finished word takes the green with it, so typing past
             // the answer never books it.
             if (state.feedback != TurnFeedback.Correct) return unchanged(state)
             return TurnReduction(
-                state.copy(feedback = TurnFeedback.Neutral),
+                state.copy(feedback = TurnFeedback.Neutral, pendingRating = null),
                 listOf(TurnEffect.Cued(Cue.CancelAdvance)),
             )
         }
-        val cue: List<TurnEffect> =
-            if (state.feedback == TurnFeedback.Correct) emptyList() else listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)))
+        val already = state.feedback == TurnFeedback.Correct
+        val cue: List<TurnEffect> = if (already) emptyList() else listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)))
         return TurnReduction(
-            state.copy(feedback = TurnFeedback.Correct),
+            state.copy(feedback = TurnFeedback.Correct, pendingRating = if (already) state.pendingRating else typedRating(state, nowEpochMillis)),
             cue + TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Live)),
         )
     }
@@ -185,7 +185,7 @@ class TurnMachine(
      * Inert unless the turn is still open: a doubled Enter during the beat that follows an
      * answer books nothing extra.
      */
-    private fun submit(state: TurnState, text: String): TurnReduction {
+    private fun submit(state: TurnState, text: String, nowEpochMillis: Long): TurnReduction {
         val trimmed = text.trim()
         if (state.answer == TurnAnswer.Chosen || state.feedback != TurnFeedback.Neutral) return unchanged(state)
         if (trimmed.isEmpty()) return unanswered(state)
@@ -194,17 +194,20 @@ class TurnMachine(
         // has still not been said — so it holds on it (§3).
         graded.hold?.let { return holding(state, state.answerText, it, graded.match.producedRating()) }
         return when (val verdict = graded.match) {
-            Match.Exact -> accepted(state)
+            Match.Exact -> accepted(state, nowEpochMillis)
             is Match.Typo -> holding(state, verdict.corrected, AlmostReason.Typo, verdict.producedRating(), verdict.shown)
             is Match.OtherWord -> missed(state, text, verdict)
             Match.Wrong -> missed(state, text, null)
         }
     }
 
-    private fun accepted(state: TurnState): TurnReduction = TurnReduction(
-        state.copy(feedback = TurnFeedback.Correct),
+    private fun accepted(state: TurnState, nowEpochMillis: Long): TurnReduction = TurnReduction(
+        state.copy(feedback = TurnFeedback.Correct, pendingRating = typedRating(state, nowEpochMillis)),
         listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Explicit))),
     )
+
+    private fun typedRating(state: TurnState, nowEpochMillis: Long): Rating =
+        TypedGrading.rating(nowEpochMillis - state.promptShownAtMillis, state.promptChars, state.answerText.length)
 
     /** An accepted-but-not-clean answer pauses on what it owes back; no beat may take it away. */
     private fun holding(

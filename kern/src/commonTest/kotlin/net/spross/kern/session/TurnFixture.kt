@@ -94,7 +94,10 @@ internal object TurnFixture {
         firstExposure, arrived, T0, pool,
     )
 
-    fun step(state: TurnState, intent: TurnIntent, nowMillis: Long = T0): TurnReduction =
+    /** When an untimed step lands: well past every Easy window, so a test books the plain rating unless it times its answer. */
+    const val LATER: Long = T0 + 60_000
+
+    fun step(state: TurnState, intent: TurnIntent, nowMillis: Long = LATER): TurnReduction =
         machine.reduce(state, intent, nowMillis)
 
     /** The answer missed — a wrong pick on tiles, a blank submit in a field: the card opens. */
@@ -105,9 +108,9 @@ internal object TurnFixture {
 
     /** A choice turn with its options up since [T0], then [option] picked [afterMs] later. */
     fun pick(state: TurnState, option: String, afterMs: Long): TurnReduction =
-        step(state(state, TurnIntent.ShowOptions), TurnIntent.Choose(option), T0 + afterMs)
+        step(state(state, TurnIntent.ShowOptions, T0), TurnIntent.Choose(option), T0 + afterMs)
 
     /** [step] where only the next state matters. */
-    fun state(state: TurnState, intent: TurnIntent, nowMillis: Long = T0): TurnState =
+    fun state(state: TurnState, intent: TurnIntent, nowMillis: Long = LATER): TurnState =
         step(state, intent, nowMillis).state
 }
