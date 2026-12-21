@@ -4005,13 +4005,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen"
+            "value" : "Einstellungen › Bedienungshilfen › Lesen & Sprechen › Stimmen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Settings › Accessibility › Spoken Content › Voices"
+            "value" : "Settings › Accessibility › Read & Speak › Voices"
           }
         }
       }
@@ -7188,13 +7188,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine klarere Stimme für %@ kannst du kostenlos herunterladen: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen."
+            "value" : "Eine klarere Stimme für %@ kannst du kostenlos herunterladen: Einstellungen › Bedienungshilfen › Lesen & Sprechen › Stimmen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can download a clearer %@ voice for free in Settings › Accessibility › Spoken Content › Voices."
+            "value" : "You can download a clearer %@ voice for free in Settings › Accessibility › Read & Speak › Voices."
           }
         }
       }

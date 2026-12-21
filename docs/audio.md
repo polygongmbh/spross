@@ -18,20 +18,9 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   The drills' generated readings ("dreihundertsiebenundvierzig") use the voice.
   The calendar's weekday/month names (`calendar{}`) and
   the atlas' country/nationality names (`countries{}`) are recorded.
-- **Voice quality matters.**
-  iOS bundles only the compact voice;
-  enhanced and premium are a free download under
-  Settings > Accessibility > Spoken Content > Voices.
-  The app checks the answering quality (`Speaker.voiceQuality`)
-  and points at the download while the compact voice is active:
-  a line in the audio setting and one dismissible notice on Home,
-  each opening Settings as close to the Voices pane as the system allows (`VoiceUpgradeHint`).
-  The voice table is dropped on every foreground.
-  Android's Google engine has no such tiers;
-  its gap is a language whose voice is not downloaded yet (`Speaker.voiceMissing`),
-  which leaves every word without a recording silent,
-  so the audio setting links to the system's speech settings and asks again on every foreground;
-  a device with no speech engine at all gets a link to Google's speech services in the store instead.
+- **A voice gap is pointed at where the platform can fix it.**
+  iOS opens the system's speech settings from the audio setting and a dismissible Home notice while only the compact voice answers (`VoiceUpgradeHint`);
+  Android links there for an undownloaded voice, or to Google's speech services where no engine is installed (`VoiceGapLink`).
 - **A review card and a drill say both their sides, each once, each in the language it is written in.**
   Hearing them paired binds them, and each side is said where the card shows it:
   the prompt as it goes up, the answer once it is out.
