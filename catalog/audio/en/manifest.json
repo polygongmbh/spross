@@ -1,6 +1,7 @@
 {
   "authors": {
     "Aadenboy": "CC BY-SA 4.0",
+    "Ajshul": "CC BY-SA 4.0",
     "Arlo Barnes": "CC0",
     "Association Shtooka, Judith Franck": "CC BY 3.0 us",
     "Back ache": "CC BY-SA 4.0",
@@ -17,6 +18,7 @@
     "Jjamesryan": "CC0",
     "Knabrupt": "CC BY-SA 4.0",
     "Lepticed7": "CC BY-SA 4.0",
+    "Lirazelf": "CC BY-SA 4.0",
     "Marie-Sarah": "CC BY-SA 4.0",
     "Muke": "Public domain",
     "Mélange a trois": "CC BY-SA 4.0",
@@ -32,14 +34,15 @@
     "PerfectSoundWhatever": "CC0",
     "Persent101": "CC BY-SA 4.0",
     "Qwertygiy": "CC0",
-    "Robust Footman": "CC0",
     "Sapaa": "CC0",
     "Sayoxime": "CC BY-SA 4.0",
     "Scelultrix": "CC BY 4.0",
+    "Scriptur": "CC0",
     "Simplificationalizer": "CC0",
     "Snowwsquire": "CC0",
     "Soundguys": "CC0",
     "Spacecat2": "Public domain",
+    "StalJosA": "CC0",
     "Status 401": "CC0",
     "Steve Shives": "CC0",
     "Sylvanmoon": "CC BY-SA 4.0",
@@ -52,8 +55,7 @@
     "Vininn126": "CC BY-SA 4.0",
     "Wodencafe": "CC0",
     "Y. Dongchen": "CC0",
-    "YassineChaouche": "CC BY 4.0",
-    "recorded by Dvortygirl": "CC BY-SA 3.0"
+    "YassineChaouche": "CC BY 4.0"
   },
   "calendar": {
     "April": {
@@ -1515,6 +1517,18 @@
       "sha256": "4b77c6ba44514521ec50cc0f3ca63057e5853b41f14e27c92e12a867c2caea69",
       "source": "LL-Q1860 (eng)-Arlo Barnes-allergy.wav"
     },
+    "allowed": {
+      "author": "Dvortygirl",
+      "file": "words/allowed.mp3",
+      "gain": 3.2,
+      "gate": -59.7,
+      "lead": 30,
+      "matches": "allowed",
+      "mos": 2.83,
+      "pesq": 3.99,
+      "sha256": "fe848e4249fb974015d5d675e1e32fdb8c8577a61c314a55af9046f9fa0ebe01",
+      "source": "En-us-allowed.ogg"
+    },
     "almost": {
       "author": "Wodencafe",
       "file": "words/almost.mp3",
@@ -1526,6 +1540,19 @@
       "pesq": 2.46,
       "sha256": "f89dc11f02c46e268b8857d2998474f539573fab286e18a019bfe7ec00015ba2",
       "source": "LL-Q1860 (eng)-Wodencafe-almost.wav"
+    },
+    "already": {
+      "author": "Dvortygirl",
+      "end": 950,
+      "file": "words/already.mp3",
+      "gain": -1.0,
+      "lead": 40,
+      "license": "Public domain",
+      "matches": "already",
+      "mos": 3.0,
+      "pesq": 3.3,
+      "sha256": "89cfda7ffc64a7eb44d4448bfb75f2ae88077ddc84714d6d3901833c504c2e6c",
+      "source": "En-us-already.ogg"
     },
     "also": {
       "author": "Dvortygirl",
@@ -1596,6 +1623,18 @@
       "pesq": 3.99,
       "sha256": "b1e85a0dc241065310d059c341542ae7c2b68cc47b54b1b761a92f7f504b4d8d",
       "source": "En-us-anger.ogg"
+    },
+    "angry": {
+      "author": "Dvortygirl",
+      "file": "words/angry.mp3",
+      "gain": 1.7,
+      "gate": -68.6,
+      "lead": 10,
+      "matches": "angry",
+      "mos": 2.52,
+      "pesq": 3.64,
+      "sha256": "64d0cf01d1b3df6d6d714d47e821606a70aeec3ad20d992a9318127537504af4",
+      "source": "En-us-angry.ogg"
     },
     "animal": {
       "author": "Dvortygirl",
@@ -1774,6 +1813,18 @@
       "pesq": 3.58,
       "sha256": "a41d1f0923a3d6cd666fee29149c7439ffe7ca663cd5360267026805430ea8fd",
       "source": "En-us-artery.ogg"
+    },
+    "atm": {
+      "author": "Wodencafe",
+      "file": "words/atm.mp3",
+      "gain": 12.2,
+      "gate": -66.4,
+      "lead": 170,
+      "matches": "atm",
+      "mos": 3.16,
+      "pesq": 2.32,
+      "sha256": "faba1cbe944396cf3b71e61cbe55f56d0f81684873b301527840bcdf17de7608",
+      "source": "LL-Q1860 (eng)-Wodencafe-ATM.wav"
     },
     "aunt": {
       "author": "Dvortygirl",
@@ -2009,6 +2060,31 @@
       "pesq": 3.72,
       "sha256": "22f18ee4aba409f32f661087169ad3d5f10e92cd9eda5d29464c92301ec21b13",
       "source": "En-us-bean.ogg"
+    },
+    "beanie": {
+      "author": "EncycloPetey",
+      "end": 1270,
+      "file": "words/beanie.mp3",
+      "gain": 1.6,
+      "gate": -50.4,
+      "lead": 420,
+      "matches": "beanie",
+      "mos": 2.23,
+      "pesq": 2.66,
+      "sha256": "55daeb0e7cf3fa0425e647d926068d849403b4941f0cec1c58e58c14d72ec167",
+      "source": "En-us-beanie.ogg"
+    },
+    "beard": {
+      "author": "Wodencafe",
+      "file": "words/beard.mp3",
+      "gain": 6.3,
+      "gate": -78.5,
+      "lead": 180,
+      "matches": "beard",
+      "mos": 2.89,
+      "pesq": 3.73,
+      "sha256": "fd779f731c9a909e33408e8ddd5dd0825179db382173bd983d0c017d4a3319cb",
+      "source": "LL-Q1860 (eng)-Wodencafe-beard.wav"
     },
     "beautiful": {
       "author": "Wodencafe",
@@ -3085,6 +3161,18 @@
       "sha256": "ee08afb08602add93d626d0f6dbd88f7e814620db1c149dafe370186b9c98614",
       "source": "En-us-children.ogg"
     },
+    "choose": {
+      "author": "Dvortygirl",
+      "file": "words/choose.mp3",
+      "gain": 4.9,
+      "gate": -60.4,
+      "lead": 20,
+      "matches": "choose",
+      "mos": 3.14,
+      "pesq": 2.68,
+      "sha256": "a0a820958324bd6b29164a782960f38a2e082a76568fcb7f8e5d2ec5a27ade81",
+      "source": "En-us-choose.ogg"
+    },
     "church": {
       "author": "Dvortygirl",
       "file": "words/church.mp3",
@@ -3394,17 +3482,16 @@
       "source": "En-us-completely.ogg"
     },
     "concentrate": {
-      "author": "Vealhurl",
-      "cap": 3.1,
+      "author": "Grendelkhan",
       "file": "words/concentrate.mp3",
-      "gain": 7.3,
-      "gate": -69.1,
+      "gain": 6.7,
+      "gate": -76.7,
       "lead": 150,
       "matches": "concentrate",
-      "mos": 2.73,
-      "pesq": 1.74,
-      "sha256": "69dfccc73fc13f1623f9ed902518aa32ffa109380624c8c6f5edf98fd303fc28",
-      "source": "LL-Q1860 (eng)-Vealhurl-concentrate.wav"
+      "mos": 3.23,
+      "pesq": 3.71,
+      "sha256": "f94e013be6b7ee33164b832b94977be19f42a6fae667d66b1e078bdfc76cce42",
+      "source": "LL-Q1860 (eng)-Grendelkhan-concentrate.wav"
     },
     "confirm": {
       "author": "Dvortygirl",
@@ -3672,6 +3759,16 @@
       "sha256": "0620c083f6a39a5d21c72bb69a8dc7c73eed6408e33c8da5486eac21e3c414fa",
       "source": "LL-Q1860 (eng)-Vealhurl-cutlery.wav"
     },
+    "dance": {
+      "author": "Dvortygirl",
+      "file": "words/dance.mp3",
+      "gate": -62.7,
+      "matches": "dance",
+      "mos": 2.95,
+      "pesq": 3.9,
+      "sha256": "cb429b08778ce712aeb8cf087be78f7a77c784ab28099fcf918144cf13b22cf9",
+      "source": "En-us-dance.ogg"
+    },
     "date": {
       "author": "Wodencafe",
       "file": "words/date.mp3",
@@ -3791,6 +3888,18 @@
       "sha256": "e77fb37368f854cf83b16efd3c409ece4128f4b48f234d8832f4571e4375b60c",
       "source": "LL-Q1860 (eng)-Wodencafe-defensive.wav"
     },
+    "degree": {
+      "author": "Dvortygirl",
+      "file": "words/degree.mp3",
+      "gain": 5.5,
+      "gate": -59.4,
+      "lead": 60,
+      "matches": "degree",
+      "mos": 3.1,
+      "pesq": 3.19,
+      "sha256": "58e4472a02e2494264b1beaf663a986571ddea5a66567f00d5c3743b11a2e901",
+      "source": "En-us-degree.ogg"
+    },
     "delete": {
       "author": "Dvortygirl",
       "file": "words/delete.mp3",
@@ -3816,16 +3925,17 @@
       "source": "En-us-deliver.ogg"
     },
     "democracy": {
-      "author": "Vealhurl",
+      "author": "Back ache",
+      "cap": 0.5,
       "file": "words/democracy.mp3",
-      "gain": 10.7,
-      "gate": -71.3,
+      "gain": 7.8,
+      "gate": -78.8,
       "lead": 200,
       "matches": "democracy",
-      "mos": 2.61,
-      "pesq": 2.49,
-      "sha256": "def49e9218a887f056446b50d7b31641128ff8703744f5c8ed29ed5f8c7c333f",
-      "source": "LL-Q1860 (eng)-Vealhurl-democracy.wav"
+      "mos": 3.43,
+      "pesq": 2.82,
+      "sha256": "15172fe28ab5d4191ec3c7c94b67723d2dfdc4055e89256bf72e7d1bf658b764",
+      "source": "LL-Q1860 (eng)-Back ache-Democracy.wav"
     },
     "dentist": {
       "author": "Dvortygirl",
@@ -4303,6 +4413,18 @@
       "sha256": "a389247c57c29f109e605e8252ced330899a67d77d9b5540875da614dd589a37",
       "source": "LL-Q1860 (eng)-Grendelkhan-election.wav"
     },
+    "electricity": {
+      "author": "Dvortygirl",
+      "file": "words/electricity.mp3",
+      "gain": -2.9,
+      "gate": -57.8,
+      "lead": 20,
+      "matches": "electricity",
+      "mos": 2.74,
+      "pesq": 3.98,
+      "sha256": "f95ee965300c5f0323d69e2587fa2fb94dafbd59a6cf6d935a7c6920bdecd3a0",
+      "source": "En-us-electricity.ogg"
+    },
     "elephant": {
       "author": "Grendelkhan",
       "file": "words/elephant.mp3",
@@ -4314,6 +4436,18 @@
       "pesq": 3.78,
       "sha256": "251b24a2bbbb58759124d785fd8a0e42d47b39ae48efdf1722a47291ab565c50",
       "source": "LL-Q1860 (eng)-Grendelkhan-elephant.wav"
+    },
+    "elevator": {
+      "author": "Arlo Barnes",
+      "file": "words/elevator.mp3",
+      "gain": 15.7,
+      "gate": -90.9,
+      "lead": 200,
+      "matches": "elevator",
+      "mos": 3.09,
+      "pesq": 2.93,
+      "sha256": "0abcafe1b36d73bae2840acfa1f6fca24b007b1353b9cd0ddeb0f162d151a923",
+      "source": "LL-Q1860 (eng)-Arlo Barnes-elevator.wav"
     },
     "email": {
       "author": "Dvortygirl",
@@ -4471,6 +4605,18 @@
       "sha256": "c4937b9654ee67a18e516977ff55728ed7d52680c5736854b9655a3eceb201c3",
       "source": "En-us-everything.ogg"
     },
+    "exactly": {
+      "author": "Dvortygirl",
+      "file": "words/exactly.mp3",
+      "gain": -2.1,
+      "gate": -63.6,
+      "lead": 40,
+      "matches": "exactly",
+      "mos": 2.73,
+      "pesq": 3.18,
+      "sha256": "c626fbde61c2fb198aa75dd91f3ba41855b90932f715c846543081aec0845aab",
+      "source": "En-us-exactly.ogg"
+    },
     "exam": {
       "author": "Arlo Barnes",
       "file": "words/exam.mp3",
@@ -4603,6 +4749,17 @@
       "sha256": "a45b72584577019fbab889f77697141e18189fd625f155cb8556d53348db1db1",
       "source": "LL-Q1860 (eng)-Wodencafe-face.wav"
     },
+    "fall": {
+      "author": "Dvortygirl",
+      "file": "words/fall.mp3",
+      "gain": -5.5,
+      "gate": -57.1,
+      "matches": "fall",
+      "mos": 2.56,
+      "pesq": 3.85,
+      "sha256": "cf817909d100cc1d5368e63ab5c8ca9f48f502f889cabb22ce81e7ad17b2526c",
+      "source": "En-us-fall.ogg"
+    },
     "fall asleep": {
       "author": "Flame, not lame",
       "file": "words/fall_asleep.mp3",
@@ -4660,6 +4817,17 @@
       "sha256": "e74f7610c0c7ab9feb69c23b16600fe31202a316ab2f904bf5b7ca93a42e49a2",
       "source": "En-us-fare.ogg"
     },
+    "farmer": {
+      "author": "Dvortygirl",
+      "file": "words/farmer.mp3",
+      "gain": -0.7,
+      "gate": -70.6,
+      "matches": "farmer",
+      "mos": 3.15,
+      "pesq": 3.67,
+      "sha256": "1af5124e847da77307c2996c7a5ca6251f9fd427d6da8d5c77e0637b87099a0d",
+      "source": "En-us-farmer.ogg"
+    },
     "fast": {
       "author": "Dvortygirl",
       "file": "words/fast.mp3",
@@ -4670,6 +4838,18 @@
       "pesq": 3.0,
       "sha256": "e3197dec1d27d950ccf2036ef081291aa117c7e883997dce2418e86935b069c8",
       "source": "En-us-fast.ogg"
+    },
+    "fat": {
+      "author": "Lirazelf",
+      "file": "words/fat.mp3",
+      "gain": -2.2,
+      "gate": -75.4,
+      "lead": 150,
+      "matches": "fat",
+      "mos": 2.79,
+      "pesq": 3.82,
+      "sha256": "566952685fae344b13f83a070a7e1ffcf12f2329366f5720d3aacce25a56bc05",
+      "source": "LL-Q1860 (eng)-Lirazelf-fat.wav"
     },
     "father": {
       "author": "Dvortygirl",
@@ -4835,6 +5015,30 @@
       "sha256": "d8c04b7172d7438c6fcddbdecd2f32d2b4d4ec2fb48d40c6cb14d0da12514d6a",
       "source": "En-us-finger.ogg"
     },
+    "finished": {
+      "author": "Dvortygirl",
+      "file": "words/finished.mp3",
+      "gain": 1.7,
+      "gate": -61.4,
+      "lead": 20,
+      "matches": "finished",
+      "mos": 2.6,
+      "pesq": 3.92,
+      "sha256": "3f0162f59c7cf695e0f47cfd477e410a34a7171c162bc72000fc6081ca711f9d",
+      "source": "En-us-finished.ogg"
+    },
+    "fire": {
+      "author": "Dvortygirl",
+      "file": "words/fire.mp3",
+      "gain": 2.4,
+      "gate": -70.1,
+      "lead": 90,
+      "matches": "fire",
+      "mos": 3.2,
+      "pesq": 3.97,
+      "sha256": "86e8a40db125a6ffd49de7eb23732582d14beada9e19811dc966ce937b11dc60",
+      "source": "En-us-fire.ogg"
+    },
     "firm": {
       "author": "Dvortygirl",
       "file": "words/firm.mp3",
@@ -4882,6 +5086,17 @@
       "pesq": 3.2,
       "sha256": "b79118bd18f156c12b4c3aed908e58cd65ec937c2738743cf435be301bde12fc",
       "source": "LL-Q1860 (eng)-Wodencafe-fish.wav"
+    },
+    "flat": {
+      "author": "Dvortygirl",
+      "file": "words/flat.mp3",
+      "gain": -4.0,
+      "gate": -65.1,
+      "matches": "flat",
+      "mos": 2.58,
+      "pesq": 3.52,
+      "sha256": "3336020f34fd3f7511ab127f96524d8fbdb61b1abfe5e73f75ffe9689291fe14",
+      "source": "En-us-flat.ogg"
     },
     "floor": {
       "author": "Wodencafe",
@@ -5026,6 +5241,19 @@
       "sha256": "470526115e85249fe7b4933b525c9fb59f07a4fdfc640bcb42af116cc7857c1c",
       "source": "LL-Q1860 (eng)-Wodencafe-free.wav"
     },
+    "free time": {
+      "author": "Vealhurl",
+      "cap": 2.2,
+      "file": "words/free_time.mp3",
+      "gain": 12.6,
+      "gate": -71.4,
+      "lead": 180,
+      "matches": "free time",
+      "mos": 2.58,
+      "pesq": 2.54,
+      "sha256": "14067430dd83afdcee004cd492d003a3ed0ebc693d9ee897faf15c11f9254ea6",
+      "source": "LL-Q1860 (eng)-Vealhurl-free time.wav"
+    },
     "freedom": {
       "author": "Dvortygirl",
       "file": "words/freedom.mp3",
@@ -5165,6 +5393,18 @@
       "sha256": "2a1d01b79ae46ff26055e4b5b95af54a3b3809bc741479f8ecf1210d8c590664",
       "source": "En-us-future.ogg"
     },
+    "future tense": {
+      "author": "Grendelkhan",
+      "file": "words/future_tense.mp3",
+      "gain": 7.7,
+      "gate": -76.5,
+      "lead": 200,
+      "matches": "future tense",
+      "mos": 3.3,
+      "pesq": 3.0,
+      "sha256": "e1580d9ed12ed96e83fb6c488d5ce3b41e03a8a9986f361883a12a01ec494c56",
+      "source": "LL-Q1860 (eng)-Grendelkhan-future tense.wav"
+    },
     "game": {
       "author": "Dvortygirl",
       "file": "words/game.mp3",
@@ -5176,6 +5416,17 @@
       "pesq": 4.06,
       "sha256": "f5850fe969028e9c56ca14b11a1615b673dea5a896524d1a1ea8f55c2fb8e768",
       "source": "En-us-game.ogg"
+    },
+    "garden": {
+      "author": "Dvortygirl",
+      "file": "words/garden.mp3",
+      "gain": -10.5,
+      "gate": -61.7,
+      "matches": "garden",
+      "mos": 3.16,
+      "pesq": 3.57,
+      "sha256": "5c921785159b3a873e60f90c8f0e068dcc6cbeccce1ee5b6c248a0f5240a9f2a",
+      "source": "En-us-garden.ogg"
     },
     "garlic": {
       "author": "Association Shtooka, Judith Franck",
@@ -5201,6 +5452,18 @@
       "pesq": 3.06,
       "sha256": "42501cf0549d53be845b1d2f92fb11d068c0bf6840265efd13fdb14e4c82ae64",
       "source": "LL-Q1860 (eng)-Grendelkhan-gas.wav"
+    },
+    "get": {
+      "author": "Dvortygirl",
+      "file": "words/get.mp3",
+      "gain": 2.6,
+      "gate": -71.1,
+      "lead": 130,
+      "matches": "get",
+      "mos": 3.01,
+      "pesq": 3.98,
+      "sha256": "e48b3c65d0434480be2a3bd6a487ae0a84e7055a03dfba0a9458e81ecac72b74",
+      "source": "En-us-get.ogg"
     },
     "get dressed": {
       "author": "Vealhurl",
@@ -5273,16 +5536,16 @@
       "source": "En-us-girl.ogg"
     },
     "give up": {
-      "author": "Vealhurl",
+      "author": "Ajshul",
       "file": "words/give_up.mp3",
-      "gain": 11.5,
-      "gate": -76.0,
-      "lead": 110,
+      "gain": 6.2,
+      "gate": -92.5,
+      "lead": 160,
       "matches": "give up",
-      "mos": 2.42,
-      "pesq": 2.17,
-      "sha256": "dbaf2bf2c234784761d380e2bf57262e3c6d0abef1b427dad2d0cb3002c0d455",
-      "source": "LL-Q1860 (eng)-Vealhurl-give up.wav"
+      "mos": 3.01,
+      "pesq": 2.94,
+      "sha256": "6fe6c09d4fb2665ca8d442ab8ee23f41464009f1b4e4e5c36d1aeb04187fbfa4",
+      "source": "LL-Q1860 (eng)-Ajshul-give up.wav"
     },
     "gladly": {
       "author": "Dvortygirl",
@@ -5627,6 +5890,18 @@
       "sha256": "e25ae8be49953be6b04b07b8863aef82cba843847ace327eaffb9feb1cfc0505",
       "source": "En-us-hair.ogg"
     },
+    "hairdresser": {
+      "author": "Arlo Barnes",
+      "file": "words/hairdresser.mp3",
+      "gain": 6.8,
+      "gate": -91.3,
+      "lead": 230,
+      "matches": "hairdresser",
+      "mos": 3.35,
+      "pesq": 3.67,
+      "sha256": "912477ab75cb2af99bcc137bb3c99bc3c2d9bc0b1960b453ac38837562d60818",
+      "source": "LL-Q1860 (eng)-Arlo Barnes-hairdresser.wav"
+    },
     "hairdryer": {
       "author": "Flame, not lame",
       "file": "words/hairdryer.mp3",
@@ -5638,6 +5913,18 @@
       "pesq": 3.51,
       "sha256": "db2bf2ac8146879dfd62d8a9b4e633fabfd073cd9d00ee2f06cca7f44cfa00ad",
       "source": "LL-Q1860 (eng)-Flame, not lame-hairdryer.wav"
+    },
+    "half": {
+      "author": "Dvortygirl",
+      "file": "words/half.mp3",
+      "gain": -1.1,
+      "gate": -63.1,
+      "lead": 20,
+      "matches": "half",
+      "mos": 3.07,
+      "pesq": 2.89,
+      "sha256": "c174e15b49ebe9af634e436831a81593ea992ddbead0b71f93ccf283880906b0",
+      "source": "En-us-half.ogg"
     },
     "hallway": {
       "author": "Vininn126",
@@ -5686,6 +5973,18 @@
       "pesq": 3.15,
       "sha256": "6713d229d0aae4601175d5fe3b2c9f71df2358e4ab6f9ecaae12c9dcf095ba8a",
       "source": "En-us-happen.ogg"
+    },
+    "happy": {
+      "author": "Dvortygirl",
+      "file": "words/happy.mp3",
+      "gain": 1.4,
+      "gate": -70.0,
+      "lead": 20,
+      "matches": "happy",
+      "mos": 3.03,
+      "pesq": 3.82,
+      "sha256": "c41a1629496f0fcf2d59b6bb94818f7ea24550d2e06be3d1ff56c15679a5b01f",
+      "source": "En-us-happy.ogg"
     },
     "hat": {
       "author": "Dvortygirl",
@@ -5793,6 +6092,17 @@
       "sha256": "74205c2f4818e1bd37a1214ce93a75faab529b5a2be895e296e227af663f201d",
       "source": "En-us-heart.ogg"
     },
+    "heating": {
+      "author": "Dvortygirl",
+      "file": "words/heating.mp3",
+      "gain": -4.6,
+      "gate": -55.0,
+      "matches": "heating",
+      "mos": 2.2,
+      "pesq": 2.57,
+      "sha256": "5cb87879399bdb7b6e1cb10c835ed97156cc9c78cca0bcc45abfc50688dad766",
+      "source": "En-us-heating.ogg"
+    },
     "heavy": {
       "author": "Dvortygirl",
       "file": "words/heavy.mp3",
@@ -5828,6 +6138,18 @@
       "pesq": 3.4,
       "sha256": "ad2b0fe4e65e22845546b8d8414de6ccf2841a8c78e9723cc3a3ddd7c9d47f54",
       "source": "LL-Q1860 (eng)-Wodencafe-help.wav"
+    },
+    "her": {
+      "author": "Dvortygirl",
+      "file": "words/her.mp3",
+      "gain": 1.3,
+      "gate": -69.1,
+      "lead": 60,
+      "matches": "her",
+      "mos": 3.2,
+      "pesq": 3.31,
+      "sha256": "b5d9c78865d97c4b59758c50edb5d3b92fca10905bc6de85eae28b09c6a2d860",
+      "source": "En-us-her.ogg"
     },
     "here": {
       "author": "Dvortygirl",
@@ -5876,6 +6198,18 @@
       "pesq": 3.7,
       "sha256": "cc42afa9514d159599252742fd9d0773f579a026bfd35373a7ec83444b118717",
       "source": "LL-Q1860 (eng)-Wodencafe-his.wav"
+    },
+    "hobby": {
+      "author": "Nattes à chat",
+      "file": "words/hobby.mp3",
+      "gain": 2.3,
+      "gate": -84.8,
+      "lead": 60,
+      "matches": "hobby",
+      "mos": 2.64,
+      "pesq": 3.37,
+      "sha256": "069f062f095919a197754f5d7f1d77d06fcb900252e5362da85a5f9c38b09dc5",
+      "source": "LL-Q1860 (eng)-Nattes à chat-hobby.wav"
     },
     "homework": {
       "author": "Flame, not lame",
@@ -6021,6 +6355,17 @@
       "sha256": "e178031bcce6820dfeef524c84355db7b10f83df69a1737108f55310906b387b",
       "source": "En-uk-How old are you.ogg"
     },
+    "hug": {
+      "author": "Dvortygirl",
+      "file": "words/hug.mp3",
+      "gain": -2.8,
+      "gate": -63.2,
+      "matches": "hug",
+      "mos": 2.57,
+      "pesq": 2.86,
+      "sha256": "47cf5718323e5683b6e06158a55c82b6556697579c6253aa880364e8629cfd3c",
+      "source": "En-us-hug.ogg"
+    },
     "humid": {
       "author": "Sylvanmoon",
       "file": "words/humid.mp3",
@@ -6126,15 +6471,16 @@
       "source": "En-us-I think so.ogg"
     },
     "idea": {
-      "author": "recorded by Dvortygirl",
+      "author": "Wodencafe",
       "file": "words/idea.mp3",
-      "gain": -3.1,
-      "gate": -55.8,
+      "gain": 7.7,
+      "gate": -81.5,
+      "lead": 140,
       "matches": "idea",
-      "mos": 2.97,
-      "pesq": 4.0,
-      "sha256": "2d3b75174970e58ae2de3cc8de224f3447728824ed396ca581f14ffbb0ec11f9",
-      "source": "En-us-idea.ogg"
+      "mos": 3.26,
+      "pesq": 4.01,
+      "sha256": "879a877a4061ace7e5e146d41654b46786f67724085d90ee9bcc25c178c20414",
+      "source": "LL-Q1860 (eng)-Wodencafe-idea.wav"
     },
     "if": {
       "author": "Dvortygirl",
@@ -6508,6 +6854,31 @@
       "sha256": "07a90210771fecede2bb48bf7833d5988be759d77e8ffa86d14dea66caab1bd2",
       "source": "LL-Q1860 (eng)-Wodencafe-kilo.wav"
     },
+    "kilometer": {
+      "author": "Dvortygirl",
+      "file": "words/kilometer.mp3",
+      "gain": 10.2,
+      "gate": -72.4,
+      "lead": 200,
+      "matches": "kilometer",
+      "mos": 2.97,
+      "pesq": 1.71,
+      "sha256": "fe2974b9e4d08f8fb1eaff82966d6bad8a119270e03cca5f06c925250ed87959",
+      "source": "En-us-kilometer.ogg"
+    },
+    "kitchen": {
+      "author": "EncycloPetey",
+      "cap": 2.0,
+      "file": "words/kitchen.mp3",
+      "gain": 5.2,
+      "gate": -64.8,
+      "lead": 220,
+      "matches": "kitchen",
+      "mos": 3.21,
+      "pesq": 2.58,
+      "sha256": "10235ffb9339e77331b6d614a5b956c2d43896cbc85916e00866131bd7605c51",
+      "source": "En-us-kitchen.ogg"
+    },
     "knee": {
       "author": "Wodencafe",
       "file": "words/knee.mp3",
@@ -6566,6 +6937,30 @@
       "pesq": 3.02,
       "sha256": "43b7ca456112e164b5fa4bfcf9be8b9e51965401b76c627d3a760b6625c33f50",
       "source": "En-us-lamp.ogg"
+    },
+    "landlady": {
+      "author": "Vealhurl",
+      "file": "words/landlady.mp3",
+      "gain": 5.6,
+      "gate": -74.3,
+      "lead": 180,
+      "matches": "landlady",
+      "mos": 3.08,
+      "pesq": 2.0,
+      "sha256": "3afa9f9f3af7dda33691709cf81cf991012dc8921f6478822e8657ad90ee77c0",
+      "source": "LL-Q1860 (eng)-Vealhurl-landlady.wav"
+    },
+    "landlord": {
+      "author": "Berrely",
+      "file": "words/landlord.mp3",
+      "gain": -0.5,
+      "gate": -77.9,
+      "lead": 260,
+      "matches": "landlord",
+      "mos": 3.02,
+      "pesq": 4.05,
+      "sha256": "8a562da680c93cff682f69ba6fc82152c38d0e4774131225dbc6bc6354e94c1c",
+      "source": "LL-Q1860 (eng)-Berrely-landlord.wav"
     },
     "language": {
       "author": "Dvortygirl",
@@ -6672,6 +7067,29 @@
       "pesq": 3.59,
       "sha256": "a3cd62c5bc81dd5d5808f5d0b8b9299b3e7f74df37bdd6eb1548fd4ca5c226d0",
       "source": "En-us-law.ogg"
+    },
+    "learn": {
+      "author": "Back ache",
+      "file": "words/learn.mp3",
+      "gain": 1.7,
+      "gate": -86.3,
+      "lead": 260,
+      "matches": "learn",
+      "mos": 3.0,
+      "pesq": 4.04,
+      "sha256": "d0366a9c7168440f8419372c29a6b234f6e65f1b1046a98224366ca2378c3bc2",
+      "source": "LL-Q1860 (eng)-Back ache-learn.wav"
+    },
+    "leather": {
+      "author": "Dvortygirl",
+      "file": "words/leather.mp3",
+      "gain": -5.4,
+      "gate": -59.9,
+      "matches": "leather",
+      "mos": 2.6,
+      "pesq": 3.91,
+      "sha256": "988d3c12179118337331133217e8bf0ff04957f11b2a5022ecc40f1c471266d8",
+      "source": "En-us-leather.ogg"
     },
     "lecture": {
       "author": "Dvortygirl",
@@ -7179,6 +7597,18 @@
       "sha256": "8ac7eea0df5a2b84a737d2b5e13c30b7cb89dee42a49df5b730b97442b5ef4bd",
       "source": "LL-Q1860 (eng)-Wodencafe-maybe.wav"
     },
+    "me too": {
+      "author": "Flame, not lame",
+      "file": "words/me_too.mp3",
+      "gain": 2.5,
+      "gate": -73.2,
+      "lead": 190,
+      "matches": "me too",
+      "mos": 2.92,
+      "pesq": 2.94,
+      "sha256": "02b98c5efee2b4422137272e260d43b3f8c42e61feaef8b9b76c2b977a4a3321",
+      "source": "LL-Q1860 (eng)-Flame, not lame-me too.wav"
+    },
     "meaning": {
       "author": "Dvortygirl",
       "file": "words/meaning.mp3",
@@ -7261,6 +7691,30 @@
       "pesq": 4.14,
       "sha256": "bdd6e12c2f754d8ab53732e10b36f1a6f371973917fbb40b8442213ab4d09231",
       "source": "En-us-message.ogg"
+    },
+    "metal": {
+      "author": "Dvortygirl",
+      "file": "words/metal.mp3",
+      "gain": -2.6,
+      "gate": -62.7,
+      "lead": 30,
+      "matches": "metal",
+      "mos": 2.56,
+      "pesq": 3.12,
+      "sha256": "9b8741e5b63ed47c5c75338afc9a58cd7c373b8503beb1358f1abb3ba174f5a7",
+      "source": "En-us-metal.ogg"
+    },
+    "meter": {
+      "author": "Dvortygirl",
+      "file": "words/meter.mp3",
+      "gain": -2.3,
+      "gate": -53.6,
+      "lead": 270,
+      "matches": "meter",
+      "mos": 2.77,
+      "pesq": 2.53,
+      "sha256": "43b2c4dc9d49465ffae660ff82f91ff1b17937ba38cb356ff84273fdf0db7f20",
+      "source": "En-us-meter.ogg"
     },
     "mice": {
       "author": "Simplificationalizer",
@@ -8091,6 +8545,17 @@
       "sha256": "54934b0b5d08aabb74446ee9b4864baeec5078347c8125088c5f5349d1c46494",
       "source": "En-us-nurse.ogg"
     },
+    "of course": {
+      "author": "Scriptur",
+      "file": "words/of_course.mp3",
+      "gain": 5.9,
+      "gate": -84.1,
+      "matches": "of course",
+      "mos": 3.31,
+      "pesq": 3.93,
+      "sha256": "06bf648daaf091d949be7694fe525aa1af86601540cd0f2988f857dbaad53215",
+      "source": "En-us-of course.ogg"
+    },
     "office": {
       "author": "Wodencafe",
       "file": "words/office.mp3",
@@ -8141,16 +8606,15 @@
       "source": "En-us-oil.ogg"
     },
     "old": {
-      "author": "Robust Footman",
+      "author": "Nattes à chat",
       "file": "words/old.mp3",
-      "gain": 3.8,
-      "gate": -97.7,
-      "lead": 200,
+      "gain": 15.7,
+      "lead": 190,
       "matches": "old",
-      "mos": 3.04,
-      "pesq": 3.94,
-      "sha256": "d405f8fc1a85168d5ea99332b1681a753812e14341773c953a1f402412059714",
-      "source": "LL-Q1860 (eng)-Robust Footman-old.wav"
+      "mos": 2.75,
+      "pesq": 4.23,
+      "sha256": "fe5105bd877cc1072c9a11df34ec8e49c81fc13d36a1e74ededce30ae5bc5d1c",
+      "source": "LL-Q1860 (eng)-Nattes à chat-old.wav"
     },
     "on": {
       "author": "Dvortygirl",
@@ -8344,6 +8808,18 @@
       "sha256": "930505c1889e160dd4aeeecf293ad0e0f2953d1a26140e60d447fc4dbba16a97",
       "source": "LL-Q1860 (eng)-Wodencafe-pack.wav"
     },
+    "package": {
+      "author": "Neskaya",
+      "file": "words/package.mp3",
+      "gain": -3.7,
+      "gate": -61.2,
+      "lead": 260,
+      "matches": "package",
+      "mos": 3.2,
+      "pesq": 3.28,
+      "sha256": "ea15aa7322e6efdf61cb6754454c61b935b2961eaf274508c40ea9bdac40b8e9",
+      "source": "En-us-package.ogg"
+    },
     "page": {
       "author": "Dvortygirl",
       "file": "words/page.mp3",
@@ -8367,6 +8843,17 @@
       "pesq": 3.65,
       "sha256": "2d5435c2e4e19bbec6cacbd9a3f14ca6ae15791189c6897ea55881c69c90b979",
       "source": "En-us-pain.ogg"
+    },
+    "pair": {
+      "author": "Dvortygirl",
+      "file": "words/pair.mp3",
+      "gain": -4.2,
+      "gate": -62.3,
+      "matches": "pair",
+      "mos": 3.0,
+      "pesq": 3.65,
+      "sha256": "270c1cf57876fb89610e3ed96470131cc8855c80b49c5e2ba84d472c69a2fda2",
+      "source": "En-us-pair.ogg"
     },
     "pajamas": {
       "author": "Dvortygirl",
@@ -8547,6 +9034,18 @@
       "sha256": "28e9600738e03463464db0ea7c5d6746afd8faedb85e406d850aa5398e4af670",
       "source": "En-us-past.ogg"
     },
+    "past tense": {
+      "author": "Vealhurl",
+      "file": "words/past_tense.mp3",
+      "gain": 6.4,
+      "gate": -76.8,
+      "lead": 190,
+      "matches": "past tense",
+      "mos": 3.13,
+      "pesq": 1.76,
+      "sha256": "507372e4600f6d74b954cdc3c671079eb9b92b7dfc83d4aa1272f7f6ffa8b2e4",
+      "source": "LL-Q1860 (eng)-Vealhurl-past tense.wav"
+    },
     "patience": {
       "author": "Grendelkhan",
       "file": "words/patience.mp3",
@@ -8582,6 +9081,18 @@
       "pesq": 3.09,
       "sha256": "4a43f47ff378b2e3d8ddea670b33391cb94a5a5ff59c698c1a195c170c3991e6",
       "source": "LL-Q1860 (eng)-Wodencafe-peace.wav"
+    },
+    "peaceful": {
+      "author": "Grendelkhan",
+      "file": "words/peaceful.mp3",
+      "gain": 6.1,
+      "gate": -79.3,
+      "lead": 140,
+      "matches": "peaceful",
+      "mos": 3.16,
+      "pesq": 3.42,
+      "sha256": "76eb721a6011ecf1dee994d7671fe90cc1afc32cf050ddf774e4829d699ef4f0",
+      "source": "LL-Q1860 (eng)-Grendelkhan-peaceful.wav"
     },
     "peel": {
       "author": "Wodencafe",
@@ -8700,6 +9211,19 @@
       "sha256": "326e5d2b56fcbb2fe9b043ead17fd0fd59e4ccf781dc82fc8e17cb9ebde99681",
       "source": "En-us-picture.ogg"
     },
+    "piece": {
+      "author": "Back ache",
+      "cap": 0.1,
+      "file": "words/piece.mp3",
+      "gain": 4.2,
+      "gate": -79.6,
+      "lead": 70,
+      "matches": "piece",
+      "mos": 2.95,
+      "pesq": 3.56,
+      "sha256": "075d68f946ad72eab6dbd4ec71c80c456918e3ccc64158846ace6e9a904828ff",
+      "source": "LL-Q1860 (eng)-Back ache-piece.wav"
+    },
     "pill": {
       "author": "Dvortygirl",
       "file": "words/pill.mp3",
@@ -8772,6 +9296,18 @@
       "sha256": "fbf6dc21daaa744fb7d299e7a853b6a35afe445e0b2ffdabef4d6a9a16399865",
       "source": "En-us-plant.ogg"
     },
+    "plastic": {
+      "author": "Grendelkhan",
+      "file": "words/plastic.mp3",
+      "gain": 3.0,
+      "gate": -76.6,
+      "lead": 190,
+      "matches": "plastic",
+      "mos": 2.63,
+      "pesq": 2.85,
+      "sha256": "6ee00519190c2830fda6e210426c44ddbf47761d978578335f4067acc75b78ea",
+      "source": "LL-Q1860 (eng)-Grendelkhan-plastic.wav"
+    },
     "plate": {
       "author": "Dvortygirl",
       "file": "words/plate.mp3",
@@ -8843,6 +9379,18 @@
       "sha256": "0a8cabba909fe3798b95033921b9f997b2b300877af46266ed64160a1d3080c0",
       "source": "LL-Q1860 (eng)-Wodencafe-police.wav"
     },
+    "police officer": {
+      "author": "Vealhurl",
+      "file": "words/police_officer.mp3",
+      "gain": 4.1,
+      "gate": -74.2,
+      "lead": 140,
+      "matches": "police officer",
+      "mos": 3.33,
+      "pesq": 3.34,
+      "sha256": "88c61c23e9dbae2599f0ed4ecf68850aceb1c0b1ce2647b954738cd0d4645b93",
+      "source": "LL-Q1860 (eng)-Vealhurl-police officer.wav"
+    },
     "political party": {
       "author": "Association Shtooka, Judith Franck",
       "end": 1860,
@@ -8904,6 +9452,17 @@
       "pesq": 3.66,
       "sha256": "a84a0c872070396b45c9d4fb042c9467b5cd560d4b456e1b4c969c801ece2ef5",
       "source": "LL-Q1860 (eng)-Back ache-positive.wav"
+    },
+    "possible": {
+      "author": "Dvortygirl",
+      "file": "words/possible.mp3",
+      "gain": 0.8,
+      "gate": -57.7,
+      "matches": "possible",
+      "mos": 2.82,
+      "pesq": 4.02,
+      "sha256": "9d7acdd5f86c771e53bce4bceb80dbae4200fe86bc7e715ac0997a03280ce30b",
+      "source": "En-us-possible.ogg"
     },
     "post office": {
       "author": "Berrely",
@@ -8997,6 +9556,18 @@
       "pesq": 2.87,
       "sha256": "e701c10b5ebdb94a51b7b7d24809cd6e50e51c97f79f81d2b728f6947c5a9ef5",
       "source": "LL-Q1860 (eng)-Wodencafe-present.wav"
+    },
+    "present tense": {
+      "author": "Vealhurl",
+      "file": "words/present_tense.mp3",
+      "gain": 6.7,
+      "gate": -77.4,
+      "lead": 150,
+      "matches": "present tense",
+      "mos": 3.04,
+      "pesq": 2.56,
+      "sha256": "65eb37aad7fd1fb02b1092f702ad6d0c3dc9d8f2e3d360b4d2788968ae813a4c",
+      "source": "LL-Q1860 (eng)-Vealhurl-present tense.wav"
     },
     "president": {
       "author": "Dvortygirl",
@@ -9281,6 +9852,18 @@
       "sha256": "ba2b5f2698e2521070f1874a454beebc4a72a77e5e6eca7605cbbc1be73054ad",
       "source": "En-us-real.ogg"
     },
+    "really": {
+      "author": "Dvortygirl",
+      "file": "words/really.mp3",
+      "gain": 0.6,
+      "gate": -59.1,
+      "lead": 90,
+      "matches": "really",
+      "mos": 2.94,
+      "pesq": 2.87,
+      "sha256": "0acf88b733c969e3254bd39e73e6eaf7bef69a65f7de1e1ac05920a38ce92e57",
+      "source": "En-us-really.ogg"
+    },
     "receipt": {
       "author": "Dvortygirl",
       "file": "words/receipt.mp3",
@@ -9303,6 +9886,18 @@
       "pesq": 3.46,
       "sha256": "544f1dc32349cf995ce7d3f568d22e6f4157e831d4e2eb57fb4b8326aa0c49fb",
       "source": "En-us-receive.ogg"
+    },
+    "recipe": {
+      "author": "Dvortygirl",
+      "file": "words/recipe.mp3",
+      "gain": -2.5,
+      "gate": -61.3,
+      "lead": 230,
+      "matches": "recipe",
+      "mos": 2.86,
+      "pesq": 3.23,
+      "sha256": "fb14b7461c38d7c02ec5ec75b863b9caf2e0e82cfc64c846bf4611cc9bf33d76",
+      "source": "En-us-recipe.ogg"
     },
     "recover": {
       "author": "Dvortygirl",
@@ -9423,6 +10018,18 @@
       "pesq": 2.29,
       "sha256": "713c2804cd887e8f05e08b2cb19328cb8944f53f7f9a660cad84496c54a3baad",
       "source": "LL-Q1860 (eng)-Vealhurl-remote control.wav"
+    },
+    "rent": {
+      "author": "Dvortygirl",
+      "file": "words/rent.mp3",
+      "gain": -4.9,
+      "gate": -59.6,
+      "lead": 250,
+      "matches": "rent",
+      "mos": 2.92,
+      "pesq": 3.47,
+      "sha256": "6817aff95b1c1b313d32db1859d075ff25154668f8cdcef5ae69afc471f23768",
+      "source": "En-us-rent.ogg"
     },
     "repair": {
       "author": "Neskaya",
@@ -9602,6 +10209,17 @@
       "sha256": "94652752edc79c1960e0e6f408847abee2ccc653d7590360a0ad8a405bbcf9c2",
       "source": "En-us-room.ogg"
     },
+    "round": {
+      "author": "Dvortygirl",
+      "file": "words/round.mp3",
+      "gain": -4.0,
+      "gate": -62.2,
+      "matches": "round",
+      "mos": 3.2,
+      "pesq": 3.75,
+      "sha256": "d909d5037e41d39a394e70ee00a6cd3ce615bae599e81075e028e5dda1671350",
+      "source": "En-us-round.ogg"
+    },
     "résumé": {
       "author": "Neøn",
       "file": "words/ru00e9sumu00e9.mp3",
@@ -9613,6 +10231,17 @@
       "pesq": 1.79,
       "sha256": "4a2ba66ae3345fce5e708f65cf64135ed1114f9cf48435f3bc8b389b7a44957e",
       "source": "LL-Q1860 (eng)-Neøn-résumé.wav"
+    },
+    "sad": {
+      "author": "Dvortygirl",
+      "file": "words/sad.mp3",
+      "gain": -4.6,
+      "gate": -63.5,
+      "matches": "sad",
+      "mos": 2.76,
+      "pesq": 3.62,
+      "sha256": "2d2c2e21dce6eac7f4f6ab7a44ef8eeca3d1409cb4316aad34b23e88370f297c",
+      "source": "En-us-sad.ogg"
     },
     "sadness": {
       "author": "Neskaya",
@@ -9921,6 +10550,18 @@
       "sha256": "3398dc984814f85a32d91e795fc0d73852f675d91a4efbde24752968c899c2a2",
       "source": "En-us-shave.ogg"
     },
+    "she": {
+      "author": "Wodencafe",
+      "file": "words/she.mp3",
+      "gain": 11.2,
+      "gate": -81.3,
+      "lead": 100,
+      "matches": "she",
+      "mos": 3.03,
+      "pesq": 3.16,
+      "sha256": "db205c6255d7f68303c99699d91275693e396b396af6669bb0475ec6cdc9e3d6",
+      "source": "LL-Q1860 (eng)-Wodencafe-she.wav"
+    },
     "sheep": {
       "author": "Dvortygirl",
       "file": "words/sheep.mp3",
@@ -10144,6 +10785,18 @@
       "pesq": 3.39,
       "sha256": "38431efe4d05283106d7db4b650e06e87d2ca7dc5fbf7bb7dc27e91083429857",
       "source": "LL-Q1860 (eng)-Grendelkhan-signature.wav"
+    },
+    "silent": {
+      "author": "Dvortygirl",
+      "file": "words/silent.mp3",
+      "gain": 3.2,
+      "gate": -68.5,
+      "lead": 70,
+      "matches": "silent",
+      "mos": 2.66,
+      "pesq": 3.23,
+      "sha256": "f2c0fc0cbf39450fa4c8b60fc44c755176d9ae4780f01fdf0de3c9cc0eecd3ea",
+      "source": "En-us-silent.ogg"
     },
     "similar": {
       "author": "Wodencafe",
@@ -10428,6 +11081,18 @@
       "sha256": "861cf85b255642c46cf972c8764afea859bbbd608c573dc1f460002fe61f3c3c",
       "source": "LL-Q1860 (eng)-Grendelkhan-soap.wav"
     },
+    "soccer": {
+      "author": "StalJosA",
+      "file": "words/soccer.mp3",
+      "gain": -1.3,
+      "gate": -90.9,
+      "lead": 190,
+      "matches": "soccer",
+      "mos": 2.72,
+      "pesq": 2.93,
+      "sha256": "32b086062e32e3532322262fb142c920140e4419f9e2b5ca54424391cd0857d1",
+      "source": "LL-Q1860 (eng)-StalJosA-Soccer.wav"
+    },
     "sock": {
       "author": "Nattes à chat",
       "end": 870,
@@ -10643,6 +11308,19 @@
       "sha256": "7e09410d1e25a98082631fc1e912cb40cfa7482795a3164748fdea90002160ca",
       "source": "En-us-speaker.ogg"
     },
+    "spicy": {
+      "author": "Vealhurl",
+      "cap": 1.7,
+      "file": "words/spicy.mp3",
+      "gain": 12.0,
+      "gate": -75.6,
+      "lead": 20,
+      "matches": "spicy",
+      "mos": 2.05,
+      "pesq": 1.74,
+      "sha256": "8b2db4ed43d2ad3700765fac7343d78e3f0cc928b89a091be50fa16a71aa8154",
+      "source": "LL-Q1860 (eng)-Vealhurl-spicy.wav"
+    },
     "splint": {
       "author": "Sylvanmoon",
       "file": "words/splint.mp3",
@@ -10690,6 +11368,30 @@
       "sha256": "668a8ac6591f2aa60e68ee417de5e75f4abb8e42ed5e4c47dc473e1ae653dbaf",
       "source": "En-us-sport.ogg"
     },
+    "spring": {
+      "author": "Dvortygirl",
+      "file": "words/spring.mp3",
+      "gain": -1.4,
+      "gate": -61.9,
+      "lead": 20,
+      "license": "Public domain",
+      "matches": "spring",
+      "mos": 2.93,
+      "pesq": 3.7,
+      "sha256": "7d2325e470d1d2d035539c0a842a43bb3ab523019125e139d3aa0721f3513978",
+      "source": "En-us-spring.ogg"
+    },
+    "square": {
+      "author": "Dvortygirl",
+      "file": "words/square.mp3",
+      "gain": -0.2,
+      "gate": -64.5,
+      "matches": "square",
+      "mos": 2.9,
+      "pesq": 3.49,
+      "sha256": "7d4b00b20e2761234c2deab3f981e01dcb24abacf7d91dd57c022a2ef54316d2",
+      "source": "En-us-square.ogg"
+    },
     "stairs": {
       "author": "Dvortygirl",
       "file": "words/stairs.mp3",
@@ -10712,6 +11414,17 @@
       "pesq": 2.59,
       "sha256": "aed388a1e2e506a1d3a3612a846930b5203e9837b235d1f57415deb6fef84887",
       "source": "LL-Q1860 (eng)-Vealhurl-stall.wav"
+    },
+    "stamp": {
+      "author": "Association Shtooka, Judith Franck",
+      "file": "words/stamp.mp3",
+      "gain": -1.6,
+      "gate": -69.2,
+      "matches": "stamp",
+      "mos": 2.79,
+      "pesq": 3.67,
+      "sha256": "468f42d3c8965432c0876b1883544028cfd0603f186d172fbe82933057ba8a3b",
+      "source": "En-uk-stamp.ogg"
     },
     "stand": {
       "author": "Dvortygirl",
@@ -10736,6 +11449,18 @@
       "pesq": 2.46,
       "sha256": "95f6e0384f3fc6bb342186bfee227100e2dedc497240ef137f9297777ba5cdf5",
       "source": "LL-Q1860 (eng)-Wodencafe-star.wav"
+    },
+    "steal": {
+      "author": "Wodencafe",
+      "file": "words/steal.mp3",
+      "gain": 8.6,
+      "gate": -68.9,
+      "lead": 150,
+      "matches": "steal",
+      "mos": 2.97,
+      "pesq": 2.69,
+      "sha256": "3758e547f3c35fe3cb1958f8a0a6bb8c6e49f69bd44c71fc693f198c8be71ce9",
+      "source": "LL-Q1860 (eng)-Wodencafe-steal.wav"
     },
     "stick": {
       "author": "Wodencafe",
@@ -10950,6 +11675,18 @@
       "sha256": "eb0f1bbedcac811c3dcbdbf47e562ef036d6a4e1a062796f65f0e47a25186077",
       "source": "En-us-suit.ogg"
     },
+    "summer": {
+      "author": "Wodencafe",
+      "file": "words/summer.mp3",
+      "gain": 6.9,
+      "gate": -68.6,
+      "lead": 120,
+      "matches": "summer",
+      "mos": 3.05,
+      "pesq": 3.15,
+      "sha256": "272e30ef98549ec722de5c3aa2deb808b55d8646142e2ed440bb7284476f5da1",
+      "source": "LL-Q1860 (eng)-Wodencafe-summer.wav"
+    },
     "sun": {
       "author": "Dvortygirl",
       "file": "words/sun.mp3",
@@ -11045,6 +11782,18 @@
       "sha256": "ffe2f87779bb76975b0a6f039806aa970292556d472f62ba82d7d0c32139aafa",
       "source": "En-us-swim.ogg"
     },
+    "swimming pool": {
+      "author": "Persent101",
+      "file": "words/swimming_pool.mp3",
+      "gain": 8.9,
+      "gate": -84.1,
+      "lead": 140,
+      "matches": "swimming pool",
+      "mos": 2.85,
+      "pesq": 2.65,
+      "sha256": "aae4bce13706e27d020d1fa6db0282eea34f2262b089e34118f18a6a568251e4",
+      "source": "LL-Q1860 (eng)-Persent101-swimming pool.wav"
+    },
     "swimsuit": {
       "author": "Wodencafe",
       "file": "words/swimsuit.mp3",
@@ -11116,6 +11865,18 @@
       "pesq": 2.64,
       "sha256": "dd18de05ea1b202cb428894d7e32a3d9b3cf34a3f08ae6564ca4e2ab3e4f0a1b",
       "source": "LL-Q1860 (eng)-Wodencafe-talk.wav"
+    },
+    "tall": {
+      "author": "Dvortygirl",
+      "file": "words/tall.mp3",
+      "gain": -1.5,
+      "gate": -60.5,
+      "lead": 40,
+      "matches": "tall",
+      "mos": 2.99,
+      "pesq": 3.83,
+      "sha256": "296f6ecbbf5b5c238b3b5258886f3ce092f6af6c6f83f18c23a9b2d8e7c9452a",
+      "source": "En-us-tall.ogg"
     },
     "taste": {
       "author": "Dvortygirl",
@@ -11244,6 +12005,18 @@
       "sha256": "0606fb188efb733dacd6cf3dcc54239577a5dccaab34706c1c1883aa1fb9704f",
       "source": "En-us-television.ogg"
     },
+    "tell": {
+      "author": "Wodencafe",
+      "file": "words/tell.mp3",
+      "gain": 8.3,
+      "gate": -84.8,
+      "lead": 180,
+      "matches": "tell",
+      "mos": 3.15,
+      "pesq": 3.72,
+      "sha256": "77b043f54f03798ba33c66d57ae3faa4bcc3c6423a59d98a7c03ac870f4ed28f",
+      "source": "LL-Q1860 (eng)-Wodencafe-tell.wav"
+    },
     "tendon": {
       "author": "Sylvanmoon",
       "file": "words/tendon.mp3",
@@ -11349,6 +12122,54 @@
       "pesq": 3.51,
       "sha256": "0c7f292c7b3afc81ea5ca0b63a88b57dd7185596680ad1144382877170ab910a",
       "source": "LL-Q1860 (eng)-Wodencafe-they.wav"
+    },
+    "thief": {
+      "author": "Wodencafe",
+      "file": "words/thief.mp3",
+      "gain": 9.8,
+      "gate": -70.0,
+      "lead": 70,
+      "matches": "thief",
+      "mos": 3.04,
+      "pesq": 2.14,
+      "sha256": "993f7bd24d72e61541737eb785c5f0c66303a6c5d11e986708bcda1c027a68cb",
+      "source": "LL-Q1860 (eng)-Wodencafe-thief.wav"
+    },
+    "thieves": {
+      "author": "Grendelkhan",
+      "file": "words/thieves.mp3",
+      "gain": 5.2,
+      "gate": -74.2,
+      "lead": 180,
+      "matches": "thieves",
+      "mos": 2.87,
+      "pesq": 3.42,
+      "sha256": "90faadc644b948297bf24d8ba28246ac19e906e47d9cb3ed6bb527d4a1e3f4e0",
+      "source": "LL-Q1860 (eng)-Grendelkhan-thieves.wav"
+    },
+    "thin": {
+      "author": "Opsylac",
+      "file": "words/thin.mp3",
+      "gain": 6.0,
+      "gate": -81.8,
+      "lead": 160,
+      "matches": "thin",
+      "mos": 2.7,
+      "pesq": 4.1,
+      "sha256": "140fe672d931a2a3be6c5bd59dde6f713de38cb399e9eb6ffdcc2f67ef5ab3de",
+      "source": "LL-Q1860 (eng)-Opsylac-thin.wav"
+    },
+    "thing": {
+      "author": "Wodencafe",
+      "file": "words/thing.mp3",
+      "gain": 8.5,
+      "gate": -83.7,
+      "lead": 70,
+      "matches": "thing",
+      "mos": 2.88,
+      "pesq": 3.42,
+      "sha256": "110b621db33aa7128175ad59b79b7da43286de3e36b74e6aaba8c2604f3e5b89",
+      "source": "LL-Q1860 (eng)-Wodencafe-thing.wav"
     },
     "think": {
       "author": "Back ache",
@@ -11528,6 +12349,19 @@
       "sha256": "ef2160f336227689f7a85ec4151a25a9354e3bf4cbc59c629c87320cc1c53f39",
       "source": "En-uk-to ask.ogg"
     },
+    "to be": {
+      "author": "Association Shtooka, Judith Franck",
+      "end": 1180,
+      "file": "words/to_be.mp3",
+      "gain": -0.8,
+      "gate": -73.3,
+      "lead": 230,
+      "matches": "to be",
+      "mos": 2.49,
+      "pesq": 3.54,
+      "sha256": "53dffb0c1092ba1640b27078bda2d92d0e6ae29dbcb41f5d3d66595b3409a147",
+      "source": "En-uk-to be.ogg"
+    },
     "to bring": {
       "author": "Association Shtooka, Judith Franck",
       "end": 1250,
@@ -11603,6 +12437,32 @@
       "pesq": 3.31,
       "sha256": "0520d24890aef002212b882c477d92271712e9b9d767408dd1bb6b749be35c4b",
       "source": "LL-Q1860 (eng)-Wodencafe-to count.wav"
+    },
+    "to do": {
+      "author": "Association Shtooka, Judith Franck",
+      "end": 1170,
+      "file": "words/to_do.mp3",
+      "gain": -1.5,
+      "gate": -67.7,
+      "lead": 220,
+      "matches": "to do",
+      "mos": 2.85,
+      "pesq": 2.85,
+      "sha256": "3614aeb02a9196ff71fa3d2f3ae310c1a722d25c9682f8e1e97e27e74a59de5e",
+      "source": "En-uk-to do.ogg"
+    },
+    "to draw": {
+      "author": "Association Shtooka, Judith Franck",
+      "end": 1260,
+      "file": "words/to_draw.mp3",
+      "gain": -2.4,
+      "gate": -70.4,
+      "lead": 270,
+      "matches": "to draw",
+      "mos": 3.18,
+      "pesq": 4.04,
+      "sha256": "39c840382319756406a0223b860222df02f75c2980fc41a1e7baa5f2a71f8b6a",
+      "source": "En-uk-to draw.ogg"
     },
     "to drink": {
       "author": "Wodencafe",
@@ -12141,6 +13001,18 @@
       "sha256": "2e65638fdf2589a4b8ab20759147c4e145f9d46437101e8d39515e8a0aa592c9",
       "source": "En-us-truck.ogg"
     },
+    "true": {
+      "author": "Dvortygirl",
+      "file": "words/true.mp3",
+      "gain": 0.7,
+      "gate": -67.3,
+      "lead": 100,
+      "matches": "true",
+      "mos": 3.32,
+      "pesq": 3.47,
+      "sha256": "08d65d35b000829767ba7efbbd8e7bb88c4929c61d9cf868dea507abb3a7049e",
+      "source": "En-us-true.ogg"
+    },
     "turn": {
       "author": "Dvortygirl",
       "end": 1130,
@@ -12153,6 +13025,19 @@
       "pesq": 3.15,
       "sha256": "0e468037de95e6cf9308c40af7a41573ffd8e41d17c40cdcdc0dbc02f487020e",
       "source": "En-us-turn.ogg"
+    },
+    "ugly": {
+      "author": "Wodencafe",
+      "cap": 0.1,
+      "file": "words/ugly.mp3",
+      "gain": 8.8,
+      "gate": -68.8,
+      "lead": 190,
+      "matches": "ugly",
+      "mos": 3.04,
+      "pesq": 2.66,
+      "sha256": "e844101e98e4bb6e07ee7f3c4c31b69d7aae8c028eba8a02f3a5d425870e536d",
+      "source": "LL-Q1860 (eng)-Wodencafe-ugly.wav"
     },
     "umbrella": {
       "author": "Dvortygirl",
@@ -12618,16 +13503,16 @@
       "source": "En-us-way.ogg"
     },
     "we": {
-      "author": "Robust Footman",
+      "author": "Wodencafe",
       "file": "words/we.mp3",
-      "gain": 9.9,
-      "gate": -97.6,
-      "lead": 140,
+      "gain": 6.5,
+      "gate": -68.6,
+      "lead": 190,
       "matches": "we",
-      "mos": 3.17,
-      "pesq": 3.54,
-      "sha256": "3ea0c3249fdd3034d8856bb7d9f589fc641640992e03ba343ef7da4b18e07179",
-      "source": "LL-Q1860 (eng)-Robust Footman-we.wav"
+      "mos": 3.02,
+      "pesq": 2.77,
+      "sha256": "92628de293bbce4cb8f49e10bc80ca3d865133d5716b2d01311138ce16676f2f",
+      "source": "LL-Q1860 (eng)-Wodencafe-we.wav"
     },
     "weak": {
       "author": "Back ache",
@@ -12738,16 +13623,17 @@
       "source": "LL-Q1860 (eng)-Back ache-west.wav"
     },
     "what": {
-      "author": "Opsylac",
+      "author": "Back ache",
+      "cap": 0.1,
       "file": "words/what.mp3",
-      "gain": 6.4,
-      "gate": -83.1,
-      "lead": 200,
+      "gain": 7.0,
+      "gate": -87.3,
+      "lead": 180,
       "matches": "what",
-      "mos": 3.07,
-      "pesq": 3.64,
-      "sha256": "5522184ab6e15737f2f07d08ee390ea30bb272f572b6978ef0bf0b07a7e81eb3",
-      "source": "LL-Q1860 (eng)-Opsylac-what.wav"
+      "mos": 2.9,
+      "pesq": 3.29,
+      "sha256": "6d78534d00f0ceee7346888f99e7263b7597474b7a87572e34e56ec2e250a6df",
+      "source": "LL-Q1860 (eng)-Back ache-What.wav"
     },
     "what is your name": {
       "author": "Scelultrix",
@@ -12870,6 +13756,18 @@
       "sha256": "06f15a2c5fe23bfd07324ad38c09c91b2c996e1251b5cb835a7ee56aab9ca7d9",
       "source": "En-us-wife.ogg"
     },
+    "win": {
+      "author": "Dvortygirl",
+      "file": "words/win.mp3",
+      "gain": -0.7,
+      "gate": -61.5,
+      "lead": 40,
+      "matches": "win",
+      "mos": 2.55,
+      "pesq": 3.61,
+      "sha256": "7c77bae6114dad59696a05d8b5c2f6105f8f378922f2e90bcbf0957db8bbb891",
+      "source": "En-us-win.ogg"
+    },
     "wind": {
       "author": "Back ache",
       "file": "words/wind.mp3",
@@ -12893,6 +13791,17 @@
       "pesq": 3.25,
       "sha256": "65a8d4ed4e51c74871eed452730982147d5359aafa7a4ab6d48601ec8a6cc5b0",
       "source": "En-us-window.ogg"
+    },
+    "winter": {
+      "author": "Dvortygirl",
+      "file": "words/winter.mp3",
+      "gain": 2.5,
+      "gate": -56.1,
+      "matches": "winter",
+      "mos": 2.92,
+      "pesq": 3.04,
+      "sha256": "4d3e5d70ac02b6e3c822bd8f2fcd2554c3d8ab2daed17efa6226ae8d83a9a48b",
+      "source": "En-us-winter.ogg"
     },
     "with": {
       "author": "Dvortygirl",
@@ -13035,6 +13944,17 @@
       "sha256": "d2d0bb9867c7921ec829b0a525fabeed90398341bc63e2a039620604cd3b2401",
       "source": "LL-Q1860 (eng)-Arlo Barnes-wound.wav"
     },
+    "wrong": {
+      "author": "Muke",
+      "file": "words/wrong.mp3",
+      "gain": -5.9,
+      "lead": 290,
+      "matches": "wrong",
+      "mos": 2.71,
+      "pesq": 3.25,
+      "sha256": "22b304813972a2a4c572099d8d904d09a23e02b4d6d5c0f12096647660470d42",
+      "source": "En-us-wrong.ogg"
+    },
     "yawn": {
       "author": "Dvortygirl",
       "file": "words/yawn.mp3",
@@ -13096,16 +14016,16 @@
       "source": "En-us-yesterday.ogg"
     },
     "you": {
-      "author": "Robust Footman",
+      "author": "Wodencafe",
       "file": "words/you.mp3",
-      "gain": 5.5,
-      "gate": -89.1,
-      "lead": 90,
+      "gain": 7.4,
+      "gate": -71.0,
+      "lead": 190,
       "matches": "you",
-      "mos": 3.04,
-      "pesq": 3.23,
-      "sha256": "00ce35ef1f4e9469ee8484d47bbb8025dc9b88f3994289cf745c501aa53ffb7f",
-      "source": "LL-Q1860 (eng)-Robust Footman-you.wav"
+      "mos": 3.09,
+      "pesq": 2.41,
+      "sha256": "8a538b3e5c77e05a9acd3c0c8682aff967bcbe0121610e44313e6e03f559b96e",
+      "source": "LL-Q1860 (eng)-Wodencafe-you.wav"
     },
     "you all": {
       "author": "Sayoxime",
@@ -13167,16 +14087,17 @@
       "source": "LL-Q1860 (eng)-Qwertygiy-zip code.wav"
     },
     "zipper": {
-      "author": "NaomiAmethyst",
+      "author": "Arlo Barnes",
+      "cap": 1.0,
       "file": "words/zipper.mp3",
-      "gain": 7.7,
-      "gate": -73.0,
-      "lead": 100,
+      "gain": 13.7,
+      "gate": -89.3,
+      "lead": 80,
       "matches": "zipper",
-      "mos": 3.09,
-      "pesq": 2.01,
-      "sha256": "d4da3281f5412af5a93536089f48b0e3dff66a6500850f915f7681b0dcdd6d1c",
-      "source": "LL-Q1860 (eng)-NaomiAmethyst-zipper.wav"
+      "mos": 2.79,
+      "pesq": 3.06,
+      "sha256": "6e5df4c3e4ed96edba76754e2b62c2189b65682c091969318dc1f4449be1f80d",
+      "source": "LL-Q1860 (eng)-Arlo Barnes-zipper.wav"
     }
   }
 }
