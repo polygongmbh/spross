@@ -37,14 +37,7 @@
   "components": ["to-take-shower"]
  },
  { "slug": "the-bathroom-is-occupied", "kind": "phrase", "emoji": "🚽", "components": [] },
- { "slug": "the-laundry-is-done", "kind": "phrase", "emoji": "✅", "components": ["laundry"] },
  { "slug": "wheres-my-towel", "kind": "phrase", "components": ["towel"], "emoji": "🧖" },
- {
-  "slug": "can-you-hang-the-laundry",
-  "kind": "phrase",
-  "components": ["laundry", "to-hang-up-laundry"],
-  "emoji": "👕"
- },
  {
   "slug": "dont-forget-to-brush-teeth",
   "kind": "phrase",

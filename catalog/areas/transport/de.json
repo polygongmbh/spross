@@ -44,7 +44,6 @@
   "how-much-is-the-fare": { "text": "Wie hoch ist der Fahrpreis?", "accepts": ["Was kostet die Fahrt?"] },
   "the-bus-has-already-departed": { "text": "Der Bus ist schon abgefahren." },
   "my-parents-are-coming-by-train": { "text": "Meine Eltern kommen mit dem Zug.", "orders": ["Mit dem Zug kommen meine Eltern."] },
-  "tire": { "text": "Reifen", "grammar": { "article": "der", "plural": "=" } },
-  "my-car-has-four-tires": { "text": "Mein Auto hat vier Reifen." }
+  "tire": { "text": "Reifen", "grammar": { "article": "der", "plural": "=" } }
  }
 }

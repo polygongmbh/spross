@@ -55,7 +55,6 @@
   "see-you-later": { "text": "Bis später!" },
   "welcome-home": { "text": "Willkommen zu Hause!" },
   "take-off-your-shoes": { "text": "Zieh deine Schuhe aus." },
-  "ringing": { "text": "Es klingelt.", "accepts": ["Es läutet."] },
-  "id-like-to-send-a-package": { "text": "Ich möchte ein Paket schicken." }
+  "ringing": { "text": "Es klingelt.", "accepts": ["Es läutet."] }
  }
 }

@@ -39,7 +39,6 @@
   "did-you-set-the-alarm": { "text": "Umeweka saa ya kengele?" },
   "i-love-you": { "text": "Nakupenda." },
   "i-have-to-rest": { "text": "Lazima nipumzike.", "accepts": ["Ninahitaji kupumzika."] },
-  "soft-mattress": { "text": "godoro laini", "forms": { "pl": "magodoro laini" } },
   "cant-you-fall-asleep": { "text": "Huwezi kupata usingizi?", "accepts": ["Huwezi kusinzia?", "Huwezi kulala usingizi?"] },
   "the-children-are-already-asleep": {
    "text": "Watoto wameshalala.",

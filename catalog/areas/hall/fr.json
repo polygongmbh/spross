@@ -81,7 +81,6 @@
   },
   "see-you-later": { "text": "À plus tard !", "teaches": ["À tout à l'heure !", "À plus !", "À bientôt !"] },
   "welcome-home": { "text": "Bienvenue à la maison !" },
-  "ringing": { "text": "Ça sonne." },
-  "id-like-to-send-a-package": { "text": "Je voudrais envoyer un colis." }
+  "ringing": { "text": "Ça sonne." }
  }
 }

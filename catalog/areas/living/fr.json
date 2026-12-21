@@ -92,7 +92,6 @@
    "accepts": ["Les rideaux sont devant la fenêtre."],
    "orders": ["Devant la fenêtre pendent les rideaux."]
   },
-  "the-window-is-closed": { "text": "La fenêtre est fermée." },
   "the-window-is-open": { "text": "La fenêtre est ouverte." },
   "the-remote-is-on-the-sofa": { "text": "La télécommande est sur le canapé." },
   "children-turn-off-the-tv": {

@@ -76,7 +76,6 @@
   },
   "see-you-later": { "text": "¡Nos vemos luego!", "accepts": ["¡Hasta luego!", "¡Hasta después!", "¡Nos vemos!"] },
   "welcome-home": { "text": "¡Bienvenido a casa!", "forms": { "f": "¡Bienvenida a casa!" } },
-  "ringing": { "text": "Está sonando.", "accepts": ["Suena."] },
-  "id-like-to-send-a-package": { "text": "Quería enviar un paquete.", "accepts": ["Quisiera enviar un paquete."] }
+  "ringing": { "text": "Está sonando.", "accepts": ["Suena."] }
  }
 }

@@ -62,7 +62,6 @@
   "hurry-were-late": { "text": "Rapidu, ni malfruas!", "accepts": ["Rapidu, ni jam malfruas!"] },
   "see-you-later": { "text": "Ĝis poste!", "accepts": ["Ĝis baldaŭ!"] },
   "welcome-home": { "text": "Bonvenon hejmen!" },
-  "ringing": { "text": "Sonoras." },
-  "id-like-to-send-a-package": { "text": "Mi ŝatus sendi pakaĵon." }
+  "ringing": { "text": "Sonoras." }
  }
 }

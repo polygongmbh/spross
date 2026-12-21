@@ -42,7 +42,6 @@
   "see-you-later": { "text": "See you later!" },
   "welcome-home": { "text": "Welcome home!" },
   "take-off-your-shoes": { "text": "Take off your shoes." },
-  "ringing": { "text": "It's ringing.", "accepts": ["It is ringing."] },
-  "id-like-to-send-a-package": { "text": "I'd like to send a package.", "accepts": ["I would like to send a package."] }
+  "ringing": { "text": "It's ringing.", "accepts": ["It is ringing."] }
  }
 }

@@ -22,7 +22,6 @@
   "my-throat-hurts-a-lot": { "text": "Mein Hals tut sehr weh." },
   "ive-had-a-fever-since-yesterday": { "text": "Ich habe seit gestern Fieber.", "orders": ["Seit gestern habe ich Fieber."] },
   "get-well-soon": { "text": "Gute Besserung!" },
-  "the-wound-hurts": { "text": "Die Wunde tut weh." },
   "i-hurt-myself-yesterday": { "text": "Ich habe mich gestern verletzt.", "orders": ["Gestern habe ich mich verletzt."] }
  }
 }

@@ -38,10 +38,6 @@
   "ask-the-teacher": { "text": "Muulize mwalimu." },
   "i-have-a-good-grade": { "text": "Nina alama nzuri." },
   "we-go-to-the-classroom": { "text": "Tunaenda darasani.", "orders": ["Darasani tunaenda."] },
-  "the-exam-is-already-corrected": {
-   "text": "Mtihani umeshasahihishwa.",
-   "notes": { "sw": "umeshasahihishwa = tayari umesahihishwa" }
-  },
   "mistake": { "text": "kosa", "forms": { "pl": "makosa" } },
   "to-be-wrong": { "text": "kukosea" },
   "look-up-the-word-in-the-dictionary": {

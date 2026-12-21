@@ -32,7 +32,6 @@
  { "slug": "to-send", "kind": "verb", "emoji": "📤" },
  { "slug": "to-use", "kind": "verb", "emoji": "🔧" },
  { "slug": "it-works", "kind": "phrase", "emoji": "✅", "components": [] },
- { "slug": "coffee-break", "kind": "phrase", "emoji": "☕", "components": ["to-take-break"] },
  { "slug": "i-have-a-lot-to-do", "kind": "phrase", "emoji": "📋", "components": [] },
  { "slug": "im-in-a-meeting", "kind": "phrase", "emoji": "👥", "components": [] },
  { "slug": "dont-disturb-me", "kind": "phrase", "emoji": "🤫", "components": [] },

@@ -47,7 +47,6 @@
   "emoji": "🪟",
   "components": ["curtain", "window"]
  },
- { "slug": "the-window-is-closed", "kind": "phrase", "emoji": "🪟", "components": ["window"] },
  { "slug": "the-window-is-open", "kind": "phrase", "emoji": "🪟", "components": ["window"] },
  {
   "slug": "the-remote-is-on-the-sofa",

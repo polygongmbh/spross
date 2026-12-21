@@ -24,6 +24,5 @@
   "components": ["fever"]
  },
  { "slug": "get-well-soon", "kind": "phrase", "emoji": "💐", "components": [] },
- { "slug": "the-wound-hurts", "kind": "phrase", "emoji": "🩸", "components": ["wound", "to-hurt"] },
  { "slug": "i-hurt-myself-yesterday", "kind": "phrase", "components": ["to-hurt-oneself"] }
 ]

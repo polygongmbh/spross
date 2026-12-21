@@ -35,9 +35,7 @@
   "to-blow-dry-hair": { "text": "суши́ти воло́сся" },
   "im-taking-a-quick-shower": { "text": "Я йду швиде́нько в душ.", "accepts": ["Я швиденько в душ."] },
   "the-bathroom-is-occupied": { "text": "У ва́нній за́йнято!", "orders": ["Зайнято у ванній!"] },
-  "the-laundry-is-done": { "text": "Прання́ гото́ве." },
   "wheres-my-towel": { "text": "Де мій рушни́к?" },
-  "can-you-hang-the-laundry": { "text": "Мо́жеш розві́сити біли́зну?", "orders": ["Білизну можеш розвісити?"] },
   "dont-forget-to-brush-teeth": { "text": "Не забу́дь почи́стити зу́би!", "orders": ["Не забудь зуби почистити!"] },
   "wash-your-hands": { "text": "Поми́й ру́ки." },
   "the-laundry-is-being-washed": {

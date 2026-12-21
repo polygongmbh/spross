@@ -22,7 +22,6 @@
   "campsite": { "text": "kambi", "grammar": { "plural": "=" } },
   "to-take-pictures": { "text": "kupiga picha" },
   "lets-go-to-the-beach": { "text": "Twende ufukweni!", "accepts": ["Twende pwani!"] },
-  "im-looking-for-a-hotel": { "text": "Natafuta hoteli." },
   "have-a-good-journey": { "text": "Safari njema!" },
   "i-want-vacation-next-week": {
    "text": "Ningependa kuchukua likizo wiki ijayo.",

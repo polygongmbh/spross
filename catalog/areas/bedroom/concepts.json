@@ -9,7 +9,6 @@
  { "slug": "alarm-clock", "kind": "noun", "emoji": "⏰", "depicts": true },
  { "slug": "to-make-bed", "kind": "verb", "emoji": "🛏️" },
  { "slug": "mattress", "kind": "noun" },
- { "slug": "soft-mattress", "kind": "noun", "emoji": "🛏️" },
  { "slug": "bedding", "kind": "noun", "emoji": "🧺" },
  { "slug": "pajamas", "kind": "noun", "emoji": "🩳" },
  { "slug": "to-yawn", "kind": "verb", "emoji": "🥱" },

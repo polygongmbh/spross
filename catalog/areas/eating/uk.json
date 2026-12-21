@@ -16,7 +16,6 @@
   "porridge": { "text": "ка́ша" },
   "im-hungry": { "text": "Я голо́дний.", "forms": { "f": "Я голо́дна." } },
   "whats-for-dinner": { "text": "Що на вече́рю?" },
-  "i-eat-rice-with-sauce": { "text": "Я їм рис із со́усом." },
   "the-food-is-ready": { "text": "Ї́жа гото́ва!" },
   "enjoy-your-meal": { "text": "Смачно́го!" }
  }

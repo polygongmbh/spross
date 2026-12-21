@@ -53,7 +53,6 @@
   "my-throat-hurts-a-lot": { "text": "J'ai très mal à la gorge.", "accepts": ["Ma gorge me fait très mal."] },
   "ive-had-a-fever-since-yesterday": { "text": "J'ai de la fièvre depuis hier.", "orders": ["Depuis hier, j'ai de la fièvre."] },
   "get-well-soon": { "text": "Bon rétablissement !", "accepts": ["Remets-toi vite !"] },
-  "the-wound-hurts": { "text": "La blessure fait mal.", "accepts": ["Ma blessure me fait mal."] },
   "i-hurt-myself-yesterday": {
    "text": "Je me suis blessé hier.",
    "forms": { "f": "Je me suis blessée hier." },

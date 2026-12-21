@@ -62,6 +62,7 @@ class PhraseVocabAuditTests {
         "en" to mapOf(
             "departs" to "depart", "arrives" to "arrive",  // 3. Person Singular
             "shows" to "show", "costs" to "cost",
+            "been" to "to be",                             // Partizip Perfekt
             "plates" to "plate", "notebooks" to "notebook", "chairs" to "chair", // Plural
         ),
         // --- Spanish ---------------------------------------------------------------

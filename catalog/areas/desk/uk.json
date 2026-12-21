@@ -37,7 +37,6 @@
   "the-laptop-wont-charge-anymore": { "text": "Ноутбу́к бі́льше не заряджа́ється." },
   "the-internet-is-gone": { "text": "Тут нема́є інтерне́ту.", "accepts": ["Інтерне́ту нема́є.", "Інтерне́т зник."] },
   "it-works": { "text": "Працю́є.", "accepts": ["Воно працює.", "Вже працює."] },
-  "coffee-break": { "text": "Пере́рва на ка́ву?" },
   "i-have-a-lot-to-do": { "text": "У ме́не бага́то справ." },
   "send-him-the-email": { "text": "Надішли йому імейл.", "orders": ["Надішли імейл йому."] },
   "pencil": { "text": "оліве́ць" },

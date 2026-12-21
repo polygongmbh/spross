@@ -49,7 +49,6 @@
    "accepts": ["Wir haben kein Internet.", "Das Internet ist weg."]
   },
   "it-works": { "text": "Es funktioniert.", "accepts": ["Es geht wieder."] },
-  "coffee-break": { "text": "Kaffeepause?" },
   "i-have-a-lot-to-do": { "text": "Ich habe viel zu tun." },
   "send-him-the-email": { "text": "Schick ihm die E-Mail." },
   "pencil": { "text": "Bleistift", "forms": { "pl": "die Bleistifte" }, "grammar": { "article": "der" } },

@@ -51,9 +51,7 @@
    "orders": ["Mi rapide iras duŝi min."]
   },
   "the-bathroom-is-occupied": { "text": "La banĉambro estas okupata!", "accepts": ["La necesejo estas okupata!"] },
-  "the-laundry-is-done": { "text": "La tolaĵo estas preta.", "accepts": ["La tolaĵo pretas."] },
   "wheres-my-towel": { "text": "Kie estas mia mantuko?", "orders": ["Kie mia mantuko estas?"] },
-  "can-you-hang-the-laundry": { "text": "Ĉu vi povas pendigi la tolaĵon?", "orders": ["Ĉu la tolaĵon vi povas pendigi?"] },
   "dont-forget-to-brush-teeth": {
    "text": "Ne forgesu brosi la dentojn!",
    "accepts": ["Ne forgesu brosi viajn dentojn!"],

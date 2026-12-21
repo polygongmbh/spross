@@ -14,12 +14,6 @@
  { "slug": "ugali", "kind": "noun" },
  { "slug": "im-hungry", "kind": "phrase", "emoji": "🤤", "components": ["hunger"] },
  { "slug": "whats-for-dinner", "kind": "phrase", "components": ["dinner"], "emoji": "🌆" },
- {
-  "slug": "i-eat-rice-with-sauce",
-  "kind": "phrase",
-  "emoji": "🍚",
-  "components": ["cooked-rice", "sauce"]
- },
- { "slug": "the-food-is-ready", "kind": "phrase", "emoji": "🍲", "components": ["to-eat"] },
+ { "slug": "the-food-is-ready", "kind": "phrase", "emoji": "🍲", "components": ["food"] },
  { "slug": "enjoy-your-meal", "kind": "phrase", "emoji": "🍽️" }
 ]

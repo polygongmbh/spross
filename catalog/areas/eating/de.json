@@ -27,7 +27,6 @@
   "ugali": { "text": "Maisbrei", "grammar": { "article": "der" } },
   "im-hungry": { "text": "Ich habe Hunger." },
   "whats-for-dinner": { "text": "Was gibt es zum Abendessen?", "accepts": ["Was gibt's zum Abendessen?"] },
-  "i-eat-rice-with-sauce": { "text": "Ich esse Reis mit Soße." },
   "the-food-is-ready": { "text": "Das Essen ist fertig!" },
   "enjoy-your-meal": { "text": "Guten Appetit!" }
  }

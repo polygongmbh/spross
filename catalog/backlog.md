@@ -52,8 +52,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 - Culture-bound concepts carry a loan only in their own language: audit the rest like `eating/ugali` (sw + de Maisbrei only) and `food/cassava` (sw, en, es, fr only) — every other language gets a native word or no realization, never a transliteration that teaches nothing.
 - sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
-- uk `the-exam-is-already-corrected` is built on `перевірити` (check) while the `to-correct`
-  component it unlocks from is `виправляти` (fix errors) — phrase and gate name different verbs.
 - fr nouns whose plural is not a plain + s carry no plural mark — `celebrations/gift` (cadeaux), `personal-details/zip-code` (codes postaux), `shopping/mall` (centres commerciaux), `grammar/case` and `materials/wood` (no `=`) — so the card cannot be read as "no plural shown means + s" (`rules/fr.json`).
 - Plural marks the rules sheets' check found missing: it `doctor/doctor` (medici) and `transport/tire` (pneumatici) carry no `forms.pl`; fr `admin/office-hours` and `working-hours` (`les horaires`) and en `clothes/underpants` and `market/scales` carry no `plural "only"`; en consonant + y nouns (`living/story`, `place/country`, `organs/artery`, `personal-details/nationality`, `admin/authority`, `emotions/worry`) carry no `forms.pl`; sw `sounds/radio` (`redio`) carries no `plural "="`.
 - uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.

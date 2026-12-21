@@ -38,7 +38,6 @@
   "ask-the-teacher": { "text": "Запита́й вчи́теля.", "accepts": ["Запитайте вчителя."] },
   "i-have-a-good-grade": { "text": "У ме́не га́рна оці́нка." },
   "we-go-to-the-classroom": { "text": "Ми йдемо́ до кла́су.", "orders": ["До класу ми йдемо."] },
-  "the-exam-is-already-corrected": { "text": "І́спит уже́ переві́рений.", "accepts": ["Іспит уже перевірено."] },
   "mistake": { "text": "помилка" },
   "to-be-wrong": { "text": "помиля́тися" },
   "look-up-the-word-in-the-dictionary": {

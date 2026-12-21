@@ -40,7 +40,6 @@
   "my-throat-hurts-a-lot": { "text": "Mi fa molto male la gola.", "orders": ["La gola mi fa molto male."] },
   "ive-had-a-fever-since-yesterday": { "text": "Ho la febbre da ieri.", "orders": ["Da ieri ho la febbre."] },
   "get-well-soon": { "text": "Guarisci presto!", "accepts": ["Guarisca presto!", "Rimettiti presto!"] },
-  "the-wound-hurts": { "text": "La ferita fa male.", "accepts": ["Mi fa male la ferita."] },
   "i-hurt-myself-yesterday": {
    "text": "Mi sono fatto male ieri.",
    "forms": { "f": "Mi sono fatta male ieri." },

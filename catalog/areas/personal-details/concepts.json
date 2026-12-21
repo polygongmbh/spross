@@ -28,11 +28,5 @@
  { "slug": "to-live", "kind": "verb", "emoji": "🏘️" },
  { "slug": "how-old-are-you", "kind": "phrase", "components": [] },
  { "slug": "what-is-your-last-name", "kind": "phrase", "components": ["surname"] },
- { "slug": "she-is-divorced", "kind": "phrase", "components": ["divorced"] },
- {
-  "slug": "fill-out-the-form",
-  "kind": "phrase",
-  "emoji": "📋",
-  "components": ["to-fill-in", "form"]
- }
+ { "slug": "she-is-divorced", "kind": "phrase", "components": ["divorced"] }
 ]

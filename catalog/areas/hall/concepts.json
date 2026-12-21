@@ -41,6 +41,5 @@
  { "slug": "hurry-were-late", "kind": "phrase", "emoji": "🏃", "components": [] },
  { "slug": "see-you-later", "kind": "phrase", "emoji": "👋", "components": [] },
  { "slug": "welcome-home", "kind": "phrase", "emoji": "🏡", "components": [] },
- { "slug": "ringing", "kind": "phrase", "emoji": "🔔", "components": ["to-ring"] },
- { "slug": "id-like-to-send-a-package", "kind": "phrase", "emoji": "📦", "components": ["package"] }
+ { "slug": "ringing", "kind": "phrase", "emoji": "🔔", "components": ["to-ring"] }
 ]

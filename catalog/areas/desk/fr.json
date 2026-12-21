@@ -88,7 +88,6 @@
    "accepts": ["Il n'y a pas d'internet.", "Il n'y a plus d'internet."]
   },
   "it-works": { "text": "Ça marche.", "accepts": ["Ça fonctionne.", "Ça remarche."] },
-  "coffee-break": { "text": "Pause café ?", "accepts": ["Une pause café ?", "On prend un café ?"] },
   "i-have-a-lot-to-do": { "text": "J'ai beaucoup à faire.", "accepts": ["J'ai beaucoup de choses à faire."] },
   "send-him-the-email": { "text": "Envoie-lui l'e-mail.", "accepts": ["Envoie-lui le mail.", "Envoie-lui le courriel."] },
   "pencil": { "text": "crayon", "forms": { "pl": "les crayons" }, "grammar": { "article": "le" } },

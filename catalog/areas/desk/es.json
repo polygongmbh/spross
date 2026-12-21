@@ -84,7 +84,6 @@
   },
   "the-internet-is-gone": { "text": "Aquí no hay internet.", "accepts": ["No hay internet.", "No hay wifi."] },
   "it-works": { "text": "Funciona.", "accepts": ["Ya funciona.", "Sí funciona."] },
-  "coffee-break": { "text": "¿Pausa para el café?", "accepts": ["¿Nos tomamos un café?", "¿Un café?"] },
   "i-have-a-lot-to-do": { "text": "Tengo mucho que hacer." },
   "send-him-the-email": {
    "text": "Mándale el correo.",

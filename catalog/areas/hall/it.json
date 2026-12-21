@@ -91,7 +91,6 @@
   "hurry-were-late": { "text": "Sbrigatevi, siamo in ritardo!", "accepts": ["Fate presto, siamo in ritardo!"] },
   "see-you-later": { "text": "A dopo!", "accepts": ["Ci vediamo dopo!", "A più tardi!"] },
   "welcome-home": { "text": "Benvenuto a casa!", "forms": { "f": "Benvenuta a casa!" } },
-  "ringing": { "text": "Suona." },
-  "id-like-to-send-a-package": { "text": "Vorrei spedire un pacco." }
+  "ringing": { "text": "Suona." }
  }
 }

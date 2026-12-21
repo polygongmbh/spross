@@ -71,9 +71,7 @@
    "accepts": ["Mi faccio una doccia veloce.", "Vado a fare una doccia veloce."]
   },
   "the-bathroom-is-occupied": { "text": "Il bagno è occupato!" },
-  "the-laundry-is-done": { "text": "Il bucato è pronto.", "accepts": ["Il bucato è finito."] },
   "wheres-my-towel": { "text": "Dov'è il mio asciugamano?" },
-  "can-you-hang-the-laundry": { "text": "Puoi stendere il bucato?", "accepts": ["Puoi stendere i panni?"] },
   "dont-forget-to-brush-teeth": {
    "text": "Non dimenticare di lavarti i denti!",
    "accepts": ["Non dimenticarti di lavarti i denti!"]

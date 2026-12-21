@@ -59,13 +59,7 @@
    "accepts": ["Voy a ducharme rápido.", "Me doy una ducha rápida."]
   },
   "the-bathroom-is-occupied": { "text": "¡El baño está ocupado!", "orders": ["¡Está ocupado el baño!"] },
-  "the-laundry-is-done": {
-   "text": "La colada está lista.",
-   "accepts": ["La ropa está lista.", "Ya está la colada."],
-   "orders": ["Está lista la colada."]
-  },
   "wheres-my-towel": { "text": "¿Dónde está mi toalla?" },
-  "can-you-hang-the-laundry": { "text": "¿Puedes tender la colada?", "accepts": ["¿Puedes tender la ropa?"] },
   "dont-forget-to-brush-teeth": {
    "text": "¡No te olvides de lavarte los dientes!",
    "accepts": ["¡No olvides lavarte los dientes!", "¡No te olvides de cepillarte los dientes!"]

@@ -41,6 +41,5 @@
   "kind": "phrase",
   "emoji": "🚆",
   "components": ["train"]
- },
- { "slug": "my-car-has-four-tires", "kind": "phrase", "emoji": "🚗", "components": ["car", "tire"] }
+ }
 ]

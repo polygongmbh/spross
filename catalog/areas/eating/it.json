@@ -29,10 +29,6 @@
   "porridge": { "text": "pappa", "grammar": { "article": "la" } },
   "im-hungry": { "text": "Ho fame." },
   "whats-for-dinner": { "text": "Cosa c'è per cena?", "accepts": ["Che cosa c'è per cena?", "Cosa si mangia stasera?"] },
-  "i-eat-rice-with-sauce": {
-   "text": "Mangio il riso con la salsa.",
-   "accepts": ["Mangio riso con la salsa.", "Mangio il riso con il sugo."]
-  },
   "the-food-is-ready": {
    "text": "È pronto!",
    "accepts": ["Il cibo è pronto!", "È pronto in tavola!", "A tavola!"],

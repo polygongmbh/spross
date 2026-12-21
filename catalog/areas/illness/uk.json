@@ -22,7 +22,6 @@
   "my-throat-hurts-a-lot": { "text": "У ме́не ду́же боли́ть го́рло.", "orders": ["У мене горло дуже болить."] },
   "ive-had-a-fever-since-yesterday": { "text": "У ме́не з учо́ра температу́ра.", "orders": ["З учора у мене температура."] },
   "get-well-soon": { "text": "Швидко́го оду́жання!" },
-  "the-wound-hurts": { "text": "Ра́на боли́ть." },
   "i-hurt-myself-yesterday": {
    "text": "Я вчо́ра пора́нився.",
    "forms": { "f": "Я вчо́ра пора́нилася." },

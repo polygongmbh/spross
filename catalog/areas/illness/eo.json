@@ -40,7 +40,6 @@
    "orders": ["Ekde hieraŭ mi havas febron."]
   },
   "get-well-soon": { "text": "Rapidan resaniĝon!", "accepts": ["Baldaŭan resaniĝon!", "Resaniĝu baldaŭ!"] },
-  "the-wound-hurts": { "text": "La vundo doloras." },
   "i-hurt-myself-yesterday": { "text": "Mi vundis min hieraŭ.", "orders": ["Hieraŭ mi vundis min."] }
  }
 }

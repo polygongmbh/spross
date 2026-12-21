@@ -63,12 +63,7 @@
    "text": "La salle de bains est occupée !",
    "accepts": ["La salle de bain est occupée !", "C'est occupé !"]
   },
-  "the-laundry-is-done": { "text": "Le linge est prêt.", "accepts": ["La lessive est terminée.", "La lessive est finie."] },
   "wheres-my-towel": { "text": "Où est ma serviette ?", "orders": ["Ma serviette est où ?"] },
-  "can-you-hang-the-laundry": {
-   "text": "Tu peux étendre le linge ?",
-   "accepts": ["Peux-tu étendre le linge ?", "Tu peux étendre la lessive ?"]
-  },
   "dont-forget-to-brush-teeth": { "text": "N'oublie pas de te brosser les dents !" },
   "wash-your-hands": { "text": "Lave-toi les mains." },
   "the-laundry-is-being-washed": { "text": "Le linge est en train d'être lavé." },

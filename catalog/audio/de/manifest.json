@@ -13432,18 +13432,6 @@
       "sha256": "aa10b2a8a143a15052b6228e2a140e964a867d233a0f742e4beefa28c5345206",
       "source": "De-Kaffee2.ogg"
     },
-    "kaffeepause": {
-      "author": "Jeuwre",
-      "end": 1790,
-      "file": "words/kaffeepause.mp3",
-      "gain": -0.6,
-      "lead": 440,
-      "matches": "kaffeepause",
-      "mos": 3.28,
-      "pesq": 3.92,
-      "sha256": "7d5d4bcb2136e030272b5572d0b0a78e9007f2a58c0145805292b092dc7cdd6b",
-      "source": "De-Kaffeepause.ogg"
-    },
     "kaffees": {
       "author": "Jeuwre",
       "end": 1630,

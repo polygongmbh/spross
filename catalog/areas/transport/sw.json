@@ -50,10 +50,6 @@
    "accepts": ["Wazazi wangu wanakuja na treni."],
    "orders": ["Kwa treni wazazi wangu wanakuja."]
   },
-  "tire": { "text": "tairi", "forms": { "pl": "matairi" } },
-  "my-car-has-four-tires": {
-   "text": "Gari langu lina matairi manne.",
-   "notes": { "sw": "gari → magari: gari langu, magari yangu." }
-  }
+  "tire": { "text": "tairi", "forms": { "pl": "matairi" } }
  }
 }

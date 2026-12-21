@@ -28,7 +28,6 @@
    "text": "Qu'est-ce qu'il y a pour le dîner ?",
    "accepts": ["Qu'y a-t-il pour le dîner ?", "Qu'est-ce qu'on mange ce soir ?"]
   },
-  "i-eat-rice-with-sauce": { "text": "Je mange du riz avec de la sauce." },
   "the-food-is-ready": {
    "text": "Le repas est prêt !",
    "accepts": ["C'est prêt !", "À table !"],

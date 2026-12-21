@@ -3275,18 +3275,6 @@
       "sha256": "72650549e5916588e2d407b1a076e0def24cad3a20240866d44f27485fa3c18b",
       "source": "En-us-coffee.ogg"
     },
-    "coffee break": {
-      "author": "Flame, not lame",
-      "file": "words/coffee_break.mp3",
-      "gain": 8.1,
-      "gate": -73.0,
-      "lead": 110,
-      "matches": "coffee break",
-      "mos": 3.08,
-      "pesq": 3.37,
-      "sha256": "75849ed87a29ea0b65f811333dabcf49257b2f8e45d5cce22bcc2000c8ff2dd3",
-      "source": "LL-Q1860 (eng)-Flame, not lame-coffee break.wav"
-    },
     "coin": {
       "author": "Dvortygirl",
       "file": "words/coin.mp3",

@@ -35,7 +35,6 @@
    "accepts": ["Lass uns an den Strand gehen!"],
    "orders": ["Wir gehen an den Strand!"]
   },
-  "im-looking-for-a-hotel": { "text": "Ich suche ein Hotel." },
   "have-a-good-journey": { "text": "Gute Reise!" },
   "i-want-vacation-next-week": {
    "text": "Ich möchte nächste Woche Urlaub nehmen.",
