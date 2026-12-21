@@ -130,6 +130,7 @@ and `scripts/audio/listen.py SET` a listening set, takes beside a TSV naming the
 the lowest scorers that ship, the staged and shipped swaps most likely to be wrong,
 or one take of each voice nobody heard yet —
 and, run from a terminal, starts rating it, or resumes the one already under that name.
+A sweep hands the owner only takes from voices nobody rated yet, and words the owner flagged; a trusted voice's take ships on its rating.
 
 The packs (Wikimedia Commons transcodes plus a `manifest.tsv` of provenance) are unversioned research input;
 what is committed here is the shipped bytes and the license record that has to travel with them.
