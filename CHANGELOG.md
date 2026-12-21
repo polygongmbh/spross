@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.1 — 2026-12-21
+
 Summary: The words got a thorough pass: the first verbs are the ones you need every day, each phrase teaches something its words don't, new words arrive across the catalog with fresh recordings, and new areas cover hobbies, renting, measures and quick reactions.
 Zusammenfassung: Die Wörter wurden gründlich überarbeitet: Die ersten Verben sind die, die du jeden Tag brauchst, jeder Satz lehrt etwas, das seine Wörter allein nicht können, neue Wörter kommen mit frischen Aufnahmen dazu, und neue Bereiche decken Hobbys, Mieten, Maße und schnelle Reaktionen ab.
 
