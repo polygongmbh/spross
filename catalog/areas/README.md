@@ -1,5 +1,5 @@
 # What earns a slot, and where it lives
-Whether a concept earns a card, how its realization is worded, which area it belongs to and what comes early, across every language file.
+Whether a concept earns a card, how its realization is worded, which area it belongs to and what comes early, across every language file, with the research sources at the end.
 Neighbors: the file format `../README.md`.
 
 ## What earns a card
@@ -125,7 +125,11 @@ Describing words — colors, size, shape, material, "this one", "thing" — come
 Urgency (toilet, pain, help) overrides pointability; a frequency list is only a cross-check, blind to urgency.
 A group gathers the areas that serve one learning purpose, so a learner's need maps onto whole groups and an order moves whole groups.
 
-Sources (the two marked *unchecked* need the original before a decision rests on their numbers):
+## Sources
+
+Starting points for research on what earns a card and what comes early; the two marked *unchecked* need the original before a decision rests on their numbers.
+Beginner word lists and their licenses: the workspace's `data/reference/core-vocabulary/`.
+
 - Basic English (Ogden 1930): of 850 words, only 200 picturable things are left to pointing.
 - Natural Semantic Metalanguage (Wierzbicka, Goddard): about 65 primes, none a pointable noun.
 - Communication strategies (Tarone 1977; Dörnyei 1995): circumlocution names a thing by color, size, shape, material, function and place.
