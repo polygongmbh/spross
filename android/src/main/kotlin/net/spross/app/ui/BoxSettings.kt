@@ -41,6 +41,7 @@ import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.audioSources
 import net.spross.app.holdsBox
+import net.spross.app.showTour
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
@@ -165,6 +166,9 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
             LearnerNameSetting(model)
             if (SyncProtocol.DEFAULT_BASE_URL != null) SyncSetting(model)
             BackupSetting(model, catalog, box.joinStamp.target)
+            TextButton(onClick = { model.showTour() }, contentPadding = SETTINGS_BUTTON_PADDING) {
+                SettingButtonLabel(SprossIcons.Book, chrome.settingsTour)
+            }
         }
         AboutFooter(model)
     }

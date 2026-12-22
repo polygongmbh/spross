@@ -4,7 +4,7 @@ import SprossKern
 /// What the settings hold, in three blocks: the language — known language (source),
 /// learning language (target, one box each), the level the box was placed at (`PlacementSettingsRow`),
 /// read-aloud source (`SettingsAudioRow`, only where the language has a sound), and the reset of this language's box;
-/// then practice reminders (`SettingsRemindersRow`), learner name, sync (`SyncRow`) and the backup (`BackupRow`) beneath it.
+/// then practice reminders (`SettingsRemindersRow`), learner name, sync (`SyncRow`), the backup (`BackupRow`) and the tour beneath it.
 /// The profile persists in UserDefaults + the box document.
 struct BoxSettingsSection: View {
     let model: AppModel
@@ -51,6 +51,15 @@ struct BoxSettingsSection: View {
                     Divider().overlay(Theme.colors.separator)
                 }
                 BackupRow(model: model)
+                Divider().overlay(Theme.colors.separator)
+                Button {
+                    model.showTour()
+                } label: {
+                    LinkLabel("settings.tour", icon: "sparkles")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
             .panelSurface()
 

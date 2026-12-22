@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The foot of the settings: the version, the feedback mail, the tour and the credits sheet.
+/// The foot of the settings: the feedback mail and the credits sheet as links, with the version beside them.
 struct SettingsAboutFooter: View {
     let model: AppModel
 
@@ -19,29 +19,19 @@ struct SettingsAboutFooter: View {
     }
 
     var body: some View {
-        VStack(spacing: Theme.spacing.sm) {
-            VStack(alignment: .leading, spacing: 0) {
-                tourButton
-                if let url = feedbackURL {
-                    Divider().overlay(Theme.colors.separator)
-                    Link(destination: url) {
-                        LinkLabel("settings.feedback", icon: "envelope", font: Theme.typography.subheadline)
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                Divider().overlay(Theme.colors.separator)
-                creditsButton
+        // why: German labels outgrow a narrow phone — the version then drops to its own line.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Theme.spacing.md) {
+                links
+                separator
+                version
             }
-            .panelSurface(vertical: Theme.spacing.xs)
-
-            Text(versionText)
-                .font(Theme.typography.caption)
-                .foregroundStyle(Theme.colors.textSecondary)
-                .monospacedDigit()
-                .frame(maxWidth: .infinity)
+            VStack(spacing: 0) {
+                HStack(spacing: Theme.spacing.md) { links }
+                version
+            }
         }
+        .frame(maxWidth: .infinity)
         .paneSheet(isPresented: $creditsPresented) {
             // why: a sheet leaves the chrome language behind, and credits are
             // chrome — hand it the locale the settings block renders in.
@@ -49,15 +39,32 @@ struct SettingsAboutFooter: View {
         }
     }
 
-    private var tourButton: some View {
-        Button {
-            model.showTour()
-        } label: {
-            LinkLabel("settings.tour", icon: "sparkles", font: Theme.typography.subheadline)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
+    @ViewBuilder private var links: some View {
+        if let url = feedbackURL {
+            Link(destination: url) {
+                LinkLabel("settings.feedback", font: Theme.typography.subheadline)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            separator
         }
-        .buttonStyle(.plain)
+        creditsButton
+    }
+
+    private var separator: some View {
+        Text(verbatim: "·")
+            .font(Theme.typography.subheadline)
+            .foregroundStyle(Theme.colors.textSecondary)
+            .accessibilityHidden(true)
+    }
+
+    private var version: some View {
+        Text(versionText)
+            .font(Theme.typography.caption)
+            .foregroundStyle(Theme.colors.textSecondary)
+            .monospacedDigit()
+            .fixedSize()
     }
 
     /// Attribution for the bundled pronunciation recordings — a license
@@ -68,8 +75,8 @@ struct SettingsAboutFooter: View {
         Button {
             creditsPresented = true
         } label: {
-            LinkLabel("credits.title", icon: "info.circle", font: Theme.typography.subheadline)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            LinkLabel("credits.title", font: Theme.typography.subheadline)
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

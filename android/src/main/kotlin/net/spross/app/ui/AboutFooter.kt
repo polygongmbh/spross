@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -32,18 +31,11 @@ import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.openAbout
-import net.spross.app.showTour
 import net.spross.kern.Legal
 
 /**
- * The box's foot: the doors out of it, and under them the build that is running —
- * which is itself the door to a newer one.
- *
- * The version carries the update because an update is the thing it is ABOUT; a button
- * beside it would have said the same noun twice, and four peers in a column read as a
- * list of unrelated errands. It sits UNDER the doors so the foot ends on what this copy
- * is, and it wears their accent, because a build stamp that reads as inert is one nobody
- * taps.
+ * The box's foot: the doors out of it, ending on the build that is running —
+ * which is itself the door to a newer one, wearing their accent so it reads as tappable.
  *
  * The address is printed rather than hidden behind a verb, so it is readable on a device
  * that carries no mail app at all — a deliberate delta from the iPhone, which says
@@ -53,24 +45,22 @@ import net.spross.kern.Legal
 fun AboutFooter(model: AppModel) {
     val context = LocalContext.current
     val version = appVersion()
-    Column(
+    // why: the address is the longer label and grows with the font scale, so the row
+    // wraps to a second line rather than clipping it.
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalArrangement = Arrangement.Center,
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        // why: the address is the longer label and grows with the font scale, so the pair
-        // wraps to a second line rather than clipping it.
-        FlowRow(horizontalArrangement = Arrangement.Center) {
-            // why: an address is not an errand — spoken, it says where the mail would go and
-            // never that a mail is what this opens. The envelope carries that on screen; the
-            // door is named for the reader it does not reach.
-            FooterDoor(
-                SprossIcons.Envelope,
-                Legal.CONTACT_ADDRESS,
-                spoken = "${model.chrome.settingsFeedback} · ${Legal.CONTACT_ADDRESS}",
-            ) { context.openFeedbackMail(version) }
-            FooterDoor(SprossIcons.Book, model.chrome.settingsTour) { model.showTour() }
-            FooterDoor(SprossIcons.Info, model.chrome.settingsAbout) { model.openAbout() }
-        }
+        // why: an address is not an errand — spoken, it says where the mail would go and
+        // never that a mail is what this opens. The envelope carries that on screen; the
+        // door is named for the reader it does not reach.
+        FooterDoor(
+            SprossIcons.Envelope,
+            Legal.CONTACT_ADDRESS,
+            spoken = "${model.chrome.settingsFeedback} · ${Legal.CONTACT_ADDRESS}",
+        ) { context.openFeedbackMail(version) }
+        FooterDoor(SprossIcons.Info, model.chrome.settingsAbout) { model.openAbout() }
         UpdateLine(model.chrome, version)
     }
 }
@@ -107,7 +97,7 @@ private fun FooterDoor(
     spoken: String? = null,
     onClick: () -> Unit,
 ) {
-    // why: the padding is tighter than a button's default so the pair still shares one row
+    // why: the padding is tighter than a button's default so the row still fits a narrow phone
     // on a narrow phone — the address is long, and wrapping is the fallback, not the intent.
     TextButton(
         onClick = onClick,
@@ -136,7 +126,7 @@ private fun UpdateLine(chrome: Chrome, version: String) {
     var offering by remember { mutableStateOf(false) }
     TextButton(
         onClick = { if (!context.openObtainium()) offering = true },
-        contentPadding = PaddingValues(horizontal = Theme.spacing.md, vertical = Theme.spacing.sm),
+        contentPadding = PaddingValues(horizontal = Theme.spacing.sm, vertical = Theme.spacing.sm),
         // why: the number alone says nothing about where it leads, and a screen reader has
         // no accent to go on — so the door is NAMED here, for the one reader that cannot
         // see it is one.
