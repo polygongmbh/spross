@@ -24,11 +24,12 @@ struct FlipCard<Front: View>: View {
     }
 }
 
-/// A face-down card: the accent's wash with a leaf.
+/// A face-down card: the accent's wash over the card surface, with a leaf.
 struct CardBack: View {
     var body: some View {
         RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
             .fill(Theme.colors.accent.opacity(Palette.shared.WASH))
+            .background(Theme.colors.surface, in: RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
             .overlay(Image(systemName: "leaf").font(.title2).foregroundStyle(Theme.colors.accent))
     }
 }

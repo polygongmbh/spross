@@ -62,6 +62,7 @@ struct MemoryCardFace: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .bottom) { ribbon }
         .background(shape.fill(wash.opacity(state == .found ? Palette.shared.FOUND_WASH : Palette.shared.FACE_WASH)))
+        .background(shape.fill(Theme.colors.surface))
         .overlay {
             if state == .found {
                 shape.strokeBorder(wash, lineWidth: 2)

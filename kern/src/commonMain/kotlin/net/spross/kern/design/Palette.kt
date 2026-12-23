@@ -105,7 +105,7 @@ object Palette {
      * A turned card's face: its back's accent at this alpha, the same hue gentler,
      * so turning a card reads as opening it and leaves green to the found pair.
      */
-    const val FACE_WASH = 0.06
+    const val FACE_WASH = 0.1
 
     /** A found memory card: stronger than [WASH], so it stands out among open cards already wearing [FACE_WASH]. */
     const val FOUND_WASH = 0.28
