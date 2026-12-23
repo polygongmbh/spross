@@ -61,10 +61,10 @@ struct MemoryCardFace: View {
         .padding(Theme.spacing.xs)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .bottom) { ribbon }
-        .background(shape.fill(wash.opacity(state == .found ? Palette.shared.WASH : Palette.shared.FACE_WASH)))
+        .background(shape.fill(wash.opacity(state == .found ? Palette.shared.FOUND_WASH : Palette.shared.FACE_WASH)))
         .overlay {
-            if let finder {
-                shape.strokeBorder(finder.color, lineWidth: 2)
+            if state == .found {
+                shape.strokeBorder(wash, lineWidth: 2)
             } else if faceUp == true, state == .up || state == .missed {
                 shape.strokeBorder(Theme.colors.accent, lineWidth: 2) // a picked card on an open board
             }

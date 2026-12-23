@@ -207,7 +207,7 @@ struct MemoryBoardView: View {
             MemoryCardFace(face: card.face, state: state, faceUp: game.faceUp(index: Int32(index)), finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
                 .frame(width: CGFloat(grid.card), height: CGFloat(grid.cardHeight))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChipButtonStyle())
         .disabled(state == .found || game.finished)
         .accessibilityLabel(Text("a11y.memory.cell \(Int(grid.row(slot: Int32(slot)))) \(Int(grid.column(slot: Int32(slot))))"))
         .accessibilityValue(value(index))

@@ -63,6 +63,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     }
     val finderInk = game.finderInk(index)
     val finder = finderInk?.let { color(it, palette) }
+    val foundInk = (finder ?: palette.success).takeIf { state == MemoryCardState.Found }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
     Box(
         modifier = modifier
@@ -76,14 +77,13 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
             .background(
                 when {
                     !CardTurn.faceShows(angle) -> CardTurn.back
-                    finder != null -> palette.wash(finder)
-                    state == MemoryCardState.Found -> palette.wash(palette.success)
+                    foundInk != null -> palette.wash(foundInk, Palette.FOUND_WASH)
                     else -> palette.wash(palette.accent, Palette.FACE_WASH)
                 },
             )
             .then(
                 when {
-                    finder != null && CardTurn.faceShows(angle) -> Modifier.border(2.dp, finder, MaterialTheme.shapes.medium)
+                    foundInk != null && CardTurn.faceShows(angle) -> Modifier.border(2.dp, foundInk, MaterialTheme.shapes.medium)
                     picked -> Modifier.border(2.dp, palette.accent, MaterialTheme.shapes.medium)
                     else -> Modifier
                 },

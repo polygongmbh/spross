@@ -107,6 +107,9 @@ object Palette {
      */
     const val FACE_WASH = 0.06
 
+    /** A found memory card: stronger than [WASH], so it stands out among open cards already wearing [FACE_WASH]. */
+    const val FOUND_WASH = 0.28
+
     /** The edge that closes a washed tile — a verdict button, the correction box: its accent at this alpha. */
     const val EDGE = 0.35
 
