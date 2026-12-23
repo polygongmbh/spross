@@ -34,7 +34,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   True/false is ruled out: it guesses right half the time, and multiple choice already clears a pile quickly.
 - **Now and then a board of pairs stands in for several turns** (`PairsPlacement`, `PairsBoard`):
   four to six words met at least twice, each beside its meaning in shuffled columns, matched by tapping one and then the other.
-  It mixes words still landing, words lapsed lately and settled ones, since telling a struggling word apart from its company is what solidifies it,
+  It mixes words still landing, words lapsed lately and settled ones, since telling a shaky word apart from its company is what solidifies it,
   and it pulls them forward from the next stretch of the plan, so the round's count stays the one promised.
   Each card is booked once, when the board is cleared:
   the first tap of a wrong pair Again (the word that was not known), the face wrongly paired with it Hard, a clean match Good, never Easy —

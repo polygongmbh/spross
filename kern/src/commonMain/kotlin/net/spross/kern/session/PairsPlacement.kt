@@ -9,8 +9,8 @@ import net.spross.kern.model.caseFolded
  *
  * A board takes the place of the next turn and pulls up to [MAX_PAIRS] − 1 more words forward from the next [WINDOW] of the plan,
  * so nothing joins or leaves the round — only the order inside the board is no longer the plan's.
- * It draws a MIX ([WordStanding]): struggling words, words still being learned, and settled ones, taken in turn,
- * because telling a struggling word apart from its company is what solidifies it.
+ * It draws a MIX ([WordStanding]): shaky words, words still being learned, and settled ones, taken in turn,
+ * because telling a shaky word apart from its company is what solidifies it.
  * Only words answered twice, or placed as known, stand on a board — a first sight has nothing to recognize,
  * and the second answer is the production every word opens on — and only words whose two faces fit a cell.
  */
@@ -55,7 +55,7 @@ object PairsPlacement {
         }
     }
 
-    /** Struggling, learning and settled words taken in turn, each group in plan order, the head card first. */
+    /** Shaky, learning and settled words taken in turn, each group in plan order, the head card first. */
     private fun mix(box: BoxState, ids: List<String>): List<String> =
         listOf(ids.first()) + WordStanding.interleaved(box, ids.drop(1))
 }

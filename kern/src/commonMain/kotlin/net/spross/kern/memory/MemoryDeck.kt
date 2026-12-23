@@ -59,10 +59,10 @@ sealed class MemoryDeck {
      */
     data class Area(val area: String) : MemoryDeck()
 
-    /** The words the owner has met, struggling, learning and settled in turn. */
+    /** The words the owner has met, shaky, learning and settled in turn. */
     data object Met : MemoryDeck()
 
-    /** The words that need the practice: the struggling ones, alternating with the next ones the box would introduce. The deck a setup opens on. */
+    /** The words that need the practice: the ones not yet arrived ([Statistics.hasArrived]), alternating with the next ones the box would introduce. The deck a setup opens on. */
     data object Shaky : MemoryDeck()
 
     /** Every word of the pair, met or not, from every area the catalog holds. */
@@ -155,7 +155,7 @@ data class MemoryCard(val cardId: String, val face: MemoryFace)
 /**
  * The words a memory board can be dealt from: the owner's box, every word met at least once or placed as known
  * (the game grades nothing, so a word needs no second answer to stand on it).
- * What a board draws is its [MemoryDeck]; the met words come in a MIX ([WordStanding]) — struggling, learning and settled words in turn —
+ * What a board draws is its [MemoryDeck]; the met words come in a MIX ([WordStanding]) — shaky, learning and settled words in turn —
  * so a shaky word turns up beside held ones, and a board the met words leave short fills with the words the box would introduce next.
  *
  * Only single words stand on a board, whose faces fit a cell ([MAX_FACE_CHARS]),
@@ -252,20 +252,25 @@ class MemoryPool internal constructor(
     /** Whether an area's [own] pairs fill more than half a board of [size]. */
     private fun leads(own: Int, size: MemorySize) = own * 2 > size.pairs
 
-    /** The words [deck] deals from in the order a board takes them; [random] shuffles it, null keeps the plain walk. */
-    private fun order(deck: MemoryDeck, random: Random?): List<String> {
+    /**
+     * The words [deck] deals from in the order a board showing [faces] in [translation] takes them;
+     * [random] shuffles it, null keeps the plain walk.
+     */
+    private fun order(deck: MemoryDeck, translation: Language, faces: MemoryFaces, random: Random?): List<String> {
         fun List<String>.mixed() = if (random == null) this else shuffled(random)
         return when (deck) {
             is MemoryDeck.Area -> {
                 val dealable = met.toSet() + upcoming
                 val inArea = words.filter { it.area == deck.area && it.id in dealable }.map { it.id }
-                inArea.mixed() + order(MemoryDeck.Mix, random)
+                inArea.mixed() + order(MemoryDeck.Mix, translation, faces, random)
             }
             MemoryDeck.Met -> WordStanding.interleaved(box, met.mixed())
             MemoryDeck.Shaky -> {
-                val struggling = met.filter { Statistics.isStruggling(box.scheduling.getValue(it)) }.mixed()
-                val next = upcoming.take(UPCOMING_SHUFFLED).mixed() + upcoming.drop(UPCOMING_SHUFFLED)
-                (0 until maxOf(struggling.size, next.size)).flatMap { listOfNotNull(struggling.getOrNull(it), next.getOrNull(it)) }
+                val shaky = met.filter { !Statistics.hasArrived(box.scheduling.getValue(it)) }.mixed()
+                // why: a word the faces cannot show would lose its turn to a shaky one, and most words have no picture of their own.
+                val showable = upcoming.filter { faces(it, known(translation, faces), faces) != null }
+                val next = showable.take(UPCOMING_SHUFFLED).mixed() + showable.drop(UPCOMING_SHUFFLED)
+                (0 until maxOf(shaky.size, next.size)).flatMap { listOfNotNull(shaky.getOrNull(it), next.getOrNull(it)) }
             }
             MemoryDeck.Everything -> words.map { it.id }.mixed()
             MemoryDeck.Mix -> WordStanding.interleaved(box, met.mixed()) + upcoming
@@ -274,7 +279,7 @@ class MemoryPool internal constructor(
 
     /** The most pairs one board of [deck] can hold showing [faces], translated into [translation]. */
     fun capacity(deck: MemoryDeck, translation: Language, faces: MemoryFaces): Int =
-        pick(order(deck, null), translation, faces, Int.MAX_VALUE).size
+        pick(order(deck, translation, faces, null), translation, faces, Int.MAX_VALUE).size
 
     /** The board sizes among [offered] ([MemorySize.offered]) that [deck] can deal showing [faces], translated into [translation]. */
     fun sizes(deck: MemoryDeck, translation: Language, faces: MemoryFaces, offered: List<MemorySize>): List<MemorySize> {
@@ -288,8 +293,8 @@ class MemoryPool internal constructor(
         val random = Random(seed)
         val wanted = setup.size.pairs
         // why: a shuffled walk can lose a word to a shared face that the capacity's walk kept; the plain walk always fills what it counted.
-        val pairs = pick(order(setup.deck, random), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
-            ?: pick(order(setup.deck, null), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
+        val pairs = pick(order(setup.deck, setup.translation, setup.faces, random), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
+            ?: pick(order(setup.deck, setup.translation, setup.faces, null), setup.translation, setup.faces, wanted).takeIf { it.size == wanted }
             ?: return null
         val cards = pairs.flatMap { (id, faces) -> faces.map { MemoryCard(id, it) } }.shuffled(random)
         return MemoryGame(cards = cards, setup = setup)
@@ -317,8 +322,7 @@ class MemoryPool internal constructor(
     }
 
     private fun pick(order: List<String>, translation: Language, faces: MemoryFaces, limit: Int): List<Pair<String, List<MemoryFace>>> {
-        // why: a picture board shows no translation, so it deals from the box whatever the table reads.
-        val known = if (faces == MemoryFaces.Pictures) box.joinStamp.source else translation
+        val known = known(translation, faces)
         if (known == box.joinStamp.target) return emptyList()
         val taken = mutableListOf<Pair<String, List<MemoryFace>>>()
         val shown = mutableSetOf<String>()
@@ -332,6 +336,10 @@ class MemoryPool internal constructor(
         }
         return taken
     }
+
+    // why: a picture board shows no translation, so it deals from the box whatever the table reads.
+    private fun known(translation: Language, faces: MemoryFaces): Language =
+        if (faces == MemoryFaces.Pictures) box.joinStamp.source else translation
 
     /** The two faces of [id] with its translation in [known], or null where the word cannot stand there. */
     private fun faces(id: String, known: Language, faces: MemoryFaces): List<MemoryFace>? {

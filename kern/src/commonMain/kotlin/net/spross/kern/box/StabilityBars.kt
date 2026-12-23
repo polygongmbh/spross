@@ -35,12 +35,6 @@ const val GROWING_STABILITY: Double = 6.0
 const val SETTLED_STABILITY: Double = 25.0
 
 /**
- * FSRS difficulty (1–10) from which an unsettled card counts as struggling ([Statistics.isStruggling]):
- * well above where a first Good leaves it (2.1), reached through Agains and Hards, and lowered only by Easy.
- */
-const val STRUGGLING_DIFFICULTY: Double = 7.0
-
-/**
  * Days of stability at which a settled card counts as matured — fruit rather than a blossom.
  * Kern's so both platforms draw the same tree.
  */

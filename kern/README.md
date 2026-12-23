@@ -179,8 +179,8 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   Hard is booked only for a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
   a wrongly picked partner on a pairs board (`PairsBoard`) and a far too slow right pick (`AnswerPace`);
   a game whose finds are partly luck books Good or nothing (`MemoryGames.book`).
-- **The word levels are stability bars, plus difficulty for struggling** (`box/StabilityBars.kt`, read through `Statistics`):
-  arrived gates support and unlocks, settled is the stricter display bar, deliberately distinct;
+- **The word levels are stability bars** (`box/StabilityBars.kt`, read through `Statistics`):
+  arrived gates support and unlocks, a word short of it is shaky, settled is the stricter display bar, deliberately distinct;
   both read stability alone, so one lapse costs a bar only where it drops the stability under it.
 - **A placed card is the one schedule not replayed from its log alone**:
   a placement seeds the cards of the areas it covers, and the phrases built from their words, in Review (`CardSeed`) and its answers replay from that seed (`../docs/placement.md`).
@@ -197,7 +197,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
 
 - **A board of pairs stands in for several turns** (`SessionStep.Board`, user ruling 2026-12):
   `PairsPlacement` puts one in place of the next card once enough answers have passed,
-  over four to six words answered at least twice from the next stretch of the queue, mixed across struggling, learning and settled;
+  over four to six words answered at least twice from the next stretch of the queue, mixed across shaky, learning and settled;
   `PairsBoard` grades each card once: the cue of a wrong pair Again, its wrong partner Hard,
   a clean pair by the clock on `AnswerPace`'s table (two picks, the faces still open as the reading) -- Easy when found fast, Good otherwise,
   and `SessionIntent.AnswerBoard` books them and takes them out of the queue.

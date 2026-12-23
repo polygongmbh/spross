@@ -4,15 +4,15 @@ import net.spross.kern.model.CardScheduling
 
 /**
  * Where a met word stands when it is drawn into company (the pairs board, the memory game), read off its FSRS memory:
- * struggling ([Statistics.isStruggling]), settled, or still being learned.
- * A mix of the three is what lets a struggling word be told apart from words the learner holds.
+ * shaky (not yet arrived, [Statistics.hasArrived]), settled, or still being learned.
+ * A mix of the three is what lets a shaky word be told apart from words the learner holds.
  */
 internal enum class WordStanding {
-    Struggling, Learning, Settled;
+    Shaky, Learning, Settled;
 
     companion object {
         fun of(sched: CardScheduling): WordStanding = when {
-            Statistics.isStruggling(sched) -> Struggling
+            !Statistics.hasArrived(sched) -> Shaky
             Statistics.hasSettled(sched) -> Settled
             else -> Learning
         }

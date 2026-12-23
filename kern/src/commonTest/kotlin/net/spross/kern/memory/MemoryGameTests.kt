@@ -20,10 +20,10 @@ import net.spross.kern.model.ReviewLogEntry
 class MemoryGameTests {
     private val now = Box.day1
 
-    /** A de → sw box of [words] words, the first [met] of them answered once; [struggling] of them last answered Again. */
+    /** A de → sw box of [words] words, the first [met] of them answered once; [shaky] of them low in stability. */
     private fun box(
         words: Int = 20,
-        struggling: Set<Int> = emptySet(),
+        shaky: Set<Int> = emptySet(),
         cards: List<Card> = (1..words).map { Box.word(it) },
         met: Int = cards.size,
     ): BoxState {
@@ -31,9 +31,8 @@ class MemoryGameTests {
         for (card in cards.take(met)) {
             val n = card.id.drop(1).toInt()
             val sched = Box.sched(card.id, dueMillis = now + 86_400_000L, lastReviewMillis = now - 86_400_000L)
-            val rating = if (n in struggling) Rating.Again else Rating.Good
-            val memory = MemoryState(stability = 3.0, difficulty = if (n in struggling) 9.0 else 5.0)
-            state = Box.inject(state, sched.copy(memory = memory, log = listOf(ReviewLogEntry(Box.instant(now - 86_400_000L), rating))))
+            val memory = MemoryState(stability = if (n in shaky) 2.0 else 12.0, difficulty = 5.0)
+            state = Box.inject(state, sched.copy(memory = memory, log = listOf(ReviewLogEntry(Box.instant(now - 86_400_000L), Rating.Good))))
         }
         return state
     }
@@ -65,8 +64,8 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aBoardMixesInTheStrugglingWords() {
-        val game = assertNotNull(MemoryPool.of(null, box(struggling = setOf(17, 19))).deal(setup(), seed = 1))
+    fun aBoardMixesInTheShakyWords() {
+        val game = assertNotNull(MemoryPool.of(null, box(shaky = setOf(17, 19))).deal(setup(), seed = 1))
         val ids = game.cards.map { it.cardId }.toSet()
         assertEquals(MemorySize.Small.pairs, ids.size)
         assertTrue("w17" in ids && "w19" in ids)
@@ -194,11 +193,20 @@ class MemoryGameTests {
     }
 
     @Test
-    fun theShakyDeckDealsStrugglingAndUpcomingWords() {
-        val game = assertNotNull(MemoryPool.of(null, box(struggling = setOf(2, 5), met = 10)).deal(setup(deck = MemoryDeck.Shaky), seed = 6))
+    fun theShakyDeckDealsShakyAndUpcomingWords() {
+        val game = assertNotNull(MemoryPool.of(null, box(shaky = setOf(2, 5), met = 10)).deal(setup(deck = MemoryDeck.Shaky), seed = 6))
         val words = game.words()
         assertTrue(Box.id(2) in words && Box.id(5) in words)
         assertTrue((words - setOf(Box.id(2), Box.id(5))).all { it in (11..20).map(Box::id) })
+    }
+
+    /** Upcoming words without a picture take no turn from those with one, however far back these stand. */
+    @Test
+    fun aShakyPictureBoardIsHalfNewWords() {
+        val cards = (1..80).map { n -> Box.word(n).copy(emoji = "🍎$n", depicts = n <= 20 || n > 60) }
+        val pool = MemoryPool.of(null, box(cards = cards, shaky = (1..20).toSet(), met = 20))
+        val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures, deck = MemoryDeck.Shaky), seed = 6))
+        assertEquals(MemorySize.Small.pairs / 2, game.words().count { it.drop(1).toInt() > 60 })
     }
 
     @Test
