@@ -17,7 +17,7 @@
  { "slug": "tomato", "kind": "noun", "emoji": "🍅", "depicts": true },
  { "slug": "apple", "kind": "noun", "emoji": "🍎", "depicts": true },
  { "slug": "banana", "kind": "noun", "emoji": "🍌", "depicts": true },
- { "slug": "chicken", "kind": "noun", "emoji": "🍗", "depicts": true },
+ { "slug": "chicken", "kind": "noun", "emoji": "🐔", "depicts": true },
  { "slug": "oil", "kind": "noun" },
  { "slug": "butter", "kind": "noun", "emoji": "🧈", "depicts": true },
  { "slug": "flour", "kind": "noun" },
