@@ -4,6 +4,9 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- Memory's shaky and new words bring fresh words into play again instead of the same familiar ones, and found pairs light up in a clear green.
+- Settings keeps feedback and credits together at the bottom, beside the version.
+
 ## 11.1 — 2026-12-21
 
 Summary: The words got a thorough pass: the first verbs are the ones you need every day, each phrase teaches something its words don't, new words arrive across the catalog with fresh recordings, and new areas cover hobbies, renting, measures and quick reactions.
