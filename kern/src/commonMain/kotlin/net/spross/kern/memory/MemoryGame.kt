@@ -34,7 +34,7 @@ data class MemoryGame(
     val found: Map<String, Int> = emptyMap(),
     /** Turns taken: each second flip ends one. */
     val turns: Int = 0,
-    /** Pairs the player at [turn] has found in a row since their turn began; a miss resets it. */
+    /** Pairs the player at [turn] has found in a row since their turn began; a miss resets it, and an open board counts none. */
     val run: Int = 0,
     val startedAtMillis: Long? = null,
     val finishedAtMillis: Long? = null,
@@ -206,7 +206,7 @@ object MemoryGames {
                 speak + MemoryEffect.ArmHide(if (game.setup.open) MemoryGame.OPEN_MISS_SHOWN_MS else MemoryGame.MISS_SHOWN_MS) + passed,
             )
         }
-        val run = game.run + 1
+        val run = if (game.setup.open) 0 else game.run + 1
         val found = started.copy(up = emptyList(), turns = turns, run = run, found = game.found + (card.cardId to game.turn))
         val effects = speak + MemoryEffect.Cued(Cue.Tone(ToneKind.Correct)) + MemoryEffect.Matched(card.cardId, game.turn, run)
         if (!found.finished) return MemoryReduction(found, effects)

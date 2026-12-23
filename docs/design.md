@@ -52,7 +52,7 @@ A learner who does not want to type checks a blank field, which shows the answer
 - **The memory grid is playable by ear**: each card is named by its row and column, a turned card speaks its face in its own language,
   a found pair and a passed turn are announced, and under a screen reader a miss stays up until the next flip rather than on a timer.
   On a shared board every player plays in their own ink (`MemoryGame.ink`), and a found pair wears its finder's ink and name, read out with it.
-  **The board plays like a game**: a found pair springs up, a miss shakes, two or more pairs in a row are called out (`MemoryEffect.Matched.run`),
+  **The board plays like a game**: a found pair springs up, a miss shakes, two or more pairs in a row are called out on a closed board (`MemoryEffect.Matched.run`),
   and a cleared board throws confetti with the cheer, crowning the winner on a shared board.
   With the system's animations off a card changes face without the flip, and none of that motion runs.
 

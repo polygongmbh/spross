@@ -244,6 +244,16 @@ class MemoryGameTests {
         assertEquals(MemoryCardState.Found, played.state(0))
     }
 
+    /** With every card showing, pairs in a row are no feat to call out. */
+    @Test
+    fun anOpenBoardCountsNoRun() {
+        val open = assertNotNull(MemoryPool.of(null, box()).deal(setup().seating(0), seed = 1))
+        val first = flip(open, 0, open.partnerOf(0)).game
+        val next = first.cards.indices.first { first.state(it) == MemoryCardState.Down }
+        val second = flip(first, next, first.partnerOf(next))
+        assertEquals(0, second.effects.filterIsInstance<MemoryEffect.Matched>().single().run)
+    }
+
     /** Pairs found back to back count as a run, which the next miss ends. */
     @Test
     fun pairsInARowRunUntilAMiss() {
