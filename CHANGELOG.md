@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.1.1 — 2026-12-23
+
 - Memory's shaky and new words bring fresh words into play again instead of the same familiar ones, and found pairs light up in a clear green.
 - Settings keeps feedback and credits together at the bottom, beside the version.
 
