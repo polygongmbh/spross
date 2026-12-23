@@ -6,8 +6,8 @@ Neighbors: what the tag sets off and how builds reach phones `distribution.md`.
 
 ```sh
 # CHANGELOG.md: what moved for the LEARNER, under '## Unreleased'
-scripts/release.sh 5.7.2             # heading, version, gates, commit, tag, push
-xdevice --release --all              # your own devices ($APPLE_DEVICES) — a separate build, from here
+scripts/release.sh 5.7.2             # heading, version, gates, commit, tag, push, then the app on your iPhone
+xdevice --release --all              # every other device of yours ($APPLE_DEVICES)
 ```
 
 The script owns the mechanical half (`--help`);

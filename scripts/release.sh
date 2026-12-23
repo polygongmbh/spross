@@ -3,11 +3,12 @@
 usage() { cat <<'EOF'
 Usage: scripts/release.sh [--check] [--no-app] VERSION
 
-Cuts a release: changelog heading, version increment, build verification, tag, push.
+Cuts a release: changelog heading, version increment, build verification, tag, push,
+then the Release app on your iPhone where xdevice is installed.
 
   VERSION      major.minor[.patch], minor and patch below 100, e.g. 5.7 or 5.7.2
   --check      everything up to the tag, nothing written to origin
-  --no-app     skip the app build (Linux/cloud, no Xcode)
+  --no-app     skip the app build and the install (Linux/cloud, no Xcode)
   -h, --help   this text
 
 Review and order the changelog entries first (docs/release.md);
@@ -150,5 +151,10 @@ git push --atomic origin "$BRANCH" "v$VERSION"
 cat <<DONE
 
 v$VERSION is pushed — .github/workflows/release.yml builds it from the tag.
-Your own devices are a separate step: xdevice --release --all
 DONE
+
+# The release stands by now, so an iPhone out of reach only earns a note.
+if [ "$APP_GATE" -eq 1 ] && command -v xdevice >/dev/null 2>&1; then
+  echo "Installing on your iPhone…"
+  xdevice --release || echo "note: not installed — retry with: xdevice --release" >&2
+fi
