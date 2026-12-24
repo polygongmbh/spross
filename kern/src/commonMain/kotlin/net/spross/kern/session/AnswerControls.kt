@@ -1,5 +1,6 @@
 package net.spross.kern.session
 
+import net.spross.kern.design.VerdictMotion
 import net.spross.kern.model.Language
 
 /**
@@ -24,21 +25,25 @@ data class AnswerControls(
     val stop: Boolean = false,
     /** The way out of a question asked by ear, while it is still asking. */
     val cantListen: Boolean = false,
+    /** The learner is writing the word in their own language: the field shakes and a hint names the one owed. */
+    val wrongLanguage: Boolean = false,
 ) {
+    /** How the field moves: with its verdict, or shaking as the wrong language shows. */
+    val fieldMotion: VerdictMotion
+        get() = if (wrongLanguage) VerdictMotion.Shake else FieldVerdict.of(fieldFeedback).motion
+
     sealed interface Slot {
         /**
          * A field the answer is written in, in [lang].
          * [digits]: a value is owed, written alike in every language;
          * [numberPad]: that value needs nothing a number pad lacks ([typableOnNumberPad]).
          * An uneditable field keeps what the learner wrote and takes no more; empty, it stands for nothing.
-         * [wrongLanguage]: what stands is the word in the learner's own language, so a hint names [lang].
          */
         data class Typed(
             val lang: Language,
             val digits: Boolean = false,
             val numberPad: Boolean = false,
             val editable: Boolean = true,
-            val wrongLanguage: Boolean = false,
         ) : Slot
 
         /**

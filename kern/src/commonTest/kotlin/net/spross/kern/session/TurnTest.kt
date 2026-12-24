@@ -109,11 +109,11 @@ class TurnTest {
         assertEquals(listOf(TurnEffect.Answer(AnswerGrade.FLAWED)), TurnFixture.step(retyped, TurnIntent.AdvanceElapsed).effects)
     }
 
-    /** RULE: the meaning retyped where the word is owed earns a hint and no grade, until the text changes. */
+    /** RULE: the meaning retyped where the word is owed earns a nudge from its first letters on, and no grade, until the text changes. */
     @Test
     fun retypingTheOwnLanguagesWordIsNudged() {
         val missed = TurnFixture.opened(TurnFixture.produce(TurnFixture.car))
-        for (meaning in listOf("Auto", "Wagen")) {
+        for (meaning in listOf("Auto", "Wagen", "Wage")) {
             val nudged = TurnFixture.step(missed, TurnIntent.InputChanged(meaning))
             assertTrue(nudged.state.retypedMeaning)
             assertEquals(emptyList(), nudged.effects)

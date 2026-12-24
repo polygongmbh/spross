@@ -25,6 +25,7 @@ val TurnState.controls: AnswerControls
                 slot = Slot.WriteOut(target, step.missed),
                 fieldFeedback = if (step.written) TurnFeedback.Correct else TurnFeedback.Neutral,
                 primary = null, confirm = null, giveUp = GiveUp.Skip,
+                wrongLanguage = retypedMeaning,
             )
             choices != null -> AnswerControls(
                 slot = Slot.Choices(choices.options, choices.answer, held = optionsHeld),
@@ -38,7 +39,7 @@ val TurnState.controls: AnswerControls
                 slot = null, fieldFeedback = feedback, primary = null, confirm = null, giveUp = GiveUp.Next,
             )
             else -> AnswerControls(
-                slot = Slot.Typed(answerLang, wrongLanguage = retypedMeaning),
+                slot = Slot.Typed(answerLang),
                 fieldFeedback = if (retryApproved) TurnFeedback.Correct else feedback,
                 primary = Primary.Submit.takeIf { feedback == TurnFeedback.Neutral },
                 confirm = when (feedback) {
@@ -49,6 +50,7 @@ val TurnState.controls: AnswerControls
                 },
                 giveUp = GiveUp.Skip.takeIf { feedback == TurnFeedback.Revealed },
                 cantListen = shape.byEar && !promptInText && feedback == TurnFeedback.Neutral,
+                wrongLanguage = retypedMeaning,
             )
         }
     }

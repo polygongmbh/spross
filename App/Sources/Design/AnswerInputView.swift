@@ -12,6 +12,8 @@ struct AnswerInputView: View {
     @Binding var text: String
     /// Where kern says the answer stands.
     var feedback: TurnFeedback = TurnFeedbackNeutral.shared
+    /// How the field moves (kern's `AnswerControls.fieldMotion`).
+    var motion: VerdictMotion = .none
     /// The mark a right answer wears for its pace (kern `AnswerPace.pace`), nil where the answer is not timed.
     var pace: String?
     /// Resolved by the caller — the String Catalog is the one home for it,
@@ -112,7 +114,7 @@ struct AnswerInputView: View {
             color: verdict == .clean ? Color(verdict.ink).opacity(0.35) : .clear,
             radius: 10
         )
-        .verdictMotion(verdict.motion)
+        .verdictMotion(motion)
         // why: the amber edge is the only thing marking a reveal, and a color
         // alone says nothing to a screen reader (WCAG 1.4.1). The state is
         // spoken instead of drawn.

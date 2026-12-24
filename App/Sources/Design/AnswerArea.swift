@@ -46,12 +46,13 @@ struct AnswerArea<Tiles: View>: View {
             case .typed(let typed):
                 field(keyboard: typed.digits ? .numbersAndPunctuation : .default, locked: !typed.editable)
                     .id("typed")
-                if typed.wrongLanguage, let languageHint { fieldHint(languageHint) }
+                wrongLanguageHint
             case .writeOut(let writeOut):
                 field(keyboard: .default, locked: false)
                     .id("writeOut")
                 if let caption { Text(caption).pauseLine() }
-                if writeOut.missed {
+                wrongLanguageHint
+                if writeOut.missed, !controls.wrongLanguage {
                     // why: the answer is already on the card, so this points back to it.
                     fieldHint(ChromeStrings.string("session.copy.mismatch", locale: locale))
                 }
@@ -63,11 +64,19 @@ struct AnswerArea<Tiles: View>: View {
         }
     }
 
+    /// Names the language owed, strong enough to catch an eye that is on the keyboard.
+    @ViewBuilder
+    private var wrongLanguageHint: some View {
+        if controls.wrongLanguage, let languageHint {
+            fieldHint(languageHint, font: Theme.typography.headline, color: Theme.colors.textPrimary)
+        }
+    }
+
     /// A line under the field about what stands in it, said by VoiceOver as it appears.
-    private func fieldHint(_ hint: String) -> some View {
+    private func fieldHint(_ hint: String, font: Font = Theme.typography.caption, color: Color = Theme.colors.textSecondary) -> some View {
         Text(verbatim: hint)
-            .font(Theme.typography.caption)
-            .foregroundStyle(Theme.colors.textSecondary)
+            .font(font)
+            .foregroundStyle(color)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .onAppear { announceQueued(hint) }
@@ -78,6 +87,7 @@ struct AnswerArea<Tiles: View>: View {
     private func field(keyboard: UIKeyboardType, locked: Bool) -> some View {
         AnswerInputView(text: $text,
                         feedback: feedback,
+                        motion: controls.fieldMotion,
                         pace: pace,
                         placeholder: placeholder,
                         focus: focus,

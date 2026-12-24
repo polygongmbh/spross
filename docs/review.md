@@ -59,7 +59,8 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   The round's bar shows the verdict rather than the rating: a right pick is green however slow (`AnswerGrade`).
 - **A miss keeps the field open**, primed to the words already right,
   and keeps the refused word whole for a report (`TurnState.rejectedAnswer`).
-  The meaning retyped there instead of the word earns a hint naming the language owed (`TurnState.retypedMeaning`), and nothing else.
+  Writing the meaning instead of the word, there or in the write-out, shakes the field from its first letters
+  and names the language owed (`TurnState.retypedMeaning`); it grades nothing.
 - **A missed word that has not settled is written out once with the answer in view** (`CopyStep`):
   encoding, never a grade.
 

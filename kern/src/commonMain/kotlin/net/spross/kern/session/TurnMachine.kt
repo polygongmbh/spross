@@ -35,9 +35,9 @@ class TurnMachine(
     private val meaningNormalizer: AnswerNormalizer,
 ) {
 
-    private val writeOut = TurnWriteOut(normalizer)
-
     private val grading = TurnGrading(grader, normalizer, meaningNormalizer)
+
+    private val writeOut = TurnWriteOut(normalizer, grading)
 
     /**
      * A card goes on screen: nothing answered, and the recall attempt starts now.
@@ -167,7 +167,7 @@ class TurnMachine(
         if (!grading.isExact(state, text)) {
             // why: backing out takes the parked rating with it, or it would fire on a word
             // that no longer stands written.
-            val open = state.copy(retryApproved = false, retypedMeaning = grading.isMeaning(state, text))
+            val open = state.copy(retryApproved = false, retypedMeaning = grading.headsForMeaning(state, text))
             return TurnReduction(open, if (state.retryApproved) listOf(TurnEffect.Cued(Cue.CancelAdvance)) else emptyList())
         }
         if (state.retryApproved) return unchanged(state)
@@ -334,6 +334,7 @@ class TurnMachine(
             return TurnReduction(
                 state.copy(
                     copyStep = CopyStep(pendingGrade = grade, missed = false, written = false),
+                    retypedMeaning = false,
                     revealed = true,
                 ),
                 emptyList(),

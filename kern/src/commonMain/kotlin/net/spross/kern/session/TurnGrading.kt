@@ -80,15 +80,16 @@ internal class TurnGrading(
     }
 
     /**
-     * [text] is the whole meaning as the card shows it, written where the target word is owed.
-     * A word the target answer begins with is left alone, since it may still be on its way there (en `hotel`, eo `hotelo`).
+     * [text] is the card's meaning, whole or its first [MEANING_START] letters on, written where the target word is owed.
+     * Letters a right answer begins with are left alone, since they may still be on their way there (en `hotel`, eo `hotelo`).
      */
-    fun isMeaning(state: TurnState, text: String): Boolean {
+    fun headsForMeaning(state: TurnState, text: String): Boolean {
         val card = state.card
         val verb = card.kind == CardKind.Verb
         val typed = meaningNormalizer.comparisonForms(text, verb)
-        val meanings = listOf(state.sourceForm.text, card.source.text) + card.source.teaches
-        if (meanings.none { meaning -> meaningNormalizer.comparisonForms(meaning, verb).any { it in typed } }) return false
+        val meanings = (listOf(state.sourceForm.text, card.source.text) + card.source.teaches)
+            .flatMap { meaningNormalizer.comparisonForms(it, verb) }
+        if (typed.none { start -> start in meanings || start.length >= MEANING_START && meanings.any { it.startsWith(start) } }) return false
         val started = normalizer.normalize(text)
         return answerForms(card, state.promptTag).right.none { normalizer.normalize(it).startsWith(started) }
     }
@@ -139,6 +140,11 @@ internal class TurnGrading(
     /** The other concept's source is the prompt's word but for its capital (de `Husten`/`husten`), which is easy to miss. */
     private fun family(other: Card, card: Card): Boolean =
         other.source.text != card.source.text && other.source.text.equals(card.source.text, ignoreCase = true)
+
+    private companion object {
+        /** Fewer letters begin too many words to tell the language by. */
+        const val MEANING_START = 3
+    }
 
     /** A verdict, plus the hold the family's other word earns. */
     data class Graded(val match: Match, val hold: AlmostReason? = null)

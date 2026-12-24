@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -27,6 +28,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
@@ -87,14 +89,16 @@ fun AnswerArea(
                 key(Slot.Typed::class) {
                     Field(controls, text, chrome, actions, placeholder, focus, numberPad = slot.numberPad, locked = !slot.editable, pace = pace)
                 }
-                if (slot.wrongLanguage) languageHint?.let { FieldHint(it) }
+                if (controls.wrongLanguage) languageHint?.let { WrongLanguageHint(it) }
             }
             is Slot.WriteOut -> {
                 key(Slot.WriteOut::class) {
                     Field(controls, text, chrome, actions, placeholder, focus, numberPad = false, locked = false)
                 }
                 caption?.let { PauseLine(it) }
-                if (slot.missed) {
+                if (controls.wrongLanguage) {
+                    languageHint?.let { WrongLanguageHint(it) }
+                } else if (slot.missed) {
                     // why: the answer is already on the card, so this points back to it.
                     FieldHint(chrome.sessionCopyMismatch)
                 }
@@ -118,13 +122,23 @@ fun AnswerArea(
     }
 }
 
+/** Names the language owed, strong enough to catch an eye that is on the keyboard. */
+@Composable
+private fun WrongLanguageHint(text: String) {
+    FieldHint(text, MaterialTheme.typography.titleMedium, MaterialTheme.colorScheme.onSurface)
+}
+
 /** A line under the field about what stands in it, said by TalkBack as it appears. */
 @Composable
-private fun FieldHint(text: String) {
+private fun FieldHint(
+    text: String,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
     Text(
         text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = style,
+        color = color,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
     )
@@ -170,6 +184,7 @@ private fun Field(
         onValueChange = actions.type,
         placeholder = placeholder,
         feedback = controls.fieldFeedback,
+        motion = controls.fieldMotion,
         chrome = chrome,
         onDone = actions.submit,
         focus = focus,

@@ -144,7 +144,7 @@ data class TurnState(
     val alsoMeans: List<String> = emptyList(),
     /** The retype after a miss has reached the word: the field is right while the card still reveals. */
     val retryApproved: Boolean,
-    /** The retype stands as the card's meaning, in the learner's own language (`TurnGrading.isMeaning`): a nudge, never a grade. */
+    /** A retype or write-out heads for the card's meaning, in the learner's own language (`TurnGrading.headsForMeaning`): a nudge, never a grade. */
     val retypedMeaning: Boolean = false,
     /** Non-null ⇒ the write-out owns the turn. */
     val copyStep: CopyStep?,

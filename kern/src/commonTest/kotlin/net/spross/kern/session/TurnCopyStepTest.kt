@@ -42,6 +42,14 @@ class TurnCopyStepTest {
         )
     }
 
+    /** The write-out nudges the learner's own language as the retype does, and books nothing for it. */
+    @Test
+    fun writingOutTheOwnLanguagesWordIsNudged() {
+        val nudged = TurnFixture.step(openWriteOut(), TurnIntent.InputChanged("Sprach"))
+        assertTrue(nudged.state.retypedMeaning)
+        assertTrue(nudged.effects.isEmpty())
+    }
+
     @Test
     fun givingUpOnARetryIsOneWriteOutNotTwo() {
         // Production, not yet settled, an honest Again — everything the write-out asks for,

@@ -19,7 +19,7 @@ extension SessionView {
                    caption: Coaching.shared.controlsLine(coaching: coachActive, writing: writing)
                        .map(SessionCoach.key),
                    languageHint: turn.map { String(format: ChromeStrings.string("session.retype.language %@", locale: locale),
-                                                   languageName($0.answerLang)) }) { options, answer in
+                                                   languageName($0.card.target.lang)) }) { options, answer in
             choiceTiles(options, answer: answer)
         }
     }

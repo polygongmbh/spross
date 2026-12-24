@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import net.spross.app.Chrome
 import net.spross.app.audio.Pronouncer
+import net.spross.kern.design.VerdictMotion
 import net.spross.kern.session.FieldVerdict
 import net.spross.kern.session.TurnFeedback
 
@@ -55,6 +56,8 @@ fun AnswerField(
     onValueChange: (String) -> Unit,
     placeholder: String,
     feedback: TurnFeedback,
+    /** How the field moves (kern's `AnswerControls.fieldMotion`). */
+    motion: VerdictMotion,
     chrome: Chrome,
     onDone: () -> Unit,
     /**
@@ -95,7 +98,7 @@ fun AnswerField(
         readOnly = locked,
         modifier = Modifier
             .fillMaxWidth()
-            .verdictMotion(verdict.motion)
+            .verdictMotion(motion)
             .focusRequester(requester)
             .focusProperties { canFocus = !locked }
             .semantics {

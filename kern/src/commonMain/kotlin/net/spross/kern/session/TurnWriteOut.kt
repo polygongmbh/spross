@@ -12,7 +12,7 @@ import net.spross.kern.model.Rating
  * Split from [TurnMachine] because it is a phase of its own: while it is open it owns every
  * intent, and the rules it runs on (exact-only live approval, a forgiving Enter) are its own.
  */
-internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
+internal class TurnWriteOut(private val normalizer: AnswerNormalizer, private val grading: TurnGrading) {
 
     /**
      * Whether this miss should ask for the word to be written out: a prompt in the source, or the first
@@ -48,12 +48,12 @@ internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
         val written = trimmed.isNotEmpty() && normalizer.evaluate(trimmed, state.card, state.promptTag) == Match.Exact
         if (!written) {
             // why: backing out of a finished word takes the green with it.
-            if (!step.written) return unchanged(state)
-            return TurnReduction(state.copy(copyStep = step.copy(written = false)), listOf(TurnEffect.Cued(Cue.CancelAdvance)))
+            val open = state.copy(copyStep = step.copy(written = false), retypedMeaning = grading.headsForMeaning(state, text))
+            return TurnReduction(open, if (step.written) listOf(TurnEffect.Cued(Cue.CancelAdvance)) else emptyList())
         }
         val cue: List<TurnEffect> = if (step.written) emptyList() else listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)))
         return TurnReduction(
-            state.copy(copyStep = step.copy(written = true, missed = false)),
+            state.copy(copyStep = step.copy(written = true, missed = false), retypedMeaning = false),
             cue + TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Live)),
         )
     }
