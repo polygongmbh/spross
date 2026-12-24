@@ -99,27 +99,26 @@ object Playback {
  * The feedback chimes, each with the gain that places its full-scale file (`scripts/sounds.py`)
  * at its loudness; a player applies [levelDb], so a chime is retuned here without re-rendering.
  *
- * The words land at -16.7 LUFS, and the chimes sit at or a little above that:
- * K-weighting counts energy, and a near-sine spends all of its in one critical band
- * where speech spreads across many, so a chime metered level with a word is heard under it.
+ * The words land at -16.7 LUFS and every chime under them,
+ * so a volume low enough for the chimes still carries the words.
  * A right answer comes all the time, so its chime sits well under the miss's — by ear, not meter:
  * a phone speaker rolls off the miss's low third, so the higher correct one sounds louder than its LUFS.
  */
 enum class Chime(private val gainDb: Double) {
-    /** -19.7 LUFS. */
-    Correct(-7.5),
+    /** -23.7 LUFS. */
+    Correct(-11.5),
 
-    /** -19.7 LUFS: a slip, level with the correct sound it begins. */
-    Almost(-7.3),
+    /** -23.7 LUFS: a slip, level with the correct sound it begins. */
+    Almost(-11.3),
 
-    /** -13.7 LUFS. */
-    Wrong(-1.2),
+    /** -17.7 LUFS. */
+    Wrong(-5.2),
 
-    /** -16.2 LUFS: it plays on every card, but at a tenth of a second any softer is missed. */
-    Reveal(-2.4),
+    /** -20.2 LUFS: above the correct sound, as a tenth of a second is easily missed. */
+    Reveal(-6.4),
 
-    /** -13.7 LUFS: once, at the finish. */
-    Cheer(-1.3);
+    /** -17.7 LUFS: once, at the finish. */
+    Cheer(-5.3);
 
     /** The level a player applies, at [Playback.OUTPUT_DB]. */
     val levelDb: Double get() = gainDb + Playback.OUTPUT_DB
