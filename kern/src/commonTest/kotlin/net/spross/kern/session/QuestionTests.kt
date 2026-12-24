@@ -21,6 +21,13 @@ class QuestionTests {
         assertEquals("Messer", revealed.answer.text)
     }
 
+    /** RULE: other concepts' meanings join the meaning line on the reveal, and never a prompt that asks for the word. */
+    @Test
+    fun aSharedFormOpensOntoEveryMeaning() {
+        assertEquals("verlassen / aufhören", TurnFixture.opened(TurnFixture.recognize(TurnFixture.leave)).question.answer.text)
+        assertEquals("verlassen", TurnFixture.produce(TurnFixture.leave).question.prompt.text)
+    }
+
     /** The plural is part of the reveal, whichever side the target word stands on. */
     @Test
     fun aRecognitionCardClosesOnThePlural() {

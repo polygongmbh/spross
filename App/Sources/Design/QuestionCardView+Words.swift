@@ -75,14 +75,11 @@ extension QuestionCardView {
         }
     }
 
-    /// The card's last line: its own note, or what the prompted form also means.
+    /// The card's last line: its own note.
     var noteText: String? {
         guard let note = question.closing.note else { return nil }
         switch onEnum(of: note) {
         case .own(let own): return own.text
-        case .alsoMeans(let also):
-            return String(format: ChromeStrings.string("session.means.also %@", locale: locale),
-                          also.meanings.joined(separator: " / "))
         }
     }
 

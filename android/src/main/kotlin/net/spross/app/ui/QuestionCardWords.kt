@@ -75,11 +75,10 @@ internal fun hintText(hint: QuestionHint, chrome: Chrome): String = when (hint) 
     is QuestionHint.NewWord -> chrome.datesNewWord.format(hint.word)
 }
 
-/** The card's last line: its own note, or what the prompted form also means. */
+/** The card's last line: its own note. */
 internal fun CardContext.noteText(): String? = when (val note = question.closing.note) {
     null -> null
     is ClosingNote.Own -> note.text
-    is ClosingNote.AlsoMeans -> chrome.sessionMeansAlso.format(note.meanings.joinToString(" / "))
 }
 
 /** Which plural is a sentinel is kern's ([PluralForm]); the labels each one wears are chrome. */

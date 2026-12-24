@@ -6986,23 +6986,6 @@
         }
       }
     },
-    "session.means.also %@" : {
-      "comment" : "%s = what the prompted word means besides this card",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "bedeutet auch: %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "also means: %@"
-          }
-        }
-      }
-    },
     "session.otherWord %@ %@" : {
       "comment" : "%1$s = the word typed, %2$s = what it means",
       "localizations" : {

@@ -198,7 +198,6 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
             alternates = q.closing.alternates.map { it.text }.toTypedArray(),
             note = when (val n = q.closing.note) {
                 is ClosingNote.Own -> n.text
-                is ClosingNote.AlsoMeans -> n.meanings.joinToString(" / ")
                 null -> null
             },
             otherWord = q.otherWord?.word,

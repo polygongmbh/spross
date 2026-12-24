@@ -1,5 +1,6 @@
 package net.spross.kern.session
 
+import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.PromptSide
 import net.spross.kern.model.alternates
@@ -7,13 +8,12 @@ import net.spross.kern.model.answerForms
 import net.spross.kern.model.article
 import net.spross.kern.model.counterpart
 import net.spross.kern.model.emojiFor
-import net.spross.kern.model.closingNote
 import net.spross.kern.model.emojiCue
 import net.spross.kern.model.pluralForm
 import net.spross.kern.model.shownArticle
 import net.spross.kern.model.shownGender
 
-/** Between the forms of one side said in the same breath — a meaning and what it also teaches. */
+/** Between the meanings on one side of the card: its own, what it also teaches, and what the prompted form means besides. */
 internal const val FORM_JOIN = " / "
 
 /**
@@ -48,7 +48,7 @@ val TurnState.question: Question
                     forms = forms.rightForms,
                 )
             },
-            note = closingNote(card.target, alsoMeans),
+            note = card.target.note?.let { ClosingNote.Own(it) },
         ),
         otherWord = otherWord,
     )
@@ -75,13 +75,16 @@ private val TurnState.targetSide: Question.Side
         )
     }
 
-/** The meaning in the prompt's form, with what its citation also teaches where it stands as the citation. */
+/**
+ * The meaning in the prompt's form, with what its citation also teaches where it stands as the citation,
+ * then what the prompted form means besides this card ([TurnState.alsoMeans], empty wherever the meaning is the prompt).
+ */
 private val TurnState.meaningSide: Question.Side
     get() {
         val meaning = sourceForm
         val synonyms = card.source.teaches.takeIf { meaning.text == card.source.text }.orEmpty()
         return Question.Side(
-            text = (listOf(meaning.text) + synonyms).joinToString(FORM_JOIN),
+            text = (listOf(meaning.text) + synonyms + alsoMeans).distinct().joinToString(FORM_JOIN),
             lang = card.source.lang, form = Question.Form.Word,
             marker = meaning.marker,
         )
