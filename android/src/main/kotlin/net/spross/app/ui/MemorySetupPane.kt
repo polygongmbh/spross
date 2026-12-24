@@ -196,25 +196,30 @@ private fun FacesTiles(tile: @Composable (MemoryFaces, Modifier) -> Unit) {
 @Composable
 private fun FacesTile(title: String, preview: List<MemoryFace>, selected: Boolean, enabled: Boolean, modifier: Modifier, onPick: () -> Unit) {
     val shape = MaterialTheme.shapes.medium
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
+    Box(
+        contentAlignment = Alignment.TopCenter,
         modifier = modifier
             .clip(shape)
             .border(if (selected) 2.dp else 1.dp, if (selected) Theme.colors.accent else Theme.colors.separator, shape)
             .selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = onPick)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .padding(Theme.spacing.sm),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs), modifier = Modifier.clearAndSetSemantics { }) {
-            for (face in preview) MiniCard(face)
+        // why: on the tile itself, a changing fade leaves its outline undrawn.
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm),
+            modifier = Modifier.alpha(if (enabled) 1f else DISABLED_ALPHA),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs), modifier = Modifier.clearAndSetSemantics { }) {
+                for (face in preview) MiniCard(face)
+            }
+            Text(
+                title,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (selected) Theme.colors.accent else Theme.colors.textPrimary,
+                textAlign = TextAlign.Center,
+            )
         }
-        Text(
-            title,
-            style = MaterialTheme.typography.labelLarge,
-            color = if (selected) Theme.colors.accent else Theme.colors.textPrimary,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 
