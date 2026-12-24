@@ -1,9 +1,9 @@
 ---
 name: catalog-review
-description: Review one catalog card, or a handful, across all eight languages and settle on wording that mirrors and reads naturally. Use when the owner remarks on a card's wording, a translation "doesn't match" or reads too long, formal or off, an accept or form looks wrong, or a new phrase card goes into all eight languages.
+description: Review or add catalog cards, one or a handful, across all eight languages and settle on wording that mirrors and reads naturally. Use when the owner remarks on a card's wording, a translation "doesn't match" or reads too long, formal or off, an accept or form looks wrong, or a new word or phrase is suggested for the catalog, a learner's exported word suggestions included.
 ---
 
-# Review a card across its languages
+# Review or add a card across its languages
 
 The rules live in `catalog/areas/README.md` (what earns a card, how it is worded, what a note may say);
 this skill is the order to apply them in.
@@ -11,20 +11,26 @@ What each field holds is `catalog/README.md` § Schemas, and how a doubtful word
 
 ## 1. Lay the card out
 
-Every language side by side, with the concept, its components and which texts ship a recording:
+Every language side by side, with the concept, its components and which texts ship a recording.
+A term is a slug or a form in any language, so search a new word by its translations too, one term per sense:
+the catalog may already hold it under another name.
 
 ```sh
-python3 - SLUG... <<'EOF'
+python3 - TERM... <<'EOF'
 import glob, json, os, sys
-for slug in sys.argv[1:]:
-    for concepts in glob.glob('catalog/areas/*/concepts.json'):
+for term in sys.argv[1:]:
+    print('#', term)
+    for concepts in sorted(glob.glob('catalog/areas/*/concepts.json')):
         area = os.path.dirname(concepts)
+        words = {os.path.basename(path)[:2]: json.load(open(path))['words'] for path in sorted(glob.glob(area + '/??.json'))}
         for concept in json.load(open(concepts)):
-            if concept['slug'] != slug: continue
+            slug = concept['slug']
+            cards = {lang: held.get(slug) for lang, held in words.items()}
+            forms = {form.replace('\u0301', '').lower() for card in cards.values() if card
+                     for form in [card['text'], *card.get('teaches', []), *card.get('accepts', [])]}
+            if term != slug and term.lower() not in forms: continue
             print(area, concept)
-            for path in sorted(glob.glob(area + '/??.json')):
-                lang = os.path.basename(path)[:2]
-                card = json.load(open(path))['words'].get(slug)
+            for lang, card in cards.items():
                 audio = json.load(open(f'catalog/audio/{lang}/manifest.json'))
                 spoken = set(audio.get('words', {})) | {a.get('word') for a in audio.get('articles', {}).values()}
                 print(f'  {lang}', card, '[rec]' if card and card['text'] in spoken else '')
@@ -37,7 +43,13 @@ Every file joins every pair, so each `text` is both a prompt someone reads and a
 
 Before any wording, test the card against § What earns a card.
 Lay it beside the cards that share its words (same area, compounds, phrases built on it): it must teach something they don't.
+A new word with several senses is weighed sense by sense, each its own candidate;
+one that would read like an existing card in most languages widens that card instead.
 A card that fails gets a proposal to widen, merge or drop it (a move back or a deletion is the owner's call) instead of a rewording.
+
+Then look at its relatives, for a reviewed card as for a new one:
+its opposite (a pair goes into `catalog/opposites/pairs.json`), the words beside it in the same scene, and the phrase it is mostly said in.
+Propose the missing ones that earn a card themselves.
 
 ## 3. Read each rendering back
 
@@ -58,7 +70,8 @@ Name what stays unverified in the commit message body, its one home: native user
 
 ## 6. Propose, then apply
 
-Present one row per language: current → proposed, its readback, the alternates it moves;
+Present one row per language: current (or new) → proposed, its readback, the alternates it moves;
+a new card also names its area, its place in the order, and its picture or none;
 then a recommendation with its reason.
 After the owner's go:
 - Edit the area files, then `scripts/catalog-format.py --fix` (only once every agent is done; an agent writes through its `formatted()`),
@@ -69,4 +82,4 @@ After the owner's go:
   and a new word form is filled with `scripts/audio/catalog.py --fill --lang <lang>`, then `scripts/audio/coverage.py --check`.
   New takes reach the owner as one `scripts/audio/listen.py <lang>:<slug> …` line to run in their terminal.
 - The slug stays, since a rename orphans every schedule (`scripts/catalog-rename-slugs.py`, on request only).
-- One commit per settled card or batch, `fix(catalog)` or `enhance(catalog)`, its body naming each language's readback and what stays accepted.
+- One commit per settled card or batch, `feat(catalog)` for new cards, else `fix(catalog)` or `enhance(catalog)`, its body naming each language's readback and what stays accepted.
