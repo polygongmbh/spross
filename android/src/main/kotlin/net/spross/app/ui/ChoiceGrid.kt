@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -100,7 +99,8 @@ private fun Tile(
         enabled = state == ChoiceTile.Open,
         onClick = onClick,
         angle = angle,
-        modifier = modifier.verdictMotion(state.motion).heightIn(min = Theme.reserve.tile).semantics {
+        minHeight = Theme.reserve.tile,
+        modifier = modifier.verdictMotion(state.motion).semantics {
             // why: TalkBack never meets the pause (the options come up at once), so a held tile says nothing.
             if (held) hideFromAccessibility()
             described?.let { contentDescription = it }

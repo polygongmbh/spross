@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -96,7 +95,8 @@ private fun Face(model: AppModel, board: PairsBoard, face: PairsFace, onClick: (
         look = state.look,
         enabled = state != PairsFaceState.Matched,
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = Theme.reserve.tile).semantics {
+        minHeight = Theme.reserve.tile,
+        modifier = Modifier.fillMaxWidth().semantics {
             selected = state == PairsFaceState.Selected
             tileVerdict(state.look, model.chrome)
         },
