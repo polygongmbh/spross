@@ -60,7 +60,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import kotlin.math.floor
 import kotlinx.coroutines.delay
 import net.spross.app.AppModel
 import net.spross.app.Chrome
@@ -226,17 +228,21 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
         RunTopBar(model, game.progress, { model.closeMemory() }, remaining = game.cards.size / 2 - game.found.size)
         BoxWithConstraints(Modifier.weight(1f)) {
             val header = if (shared) with(LocalDensity.current) { headerHeight.toDp() } + Theme.spacing.md else 0.dp
-            val grid = boardGrid(game, maxWidth, maxHeight - header)
-            val card = grid.card.dp
+            val density = LocalDensity.current
+            // why: layout rounds every gap and card to whole pixels, and rounding up would make a board that fits scroll.
+            val gap = with(density) { Theme.spacing.sm.roundToPx().toDp() }
+            val grid = boardGrid(game, maxWidth, maxHeight - header, gap)
+            val card = with(density) { DpSize(floor(grid.card.dp.toPx()).toDp(), floor(grid.cardHeight.dp.toPx()).toDp()) }
             Column(Modifier.fillMaxSize().alpha(if (result == null) 1f else DIMMED_BOARD).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
                 if (shared) Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
-                val columns = grid.columns
-                for (row in game.cards.indices.chunked(columns)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-                        for (slot in row) {
-                            val index = grid.slots[slot]
-                            MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.size(card, grid.cardHeight.dp), pops[index] ?: 0, shakes[index] ?: 0) {
-                                reduce(MemoryIntent.Flip(index, model.now()))
+                Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                    for (row in game.cards.indices.chunked(grid.columns)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+                            for (slot in row) {
+                                val index = grid.slots[slot]
+                                MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.size(card), pops[index] ?: 0, shakes[index] ?: 0) {
+                                    reduce(MemoryIntent.Flip(index, model.now()))
+                                }
                             }
                         }
                     }
@@ -278,8 +284,8 @@ private fun MemoryRunBanner(chrome: Chrome, run: Int?, game: MemoryGame, modifie
 }
 
 /** The grid that fits the whole board in [width] × [height], laid wide or upright ([MemoryGrid]), so no board scrolls while it is played. */
-private fun boardGrid(game: MemoryGame, width: Dp, height: Dp): MemoryGrid =
-    MemoryGrid.of(game.cards.size, width.value.toDouble(), height.value.toDouble(), Theme.spacing.sm.value.toDouble())
+private fun boardGrid(game: MemoryGame, width: Dp, height: Dp, gap: Dp): MemoryGrid =
+    MemoryGrid.of(game.cards.size, width.value.toDouble(), height.value.toDouble(), gap.value.toDouble())
 
 /** The players' scores and whose turn it is, on a shared board. */
 @Composable
