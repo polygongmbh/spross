@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -16,6 +17,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,10 +40,12 @@ import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxSearch
 import net.spross.kern.box.BoxSearchResults
 import net.spross.kern.box.OwnWords
+import net.spross.kern.box.RecentReviews
 
 /**
  * The box reached by typing instead of by folding: one query over every word it holds —
  * both languages, headwords and the forms they accept — and over the area headings.
+ * Until something is typed it lists the words reviewed last ([RecentReviews]).
  * The matching itself is entirely kern's ([BoxSearch]); this supplies the headings the
  * learner reads and renders what comes back.
  *
@@ -64,6 +68,8 @@ fun BoxSearchScreen(
     val box = model.box ?: return
     var query by remember { mutableStateOf("") }
     var writing by remember { mutableStateOf<OwnWordDraft?>(null) }
+    val recent = remember(box) { RecentReviews.of(box) }
+    var showsAllRecent by remember { mutableStateOf(false) }
     BackHandler { onClose() }
 
     writing?.let { draft ->
@@ -137,8 +143,28 @@ fun BoxSearchScreen(
         val found = results
         LazyColumn(verticalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             when {
-                found == null -> item {
+                found == null && recent.isEmpty() -> item {
                     SearchNote(chrome.boxSearchHint)
+                }
+
+                found == null -> {
+                    item { Heading(chrome.boxRecentHeading) }
+                    items(
+                        if (showsAllRecent) recent else recent.take(RecentReviews.GLANCE),
+                        key = { "recent:${it.card.id}" },
+                    ) { review ->
+                        RecentReviewRow(
+                            model,
+                            review,
+                            onWriteOwn = { writing = it },
+                            onShowInBox = { onReveal(review.card.area) },
+                        )
+                    }
+                    if (!showsAllRecent && recent.size > RecentReviews.GLANCE) {
+                        item {
+                            TextButton(onClick = { showsAllRecent = true }) { Text(chrome.boxRecentMore) }
+                        }
+                    }
                 }
 
                 found.isEmpty -> item {

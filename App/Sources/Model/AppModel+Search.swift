@@ -12,6 +12,11 @@ extension AppModel {
         return BoxSearch.shared.search(state: box, areas: searchableAreas, query: query)
     }
 
+    /// The words answered last, newest first — nil before a box exists.
+    var recentReviews: [RecentReview]? {
+        box.map { RecentReviews.shared.of(state: $0) }
+    }
+
     /// The areas the browser lists, each under the heading the learner reads.
     private var searchableAreas: [SearchableArea] {
         areaNames.map { SearchableArea(area: $0, title: areaTitle($0)) }

@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import android.icu.text.RelativeDateTimeFormatter
 import android.icu.util.ULocale
 import java.util.Locale
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 import net.spross.app.AppModel
 import net.spross.app.Chrome
@@ -242,16 +243,18 @@ private fun lastSyncedLine(chrome: Chrome, lastSynced: Long?): String {
     return chrome.settingsSyncLastSynced.format(relativeTime(lastSynced, now, chrome.locale))
 }
 
-private fun relativeTime(at: Long, now: Long, locale: Locale): String {
+/** [at] against [now] in words, past or ahead. */
+internal fun relativeTime(at: Long, now: Long, locale: Locale): String {
     val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
-    val seconds = ((now - at) / 1000).coerceAtLeast(0)
+    val seconds = abs(now - at) / 1000
+    val direction = if (at > now) RelativeDateTimeFormatter.Direction.NEXT else RelativeDateTimeFormatter.Direction.LAST
     val (count, unit) = when {
         seconds < 60 -> seconds to RelativeDateTimeFormatter.RelativeUnit.SECONDS
         seconds < 3600 -> seconds / 60 to RelativeDateTimeFormatter.RelativeUnit.MINUTES
         seconds < 86400 -> seconds / 3600 to RelativeDateTimeFormatter.RelativeUnit.HOURS
         else -> seconds / 86400 to RelativeDateTimeFormatter.RelativeUnit.DAYS
     }
-    return formatter.format(count.toDouble(), RelativeDateTimeFormatter.Direction.LAST, unit)
+    return formatter.format(count.toDouble(), direction, unit)
 }
 
 private const val TICK_MILLIS = 15_000L

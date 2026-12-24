@@ -110,6 +110,9 @@ a second component takes a parameter tried and found not to fit.
 - **Box**: browse by area, queue words, unqueue, revive suspended.
   The area is the unit for queuing and unqueuing
   (`../kern/README.md` §6 owns the mechanics).
+  - **Recently reviewed** words fill the search screen until something is typed,
+    each with its latest answers, so a word just met is found without remembering it.
+    Looking back moves no schedule.
   - **Own content**: a reported own word appears once, among the words;
     the reports list catalog cards only.
     Clearing empties suggestions and reports and keeps word pairs;

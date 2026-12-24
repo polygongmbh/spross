@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- Search opens on the words you reviewed last, with how each one went and when it comes back.
+
 ## 11.1.1 — 2026-12-23
 
 - Memory's shaky and new words bring fresh words into play again instead of the same familiar ones, and found pairs light up in a clear green.

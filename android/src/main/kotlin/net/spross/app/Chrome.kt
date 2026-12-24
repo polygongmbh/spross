@@ -361,6 +361,9 @@ interface Chrome {
     val boxSearchNothing: String     // %s
     val boxSearchWriteOwn: String    // %s
     val a11yBoxSearchClear: String
+    val boxRecentHeading: String
+    val boxRecentMore: String
+    val boxRecentNext: String        // %s
 
     // ── Own-word form ───────────────────────────────────────────────────────────
     val boxOwnWordTitle: String

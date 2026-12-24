@@ -3,7 +3,7 @@ import SprossKern
 
 /// The box, reached by typing instead of by folding: one query over every word
 /// it holds — both languages, headwords and the forms they accept — and over
-/// the area headings.
+/// the area headings. Until something is typed it lists the words reviewed last.
 ///
 /// The two result kinds offer different things, so they act differently. An area
 /// is a shelf: choosing it hands the box back the area to unfold and steps
@@ -101,6 +101,12 @@ struct BoxSearchView: View {
                     .secondaryAction()
             }
             .padding(.top, Theme.spacing.lg)
+        } else if let recent = model.recentReviews, !recent.isEmpty {
+            heading("box.recent.heading")
+            RecentReviewsList(model: model, recent: recent) { area in
+                reveal(area)
+                dismiss()
+            }
         } else {
             Text("box.search.hint")
                 .font(Theme.typography.subheadline)

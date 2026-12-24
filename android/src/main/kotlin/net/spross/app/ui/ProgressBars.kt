@@ -39,8 +39,8 @@ import net.spross.kern.session.AnswerOutcome
  * The unanswered remainder is one undivided run, so a long round does not dissolve into
  * specks; the window of answers drawn and the parting are kern's [KernSegmentsBar].
  *
- * The brick is the AGGREGATE's alone — this bar is the only place a wrong answer is shown
- * as one, and no card ever repeats it back at the learner.
+ * The brick belongs to looking back — this bar and the recently reviewed words —
+ * and no card repeats a wrong answer back at the learner.
  */
 @Composable
 fun SegmentsBar(

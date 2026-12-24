@@ -70,8 +70,8 @@ class ThemeColors(
      */
     val settled: Color,
     /**
-     * Muted brick. The aggregate progress bar and the learner's own "unknown" verdict
-     * wear it; a card telling someone they were wrong never does.
+     * Muted brick. The progress bar, the recently reviewed words and the learner's own
+     * "unknown" verdict wear it; a card telling someone they were wrong never does.
      */
     val wrong: Color,
     /** The ground's shadow under a tree. */

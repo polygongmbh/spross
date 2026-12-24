@@ -1288,6 +1288,57 @@
         }
       }
     },
+    "box.recent.heading" : {
+      "comment" : "Over the words answered last, on the search screen before anything is typed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gecheckt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently reviewed"
+          }
+        }
+      }
+    },
+    "box.recent.more" : {
+      "comment" : "Opens the rest of the recently reviewed words.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show more"
+          }
+        }
+      }
+    },
+    "box.recent.next %@" : {
+      "comment" : "When a word comes back; %@ is a relative time such as \"in 3 days\".",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wieder %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "next %@"
+          }
+        }
+      }
+    },
     "box.search.areas" : {
       "localizations" : {
         "de" : {
