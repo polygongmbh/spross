@@ -309,10 +309,10 @@ Realization fields — only `text` is required:
   `plural` holds only what is no form:
   `"="` (identical to the singular → render `"= Pl."`, uk indeclinables and `-ння` neuters) or `"only"` (pluralia tantum, no singular → render `"nur Pl."`);
   a plural that IS a form is `forms.pl`, and lint holds the split.
+  True uncountables (Regen, Hunger) carry neither.
   `class` is a Swahili noun's class, one of `M_WA`, `M_MI`, `KI_VI`, `JI_MA`, `N`, `U`, `PA` (`NounClass`);
   kern reads it off `text` and `forms.pl` where the pair settles it, so author it where there is no `pl` form
   and wherever agreement differs from the prefix: a person or an animal is `M_WA` whatever its plural (`rafiki`, `marafiki`).
-  True uncountables (Regen, Hunger) carry neither.
 - `notes` — keyed by the language the note is WRITTEN IN, and that key decides who reads it.
   A note reaches a card only while this file's language is the one being LEARNED, never while it is the learner's own —
   so it is always written for somebody meeting this word.

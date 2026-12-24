@@ -7,7 +7,7 @@ import net.spross.kern.model.shape
 /**
  * The lines the FIRST round teaches itself with, one per moment the learner meets:
  * give the word a moment, write the one you missed —
- * and, as an aside, that a plural opens the rules behind it.
+ * and, as an aside, that a plural or a noun class opens the rules behind it.
  *
  * The first two are what the onboarding page said in advance — said again where each applies,
  * because a page read once before any card is not where a rule lands. They are copy and
@@ -24,7 +24,7 @@ enum class CoachLine {
     /** Write the one you missed — under the write-out field. */
     Write,
 
-    /** The plural opens the rules behind it — over the first revealed card whose plural line links the rules sheet. */
+    /** The plural or noun class opens the rules behind it — over the first revealed card whose plural line links the rules sheet. */
     Rules,
 }
 

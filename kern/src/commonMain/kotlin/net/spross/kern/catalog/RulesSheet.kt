@@ -61,7 +61,7 @@ sealed class RulesBlock {
     data class Table(val header: List<RulesLine>, val rows: List<List<RulesLine>>) : RulesBlock()
 }
 
-/** A section as one reader reads it: a heading and its blocks, [id] the anchor a link scrolls to. */
+/** A section as one reader reads it: a heading and its blocks, [id] what a link opens it by. */
 data class RulesSection(val id: String, val title: String, val blocks: List<RulesBlock>)
 
 /**
