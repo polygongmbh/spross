@@ -3,16 +3,16 @@
  "subtitle": "Karibu chakula!",
  "words": {
   "kitchen": { "text": "jiko", "forms": { "pl": "majiko" } },
-  "fridge": { "text": "friji", "grammar": { "plural": "=" } },
+  "fridge": { "text": "friji", "grammar": { "plural": "=", "class": "N" } },
   "stove": { "text": "jiko", "forms": { "pl": "majiko" } },
-  "oven": { "text": "oveni", "grammar": { "plural": "=" } },
+  "oven": { "text": "oveni", "grammar": { "plural": "=", "class": "N" } },
   "dishwasher": { "text": "mashine ya kuosha vyombo", "forms": { "pl": "mashine za kuosha vyombo" } },
-  "pot": { "text": "sufuria", "grammar": { "plural": "=" } },
+  "pot": { "text": "sufuria", "grammar": { "plural": "=", "class": "N" } },
   "pan": { "text": "kikaango", "forms": { "pl": "vikaango" } },
   "knife": { "text": "kisu", "forms": { "pl": "visu" } },
   "spoon": { "text": "kijiko", "forms": { "pl": "vijiko" } },
   "fork": { "text": "uma", "forms": { "pl": "nyuma" } },
-  "plate": { "text": "sahani", "grammar": { "plural": "=" } },
+  "plate": { "text": "sahani", "grammar": { "plural": "=", "class": "N" } },
   "to-cook": { "text": "kupika" },
   "to-bake": { "text": "kuoka" },
   "to-cut": { "text": "kukata" },
@@ -35,7 +35,7 @@
   "tin-can": { "text": "kopo", "forms": { "pl": "makopo" } },
   "gas": {
    "text": "gesi",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "N" },
    "notes": { "sw": "gesi ya kupikia: gesi imeisha = hakuna gesi tena" }
   },
   "tasty": {
@@ -45,7 +45,7 @@
   "to-freeze": { "text": "kugandisha" },
   "to-season": { "text": "kukoleza" },
   "to-peel": { "text": "kumenya" },
-  "recipe": { "text": "mapishi" },
+  "recipe": { "text": "mapishi", "grammar": { "class": "JI_MA" } },
   "the-knife-is-sharp": { "text": "Kisu ni kikali!" },
   "this-is-very-tasty": { "text": "Hii ni tamu sana!" },
   "are-you-cooking-rice-today": {

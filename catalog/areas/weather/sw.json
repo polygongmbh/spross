@@ -2,21 +2,22 @@
  "title": "Hali ya hewa",
  "subtitle": "Anga linapanga nini leo.",
  "words": {
-  "weather": { "text": "hali ya hewa" },
-  "sky": { "text": "anga" },
-  "sun": { "text": "jua" },
+  "weather": { "text": "hali ya hewa", "grammar": { "class": "N" } },
+  "sky": { "text": "anga", "grammar": { "class": "JI_MA" } },
+  "sun": { "text": "jua", "grammar": { "class": "JI_MA" } },
   "cloud": { "text": "wingu", "forms": { "pl": "mawingu" } },
-  "rain": { "text": "mvua" },
-  "snow": { "text": "theluji" },
+  "rain": { "text": "mvua", "grammar": { "class": "N" } },
+  "snow": { "text": "theluji", "grammar": { "class": "N" } },
   "wind": { "text": "upepo", "forms": { "pl": "pepo" } },
-  "storm": { "text": "dhoruba", "grammar": { "plural": "=" } },
+  "storm": { "text": "dhoruba", "grammar": { "plural": "=", "class": "N" } },
   "thunder": {
    "text": "radi",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "N" },
    "notes": { "sw": "radi ni mlio wa mvua kubwa · hutumika pia kwa umeme wa angani" }
   },
   "lightning": {
    "text": "umeme",
+   "grammar": { "class": "U" },
    "notes": { "sw": "umeme wa angani humulika · Umeme umekatika = taa zimezimika" }
   },
   "humid": {
@@ -33,7 +34,7 @@
   "spring": { "text": "masika", "grammar": { "plural": "=" } },
   "summer": { "text": "kiangazi", "forms": { "pl": "viangazi" } },
   "fall": { "text": "vuli", "grammar": { "plural": "=" } },
-  "winter": { "text": "msimu wa baridi", "teaches": ["kipupwe"] },
+  "winter": { "text": "msimu wa baridi", "teaches": ["kipupwe"], "grammar": { "class": "M_MI" } },
   "hows-the-weather-today": { "text": "Hali ya hewa ikoje leo?", "orders": ["Leo hali ya hewa ikoje?"] },
   "its-raining": {
    "text": "Mvua inanyesha.",

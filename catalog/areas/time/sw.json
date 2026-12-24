@@ -11,10 +11,10 @@
     "de": "wakati = Zeit allgemein · muda = Zeitspanne: „Sina muda“ = Ich habe keine Zeit."
    }
   },
-  "day": { "text": "siku", "grammar": { "plural": "=" } },
-  "week": { "text": "wiki", "grammar": { "plural": "=" } },
-  "hour": { "text": "saa", "grammar": { "plural": "=" } },
-  "minute": { "text": "dakika", "grammar": { "plural": "=" } },
+  "day": { "text": "siku", "grammar": { "plural": "=", "class": "N" } },
+  "week": { "text": "wiki", "grammar": { "plural": "=", "class": "N" } },
+  "hour": { "text": "saa", "grammar": { "plural": "=", "class": "N" } },
+  "minute": { "text": "dakika", "grammar": { "plural": "=", "class": "N" } },
   "month": {
    "text": "mwezi",
    "forms": { "pl": "miezi" },
@@ -33,19 +33,20 @@
    "notes": { "sw": "atakuja hivi karibuni · alikuja hivi karibuni = jana, juzi" }
   },
   "already": { "text": "tayari" },
-  "noon": { "text": "adhuhuri", "grammar": { "plural": "=" } },
-  "midnight": { "text": "usiku wa manane", "grammar": { "plural": "=" } },
+  "noon": { "text": "adhuhuri", "grammar": { "plural": "=", "class": "N" } },
+  "midnight": { "text": "usiku wa manane", "grammar": { "plural": "=", "class": "U" } },
   "afternoon": {
    "text": "mchana",
    "teaches": ["alasiri"],
+   "grammar": { "class": "M_MI" },
    "notes": {
     "sw": "mchana ni jua likiwa juu · alasiri ni baada ya saa tisa",
     "de": "mchana ist auch der helle Tag, alasiri der späte Nachmittag ab etwa 15 Uhr — gegrüßt wird mit „Habari za mchana“ bzw. „Habari za alasiri“."
    }
   },
-  "morning": { "text": "asubuhi", "grammar": { "plural": "=" } },
-  "evening": { "text": "jioni", "grammar": { "plural": "=" } },
-  "night": { "text": "usiku", "grammar": { "plural": "=" } },
+  "morning": { "text": "asubuhi", "grammar": { "plural": "=", "class": "N" } },
+  "evening": { "text": "jioni", "grammar": { "plural": "=", "class": "N" } },
+  "night": { "text": "usiku", "grammar": { "plural": "=", "class": "U" } },
   "first": {
    "text": "kwanza",
    "accepts": ["wa kwanza", "ya kwanza"],
@@ -69,9 +70,9 @@
   },
   "formerly": { "text": "zamani", "notes": { "sw": "zamani na sasa · hadithi za zamani" } },
   "later": { "text": "baadaye" },
-  "past-time": { "text": "wakati uliopita" },
-  "present-time": { "text": "wakati uliopo" },
-  "future-time": { "text": "wakati ujao" },
+  "past-time": { "text": "wakati uliopita", "grammar": { "class": "U" } },
+  "present-time": { "text": "wakati uliopo", "grammar": { "class": "U" } },
+  "future-time": { "text": "wakati ujao", "grammar": { "class": "U" } },
   "last": {
    "text": "-a mwisho",
    "teaches": ["wa mwisho", "ya mwisho", "za mwisho", "cha mwisho", "la mwisho", "vya mwisho"],
@@ -80,10 +81,14 @@
   "day-after-tomorrow": { "text": "kesho kutwa" },
   "since": { "text": "tangu" },
   "right-now": { "text": "sasa hivi" },
-  "weekend": { "text": "wikendi", "teaches": ["mwishoni mwa wiki"], "grammar": { "plural": "=" } },
-  "century": { "text": "karne", "grammar": { "plural": "=" } },
+  "weekend": {
+   "text": "wikendi",
+   "teaches": ["mwishoni mwa wiki"],
+   "grammar": { "plural": "=", "class": "N" }
+  },
+  "century": { "text": "karne", "grammar": { "plural": "=", "class": "N" } },
   "decade": { "text": "mwongo", "forms": { "pl": "miongo" } },
-  "millennium": { "text": "milenia", "grammar": { "plural": "=" } },
+  "millennium": { "text": "milenia", "grammar": { "plural": "=", "class": "N" } },
   "nowadays": { "text": "siku hizi" },
   "to-last": { "text": "kuchukua muda", "accepts": ["kudumu"] },
   "i-have-no-time": { "text": "Sina muda." },

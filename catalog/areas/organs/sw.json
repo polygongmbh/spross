@@ -7,18 +7,18 @@
   "kidney": { "text": "figo", "forms": { "pl": "mafigo" } },
   "intestine": { "text": "utumbo", "forms": { "pl": "matumbo" } },
   "bladder": { "text": "kibofu", "forms": { "pl": "vibofu" } },
-  "nerve": { "text": "neva", "grammar": { "plural": "=" } },
+  "nerve": { "text": "neva", "grammar": { "plural": "=", "class": "N" } },
   "vein": { "text": "mshipa", "forms": { "pl": "mishipa" } },
   "to-breathe": { "text": "kupumua" },
   "stomach-organ": { "text": "tumbo", "forms": { "pl": "matumbo" } },
-  "artery": { "text": "ateri", "grammar": { "plural": "=" } },
+  "artery": { "text": "ateri", "grammar": { "plural": "=", "class": "N" } },
   "joint": { "text": "kiungo", "forms": { "pl": "viungo" } },
   "gland": { "text": "tezi", "grammar": { "plural": "=" } },
   "spleen": { "text": "wengu", "forms": { "pl": "mawengu" } },
-  "bile": { "text": "nyongo", "grammar": { "plural": "=" } },
+  "bile": { "text": "nyongo", "grammar": { "plural": "=", "class": "N" } },
   "womb": { "text": "nyumba ya uzazi", "forms": { "pl": "nyumba za uzazi" } },
-  "pancreas": { "text": "kongosho", "grammar": { "plural": "=" } },
-  "ovary": { "text": "ovari", "grammar": { "plural": "=" } },
+  "pancreas": { "text": "kongosho", "grammar": { "plural": "=", "class": "N" } },
+  "ovary": { "text": "ovari", "grammar": { "plural": "=", "class": "N" } },
   "tendon": { "text": "kano" }
  }
 }

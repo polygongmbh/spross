@@ -4,11 +4,11 @@
  "words": {
   "stall": { "text": "kibanda", "forms": { "pl": "vibanda" } },
   "trader": { "text": "mfanyabiashara", "forms": { "pl": "wafanyabiashara" } },
-  "scales": { "text": "mizani", "grammar": { "plural": "=" } },
+  "scales": { "text": "mizani", "grammar": { "plural": "=", "class": "N" } },
   "to-weigh": { "text": "kupima" },
-  "kilo": { "text": "kilo", "grammar": { "plural": "=" } },
-  "gram": { "text": "gramu", "grammar": { "plural": "=" } },
-  "liter": { "text": "lita", "grammar": { "plural": "=" } },
+  "kilo": { "text": "kilo", "grammar": { "plural": "=", "class": "N" } },
+  "gram": { "text": "gramu", "grammar": { "plural": "=", "class": "N" } },
+  "liter": { "text": "lita", "grammar": { "plural": "=", "class": "N" } },
   "fresh": {
    "text": "-bichi",
    "teaches": ["mbichi", "kibichi", "vibichi", "mabichi"],

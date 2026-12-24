@@ -3,20 +3,21 @@
  "subtitle": "Penye nia pana njia.",
  "words": {
   "verb": { "text": "kitenzi", "forms": { "pl": "vitenzi" } },
-  "noun": { "text": "nomino", "grammar": { "plural": "=" } },
+  "noun": { "text": "nomino", "grammar": { "plural": "=", "class": "N" } },
   "adjective": { "text": "kivumishi", "forms": { "pl": "vivumishi" } },
-  "noun-class": { "text": "ngeli", "grammar": { "plural": "=" } },
+  "noun-class": { "text": "ngeli", "grammar": { "plural": "=", "class": "N" } },
   "affix": { "text": "kiambishi", "forms": { "pl": "viambishi" } },
   "past": {
    "text": "wakati uliopita",
+   "grammar": { "class": "U" },
    "notes": {
     "sw": "-li-: nilikuja · -me-: nimekuja",
     "de": "-li-: nilikuja = ich kam · -me-: nimekuja = ich bin gekommen."
    }
   },
-  "present": { "text": "wakati uliopo", "notes": { "sw": "-na-: ninakuja" } },
-  "future": { "text": "wakati ujao", "notes": { "sw": "-ta-: nitakuja" } },
-  "case": { "text": "uhusika", "grammar": { "plural": "=" } },
+  "present": { "text": "wakati uliopo", "grammar": { "class": "U" }, "notes": { "sw": "-na-: ninakuja" } },
+  "future": { "text": "wakati ujao", "grammar": { "class": "U" }, "notes": { "sw": "-ta-: nitakuja" } },
+  "case": { "text": "uhusika", "grammar": { "plural": "=", "class": "U" } },
   "conjugation": {
    "text": "mnyambuliko",
    "forms": { "pl": "minyambuliko" },

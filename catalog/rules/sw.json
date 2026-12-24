@@ -37,6 +37,7 @@
       ],
       ["**JI-/MA-**", "(ji-)", "ma-", "tunda → matunda"],
       ["**U-**", "u-", "(n-)", "ufunguo → funguo"],
+      [{ "de": "**PA-** (Orte)", "en": "**PA-** (places)" }, "–", "–", "mahali"],
       [
        { "de": "**KU-** (Infinitive)", "en": "**KU-** (infinitives)" },
        "ku-",
@@ -48,8 +49,8 @@
     {
      "kind": "text",
      "text": {
-      "de": "Viele Lehnwörter (friji, baiskeli, shampuu) landen in der **N-Klasse**: Singular = Plural. Easy!",
-      "en": "Many loanwords (friji, baiskeli, shampuu) land in the **N class**: singular = plural. Easy!"
+      "de": "Lehnwörter (friji, shampuu) sind meist **N**. Menschen und Tiere zählen als **M-/WA-**, egal wie sie anfangen: rafiki **m**zuri, mbwa **m**kubwa.",
+      "en": "Loanwords (friji, shampuu) are mostly **N**. People and animals count as **M-/WA-** however they start: rafiki **m**zuri, mbwa **m**kubwa."
      }
     }
    ]

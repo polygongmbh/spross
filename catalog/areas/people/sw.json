@@ -5,22 +5,22 @@
   "person": { "text": "mtu", "forms": { "pl": "watu" } },
   "human": {
    "text": "binadamu",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "M_WA" },
    "notes": { "sw": "binadamu = jamii ya watu wote · mtu = mmoja tu" }
   },
-  "family": { "text": "familia", "grammar": { "plural": "=" } },
+  "family": { "text": "familia", "grammar": { "plural": "=", "class": "N" } },
   "mother": {
    "text": "mama",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "M_WA" },
    "notes": { "sw": "mama pia ni heshima kwa mwanamke mzima: Mama, karibu!" }
   },
-  "father": { "text": "baba", "grammar": { "plural": "=" } },
-  "parents": { "text": "wazazi", "grammar": { "plural": "only" } },
+  "father": { "text": "baba", "grammar": { "plural": "=", "class": "M_WA" } },
+  "parents": { "text": "wazazi", "grammar": { "plural": "only", "class": "M_WA" } },
   "child": { "text": "mtoto", "forms": { "pl": "watoto" } },
   "son": { "text": "mwana", "forms": { "pl": "wana" } },
-  "daughter": { "text": "binti", "grammar": { "plural": "=" } },
-  "brother": { "text": "kaka", "grammar": { "plural": "=" } },
-  "sister": { "text": "dada", "grammar": { "plural": "=" } },
+  "daughter": { "text": "binti", "grammar": { "plural": "=", "class": "M_WA" } },
+  "brother": { "text": "kaka", "grammar": { "plural": "=", "class": "M_WA" } },
+  "sister": { "text": "dada", "grammar": { "plural": "=", "class": "M_WA" } },
   "man": { "text": "mwanaume", "accepts": ["mwanamume"], "forms": { "pl": "wanaume" } },
   "woman": { "text": "mwanamke", "forms": { "pl": "wanawake" } },
   "boy": { "text": "mvulana", "forms": { "pl": "wavulana" } },
@@ -33,9 +33,9 @@
     "de": "Ein eigenes Wort für Baby gibt es nicht: mtoto mchanga ist der Säugling."
    }
   },
-  "friend": { "text": "rafiki", "forms": { "pl": "marafiki" } },
-  "grandmother": { "text": "nyanya", "grammar": { "plural": "=" } },
-  "grandfather": { "text": "babu", "grammar": { "plural": "=" } },
+  "friend": { "text": "rafiki", "forms": { "pl": "marafiki" }, "grammar": { "class": "M_WA" } },
+  "grandmother": { "text": "nyanya", "grammar": { "plural": "=", "class": "M_WA" } },
+  "grandfather": { "text": "babu", "grammar": { "plural": "=", "class": "M_WA" } },
   "husband": { "text": "mume", "forms": { "pl": "waume" } },
   "wife": { "text": "mke", "forms": { "pl": "wake" } },
   "uncle": {
@@ -45,7 +45,7 @@
   },
   "aunt": {
    "text": "shangazi",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "M_WA" },
    "notes": { "sw": "shangazi = dada wa baba · dada wa mama ni mama mdogo au mkubwa" }
   },
   "to-visit": { "text": "kutembelea" },

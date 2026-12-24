@@ -43,17 +43,13 @@ Neighbors: app and code issues `../docs/backlog.md`.
   `swahiliNounClass` prefixes a cardinal stem where an ordinal's `-a` concord belongs to the
   frame — ordinals are drilled bare meanwhile, and Swahili cannot
   drill them at all.
-- Swahili noun class is a frame-only fact (`swahiliNounClass` names it per phrase frame) while
-  the nouns carry no class the way de/fr/es nouns carry `grammar.article`; a catalog
-  `"grammar": { "class": "KI_VI" }` on `catalog/areas/*/sw.json` would let an author state it
-  once for the frames, the card itself and a future concord drill.
 
 ## Ready
 
 - Culture-bound concepts carry a loan only in their own language: audit the rest like `eating/ugali` (sw + de Maisbrei only) and `food/cassava` (sw, en, es, fr only) — every other language gets a native word or no realization, never a transliteration that teaches nothing.
 - sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
 - fr nouns whose plural is not a plain + s carry no plural mark — `celebrations/gift` (cadeaux), `personal-details/zip-code` (codes postaux), `shopping/mall` (centres commerciaux), `grammar/case` and `materials/wood` (no `=`) — so the card cannot be read as "no plural shown means + s" (`rules/fr.json`).
-- Plural marks the rules sheets' check found missing: it `doctor/doctor` (medici) and `transport/tire` (pneumatici) carry no `forms.pl`; fr `admin/office-hours` and `working-hours` (`les horaires`) and en `clothes/underpants` and `market/scales` carry no `plural "only"`; en consonant + y nouns (`living/story`, `place/country`, `organs/artery`, `personal-details/nationality`, `admin/authority`, `emotions/worry`) carry no `forms.pl`; sw `sounds/radio` (`redio`) carries no `plural "="`.
+- Plural marks the rules sheets' check found missing: it `doctor/doctor` (medici) and `transport/tire` (pneumatici) carry no `forms.pl`; fr `admin/office-hours` and `working-hours` (`les horaires`) and en `clothes/underpants` and `market/scales` carry no `plural "only"`; en consonant + y nouns (`living/story`, `place/country`, `organs/artery`, `personal-details/nationality`, `admin/authority`, `emotions/worry`) carry no `forms.pl`.
 - uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.
 - Alphabet hints and contexts carry de+en only (`catalog/alphabet/*.json`), so a sw- or
   uk-reading learner — both already selectable as source — meets unhinted rows, and each
@@ -106,6 +102,8 @@ Neighbors: app and code issues `../docs/backlog.md`.
   changes the `name` FIELD, never the audio (no lint pins a letter clip to its name by design,
   `CatalogAudioProvenanceTest.audioEntryFieldsAreWellFormed`) — and es's two scope calls are the owner's: do the en-only
   vowel rows i/e/u (Q13) stay, and does a written-accent row (Q14) belong in an alphabet file?
+- 11 Swahili nouns show no class because the sources split or name none (`NounClassLintTest`): `polisi` as the institution (N or M-/WA-), `kiu` (N or KI-/VI-), `kelele` (N or JI-/MA-), `wasifu` (N or U-), `masika` and `vuli` (N or JI-/MA-), `pwani` (N or PA-), `toroli` (N or JI-/MA-, which also doubts its `=`), `kano`, `tezi` and `nyuzi` as degrees —
+  and three stated classes want a second look: `hospitali` N beside the plural `mahospitali`, `anga` and `jua` JI-/MA- where N is heard too.
 - A Swahili speaker's vocabulary queue: `comparison/neutral`, `aggressive`, `defensive` and
   `organs/thyroid`, `nerve`, `vein` have no honest sw word (absent from `comparison/sw.json`,
   `organs/sw.json`; checked 2026-09-02 against kaikki, freedict, the ipa-dict wordlist and

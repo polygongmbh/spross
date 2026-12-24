@@ -6,7 +6,7 @@
   "mattress": { "text": "godoro", "forms": { "pl": "magodoro" } },
   "pillow": { "text": "mto", "forms": { "pl": "mito" } },
   "blanket": { "text": "blanketi", "forms": { "pl": "mablanketi" } },
-  "bedding": { "text": "matandiko", "grammar": { "plural": "only" } },
+  "bedding": { "text": "matandiko", "grammar": { "plural": "only", "class": "JI_MA" } },
   "wardrobe": { "text": "kabati la nguo", "forms": { "pl": "makabati ya nguo" } },
   "alarm-clock": { "text": "saa ya kengele", "forms": { "pl": "saa za kengele" } },
   "nightstand": { "text": "meza ya kando", "forms": { "pl": "meza za kando" } },

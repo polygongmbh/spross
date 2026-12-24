@@ -2,13 +2,13 @@
  "title": "Kupanga nyumba",
  "subtitle": "Hakuna mahali kama nyumbani.",
  "words": {
-  "rent": { "text": "kodi", "grammar": { "plural": "=" } },
+  "rent": { "text": "kodi", "grammar": { "plural": "=", "class": "N" } },
   "to-rent": { "text": "kukodi", "teaches": ["kupanga"] },
   "landlord": { "text": "mwenye nyumba", "forms": { "pl": "wenye nyumba" } },
-  "security-deposit": { "text": "amana", "grammar": { "plural": "=" } },
-  "heating": { "text": "hita", "grammar": { "plural": "=" } },
-  "elevator": { "text": "lifti", "grammar": { "plural": "=" } },
-  "electricity": { "text": "umeme" },
+  "security-deposit": { "text": "amana", "grammar": { "plural": "=", "class": "N" } },
+  "heating": { "text": "hita", "grammar": { "plural": "=", "class": "N" } },
+  "elevator": { "text": "lifti", "grammar": { "plural": "=", "class": "N" } },
+  "electricity": { "text": "umeme", "grammar": { "class": "U" } },
   "no-electricity": { "text": "Hakuna umeme." },
   "still-available": { "text": "Fleti bado inapatikana?" }
  }

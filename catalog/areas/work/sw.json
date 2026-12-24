@@ -4,7 +4,7 @@
  "words": {
   "job-application": {
    "text": "maombi ya kazi",
-   "grammar": { "plural": "only" },
+   "grammar": { "plural": "only", "class": "JI_MA" },
    "notes": { "sw": "maombi ya kazi ni wingi · umoja: ombi la kazi" }
   },
   "cv": { "text": "wasifu" },
@@ -12,9 +12,9 @@
   "salary": { "text": "mshahara", "forms": { "pl": "mishahara" } },
   "to-earn": { "text": "kuchuma" },
   "colleague": { "text": "mfanyakazi mwenza", "forms": { "pl": "wafanyakazi wenza" } },
-  "boss": { "text": "bosi", "forms": { "pl": "mabosi" } },
-  "shift": { "text": "zamu", "grammar": { "plural": "=" } },
-  "company": { "text": "kampuni", "grammar": { "plural": "=" } },
+  "boss": { "text": "bosi", "forms": { "pl": "mabosi" }, "grammar": { "class": "M_WA" } },
+  "shift": { "text": "zamu", "grammar": { "plural": "=", "class": "N" } },
+  "company": { "text": "kampuni", "grammar": { "plural": "=", "class": "N" } },
   "to-apply": { "text": "kuomba kazi" },
   "to-quit": { "text": "kuacha kazi" },
   "to-hire": { "text": "kuajiri" },
@@ -23,13 +23,18 @@
   "to-suggest": { "text": "kupendekeza" },
   "cook": { "text": "mpishi", "forms": { "pl": "wapishi" } },
   "farmer": { "text": "mkulima", "forms": { "pl": "wakulima" } },
-  "police-officer": { "text": "polisi", "grammar": { "plural": "=" } },
-  "hairdresser": { "text": "kinyozi", "teaches": ["msusi"], "forms": { "pl": "vinyozi" } },
-  "interview": { "text": "mahojiano ya kazi", "grammar": { "plural": "only" } },
-  "working-hours": { "text": "saa za kazi", "grammar": { "plural": "only" } },
-  "full-time": { "text": "kazi ya muda wote" },
-  "part-time": { "text": "kazi ya muda" },
-  "tax": { "text": "kodi", "grammar": { "plural": "=" } },
+  "police-officer": { "text": "polisi", "grammar": { "plural": "=", "class": "M_WA" } },
+  "hairdresser": {
+   "text": "kinyozi",
+   "teaches": ["msusi"],
+   "forms": { "pl": "vinyozi" },
+   "grammar": { "class": "M_WA" }
+  },
+  "interview": { "text": "mahojiano ya kazi", "grammar": { "plural": "only", "class": "JI_MA" } },
+  "working-hours": { "text": "saa za kazi", "grammar": { "plural": "only", "class": "N" } },
+  "full-time": { "text": "kazi ya muda wote", "grammar": { "class": "N" } },
+  "part-time": { "text": "kazi ya muda", "grammar": { "class": "N" } },
+  "tax": { "text": "kodi", "grammar": { "plural": "=", "class": "N" } },
   "work-permit": { "text": "kibali cha kazi", "forms": { "pl": "vibali vya kazi" } },
   "notice": { "text": "notisi ya kuachishwa kazi", "forms": { "pl": "notisi za kuachishwa kazi" } },
   "worker": { "text": "mfanyakazi", "forms": { "pl": "wafanyakazi" } },
@@ -50,6 +55,6 @@
   },
   "for-a-living": { "text": "Unafanya kazi gani?" },
   "im-a-cook": { "text": "Mimi ni mpishi." },
-  "workplace": { "text": "ofisi", "grammar": { "plural": "=" } }
+  "workplace": { "text": "ofisi", "grammar": { "plural": "=", "class": "N" } }
  }
 }

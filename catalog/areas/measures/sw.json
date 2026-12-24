@@ -2,11 +2,11 @@
  "title": "Vipimo na kiasi",
  "subtitle": "Pima mara mbili, kata mara moja.",
  "words": {
-  "half": { "text": "nusu", "grammar": { "plural": "=" } },
+  "half": { "text": "nusu", "grammar": { "plural": "=", "class": "N" } },
   "piece": { "text": "kipande", "forms": { "pl": "vipande" } },
-  "pair": { "text": "jozi", "grammar": { "plural": "=" } },
-  "meter": { "text": "mita", "grammar": { "plural": "=" } },
-  "kilometer": { "text": "kilomita", "grammar": { "plural": "=" } },
+  "pair": { "text": "jozi", "grammar": { "plural": "=", "class": "N" } },
+  "meter": { "text": "mita", "grammar": { "plural": "=", "class": "N" } },
+  "kilometer": { "text": "kilomita", "grammar": { "plural": "=", "class": "N" } },
   "degree-temperature": { "text": "nyuzi", "grammar": { "plural": "=" } },
   "pair-of-shoes": { "text": "jozi ya viatu" },
   "twenty-degrees": { "text": "Ni nyuzi ishirini." }

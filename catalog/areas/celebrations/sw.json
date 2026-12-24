@@ -2,14 +2,14 @@
  "title": "Sherehe",
  "subtitle": "Tunachosherehekea pamoja.",
  "words": {
-  "celebration": { "text": "sherehe", "grammar": { "plural": "=" } },
+  "celebration": { "text": "sherehe", "grammar": { "plural": "=", "class": "N" } },
   "to-celebrate": { "text": "kusherehekea" },
   "birthday": { "text": "siku ya kuzaliwa", "forms": { "pl": "siku za kuzaliwa" } },
-  "gift": { "text": "zawadi", "grammar": { "plural": "=" } },
+  "gift": { "text": "zawadi", "grammar": { "plural": "=", "class": "N" } },
   "to-give-a-present": { "text": "kuzawadia", "accepts": ["kutoa zawadi"] },
   "to-congratulate": { "text": "kupongeza" },
-  "wedding": { "text": "harusi", "accepts": ["arusi"], "grammar": { "plural": "=" } },
-  "birth": { "text": "uzazi" },
+  "wedding": { "text": "harusi", "accepts": ["arusi"], "grammar": { "plural": "=", "class": "N" } },
+  "birth": { "text": "uzazi", "grammar": { "class": "U" } },
   "to-receive-guests": { "text": "kupokea wageni", "teaches": ["kukaribisha wageni"] },
   "we-give-her-something-for-her-birthday": {
    "text": "Tunamzawadia kitu kwa siku yake ya kuzaliwa.",

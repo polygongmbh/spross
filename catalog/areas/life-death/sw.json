@@ -4,7 +4,7 @@
  "words": {
   "life": {
    "text": "maisha",
-   "grammar": { "plural": "only" },
+   "grammar": { "plural": "only", "class": "JI_MA" },
    "notes": { "sw": "maisha ni wingi daima: Maisha ni mazuri" }
   },
   "to-be-alive": { "text": "kuwa hai" },
@@ -12,14 +12,14 @@
   "death": { "text": "kifo", "forms": { "pl": "vifo" } },
   "to-die": { "text": "kufa" },
   "to-be-born": { "text": "kuzaliwa" },
-  "childhood": { "text": "utoto" },
-  "youth": { "text": "ujana" },
+  "childhood": { "text": "utoto", "grammar": { "class": "U" } },
+  "youth": { "text": "ujana", "grammar": { "class": "U" } },
   "to-grow-up": { "text": "kukua" },
   "to-get-old": { "text": "kuzeeka" },
   "dead": { "text": "-fu", "teaches": ["mfu", "wafu"], "accepts": ["aliyekufa", "waliokufa"] },
-  "funeral": { "text": "mazishi", "grammar": { "plural": "only" } },
+  "funeral": { "text": "mazishi", "grammar": { "plural": "only", "class": "JI_MA" } },
   "grave": { "text": "kaburi", "forms": { "pl": "makaburi" } },
-  "cemetery": { "text": "makaburi", "accepts": ["makaburini"] },
+  "cemetery": { "text": "makaburi", "accepts": ["makaburini"], "grammar": { "class": "JI_MA" } },
   "to-bury": { "text": "kuzika" },
   "my-condolences": {
    "text": "Pole sana.",

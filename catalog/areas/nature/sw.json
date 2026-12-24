@@ -19,10 +19,10 @@
   "stone": { "text": "jiwe", "forms": { "pl": "mawe" } },
   "stone-wall": { "text": "ukuta wa mawe", "forms": { "pl": "kuta za mawe" } },
   "moon": { "text": "mwezi", "forms": { "pl": "miezi" } },
-  "star": { "text": "nyota", "grammar": { "plural": "=" } },
-  "stick": { "text": "fimbo", "grammar": { "plural": "=" } },
+  "star": { "text": "nyota", "grammar": { "plural": "=", "class": "N" } },
+  "stick": { "text": "fimbo", "grammar": { "plural": "=", "class": "N" } },
   "shadow": { "text": "kivuli", "forms": { "pl": "vivuli" } },
-  "fire": { "text": "moto" },
+  "fire": { "text": "moto", "grammar": { "class": "M_MI" } },
   "we-are-going-to-the-mountains": { "text": "Tunaenda milimani.", "orders": ["Milimani tunaenda."] },
   "its-cold-in-the-mountains": { "text": "Milimani kuna baridi.", "orders": ["Kuna baridi milimani."] }
  }

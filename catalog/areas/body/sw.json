@@ -3,13 +3,13 @@
  "subtitle": "Kutoka kichwani hadi miguuni.",
  "words": {
   "head": { "text": "kichwa", "forms": { "pl": "vichwa" } },
-  "hair": { "text": "nywele", "grammar": { "plural": "only" } },
+  "hair": { "text": "nywele", "grammar": { "plural": "only", "class": "U" } },
   "face": { "text": "uso", "forms": { "pl": "nyuso" } },
   "arm": { "text": "mkono", "forms": { "pl": "mikono" } },
   "leg": { "text": "mguu", "forms": { "pl": "miguu" } },
   "eye": { "text": "jicho", "forms": { "pl": "macho" } },
   "ear": { "text": "sikio", "forms": { "pl": "masikio" } },
-  "nose": { "text": "pua", "grammar": { "plural": "=" } },
+  "nose": { "text": "pua", "grammar": { "plural": "=", "class": "N" } },
   "mouth": { "text": "mdomo", "forms": { "pl": "midomo" }, "notes": { "sw": "mdomo = kinywa" } },
   "tooth": { "text": "jino", "forms": { "pl": "meno" } },
   "lip": {
@@ -34,8 +34,8 @@
   "knee": { "text": "goti", "forms": { "pl": "magoti" } },
   "chest": { "text": "kifua", "forms": { "pl": "vifua" } },
   "heart": { "text": "moyo", "forms": { "pl": "mioyo" } },
-  "blood": { "text": "damu" },
-  "skin": { "text": "ngozi", "grammar": { "plural": "=" } },
+  "blood": { "text": "damu", "grammar": { "class": "N" } },
+  "skin": { "text": "ngozi", "grammar": { "plural": "=", "class": "N" } },
   "bone": { "text": "mfupa", "forms": { "pl": "mifupa" } },
   "finger": {
    "text": "kidole",
@@ -43,10 +43,10 @@
    "notes": { "sw": "kidole cha mkono, kidole cha mguu · vidole vitano" }
   },
   "tongue": { "text": "ulimi", "forms": { "pl": "ndimi" } },
-  "neck": { "text": "shingo", "grammar": { "plural": "=" } },
-  "brain": { "text": "ubongo", "grammar": { "plural": "=" } },
+  "neck": { "text": "shingo", "grammar": { "plural": "=", "class": "N" } },
+  "brain": { "text": "ubongo", "grammar": { "plural": "=", "class": "U" } },
   "muscle": { "text": "msuli", "forms": { "pl": "misuli" } },
-  "nipple": { "text": "chuchu", "grammar": { "plural": "=" } },
+  "nipple": { "text": "chuchu", "grammar": { "plural": "=", "class": "N" } },
   "tall": {
    "text": "-refu",
    "teaches": ["ndefu", "mrefu", "warefu", "kirefu", "virefu", "marefu", "mirefu"]
@@ -54,7 +54,7 @@
   "thin": { "text": "-embamba", "teaches": ["mwembamba", "wembamba"] },
   "fat": { "text": "-nene", "teaches": ["mnene", "wanene"] },
   "ugly": { "text": "-baya", "teaches": ["mbaya", "wabaya", "kibaya", "vibaya", "mabaya", "mibaya"] },
-  "beard": { "text": "ndevu", "grammar": { "plural": "=" } },
+  "beard": { "text": "ndevu", "grammar": { "plural": "=", "class": "U" } },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },
   "open-your-mouth": { "text": "Fungua mdomo." },

@@ -4,14 +4,14 @@
  "words": {
   "appointment": {
    "text": "miadi",
-   "grammar": { "plural": "=" },
+   "grammar": { "plural": "=", "class": "N" },
    "notes": {
     "sw": "miadi ni umoja pia: nina miadi moja kesho",
     "de": "miadi sieht aus wie ein Plural (mi-), ist aber Einzahl — arabisches Lehnwort"
    }
   },
-  "date": { "text": "tarehe", "grammar": { "plural": "=" } },
-  "opening-hours": { "text": "saa za kufungua", "grammar": { "plural": "only" } },
+  "date": { "text": "tarehe", "grammar": { "plural": "=", "class": "N" } },
+  "opening-hours": { "text": "saa za kufungua", "grammar": { "plural": "only", "class": "N" } },
   "deadline": { "text": "tarehe ya mwisho", "forms": { "pl": "tarehe za mwisho" } },
   "plan": { "text": "mpango", "forms": { "pl": "mipango" } },
   "to-meet": { "text": "kukutana" },
@@ -23,7 +23,7 @@
   "to-register": { "text": "kujiandikisha" },
   "to-be-late": { "text": "kuchelewa" },
   "punctual": { "text": "kwa wakati" },
-  "list": { "text": "orodha", "grammar": { "plural": "=" } },
+  "list": { "text": "orodha", "grammar": { "plural": "=", "class": "N" } },
   "to-take-care-of": {
    "text": "kushughulikia",
    "notes": {

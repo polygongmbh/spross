@@ -4,24 +4,24 @@
  "words": {
   "war": {
    "text": "vita",
-   "grammar": { "plural": "only" },
+   "grammar": { "plural": "only", "class": "KI_VI" },
    "notes": { "sw": "Vita huchukua upatanisho wa wingi: vita vikuu, vita vibaya." }
   },
-  "peace": { "text": "amani" },
-  "freedom": { "text": "uhuru" },
-  "government": { "text": "serikali", "grammar": { "plural": "=" } },
+  "peace": { "text": "amani", "grammar": { "class": "N" } },
+  "freedom": { "text": "uhuru", "grammar": { "class": "U" } },
+  "government": { "text": "serikali", "grammar": { "plural": "=", "class": "N" } },
   "election": { "text": "uchaguzi", "forms": { "pl": "chaguzi" } },
   "to-vote": { "text": "kupiga kura" },
   "border": { "text": "mpaka", "forms": { "pl": "mipaka" } },
   "political-party": { "text": "chama", "forms": { "pl": "vyama" } },
-  "president": { "text": "rais", "forms": { "pl": "marais" } },
-  "minister": { "text": "waziri", "forms": { "pl": "mawaziri" } },
+  "president": { "text": "rais", "forms": { "pl": "marais" }, "grammar": { "class": "M_WA" } },
+  "minister": { "text": "waziri", "forms": { "pl": "mawaziri" }, "grammar": { "class": "M_WA" } },
   "citizen": { "text": "mwananchi", "forms": { "pl": "wananchi" } },
-  "democracy": { "text": "demokrasia" },
-  "protest": { "text": "maandamano", "grammar": { "plural": "only" } },
+  "democracy": { "text": "demokrasia", "grammar": { "class": "N" } },
+  "protest": { "text": "maandamano", "grammar": { "plural": "only", "class": "JI_MA" } },
   "to-govern": { "text": "kutawala" },
   "soldier": { "text": "mwanajeshi", "forms": { "pl": "wanajeshi" } },
-  "law": { "text": "sheria", "grammar": { "plural": "=" } },
+  "law": { "text": "sheria", "grammar": { "plural": "=", "class": "N" } },
   "who-are-you-voting-for": { "text": "Unampigia kura nani?" }
  }
 }

@@ -28,12 +28,13 @@
    "text": "mahali",
    "teaches": ["pahali"],
    "accepts": ["mahala", "pahala"],
+   "grammar": { "class": "PA" },
    "notes": {
     "sw": "mahali ni neno la kawaida; pwani, hasa Mombasa, watu husema pahali.",
     "de": "mahali ist überall üblich, pahali die Küstenform aus Mombasa – beide mit denselben Demonstrativa: mahali hapa, mahali pale, mahali kule."
    }
   },
-  "country": { "text": "nchi", "grammar": { "plural": "=" } },
+  "country": { "text": "nchi", "grammar": { "plural": "=", "class": "N" } },
   "in-front": { "text": "mbele" },
   "in-front-of": { "text": "mbele ya", "notes": { "sw": "mbele ya nyumba · nyuma ya nyumba" } },
   "at-the-back": { "text": "nyuma" },
@@ -53,6 +54,6 @@
   },
   "go-to-school": { "text": "kwenda shuleni" },
   "are-you-going-home-already": { "text": "Mnaenda nyumbani tayari?" },
-  "center": { "text": "katikati", "grammar": { "plural": "=" } }
+  "center": { "text": "katikati", "grammar": { "plural": "=", "class": "N" } }
  }
 }

@@ -3,7 +3,7 @@
  "subtitle": "Kama shilingi kwa ya pili.",
  "words": {
   "different": { "text": "tofauti", "notes": { "sw": "lugha tofauti, mji tofauti · tofauti kubwa" } },
-  "difference": { "text": "tofauti", "grammar": { "plural": "=" } },
+  "difference": { "text": "tofauti", "grammar": { "plural": "=", "class": "N" } },
   "real": { "text": "halisi" },
   "true": { "text": "kweli" },
   "correct": { "text": "sahihi" },
@@ -28,7 +28,7 @@
   "positive": { "text": "chanya" },
   "negative": { "text": "hasi" },
   "aggressive": { "text": "-kali", "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"] },
-  "equality": { "text": "usawa" },
+  "equality": { "text": "usawa", "grammar": { "class": "U" } },
   "than": { "text": "kuliko", "notes": { "sw": "mkubwa kuliko mimi." } },
   "like": { "text": "kama" }
  }
