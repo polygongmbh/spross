@@ -49,7 +49,7 @@
   "to-lose": { "text": "perdi" },
   "to-open": { "text": "malfermi" },
   "to-close": { "text": "fermi" },
-  "package": { "text": "pakaĵo" },
+  "package": { "text": "pako" },
   "stamp": { "text": "poŝtmarko" },
   "envelope": { "text": "koverto" },
   "do-you-have-the-keys": { "text": "Ĉu vi havas la ŝlosilojn?", "orders": ["Ĉu la ŝlosilojn vi havas?"] },
