@@ -51,7 +51,7 @@ The majority baseline sets the core (§ How a realization is worded); the shown 
 
 ## 5. Check doubtful words
 
-The content workspace's dictionaries first (`../data/reference/README.md`: kaikki, FreeDict, Tatoeba, ReVo),
+The content workspace's dictionaries first (`../data/reference/README.md`: kaikki, FreeDict, Tatoeba, ReVo, Madan for sw),
 then a Sonnet agent with web access where they are inconclusive.
 Name what stays unverified in the commit message body, its one home: native users report as they come on.
 
