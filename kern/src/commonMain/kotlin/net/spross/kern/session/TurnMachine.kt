@@ -159,7 +159,7 @@ class TurnMachine(
 
     /**
      * Finishing the retype after a miss IS the grade: reaching the exact answer with the
-     * reveal in view is recalled-with-help, so it earns [RETRY_RATING] rather than the blind
+     * reveal in view is recalled-with-help, so it earns [AnswerGrade.FLAWED] rather than the blind
      * Again a bare give-up would. The card keeps its reveal while the field turns right —
      * the two deliberately say different things at that moment.
      */
@@ -301,14 +301,16 @@ class TurnMachine(
      * One rule, so the button a screen reader gets cannot grade differently from the timer.
      */
     private fun confirmPending(state: TurnState): TurnReduction {
-        if (state.feedback is TurnFeedback.Almost) return rate(state, state.pendingRating ?: Rating.Hard)
+        if (state.feedback is TurnFeedback.Almost) {
+            return rate(state, AnswerGrade(state.pendingRating ?: Rating.Hard, AnswerOutcome.Almost))
+        }
         return advanceElapsed(state)
     }
 
     /** Only the state that armed the beat may book on it; a stray one books nothing. A right pick books its own rating. */
     private fun advanceElapsed(state: TurnState): TurnReduction = when {
-        state.feedback == TurnFeedback.Correct -> rate(state, state.pendingRating ?: Match.Exact.producedRating() ?: Rating.Good)
-        state.feedback == TurnFeedback.Revealed && state.retryApproved -> rate(state, RETRY_RATING)
+        state.feedback == TurnFeedback.Correct -> rate(state, AnswerGrade.right(state.pendingRating ?: Rating.Good))
+        state.feedback == TurnFeedback.Revealed && state.retryApproved -> rate(state, AnswerGrade.FLAWED)
         else -> unchanged(state)
     }
 
@@ -319,31 +321,26 @@ class TurnMachine(
      */
     private fun giveUp(state: TurnState): TurnReduction {
         if (state.feedback != TurnFeedback.Revealed) return unchanged(state)
-        if (state.choices != null) return rate(state, Rating.Again)
-        return TurnReduction(state, listOf(TurnEffect.Answer(Rating.Again, state.sharers)))
+        if (state.choices != null) return rate(state, AnswerGrade.MISSED)
+        return TurnReduction(state, listOf(TurnEffect.Answer(AnswerGrade.MISSED, state.sharers)))
     }
 
     /**
-     * A rating leaves the turn — unless the word owes a write-out first
+     * A grade leaves the turn — unless the word owes a write-out first
      * ([TurnWriteOut.wanted]), where it is HELD unchanged until the copy is done.
      */
-    private fun rate(state: TurnState, rating: Rating): TurnReduction {
-        if (state.copyStep == null && writeOut.wanted(state, rating)) {
+    private fun rate(state: TurnState, grade: AnswerGrade): TurnReduction {
+        if (state.copyStep == null && writeOut.wanted(state, grade)) {
             return TurnReduction(
                 state.copy(
-                    copyStep = CopyStep(pendingRating = rating, missed = false, written = false),
+                    copyStep = CopyStep(pendingGrade = grade, missed = false, written = false),
                     revealed = true,
                 ),
                 emptyList(),
             )
         }
-        return TurnReduction(state, listOf(TurnEffect.Answer(rating, state.sharers)))
+        return TurnReduction(state, listOf(TurnEffect.Answer(grade, state.sharers)))
     }
 
     private fun unchanged(state: TurnState) = TurnReduction(state, emptyList())
-
-    private companion object {
-        /** Reaching the exact answer with the reveal in view is recalled-with-help. */
-        val RETRY_RATING = Rating.Hard
-    }
 }

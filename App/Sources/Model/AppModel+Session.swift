@@ -67,13 +67,13 @@ extension AppModel {
     }
 
     /// Apply one answer (every answer event is an FSRS review) to the card and its sharers, then advance.
-    func answerCurrent(_ rating: Rating, sharers: [String]) {
-        reduce(SessionIntent.Answer(rating: rating, sharers: sharers))
+    func answerCurrent(_ grade: AnswerGrade, sharers: [String]) {
+        reduce(SessionIntent.Answer(grade: grade, sharers: sharers))
     }
 
     /// Apply a cleared board's answers, one per card in its order, then advance.
-    func answerBoard(_ ratings: [Rating]) {
-        reduce(SessionIntent.AnswerBoard(ratings: ratings))
+    func answerBoard(_ grades: [AnswerGrade]) {
+        reduce(SessionIntent.AnswerBoard(grades: grades))
     }
 
     /// Take the card on screen out of the round: suspend it and step past it with no

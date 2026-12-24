@@ -65,7 +65,7 @@ fun PairsBoardScreen(model: AppModel, cardIds: List<String>) {
         val reduction = PairsBoards.reduce(board, intent, model.now())
         board = reduction.board
         for (effect in reduction.effects) when (effect) {
-            is PairsEffect.Answer -> model.answerBoard(effect.ratings)
+            is PairsEffect.Answer -> model.answerBoard(effect.grades)
             is PairsEffect.Cued -> when (val cue = effect.cue) {
                 is Cue.ArmAdvance -> if (!screenReaderOn) { armed = cue.beat; beatToken += 1 }
                 Cue.CancelAdvance -> armed = null

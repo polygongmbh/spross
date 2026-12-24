@@ -18,7 +18,7 @@ data class PairsFace(val cardId: String, val side: PairsSide, val text: String, 
  * each card's target word in one column and its meaning in the other, each column in its own order,
  * matched by tapping a face and then its partner across.
  *
- * Every card is graded once, when the board is cleared ([ratings]):
+ * Every card is graded once, when the board is cleared ([grades]):
  * held as the cue of a wrong pick (the first of two taps that did not match) → Again;
  * picked wrongly as another card's partner → Hard;
  * matched clean → by the clock, [AnswerPace]'s table: the wait before the pair was found, over two picks,
@@ -46,13 +46,13 @@ data class PairsBoard(
     /** Every pair is matched: the board waits on its beat (or, under a screen reader, its Next) to book. */
     val cleared: Boolean get() = matched.size == cardIds.size
 
-    /** Each card's rating, in [cardIds] order; what the round books once the board is [cleared]. */
-    val ratings: List<Rating>
+    /** Each card's grade, in [cardIds] order; what the round books once the board is [cleared]. */
+    val grades: List<AnswerGrade>
         get() = cardIds.map {
             when (it) {
-                in cued -> Rating.Again
-                in mispicked -> Rating.Hard
-                else -> paced[it] ?: Rating.Good
+                in cued -> AnswerGrade.MISSED
+                in mispicked -> AnswerGrade.FLAWED
+                else -> AnswerGrade.right(paced[it] ?: Rating.Good)
             }
         }
 
@@ -98,8 +98,8 @@ sealed class PairsIntent {
 sealed class PairsEffect {
     data class Cued(val cue: Cue) : PairsEffect()
 
-    /** Terminal: book [ratings], one per card in [PairsBoard.cardIds] order ([SessionIntent.AnswerBoard]). */
-    data class Answer(val ratings: List<Rating>) : PairsEffect()
+    /** Terminal: book [grades], one per card in [PairsBoard.cardIds] order ([SessionIntent.AnswerBoard]). */
+    data class Answer(val grades: List<AnswerGrade>) : PairsEffect()
 }
 
 data class PairsReduction(val board: PairsBoard, val effects: List<PairsEffect>)
@@ -121,7 +121,7 @@ object PairsBoards {
 
     fun reduce(board: PairsBoard, intent: PairsIntent, nowEpochMillis: Long): PairsReduction = when (intent) {
         is PairsIntent.Tap -> tap(board, intent.face, nowEpochMillis)
-        PairsIntent.Done -> if (board.cleared) PairsReduction(board, listOf(PairsEffect.Answer(board.ratings))) else unchanged(board)
+        PairsIntent.Done -> if (board.cleared) PairsReduction(board, listOf(PairsEffect.Answer(board.grades))) else unchanged(board)
     }
 
     private fun tap(board: PairsBoard, face: PairsFace, nowEpochMillis: Long): PairsReduction {

@@ -242,7 +242,7 @@ fun AppModel.newTurn(
             cannotListen = ui.cannotListen,
         ),
         nowMillis = { System.currentTimeMillis() },
-        onAnswer = { answer -> answerCurrent(answer.rating, answer.sharers) },
+        onAnswer = { answer -> answerCurrent(answer.grade, answer.sharers) },
         onTone = onTone,
         onReleaseFocus = onReleaseFocus,
         screenReaderOn = { pronouncer.readsScreenAloud },

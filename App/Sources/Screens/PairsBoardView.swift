@@ -102,7 +102,7 @@ struct PairsBoardView: View {
             switch onEnum(of: effect) {
             case .answer(let done):
                 beat?.cancel()
-                withAnimation(.cardFlip) { model.answerBoard(done.ratings) }
+                withAnimation(.cardFlip) { model.answerBoard(done.grades) }
             case .cued(let cued):
                 carryOut(cued.cue)
             }

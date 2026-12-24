@@ -81,12 +81,12 @@ enum class AdvanceBeat(val delayMs: Long) {
  * The write-it-out step: a word you MISSED gets typed once with the answer in view
  * before the turn ends — the bit of encoding a reveal plus a single tap never gives.
  *
- * It is encoding, never a grade. [pendingRating] was already decided and is applied
+ * It is encoding, never a grade. [pendingGrade] was already decided and is applied
  * unchanged (README §6).
  */
 data class CopyStep(
     /** Held, never changed. */
-    val pendingRating: Rating,
+    val pendingGrade: AnswerGrade,
     /** The submitted copy was a different word — point back at the card. */
     val missed: Boolean,
     /** The word stands written exactly; [AdvanceBeat.Live] is armed. */
@@ -309,8 +309,8 @@ sealed class TurnIntent {
 
 /** What a reduction asks the platform to do about the world outside the turn. */
 sealed class TurnEffect {
-    /** Terminal: hand the rating, and the cards it also credits ([TurnState.sharers]), to the run ([SessionIntent.Answer]). The turn is over. */
-    data class Answer(val rating: Rating, val sharers: List<String> = emptyList()) : TurnEffect()
+    /** Terminal: hand the grade, and the cards it also credits ([TurnState.sharers]), to the run ([SessionIntent.Answer]). The turn is over. */
+    data class Answer(val grade: AnswerGrade, val sharers: List<String> = emptyList()) : TurnEffect()
 
     /** The verdict's cue around the turn — the beat, the sound, the keyboard. */
     data class Cued(val cue: Cue) : TurnEffect()

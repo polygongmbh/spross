@@ -19,7 +19,7 @@ sealed class SessionStep {
     data object Completed : SessionStep()
 }
 
-/** What one answer turned out to be: [Right] clean and correct, [Almost] accepted with a caveat, [Wrong] a miss. */
+/** What one answer turned out to be: [Right] clean and correct however slow, [Almost] right with a flaw (a slip, a retype after a miss), [Wrong] a miss. */
 enum class AnswerOutcome {
     Right, Almost, Wrong;
 
@@ -30,6 +30,18 @@ enum class AnswerOutcome {
             Almost -> Palette.amber
             Wrong -> Palette.wrong
         }
+}
+
+/** What an answer is worth: the [rating] its schedule books and the [outcome] the round shows, both named where the answer is judged. */
+data class AnswerGrade(val rating: Rating, val outcome: AnswerOutcome) {
+    companion object {
+        /** A clean right answer; [rating] says only how fast it came. */
+        fun right(rating: Rating): AnswerGrade = AnswerGrade(rating, AnswerOutcome.Right)
+
+        /** Right with a flaw: a slip, a retype after a miss, the face a wrong pair caught. */
+        val FLAWED = AnswerGrade(Rating.Hard, AnswerOutcome.Almost)
+        val MISSED = AnswerGrade(Rating.Again, AnswerOutcome.Wrong)
+    }
 }
 
 /** What the learner (or the app's lifecycle) does to a run. */
@@ -43,13 +55,13 @@ sealed class SessionIntent {
     /** Today's round taken short — due work alone; a no-op when nothing is due. */
     data object StartShort : SessionIntent()
     /**
-     * The card on screen answered — and every card in [sharers] booked with the same rating where the learner has met it,
+     * The card on screen answered — and every card in [sharers] booked with the same grade where the learner has met it,
      * since their cards show the very prompt it was asked on ([TurnEffect.Answer]).
      */
-    data class Answer(val rating: Rating, val sharers: List<String> = emptyList()) : SessionIntent()
+    data class Answer(val grade: AnswerGrade, val sharers: List<String> = emptyList()) : SessionIntent()
 
-    /** A cleared board's ratings, one per card in [SessionStep.Board.cardIds] order — each an FSRS review. */
-    data class AnswerBoard(val ratings: List<Rating>) : SessionIntent()
+    /** A cleared board's grades, one per card in [SessionStep.Board.cardIds] order — each an FSRS review. */
+    data class AnswerBoard(val grades: List<AnswerGrade>) : SessionIntent()
 
     /**
      * The learner wants no more of the card in front of them: suspend it and move on
@@ -100,7 +112,7 @@ data class SessionRunState(
     val queue: List<String>,
     /**
      * The promise on screen; it moves only on an endless refill or a dropped answer,
-     * and never below [answered] — [segments] holds one part per rating, so a total
+     * and never below [answered] — [segments] holds one part per answer, so a total
      * under it would be a run drawing more parts than it claims to have.
      */
     val total: Int,

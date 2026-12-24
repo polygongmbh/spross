@@ -22,8 +22,8 @@ internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
      * and transcribing it teaches nothing the prompt did not — the next review asks properly,
      * which is production. Only Again ever asks, and never for a word that already sticks.
      */
-    fun wanted(state: TurnState, rating: Rating): Boolean =
-        rating == Rating.Again &&
+    fun wanted(state: TurnState, grade: AnswerGrade): Boolean =
+        grade.rating == Rating.Again &&
             state.card.target.text.isNotEmpty() &&
             (state.answersInTarget || state.firstExposure) &&
             !state.arrived
@@ -79,7 +79,7 @@ internal class TurnWriteOut(private val normalizer: AnswerNormalizer) {
      * which would divert the same Again into a second write-out, forever.
      */
     private fun applyPending(state: TurnState, step: CopyStep, cues: List<TurnEffect>): TurnReduction =
-        TurnReduction(state, cues + TurnEffect.Answer(step.pendingRating, state.sharers))
+        TurnReduction(state, cues + TurnEffect.Answer(step.pendingGrade, state.sharers))
 
     private fun unchanged(state: TurnState) = TurnReduction(state, emptyList())
 }

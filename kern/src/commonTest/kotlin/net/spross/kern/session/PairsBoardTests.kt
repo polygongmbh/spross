@@ -52,7 +52,7 @@ class PairsBoardTests {
         played = playPaced(played, listOf(3, 3, 3, 3))
         assertTrue(played.cleared)
         assertEquals(
-            listOf(PairsEffect.Answer(List(4) { Rating.Good })),
+            listOf(PairsEffect.Answer(List(4) { AnswerGrade.right(Rating.Good) })),
             PairsBoards.reduce(played, PairsIntent.Done, now).effects,
         )
     }
@@ -62,21 +62,21 @@ class PairsBoardTests {
     fun aWrongPickCostsItsCueAgainAndItsPartnerHard() {
         var played = tap(tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board, "w02", PairsSide.Meaning).board
         played = playPaced(played, listOf(3, 3, 3, 3))
-        assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Good, Rating.Good), played.ratings)
+        assertEquals(listOf(AnswerGrade.MISSED, AnswerGrade.FLAWED, AnswerGrade.right(Rating.Good), AnswerGrade.right(Rating.Good)), played.grades)
     }
 
     /** The pairs known on sight go first and fast; a long wait still finds a pair Good. */
     @Test
     fun theClockGradesACleanPairLikeAPick() {
         val played = playPaced(board("w01", "w02", "w03", "w04", "w05"), listOf(8, 1, 3, 20, 1))
-        assertEquals(listOf(Rating.Good, Rating.Easy, Rating.Good, Rating.Good, Rating.Easy), played.ratings)
+        assertEquals(listOf(AnswerGrade.right(Rating.Good), AnswerGrade.right(Rating.Easy), AnswerGrade.right(Rating.Good), AnswerGrade.right(Rating.Good), AnswerGrade.right(Rating.Easy)), played.grades)
     }
 
     @Test
     fun aMissOutweighsAFastMatch() {
         var played = tap(tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board, "w02", PairsSide.Meaning).board
         played = playPaced(played, listOf(1, 1, 1, 1))
-        assertEquals(listOf(Rating.Again, Rating.Hard, Rating.Easy, Rating.Easy), played.ratings)
+        assertEquals(listOf(AnswerGrade.MISSED, AnswerGrade.FLAWED, AnswerGrade.right(Rating.Easy), AnswerGrade.right(Rating.Easy)), played.grades)
     }
 
     @Test
@@ -84,7 +84,7 @@ class PairsBoardTests {
         var played = tap(board("w01", "w02", "w03", "w04"), "w01", PairsSide.Word).board
         played = tap(played, "w02", PairsSide.Word).board
         played = playPaced(played, listOf(3, 3, 3, 3))
-        assertEquals(List(4) { Rating.Good }, played.ratings)
+        assertEquals(List(4) { AnswerGrade.right(Rating.Good) }, played.grades)
     }
 
     @Test
@@ -92,13 +92,13 @@ class PairsBoardTests {
         var run = SessionRun.reduce(SessionRun.idle(box()), SessionIntent.Start, now, Box.TZ).state
         assertNotNull(run.currentCardId, "a round opens on a card")
         while (run.boardCardIds == null && run.currentCardId != null) {
-            run = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good), now, Box.TZ).state
+            run = SessionRun.reduce(run, SessionIntent.Answer(AnswerGrade.right(Rating.Good)), now, Box.TZ).state
         }
         val ids = assertNotNull(run.boardCardIds)
         assertTrue(ids.size in PairsPlacement.MIN_PAIRS..PairsPlacement.MAX_PAIRS)
 
         val before = run.answered
-        val after = SessionRun.reduce(run, SessionIntent.AnswerBoard(List(ids.size) { Rating.Good }), now, Box.TZ).state
+        val after = SessionRun.reduce(run, SessionIntent.AnswerBoard(List(ids.size) { AnswerGrade.right(Rating.Good) }), now, Box.TZ).state
         assertEquals(before + ids.size, after.answered, "one review per card on the board")
         assertTrue(ids.none { it in after.queue })
         assertNull(after.boardCardIds, "boards stand apart")
@@ -109,7 +109,7 @@ class PairsBoardTests {
     fun noBoardStandsOverWordsAnsweredOnlyOnce() {
         var run = SessionRun.reduce(SessionRun.idle(box(answers = 1)), SessionIntent.Start, now, Box.TZ).state
         while (run.currentCardId != null) {
-            run = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good), now, Box.TZ).state
+            run = SessionRun.reduce(run, SessionIntent.Answer(AnswerGrade.right(Rating.Good)), now, Box.TZ).state
         }
         assertTrue(run.completed)
     }

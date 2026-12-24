@@ -3,14 +3,13 @@ package net.spross.kern.session
 import net.spross.kern.box.TallyPart
 import net.spross.kern.box.TallyPartKind
 import net.spross.kern.box.tallyParts
-import net.spross.kern.model.Rating
 
-/** One answer a round recorded: the card it landed on, its rating, and which kind it was. */
-data class RoundAnswer(val cardId: String, val rating: Rating, val kind: TallyPartKind)
+/** One answer a round recorded: the card it landed on, how it turned out, and which kind it was. */
+data class RoundAnswer(val cardId: String, val outcome: AnswerOutcome, val kind: TallyPartKind)
 
 /**
  * A round's answers in answer order — the one list every count of the round reads,
- * so the ratings, the cards and the kinds cannot drift apart.
+ * so the outcomes, the cards and the kinds cannot drift apart.
  * A suspended card is no answer and never appears here.
  */
 data class RoundTally(val answers: List<RoundAnswer> = emptyList()) {
@@ -23,7 +22,7 @@ data class RoundTally(val answers: List<RoundAnswer> = emptyList()) {
     val cardIds: List<String> get() = answers.map { it.cardId }
 
     /** Each answer as the progress bar groups it. */
-    val segments: List<AnswerOutcome> get() = answers.map { outcome(it.rating) }
+    val segments: List<AnswerOutcome> get() = answers.map { it.outcome }
 
     val introduced: Int get() = count(TallyPartKind.Introduced)
     val reviewed: Int get() = count(TallyPartKind.Reviewed)
@@ -35,10 +34,4 @@ data class RoundTally(val answers: List<RoundAnswer> = emptyList()) {
     private fun count(kind: TallyPartKind): Int = answers.count { it.kind == kind }
 
     internal operator fun plus(answer: RoundAnswer): RoundTally = RoundTally(answers + answer)
-}
-
-private fun outcome(rating: Rating): AnswerOutcome = when (rating) {
-    Rating.Again -> AnswerOutcome.Wrong
-    Rating.Hard -> AnswerOutcome.Almost
-    Rating.Good, Rating.Easy -> AnswerOutcome.Right
 }

@@ -5,7 +5,6 @@ import net.spross.kern.box.BoxState
 import net.spross.kern.box.TallyPartKind
 import net.spross.kern.box.tallyKind
 import net.spross.kern.model.CardScheduling
-import net.spross.kern.model.Rating
 import net.spross.kern.model.SessionPlan
 import net.spross.kern.store.SaveScope
 
@@ -39,8 +38,8 @@ object SessionRun {
         )
         SessionIntent.StartExtra -> startExtra(state, nowEpochMillis, tzId)
         SessionIntent.StartShort -> startShort(state, nowEpochMillis, tzId)
-        is SessionIntent.Answer -> answer(state, intent.rating, intent.sharers, nowEpochMillis, tzId)
-        is SessionIntent.AnswerBoard -> answerBoard(state, intent.ratings, nowEpochMillis, tzId)
+        is SessionIntent.Answer -> answer(state, intent.grade, intent.sharers, nowEpochMillis, tzId)
+        is SessionIntent.AnswerBoard -> answerBoard(state, intent.grades, nowEpochMillis, tzId)
         SessionIntent.SuspendCurrent -> suspendCurrent(state, nowEpochMillis, tzId)
         SessionIntent.CannotListen -> unchanged(state.copy(cannotListen = state.active))
         SessionIntent.ContinueEndless -> continueEndless(state, nowEpochMillis, tzId)
@@ -96,7 +95,7 @@ object SessionRun {
      */
     private fun answer(
         state: SessionRunState,
-        rating: Rating,
+        grade: AnswerGrade,
         sharers: List<String>,
         nowEpochMillis: Long,
         tzId: String,
@@ -104,17 +103,17 @@ object SessionRun {
         val cardId = state.currentCardId ?: return unchanged(state)
         val met = sharers.filter { id -> state.box.scheduling[id]?.let { it.memory != null && !it.suspended } == true }
         val booked = (listOf(cardId) + met).distinct()
-        return advance(booking(state, booked.map { it to rating }, nowEpochMillis), listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
+        return advance(booking(state, booked.map { it to grade }, nowEpochMillis), listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
     }
 
     /**
      * Apply a cleared board's answers, one FSRS review per card in board order, then advance.
      * The board's cards leave the queue wherever they stood; the next board waits [PairsPlacement.SPACING] answers.
      */
-    private fun answerBoard(state: SessionRunState, ratings: List<Rating>, nowEpochMillis: Long, tzId: String): SessionReduction {
+    private fun answerBoard(state: SessionRunState, grades: List<AnswerGrade>, nowEpochMillis: Long, tzId: String): SessionReduction {
         val ids = state.boardCardIds ?: return unchanged(state)
-        if (ratings.size != ids.size) return unchanged(state)
-        val booked = booking(state, ids.zip(ratings), nowEpochMillis)
+        if (grades.size != ids.size) return unchanged(state)
+        val booked = booking(state, ids.zip(grades), nowEpochMillis)
         val next = booked.copy(boardDueAt = booked.tally.answered + PairsPlacement.SPACING)
         return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)
     }
@@ -123,14 +122,14 @@ object SessionRun {
      * One FSRS review per card, in order; each leaves the queue wherever it stood and counts in the tally,
      * and one from outside the queue joins the total, so the count on screen keeps adding up.
      */
-    private fun booking(state: SessionRunState, answers: List<Pair<String, Rating>>, nowEpochMillis: Long): SessionRunState {
+    private fun booking(state: SessionRunState, answers: List<Pair<String, AnswerGrade>>, nowEpochMillis: Long): SessionRunState {
         var box = state.box
         var tally = state.tally
-        for ((cardId, rating) in answers) {
+        for ((cardId, grade) in answers) {
             val before = box.scheduling[cardId] ?: CardScheduling(cardId = cardId)
-            box = BoxEngine.answer(box, cardId, rating, nowEpochMillis)
+            box = BoxEngine.answer(box, cardId, grade.rating, nowEpochMillis)
             val kind = box.scheduling[cardId]?.let { tallyKind(before, it) } ?: TallyPartKind.Reviewed
-            tally += RoundAnswer(cardId, rating, kind)
+            tally += RoundAnswer(cardId, grade.outcome, kind)
         }
         val done = answers.map { it.first }.toSet()
         val queued = state.queue.toSet()
@@ -160,7 +159,7 @@ object SessionRun {
             box = box,
             queue = state.queue.drop(1),
             // why: never below what has been answered — `segments` draws one part per
-            // rating, and a total under that would claim fewer parts than it holds.
+            // answer, and a total under that would claim fewer parts than it holds.
             total = maxOf(state.total - 1, state.answered),
         )
         return advance(next, listOf(SessionEffect.Save(SaveScope.BOX)), nowEpochMillis, tzId)

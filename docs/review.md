@@ -56,6 +56,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   a clean answer its exact rating, on every card the prompt stands for (`../kern/README.md` § 2, Merges),
   a typo or the family's other word an almost held until the owed form has been seen,
   a finished retype after a miss Hard, a given-up retype or a blank check an honest Again, a pick `AnswerPace`'s.
+  The round's bar shows the verdict rather than the rating: a right pick is green however slow (`AnswerGrade`).
 - **A miss keeps the field open**, primed to the words already right,
   and keeps the refused word whole for a report (`TurnState.rejectedAnswer`).
 - **A missed word that has not settled is written out once with the answer in view** (`CopyStep`):

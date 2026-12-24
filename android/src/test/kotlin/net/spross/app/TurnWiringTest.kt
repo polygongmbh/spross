@@ -87,7 +87,7 @@ class TurnWiringTest {
             machine = machine,
             start = start,
             nowMillis = { now += TICK_MS; now },
-            onAnswer = { platform.booked += it.rating },
+            onAnswer = { platform.booked += it.grade.rating },
             onTone = { platform.tones += it },
             onReleaseFocus = { platform.focusReleases += 1 },
             screenReaderOn = { platform.screenReader },

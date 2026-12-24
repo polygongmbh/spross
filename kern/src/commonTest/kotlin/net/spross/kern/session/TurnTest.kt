@@ -19,7 +19,15 @@ class TurnTest {
         val picked = TurnFixture.pick(TurnFixture.recognize(TurnFixture.knife), "Messer", afterMs = 300)
         assertEquals(TurnFeedback.Correct, picked.state.feedback)
         assertTrue(picked.state.question.opens, "the reveal follows the pick")
-        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(picked.state, TurnIntent.AdvanceElapsed).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Easy))), TurnFixture.step(picked.state, TurnIntent.AdvanceElapsed).effects)
+    }
+
+    /** Slowness costs the schedule, not the verdict: the round shows a slow right pick as right. */
+    @Test
+    fun aSlowRightPickIsStillRight() {
+        val picked = TurnFixture.pick(TurnFixture.recognize(TurnFixture.knife), "Messer", afterMs = 600_000).state
+        val booked = TurnFixture.step(picked, TurnIntent.AdvanceElapsed).effects
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade(Rating.Hard, AnswerOutcome.Right))), booked)
     }
 
     @Test
@@ -28,7 +36,7 @@ class TurnTest {
         val wrong = asking.choices!!.options.first { it != "Messer" }
         val picked = TurnFixture.pick(asking, wrong, afterMs = 300).state
         assertEquals(TurnFeedback.Revealed, picked.feedback)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(picked, TurnIntent.GiveUp).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.MISSED)), TurnFixture.step(picked, TurnIntent.GiveUp).effects)
     }
 
     /** The options wait out the recall pause, so the answer is recalled before it can be spotted. */
@@ -51,7 +59,7 @@ class TurnTest {
         val typed = TurnFixture.step(TurnFixture.produce(TurnFixture.knife), TurnIntent.InputChanged("kisu"))
         assertEquals(TurnFeedback.Correct, typed.state.feedback)
         assertEquals(
-            listOf(TurnEffect.Answer(Rating.Good)),
+            listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Good))),
             TurnFixture.step(typed.state, TurnIntent.AdvanceElapsed).effects,
         )
     }
@@ -59,7 +67,7 @@ class TurnTest {
     @Test
     fun aWordWrittenOutFluentlyIsEasy() {
         val typed = TurnFixture.state(TurnFixture.produce(TurnFixture.knife), TurnIntent.InputChanged("kisu"), TurnFixture.T0 + 1_000)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(typed, TurnIntent.AdvanceElapsed).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Easy))), TurnFixture.step(typed, TurnIntent.AdvanceElapsed).effects)
     }
 
     // A long recording is no slower answer: the clock starts once the prompt has been heard out.
@@ -67,14 +75,14 @@ class TurnTest {
     fun aPromptByEarIsTimedFromItsEnd() {
         val heard = TurnFixture.state(byEar(), TurnIntent.PromptHeard, TurnFixture.T0 + 30_000)
         val typed = TurnFixture.state(heard, TurnIntent.Submit("Auto"), TurnFixture.T0 + 31_000)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Easy)), TurnFixture.step(typed, TurnIntent.ConfirmPending).effects.take(1))
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Easy))), TurnFixture.step(typed, TurnIntent.ConfirmPending).effects.take(1))
     }
 
     /** Where a screen reader runs no timer, the button that replaces the beat books the same rating. */
     @Test
     fun theExplicitButtonBooksWhatTheBeatWouldHave() {
         val green = TurnFixture.state(TurnFixture.produce(TurnFixture.knife), TurnIntent.InputChanged("kisu"))
-        assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(green, TurnIntent.ConfirmPending).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Good))), TurnFixture.step(green, TurnIntent.ConfirmPending).effects)
     }
 
     @Test
@@ -88,7 +96,7 @@ class TurnTest {
     fun aTypoHoldsOnItsCorrectionAndBooksHard() {
         val held = TurnFixture.state(TurnFixture.produce(TurnFixture.knife), TurnIntent.Submit("kisuu"))
         assertEquals(TurnFeedback.Almost("kisu", AlmostReason.Typo), held.feedback)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Hard)), TurnFixture.step(held, TurnIntent.ConfirmPending).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.FLAWED)), TurnFixture.step(held, TurnIntent.ConfirmPending).effects)
     }
 
     @Test
@@ -96,7 +104,7 @@ class TurnTest {
         val missed = TurnFixture.state(TurnFixture.produce(TurnFixture.language), TurnIntent.Submit("neno"))
         assertEquals(TurnFeedback.Revealed, missed.feedback)
         val retyped = TurnFixture.state(missed, TurnIntent.InputChanged("lugha"))
-        assertEquals(listOf(TurnEffect.Answer(Rating.Hard)), TurnFixture.step(retyped, TurnIntent.AdvanceElapsed).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.FLAWED)), TurnFixture.step(retyped, TurnIntent.AdvanceElapsed).effects)
     }
 
     /** "gari" played: the card asks what it means, and the source side's synonym means it too. */
@@ -109,7 +117,7 @@ class TurnTest {
     @Test
     fun aMissByEarGivesUpAsAgain() {
         val missed = TurnFixture.state(byEar(), TurnIntent.Submit("Messer"))
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(missed, TurnIntent.GiveUp).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.MISSED)), TurnFixture.step(missed, TurnIntent.GiveUp).effects)
     }
 
     @Test
@@ -124,7 +132,7 @@ class TurnTest {
     fun aSharedPromptTakesEitherAnswerAndCreditsBoth() {
         val right = TurnFixture.state(byEar(TurnFixture.leave), TurnIntent.Submit("aufhören"))
         assertEquals(TurnFeedback.Correct, right.feedback)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Good, listOf("quit"))), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Good), listOf("quit"))), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
     }
 
     /** de gehen is to go AND to walk: either Swahili word answers the prompt. */
@@ -138,7 +146,7 @@ class TurnTest {
     @Test
     fun aSharedAnswerAloneCreditsOnlyThisCard() {
         val right = TurnFixture.state(TurnFixture.produce(TurnFixture.leave), TurnIntent.Submit("kuacha"))
-        assertEquals(listOf(TurnEffect.Answer(Rating.Good)), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.right(Rating.Good))), TurnFixture.step(right, TurnIntent.AdvanceElapsed).effects)
     }
 
     /** ONE primary action: with nothing typed the press shows the answer, and not knowing books what a miss does. */
@@ -146,7 +154,7 @@ class TurnTest {
     fun nothingTypedIsAMiss() {
         val blank = TurnFixture.state(TurnFixture.produce(TurnFixture.language), TurnIntent.Submit("   "))
         assertEquals(TurnFeedback.Revealed, blank.feedback)
-        assertEquals(listOf(TurnEffect.Answer(Rating.Again)), TurnFixture.step(blank, TurnIntent.GiveUp).effects)
+        assertEquals(listOf(TurnEffect.Answer(AnswerGrade.MISSED)), TurnFixture.step(blank, TurnIntent.GiveUp).effects)
     }
 
     @Test

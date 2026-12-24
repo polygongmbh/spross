@@ -1,6 +1,6 @@
 package net.spross.app
 
-import net.spross.kern.model.Rating
+import net.spross.kern.session.AnswerGrade
 import net.spross.kern.session.SessionIntent
 
 fun AppModel.startSession() = begin(SessionIntent.Start)
@@ -28,18 +28,18 @@ private fun AppModel.begin(intent: SessionIntent) {
     navigate(Screen.Session)
 }
 
-fun AppModel.answerCurrent(rating: Rating, sharers: List<String>) {
+fun AppModel.answerCurrent(grade: AnswerGrade, sharers: List<String>) {
     sessionRun ?: return
     // why: the card is leaving — a word still sounding must not follow the learner
     // onto the next one, the same cut iOS makes in resetCardState().
     pronouncer.stop()
-    dispatch(SessionIntent.Answer(rating, sharers))
+    dispatch(SessionIntent.Answer(grade, sharers))
 }
 
 /** Book a cleared pairs board, one answer per card in its order. */
-fun AppModel.answerBoard(ratings: List<Rating>) {
+fun AppModel.answerBoard(grades: List<AnswerGrade>) {
     sessionRun ?: return
-    dispatch(SessionIntent.AnswerBoard(ratings))
+    dispatch(SessionIntent.AnswerBoard(grades))
 }
 
 /**

@@ -25,7 +25,7 @@ class SessionRunTests {
         SessionRun.reduce(SessionRun.idle(state), SessionIntent.Start, nowMillis, Box.TZ).state
 
     private fun answer(run: SessionRunState, rating: Rating, nowMillis: Long): SessionRunState =
-        SessionRun.reduce(run, SessionIntent.Answer(rating), nowMillis, Box.TZ).state
+        SessionRun.reduce(run, SessionIntent.Answer(AnswerGrade.right(rating)), nowMillis, Box.TZ).state
 
     private fun dayReviews(run: SessionRunState): Int =
         answerDays(run.box.scheduling, Box.TZ)[dayKey(now, Box.TZ)] ?: 0
@@ -143,7 +143,7 @@ class SessionRunTests {
         val unmet = run.box.cards.keys.first { it !in run.box.scheduling }
         val logged = run.box.scheduling.getValue(sharer).log.size
 
-        val after = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good, listOf(sharer, unmet)), now, Box.TZ).state
+        val after = SessionRun.reduce(run, SessionIntent.Answer(AnswerGrade.right(Rating.Good), listOf(sharer, unmet)), now, Box.TZ).state
 
         assertEquals(logged + 1, after.box.scheduling.getValue(sharer).log.size)
         assertFalse(sharer in after.queue)
@@ -155,7 +155,7 @@ class SessionRunTests {
     @Test
     fun everyAnswerAsksForASave() {
         val run = started(Box.backlogged(), now)
-        val reduction = SessionRun.reduce(run, SessionIntent.Answer(Rating.Good), now, Box.TZ)
+        val reduction = SessionRun.reduce(run, SessionIntent.Answer(AnswerGrade.right(Rating.Good)), now, Box.TZ)
         assertTrue(SessionEffect.Save(SaveScope.BOX) in reduction.effects)
         assertFalse(SessionEffect.DayBooked in reduction.effects)
     }

@@ -84,7 +84,7 @@ extension SessionView {
         case .answer(let done):
             switch mode {
             case .review(let model):
-                commit(done.rating, sharers: done.sharers, on: model)
+                commit(done.grade, sharers: done.sharers, on: model)
             case .placementCheck(let check):
                 commitCheck(state: state, check: check)
             }
@@ -108,12 +108,12 @@ extension SessionView {
     }
 
     /// Hand the answer to the engine and flip to the next card.
-    private func commit(_ rating: Rating, sharers: [String], on model: AppModel) {
+    private func commit(_ grade: AnswerGrade, sharers: [String], on model: AppModel) {
         autoAdvance?.cancel()
         // why: the next turn begins only once the card has changed (`dealt`), so the
         // outgoing card flips away still showing its own answer.
         withAnimation(reduceMotion ? .cardFlipReduced : .cardFlip) {
-            model.answerCurrent(rating, sharers: sharers)
+            model.answerCurrent(grade, sharers: sharers)
         }
     }
 
