@@ -17,6 +17,9 @@ data class BoxSearchResults(
     val cards: List<Card>,
 ) {
     val isEmpty: Boolean get() = areas.isEmpty() && cards.isEmpty()
+
+    /** Each kind stands under its heading only where both were found; one kind alone needs no telling apart. */
+    val headed: Boolean get() = areas.isNotEmpty() && cards.isNotEmpty()
 }
 
 /**

@@ -72,13 +72,13 @@ struct BoxSearchView: View {
     private var content: some View {
         if let results, !results.isEmpty {
             if !results.areas.isEmpty {
-                heading("box.search.areas")
+                if results.headed { heading("box.search.areas") }
                 ForEach(results.areas, id: \.area) { match in
                     areaRow(match.area)
                 }
             }
             if !results.cards.isEmpty {
-                heading("box.search.words")
+                if results.headed { heading("box.search.words") }
                 ForEach(results.cards) { card in
                     BoxCardRow(
                         model: model, card: card,

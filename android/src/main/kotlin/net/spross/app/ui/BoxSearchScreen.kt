@@ -184,7 +184,7 @@ fun BoxSearchScreen(
 
                 else -> {
                     if (found.areas.isNotEmpty()) {
-                        item { Heading(chrome.boxSearchAreas) }
+                        if (found.headed) item { Heading(chrome.boxSearchAreas) }
                         for (match in found.areas) {
                             item(key = "area:${match.area}") {
                                 AreaHit(
@@ -198,7 +198,7 @@ fun BoxSearchScreen(
                         }
                     }
                     if (found.cards.isNotEmpty()) {
-                        item { Heading(chrome.boxSearchWords) }
+                        if (found.headed) item { Heading(chrome.boxSearchWords) }
                         for (card in found.cards) {
                             item(key = "card:${card.id}") {
                                 BoxCardRow(
