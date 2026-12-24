@@ -447,6 +447,7 @@ internal object ChromeDe : Chrome {
     override val commonCopy = "Kopieren"
     override val sessionCopyPlaceholder = "Einmal auf %s abschreiben …"
     override val sessionCopyMismatch = "Noch nicht ganz — das Wort steht oben."
+    override val sessionRetypeLanguage = "Auf %s, bitte"
     override val sessionSkip = "Überspringen"
     override val sessionHearCantListen = "Kannst du gerade nicht hören?"
     override val commonVolumeLow = "Dein Handy ist sehr leise gestellt – mach lauter, um die Wörter zu hören."

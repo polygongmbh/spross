@@ -58,6 +58,7 @@ fun ReviewAnswer(
         ),
         nextSubtitle = nextSubtitle,
         caption = Coaching.controlsLine(coached, writing)?.let { SessionCoach.line(chrome, it) },
+        languageHint = chrome.sessionRetypeLanguage.format(model.answerName(flow)),
     ) { options, answer ->
         ChoiceGrid(
             options = options,

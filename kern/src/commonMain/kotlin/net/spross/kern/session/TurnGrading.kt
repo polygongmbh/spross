@@ -1,8 +1,10 @@
 package net.spross.kern.session
 
 import net.spross.kern.model.Card
+import net.spross.kern.model.CardKind
 import net.spross.kern.model.PromptSide
 import net.spross.kern.model.TurnShape
+import net.spross.kern.model.answerForms
 
 /**
  * What a typed answer is worth to a [TurnMachine] turn, in the language the turn asks it in:
@@ -75,6 +77,20 @@ internal class TurnGrading(
         if (trimmed.isEmpty()) return false
         val graded = grade(state, trimmed)
         return graded.match == Match.Exact && graded.hold == null
+    }
+
+    /**
+     * [text] is the whole meaning as the card shows it, written where the target word is owed.
+     * A word the target answer begins with is left alone, since it may still be on its way there (en `hotel`, eo `hotelo`).
+     */
+    fun isMeaning(state: TurnState, text: String): Boolean {
+        val card = state.card
+        val verb = card.kind == CardKind.Verb
+        val typed = meaningNormalizer.comparisonForms(text, verb)
+        val meanings = listOf(state.sourceForm.text, card.source.text) + card.source.teaches
+        if (meanings.none { meaning -> meaningNormalizer.comparisonForms(meaning, verb).any { it in typed } }) return false
+        val started = normalizer.normalize(text)
+        return answerForms(card, state.promptTag).right.none { normalizer.normalize(it).startsWith(started) }
     }
 
     /**

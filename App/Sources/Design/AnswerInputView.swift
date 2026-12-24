@@ -209,13 +209,18 @@ struct AnswerInputView: View {
     }
 
     /// why: a near miss has no autoplay to tell a screen reader what became of the answer,
-    /// so the box says its caption and form once as it appears — queued behind whatever is
-    /// being spoken, never cutting it off.
+    /// so the box says its caption and form once as it appears.
     private func announceCorrection(form: String, reason: AlmostReason) {
-        var text = AttributedString(ChromeStrings.string(reason.caption, locale: locale) + " " + form)
-        text.accessibilitySpeechAnnouncementPriority = .low
-        AccessibilityNotification.Announcement(text).post()
+        announceQueued(ChromeStrings.string(reason.caption, locale: locale) + " " + form)
     }
+}
+
+/// Says a line that appeared around the field, queued behind whatever is being spoken, never cutting it off.
+@MainActor
+func announceQueued(_ line: String) {
+    var text = AttributedString(line)
+    text.accessibilitySpeechAnnouncementPriority = .low
+    AccessibilityNotification.Announcement(text).post()
 }
 
 /// The caption over the owed form: a slip of spelling, or the word asked for beside its family's other one.

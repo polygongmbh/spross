@@ -68,6 +68,8 @@ fun AnswerArea(
     correctionVoice: CorrectionVoice? = null,
     /** The line under the slot: the coaching under the write-out. */
     caption: String? = null,
+    /** The line under a retype standing in the wrong language, naming the one owed; null where none is retyped. */
+    languageHint: String? = null,
     /** The Next button's line in the language being learned ([targetChrome]); null drops it. */
     nextSubtitle: String? = null,
     /** The mark a right typed answer wears for its pace; null where the answer is not timed. */
@@ -85,6 +87,7 @@ fun AnswerArea(
                 key(Slot.Typed::class) {
                     Field(controls, text, chrome, actions, placeholder, focus, numberPad = slot.numberPad, locked = !slot.editable, pace = pace)
                 }
+                if (slot.wrongLanguage) languageHint?.let { FieldHint(it) }
             }
             is Slot.WriteOut -> {
                 key(Slot.WriteOut::class) {
@@ -92,15 +95,8 @@ fun AnswerArea(
                 }
                 caption?.let { PauseLine(it) }
                 if (slot.missed) {
-                    // why: the answer is already on the card, so this points back to it — and
-                    // TalkBack has no cue to say the copy came back a different word.
-                    Text(
-                        chrome.sessionCopyMismatch,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                    )
+                    // why: the answer is already on the card, so this points back to it.
+                    FieldHint(chrome.sessionCopyMismatch)
                 }
             }
             is Slot.Choices -> tiles(slot.options, slot.answer)
@@ -120,6 +116,18 @@ fun AnswerArea(
         }
         Buttons(controls, text, chrome, actions, awaitsConfirm, nextSubtitle)
     }
+}
+
+/** A line under the field about what stands in it, said by TalkBack as it appears. */
+@Composable
+private fun FieldHint(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+    )
 }
 
 /**

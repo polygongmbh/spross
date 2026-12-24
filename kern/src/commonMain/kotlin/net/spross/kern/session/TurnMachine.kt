@@ -167,12 +167,12 @@ class TurnMachine(
         if (!grading.isExact(state, text)) {
             // why: backing out takes the parked rating with it, or it would fire on a word
             // that no longer stands written.
-            if (!state.retryApproved) return unchanged(state)
-            return TurnReduction(state.copy(retryApproved = false), listOf(TurnEffect.Cued(Cue.CancelAdvance)))
+            val open = state.copy(retryApproved = false, retypedMeaning = grading.isMeaning(state, text))
+            return TurnReduction(open, if (state.retryApproved) listOf(TurnEffect.Cued(Cue.CancelAdvance)) else emptyList())
         }
         if (state.retryApproved) return unchanged(state)
         return TurnReduction(
-            state.copy(retryApproved = true),
+            state.copy(retryApproved = true, retypedMeaning = false),
             listOf(TurnEffect.Cued(Cue.Tone(ToneKind.Correct)), TurnEffect.Cued(Cue.ArmAdvance(AdvanceBeat.Live))),
         )
     }

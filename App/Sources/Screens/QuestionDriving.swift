@@ -109,11 +109,11 @@ extension AnswerArea {
     /// The answer area over a driver: its text and its intents, under `controls`.
     init(driver: some QuestionDriving, controls: AnswerControls, placeholder: String = "",
          focus: FocusState<Bool>.Binding? = nil, correctionVoice: Voice? = nil,
-         nextLocale: Locale?, caption: LocalizedStringKey? = nil,
+         nextLocale: Locale?, caption: LocalizedStringKey? = nil, languageHint: String? = nil,
          @ViewBuilder tiles: @escaping (_ options: [String], _ answer: String) -> Tiles) {
         self.init(controls: controls, text: driver.answerText, placeholder: placeholder,
                   focus: focus, correctionVoice: correctionVoice, nextLocale: nextLocale,
-                  caption: caption, pace: driver.pace?.mark, actions: driver.answerActions, tiles: tiles)
+                  caption: caption, languageHint: languageHint, pace: driver.pace?.mark, actions: driver.answerActions, tiles: tiles)
     }
 }
 

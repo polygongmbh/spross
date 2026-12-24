@@ -17,6 +17,7 @@ fun AnswerArea(
     focus: FocusRequester? = null,
     correctionVoice: CorrectionVoice? = null,
     caption: String? = null,
+    languageHint: String? = null,
     nextSubtitle: String? = null,
     /** The way out, where the controls offer one — the screen's, since what a close files is its own. */
     onStop: () -> Unit = {},
@@ -32,6 +33,7 @@ fun AnswerArea(
         awaitsConfirm = flow.awaitsConfirm,
         correctionVoice = correctionVoice,
         caption = caption,
+        languageHint = languageHint,
         nextSubtitle = nextSubtitle,
         pace = flow.pace?.mark,
         tiles = tiles,

@@ -17,7 +17,9 @@ extension SessionView {
                                                                      isPlaying: { correctionIsPlaying($0) }),
                    nextLocale: targetChromeLocale,
                    caption: Coaching.shared.controlsLine(coaching: coachActive, writing: writing)
-                       .map(SessionCoach.key)) { options, answer in
+                       .map(SessionCoach.key),
+                   languageHint: turn.map { String(format: ChromeStrings.string("session.retype.language %@", locale: locale),
+                                                   languageName($0.answerLang)) }) { options, answer in
             choiceTiles(options, answer: answer)
         }
     }

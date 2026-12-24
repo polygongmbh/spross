@@ -7053,6 +7053,23 @@
         }
       }
     },
+    "session.retype.language %@" : {
+      "comment" : "%s = target language name — under the retype, when the word was typed in the learner's own language",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf %@, bitte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@, please"
+          }
+        }
+      }
+    },
     "session.skip" : {
       "comment" : "Leaving a step that has already decided its rating: the write-out's skip, and giving up on an open retry. One word for both, as on iOS (`session.skip`) — a step you cannot leave is a trap, and neither leaving costs the schedule anything.",
       "localizations" : {

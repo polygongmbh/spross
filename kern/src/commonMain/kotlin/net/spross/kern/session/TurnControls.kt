@@ -38,7 +38,7 @@ val TurnState.controls: AnswerControls
                 slot = null, fieldFeedback = feedback, primary = null, confirm = null, giveUp = GiveUp.Next,
             )
             else -> AnswerControls(
-                slot = Slot.Typed(answerLang),
+                slot = Slot.Typed(answerLang, wrongLanguage = retypedMeaning),
                 fieldFeedback = if (retryApproved) TurnFeedback.Correct else feedback,
                 primary = Primary.Submit.takeIf { feedback == TurnFeedback.Neutral },
                 confirm = when (feedback) {

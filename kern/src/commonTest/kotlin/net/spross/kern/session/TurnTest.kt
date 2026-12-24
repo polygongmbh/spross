@@ -2,8 +2,10 @@ package net.spross.kern.session
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import net.spross.kern.model.Card
+import net.spross.kern.model.CardKind
 import net.spross.kern.model.Rating
 import net.spross.kern.model.TurnAnswer
 
@@ -105,6 +107,25 @@ class TurnTest {
         assertEquals(TurnFeedback.Revealed, missed.feedback)
         val retyped = TurnFixture.state(missed, TurnIntent.InputChanged("lugha"))
         assertEquals(listOf(TurnEffect.Answer(AnswerGrade.FLAWED)), TurnFixture.step(retyped, TurnIntent.AdvanceElapsed).effects)
+    }
+
+    /** RULE: the meaning retyped where the word is owed earns a hint and no grade, until the text changes. */
+    @Test
+    fun retypingTheOwnLanguagesWordIsNudged() {
+        val missed = TurnFixture.opened(TurnFixture.produce(TurnFixture.car))
+        for (meaning in listOf("Auto", "Wagen")) {
+            val nudged = TurnFixture.step(missed, TurnIntent.InputChanged(meaning))
+            assertTrue(nudged.state.retypedMeaning)
+            assertEquals(emptyList(), nudged.effects)
+            assertFalse(TurnFixture.state(nudged.state, TurnIntent.InputChanged("ga")).retypedMeaning)
+        }
+    }
+
+    /** A target word that begins with the meaning passes through it unremarked. */
+    @Test
+    fun aWordOnItsWayThroughTheMeaningIsNotNudged() {
+        val missed = TurnFixture.opened(TurnFixture.produce(TurnFixture.card("radio", "Radio", "radioni", CardKind.Noun)))
+        assertFalse(TurnFixture.state(missed, TurnIntent.InputChanged("radio")).retypedMeaning)
     }
 
     /** "gari" played: the card asks what it means, and the source side's synonym means it too. */

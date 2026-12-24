@@ -19,10 +19,13 @@ struct AnswerArea<Tiles: View>: View {
     var nextLocale: Locale?
     /// The line under the slot: the coaching under the write-out.
     var caption: LocalizedStringKey?
+    /// The line under a retype standing in the wrong language, naming the one owed; nil where none is retyped.
+    var languageHint: String?
     /// The mark a right typed answer wears for its pace; nil where the answer is not timed.
     var pace: String?
     var actions: AnswerActions
     @ViewBuilder var tiles: (_ options: [String], _ answer: String) -> Tiles
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(spacing: Theme.spacing.md) {
@@ -43,17 +46,14 @@ struct AnswerArea<Tiles: View>: View {
             case .typed(let typed):
                 field(keyboard: typed.digits ? .numbersAndPunctuation : .default, locked: !typed.editable)
                     .id("typed")
+                if typed.wrongLanguage, let languageHint { fieldHint(languageHint) }
             case .writeOut(let writeOut):
                 field(keyboard: .default, locked: false)
                     .id("writeOut")
                 if let caption { Text(caption).pauseLine() }
                 if writeOut.missed {
                     // why: the answer is already on the card, so this points back to it.
-                    Text("session.copy.mismatch")
-                        .font(Theme.typography.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
+                    fieldHint(ChromeStrings.string("session.copy.mismatch", locale: locale))
                 }
             case .choices(let choices):
                 tiles(choices.options, choices.answer)
@@ -61,6 +61,16 @@ struct AnswerArea<Tiles: View>: View {
                 EmptyView()
             }
         }
+    }
+
+    /// A line under the field about what stands in it, said by VoiceOver as it appears.
+    private func fieldHint(_ hint: String) -> some View {
+        Text(verbatim: hint)
+            .font(Theme.typography.caption)
+            .foregroundStyle(Theme.colors.textSecondary)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .onAppear { announceQueued(hint) }
     }
 
     /// `.numbersAndPunctuation` rather than `.numberPad` for a value: only it has a return key,
