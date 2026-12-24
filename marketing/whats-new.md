@@ -4,12 +4,12 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• Memory brings fresh words into play again when you pick your shaky and new ones.
-• Found pairs light up in a clear green.
-• Smaller touches to Settings.
+• Search opens on the words you reviewed last, with how each one went and when it comes back.
+• Swahili nouns show their noun class beside the plural, one tap away from what that class does.
+• Smaller touches to reviews, their sounds and Memory.
 
 ## de-DE
 
-• Memory bringt wieder frische Wörter ins Spiel, wenn du wacklige und neue Wörter wählst.
-• Gefundene Paare leuchten in klarem Grün.
-• Kleinere Verbesserungen in den Einstellungen.
+• Die Suche beginnt mit den Wörtern, die du zuletzt geübt hast: wie es lief und wann sie wiederkommen.
+• Swahili-Nomen zeigen neben dem Plural ihre Klasse, und ein Tipp erklärt, was sie bewirkt.
+• Kleinere Verbesserungen an Übungsrunden, Klängen und Memory.
