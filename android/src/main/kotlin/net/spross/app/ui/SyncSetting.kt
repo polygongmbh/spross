@@ -240,7 +240,8 @@ private fun lastSyncedLine(chrome: Chrome, lastSynced: Long?): String {
             delay(TICK_MILLIS)
         }
     }
-    return chrome.settingsSyncLastSynced.format(relativeTime(lastSynced, now, chrome.locale))
+    // why: a sync landing between two ticks lies ahead of `now`, and would read as still to come.
+    return chrome.settingsSyncLastSynced.format(relativeTime(lastSynced, maxOf(now, lastSynced), chrome.locale))
 }
 
 /** [at] against [now] in words, past or ahead. */
