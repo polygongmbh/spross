@@ -43,6 +43,7 @@ A card that fails gets a proposal to widen, merge or drop it (a move back or a d
 
 Render every `text` word for word into the owner's reference language (de unless the remark names another), name its device,
 and flag its drift from the concept: a rendering whose readback says something else is wrong however idiomatic.
+Where the text is another card's word, a dictionary has to list this meaning for it; an approximation leaves the language out (`catalog/README.md`).
 Read each alternate against its field too (§ How a realization is worded, the teaches and accepts list).
 
 ## 4. Pick the common core
