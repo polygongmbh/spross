@@ -1,7 +1,7 @@
 import SwiftUI
 import SprossKern
 
-/// One card of the memory grid: its back while face down, its word or picture once turned (`FlipCard`).
+/// One card of the memory grid: its back while face down, its word or picture on the shared `AnswerTile` once turned (`FlipCard`).
 /// On a shared board a found card wears its finder's ink and name (`MemoryGame.finderInk`).
 struct MemoryCardFace: View {
     /// Who found the pair, as the card shows it.
@@ -12,9 +12,9 @@ struct MemoryCardFace: View {
     }
 
     let face: MemoryFace
-    let state: MemoryCardState
+    let look: TileLook
     /// Whether the face shows: turned, or on an open board, always (`MemoryGame.faceUp`).
-    var faceUp: Bool? = nil
+    let faceUp: Bool
     var finder: Finder?
     /// Bumped as the card's pair is found: the card springs up once its face is turned.
     var pop = 0
@@ -22,7 +22,7 @@ struct MemoryCardFace: View {
     var shake = 0
 
     var body: some View {
-        FlipCard(faceUp: faceUp ?? state.shown) { front }
+        FlipCard(faceUp: faceUp) { front }
             .keyframeAnimator(initialValue: 1.0, trigger: pop) { content, scale in
                 content.scaleEffect(scale)
             } keyframes: { _ in
@@ -45,32 +45,23 @@ struct MemoryCardFace: View {
     private static let turned: TimeInterval = 0.3
 
     private var front: some View {
-        VStack(spacing: Theme.spacing.xs) {
-            if let emoji = face.emoji {
-                Text(verbatim: emoji).font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+        AnswerTile(look: look, ink: finder?.color) {
+            VStack(spacing: Theme.spacing.xs) {
+                if let emoji = face.emoji {
+                    Text(verbatim: emoji).font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+                }
+                if let text = face.text {
+                    Text(verbatim: text)
+                        .font(Theme.typography.headline)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(2)
+                }
             }
-            if let text = face.text {
-                Text(verbatim: text)
-                    .font(Theme.typography.headline)
-                    .foregroundStyle(Theme.colors.textPrimary)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(2)
-            }
+            .padding(Theme.spacing.xs)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .bottom) { ribbon }
         }
-        .padding(Theme.spacing.xs)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .bottom) { ribbon }
-        .background(shape.fill(wash.opacity(state == .found ? Palette.shared.FOUND_WASH : Palette.shared.FACE_WASH)))
-        .background(shape.fill(Theme.colors.surface))
-        .overlay {
-            if state == .found {
-                shape.strokeBorder(wash, lineWidth: 2)
-            } else if faceUp == true, state == .up || state == .missed {
-                shape.strokeBorder(Theme.colors.accent, lineWidth: 2) // a picked card on an open board
-            }
-        }
-        .clipShape(shape)
     }
 
     @ViewBuilder
@@ -86,14 +77,5 @@ struct MemoryCardFace: View {
                 .background(finder.color)
                 .accessibilityHidden(true) // why: the card's value already names the finder
         }
-    }
-
-    private var wash: Color {
-        if let finder { return finder.color }
-        return state == .found ? Theme.colors.success : Theme.colors.accent
-    }
-
-    private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
     }
 }

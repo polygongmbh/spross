@@ -4,8 +4,7 @@ import SprossKern
 /// The 2×2 a multiple-choice question is answered off, wherever one is asked:
 /// a review card's choice turn, the letters ladder's opening stages and the calendar's warm-up Sprosse.
 ///
-/// What is shared is the VERDICT skin — the tints an answered tile takes, the
-/// mark that carries correctness for anyone who cannot tell those tints apart,
+/// What is shared is the VERDICT — the tile's look (`AnswerTile`),
 /// the tile going dead once a pick has landed, and what VoiceOver hears. That
 /// half must never drift between two screens; a learner reading a wrong pick as
 /// right on one screen and not the other is one app behaving as two.
@@ -58,48 +57,25 @@ struct ChoiceGrid: View {
         } label: {
             // why: the face keeps its size through the pause, so nothing reflows when the options come up.
             FlipCard(faceUp: !held) {
-                Text(verbatim: option)
-                    .font(font(prompt))
-                    .foregroundStyle(Theme.colors.textPrimary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(wraps ? nil : 1)
-                    .minimumScaleFactor(wraps ? 1 : 0.4)
-                    .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
-                    .padding(Theme.spacing.md)
-                    .background(
-                        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                            .fill(fill(state))
-                    )
-                    .overlay(alignment: .topTrailing) { mark(state) }
-                    .overlay(alignment: .topLeading) { paceMark(option) }
+                AnswerTile(look: state.look) {
+                    Text(verbatim: option)
+                        .font(font(prompt))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(wraps ? nil : 1)
+                        .minimumScaleFactor(wraps ? 1 : 0.4)
+                        .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
+                        .padding(Theme.spacing.md)
+                }
+                .overlay(alignment: .topLeading) { paceMark(option) }
             }
         }
         .buttonStyle(ChipButtonStyle())
         .verdictMotion(state.motion)
         .disabled(state != .open)
         .accessibilityLabel(label?(option) ?? Text(verbatim: option))
-        .accessibilityValue(spoken(state.verdict))
+        .accessibilityValue(state.look.spoken)
         // why: VoiceOver never meets the pause (the options come up at once), so a held tile is no stop of its own.
         .accessibilityHidden(held)
-    }
-
-    private func fill(_ state: ChoiceTile) -> Color {
-        if state == .answer { return Theme.colors.success.opacity(Palette.shared.WASH) }
-        if state == .wrongPick { return Theme.colors.wrong.opacity(Palette.shared.WASH) }
-        return Theme.colors.surfaceTint
-    }
-
-    private func spoken(_ verdict: ChoiceVerdict?) -> Text {
-        if verdict == .correct { return Text("a11y.verdict.correct") }
-        if verdict == .wrong { return Text("a11y.verdict.wrong") }
-        return Text(verbatim: "")
-    }
-
-    @ViewBuilder
-    private func mark(_ state: ChoiceTile) -> some View {
-        if let mark = state.mark {
-            markImage(mark)
-        }
     }
 
     @ViewBuilder
@@ -110,12 +86,5 @@ struct ChoiceGrid: View {
                 .padding(Theme.spacing.sm)
                 .accessibilityHidden(true)
         }
-    }
-
-    private func markImage(_ mark: Mark) -> some View {
-        MarkImage(mark)
-            .font(.title3)
-            .padding(Theme.spacing.sm)
-            .accessibilityHidden(true)
     }
 }

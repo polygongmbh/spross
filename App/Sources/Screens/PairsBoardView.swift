@@ -49,49 +49,20 @@ struct PairsBoardView: View {
 
     private func faceButton(_ face: PairsFace, state: PairsFaceState) -> some View {
         Button { reduce(PairsIntent.Tap(face: face)) } label: {
-            Text(verbatim: face.text)
-                .font(Theme.typography.headline)
-                .foregroundStyle(Theme.colors.textPrimary)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
-                .padding(Theme.spacing.sm)
-                .background(
-                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                        .fill(fill(state))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                        .strokeBorder(Theme.colors.accent, lineWidth: state == .selected ? 2 : 0)
-                )
-                .overlay(alignment: .topTrailing) { mark(state) }
+            AnswerTile(look: state.look) {
+                Text(verbatim: face.text)
+                    .font(Theme.typography.headline)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: Theme.reserve.tile)
+                    .padding(Theme.spacing.sm)
+            }
         }
         .buttonStyle(ChipButtonStyle())
         .disabled(state == .matched)
         .spoken(face.text, language: face.lang)
         .accessibilityAddTraits(state == .selected ? .isSelected : [])
-        .accessibilityValue(spoken(state.verdict))
+        .accessibilityValue(state.look.spoken)
         .animation(.cardReveal, value: state)
-    }
-
-    private func fill(_ state: PairsFaceState) -> Color {
-        switch state {
-        case .matched: Theme.colors.success.opacity(Palette.shared.WASH)
-        case .missed: Theme.colors.wrong.opacity(Palette.shared.WASH)
-        default: Theme.colors.surfaceTint
-        }
-    }
-
-    @ViewBuilder
-    private func mark(_ state: PairsFaceState) -> some View {
-        if let mark = state.mark {
-            MarkImage(mark).font(.title3).padding(Theme.spacing.sm).accessibilityHidden(true)
-        }
-    }
-
-    private func spoken(_ verdict: ChoiceVerdict?) -> Text {
-        if verdict == .correct { return Text("a11y.verdict.correct") }
-        if verdict == .wrong { return Text("a11y.verdict.wrong") }
-        return Text(verbatim: "")
     }
 
     private func reduce(_ intent: PairsIntent) {

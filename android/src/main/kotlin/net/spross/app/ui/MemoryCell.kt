@@ -5,10 +5,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,22 +18,19 @@ import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import net.spross.app.Chrome
 import net.spross.kern.design.Palette
 import net.spross.kern.memory.MemoryCardState
 import net.spross.kern.memory.MemoryGame
 
 /**
- * One card of the memory grid: its back while face down, its word or picture once turned ([CardTurn]).
+ * One card of the memory grid: its back while face down, its word or picture on the shared [AnswerTile] once turned ([CardTurn]).
  * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
  */
 @Composable
@@ -46,7 +40,6 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     val angle = CardTurn.angle(game.faceUp(index), label = "memoryFlip")
     val picked = game.setup.open && (state == MemoryCardState.Up || state == MemoryCardState.Missed)
     val position = chrome.a11yMemoryCell.format(row, column)
-    val palette = Theme.colors
     // Springs up as its pair is found, shakes as half of a miss, each once the flip has shown the face.
     val scale = remember { Animatable(1f) }
     val nudge = remember { Animatable(0f) }
@@ -62,33 +55,21 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         nudge.animateTo(0f, keyframes { durationMillis = 280; -6f at 60; 6f at 140; -4f at 220 })
     }
     val finderInk = game.finderInk(index)
-    val finder = finderInk?.let { color(it, palette) }
-    val foundInk = (finder ?: palette.success).takeIf { state == MemoryCardState.Found }
+    val finder = finderInk?.let { color(it, Theme.colors) }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
-    Box(
+    AnswerTile(
+        look = game.look(index),
+        enabled = (state == MemoryCardState.Down || picked) && !game.finished,
+        onClick = onFlip,
+        angle = angle,
+        ink = finder,
         modifier = modifier
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
                 translationX = nudge.value * density
             }
-            .cardTurn(angle)
-            .clip(MaterialTheme.shapes.medium)
-            .background(
-                when {
-                    !CardTurn.faceShows(angle) -> CardTurn.back
-                    foundInk != null -> palette.wash(foundInk, Palette.FOUND_WASH)
-                    else -> palette.wash(palette.accent, Palette.FACE_WASH)
-                },
-            )
-            .then(
-                when {
-                    foundInk != null && CardTurn.faceShows(angle) -> Modifier.border(2.dp, foundInk, MaterialTheme.shapes.medium)
-                    picked -> Modifier.border(2.dp, palette.accent, MaterialTheme.shapes.medium)
-                    else -> Modifier
-                },
-            )
-            .semantics(mergeDescendants = true) {
+            .semantics {
                 when (state) {
                     MemoryCardState.Down -> if (game.setup.open) {
                         contentDescription = face.said()
@@ -107,46 +88,40 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
                     }
                     else -> stateDescription = position
                 }
-            }
-            .clickable(enabled = (state == MemoryCardState.Down || picked) && !game.finished, role = Role.Button, onClick = onFlip),
-        contentAlignment = Alignment.Center,
+            },
     ) {
-        if (CardTurn.faceShows(angle)) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
-                modifier = Modifier.padding(Theme.spacing.xs),
-            ) {
-                face.emoji?.let {
-                    val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
-                    Text(it, style = size, modifier = Modifier.clearAndSetSemantics { })
-                }
-                val text = face.text
-                val lang = face.lang
-                if (text != null && lang != null) {
-                    Text(
-                        localizedTarget(text, lang),
-                        style = MaterialTheme.typography.titleSmall,
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
+            modifier = Modifier.padding(Theme.spacing.xs),
+        ) {
+            face.emoji?.let {
+                val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
+                Text(it, style = size, modifier = Modifier.clearAndSetSemantics { })
             }
-            if (finder != null && finderName != null) {
+            val text = face.text
+            val lang = face.lang
+            if (text != null && lang != null) {
                 Text(
-                    finderName,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = finderInk?.let { Palette.labelOn(it).tint() } ?: palette.onColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    localizedTarget(text, lang),
+                    style = MaterialTheme.typography.titleSmall,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(finder)
-                        .padding(horizontal = Theme.spacing.xs).clearAndSetSemantics { },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-        } else {
-            CardTurn.BackMark()
+        }
+        if (finder != null && finderName != null) {
+            Text(
+                finderName,
+                style = MaterialTheme.typography.labelSmall,
+                color = Palette.labelOn(finderInk).tint(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(finder)
+                    .padding(horizontal = Theme.spacing.xs).clearAndSetSemantics { },
+            )
         }
     }
 }

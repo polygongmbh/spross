@@ -48,7 +48,7 @@ A learner who does not want to type checks a blank field, which shows the answer
   the line is a link to that section alone, the whole sheet a tap further, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).
   The sheet is reachable from Home and the Box too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
 - Drill cards wear the same face (`drills.md`).
-- A board of pairs draws its faces in the choice tiles' verdict skin, two columns, each face read aloud in its own language;
+- A board of pairs draws its faces on the choice tiles, two columns, each face read aloud in its own language;
   a screen reader taps through it like anyone else, the selected face announced as selected, and a Next stands in for the closing beat.
 - **The memory grid is playable by ear**: each card is named by its row and column, a turned card speaks its face in its own language,
   a found pair and a passed turn are announced, and under a screen reader a miss stays up until the next flip rather than on a timer.
@@ -63,6 +63,8 @@ These bind every surface that asks for an answer, drills and the placement check
 A surface that asks the way an existing one does reuses that component with a parameter;
 a second component takes a parameter tried and found not to fit.
 
+- **A tile's look changes in the shared component** (`AnswerTile`, drawing kern's `TileLook`), for every surface at once:
+  choices, pairs and memory cards are one tile, and a surface adds only its content.
 - How a verdict looks, sounds and feels is kern's, one table both phones read:
   the field's ink and checkmark (`FieldVerdict`), the chime and the tap (`ToneKind`),
   when the card opens (`Question.opens`), when a beat may run (`Cue.ArmAdvance`),

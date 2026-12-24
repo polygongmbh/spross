@@ -3,6 +3,7 @@ package net.spross.kern.memory
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.design.ConfettiInk
+import net.spross.kern.design.TileLook
 import net.spross.kern.model.Language
 import net.spross.kern.model.Rating
 import net.spross.kern.session.AnswerOutcome
@@ -66,12 +67,24 @@ data class MemoryGame(
         else -> MemoryCardState.Up
     }
 
+    /**
+     * How the face of the card at [index] is drawn.
+     * On an open board a tap picks and a miss is wrong, as on a pairs board;
+     * a closed board's miss is how its cards are learned, so there the face stays at rest.
+     */
+    fun look(index: Int): TileLook = when (state(index)) {
+        MemoryCardState.Found -> TileLook.Right
+        MemoryCardState.Up -> if (setup.open) TileLook.Selected else TileLook.Resting
+        MemoryCardState.Missed -> if (setup.open) TileLook.Wrong else TileLook.Resting
+        MemoryCardState.Down -> TileLook.Resting
+    }
+
     /** Who found the card at [index]; null while it is not found. */
     fun foundBy(index: Int): Int? = found[cards[index].cardId]
 
     /**
      * The ink the card at [index] wears once found: its finder's on a shared board, so every pair shows whose it is;
-     * null solo or while not found, where the card keeps its usual face.
+     * null solo or while not found, where [look] alone colors the card.
      */
     fun finderInk(index: Int): ConfettiInk? = foundBy(index)?.takeIf { players.size > 1 }?.let { ink(it) }
 
@@ -88,7 +101,7 @@ data class MemoryGame(
         /** How long a miss stays face up before it turns back where no screen reader runs. */
         const val MISS_SHOWN_MS: Long = 1_500
 
-        /** How long a miss stays picked on an open board, where nothing needs remembering. */
+        /** How long a miss stays shown on an open board, where nothing needs remembering. */
         const val OPEN_MISS_SHOWN_MS: Long = 600
     }
 }

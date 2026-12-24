@@ -7,7 +7,7 @@ class ChoiceTileTests {
 
     @Test
     fun aWrongPickIsAnnouncedAsWrongAndTheAnswerAsCorrect() {
-        val verdicts = listOf("ч", "ш", "щ").map { ChoiceTile.of(it, answer = "ч", chosen = "ш").verdict }
+        val verdicts = listOf("ч", "ш", "щ").map { ChoiceTile.of(it, answer = "ч", chosen = "ш").look.verdict }
         assertEquals(listOf(ChoiceVerdict.Correct, ChoiceVerdict.Wrong, null), verdicts)
     }
 }

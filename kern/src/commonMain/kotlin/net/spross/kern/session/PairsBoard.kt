@@ -2,8 +2,7 @@ package net.spross.kern.session
 
 import kotlin.random.Random
 import net.spross.kern.box.BoxState
-import net.spross.kern.design.ChoiceVerdict
-import net.spross.kern.design.Mark
+import net.spross.kern.design.TileLook
 import net.spross.kern.model.Language
 import net.spross.kern.model.Rating
 
@@ -65,24 +64,17 @@ data class PairsBoard(
     }
 }
 
-/** How one face stands, with the verdict skin the choice tiles wear ([net.spross.kern.design.ChoiceTile]). */
+/** How one face stands. */
 enum class PairsFaceState {
     Open, Selected, Missed, Matched;
 
-    /** What a screen reader hears after the face's text; null for a face with nothing to report. */
-    val verdict: ChoiceVerdict?
+    /** How the face is drawn and what it says. */
+    val look: TileLook
         get() = when (this) {
-            Matched -> ChoiceVerdict.Correct
-            Missed -> ChoiceVerdict.Wrong
-            Open, Selected -> null
-        }
-
-    /** The mark the face wears in its corner; null for a face with nothing to report. */
-    val mark: Mark?
-        get() = when (this) {
-            Matched -> Mark.Right
-            Missed -> Mark.Wrong
-            Open, Selected -> null
+            Open -> TileLook.Resting
+            Selected -> TileLook.Selected
+            Missed -> TileLook.Wrong
+            Matched -> TileLook.Right
         }
 }
 
