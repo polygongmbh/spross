@@ -77,7 +77,7 @@ object Feedback {
         val sections = mutableListOf<String>()
         appInfo?.let { sections += it }
         if (words.isNotEmpty()) {
-            sections += "Word suggestions — check translations, consider fluency:\n" +
+            sections += "Word suggestions:\n" +
                 words.joinToString("\n") { "- " + wordLine(it) }
         }
         if (issues.isNotEmpty()) {
