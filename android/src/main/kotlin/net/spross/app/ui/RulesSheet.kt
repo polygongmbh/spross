@@ -12,11 +12,16 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -29,6 +34,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import net.spross.app.AppModel
+import net.spross.app.Chrome
 import net.spross.kern.catalog.RulesBlock
 import net.spross.kern.catalog.RulesLine
 import net.spross.kern.catalog.RulesSection
@@ -36,7 +42,8 @@ import net.spross.kern.catalog.rulesSheet
 
 /**
  * The rules sheet of the language being learned (`catalog/rules/<lang>.json`), raised over Home,
- * the Box or the session's card and opened at [anchor]'s section where a card's mark raised one.
+ * the Box or the session's card.
+ * Where a card's mark raised it, it holds [anchor]'s section alone, the whole sheet a tap away.
  * Reading matter: nothing here is asked or graded. Back dismisses it.
  *
  * Kern resolves the reader's wording and parses the markup (`rulesSheet`); this only draws the spans.
@@ -44,13 +51,17 @@ import net.spross.kern.catalog.rulesSheet
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RulesSheet(title: String, sections: List<RulesSection>, anchor: String?, onDismiss: () -> Unit) {
+fun RulesSheet(title: String, chrome: Chrome, sections: List<RulesSection>, anchor: String?, onDismiss: () -> Unit) {
     val placement = sheetPlacement()
     // why: the sheet is a window of its own, which would read its type at the platform's scale
     // rather than at the one a big window stands at (TypeScaled).
     val density = LocalDensity.current
     // why: the title is item 0, so a section's index is one past its place in the list.
     val start = sections.indexOfFirst { it.id == anchor }.let { if (it < 0) 0 else it + 1 }
+    var showsAll by remember(anchor) { mutableStateOf(start == 0) }
+    val list = rememberLazyListState()
+    // why: the section just read stays in place as the rest of the sheet comes in around it.
+    LaunchedEffect(showsAll) { if (showsAll) list.scrollToItem(start) }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         modifier = Modifier.offset(x = placement.offset),
@@ -59,7 +70,7 @@ fun RulesSheet(title: String, sections: List<RulesSection>, anchor: String?, onD
     ) {
         CompositionLocalProvider(LocalDensity provides density) {
             LazyColumn(
-                state = rememberLazyListState(initialFirstVisibleItemIndex = start),
+                state = list,
                 contentPadding = PaddingValues(Theme.spacing.lg),
                 verticalArrangement = Arrangement.spacedBy(Theme.spacing.xl),
             ) {
@@ -70,7 +81,10 @@ fun RulesSheet(title: String, sections: List<RulesSection>, anchor: String?, onD
                         modifier = Modifier.semantics { heading() },
                     )
                 }
-                items(sections, key = { it.id }) { RulesSectionView(it) }
+                items(if (showsAll) sections else sections.filter { it.id == anchor }, key = { it.id }) {
+                    RulesSectionView(it)
+                }
+                if (!showsAll) item { OutlinedButton(onClick = { showsAll = true }) { Text(chrome.rulesAll) } }
             }
         }
     }

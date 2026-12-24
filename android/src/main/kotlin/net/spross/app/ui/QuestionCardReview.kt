@@ -115,13 +115,13 @@ internal fun CardContext.HeadwordBlock(side: Question.Side, emphasized: Boolean)
 }
 
 /**
- * The plural, and where the learned language's rules sheet explains it, a link to that section:
+ * The plural and noun class, and where the learned language's rules sheet explains them, a link to that section:
  * a text button with an info mark, so it reads as tappable without becoming a step of the turn.
  */
 @Composable
 internal fun CardContext.PluralLine() {
-    val plural = question.closing.plural ?: return
-    val open = openRules ?: return CardLine(pluralText(plural, chrome))
+    val grammar = grammarText() ?: return
+    val open = openRules ?: return CardLine(grammar)
     TextButton(
         onClick = open,
         contentPadding = PaddingValues(horizontal = Theme.spacing.sm),
@@ -129,7 +129,7 @@ internal fun CardContext.PluralLine() {
     ) {
         Icon(SprossIcons.Info, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(Theme.spacing.xs))
-        Text(pluralText(plural, chrome), style = MaterialTheme.typography.bodyMedium)
+        Text(grammar, style = MaterialTheme.typography.bodyMedium)
     }
 }
 

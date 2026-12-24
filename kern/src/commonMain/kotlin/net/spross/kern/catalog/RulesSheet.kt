@@ -2,6 +2,7 @@ package net.spross.kern.catalog
 
 import net.spross.kern.model.Gender
 import net.spross.kern.model.Language
+import net.spross.kern.model.NounClass
 import net.spross.kern.model.PluralForm
 
 /**
@@ -18,6 +19,9 @@ enum class RulesTopic(val id: String) {
 
     /** `pl. only`: the word has no singular to teach. */
     PluralOnly("plural-only"),
+
+    /** The noun's class, which decides its plural and all agreement with it. */
+    NounClass("noun-class"),
     ;
 
     companion object {
@@ -120,12 +124,12 @@ fun Catalog.rulesSheet(learned: Language, reader: Language): List<RulesSection>?
     rulesSheets[learned]?.read(reader)
 
 /**
- * The section a reveal's plural line opens, or null where [learned]'s sheet has none for it —
- * the line then stays plain text.
+ * The section a reveal's plural line opens — its class's where it names one, else its plural's —
+ * or null where [learned]'s sheet has none for it: the line then stays plain text.
  */
-fun Catalog.rulesSection(learned: Language, reader: Language, plural: PluralForm?): String? {
-    val topic = RulesTopic.of(plural ?: return null)
+fun Catalog.rulesSection(learned: Language, reader: Language, plural: PluralForm?, nounClass: NounClass?): String? {
+    val topics = listOfNotNull(nounClass?.let { RulesTopic.NounClass }, plural?.let { RulesTopic.of(it) })
     val sheet = rulesSheets[learned] ?: return null
-    val id = sheet.sections.firstOrNull { topic in it.topics }?.id ?: return null
+    val id = topics.firstNotNullOfOrNull { topic -> sheet.sections.firstOrNull { topic in it.topics }?.id } ?: return null
     return id.takeIf { sheet.read(reader).any { it.id == id } }
 }

@@ -1,5 +1,7 @@
 package net.spross.kern.trainer
 
+import net.spross.kern.model.NounClass
+
 /**
  * Bantu noun-class concord on the Swahili cardinals.
  *
@@ -32,14 +34,6 @@ package net.spross.kern.trainer
  */
 object SwahiliConcord {
 
-    /**
-     * The noun classes a shipped frame counts in. Only classes an authored frame needs
-     * are listed — the app teaches the contrast, it does not tabulate Bantu grammar.
-     * N-class (9/10) is deliberately absent: its numerals are what [SwahiliNumbers]
-     * already spells, so a frame counting *sahani* or *funguo* carries no class at all.
-     */
-    enum class NounClass { KI_VI, JI_MA }
-
     /** The inflecting numerals as bare stems; 6/7/9 are absent because they never agree. */
     private val stems = mapOf(1 to "moja", 2 to "wili", 3 to "tatu", 4 to "nne", 5 to "tano", 8 to "nane")
 
@@ -48,11 +42,17 @@ object SwahiliConcord {
      * on exactly that split: JI-/MA- takes no prefix in the singular (*jicho moja*) and
      * `ma-` in the plural (*macho mawili*); KI-/VI- takes `ki-` (*kiti kimoja*) and `vi-`
      * (*viti viwili*).
+     * Only the classes an authored frame counts in are listed;
+     * N-class (9/10) is deliberately absent: its numerals are what [SwahiliNumbers]
+     * already spells, so a frame counting *sahani* or *funguo* carries no class at all.
      */
     private val prefixes = mapOf(
         NounClass.KI_VI to ("ki" to "vi"),
         NounClass.JI_MA to ("" to "ma"),
     )
+
+    /** The classes a frame may count in. */
+    val countable: Set<NounClass> get() = prefixes.keys
 
     /** Past this the sources stop agreeing on where concord lands; see the class doc. */
     private const val CONCORD_CEILING = 9999L

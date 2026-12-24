@@ -79,6 +79,7 @@ the rules the declarations cannot state are here.
 - **Grammar display is target-side only**:
   the plural line and the article coloring render for the target realization alone
   (`model/DisplayText.kt`).
+  A Swahili noun's class shares the plural's line (`model/NounClass.kt`).
   The plural line belongs to the reveal, whichever side the target word stands on (`Question.Closing.plural`).
 - **The reveal's family line** excludes every form already standing on screen
   (`alternates`) -- otherwise the reveal offers the learner

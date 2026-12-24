@@ -1,6 +1,7 @@
 package net.spross.kern.catalog
 
 import kotlinx.serialization.json.JsonObject
+import net.spross.kern.model.NounClass
 import net.spross.kern.trainer.NumbersReading
 import net.spross.kern.trainer.PhraseTemplate
 import net.spross.kern.trainer.SwahiliConcord
@@ -82,7 +83,7 @@ internal object FrameParser {
             if (slot != NumbersReading.Cardinal) {
                 parseError(path, "$slug: swahiliNounClass on a ${slot.name.lowercase()} frame")
             }
-            SwahiliConcord.NounClass.entries.firstOrNull { it.name == raw }
+            NounClass.of(raw)?.takeIf { it in SwahiliConcord.countable }
                 ?: parseError(path, "$slug: unknown swahiliNounClass \"$raw\"")
         }
         for (frame in listOf(text) + accepts) {

@@ -276,7 +276,7 @@ private fun BoxBrowserScreen(
     } else {
         list()
     }
-    if (rulesOpen && rules != null) RulesSheet(rules.title, rules.sections, anchor = null) { rulesOpen = false }
+    if (rulesOpen && rules != null) RulesSheet(rules.title, model.chrome, rules.sections, anchor = null) { rulesOpen = false }
 }
 
 private fun itemKey(item: BoxItem): String = when (item) {

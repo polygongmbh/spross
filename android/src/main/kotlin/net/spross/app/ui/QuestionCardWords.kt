@@ -81,8 +81,14 @@ internal fun CardContext.noteText(): String? = when (val note = question.closing
     is ClosingNote.Own -> note.text
 }
 
+/** "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; null where it has neither. */
+internal fun CardContext.grammarText(): String? = listOfNotNull(
+    question.closing.plural?.let { pluralText(it, chrome) },
+    question.closing.nounClass?.let { chrome.sessionGrammarClass.format(it.label) },
+).takeIf { it.isNotEmpty() }?.joinToString(" · ")
+
 /** Which plural is a sentinel is kern's ([PluralForm]); the labels each one wears are chrome. */
-internal fun pluralText(plural: PluralForm, chrome: Chrome): String = when (plural) {
+private fun pluralText(plural: PluralForm, chrome: Chrome): String = when (plural) {
     PluralForm.SameAsSingular -> chrome.sessionGrammarPluralEquals
     PluralForm.PluralOnly -> chrome.sessionGrammarPluralOnly
     is PluralForm.Form -> chrome.sessionGrammarPlural.format(plural.text)

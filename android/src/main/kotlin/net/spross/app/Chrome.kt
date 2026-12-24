@@ -87,6 +87,7 @@ interface Chrome {
     val sessionGrammarPluralEquals: String
     val sessionGrammarPluralOnly: String
     val sessionGrammarPlural: String        // %s
+    val sessionGrammarClass: String         // %s
     val a11yGlyphFeminineForm: String
     val a11yGlyphMasculineForm: String
     val a11yGlyphNeuterForm: String
@@ -196,6 +197,7 @@ interface Chrome {
     val lettersTitle: String       // %s
     val rulesTitle: String         // %s
     val rulesSubtitle: String
+    val rulesAll: String
     val trainerOverviewPractice: String
     val trainerOverviewStart: String
     val trainerReferenceTapToHear: String

@@ -4,10 +4,10 @@ import net.spross.kern.box.PlacementLevel
 import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Language
+import net.spross.kern.model.NounClass
 import net.spross.kern.model.TaggedForm
 import net.spross.kern.trainer.NumbersReading
 import net.spross.kern.trainer.PhraseTemplate
-import net.spross.kern.trainer.SwahiliConcord
 
 /** One ordered group from `areas.json`. */
 data class AreaGroup(
@@ -119,7 +119,7 @@ internal data class RawFrame(
     /** This realization counts a masculine/indeclinable noun: одна/дві are wrong. */
     val masculineNumeral: Boolean,
     /** The counted noun's Bantu class, so the numeral agrees with it; Swahili only. */
-    val swahiliNounClass: SwahiliConcord.NounClass?,
+    val swahiliNounClass: NounClass?,
     /** Keyed by explanation language; the source at join time, else this file's own. */
     val notes: Map<Language, String>,
 )

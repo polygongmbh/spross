@@ -64,7 +64,7 @@ extension QuestionCardView {
     }
 
     private var hasClosingLines: Bool {
-        noteText != nil || question.closing.plural != nil || !question.closing.alternates.isEmpty
+        noteText != nil || grammarText != nil || !question.closing.alternates.isEmpty
     }
 
     private var reviewEmoji: String? {
@@ -149,14 +149,14 @@ extension QuestionCardView {
         )
     }
 
-    /// The plural, and where the learned language's rules sheet explains it, a link to that section:
+    /// The plural and noun class, and where the learned language's rules sheet explains them, a link to that section:
     /// tinted with an info mark, so it reads as tappable without becoming a step of the turn.
     @ViewBuilder
     var pluralLine: some View {
-        if let plural = question.closing.plural {
+        if let grammarText {
             if let openRules {
                 Button(action: openRules) {
-                    Label(pluralText(plural), systemImage: "info.circle")
+                    Label(grammarText, systemImage: "info.circle")
                         .labelStyle(.titleAndIcon)
                         .font(Theme.typography.subheadline)
                         .foregroundStyle(Theme.colors.accent)
@@ -164,7 +164,7 @@ extension QuestionCardView {
                 .buttonStyle(.plain)
                 .accessibilityHint(Text("a11y.rules.link"))
             } else {
-                Text(pluralText(plural))
+                Text(grammarText)
                     .font(Theme.typography.subheadline)
                     .foregroundStyle(Theme.colors.textSecondary)
             }

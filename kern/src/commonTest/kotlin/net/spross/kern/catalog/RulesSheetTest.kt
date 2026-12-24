@@ -1,6 +1,7 @@
 package net.spross.kern.catalog
 
 import net.spross.kern.model.Gender
+import net.spross.kern.model.NounClass
 import net.spross.kern.model.PluralForm
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,9 +45,17 @@ class RulesSheetTest {
 
     @Test
     fun aPluralMarkOpensTheSectionCarryingItsTopic() {
-        assertEquals("plural", catalog().rulesSection("uk", "en", PluralForm.Form("les yeux")))
-        assertNull(catalog().rulesSection("uk", "en", PluralForm.SameAsSingular))
-        assertNull(catalog().rulesSection("de", "en", PluralForm.Form("Tassen")))
+        assertEquals("plural", catalog().rulesSection("uk", "en", PluralForm.Form("les yeux"), null))
+        assertNull(catalog().rulesSection("uk", "en", PluralForm.SameAsSingular, null))
+        assertNull(catalog().rulesSection("de", "en", PluralForm.Form("Tassen"), null))
+    }
+
+    /** A class outranks the plural beside it, and opens its section on a noun with no plural at all. */
+    @Test
+    fun aNounClassOpensItsOwnSection() {
+        val classed = catalog(sheet.replace("\"id\": \"gender\",", "\"id\": \"classes\", \"topics\": [\"noun-class\"],"))
+        assertEquals("classes", classed.rulesSection("uk", "en", PluralForm.Form("viti"), NounClass.KI_VI))
+        assertEquals("classes", classed.rulesSection("uk", "en", null, NounClass.U))
     }
 
     @Test

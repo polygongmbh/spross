@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import net.spross.kern.model.NounClass
 
 /**
  * Swahili noun-class concord on the cardinals, one case per rule.
@@ -17,9 +18,9 @@ import kotlin.test.assertTrue
  */
 class SwahiliConcordTests {
 
-    private fun kiVi(n: Long) = SwahiliConcord.cardinal(n, SwahiliConcord.NounClass.KI_VI)
+    private fun kiVi(n: Long) = SwahiliConcord.cardinal(n, NounClass.KI_VI)
 
-    private fun jiMa(n: Long) = SwahiliConcord.cardinal(n, SwahiliConcord.NounClass.JI_MA)
+    private fun jiMa(n: Long) = SwahiliConcord.cardinal(n, NounClass.JI_MA)
 
     /** KI-VI takes `ki-` on one and `vi-` on the rest; JI-MA leaves one bare and takes `ma-`. */
     @Test
@@ -64,7 +65,7 @@ class SwahiliConcordTests {
      */
     @Test
     fun theAcceptedSetDropsConnectorsButNeverTheAgreement() {
-        val variants = SwahiliConcord.acceptedVariants(101, SwahiliConcord.NounClass.KI_VI)
+        val variants = SwahiliConcord.acceptedVariants(101, NounClass.KI_VI)
         assertTrue("mia moja kimoja" in variants)
         assertFalse(variants.any { "moja" == it.substringAfterLast(' ') })
     }
@@ -75,7 +76,7 @@ class SwahiliConcordTests {
         val chairs = PhraseTemplate(
             id = "we-have-n-chairs", source = "de", target = "sw",
             sourceTemplate = "Wir haben {slot} Stühle.", targetTemplate = "Tuna viti {slot}.",
-            slotKind = NumbersReading.Cardinal, swahiliNounClass = SwahiliConcord.NounClass.KI_VI,
+            slotKind = NumbersReading.Cardinal, swahiliNounClass = NounClass.KI_VI,
         )
         assertEquals("Tuna viti vinne.", PhraseSlots.instantiate(chairs, 4).display)
         // An N-class frame carries no class and is untouched by any of this.

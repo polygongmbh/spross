@@ -9,6 +9,7 @@ import net.spross.kern.model.article
 import net.spross.kern.model.counterpart
 import net.spross.kern.model.emojiFor
 import net.spross.kern.model.emojiCue
+import net.spross.kern.model.nounClass
 import net.spross.kern.model.pluralForm
 import net.spross.kern.model.shownArticle
 import net.spross.kern.model.shownGender
@@ -38,6 +39,7 @@ val TurnState.question: Question
         opens = answerRevealed,
         closing = Question.Closing(
             plural = pluralForm(card.target).takeIf { targetForm == card.target.text },
+            nounClass = nounClass(card).takeIf { targetForm == card.target.text },
             // The prompt still stands above the reveal, so whatever form it put on screen is no alternative;
             // nor is a citation the prompt's form disagrees with (sw `lengo` under `Ziele`).
             alternates = answerForms(card, promptTag).let { forms ->

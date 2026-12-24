@@ -8,7 +8,7 @@
  "sections": [
   {
    "id": "noun-classes",
-   "topics": ["plural", "plural-invariable"],
+   "topics": ["noun-class", "plural", "plural-invariable"],
    "title": { "de": "Nominalklassen (ngeli)", "en": "Noun classes (ngeli)" },
    "poster": { "col": 1 },
    "blocks": [

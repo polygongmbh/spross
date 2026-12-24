@@ -1,6 +1,7 @@
 package net.spross.kern.trainer
 
 import net.spross.kern.model.Language
+import net.spross.kern.model.NounClass
 
 /**
  * Slot-template model for generated phrases: a curated sentence frame whose
@@ -57,7 +58,7 @@ data class PhraseTemplate(
      * Null everywhere else — including the Swahili N-class frames already shipping
      * (*sahani*, *funguo*), whose numerals are the bare ones [SwahiliNumbers] spells.
      */
-    val swahiliNounClass: SwahiliConcord.NounClass? = null,
+    val swahiliNounClass: NounClass? = null,
 ) {
     init {
         // Forms readings are not sentence slots: a fraction or ordinal needs the frame to

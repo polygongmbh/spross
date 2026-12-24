@@ -83,8 +83,17 @@ extension QuestionCardView {
         }
     }
 
+    /// "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; nil where it has neither.
+    var grammarText: String? {
+        let nounClass = question.closing.nounClass.map {
+            String(format: ChromeStrings.string("session.grammar.class %@", locale: locale), $0.label)
+        }
+        let parts = [question.closing.plural.map(pluralText), nounClass].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// Which plural is a sentinel is kern's (`PluralForm`); the labels each one wears are chrome.
-    func pluralText(_ plural: PluralForm) -> String {
+    private func pluralText(_ plural: PluralForm) -> String {
         switch onEnum(of: plural) {
         case .sameAsSingular: return ChromeStrings.string("session.grammar.plural.equals", locale: locale)
         case .pluralOnly: return ChromeStrings.string("session.grammar.plural.only", locale: locale)

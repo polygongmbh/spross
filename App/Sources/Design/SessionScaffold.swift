@@ -253,7 +253,7 @@ extension View {
                 answer: .init(text: "Löffel", lang: "de", form: .word, article: "der", gender: .masculine,
                               marker: nil, fixedLeading: 0, saying: nil),
                 emoji: "🥄", emojiCue: .upfront, emojiIsQuestion: false, hint: nil,
-                opens: true, growsNote: false, closing: .init(plural: PluralForm.Form(text: "Löffel"), alternates: [], note: nil), otherWord: nil
+                opens: true, growsNote: false, closing: .init(plural: PluralForm.Form(text: "Löffel"), nounClass: nil, alternates: [], note: nil), otherWord: nil
             ), surface: .review)
             Spacer(minLength: 0)
         }

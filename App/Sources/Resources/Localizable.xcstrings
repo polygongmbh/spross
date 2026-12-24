@@ -6395,6 +6395,23 @@
         }
       }
     },
+    "rules.all" : {
+      "comment" : "Under the one section a card’s plural line opened: brings in the rest of the rules sheet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Regeln zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all rules"
+          }
+        }
+      }
+    },
     "rules.subtitle" : {
       "comment" : "The Home card's second line under the rules sheet's title: what the sheet holds.",
       "localizations" : {
@@ -6533,13 +6550,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe auf den Plural — dahinter steht die Regel."
+            "value" : "Tippe auf das Info-Zeichen — dahinter steht die Regel."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the plural to see the rule behind it."
+            "value" : "Tap the info mark to see the rule behind it."
           }
         }
       }
@@ -6916,6 +6933,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "also: %@"
+          }
+        }
+      }
+    },
+    "session.grammar.class %@" : {
+      "comment" : "%s = a Swahili noun’s class, beside its plural, as the rules sheet writes it (KI-/VI-)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasse %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "class %@"
           }
         }
       }

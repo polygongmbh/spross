@@ -63,7 +63,7 @@ fun QuestionCard(
     promptLabel: String? = null,
     /** TalkBack lands on the replay control as each question goes up, where the prompt is a sound. */
     replayFocus: FocusRequester? = null,
-    /** Opens the rules sheet at the plural's section; set, the plural line is a link to it. */
+    /** Opens the rules on this word's plural or class; set, the plural line is a link to them. */
     openRules: (() -> Unit)? = null,
 ) {
     val card = CardContext(question, chrome, voice, promptLabel, replayFocus, openRules)

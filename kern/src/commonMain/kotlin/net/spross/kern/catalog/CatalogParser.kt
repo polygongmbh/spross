@@ -7,6 +7,7 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Language
 import net.spross.kern.model.LanguageInfo
+import net.spross.kern.model.NounClass
 import net.spross.kern.model.TaggedForm
 
 /** Wraps a [CatalogSource], folding every read into an FNV-1a 64 fingerprint. */
@@ -239,13 +240,15 @@ internal object CatalogParser {
         for (form in listOf(text) + teaches + accepts + forms.map { it.text } + orders) {
             LanguageNames.markerError(form)?.let { parseError(path, "$slug: $it") }
         }
+        val grammar = o.stringMap(path, slug, "grammar")
+        grammar["class"]?.let { NounClass.of(it) ?: parseError(path, "$slug: unknown noun class \"$it\"") }
         return RawRealization(
             text = text,
             teaches = teaches,
             accepts = accepts,
             forms = forms,
             orders = orders,
-            grammar = o.stringMap(path, slug, "grammar"),
+            grammar = grammar,
             notes = o.stringMap(path, slug, "notes"),
         )
     }

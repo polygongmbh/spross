@@ -2,13 +2,15 @@ import SprossKern
 import SwiftUI
 
 /// The rules sheet of the language being learned (`catalog/rules/<lang>.json`), read from top to bottom
-/// or opened at the one section a card's mark raised. Reading matter: nothing here is asked or graded.
+/// or opened on the one section a card's mark raised. Reading matter: nothing here is asked or graded.
 ///
 /// Kern resolves the reader's wording and parses the markup (`rulesSheet`); this only draws the spans.
 struct RulesSheetView: View {
     let sections: [RulesSection]
     /// The section to open at; nil opens at the top.
     var anchor: String?
+    /// Brings in the rest of the sheet where `sections` is only a part; nil where it is whole.
+    var showAll: (() -> Void)?
 
     var body: some View {
         ScrollViewReader { scroll in
@@ -16,6 +18,9 @@ struct RulesSheetView: View {
                 VStack(alignment: .leading, spacing: Theme.spacing.xl) {
                     ForEach(sections, id: \.id) { section in
                         sectionView(section).id(section.id)
+                    }
+                    if let showAll {
+                        Button("rules.all", action: showAll).buttonStyle(.bordered)
                     }
                 }
                 .padding(Theme.spacing.xl)
@@ -92,12 +97,13 @@ struct RulesSheetView: View {
     }
 }
 
-/// The section a link opens the sheet at, as a sheet's item.
+/// The section a link opens, as a sheet's item.
 struct RulesAnchor: Identifiable {
     let id: String
 }
 
 /// The sheet raised over Home, the Box or the session's card, with its own close, under the sheet's name.
+/// Opened from a card's mark it holds that mark's section alone, the whole sheet a tap away.
 struct RulesSheetCover: View {
     let title: Text
     let sections: [RulesSection]
@@ -118,10 +124,18 @@ struct RulesSheetCover: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @State private var showsAll = false
+
+    private var linked: [RulesSection]? {
+        showsAll ? nil : anchor.map { id in sections.filter { $0.id == id } }
+    }
 
     var body: some View {
         NavigationStack {
-            RulesSheetView(sections: sections, anchor: anchor)
+            RulesSheetView(sections: linked ?? sections, anchor: anchor,
+                           showAll: linked == nil ? nil : { showsAll = true })
+                // why: a fresh view scrolls to the anchor, so the section just read stays in place.
+                .id(showsAll)
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.inline)
                 .presentationActions(close: BarAction("common.close", .close) { dismiss() }, closeAsIcon: true)

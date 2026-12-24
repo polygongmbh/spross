@@ -42,9 +42,10 @@ A learner who does not want to type checks a blank field, which shows the answer
   A picture's slot is held whether or not the picture is in it, so a reveal never reflows the words.
   A picture that would answer the question is withheld until the reveal (`CardEmoji.Cue`).
 - A prompt several concepts share takes any of their answers, and the reveal names the rest; no label tells them apart.
-- Grammar (plural, article color) renders target-side only; the plural line waits for the reveal on every turn.
+- Grammar (plural, Swahili noun class, article color) renders target-side only; the plural line waits for the reveal on every turn.
+  The class stands on that line in the rules sheet's own notation (`NounClass`), so the learner finds its row there.
 - **The plural line opens the rules behind it**: where the learned language's rules sheet has a section for that mark (`RulesTopic`),
-  the line is a link to it, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).
+  the line is a link to that section alone, the whole sheet a tap further, and the first round says so once, as an aside on the first card that links (`CoachLine.Rules`).
   The sheet is reachable from Home and the Box too; it is reading matter, never assigned, scheduled or graded (`../catalog/rules/README.md`).
 - Drill cards wear the same face (`drills.md`).
 - A board of pairs draws its faces in the choice tiles' verdict skin, two columns, each face read aloud in its own language;

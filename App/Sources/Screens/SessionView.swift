@@ -284,8 +284,9 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
 
     /// The rules sheet section the card's plural line opens; nil where the learned language's sheet has none.
     private var rulesAnchor: String? {
-        guard let plural = question?.closing.plural, let target = targetLanguage else { return nil }
-        return namingCatalog?.rulesSection(learned: target, reader: sourceLanguage, plural: plural)
+        guard let closing = question?.closing, let target = targetLanguage else { return nil }
+        return namingCatalog?.rulesSection(learned: target, reader: sourceLanguage, plural: closing.plural,
+                                            nounClass: closing.nounClass)
     }
 
     /// The two things a learner can say about the word in front of them, and they

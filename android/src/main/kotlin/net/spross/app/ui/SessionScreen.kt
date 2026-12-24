@@ -211,7 +211,7 @@ internal fun SessionTurnBody(
 ) {
     // The rules sheet section the card's plural line opens; null where the learned language's sheet has none.
     val rulesAnchor = if (target != null && source != null) {
-        catalog?.rulesSection(target, source, flow.question.closing.plural)
+        flow.question.closing.let { catalog?.rulesSection(target, source, it.plural, it.nounClass) }
     } else {
         null
     }
@@ -268,6 +268,6 @@ internal fun SessionTurnBody(
     val sections = if (target != null && source != null) catalog?.rulesSheet(target, source) else null
     if (open != null && target != null && sections != null) {
         val targetName = LanguageChoices.name(target, catalog?.languages?.get(target))
-        RulesSheet(chrome.rulesTitle.format(targetName), sections, open) { rulesOpen = null }
+        RulesSheet(chrome.rulesTitle.format(targetName), chrome, sections, open) { rulesOpen = null }
     }
 }

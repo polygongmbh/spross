@@ -2,6 +2,7 @@ package net.spross.kern.trainer
 
 import kotlin.random.Random
 import net.spross.kern.model.Language
+import net.spross.kern.model.NounClass
 
 /**
  * What a task asks the learner to READ. Appended, never reordered — nothing serializes the
@@ -72,7 +73,7 @@ object Numbers {
      * ([SwahiliConcord]). Safe at any [n]: a reading with nothing to concord — an Arabic
      * loan, a round ten, anything past the sourced ceiling — comes back as the plain one.
      */
-    internal fun concordedNumber(n: Long, nounClass: SwahiliConcord.NounClass, language: Language): NumbersTask {
+    internal fun concordedNumber(n: Long, nounClass: NounClass, language: Language): NumbersTask {
         require(language == "sw") { "noun-class concord is Swahili's; \"$language\" has none" }
         return numberTask(n, language, SwahiliConcord.acceptedVariants(n, nounClass))
     }

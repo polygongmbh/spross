@@ -17,7 +17,7 @@ The apps show it from a card on Home, a button in the Box's bar and the reveal's
       { "kind": "table", "rows": [ [ { "de": "Regel: **+ s**", "en": "Rule: **+ s**" }, "la tasse → les tasse**s**" ] ] } ] } ] }
 ```
 
-- A section has an `id` (slug charset; the anchor a link scrolls to), a `title` and at least one block.
+- A section has an `id` (slug charset; what a link opens), a `title` and at least one block.
 - Blocks are `text`, `bullets` and `table` (rows of cells, an optional `header`):
   structure both phones and the poster lay out in their own way.
   Free markdown or HTML per sheet is ruled out: a phone cannot lay out poster HTML, and every renderer would grow its own subset.
@@ -31,8 +31,8 @@ The apps show it from a card on Home, a button in the Box's bar and the reveal's
 - **Markup** is `**bold**` and the article chips `{m:le}`, `{f:la}`, `{n:das}`, parsed once in kern into spans;
   a chip wears its gender's hue and reads by its label alone.
   Anything else is text; a stray `{`, `}` or an unclosed `**` fails the load.
-- **Topics** are a closed set kern owns (`RulesTopic`): `plural`, `plural-invariable`, `plural-only`,
-  each raised by the reveal's plural line (a form, `=`, `only`);
+- **Topics** are a closed set kern owns (`RulesTopic`): `plural`, `plural-invariable`, `plural-only`, `noun-class`,
+  each raised by the reveal's plural line (a form, `=`, `only`, a Swahili noun's class, which goes first);
   a topic stands on at most one section, and a sheet without it shows no link.
 - `poster` (on the root, a section or a block) is the poster's layout hint, an object the apps ignore:
   the page's `subtitle`, a section's `col`umn and `hint` for the tinted box, a table's `first` column width.

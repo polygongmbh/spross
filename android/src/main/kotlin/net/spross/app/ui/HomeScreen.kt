@@ -136,7 +136,7 @@ fun HomeScreen(model: AppModel) {
         ClosedRunConfetti(model.trainer)
     }
     if (briefingOpen) BriefingSheet(model) { briefingOpen = false }
-    if (rulesOpen && rules != null) RulesSheet(rules.title, rules.sections, anchor = null) { rulesOpen = false }
+    if (rulesOpen && rules != null) RulesSheet(rules.title, model.chrome, rules.sections, anchor = null) { rulesOpen = false }
     model.tourPage?.let { FeatureTourSheet(model, it, versionName) }
 }
 
