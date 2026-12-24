@@ -14,7 +14,7 @@ struct AnswerTile<Content: View>: View {
             .foregroundStyle(Theme.colors.textPrimary)
             // why: the wash is translucent, so it lies on the card surface, clear of a black page.
             .background(shape.fill(fill).background(shape.fill(Theme.colors.surface)))
-            .overlay(shape.strokeBorder(Theme.colors.accent, lineWidth: look == .selected ? 2 : 0))
+            .overlay(shape.strokeBorder(outline, lineWidth: 2))
             .overlay(alignment: .topTrailing) {
                 if let mark = look.mark {
                     MarkImage(mark).font(.title3).padding(Theme.spacing.sm).accessibilityHidden(true)
@@ -25,11 +25,20 @@ struct AnswerTile<Content: View>: View {
 
     private var fill: Color {
         switch look {
-        case .right: (ink ?? Theme.colors.success).opacity(Palette.shared.WASH)
-        case .wrong: Theme.colors.wrong.opacity(Palette.shared.WASH)
+        case .right, .wrong: verdictInk.opacity(Palette.shared.TILE_WASH)
         case .resting, .selected: Theme.colors.surfaceTint
         }
     }
+
+    private var outline: Color {
+        switch look {
+        case .right, .wrong: verdictInk.opacity(Palette.shared.EDGE)
+        case .selected: Theme.colors.accent
+        case .resting: .clear
+        }
+    }
+
+    private var verdictInk: Color { look == .wrong ? Theme.colors.wrong : ink ?? Theme.colors.success }
 
     private var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)

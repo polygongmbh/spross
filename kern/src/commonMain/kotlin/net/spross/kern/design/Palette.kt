@@ -101,6 +101,9 @@ object Palette {
      */
     const val WASH = 0.14
 
+    /** A judged answer tile's fill: stronger than [WASH], so it stands out in a grid of plain tiles. */
+    const val TILE_WASH = 0.2
+
     /** The edge that closes a washed tile — a verdict button, the correction box: its accent at this alpha. */
     const val EDGE = 0.35
 

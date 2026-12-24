@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import net.spross.app.Chrome
 import net.spross.kern.design.ChoiceVerdict
+import net.spross.kern.design.Palette
 import net.spross.kern.design.TileLook
 
 /**
@@ -43,11 +44,12 @@ fun AnswerTile(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val palette = Theme.colors
-    val target = when (look) {
-        TileLook.Right -> palette.wash(ink ?: palette.success)
-        TileLook.Wrong -> palette.wash(palette.wrong)
-        TileLook.Resting, TileLook.Selected -> palette.surfaceTint
+    val verdictInk = when (look) {
+        TileLook.Right -> ink ?: palette.success
+        TileLook.Wrong -> palette.wrong
+        TileLook.Resting, TileLook.Selected -> null
     }
+    val target = verdictInk?.let { palette.wash(it, Palette.TILE_WASH) } ?: palette.surfaceTint
     // why: fill and mark ease into the verdict instead of snapping the instant a tap lands.
     val fill by animateColorAsState(target, turnTween(), label = "tileFill")
     val markAlpha by animateFloatAsState(if (look.mark != null) 1f else 0f, turnTween(), label = "tileMark")
@@ -58,7 +60,10 @@ fun AnswerTile(
         enabled = enabled,
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(0.dp),
-        border = if (look == TileLook.Selected && faceShows) BorderStroke(2.dp, palette.accent) else ButtonDefaults.outlinedButtonBorder(),
+        border = when {
+            !faceShows || look == TileLook.Resting -> ButtonDefaults.outlinedButtonBorder()
+            else -> BorderStroke(2.dp, verdictInk?.copy(alpha = Palette.EDGE.toFloat()) ?: palette.accent)
+        },
         modifier = modifier.cardTurn(angle),
         // why: a tile goes dead once judged, and a disabled button must not fade the verdict.
         colors = ButtonDefaults.outlinedButtonColors(

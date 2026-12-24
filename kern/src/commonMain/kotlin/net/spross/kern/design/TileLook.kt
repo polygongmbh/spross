@@ -3,7 +3,7 @@ package net.spross.kern.design
 /**
  * How a tile that answers a question looks, on every surface alike: a choice, a face of a pairs board, a memory card.
  * Each platform draws it in one component (`AnswerTile`): the plain tile fill at rest, an accent outline while [Selected],
- * the success or wrong [Palette.WASH] with its [mark] once judged — correctness is never color alone.
+ * the success or wrong [Palette.TILE_WASH] closed by a [Palette.EDGE] outline of the same ink, with its [mark], once judged — correctness is never color alone.
  */
 enum class TileLook {
     Resting, Selected, Right, Wrong;
