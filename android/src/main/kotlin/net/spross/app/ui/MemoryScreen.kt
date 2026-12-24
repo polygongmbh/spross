@@ -240,7 +240,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
                         Row(horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
                             for (slot in row) {
                                 val index = grid.slots[slot]
-                                MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), Modifier.size(card), pops[index] ?: 0, shakes[index] ?: 0) {
+                                MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), card, pops[index] ?: 0, shakes[index] ?: 0) {
                                     reduce(MemoryIntent.Flip(index, model.now()))
                                 }
                             }

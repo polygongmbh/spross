@@ -45,6 +45,8 @@ fun AnswerTile(
     angle: Float = 0f,
     /** Whose found pair this is on a shared memory board: their ink in place of the verdict's green. */
     ink: Color? = null,
+    /** Whether the verdict's mark shows; a tile too low for it says the verdict another way. */
+    marked: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val palette = Theme.colors
@@ -85,7 +87,7 @@ fun AnswerTile(
                 content = content,
             )
             if (faceShows) {
-                look.mark?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).padding(Theme.spacing.sm).size(20.dp).alpha(markAlpha)) }
+                look.mark?.takeIf { marked }?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).padding(Theme.spacing.sm).size(20.dp).alpha(markAlpha)) }
             } else {
                 CardTurn.BackMark()
             }

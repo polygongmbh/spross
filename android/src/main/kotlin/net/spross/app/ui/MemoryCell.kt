@@ -9,21 +9,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
-import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import kotlinx.coroutines.delay
 import net.spross.app.Chrome
 import net.spross.kern.design.Palette
 import net.spross.kern.memory.MemoryCardState
@@ -34,7 +39,7 @@ import net.spross.kern.memory.MemoryGame
  * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
  */
 @Composable
-internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, column: Int, modifier: Modifier, pop: Int, shake: Int, onFlip: () -> Unit) {
+internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, column: Int, size: DpSize, pop: Int, shake: Int, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
     val angle = CardTurn.angle(game.faceUp(index), label = "memoryFlip")
@@ -57,13 +62,23 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     val finderInk = game.finderInk(index)
     val finder = finderInk?.let { color(it, Theme.colors) }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
+    val word = MaterialTheme.typography.titleSmall
+    val picture = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
+    val gap = Theme.spacing.xs
+    // A picture over a word on a low card: the word keeps one line, and the picture shrinks into what is left.
+    val left = with(LocalDensity.current) { size.height.toPx() - gap.toPx() - word.lineHeight.toPx() }
+    val low = face.emoji != null && face.text != null &&
+        with(LocalDensity.current) { left < picture.lineHeight.toPx() + word.lineHeight.toPx() + 2 * gap.toPx() }
+    // why: the finder's name covers a low card's foot, so the word moves up into the picture's place and the name stands for the mark.
+    val named = low && finder != null
     AnswerTile(
         look = game.look(index),
         enabled = (state == MemoryCardState.Down || picked) && !game.finished,
         onClick = onFlip,
         angle = angle,
         ink = finder,
-        modifier = modifier
+        marked = !named,
+        modifier = Modifier.size(size)
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
@@ -92,21 +107,24 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
-            modifier = Modifier.padding(Theme.spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(if (low) 0.dp else gap),
+            modifier = if (low) Modifier.padding(horizontal = gap) else Modifier.padding(gap),
         ) {
-            face.emoji?.let {
-                val size = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
-                Text(it, style = size, modifier = Modifier.clearAndSetSemantics { })
+            face.emoji?.takeIf { !named }?.let {
+                val fitted = with(LocalDensity.current) { (left / EMOJI_LINE).toSp() }
+                val style = if (low && fitted < picture.fontSize) picture.copy(fontSize = fitted, lineHeight = EMOJI_LINE.em) else picture
+                Text(it, style = style, modifier = Modifier.clearAndSetSemantics { })
             }
             val text = face.text
             val lang = face.lang
             if (text != null && lang != null) {
                 Text(
                     localizedTarget(text, lang),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = word,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = if (low) 1 else 2,
+                    autoSize = WholeWordsAutoSize(min = word.fontSize * 0.6f, max = word.fontSize),
+                    modifier = if (named) Modifier.padding(bottom = with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() }) else Modifier,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -125,6 +143,9 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         }
     }
 }
+
+/** An emoji's line over its font size. */
+private const val EMOJI_LINE = 1.2f
 
 /** How long the flip takes before a pop or shake starts, so it lands on the face. */
 private const val TURNED_MS = 300L
