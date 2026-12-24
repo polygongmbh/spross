@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.1.2 — 2026-12-24
+
 - Search opens on the words you reviewed last, with how each one went and when it comes back.
 - Swahili nouns show their noun class beside the plural, one tap away from what that class does.
 
