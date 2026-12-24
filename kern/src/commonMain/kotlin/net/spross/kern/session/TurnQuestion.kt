@@ -1,6 +1,5 @@
 package net.spross.kern.session
 
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.PromptSide
 import net.spross.kern.model.alternates
@@ -50,7 +49,7 @@ val TurnState.question: Question
                     forms = forms.rightForms,
                 )
             },
-            note = card.target.note?.let { ClosingNote.Own(it) },
+            note = card.target.note,
         ),
         otherWord = otherWord,
     )

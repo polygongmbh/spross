@@ -1,7 +1,6 @@
 package net.spross.kern.trainer
 
 import net.spross.kern.session.AnswerControls
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.session.Question
 import net.spross.kern.session.Saying
@@ -141,7 +140,7 @@ data class WordScrambleRunState(
                 emojiCue = EmojiCue.Upfront,
                 opens = showsAnswer,
                 growsNote = answerAccepted,
-                closing = Question.Closing(note = ClosingNote.Own(t.gloss)),
+                closing = Question.Closing(note = t.gloss),
             )
         }
 

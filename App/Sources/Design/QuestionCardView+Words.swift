@@ -76,12 +76,7 @@ extension QuestionCardView {
     }
 
     /// The card's last line: its own note.
-    var noteText: String? {
-        guard let note = question.closing.note else { return nil }
-        switch onEnum(of: note) {
-        case .own(let own): return own.text
-        }
-    }
+    var noteText: String? { question.closing.note }
 
     /// "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; nil where it has neither.
     var grammarText: String? {

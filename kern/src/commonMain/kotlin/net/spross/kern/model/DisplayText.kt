@@ -46,12 +46,6 @@ fun alternates(realization: Realization, shown: List<String>, forms: List<Tagged
     (listOf(realization.text) + realization.teaches).filterNot { it in shown }.map { Alternate(it, null) } +
         forms.filterNot { it.text in shown }.map { Alternate(it.written, it.tag) }
 
-/** What the card's last line says, once it has stopped asking. */
-sealed class ClosingNote {
-    /** The card's own authored note. */
-    data class Own(val text: String) : ClosingNote()
-}
-
 /** What stands between two halves of one word on a single line, the learning side first. */
 internal const val PAIR_JOINER = " → "
 

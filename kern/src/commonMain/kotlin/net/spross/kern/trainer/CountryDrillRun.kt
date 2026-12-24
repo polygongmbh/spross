@@ -2,7 +2,6 @@ package net.spross.kern.trainer
 
 import kotlin.random.Random
 import net.spross.kern.catalog.CountryDrillContent
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.emojiCue
 import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.AnswerNormalizer
@@ -96,7 +95,7 @@ class CountryDrillRunConfig(
             emojiCue = emojiCue(givesAnswerAway = task.emojiIsGiveaway),
             emojiIsQuestion = task.kind == CountryTaskKind.FlagCountry,
             opens = run.showsAnswer,
-            closing = Question.Closing(note = task.gloss?.let { ClosingNote.Own(it) }),
+            closing = Question.Closing(note = task.gloss),
             otherWord = run.otherWord,
         )
     }

@@ -145,7 +145,7 @@ struct SentenceScrambleView: View {
     private func revealLines(_ task: SentenceScrambleTask) -> some View {
         if let question = run.question {
             let order = run.showsAuthoredOrder ? question.answer.text : nil
-            let meaning = question.opens || question.growsNote ? ownNote(question) : nil
+            let meaning = question.opens || question.growsNote ? question.closing.note : nil
             if order != nil || meaning != nil {
                 CardReveal(note: nil) {
                     if let order {
@@ -162,11 +162,6 @@ struct SentenceScrambleView: View {
                 .transition(.opacity)
             }
         }
-    }
-
-    private func ownNote(_ question: Question) -> String? {
-        guard let note = question.closing.note, case .own(let own) = onEnum(of: note) else { return nil }
-        return own.text
     }
 
     private func sentence(_ text: Text, tint: Color) -> some View {

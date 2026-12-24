@@ -2,7 +2,6 @@ package net.spross.kern.trainer
 
 import net.spross.kern.session.typableOnNumberPad
 import net.spross.kern.session.AnswerControls
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.session.Question
 import net.spross.kern.session.QuestionHint
@@ -240,7 +239,7 @@ data class NumbersRunState(
                 emojiCue = EmojiCue.Upfront,
                 hint = if (timed) null else formHint?.let { QuestionHint.NewForm(it) } ?: placeValueHint?.let { QuestionHint.NewPlace(it) },
                 opens = showsAnswer,
-                closing = Question.Closing(note = currentTask.gloss?.takeUnless { timed }?.let { ClosingNote.Own(it) }),
+                closing = Question.Closing(note = currentTask.gloss?.takeUnless { timed }),
                 otherWord = otherWord,
             )
         }

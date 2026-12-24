@@ -2,7 +2,6 @@ package net.spross.kern.trainer
 
 import net.spross.kern.session.AnswerControls.Slot
 import net.spross.kern.session.AnswerControls
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.session.Question
 import net.spross.kern.session.QuestionAsk
@@ -141,7 +140,7 @@ data class LetterDrillRunState(
                 emojiCue = EmojiCue.Upfront,
                 opens = showsAnswer,
                 growsNote = answerAccepted,
-                closing = Question.Closing(note = t.gloss?.takeUnless { gap }?.let { ClosingNote.Own(it) }),
+                closing = Question.Closing(note = t.gloss?.takeUnless { gap }),
             )
         }
 

@@ -13,7 +13,6 @@ import net.spross.app.CardDisplay
 import net.spross.app.Chrome
 import net.spross.app.countryAsk
 import net.spross.app.dateAsk
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.PluralForm
 import net.spross.kern.session.Question
 import net.spross.kern.session.QuestionAsk
@@ -76,10 +75,7 @@ internal fun hintText(hint: QuestionHint, chrome: Chrome): String = when (hint) 
 }
 
 /** The card's last line: its own note. */
-internal fun CardContext.noteText(): String? = when (val note = question.closing.note) {
-    null -> null
-    is ClosingNote.Own -> note.text
-}
+internal fun CardContext.noteText(): String? = question.closing.note
 
 /** "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; null where it has neither. */
 internal fun CardContext.grammarText(): String? = listOfNotNull(

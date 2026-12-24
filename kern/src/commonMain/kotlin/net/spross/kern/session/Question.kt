@@ -1,7 +1,6 @@
 package net.spross.kern.session
 
 import net.spross.kern.model.Alternate
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.Gender
@@ -98,13 +97,14 @@ data class Question(
      * [plural] is the target word's, whichever side it stood on, so no prompt shows it before the reveal;
      * [nounClass] is that word's class, Swahili only, and shares the plural's line;
      * [alternates] are the word's family beyond every form already on the card;
-     * the app labels both and joins the forms.
+     * the app labels these and joins the forms;
+     * [note] is the card's own, its last line.
      */
     data class Closing(
         val plural: PluralForm? = null,
         val nounClass: NounClass? = null,
         val alternates: List<Alternate> = emptyList(),
-        val note: ClosingNote? = null,
+        val note: String? = null,
     )
 }
 

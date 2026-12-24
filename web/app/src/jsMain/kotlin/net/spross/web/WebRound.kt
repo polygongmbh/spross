@@ -4,7 +4,6 @@ package net.spross.web
 
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.design.ChoiceTile
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.model.PluralForm
 import net.spross.kern.model.presentationRole
 import net.spross.kern.model.turnAnswer
@@ -196,10 +195,7 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
                 null -> null
             },
             alternates = q.closing.alternates.map { it.text }.toTypedArray(),
-            note = when (val n = q.closing.note) {
-                is ClosingNote.Own -> n.text
-                null -> null
-            },
+            note = q.closing.note,
             otherWord = q.otherWord?.word,
             slot = when (slot) {
                 is AnswerControls.Slot.Typed -> "typed"

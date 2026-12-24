@@ -16,7 +16,6 @@ import net.spross.app.counted
 import net.spross.app.finishDrill
 import net.spross.app.newSentenceScramble
 import net.spross.app.sayOnTap
-import net.spross.kern.model.ClosingNote
 import net.spross.kern.session.Question
 import net.spross.kern.trainer.Drill
 import net.spross.kern.trainer.SentenceScrambleRunState
@@ -87,7 +86,7 @@ fun SentenceScrambleScreen(model: AppModel) {
 private fun RevealLines(model: AppModel, question: Question, showsOrder: Boolean, chrome: Chrome) {
     val answer = question.answer
     val order = answer.text.takeIf { showsOrder }
-    val meaning = (question.closing.note as? ClosingNote.Own)?.text
+    val meaning = question.closing.note
         ?.takeIf { question.opens || question.growsNote }
     if (order == null && meaning == null) return
     CardReveal(note = null) {
