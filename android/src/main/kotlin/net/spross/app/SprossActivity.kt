@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.viewmodel.compose.viewModel
 import net.spross.app.ui.AboutScreen
 import net.spross.app.ui.BoxScreen
@@ -80,24 +81,11 @@ class SprossActivity : ComponentActivity() {
     private val model: AppModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // why: both bars fully transparent, and the navigation bar's own contrast scrim
-        // switched off — the default styles lay a light scrim under it, which paints a band
-        // across the bottom of a stone-paper app. The window background is the paper
-        // (`@color/spross_window_background`), so with no scrim the bars simply show it.
-        // `uiMode` is deliberately OUT of the manifest's configChanges: a live light/dark
-        // switch recreates the activity, which is what re-resolves the theme-qualified
-        // window background and reapplies this styling for the new column — the model
-        // survives the recreate ([viewModels]), so nothing the learner was doing is lost.
+        // why: both bars fully transparent, so they show the paper behind them ([layPaper]).
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
         )
-        // why: asking for a transparent navigation bar is not enough — since API 29 the
-        // system re-imposes its own scrim unless contrast enforcement is switched off,
-        // and that scrim is white, which is a band across the bottom of a stone-paper app.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.isNavigationBarContrastEnforced = false
-        }
         super.onCreate(savedInstanceState)
         // why: `--es readAloud off` (scripts/android-emu.sh --mute) starts a driven run
         // silent, so an unattended machine never speaks up by itself. Only on a FRESH
@@ -114,6 +102,9 @@ class SprossActivity : ComponentActivity() {
         }
         if (savedInstanceState == null) model.openChallengeLink(intent?.data?.toString())
         setContent {
+            val configuration = LocalConfiguration.current
+            // why: enableEdgeToEdge restyles the bars on every configuration change, so the paper is laid again after it.
+            LaunchedEffect(configuration) { layPaper() }
             SprossTheme {
                 MeasuresWindowType {
                     Surface(
@@ -125,6 +116,12 @@ class SprossActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** Puts the current light or dark paper behind the window, and clears the white scrim the system lays under the navigation bar since API 29. */
+    private fun layPaper() {
+        window.setBackgroundDrawableResource(R.color.spross_window_background)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.isNavigationBarContrastEnforced = false
     }
 
     // why: a challenge link tapped while the app runs arrives here rather than in onCreate.

@@ -55,14 +55,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Spross">
         <!-- why: a fold or a window resize changes the size class and the density as well as
-             the size; Compose relays them all, so the composition — a half-typed answer, an
-             open sheet — carries through instead of being rebuilt. -->
+             the size, and a light/dark switch the colors; Compose relays them all, so the
+             composition — a half-typed answer, a running game — carries through instead of
+             being rebuilt. -->
         <activity
             android:name=".SprossActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density">
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
