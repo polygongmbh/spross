@@ -5,6 +5,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 ## Unreleased
 
 - On Android, switching between light and dark keeps your game or search open.
+- On Android, refinements to the memory cards.
 
 ## 11.1.2 — 2026-12-24
 

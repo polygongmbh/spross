@@ -42,7 +42,8 @@ An entry lands under `## Unreleased` with the work it describes;
   A refinement of what was there stays in its commit message —
   a card added or corrected, a recording, wording, layout, look, a setting, a tolerance, a fallback, a polish.
   A fix gets a line only where the learner saw something break, such as a crash or lost progress.
-  A release where nothing clears this bar gets one short line per screen the learner sees changed.
+  A release where nothing clears this bar gets one short line per screen the learner sees changed,
+  and one with a single entry adds a second for its refinements, naming what they touch ("Refinements to the memory cards.").
 - Tooling, CI and docs never appear.
 - One piece of work is one bullet, however many commits it took.
 - A bullet is one plain sentence about what the learner sees and hears, in their words:
