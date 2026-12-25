@@ -143,6 +143,18 @@
       "source": "LL-Q188 (deu)-Natschoba-das Büro.wav",
       "word": "Büro"
     },
+    "das Dach": {
+      "author": "Natschoba",
+      "file": "articles/das_dach.mp3",
+      "gain": 6.6,
+      "lead": 220,
+      "matches": "das Dach",
+      "mos": 2.8,
+      "pesq": 3.7,
+      "sha256": "2d01e69dda7b1aa25f363827ebeb14308c6d3c99a35242a204ddcf7d7450939e",
+      "source": "LL-Q188 (deu)-Natschoba-das Dach.wav",
+      "word": "Dach"
+    },
     "das Ding": {
       "author": "Natschoba",
       "file": "articles/das_ding.mp3",
@@ -180,6 +192,18 @@
       "sha256": "a7a0b4c23847d392e393ba744eb7ac5a4541ea19fb3a63ac5c2c30b504c55cd5",
       "source": "LL-Q188 (deu)-Natschoba-das Ei.wav",
       "word": "Ei"
+    },
+    "das Ergebnis": {
+      "author": "Natschoba",
+      "file": "articles/das_ergebnis.mp3",
+      "gain": 10.8,
+      "lead": 210,
+      "matches": "das Ergebnis",
+      "mos": 3.02,
+      "pesq": 2.68,
+      "sha256": "099d2e0199b1fd1d068cc90baeb1b57ce2907984e642b1e827b173eb8cc6a88a",
+      "source": "LL-Q188 (deu)-Natschoba-das Ergebnis.wav",
+      "word": "Ergebnis"
     },
     "das Essen": {
       "author": "Natschoba",
@@ -1658,6 +1682,19 @@
       "source": "LL-Q188 (deu)-Natschoba-der Großvater.wav",
       "word": "Großvater"
     },
+    "der Grund": {
+      "author": "Natschoba",
+      "file": "articles/der_grund.mp3",
+      "gain": 7.4,
+      "gate": -85.5,
+      "lead": 180,
+      "matches": "der Grund",
+      "mos": 2.9,
+      "pesq": 3.5,
+      "sha256": "6525b4f2bea5fc3709f27b6186b0c0c3d83584db3916d2f03ec60d5fe7922c90",
+      "source": "LL-Q188 (deu)-Natschoba-der Grund.wav",
+      "word": "Grund"
+    },
     "der Hals": {
       "author": "Natschoba",
       "file": "articles/der_hals.mp3",
@@ -2220,6 +2257,19 @@
       "sha256": "573055d2b3faa6a4a37d09aa8609543b194e1c98f7a5ac7c3af8a03f7f7aa86d",
       "source": "LL-Q188 (deu)-Natschoba-der Plan.wav",
       "word": "Plan"
+    },
+    "der Platz": {
+      "author": "Natschoba",
+      "file": "articles/der_platz.mp3",
+      "gain": 2.7,
+      "gate": -80.3,
+      "lead": 220,
+      "matches": "der Platz",
+      "mos": 3.04,
+      "pesq": 3.42,
+      "sha256": "d425a1d1d3086e846a50a6db454b88347ef8182234631c7f029d96726e397237",
+      "source": "LL-Q188 (deu)-Natschoba-der Platz.wav",
+      "word": "Platz"
     },
     "der Polizist": {
       "author": "Natschoba",
@@ -3150,6 +3200,19 @@
       "sha256": "e9d85f7ee77e87cfab10165f9e305134ff7c313ca1033f2e40d39d458119b97d",
       "source": "LL-Q188 (deu)-Natschoba-die Enkelin.wav",
       "word": "Enkelin"
+    },
+    "die Erde": {
+      "author": "Natschoba",
+      "file": "articles/die_erde.mp3",
+      "gain": 2.4,
+      "gate": -81.2,
+      "lead": 200,
+      "matches": "die Erde",
+      "mos": 3.17,
+      "pesq": 3.12,
+      "sha256": "606026c2a5649d2cd49d0c1982e490f8827eda15bcc0c644c292ad2e0a52c7c3",
+      "source": "LL-Q188 (deu)-Natschoba-die Erde.wav",
+      "word": "Erde"
     },
     "die Familie": {
       "author": "Natschoba",
@@ -4277,6 +4340,19 @@
       "source": "LL-Q188 (deu)-Natschoba-die Wand.wav",
       "word": "Wand"
     },
+    "die Welt": {
+      "author": "Natschoba",
+      "file": "articles/die_welt.mp3",
+      "gain": 3.1,
+      "gate": -81.3,
+      "lead": 200,
+      "matches": "die Welt",
+      "mos": 2.72,
+      "pesq": 3.13,
+      "sha256": "e2ab9bb99103d0db41345c73a3ed7c276ff8d455cc2d1621c1f4b6b5e2754202",
+      "source": "LL-Q188 (deu)-Natschoba-die Welt.wav",
+      "word": "Welt"
+    },
     "die Woche": {
       "author": "Natschoba",
       "file": "articles/die_woche.mp3",
@@ -4439,6 +4515,7 @@
     "Kampy": "CC BY-SA 3.0",
     "Natschoba": "CC BY-SA 4.0",
     "Sebastian Wallroth": "CC0",
+    "Sicherlich": "CC BY-SA 3.0",
     "StMH": "CC BY-SA 3.0",
     "T.Voekler": "CC BY-SA 3.0",
     "Timwi at English Wikipedia": "Public domain",
@@ -9785,6 +9862,18 @@
       "sha256": "9dac51e1598d16177851597e6bde717acf77205f801d5346091e67ca12b6b927",
       "source": "De-duschen2.ogg"
     },
+    "dächer": {
+      "author": "Sicherlich",
+      "file": "words/du00e4cher.mp3",
+      "gain": -1.2,
+      "gate": -99.8,
+      "lead": 50,
+      "matches": "dächer",
+      "mos": 2.94,
+      "pesq": 2.98,
+      "sha256": "b09f795a9c7b205d826cc1f2bcebc4ebbdd51cdc942402fb63f963108a022baf",
+      "source": "De-Dächer.ogg"
+    },
     "därme": {
       "author": "Jeuwre",
       "end": 1350,
@@ -10409,6 +10498,18 @@
       "sha256": "90dae7eace5dce14611d4b5738e6ec6deb3de1194ba6d57505d3cac627372579",
       "source": "De-er2.ogg"
     },
+    "erde": {
+      "author": "Jeuwre",
+      "end": 1480,
+      "file": "words/erde.mp3",
+      "gain": -2.4,
+      "lead": 440,
+      "matches": "erde",
+      "mos": 3.11,
+      "pesq": 4.41,
+      "sha256": "a5de17f861654a0feae900e05d2b066ad39dfc0c5c9ce05038165b7e10f56315",
+      "source": "De-erde.ogg"
+    },
     "erfolg": {
       "author": "Jeuwre",
       "end": 1750,
@@ -10432,6 +10533,30 @@
       "pesq": 3.95,
       "sha256": "387560ae99712b0eee572607c64f5c6a153700f150935edb703104b9e0103afd",
       "source": "De-erfolge.ogg"
+    },
+    "ergebnis": {
+      "author": "Jeuwre",
+      "end": 1950,
+      "file": "words/ergebnis.mp3",
+      "gain": -1.5,
+      "lead": 440,
+      "matches": "ergebnis",
+      "mos": 3.42,
+      "pesq": 4.16,
+      "sha256": "4b601254fd3e14310d9d3396bbeed60e1eca2e47f6b27318da82ec795dc57dbd",
+      "source": "De-Ergebnis.ogg"
+    },
+    "ergebnisse": {
+      "author": "Jeuwre",
+      "end": 1990,
+      "file": "words/ergebnisse.mp3",
+      "gain": -4.8,
+      "lead": 440,
+      "matches": "ergebnisse",
+      "mos": 3.34,
+      "pesq": 4.15,
+      "sha256": "516cb388018af360c8fb51ca0ddce33af701e9bf239d588c96e2565d4c093276",
+      "source": "De-Ergebnisse.ogg"
     },
     "erinnern": {
       "author": "Jeuwre",
@@ -12811,6 +12936,18 @@
       "sha256": "cd98777400f3d13b27ea4004512516b38100a223fc7a626c44792abed33a5091",
       "source": "De-Großeltern.ogg"
     },
+    "grund": {
+      "author": "Jeuwre",
+      "end": 1280,
+      "file": "words/grund.mp3",
+      "gain": 2.0,
+      "lead": 420,
+      "matches": "grund",
+      "mos": 3.11,
+      "pesq": 3.63,
+      "sha256": "9a84ad584a083c2225045ddbec62445030c40a5eafd5d1a6b7ad9e5583d4ca6c",
+      "source": "De-Grund.ogg"
+    },
     "gräber": {
       "author": "Jeuwre",
       "end": 1530,
@@ -12858,6 +12995,18 @@
       "pesq": 2.64,
       "sha256": "6826581d0380c312ea000643bb7d33ddd367904eb25dd4eef2da8c13a678411a",
       "source": "De-Grün.ogg"
+    },
+    "gründe": {
+      "author": "Jeuwre",
+      "end": 1540,
+      "file": "words/gru00fcnde.mp3",
+      "gain": -0.7,
+      "lead": 440,
+      "matches": "gründe",
+      "mos": 3.08,
+      "pesq": 4.31,
+      "sha256": "b8d13cba9986755aadc7e52a8a7f99eb2a238dbc716ff3b4aa51bd6e8729d0a9",
+      "source": "De-gründe.ogg"
     },
     "gut": {
       "author": "Jeuwre",
@@ -18826,6 +18975,18 @@
       "sha256": "236ce161e761e27cb5a9407c5668408283625354508e23d6e929b7fbeba2930e",
       "source": "De-Plastik.ogg"
     },
+    "platz": {
+      "author": "Jeuwre",
+      "end": 1460,
+      "file": "words/platz.mp3",
+      "gain": -6.0,
+      "lead": 430,
+      "matches": "platz",
+      "mos": 3.08,
+      "pesq": 3.86,
+      "sha256": "1fbbe3e34d1426da119976a79494dba000aa53e884aa1ec5b36fdbd1b965e4b3",
+      "source": "De-platz.ogg"
+    },
     "pläne": {
       "author": "joni",
       "file": "words/plu00e4ne.mp3",
@@ -18836,6 +18997,19 @@
       "pesq": 3.44,
       "sha256": "fcdf1528e28cac642f1cac5a1c7b391fb35b1aba521d1fa894f1270dcdc3caf7",
       "source": "De-Pläne.ogg"
+    },
+    "plätze": {
+      "author": "Jeuwre",
+      "end": 1510,
+      "file": "words/plu00e4tze.mp3",
+      "gain": 0.2,
+      "gate": -98.5,
+      "lead": 430,
+      "matches": "plätze",
+      "mos": 3.23,
+      "pesq": 4.03,
+      "sha256": "b0df578a43cc88e6f379d62dd635b4b4f472bafdbf9fa3f2e376d234872659c5",
+      "source": "De-Plätze.ogg"
     },
     "polizei": {
       "author": "Jeuwre",
@@ -23525,6 +23699,30 @@
       "sha256": "1186ac47f53367058774031ea86745f75c5f167a2a8f3d52a657858b243ae01f",
       "source": "De-Urlaube.ogg"
     },
+    "ursache": {
+      "author": "Jeuwre",
+      "end": 1640,
+      "file": "words/ursache.mp3",
+      "gain": -2.1,
+      "lead": 440,
+      "matches": "ursache",
+      "mos": 3.42,
+      "pesq": 3.88,
+      "sha256": "a60190696d9ed6c17c7b61a39c0a29a6b354bcde78397a0ff84fb3cb8bb35e30",
+      "source": "De-ursache.ogg"
+    },
+    "ursachen": {
+      "author": "Jeuwre",
+      "end": 1760,
+      "file": "words/ursachen.mp3",
+      "gain": -4.2,
+      "lead": 440,
+      "matches": "ursachen",
+      "mos": 3.24,
+      "pesq": 3.53,
+      "sha256": "7dec071300a0ff571cc98bd9c329f6c6a4fe99185e76e51dc41215682bfacecd",
+      "source": "De-ursachen.ogg"
+    },
     "vater": {
       "author": "Jeuwre",
       "end": 1570,
@@ -24771,6 +24969,31 @@
       "pesq": 3.1,
       "sha256": "6b366bf7f5aeb8a4a2414b5173f8324f4fcf9f08b75cd064c50e4cf255472f14",
       "source": "De-Wellen.ogg"
+    },
+    "welt": {
+      "author": "Dinock90",
+      "end": 1300,
+      "file": "words/welt.mp3",
+      "gain": 6.2,
+      "gate": -92.3,
+      "lead": 340,
+      "matches": "welt",
+      "mos": 2.58,
+      "pesq": 3.09,
+      "sha256": "57bbb7644d6d9c01ebd7b2433e03ae18cd59f72057792b830c276786397c21ec",
+      "source": "De-Welt.ogg"
+    },
+    "welten": {
+      "author": "Jeuwre",
+      "end": 1380,
+      "file": "words/welten.mp3",
+      "gain": -3.9,
+      "lead": 370,
+      "matches": "welten",
+      "mos": 2.89,
+      "pesq": 3.7,
+      "sha256": "7f552b259e0de75fd4e27719790498f90eb8fd97d266794c8bf1d0eb1e0edf71",
+      "source": "De-Welten.ogg"
     },
     "wenige": {
       "author": "Jeuwre",

@@ -4689,6 +4689,19 @@
       "sha256": "90a22b710350966a2dd42d9ae7506e60aacc9e7a634da836008dddfbde396595",
       "source": "LL-Q1321 (spa)-Guergana-eso.wav"
     },
+    "espacio": {
+      "author": "Eavqwiki",
+      "cap": 0.3,
+      "file": "words/espacio.mp3",
+      "gain": 3.5,
+      "gate": -87.7,
+      "lead": 280,
+      "matches": "espacio",
+      "mos": 2.82,
+      "pesq": 2.78,
+      "sha256": "54bc5aab5a16876f67eb3334a110d39035d163ee361127a17baeef29701e184b",
+      "source": "LL-Q1321 (spa)-Eavqwiki-espacio.wav"
+    },
     "espalda": {
       "author": "Rodelar",
       "file": "words/espalda.mp3",
@@ -7064,6 +7077,18 @@
       "sha256": "232610fa3aedb8c678c412057af717ddacc22f06c8ddca8755f44209a3e248da",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-multa.wav"
     },
+    "mundo": {
+      "author": "Eavqwiki",
+      "file": "words/mundo.mp3",
+      "gain": 5.6,
+      "gate": -90.3,
+      "lead": 180,
+      "matches": "mundo",
+      "mos": 2.53,
+      "pesq": 3.86,
+      "sha256": "8d52c5da2a24379d7b4ed56b1be65e6ab31ab86a8c6614eb98c16e52615d2035",
+      "source": "LL-Q1321 (spa)-Eavqwiki-mundo.wav"
+    },
     "muy": {
       "author": "Rodrigo5260",
       "file": "words/muy.mp3",
@@ -8895,6 +8920,19 @@
       "sha256": "4b572761fa17e24e102ea26678ef2ecb98d197043305e23429775fdaf6715191",
       "source": "LL-Q1321 (spa)-Eavqwiki-ratón.wav"
     },
+    "razón": {
+      "author": "Rodrigo5260",
+      "file": "words/razu00f3n.mp3",
+      "gain": -1.3,
+      "gate": -80.0,
+      "lead": 200,
+      "license": "CC BY-SA 4.0",
+      "matches": "razón",
+      "mos": 3.25,
+      "pesq": 2.64,
+      "sha256": "7903bcb5d1b6e57c6b99a5ec5dd8568a3f6cd245518cbc31450aa0c99ffcceca",
+      "source": "LL-Q1321 (spa)-Rodrigo5260-razón.wav"
+    },
     "real": {
       "author": "AdrianAbdulBaha",
       "file": "words/real.mp3",
@@ -9110,6 +9148,18 @@
       "pesq": 2.2,
       "sha256": "1abacefc6b5f79bbf1a0270b35017699d7ea11ef1f5a779259fa590119517620",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-restaurante.wav"
+    },
+    "resultado": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/resultado.mp3",
+      "gain": -0.7,
+      "gate": -74.1,
+      "lead": 220,
+      "matches": "resultado",
+      "mos": 3.11,
+      "pesq": 3.1,
+      "sha256": "c792ae788cb51bf007a7e693c0ea739ab88848c253f7666b2537eb1b7d4a8118",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-resultado.wav"
     },
     "reír": {
       "author": "Anonymât",
@@ -10014,6 +10064,18 @@
       "sha256": "4271fbb6813ee91514972bd30f5246f53f4b5ec05e15736eb036b956ccb3145b",
       "source": "LL-Q1321 (spa)-Rodrigo5260-taza.wav"
     },
+    "techo": {
+      "author": "Eavqwiki",
+      "file": "words/techo.mp3",
+      "gain": 4.4,
+      "gate": -90.9,
+      "lead": 200,
+      "matches": "techo",
+      "mos": 2.7,
+      "pesq": 3.94,
+      "sha256": "63848cf119c05e4f28f8505aee8a9da9b15bdaa25b7d0c8818d732e62bed2eff",
+      "source": "LL-Q1321 (spa)-Eavqwiki-techo.wav"
+    },
     "teclado": {
       "author": "AdrianAbdulBaha",
       "file": "words/teclado.mp3",
@@ -10025,6 +10087,18 @@
       "pesq": 2.77,
       "sha256": "3dc77df4d8e237dd4883f3f69ef8e53b00f5d60143e4f8c46242874b813f125d",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-teclado.wav"
+    },
+    "tejado": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/tejado.mp3",
+      "gain": -0.7,
+      "gate": -72.4,
+      "lead": 230,
+      "matches": "tejado",
+      "mos": 3.04,
+      "pesq": 2.75,
+      "sha256": "adfe9caef9324e271043a19a7dc302fe5b756218204340bbcc5c9a8575af09d1",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-tejado.wav"
     },
     "televisión": {
       "author": "AdrianAbdulBaha",
@@ -10097,6 +10171,17 @@
       "pesq": 2.04,
       "sha256": "717c2767142fba5538f6d25ca7240189017f75f27e8ec3b7e658f6c69a3fd5d7",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-tienda.wav"
+    },
+    "tierra": {
+      "author": "Rodelar",
+      "file": "words/tierra.mp3",
+      "gain": -3.4,
+      "lead": 170,
+      "matches": "tierra",
+      "mos": 2.68,
+      "pesq": 3.81,
+      "sha256": "9d638b957621426fddccc29695029b056f0e9834e3539a9646287ffeb678810f",
+      "source": "LL-Q1321 (spa)-Rodelar-tierra.wav"
     },
     "timbre": {
       "author": "AdrianAbdulBaha",

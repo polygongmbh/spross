@@ -534,6 +534,18 @@
       "source": "It-il sud.ogg",
       "word": "sud"
     },
+    "il suolo": {
+      "author": "Marta Carbone, Association Shtooka",
+      "file": "articles/il_suolo.mp3",
+      "gain": -3.5,
+      "gate": -70.2,
+      "matches": "il suolo",
+      "mos": 2.89,
+      "pesq": 3.46,
+      "sha256": "b462ed7316b3ea67793e467716280b17de83618df72a487e3b9f2937c1bf803f",
+      "source": "It-il suolo.ogg",
+      "word": "suolo"
+    },
     "il tè": {
       "author": "Marta Carbone, Association Shtooka",
       "file": "articles/il_tu00e8.mp3",
@@ -3609,6 +3621,19 @@
       "pesq": 2.34,
       "sha256": "6cc5b48ea3a6d94593aa2715f342469a23c8126b60d23b9c7c8828f4696607de",
       "source": "LL-Q652 (ita)-LangPao-cattivo.wav"
+    },
+    "causa": {
+      "author": "Crunchy Cloaky Crackdown",
+      "cap": 0.6,
+      "file": "words/causa.mp3",
+      "gain": 7.8,
+      "gate": -88.4,
+      "lead": 190,
+      "matches": "causa",
+      "mos": 3.2,
+      "pesq": 3.87,
+      "sha256": "7b78c0860d406cc9130de2a2be2c316cfb6ad7d6d877cf43c9afd8e353dd1aa8",
+      "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-causa.wav"
     },
     "cavallo": {
       "author": "XANA000",
@@ -7487,6 +7512,18 @@
       "sha256": "79f7667851b106ae4d0eefb9fed60141469c0abeda2b46a4e81ab6d2578fb9a4",
       "source": "It-molto.ogg"
     },
+    "mondo": {
+      "author": "LangPao",
+      "file": "words/mondo.mp3",
+      "gain": 10.7,
+      "gate": -96.0,
+      "lead": 240,
+      "matches": "mondo",
+      "mos": 2.67,
+      "pesq": 1.94,
+      "sha256": "88d96bce2ee3a26afd3b26332dc14de62af881caf619629330c9cff8fad4766b",
+      "source": "LL-Q652 (ita)-LangPao-mondo.wav"
+    },
     "moneta": {
       "author": "LangPao",
       "file": "words/moneta.mp3",
@@ -7568,6 +7605,19 @@
       "pesq": 3.5,
       "sha256": "06ec2499548689286b2455f2f2adfd52407678ecc76344ff4eed67035e0ee736",
       "source": "LL-Q652 (ita)-LangPao-mostrare.wav"
+    },
+    "motivo": {
+      "author": "DivoLetto",
+      "cap": 0.4,
+      "file": "words/motivo.mp3",
+      "gain": 8.4,
+      "gate": -80.6,
+      "lead": 80,
+      "matches": "motivo",
+      "mos": 2.74,
+      "pesq": 2.07,
+      "sha256": "0258919cae82a898c9fefb8aa934a3def7912dc3c970b75b9bbc327ab924b77e",
+      "source": "LL-Q652 (ita)-DivoLetto-motivo.wav"
     },
     "moto": {
       "author": "LangPao",
@@ -9783,6 +9833,18 @@
       "sha256": "743bc4c5183727d48bb92ab12d72686b6ee7534b492c2f3451c69ee4dbd2676e",
       "source": "LL-Q652 (ita)-XANA000-ristorante.wav"
     },
+    "risultato": {
+      "author": "LangPao",
+      "file": "words/risultato.mp3",
+      "gain": 6.6,
+      "gate": -78.1,
+      "lead": 190,
+      "matches": "risultato",
+      "mos": 2.02,
+      "pesq": 2.71,
+      "sha256": "8436884f2569c599126b2b56972e29619a69ab7d15c334247ebc8801a9d72ca2",
+      "source": "LL-Q652 (ita)-LangPao-risultato.wav"
+    },
     "rompere": {
       "author": "LangPao",
       "file": "words/rompere.mp3",
@@ -10403,6 +10465,19 @@
       "sha256": "fe9d5b417c237b6249cd28378e079af5f9951313d99b63d43bb5d43289e55613",
       "source": "LL-Q652 (ita)-LangPao-smettere.wav"
     },
+    "soffitto": {
+      "author": "LangPao",
+      "cap": 1.0,
+      "file": "words/soffitto.mp3",
+      "gain": 8.5,
+      "gate": -71.1,
+      "lead": 110,
+      "matches": "soffitto",
+      "mos": 2.58,
+      "pesq": 1.62,
+      "sha256": "1da84bb4e54ae70214d801a9bcfcde295f443fdf7cf764c9ac02a67174a3b9cb",
+      "source": "LL-Q652 (ita)-LangPao-soffitto.wav"
+    },
     "sognare": {
       "author": "LangPao",
       "file": "words/sognare.mp3",
@@ -10557,6 +10632,19 @@
       "pesq": 2.43,
       "sha256": "f5ae915887bf7c4041eee7c4a276e7aa57ddbe8f9dae18428d58060829879e78",
       "source": "LL-Q652 (ita)-Ciampix-spalla.wav"
+    },
+    "spazio": {
+      "author": "LangPao",
+      "cap": 2.0,
+      "file": "words/spazio.mp3",
+      "gain": 2.6,
+      "gate": -80.1,
+      "lead": 180,
+      "matches": "spazio",
+      "mos": 2.35,
+      "pesq": 1.79,
+      "sha256": "b715bf7d011793d191e3d9f5683e2b4c95cf76c043f483e5e74556b8efaa021f",
+      "source": "LL-Q652 (ita)-LangPao-spazio.wav"
     },
     "specchio": {
       "author": "LangPao",
@@ -10985,6 +11073,17 @@
       "sha256": "059a6e0383346cc97b36a19b06670e303286560c0f6ce51d233581fde77f5648",
       "source": "LL-Q652 (ita)-XANA000-Suoi.wav"
     },
+    "suolo": {
+      "author": "LangPao",
+      "file": "words/suolo.mp3",
+      "gain": 0.3,
+      "lead": 60,
+      "matches": "suolo",
+      "mos": 2.98,
+      "pesq": 3.72,
+      "sha256": "71006e2dde1acdba1184bffa40ab4b3c38c3c29b1b199149c757d6e84c5c5b75",
+      "source": "LL-Q652 (ita)-LangPao-suolo.wav"
+    },
     "suonare": {
       "author": "LangPao",
       "file": "words/suonare.mp3",
@@ -11209,6 +11308,18 @@
       "sha256": "c0a963f68772c4a85b9c7b5f29f7dc5ea40a4b07c0788ce8136956da256be73e",
       "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-tenda.wav"
     },
+    "terra": {
+      "author": "LangPao",
+      "file": "words/terra.mp3",
+      "gain": 1.7,
+      "gate": -76.9,
+      "lead": 210,
+      "matches": "terra",
+      "mos": 3.15,
+      "pesq": 1.87,
+      "sha256": "cc2cc4e637323aef61300a2e180dbb78f888b45354bb96cea8fa8f214f0db640",
+      "source": "LL-Q652 (ita)-LangPao-Terra.wav"
+    },
     "testa": {
       "author": "Ciampix",
       "file": "words/testa.mp3",
@@ -11220,6 +11331,17 @@
       "pesq": 2.78,
       "sha256": "5ce48b9ebc2db365494c67b3fc9cc7a10d6fd44a14492185ea41ec15e5ec41d2",
       "source": "LL-Q652 (ita)-Ciampix-testa.wav"
+    },
+    "tetto": {
+      "author": "LangPao",
+      "file": "words/tetto.mp3",
+      "gain": 7.7,
+      "lead": 220,
+      "matches": "tetto",
+      "mos": 2.01,
+      "pesq": 2.89,
+      "sha256": "239dac0f620aa0c464dd3cf42afedb93c17f72c11d9332da7506c84f1a72d764",
+      "source": "LL-Q652 (ita)-LangPao-tetto.wav"
     },
     "tirare": {
       "author": "Crunchy Cloaky Crackdown",

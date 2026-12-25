@@ -5139,6 +5139,18 @@
       "sha256": "bd9b33ccac66add4c089d5558d6e64bccfb45b11828768a8f8fd71d0e1a42a20",
       "source": "LL-Q143 (epo)-Wierzbowski-griza.wav"
     },
+    "grundo": {
+      "author": "Lepticed7",
+      "file": "words/grundo.mp3",
+      "gain": 14.5,
+      "gate": -79.4,
+      "lead": 200,
+      "matches": "grundo",
+      "mos": 2.8,
+      "pesq": 1.97,
+      "sha256": "a515b8b2ff30b37b89ef73497728dbc940f384ee107b20849e463f8b4e774226",
+      "source": "LL-Q143 (epo)-Lepticed7-grundo.wav"
+    },
     "gustumi": {
       "author": "Lepticed7",
       "file": "words/gustumi.mp3",
@@ -6038,6 +6050,18 @@
       "sha256": "d1467322135958300a8e33f6fee2ec65c4a029aeb445fef8779c9e7ec2e2aa70",
       "source": "LL-Q143 (epo)-Lepticed7-kaĉo.wav"
     },
+    "kaŭzo": {
+      "author": "Lepticed7",
+      "file": "words/kau016dzo.mp3",
+      "gain": 5.0,
+      "gate": -80.4,
+      "lead": 120,
+      "matches": "kaŭzo",
+      "mos": 2.95,
+      "pesq": 3.32,
+      "sha256": "8498752a052f40e49780e450a43dd23e1e87df720628ebf71e4dbecf9d23df62",
+      "source": "LL-Q143 (epo)-Lepticed7-kaŭzo.wav"
+    },
     "ke": {
       "author": "Robin van der Vliet",
       "file": "words/ke.mp3",
@@ -6107,6 +6131,18 @@
       "pesq": 3.03,
       "sha256": "d773c06565574a18256c2e0b6aed6a9cc697a1cdc7e1578c32d29527327ea9fb",
       "source": "LL-Q143 (epo)-Lepticed7-kial.wav"
+    },
+    "kialo": {
+      "author": "Lepticed7",
+      "file": "words/kialo.mp3",
+      "gain": 1.6,
+      "gate": -79.9,
+      "lead": 190,
+      "matches": "kialo",
+      "mos": 2.96,
+      "pesq": 3.49,
+      "sha256": "7bb2280a240880ce2cb7e195f867129fbe32e8a6d0a5be4e54e6ac8ed5c99d9e",
+      "source": "LL-Q143 (epo)-Lepticed7-kialo.wav"
     },
     "kiam": {
       "author": "Poslovitch",
@@ -8561,6 +8597,18 @@
       "sha256": "47505847bd607e18418ea27cb7968b4942edbfb71601867d47f8144ae2365fef",
       "source": "LL-Q143 (epo)-Lepticed7-monbileto.wav"
     },
+    "mondo": {
+      "author": "Lepticed7",
+      "file": "words/mondo.mp3",
+      "gain": 4.2,
+      "gate": -74.6,
+      "lead": 210,
+      "matches": "mondo",
+      "mos": 2.28,
+      "pesq": 3.1,
+      "sha256": "27ac00776b74b4cd6969a7913d2900505d923c84ae01954d195e2bea3e8a9e87",
+      "source": "LL-Q143 (epo)-Lepticed7-mondo.wav"
+    },
     "monero": {
       "author": "Lepticed7",
       "file": "words/monero.mp3",
@@ -9621,6 +9669,18 @@
       "sha256": "2ea8b7b31061e38b61f02f0ee9f6d72de8205876983d2f94b32e1dea03b89b23",
       "source": "LL-Q143 (epo)-Lepticed7-paki.wav"
     },
+    "pako": {
+      "author": "Lepticed7",
+      "file": "words/pako.mp3",
+      "gain": 1.8,
+      "gate": -82.4,
+      "lead": 170,
+      "matches": "pako",
+      "mos": 3.26,
+      "pesq": 3.33,
+      "sha256": "47ad0888710ef71ae4b6355b00a7291b7368a0062bf58f62eb73891ebbade295",
+      "source": "LL-Q143 (epo)-Lepticed7-pako.wav"
+    },
     "pankreato": {
       "author": "Lepticed7",
       "file": "words/pankreato.mp3",
@@ -10040,6 +10100,18 @@
       "pesq": 3.18,
       "sha256": "19a7468d385b1a3bc06ec1035ba7919a4d8592f4e40c3d21755055c8e487088f",
       "source": "LL-Q143 (epo)-Lepticed7-piĵamo.wav"
+    },
+    "plafono": {
+      "author": "Lepticed7",
+      "file": "words/plafono.mp3",
+      "gain": 2.6,
+      "gate": -80.3,
+      "lead": 50,
+      "matches": "plafono",
+      "mos": 3.16,
+      "pesq": 3.72,
+      "sha256": "218a38b662f4f5fad2b3605f9208d7fd959f6183bc62bcd279ec73b392e7ba5b",
+      "source": "LL-Q143 (epo)-Lepticed7-plafono.wav"
     },
     "planko": {
       "author": "Lepticed7",
@@ -11112,6 +11184,17 @@
       "sha256": "ed45f82fa0fd17678b582c4e27c7980ba0bc2fff6b8946c063e621b7b2e2dc6c",
       "source": "LL-Q143 (epo)-Lepticed7-rezigni.wav"
     },
+    "rezulto": {
+      "author": "Lepticed7",
+      "file": "words/rezulto.mp3",
+      "gain": 9.0,
+      "gate": -76.6,
+      "matches": "rezulto",
+      "mos": 2.54,
+      "pesq": 2.99,
+      "sha256": "68827d345215dd8d02d5f5dfb369f5a211c410a76b6a175a6fb2006895606def",
+      "source": "LL-Q143 (epo)-Lepticed7-rezulto.wav"
+    },
     "ricevi": {
       "author": "Lepticed7",
       "file": "words/ricevi.mp3",
@@ -11907,6 +11990,18 @@
       "sha256": "52e0aeabde932405ae1a03cd0531b401ed7890f4d8af98bafde882c9e3d8d4f1",
       "source": "LL-Q143 (epo)-Lepticed7-sopiri.wav"
     },
+    "spaco": {
+      "author": "Lepticed7",
+      "file": "words/spaco.mp3",
+      "gain": 3.7,
+      "gate": -74.2,
+      "lead": 100,
+      "matches": "spaco",
+      "mos": 2.93,
+      "pesq": 2.46,
+      "sha256": "4fd8fb1c9f6d98ce2f28fbac7da919aec24b61324bdafbf3714450d2776178ad",
+      "source": "LL-Q143 (epo)-Lepticed7-spaco.wav"
+    },
     "spegulo": {
       "author": "Lepticed7",
       "file": "words/spegulo.mp3",
@@ -12374,6 +12469,18 @@
       "sha256": "945e356e5f1adcdb304c7b61b854c57d5f17139155dfcff3167fb4ee0c74ecb8",
       "source": "LL-Q143 (epo)-Lepticed7-teamo.wav"
     },
+    "tegmento": {
+      "author": "Lepticed7",
+      "file": "words/tegmento.mp3",
+      "gain": 8.4,
+      "gate": -80.2,
+      "lead": 200,
+      "matches": "tegmento",
+      "mos": 3.14,
+      "pesq": 2.11,
+      "sha256": "77c1965b6d7d4d67d8d044abcb33aeea2b51ea7551b197f51a2aa354aa6af48a",
+      "source": "LL-Q143 (epo)-Lepticed7-tegmento.wav"
+    },
     "tekokomputilo": {
       "author": "Lepticed7",
       "file": "words/tekokomputilo.mp3",
@@ -12480,6 +12587,18 @@
       "pesq": 2.61,
       "sha256": "10513b3291dfa2c785ea4adb36330a6c3b1da909f979dc20f848b5ea290d759d",
       "source": "LL-Q143 (epo)-Robin van der Vliet-teo.wav"
+    },
+    "tero": {
+      "author": "Lepticed7",
+      "file": "words/tero.mp3",
+      "gain": 2.7,
+      "gate": -73.0,
+      "lead": 200,
+      "matches": "tero",
+      "mos": 2.73,
+      "pesq": 3.46,
+      "sha256": "ee331d68190ac4a165b843b9508704125feaa3c8e754f224eb3b3ddc69895803",
+      "source": "LL-Q143 (epo)-Lepticed7-Tero.wav"
     },
     "terpomo": {
       "author": "Lepticed7",

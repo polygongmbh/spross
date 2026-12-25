@@ -4231,6 +4231,18 @@
       "sha256": "6eb2af714a81cadd69c18495ab90034fe2bff2336b846781a22e077e01d820c2",
       "source": "LL-Q150 (fra)-Poslovitch-cassée.wav"
     },
+    "cause": {
+      "author": "Sartus85",
+      "file": "words/cause.mp3",
+      "gain": 4.2,
+      "gate": -88.6,
+      "lead": 170,
+      "matches": "cause",
+      "mos": 3.02,
+      "pesq": 2.99,
+      "sha256": "c76950ff247c785f0b0e1e7ba12101c70d1f22da466ddd5dafd341c1ce0d4f56",
+      "source": "LL-Q150 (fra)-Sartus85-cause.wav"
+    },
     "caution": {
       "author": "Sartus85",
       "file": "words/caution.mp3",
@@ -9808,6 +9820,18 @@
       "sha256": "628e4beb163f44273c359b6aa05577561f3d4644d0c3c5b9bbe5e69f4039b5f6",
       "source": "LL-Q150 (fra)-Penegal-mon.wav"
     },
+    "monde": {
+      "author": "Poslovitch",
+      "file": "words/monde.mp3",
+      "gain": 3.8,
+      "gate": -72.3,
+      "lead": 230,
+      "matches": "monde",
+      "mos": 2.7,
+      "pesq": 2.44,
+      "sha256": "a9e6d02da2dad2d2b5d16ac428b84a4b8e22268190efda5123e26f7127a3deef",
+      "source": "LL-Q150 (fra)-Poslovitch-monde.wav"
+    },
     "monnaie": {
       "author": "WikiLucas00",
       "file": "words/monnaie.mp3",
@@ -11420,6 +11444,30 @@
       "sha256": "017cc64c13bf3be9454b0cc3eb5871fd4d0182c794e8ab62542010f051c0b0fc",
       "source": "LL-Q150 (fra)-Lepticed7-pièce.wav"
     },
+    "place": {
+      "author": "Poslovitch",
+      "file": "words/place.mp3",
+      "gain": -0.9,
+      "gate": -72.5,
+      "lead": 100,
+      "matches": "place",
+      "mos": 2.57,
+      "pesq": 3.47,
+      "sha256": "56f41c04fc4acd7143bc92a3b77311f140f330ee3a04e7e9e37a4c67432f359b",
+      "source": "LL-Q150 (fra)-Poslovitch-place.wav"
+    },
+    "plafond": {
+      "author": "Poslovitch",
+      "file": "words/plafond.mp3",
+      "gain": 0.5,
+      "gate": -74.1,
+      "lead": 250,
+      "matches": "plafond",
+      "mos": 2.65,
+      "pesq": 2.4,
+      "sha256": "03ba5100ad04a350a0bede2e82b0a87f8a4388166fd086ac27dc182f969babf9",
+      "source": "LL-Q150 (fra)-Poslovitch-plafond.wav"
+    },
     "plage": {
       "author": "Poslovitch",
       "file": "words/plage.mp3",
@@ -12503,6 +12551,18 @@
       "sha256": "53fb34d44d4b072b964ad912c304b9ab396c2e717329d9a1307b97b7f21743cf",
       "source": "LL-Q150 (fra)-Sartus85-rails.wav"
     },
+    "raison": {
+      "author": "Poslovitch",
+      "file": "words/raison.mp3",
+      "gain": -3.8,
+      "gate": -73.3,
+      "lead": 210,
+      "matches": "raison",
+      "mos": 2.8,
+      "pesq": 2.78,
+      "sha256": "c5f5077f9b8035c55e079386dd09965d6369a41ee1519cf3d3a37ec3ce1f3996",
+      "source": "LL-Q150 (fra)-Poslovitch-raison.wav"
+    },
     "ranger": {
       "author": "Lepticed7",
       "file": "words/ranger.mp3",
@@ -13106,6 +13166,18 @@
       "pesq": 3.99,
       "sha256": "028769e24f060cb59927e430d1f9582b2e7501133d7db800caf01806eb0d8f40",
       "source": "LL-Q150 (fra)-Sartus85-résoudre.wav"
+    },
+    "résultat": {
+      "author": "Poslovitch",
+      "file": "words/ru00e9sultat.mp3",
+      "gain": 3.0,
+      "gate": -69.6,
+      "lead": 140,
+      "matches": "résultat",
+      "mos": 3.17,
+      "pesq": 3.2,
+      "sha256": "ce7e67de9b1f1b437d72cda72d8353aec086df0d8c1177664dda425fa270c128",
+      "source": "LL-Q150 (fra)-Poslovitch-résultat.wav"
     },
     "réveil": {
       "author": "Vion Nicolas",
@@ -14586,6 +14658,18 @@
       "sha256": "4a1237a16e4e56aa708cb5b59d557d485cfe57e058efe42864523ffe371d9438",
       "source": "LL-Q150 (fra)-LoquaxFR-Tendon.wav"
     },
+    "terre": {
+      "author": "Poslovitch",
+      "file": "words/terre.mp3",
+      "gain": 0.8,
+      "gate": -75.9,
+      "lead": 180,
+      "matches": "terre",
+      "mos": 2.8,
+      "pesq": 3.3,
+      "sha256": "090eb44298756a681c0e91e17fcdc8842b4d6c072a44dd51b7013d8f283d40da",
+      "source": "LL-Q150 (fra)-Poslovitch-Terre.wav"
+    },
     "thyroïde": {
       "author": "DenisdeShawi",
       "file": "words/thyrou00efde.mp3",
@@ -14658,6 +14742,18 @@
       "pesq": 3.54,
       "sha256": "d53d23b5659442e20fb37ee483413087e4dcea6ea34f559652dc5d80101489ba",
       "source": "Fr-toilettes.ogg"
+    },
+    "toit": {
+      "author": "Poslovitch",
+      "file": "words/toit.mp3",
+      "gain": 1.4,
+      "gate": -74.1,
+      "lead": 120,
+      "matches": "toit",
+      "mos": 2.88,
+      "pesq": 2.34,
+      "sha256": "95f3e67b6b9ed249a42a00afb8898c89c8d179d059202fffb3330b35f6d639e6",
+      "source": "LL-Q150 (fra)-Poslovitch-toit.wav"
     },
     "tomate": {
       "author": "Vion Nicolas",

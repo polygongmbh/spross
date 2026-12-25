@@ -1367,6 +1367,18 @@
       "sha256": "2fcbc34b4aa26ef703b0f2258160bffd6c3c69df703af98d3d107f3b69abd90d",
       "source": "Sw-ke-anwani.flac"
     },
+    "ardhi": {
+      "author": "Waithera Were",
+      "file": "words/ardhi.mp3",
+      "gain": -6.4,
+      "gate": -68.1,
+      "lead": 30,
+      "matches": "ardhi",
+      "mos": 2.67,
+      "pesq": 3.25,
+      "sha256": "ed91cb68fb055866fef1618c8712aea4b464bfd383086be95f58e3d7141b5e24",
+      "source": "Sw-ke-ardhi.flac"
+    },
     "asubuhi": {
       "author": "Waithera Were",
       "file": "words/asubuhi.mp3",
@@ -2346,6 +2358,17 @@
       "sha256": "c1fda1ebf7687485526610a4130ae0e3d116dd3ef6cd96104549f2a08c2cdb7d",
       "source": "Sw-ke-darasa.flac"
     },
+    "dari": {
+      "author": "Waithera Were",
+      "file": "words/dari.mp3",
+      "gain": -11.5,
+      "gate": -64.3,
+      "matches": "dari",
+      "mos": 2.77,
+      "pesq": 4.15,
+      "sha256": "986c655342b21ed297b0850650df7e4f13923211a731f437a84f707922331d89",
+      "source": "Sw-ke-dari.flac"
+    },
     "dawa": {
       "author": "Waithera Were",
       "file": "words/dawa.mp3",
@@ -2471,6 +2494,18 @@
       "pesq": 4.18,
       "sha256": "86b6970b60669512b63948809f0558bfb27956313e6ef5230146dd0c7f637110",
       "source": "Sw-ke-duka la dawa.flac"
+    },
+    "dunia": {
+      "author": "Waithera Were",
+      "file": "words/dunia.mp3",
+      "gain": -9.9,
+      "gate": -63.9,
+      "lead": 30,
+      "matches": "dunia",
+      "mos": 2.47,
+      "pesq": 3.84,
+      "sha256": "002ffacb8c965961d332cf9f8a7b906030eb4aaff9ca3d67b6408bfb92b58c09",
+      "source": "Sw-ke-dunia.flac"
     },
     "ekundu": {
       "author": "Waithera Were",
@@ -7134,6 +7169,18 @@
       "sha256": "7411b4126e26a6c821265765360cb54199113eb432be3b12b0094c19967e9d7c",
       "source": "Sw-ke-madarasa.flac"
     },
+    "madari": {
+      "author": "Waithera Were",
+      "file": "words/madari.mp3",
+      "gain": -9.8,
+      "gate": -66.4,
+      "lead": 40,
+      "matches": "madari",
+      "mos": 3.04,
+      "pesq": 3.34,
+      "sha256": "bb4acc893a76f8995f05a798341abd0d7e181aa66d786b5b96944a3031ca5e9c",
+      "source": "Sw-ke-madari.flac"
+    },
     "madereva": {
       "author": "Waithera Were",
       "file": "words/madereva.mp3",
@@ -7709,6 +7756,18 @@
       "sha256": "b6745fc9ccecaf61ca6d5c911d4f43008cc08705cf9f749afbe67c3b7e8557ea",
       "source": "Sw-ke-maono.flac"
     },
+    "mapaa": {
+      "author": "Waithera Were",
+      "file": "words/mapaa.mp3",
+      "gain": -14.9,
+      "gate": -69.3,
+      "lead": 30,
+      "matches": "mapaa",
+      "mos": 3.09,
+      "pesq": 3.97,
+      "sha256": "ef381bf0c3bc1ffefa064fa5e109554c2423ff36abdce01e435f887dadffce2e",
+      "source": "Sw-ke-mapaa.flac"
+    },
     "mapafu": {
       "author": "Waithera Were",
       "file": "words/mapafu.mp3",
@@ -7995,6 +8054,18 @@
       "pesq": 3.85,
       "sha256": "e74e2c8dcc2a78867e21ffbb2293c284955d4418cbb6f0bc3c610e123d863b9b",
       "source": "Sw-ke-matandiko.flac"
+    },
+    "matokeo": {
+      "author": "Waithera Were",
+      "file": "words/matokeo.mp3",
+      "gain": -9.5,
+      "gate": -99.6,
+      "lead": 230,
+      "matches": "matokeo",
+      "mos": 3.16,
+      "pesq": 4.0,
+      "sha256": "652557572491ea663ef7d733854625b93cd8aff516c024c47b451eb891f883dd",
+      "source": "Sw-ke-matokeo.flac"
     },
     "matufaha": {
       "author": "Waithera Were",
@@ -9902,6 +9973,18 @@
       "sha256": "90ab9fe3be4a0da1a3a049c3bdc20b769ed0205abbc4f51ad18f951e1d59a7aa",
       "source": "LL-Q7838 (swa)-Ismail Ibn Ahmed-na.wav"
     },
+    "nafasi": {
+      "author": "Waithera Were",
+      "file": "words/nafasi.mp3",
+      "gain": -7.8,
+      "gate": -66.8,
+      "lead": 30,
+      "matches": "nafasi",
+      "mos": 3.06,
+      "pesq": 3.84,
+      "sha256": "38604abe34fb3e6c7a982e43298d1acb530b824b9931948098af3ec7efb4f10f",
+      "source": "Sw-ke-nafasi.flac"
+    },
     "nakili": {
       "author": "Waithera Were",
       "file": "words/nakili.mp3",
@@ -10621,6 +10704,18 @@
       "sha256": "423a279ce9e8b2ccaf42e28357714b75cc5d45f7b7ad9aa555ef01be94d957e3",
       "source": "Sw-ke-oveni.flac"
     },
+    "paa": {
+      "author": "Waithera Were",
+      "file": "words/paa.mp3",
+      "gain": -13.0,
+      "gate": -66.2,
+      "lead": 40,
+      "matches": "paa",
+      "mos": 2.58,
+      "pesq": 3.71,
+      "sha256": "9e3b4cbc4994f911707d8967db6caeac65934fc54b2b6baaae91db941b6ebb9f",
+      "source": "Sw-ke-paa.flac"
+    },
     "pafu": {
       "author": "Waithera Were",
       "file": "words/pafu.mp3",
@@ -11302,6 +11397,18 @@
       "pesq": 3.44,
       "sha256": "9ca543ea192ed011216a1722fa00e082de5dd62bd5715e16745d1678f3c96c54",
       "source": "Sw-ke-Saa.flac"
+    },
+    "sababu": {
+      "author": "Waithera Were",
+      "file": "words/sababu.mp3",
+      "gain": -14.2,
+      "gate": -65.8,
+      "lead": 50,
+      "matches": "sababu",
+      "mos": 2.41,
+      "pesq": 2.82,
+      "sha256": "d8ec216b7319052153de0fbafd6220b62b5c4354f28750db32513f77e4eaa557",
+      "source": "Sw-ke-sababu.flac"
     },
     "sabuni": {
       "author": "Waithera Were",
