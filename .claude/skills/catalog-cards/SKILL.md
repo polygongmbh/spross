@@ -1,6 +1,6 @@
 ---
 name: catalog-cards
-description: Add, review, split or merge catalog cards across all eight languages, with wording that mirrors and reads naturally. Use when the owner suggests a word or phrase for the catalog or passes on a learner's word suggestions, asks whether a word deserves its own card, or remarks on a card — a translation "doesn't match" or reads too long, formal or off, an accept or form looks wrong.
+description: Add, review, split or merge catalog cards. Use when the owner or a learner suggests a word or phrase, asks whether it deserves its own card, or remarks on a card's translation, wording, accepts or forms.
 ---
 
 # Add or review a card across its languages
@@ -37,41 +37,33 @@ for term in sys.argv[1:]:
 EOF
 ```
 
-Every file joins every pair, so each `text` is both a prompt someone reads and an answer someone types.
-
 ## 2. Weigh whether the card earns its place
 
 Before any wording, test the card against § What earns a card.
 Lay it beside the cards that share its words (same area, compounds, phrases built on it): it must teach something they don't.
-Weigh a word with several senses sense by sense, and let the majority of the eight languages decide:
-where most have a separate word the sense is its own card, though a few say both alike;
-where most say both alike, it widens the existing card.
+Weigh a word sense by sense, by majority: a sense most languages have a separate word for is its own card,
+one most say alike widens the existing card.
 A card that fails gets a proposal to widen, merge or drop it (a move back or a deletion is the owner's call) instead of a rewording.
 
-Then look at its relatives, for a reviewed card as for a new one:
-its opposite (a pair goes into `catalog/opposites/pairs.json`), the words beside it in the same scene, and the phrase it is mostly said in.
-Propose the missing ones that earn a card themselves.
+For a reviewed card as for a new one, propose the missing relatives that earn a card themselves:
+its opposite (a pair goes into `catalog/opposites/pairs.json`), the words beside it in the same scene, the phrase it is mostly said in.
 
 ## 3. Read each rendering back
 
 Render every `text` word for word into the owner's reference language (de unless the remark names another), name its device,
 and flag its drift from the concept: a rendering whose readback says something else is wrong however idiomatic.
 Where the text is another card's word, a dictionary has to list this meaning for it; an approximation leaves the language out (`catalog/README.md`).
-Read each alternate against its field too (§ How a realization is worded, the teaches and accepts list),
-and against every other language's `text`, since it is prompted in every pair:
+Read each alternate against its field (§ How a realization is worded) and against every other language's `text`, since it joins every pair:
 one that fits only some of them is dropped, or marks a sense to split off.
+The shown text is the majority's common core alone.
 
-## 4. Pick the common core
-
-The majority baseline sets the core (§ How a realization is worded); the shown text is the core alone.
-
-## 5. Check doubtful words
+## 4. Check doubtful words
 
 The content workspace's dictionaries first (`../data/reference/README.md`: kaikki, FreeDict, Tatoeba, ReVo, Madan for sw),
 then a Sonnet agent with web access where they are inconclusive.
 Name what stays unverified in the commit message body, its one home: native users report as they come on.
 
-## 6. Propose, then apply
+## 5. Propose, then apply
 
 Present one row per language: current (or new) → proposed, its readback, the alternates it moves;
 a new card also names its area, its place in the order, and its picture or none;
@@ -82,7 +74,7 @@ After the owner's go:
 - Gate on `./gradlew :kern:jvmTest`; `--tests '*Catalog*LintTest*'` is the quick check in between.
 - Recordings follow the forms: a form still on some card keeps its recording (`accepts` count),
   one no card shows fails `CatalogAudioLintTest` and leaves through `scripts/audio/catalog.py --remove <lang> words <form>`,
-  and a new word form is filled with `scripts/audio/catalog.py --fill --lang <lang>`, then `scripts/audio/coverage.py --check`.
+  and a new form is fetched and filled per `catalog/audio/README.md`, then `scripts/audio/coverage.py --check`.
   New takes reach the owner as one `scripts/audio/listen.py <lang>:<slug> …` line to run in their terminal.
 - The slug stays, since a rename orphans every schedule (`scripts/catalog-rename-slugs.py`, on request only).
 - One commit per settled card or batch, `feat(catalog)` for new cards, else `fix(catalog)` or `enhance(catalog)`, its body naming each language's readback and what stays accepted.
