@@ -17,6 +17,8 @@
   },
   "remote": { "text": "telecomando", "grammar": { "article": "il" } },
   "floor": { "text": "pavimento", "grammar": { "article": "il" } },
+  "ceiling": { "text": "soffitto", "grammar": { "article": "il" } },
+  "roof": { "text": "tetto", "grammar": { "article": "il" } },
   "song": { "text": "canzone", "grammar": { "article": "la" } },
   "story": { "text": "piano", "grammar": { "article": "il" } },
   "shelf": { "text": "scaffale", "grammar": { "article": "lo" } },

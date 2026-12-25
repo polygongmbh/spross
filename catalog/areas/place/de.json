@@ -26,7 +26,9 @@
   "near": { "text": "nah", "accepts": ["nahe", "in der Nähe"] },
   "far": { "text": "weit" },
   "place": { "text": "Ort", "forms": { "pl": "die Orte" }, "grammar": { "article": "der" } },
+  "space": { "text": "Platz", "forms": { "pl": "die Plätze" }, "grammar": { "article": "der" } },
   "country": { "text": "Land", "forms": { "pl": "die Länder" }, "grammar": { "article": "das" } },
+  "world": { "text": "Welt", "forms": { "pl": "die Welten" }, "grammar": { "article": "die" } },
   "in-front": { "text": "vorne" },
   "in-front-of": { "text": "vor" },
   "at-the-back": { "text": "hinten" },
@@ -37,6 +39,7 @@
   "in-the-city": { "text": "in der Stadt" },
   "between-us": { "text": "zwischen uns" },
   "is-it-far": { "text": "Ist es weit?", "orders": ["Es ist weit?"] },
+  "is-there-still-space": { "text": "Gibt es noch Platz?" },
   "at-school": { "text": "in der Schule" },
   "go-to-school": {
    "text": "in die Schule gehen",

@@ -22,6 +22,8 @@
    "forms": { "pl": "le opinioni" },
    "grammar": { "article": "l'", "gender": "f" }
   },
+  "reason": { "text": "motivo", "teaches": ["ragione"], "grammar": { "article": "il" } },
+  "result": { "text": "risultato", "grammar": { "article": "il" } },
   "to-believe": { "text": "credere" },
   "to-decide": { "text": "decidere" },
   "to-notice": { "text": "notare", "accepts": ["accorgersi"] },

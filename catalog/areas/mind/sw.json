@@ -12,6 +12,8 @@
   "to-wish": { "text": "kutamani" },
   "idea": { "text": "wazo", "forms": { "pl": "mawazo" } },
   "opinion": { "text": "maoni", "grammar": { "plural": "only", "class": "JI_MA" } },
+  "reason": { "text": "sababu", "grammar": { "plural": "=", "class": "N" } },
+  "result": { "text": "matokeo", "accepts": ["tokeo"], "grammar": { "plural": "only", "class": "JI_MA" } },
   "to-believe": { "text": "kuamini" },
   "to-decide": { "text": "kuamua" },
   "to-notice": { "text": "kugundua", "accepts": ["kutambua"] },

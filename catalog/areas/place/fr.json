@@ -31,7 +31,9 @@
    "teaches": ["lieu"],
    "grammar": { "article": "l'", "gender": "m" }
   },
+  "space": { "text": "place", "grammar": { "article": "la" } },
   "country": { "text": "pays", "grammar": { "article": "le", "plural": "=" } },
+  "world": { "text": "monde", "grammar": { "article": "le" } },
   "in-front": { "text": "devant" },
   "in-front-of": { "text": "devant" },
   "at-the-back": { "text": "derrière" },
@@ -42,6 +44,7 @@
   "in-the-city": { "text": "dans la ville" },
   "between-us": { "text": "entre nous" },
   "is-it-far": { "text": "C'est loin ?" },
+  "is-there-still-space": { "text": "Il y a encore de la place ?" },
   "at-school": { "text": "à l'école" },
   "go-to-school": {
    "text": "aller à l'école",

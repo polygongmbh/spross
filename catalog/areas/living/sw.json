@@ -8,6 +8,8 @@
   "tv": { "text": "runinga", "teaches": ["televisheni"], "grammar": { "plural": "=", "class": "N" } },
   "remote": { "text": "rimoti", "grammar": { "plural": "=", "class": "N" } },
   "floor": { "text": "sakafu", "grammar": { "plural": "=", "class": "N" } },
+  "ceiling": { "text": "dari", "forms": { "pl": "madari" } },
+  "roof": { "text": "paa", "forms": { "pl": "mapaa" } },
   "song": { "text": "wimbo", "forms": { "pl": "nyimbo" } },
   "story": { "text": "ghorofa", "grammar": { "plural": "=", "class": "N" } },
   "shelf": { "text": "rafu", "grammar": { "plural": "=", "class": "N" } },

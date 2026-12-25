@@ -8,6 +8,8 @@
   "tv": { "text": "television", "accepts": ["TV"] },
   "remote": { "text": "remote control" },
   "floor": { "text": "floor" },
+  "ceiling": { "text": "ceiling" },
+  "roof": { "text": "roof" },
   "song": { "text": "song" },
   "story": { "text": "story" },
   "shelf": { "text": "shelf", "forms": { "pl": "shelves" } },

@@ -12,6 +12,8 @@
   "to-wish": { "text": "sich wünschen" },
   "idea": { "text": "Idee", "forms": { "pl": "die Ideen" }, "grammar": { "article": "die" } },
   "opinion": { "text": "Meinung", "forms": { "pl": "die Meinungen" }, "grammar": { "article": "die" } },
+  "reason": { "text": "Grund", "forms": { "pl": "die Gründe" }, "grammar": { "article": "der" } },
+  "result": { "text": "Ergebnis", "forms": { "pl": "die Ergebnisse" }, "grammar": { "article": "das" } },
   "to-believe": { "text": "glauben" },
   "to-decide": { "text": "entscheiden", "accepts": ["sich entscheiden"] },
   "to-notice": { "text": "bemerken", "accepts": ["merken"] },

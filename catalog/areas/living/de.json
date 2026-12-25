@@ -12,6 +12,8 @@
    "grammar": { "article": "die" }
   },
   "floor": { "text": "Boden", "forms": { "pl": "die Böden" }, "grammar": { "article": "der" } },
+  "ceiling": { "text": "Decke", "forms": { "pl": "die Decken" }, "grammar": { "article": "die" } },
+  "roof": { "text": "Dach", "forms": { "pl": "die Dächer" }, "grammar": { "article": "das" } },
   "song": { "text": "Lied", "forms": { "pl": "die Lieder" }, "grammar": { "article": "das" } },
   "story": { "text": "Stock", "forms": { "pl": "die Stockwerke" }, "grammar": { "article": "der" } },
   "shelf": { "text": "Regal", "forms": { "pl": "die Regale" }, "grammar": { "article": "das" } },

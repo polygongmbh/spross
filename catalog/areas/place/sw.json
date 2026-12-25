@@ -34,7 +34,9 @@
     "de": "mahali ist überall üblich, pahali die Küstenform aus Mombasa – beide mit denselben Demonstrativa: mahali hapa, mahali pale, mahali kule."
    }
   },
+  "space": { "text": "nafasi", "grammar": { "plural": "=", "class": "N" } },
   "country": { "text": "nchi", "grammar": { "plural": "=", "class": "N" } },
+  "world": { "text": "dunia", "grammar": { "plural": "=", "class": "N" } },
   "in-front": { "text": "mbele" },
   "in-front-of": { "text": "mbele ya", "notes": { "sw": "mbele ya nyumba · nyuma ya nyumba" } },
   "at-the-back": { "text": "nyuma" },
@@ -45,6 +47,7 @@
   "in-the-city": { "text": "katika mji", "teaches": ["mjini"] },
   "between-us": { "text": "kati yetu" },
   "is-it-far": { "text": "Ni mbali?", "accepts": ["Iko mbali?"], "notes": { "sw": "Ni mbali? = Iko mbali?" } },
+  "is-there-still-space": { "text": "Bado kuna nafasi?" },
   "at-school": {
    "text": "shuleni",
    "notes": {

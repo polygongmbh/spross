@@ -9,6 +9,8 @@
  { "slug": "vision", "kind": "noun", "emoji": "🔭" },
  { "slug": "idea", "kind": "noun", "emoji": "💡" },
  { "slug": "opinion", "kind": "noun" },
+ { "slug": "reason", "kind": "noun" },
+ { "slug": "result", "kind": "noun" },
  { "slug": "to-believe", "kind": "verb" },
  { "slug": "to-decide", "kind": "verb" },
  { "slug": "to-notice", "kind": "verb" },

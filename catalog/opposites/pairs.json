@@ -28,6 +28,7 @@
  ["inside", "outdoors"],
  ["near", "far"],
  ["on", "under"],
+ ["floor", "ceiling"],
  ["behind", "in-front-of"],
  ["at-the-back", "in-front"],
  ["more", "less"],

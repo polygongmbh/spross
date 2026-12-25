@@ -8,6 +8,8 @@
   "tv": { "text": "televidilo", "accepts": ["televido"] },
   "remote": { "text": "teleregilo" },
   "floor": { "text": "planko" },
+  "ceiling": { "text": "plafono" },
+  "roof": { "text": "tegmento" },
   "song": { "text": "kanto" },
   "story": { "text": "etaĝo" },
   "shelf": { "text": "breto", "accepts": ["bretaro"] },

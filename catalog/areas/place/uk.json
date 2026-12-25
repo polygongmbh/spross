@@ -23,7 +23,9 @@
   "near": { "text": "бли́зько", "accepts": ["поруч"] },
   "far": { "text": "дале́ко" },
   "place": { "text": "мі́сце", "forms": { "pl": "місця́" } },
+  "space": { "text": "мі́сце", "forms": { "pl": "місця́" } },
   "country": { "text": "краї́на" },
+  "world": { "text": "світ", "forms": { "pl": "світи́" } },
   "in-front": { "text": "спе́реду", "teaches": ["попе́реду"] },
   "in-front-of": { "text": "пе́ред" },
   "at-the-back": { "text": "позаду́" },
@@ -34,6 +36,7 @@
   "in-the-city": { "text": "у мі́сті" },
   "between-us": { "text": "між на́ми" },
   "is-it-far": { "text": "Це дале́ко?" },
+  "is-there-still-space": { "text": "Ще є мі́сце?" },
   "at-school": { "text": "у шко́лі" },
   "go-to-school": {
    "text": "йти до шко́ли",

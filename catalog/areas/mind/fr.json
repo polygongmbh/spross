@@ -16,6 +16,8 @@
    "accepts": ["l'avis", "l'opinion"],
    "grammar": { "article": "l'", "gender": "m", "plural": "=" }
   },
+  "reason": { "text": "raison", "grammar": { "article": "la" } },
+  "result": { "text": "résultat", "grammar": { "article": "le" } },
   "to-believe": { "text": "croire" },
   "to-decide": { "text": "décider" },
   "to-notice": { "text": "remarquer" },

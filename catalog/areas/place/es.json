@@ -23,7 +23,9 @@
   "near": { "text": "cerca" },
   "far": { "text": "lejos" },
   "place": { "text": "lugar", "teaches": ["sitio"], "grammar": { "article": "el" } },
+  "space": { "text": "espacio", "teaches": ["sitio"], "grammar": { "article": "el" } },
   "country": { "text": "país", "forms": { "pl": "los países" }, "grammar": { "article": "el" } },
+  "world": { "text": "mundo", "grammar": { "article": "el" } },
   "in-front": { "text": "delante" },
   "in-front-of": { "text": "delante de" },
   "at-the-back": { "text": "detrás" },
@@ -34,6 +36,7 @@
   "in-the-city": { "text": "en la ciudad" },
   "between-us": { "text": "entre nosotros" },
   "is-it-far": { "text": "¿Está lejos?" },
+  "is-there-still-space": { "text": "¿Todavía hay espacio?" },
   "at-school": { "text": "en la escuela" },
   "go-to-school": {
    "text": "ir a la escuela",

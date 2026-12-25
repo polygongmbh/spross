@@ -22,6 +22,8 @@
   },
   "remote": { "text": "télécommande", "grammar": { "article": "la" } },
   "floor": { "text": "sol", "grammar": { "article": "le" } },
+  "ceiling": { "text": "plafond", "grammar": { "article": "le" } },
+  "roof": { "text": "toit", "grammar": { "article": "le" } },
   "song": { "text": "chanson", "grammar": { "article": "la" } },
   "story": { "text": "étage", "accepts": ["l'étage"], "grammar": { "article": "l'", "gender": "m" } },
   "shelf": { "text": "étagère", "accepts": ["l'étagère"], "grammar": { "article": "l'", "gender": "f" } },

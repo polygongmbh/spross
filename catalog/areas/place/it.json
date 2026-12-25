@@ -31,7 +31,14 @@
   },
   "far": { "text": "lontano", "forms": { "f": "lontana" } },
   "place": { "text": "posto", "teaches": ["luogo"], "grammar": { "article": "il" } },
+  "space": {
+   "text": "spazio",
+   "teaches": ["posto"],
+   "forms": { "pl": "gli spazi" },
+   "grammar": { "article": "lo" }
+  },
   "country": { "text": "paese", "accepts": ["la nazione"], "grammar": { "article": "il" } },
+  "world": { "text": "mondo", "grammar": { "article": "il" } },
   "in-front": { "text": "davanti" },
   "in-front-of": { "text": "davanti a" },
   "at-the-back": { "text": "dietro" },
@@ -42,6 +49,7 @@
   "in-the-city": { "text": "in città" },
   "between-us": { "text": "tra noi" },
   "is-it-far": { "text": "È lontano?" },
+  "is-there-still-space": { "text": "C'è ancora spazio?" },
   "at-school": { "text": "a scuola" },
   "go-to-school": {
    "text": "andare a scuola",

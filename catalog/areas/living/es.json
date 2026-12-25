@@ -22,6 +22,8 @@
    "grammar": { "article": "el" }
   },
   "floor": { "text": "suelo", "grammar": { "article": "el" } },
+  "ceiling": { "text": "techo", "grammar": { "article": "el" } },
+  "roof": { "text": "tejado", "teaches": ["techo"], "grammar": { "article": "el" } },
   "song": { "text": "canción", "forms": { "pl": "las canciones" }, "grammar": { "article": "la" } },
   "story": { "text": "piso", "grammar": { "article": "el" } },
   "shelf": { "text": "estantería", "accepts": ["estante"], "grammar": { "article": "la" } },

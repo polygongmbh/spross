@@ -19,7 +19,9 @@
   "near": { "text": "near", "accepts": ["nearby"] },
   "far": { "text": "far" },
   "place": { "text": "place" },
+  "space": { "text": "space" },
   "country": { "text": "country" },
+  "world": { "text": "world" },
   "in-front": { "text": "in front" },
   "in-front-of": { "text": "in front of" },
   "at-the-back": { "text": "in the back", "teaches": ["at the back"] },
@@ -30,6 +32,7 @@
   "in-the-city": { "text": "in the city" },
   "between-us": { "text": "between us" },
   "is-it-far": { "text": "Is it far?" },
+  "is-there-still-space": { "text": "Is there still space?" },
   "at-school": {
    "text": "at school",
    "notes": {

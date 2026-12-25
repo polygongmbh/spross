@@ -12,6 +12,13 @@
   "to-wish": { "text": "desear" },
   "idea": { "text": "idea", "grammar": { "article": "la" } },
   "opinion": { "text": "opinión", "forms": { "pl": "las opiniones" }, "grammar": { "article": "la" } },
+  "reason": {
+   "text": "razón",
+   "teaches": ["motivo"],
+   "forms": { "pl": "las razones" },
+   "grammar": { "article": "la" }
+  },
+  "result": { "text": "resultado", "grammar": { "article": "el" } },
   "to-believe": { "text": "creer" },
   "to-decide": { "text": "decidir" },
   "to-notice": { "text": "notar", "accepts": ["darse cuenta"] },
