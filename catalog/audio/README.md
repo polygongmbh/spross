@@ -124,7 +124,8 @@ and a trusted voice's takes go up for a sweep only for a verdict or a refusing m
 in every language that has one, in one language, or what that language's card of a concept slug shows —
 and `scripts/audio/listen.py @Jeuwre` (or `de:@Jeuwre`) ten of a voice's takes, those nobody rated first,
 each form or name that matches nothing tried on its letters alone (`nomdefamille`, `@LeniBerlin`),
-so a listener is handed what a run shipped in one command rather than files opened one by one,
+so a listener is handed one command naming a run's outliers, a handful at most:
+the lowest `heard_mos` and any voice new to the language, since the judge has passed the rest;
 and `scripts/audio/listen.py SET` a listening set, takes beside a TSV naming them.
 `scripts/audio/listen.py sample NAME --from shipped|journal|voices` draws a set out of unrated takes —
 the lowest scorers that ship, the staged and shipped swaps most likely to be wrong,

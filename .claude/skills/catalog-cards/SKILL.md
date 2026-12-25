@@ -75,6 +75,6 @@ After the owner's go:
 - Recordings follow the forms: a form still on some card keeps its recording (`accepts` count),
   one no card shows fails `CatalogAudioLintTest` and leaves through `scripts/audio/catalog.py --remove <lang> words <form>`,
   and a new form is fetched and filled per `catalog/audio/README.md`, then `scripts/audio/coverage.py --check`.
-  New takes reach the owner as one `scripts/audio/listen.py <lang>:<slug> …` line to run in their terminal.
+  The owner hears only the outliers among the new takes (`catalog/audio/README.md`).
 - The slug stays, since a rename orphans every schedule (`scripts/catalog-rename-slugs.py`, on request only).
 - One commit per settled card or batch, `feat(catalog)` for new cards, else `fix(catalog)` or `enhance(catalog)`, its body naming each language's readback and what stays accepted.
