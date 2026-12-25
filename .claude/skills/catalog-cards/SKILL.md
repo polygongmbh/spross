@@ -32,8 +32,8 @@ for term in sys.argv[1:]:
             print(area, concept)
             for lang, card in cards.items():
                 audio = json.load(open(f'catalog/audio/{lang}/manifest.json'))
-                spoken = set(audio.get('words', {})) | {a.get('word') for a in audio.get('articles', {}).values()}
-                print(f'  {lang}', card, '[rec]' if card and card['text'] in spoken else '')
+                spoken = {form.lower() for form in audio.get('words', {})} | {form.lower().split(' ', 1)[-1] for form in audio.get('articles', {})}
+                print(f'  {lang}', card, '[rec]' if card and card['text'].lower() in spoken else '')
 EOF
 ```
 
