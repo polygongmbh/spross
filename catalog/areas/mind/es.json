@@ -18,6 +18,7 @@
    "forms": { "pl": "las razones" },
    "grammar": { "article": "la" }
   },
+  "cause": { "text": "causa", "grammar": { "article": "la" } },
   "result": { "text": "resultado", "grammar": { "article": "el" } },
   "to-believe": { "text": "creer" },
   "to-decide": { "text": "decidir" },

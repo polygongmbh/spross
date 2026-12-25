@@ -23,6 +23,7 @@
    "grammar": { "article": "l'", "gender": "f" }
   },
   "reason": { "text": "motivo", "teaches": ["ragione"], "grammar": { "article": "il" } },
+  "cause": { "text": "causa", "grammar": { "article": "la" } },
   "result": { "text": "risultato", "grammar": { "article": "il" } },
   "to-believe": { "text": "credere" },
   "to-decide": { "text": "decidere" },

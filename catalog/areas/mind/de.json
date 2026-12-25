@@ -13,6 +13,7 @@
   "idea": { "text": "Idee", "forms": { "pl": "die Ideen" }, "grammar": { "article": "die" } },
   "opinion": { "text": "Meinung", "forms": { "pl": "die Meinungen" }, "grammar": { "article": "die" } },
   "reason": { "text": "Grund", "forms": { "pl": "die Gründe" }, "grammar": { "article": "der" } },
+  "cause": { "text": "Ursache", "forms": { "pl": "die Ursachen" }, "grammar": { "article": "die" } },
   "result": { "text": "Ergebnis", "forms": { "pl": "die Ergebnisse" }, "grammar": { "article": "das" } },
   "to-believe": { "text": "glauben" },
   "to-decide": { "text": "entscheiden", "accepts": ["sich entscheiden"] },
