@@ -1,9 +1,9 @@
 ---
-name: catalog-review
-description: Review or add catalog cards, one or a handful, across all eight languages and settle on wording that mirrors and reads naturally. Use when the owner remarks on a card's wording, a translation "doesn't match" or reads too long, formal or off, an accept or form looks wrong, or a new word or phrase is suggested for the catalog, a learner's exported word suggestions included.
+name: catalog-cards
+description: Add, review, split or merge catalog cards across all eight languages, with wording that mirrors and reads naturally. Use when the owner suggests a word or phrase for the catalog or passes on a learner's word suggestions, asks whether a word deserves its own card, or remarks on a card — a translation "doesn't match" or reads too long, formal or off, an accept or form looks wrong.
 ---
 
-# Review or add a card across its languages
+# Add or review a card across its languages
 
 The rules live in `catalog/areas/README.md` (what earns a card, how it is worded, what a note may say);
 this skill is the order to apply them in.
@@ -43,8 +43,9 @@ Every file joins every pair, so each `text` is both a prompt someone reads and a
 
 Before any wording, test the card against § What earns a card.
 Lay it beside the cards that share its words (same area, compounds, phrases built on it): it must teach something they don't.
-A new word with several senses is weighed sense by sense, each its own candidate;
-one that would read like an existing card in most languages widens that card instead.
+Weigh a word with several senses sense by sense, and let the majority of the eight languages decide:
+where most have a separate word the sense is its own card, though a few say both alike;
+where most say both alike, it widens the existing card.
 A card that fails gets a proposal to widen, merge or drop it (a move back or a deletion is the owner's call) instead of a rewording.
 
 Then look at its relatives, for a reviewed card as for a new one:
@@ -56,7 +57,9 @@ Propose the missing ones that earn a card themselves.
 Render every `text` word for word into the owner's reference language (de unless the remark names another), name its device,
 and flag its drift from the concept: a rendering whose readback says something else is wrong however idiomatic.
 Where the text is another card's word, a dictionary has to list this meaning for it; an approximation leaves the language out (`catalog/README.md`).
-Read each alternate against its field too (§ How a realization is worded, the teaches and accepts list).
+Read each alternate against its field too (§ How a realization is worded, the teaches and accepts list),
+and against every other language's `text`, since it is prompted in every pair:
+one that fits only some of them is dropped, or marks a sense to split off.
 
 ## 4. Pick the common core
 
