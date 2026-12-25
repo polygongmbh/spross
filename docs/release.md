@@ -38,9 +38,9 @@ An entry lands under `## Unreleased` with the work it describes;
 `release.sh` renames that heading to `## VERSION — YYYY-MM-DD` and refuses an empty one.
 
 - A version with three or more substantial bullets opens with a `Summary:` and a `Zusammenfassung:` line: the version in one sentence, in the learner's words.
-- An entry names something new: a mode, a mini-game, a screen, an area.
+- An entry names something new: a mode, a mini-game, a screen, an area, a batch of new words.
   A refinement of what was there stays in its commit message —
-  a card added or corrected, a recording, wording, layout, look, a setting, a tolerance, a fallback, a polish.
+  a single card added or corrected, a recording, wording, layout, look, a setting, a tolerance, a fallback, a polish.
   A fix gets a line only where the learner saw something break, such as a crash or lost progress.
   A release where nothing clears this bar gets one short line per screen the learner sees changed,
   and one with a single entry adds a second for its refinements, naming what they touch ("Refinements to the memory cards.").
@@ -59,5 +59,5 @@ An entry lands under `## Unreleased` with the work it describes;
 and lands in one commit with the changelog's review, right before the cut;
 the tag's run fills it into App Store Connect, one `## <locale>` section per store language.
 It is a few short bullets, each on its own line starting with "• ",
-one per new thing the version brings;
+one per new thing the version brings, each drawn from one or more changelog entries;
 refinements never get a bullet of their own, at most one compressed closing bullet such as "• Smaller touches to reminders and the trees.".
