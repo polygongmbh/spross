@@ -76,6 +76,7 @@ struct SessionScaffold<Content: View>: View {
                 .frame(height: 10)
             if showsMuteButton { readAloudButton }
         }
+        .clearsWindowControls()
     }
 
     /// Fills along its length — across on a phone, downward in an upright system bar.
@@ -235,6 +236,7 @@ extension View {
                             action: @escaping () -> Void) -> some View {
         overlay(alignment: .topLeading) {
             SessionCloseButton(label: label, action: action)
+                .clearsWindowControls()
                 .padding(Theme.spacing.lg)
         }
     }

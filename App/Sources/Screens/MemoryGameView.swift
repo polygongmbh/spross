@@ -74,6 +74,7 @@ struct MemoryBoardView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.typeScale) private var typeScale
     @State private var game: MemoryGame
     @State private var hide: Task<Void, Never>?
     @State private var result: MemoryResult?
@@ -204,8 +205,9 @@ struct MemoryBoardView: View {
     private func cell(_ index: Int, at slot: Int, in grid: MemoryGrid) -> some View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
+        let scale = typeScale.map { CGFloat(grid.faceScale(type: $0)) } ?? 1
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, look: game.look(index: Int32(index)), faceUp: game.faceUp(index: Int32(index)), finder: finder(index), back: game.turnInk?.color ?? Theme.colors.accent, pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
+            MemoryCardFace(face: card.face, look: game.look(index: Int32(index)), faceUp: game.faceUp(index: Int32(index)), finder: finder(index), scale: scale, back: game.turnInk?.color ?? Theme.colors.accent, pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
                 .frame(width: CGFloat(grid.card), height: CGFloat(grid.cardHeight))
         }
         .buttonStyle(ChipButtonStyle())

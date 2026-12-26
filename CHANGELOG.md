@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+- On iPad, Spross fills the whole screen, with a memory board big enough for everyone around the table.
+
 ## 11.1.3 — 2026-12-25
 
 - More everyday words to talk about the world around you, from earth and roof to reason and result.

@@ -2,6 +2,7 @@ package net.spross.kern.memory
 
 import kotlin.math.max
 import kotlin.math.min
+import net.spross.kern.design.TypeScale
 
 /**
  * How a board of [MemoryGame.cards] lies in the space a window gives it:
@@ -25,6 +26,13 @@ data class MemoryGrid(
     /** The width of the largest upright card inside a card's space: how much a face can show, whichever way the card stretched. */
     val upright: Double get() = min(card, cardHeight * CARD_ASPECT)
 
+    /**
+     * How much larger a card's word and picture stand than a phone's: on a [TypeScale.tablet] they grow with the card,
+     * so the board reads from across the table.
+     */
+    fun faceScale(type: TypeScale): Double =
+        if (!type.tablet) TypeScale.NORMAL else min(card / FACE_WIDTH, cardHeight / FACE_HEIGHT).coerceIn(TypeScale.NORMAL, MAX_FACE_SCALE)
+
     companion object {
         /** A card's width over its height at its most upright and at its widest: a written face reads best wide. */
         const val CARD_ASPECT: Double = 0.75
@@ -35,6 +43,12 @@ data class MemoryGrid(
 
         /** The [upright] card a [MemorySize.roomy] board needs to be offered: one that reads at a glance. */
         const val ROOMY_CARD: Double = 72.0
+
+        /** The card a face fills at a session's own type: a picture over two lines. */
+        private const val FACE_WIDTH: Double = 104.0
+        private const val FACE_HEIGHT: Double = 84.0
+
+        private const val MAX_FACE_SCALE: Double = 2.0
 
         /** The grid for [cards] cards in [width] × [height] with [gap] between cards. */
         fun of(cards: Int, width: Double, height: Double, gap: Double): MemoryGrid {

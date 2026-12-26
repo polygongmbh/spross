@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
@@ -39,7 +40,7 @@ import net.spross.kern.memory.MemoryGame
  * On a shared board a found card wears its finder's ink and name ([MemoryGame.finderInk]).
  */
 @Composable
-internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, column: Int, size: DpSize, pop: Int, shake: Int, onFlip: () -> Unit) {
+internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, column: Int, size: DpSize, faceScale: Float, pop: Int, shake: Int, onFlip: () -> Unit) {
     val face = game.cards[index].face
     val state = game.state(index)
     val angle = CardTurn.angle(game.faceUp(index), label = "memoryFlip")
@@ -62,8 +63,8 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     val finderInk = game.finderInk(index)
     val finder = finderInk?.let { color(it, Theme.colors) }
     val finderName = game.foundBy(index)?.let { chrome.memoryName(game, it) }
-    val word = MaterialTheme.typography.titleSmall
-    val picture = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
+    val word = MaterialTheme.typography.titleSmall.scaled(faceScale)
+    val picture = (if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall).scaled(faceScale)
     val gap = Theme.spacing.xs
     // The finder's name takes the card's foot, and the face lies above it.
     val foot = if (finder != null) with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() } else 0.dp
@@ -146,6 +147,8 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         }
     }
 }
+
+private fun TextStyle.scaled(by: Float): TextStyle = copy(fontSize = fontSize * by, lineHeight = lineHeight * by)
 
 /** An emoji's line over its font size. */
 private const val EMOJI_LINE = 1.2f

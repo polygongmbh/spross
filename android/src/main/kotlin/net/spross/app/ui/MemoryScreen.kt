@@ -231,6 +231,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
             // why: layout rounds every gap and card to whole pixels, and rounding up would make a board that fits scroll.
             val gap = with(density) { Theme.spacing.sm.roundToPx().toDp() }
             val grid = boardGrid(game, maxWidth, maxHeight - header, gap)
+            val faceScale = LocalWindowTypeScale.current?.let { grid.faceScale(it).toFloat() } ?: 1f
             val card = with(density) { DpSize(floor(grid.card.dp.toPx()).toDp(), floor(grid.cardHeight.dp.toPx()).toDp()) }
             Column(Modifier.fillMaxSize().alpha(if (result == null) 1f else DIMMED_BOARD).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
                 if (shared) Box(Modifier.onSizeChanged { headerHeight = it.height }) { MemoryHeader(chrome, game) }
@@ -239,7 +240,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
                         Row(horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
                             for (slot in row) {
                                 val index = grid.slots[slot]
-                                MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), card, pops[index] ?: 0, shakes[index] ?: 0) {
+                                MemoryCell(chrome, game, index, grid.row(slot), grid.column(slot), card, faceScale, pops[index] ?: 0, shakes[index] ?: 0) {
                                     reduce(MemoryIntent.Flip(index, model.now()))
                                 }
                             }

@@ -16,7 +16,7 @@ import net.spross.kern.design.TypeScale
 // session's ([TypeScaled]), each counted from the reader's own font scale.
 
 /** The window's type scale as kern decides it; null until the window is measured. */
-private val LocalWindowTypeScale = compositionLocalOf<TypeScale?> { null }
+val LocalWindowTypeScale = compositionLocalOf<TypeScale?> { null }
 
 /** The reader's own font scale, before any window scale stepped it up. */
 private val LocalReaderFontScale = compositionLocalOf<Float?> { null }

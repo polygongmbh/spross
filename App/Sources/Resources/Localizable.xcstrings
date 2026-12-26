@@ -2100,7 +2100,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Handy ist sehr leise gestellt – mach lauter, um die Wörter zu hören."
+            "value" : "Deine Lautstärke ist fast aus – mach lauter, um die Wörter zu hören."
           }
         },
         "en" : {
@@ -5058,13 +5058,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Wörter verdeckt, allein oder mit anderen an einem Handy."
+            "value" : "Deine Wörter verdeckt, allein oder mit anderen an einem Gerät."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your words face down, alone or with friends on one phone."
+            "value" : "Your words face down, alone or with friends on one screen."
           }
         }
       }
@@ -7410,7 +7410,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save your progress to a file to restore it later or on a new phone. Import also reads word lists from Anki, Quizlet or a spreadsheet."
+            "value" : "Save your progress to a file to restore it later or on a new device. Import also reads word lists from Anki, Quizlet or a spreadsheet."
           }
         }
       }
@@ -8762,13 +8762,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieser Code passt nicht. Prüf ihn – und beide Telefone brauchen dieselbe App-Version."
+            "value" : "Dieser Code passt nicht. Prüf ihn – und beide Geräte brauchen dieselbe App-Version."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That code does not match. Check it — and both phones need the same app version."
+            "value" : "That code does not match. Check it — and both devices need the same app version."
           }
         }
       }

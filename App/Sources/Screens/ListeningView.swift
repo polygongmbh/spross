@@ -285,8 +285,10 @@ private struct ListeningScaffold<Trailing: View, Content: View>: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
-                    trailing
+                    // why: in a narrow iPad window the title shrinks, not the controls.
+                    trailing.layoutPriority(1)
                 }
+                .clearsWindowControls()
                 VolumeHint(active: true)
             }
             content

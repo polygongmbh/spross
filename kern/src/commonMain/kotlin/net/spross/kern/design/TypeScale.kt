@@ -17,6 +17,9 @@ class TypeScale(windowWidth: Double, windowHeight: Double) {
 
     val big: Boolean = min(windowWidth, windowHeight) >= BIG_WINDOW_SHORT_SIDE
 
+    /** Whether the window is a tablet's, which several players sit around. */
+    val tablet: Boolean = min(windowWidth, windowHeight) >= TABLET_SHORT_SIDE
+
     /** The factor for the app's type. */
     val app: Double = if (big) APP else NORMAL
 
@@ -26,6 +29,9 @@ class TypeScale(windowWidth: Double, windowHeight: Double) {
     companion object {
         /** The shortest side a big window has: past every phone (about 440), short of an unfolded foldable. */
         const val BIG_WINDOW_SHORT_SIDE: Double = 600.0
+
+        /** The shortest side a tablet's window has: past the iPhone Duo unfolded (669), short of the smallest iPad (744). */
+        const val TABLET_SHORT_SIDE: Double = 720.0
 
         const val NORMAL: Double = 1.0
 
