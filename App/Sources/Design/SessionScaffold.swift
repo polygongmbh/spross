@@ -137,7 +137,7 @@ struct SessionScaffold<Content: View>: View {
     /// deliberately stay outside its scope; a global sound switch, if it is ever wanted, is its own thing.
     /// A tap holds for this launch, the audio setting is the stored choice.
     private var readAloudButton: some View {
-        readAloudSwitch(inBar: false)
+        readAloudSwitch(inBar: false).buttonStyle(.plain)
     }
 
     /// In the system's bar the button takes the bar's own look rather than its circle.
@@ -149,11 +149,7 @@ struct SessionScaffold<Content: View>: View {
             if inBar {
                 icon
             } else {
-                icon
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Theme.colors.textSecondary)
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(Theme.colors.surfaceTint))
+                icon.chromeDisc()
             }
         }
         // why: ONE label, the state as the VALUE — a label that flips with the
@@ -219,13 +215,22 @@ struct SessionCloseButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: "xmark")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Theme.colors.textSecondary)
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(Theme.colors.surfaceTint))
+            Image(systemName: "xmark").chromeDisc()
         }
+        .buttonStyle(.plain)
         .accessibilityLabel(label)
+    }
+}
+
+private extension Image {
+    /// The tinted circle a run's top bar buttons are drawn in.
+    /// Their button style is plain: the automatic one adds a capsule of its own under the system's Button Shapes setting.
+    func chromeDisc() -> some View {
+        font(.subheadline.weight(.bold))
+            .foregroundStyle(Theme.colors.textSecondary)
+            .frame(width: 44, height: 44)
+            .background(Circle().fill(Theme.colors.surfaceTint))
+            .contentShape(Circle())
     }
 }
 
