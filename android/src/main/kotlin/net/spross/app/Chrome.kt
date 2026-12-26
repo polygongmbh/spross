@@ -618,6 +618,7 @@ interface Chrome {
     val memorySetupShort: String
     val memorySetupBest: String          // %s
     val memoryTurn: String               // %s
+    val memoryTurnAgain: String          // %s
     val memoryResultCleared: String      // %s
     val memoryResultRecord: String
     val memoryResultWinner: String       // %s

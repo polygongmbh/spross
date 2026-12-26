@@ -16,13 +16,15 @@ struct MemoryCardFace: View {
     /// Whether the face shows: turned, or on an open board, always (`MemoryGame.faceUp`).
     let faceUp: Bool
     var finder: Finder?
+    /// The back's color: the current player's on a shared board (`MemoryGame.turnInk`).
+    var back = Theme.colors.accent
     /// Bumped as the card's pair is found: the card springs up once its face is turned.
     var pop = 0
     /// Bumped as the card is half of a miss: the card shakes once its face is turned.
     var shake = 0
 
     var body: some View {
-        FlipCard(faceUp: faceUp) { front }
+        FlipCard(faceUp: faceUp, back: back) { front }
             .keyframeAnimator(initialValue: 1.0, trigger: pop) { content, scale in
                 content.scaleEffect(scale)
             } keyframes: { _ in

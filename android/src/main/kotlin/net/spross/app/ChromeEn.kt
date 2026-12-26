@@ -564,6 +564,7 @@ internal object ChromeEn : Chrome {
     override val memorySetupShort = "Not enough words in these languages for this board yet."
     override val memorySetupBest = "Best time: %s"
     override val memoryTurn = "%s's turn"
+    override val memoryTurnAgain = "%s, go again!"
     override val memoryResultCleared = "All pairs found in %s"
     override val memoryResultRecord = "New best time!"
     override val memoryResultWinner = "%s wins!"

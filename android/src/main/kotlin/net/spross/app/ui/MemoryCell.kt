@@ -77,6 +77,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         onClick = onFlip,
         angle = angle,
         ink = finder,
+        back = game.turnInk?.let { color(it, Theme.colors) },
         marked = !named,
         modifier = Modifier.size(size)
             .graphicsLayer {

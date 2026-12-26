@@ -5101,6 +5101,23 @@
         }
       }
     },
+    "memory.turn.again %@" : {
+      "comment" : "Memory game, shared board: the turn line right after the player found a pair, which keeps the turn theirs.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist noch mal dran!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, go again!"
+          }
+        }
+      }
+    },
     "numbers.answer.placeholder" : {
       "comment" : "a reversed task owes digits, never a language",
       "localizations" : {

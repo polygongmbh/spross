@@ -45,6 +45,8 @@ fun AnswerTile(
     angle: Float = 0f,
     /** Whose found pair this is on a shared memory board: their ink in place of the verdict's green. */
     ink: Color? = null,
+    /** The color of the back of a tile that has one; null the accent. */
+    back: Color? = null,
     /** Whether the verdict's mark shows; a tile too low for it says the verdict another way. */
     marked: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
@@ -60,7 +62,8 @@ fun AnswerTile(
     val fill by animateColorAsState(target, turnTween(), label = "tileFill")
     val markAlpha by animateFloatAsState(if (look.mark != null) 1f else 0f, turnTween(), label = "tileMark")
     val faceShows = CardTurn.faceShows(angle)
-    val container = if (faceShows) fill else CardTurn.back
+    val backInk by animateColorAsState(back ?: palette.accent, turnTween(), label = "tileBack")
+    val container = if (faceShows) fill else palette.wash(backInk)
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
@@ -89,7 +92,7 @@ fun AnswerTile(
             if (faceShows) {
                 look.mark?.takeIf { marked }?.let { MarkIcon(it, Modifier.align(Alignment.TopEnd).padding(Theme.spacing.sm).size(20.dp).alpha(markAlpha)) }
             } else {
-                CardTurn.BackMark()
+                CardTurn.BackMark(backInk)
             }
         }
     }

@@ -12,7 +12,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -144,6 +143,10 @@ private val RESULT_WIDTH = 420.dp
 internal fun Chrome.memoryName(game: MemoryGame, index: Int): String =
     game.players[index].name?.takeIf { it.isNotBlank() } ?: memoryPlayerDefault.format(index + 1)
 
+/** Whose turn it is, and whether a found pair gives them another go ([MemoryGame.goesAgain]). */
+private fun Chrome.memoryTurnLine(game: MemoryGame): String =
+    (if (game.goesAgain) memoryTurnAgain else memoryTurn).format(memoryName(game, game.turn))
+
 internal fun MemoryFace.said(): String = text ?: emoji.orEmpty()
 
 /** A board's time as "1:23". */
@@ -190,10 +193,10 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
                     runCalls += 1
                 }
                 val halves = pair.joinToString(", ") { game.cards[it].face.said() }
-                view.announceForAccessibility(
-                    if (game.players.size > 1) chrome.a11yMemoryFoundBy.format(chrome.memoryName(game, effect.player), halves)
-                    else chrome.a11yMemoryFound.format(halves),
-                )
+                val said = if (game.players.size > 1) chrome.a11yMemoryFoundBy.format(chrome.memoryName(game, effect.player), halves)
+                else chrome.a11yMemoryFound.format(halves)
+                // why: one announcement, as a second would cut the first off.
+                view.announceForAccessibility(listOfNotNull(said, chrome.memoryTurnLine(game).takeIf { game.goesAgain }).joinToString(". "))
             }
             is MemoryEffect.Passed -> view.announceForAccessibility(chrome.memoryTurn.format(chrome.memoryName(game, effect.player)))
             is MemoryEffect.Finished -> {
@@ -290,12 +293,12 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
         Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             for (index in game.players.indices) {
                 val current = index == game.turn && !game.finished
-                val tint = color(MemoryGame.ink(index), Theme.colors)
+                val fill = color(MemoryGame.ink(index), Theme.colors)
+                val tint = if (current) Palette.labelOn(MemoryGame.ink(index)).tint() else fill
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium)
-                        .background(if (current) Theme.colors.wash(tint) else Color.Transparent)
-                        .border(if (current) 2.dp else 0.dp, tint, MaterialTheme.shapes.medium)
+                        .background(if (current) fill else Color.Transparent)
                         .padding(vertical = Theme.spacing.xs)
                         .semantics(mergeDescendants = true) { },
                 ) {
@@ -309,8 +312,8 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
             }
         }
         if (!game.finished) {
-            AnimatedContent(game.turn, transitionSpec = { slideInHorizontally { it } + fadeIn() togetherWith slideOutHorizontally { -it } + fadeOut() }, label = "memoryTurn") {
-                Text(chrome.memoryTurn.format(chrome.memoryName(game, it)), style = MaterialTheme.typography.titleMedium, color = color(MemoryGame.ink(it), Theme.colors))
+            AnimatedContent(game.turn to chrome.memoryTurnLine(game), transitionSpec = { slideInHorizontally { it } + fadeIn() togetherWith slideOutHorizontally { -it } + fadeOut() }, label = "memoryTurn") { (player, line) ->
+                Text(line, style = MaterialTheme.typography.titleMedium, color = color(MemoryGame.ink(player), Theme.colors))
             }
         }
     }

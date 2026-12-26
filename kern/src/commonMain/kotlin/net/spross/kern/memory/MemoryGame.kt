@@ -43,6 +43,12 @@ data class MemoryGame(
     val players: List<MemoryPlayer> get() = setup.players
     val finished: Boolean get() = found.size * 2 == cards.size
 
+    /** Whether the turn line says the same player goes again: on a shared board from a found pair until their next miss. */
+    val goesAgain: Boolean get() = players.size > 1 && run > 0 && !finished
+
+    /** The ink the face-down cards wear on a shared board, so the board itself shows whose turn it is; null solo. */
+    val turnInk: ConfettiInk? get() = if (players.size > 1) ink(turn) else null
+
     /** The run's progress bar: one clean segment per found pair, the rest of the board still to go. */
     val progress: List<AnswerOutcome> get() = List(found.size) { AnswerOutcome.Right }
 

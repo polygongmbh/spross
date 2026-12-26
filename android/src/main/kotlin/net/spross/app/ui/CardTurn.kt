@@ -26,17 +26,13 @@ object CardTurn {
     /** Whether the face is the side showing at [angle]: short of edge-on. */
     fun faceShows(angle: Float): Boolean = angle > -90f
 
-    /** What a face-down card is filled with: the accent's wash. */
-    val back: Color
-        @Composable get() = Theme.colors.wash(Theme.colors.accent)
-
-    /** The leaf a face-down card carries on [back], centered by its card. */
+    /** The leaf a face-down card carries on its back, the wash of [ink], centered by its card. */
     @Composable
-    fun BackMark(modifier: Modifier = Modifier) {
+    fun BackMark(ink: Color, modifier: Modifier = Modifier) {
         Icon(
             SprossIcons.Leaf,
             contentDescription = null,
-            tint = Theme.colors.accent,
+            tint = ink,
             // why: the back is the side turned round, so the leaf is turned once more to read the right way.
             modifier = modifier.graphicsLayer { rotationY = 180f }.size(28.dp),
         )

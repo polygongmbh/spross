@@ -562,6 +562,7 @@ internal object ChromeDe : Chrome {
     override val memorySetupShort = "Für dieses Spielfeld gibt es in diesen Sprachen noch zu wenige Wörter."
     override val memorySetupBest = "Bestzeit: %s"
     override val memoryTurn = "%s ist dran"
+    override val memoryTurnAgain = "%s ist noch mal dran!"
     override val memoryResultCleared = "Alle Paare gefunden in %s"
     override val memoryResultRecord = "Neue Bestzeit!"
     override val memoryResultWinner = "%s gewinnt!"

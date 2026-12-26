@@ -161,10 +161,10 @@ struct MemoryBoardView: View {
                 ForEach(game.players.indices, id: \.self) { playerChip($0) }
             }
             if !game.finished {
-                Text("memory.turn \(name(Int(game.turn)))")
+                Text(game.goesAgain ? "memory.turn.again \(name(Int(game.turn)))" : "memory.turn \(name(Int(game.turn)))")
                     .font(Theme.typography.headline)
                     .foregroundStyle(MemoryGame.companion.ink(player: game.turn).color)
-                    .id(game.turn)
+                    .id("\(game.turn) \(game.goesAgain)")
                     .transition(.push(from: .trailing))
             }
         }
@@ -172,7 +172,7 @@ struct MemoryBoardView: View {
 
     private func playerChip(_ index: Int) -> some View {
         let current = index == Int(game.turn) && !game.finished
-        let ink = MemoryGame.companion.ink(player: Int32(index)).color
+        let ink = MemoryGame.companion.ink(player: Int32(index))
         let crowned = game.players.count > 1 && game.winners.contains(KotlinInt(value: Int32(index)))
         return VStack(spacing: Theme.spacing.xs) {
             Text(verbatim: crowned ? "👑 \(name(index))" : name(index))
@@ -183,16 +183,12 @@ struct MemoryBoardView: View {
                 .contentTransition(.numericText(value: Double(game.scores[index].intValue)))
         }
         .scaleEffect(current ? 1.05 : 1)
-        .foregroundStyle(ink)
+        .foregroundStyle(current ? ink.label : ink.color)
         .padding(.vertical, Theme.spacing.xs)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                .fill(ink.opacity(current ? Palette.shared.WASH : 0))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                .strokeBorder(ink, lineWidth: current ? 2 : 0)
+                .fill(ink.color.opacity(current ? 1 : 0))
         )
         .accessibilityElement(children: .combine)
     }
@@ -209,7 +205,7 @@ struct MemoryBoardView: View {
         let card = game.cards[index]
         let state = game.state(index: Int32(index))
         return Button { reduce(MemoryIntent.Flip(index: Int32(index), atMillis: Date().epochMillis)) } label: {
-            MemoryCardFace(face: card.face, look: game.look(index: Int32(index)), faceUp: game.faceUp(index: Int32(index)), finder: finder(index), pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
+            MemoryCardFace(face: card.face, look: game.look(index: Int32(index)), faceUp: game.faceUp(index: Int32(index)), finder: finder(index), back: game.turnInk?.color ?? Theme.colors.accent, pop: pops[index] ?? 0, shake: shakes[index] ?? 0)
                 .frame(width: CGFloat(grid.card), height: CGFloat(grid.cardHeight))
         }
         .buttonStyle(ChipButtonStyle())
@@ -328,7 +324,10 @@ struct MemoryBoardView: View {
                 let said = game.players.count > 1
                     ? String(format: ChromeStrings.string("a11y.memory.foundBy %@ %@", locale: locale), name(Int(matched.player)), halves)
                     : String(format: ChromeStrings.string("a11y.memory.found %@", locale: locale), halves)
-                AccessibilityNotification.Announcement(said).post()
+                // why: one announcement, as a second would cut the first off.
+                let again = game.goesAgain
+                    ? String(format: ChromeStrings.string("memory.turn.again %@", locale: locale), name(Int(matched.player))) : nil
+                AccessibilityNotification.Announcement([said, again].compactMap(\.self).joined(separator: ". ")).post()
             case .passed(let passed):
                 AccessibilityNotification.Announcement(
                     String(format: ChromeStrings.string("memory.turn %@", locale: locale), name(Int(passed.player)))

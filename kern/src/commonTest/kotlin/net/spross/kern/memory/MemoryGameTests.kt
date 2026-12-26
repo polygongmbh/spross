@@ -244,11 +244,15 @@ class MemoryGameTests {
         assertTrue(miss.delayMs < MemoryGame.MISS_SHOWN_MS)
     }
 
+    /** The finder of a pair goes again, until a miss passes the turn. */
     @Test
     fun aFoundPairKeepsTheTurn() {
         val game = game(pair)
         val played = flip(game, 0, game.partnerOf(0)).game
         assertEquals(0, played.turn)
+        assertTrue(played.goesAgain)
+        val next = played.cards.indices.first { played.state(it) == MemoryCardState.Down }
+        assertFalse(flip(played, next, played.strangerOf(next)).game.goesAgain)
         assertEquals(listOf(1, 0), played.scores)
         assertEquals(MemoryCardState.Found, played.state(0))
     }

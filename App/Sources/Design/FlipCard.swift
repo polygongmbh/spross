@@ -6,6 +6,8 @@ import SprossKern
 /// The face sets the card's size; with Reduce Motion the face simply changes.
 struct FlipCard<Front: View>: View {
     let faceUp: Bool
+    /// The back's color.
+    var back = Theme.colors.accent
     @ViewBuilder let front: Front
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -15,7 +17,7 @@ struct FlipCard<Front: View>: View {
         front
             .opacity(faceUp ? 1 : 0)
             .background {
-                CardBack()
+                CardBack(ink: back)
                     .rotation3DEffect(.degrees(reduceMotion ? 0 : 180), axis: (x: 0, y: 1, z: 0))
                     .opacity(faceUp ? 0 : 1)
             }
@@ -24,13 +26,15 @@ struct FlipCard<Front: View>: View {
     }
 }
 
-/// A face-down card: the accent's wash over the card surface, with a leaf.
+/// A face-down card: the wash of `ink` over the card surface, with a leaf.
 struct CardBack: View {
+    let ink: Color
+
     var body: some View {
         RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-            .fill(Theme.colors.accent.opacity(Palette.shared.WASH))
+            .fill(ink.opacity(Palette.shared.WASH))
             .background(Theme.colors.surface, in: RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous))
-            .overlay(Image(systemName: "leaf").font(.title2).foregroundStyle(Theme.colors.accent))
+            .overlay(Image(systemName: "leaf").font(.title2).foregroundStyle(ink))
     }
 }
 
