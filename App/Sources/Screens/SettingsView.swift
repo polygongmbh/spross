@@ -10,9 +10,8 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             BoxSettingsSection(model: model)
-                .padding(Theme.spacing.xl)
+                .padding(.vertical, Theme.spacing.xl)
         }
-        .readableColumn()
         .background(Theme.colors.background.ignoresSafeArea())
         .toolbarBackground(.hidden, for: .navigationBar)
     }

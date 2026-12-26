@@ -162,7 +162,7 @@ fun BackupSetting(model: AppModel, catalog: Catalog, target: String) {
 
 /**
  * The write step behind both the manual export button here and the auto-save offered
- * ahead of a reset in [BoxSettingsSection] — one place that opens the stream and encodes
+ * ahead of a reset in [LanguageSettings] — one place that opens the stream and encodes
  * the JSON, so the two callers can't drift on how a backup file is written.
  */
 internal suspend fun writeBackupJson(

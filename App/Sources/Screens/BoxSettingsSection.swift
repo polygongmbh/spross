@@ -6,65 +6,96 @@ import SprossKern
 /// read-aloud source (`SettingsAudioRow`, only where the language has a sound), and the reset of this language's box;
 /// then practice reminders (`SettingsRemindersRow`), learner name, sync (`SyncRow`), the backup (`BackupRow`) and the tour beneath it.
 /// The profile persists in UserDefaults + the box document.
+/// One column, or in a split window the language beside the rest.
 struct BoxSettingsSection: View {
     let model: AppModel
 
+    @Environment(\.windowPanes) private var panes
     @State private var confirmingReset = false
     @State private var pendingResetExport: BackupFile?
     /// A pick whose learning language has no box on this device yet, waiting on its level.
     @State private var pendingTarget: PendingTarget?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.lg) {
-            Text("settings.title")
-                .font(Theme.typography.hero)
-                .foregroundStyle(Theme.colors.textPrimary)
-
-            VStack(alignment: .leading, spacing: Theme.spacing.lg) {
-                profileRow
-                Divider().overlay(Theme.colors.separator)
-                PlacementSettingsRow(model: model)
-                // why: nothing can say this language — a row whose every option is silence
-                // is not a choice, and both "on" segments would promise a sound that
-                // cannot be made.
-                if !SettingsAudioRow.sources(model).silent {
-                    Divider().overlay(Theme.colors.separator)
-                    SettingsAudioRow(model: model)
-                }
-                Divider().overlay(Theme.colors.separator)
-                resetRow
-            }
-            .panelSurface()
-            .paneSheet(item: $pendingTarget) { pending in
-                PlacementStartSheet(model: model, source: pending.next.source, target: pending.target) { pick in
-                    switchPair(to: pending.next, placement: pick)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: Theme.spacing.lg) {
-                SettingsRemindersRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                LearnerNameRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                if SyncProtocol.shared.DEFAULT_BASE_URL != nil {
-                    SyncRow(model: model)
-                    Divider().overlay(Theme.colors.separator)
-                }
-                BackupRow(model: model)
-                Divider().overlay(Theme.colors.separator)
-                Button {
-                    model.showTour()
-                } label: {
-                    LinkLabel("settings.tour", icon: "sparkles")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-            .panelSurface()
-
-            SettingsAboutFooter(model: model)
+        let split = panes?.split == true
+        // why: one layout switching its axis keeps both blocks in place, so an open sheet survives a fold.
+        let layout = split
+            ? AnyLayout(HStackLayout(alignment: .top, spacing: panes?.gutter))
+            : AnyLayout(VStackLayout(spacing: Theme.spacing.lg))
+        layout {
+            block(in: split ? panes?.leading : nil) { language }
+            block(in: split ? panes?.trailing : nil) { general }
         }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    /// A block of cards: the pane's readable column, or the whole width.
+    private func block<Content: View>(in pane: WindowPanes.Pane?, @ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: Theme.spacing.lg) { content() }
+            // why: side by side, a block is otherwise given a line too little and cuts its hint off.
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Theme.spacing.xl)
+            .frame(maxWidth: pane?.columnWidth ?? .infinity)
+            .frame(width: pane?.width)
+    }
+
+    // MARK: Blocks
+
+    /// The title and the language learned.
+    @ViewBuilder
+    private var language: some View {
+        Text("settings.title")
+            .font(Theme.typography.hero)
+            .foregroundStyle(Theme.colors.textPrimary)
+
+        VStack(alignment: .leading, spacing: Theme.spacing.lg) {
+            profileRow
+            Divider().overlay(Theme.colors.separator)
+            PlacementSettingsRow(model: model)
+            // why: nothing can say this language — a row whose every option is silence
+            // is not a choice, and both "on" segments would promise a sound that
+            // cannot be made.
+            if !SettingsAudioRow.sources(model).silent {
+                Divider().overlay(Theme.colors.separator)
+                SettingsAudioRow(model: model)
+            }
+            Divider().overlay(Theme.colors.separator)
+            resetRow
+        }
+        .panelSurface()
+        .paneSheet(item: $pendingTarget) { pending in
+            PlacementStartSheet(model: model, source: pending.next.source, target: pending.target) { pick in
+                switchPair(to: pending.next, placement: pick)
+            }
+        }
+    }
+
+    /// Reminders, name, sync, backup and the tour, with the footer under them.
+    @ViewBuilder
+    private var general: some View {
+        VStack(alignment: .leading, spacing: Theme.spacing.lg) {
+            SettingsRemindersRow(model: model)
+            Divider().overlay(Theme.colors.separator)
+            LearnerNameRow(model: model)
+            Divider().overlay(Theme.colors.separator)
+            if SyncProtocol.shared.DEFAULT_BASE_URL != nil {
+                SyncRow(model: model)
+                Divider().overlay(Theme.colors.separator)
+            }
+            BackupRow(model: model)
+            Divider().overlay(Theme.colors.separator)
+            Button {
+                model.showTour()
+            } label: {
+                LinkLabel("settings.tour", icon: "sparkles")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .panelSurface()
+
+        SettingsAboutFooter(model: model)
     }
 
     // MARK: Rows

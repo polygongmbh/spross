@@ -50,16 +50,15 @@ import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.store.BoxBackup
 
 /**
- * What the settings hold: which pair is being learned, whether words are read aloud,
- * the one destructive door, reminders, name and sync with the backup beneath it —
- * plus the way to who spoke the recordings.
+ * The settings of the language: which pair is being learned, its level, whether words are read aloud
+ * and the one destructive door.
  *
  * Neither picker hides the other's pick: choosing the language the OTHER side holds SWAPS
  * them wherever that swapped pair is one the catalog can teach ([LanguageChoices]), so a
  * pair set backwards is fixed in one move rather than two.
  */
 @Composable
-fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
+fun LanguageSettings(model: AppModel, catalog: Catalog, box: BoxState) {
     val chrome = model.chrome
     var confirmingReset by remember { mutableStateOf(false) }
     val resolver = LocalContext.current.contentResolver
@@ -98,79 +97,67 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
     model.voiceRevision
     val audioSources = model.audioSources(box.joinStamp.target)
 
-    Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
-        Panel {
-            Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
-                LanguageMenu(
-                    title = chrome.settingsKnownTitle,
-                    selected = selection.source,
-                    choices = catalog.coveredSources(),
-                    catalog = catalog,
-                    modifier = Modifier.weight(1f),
-                    enabled = !model.switchingLanguage,
-                    // The guard the whole picker rests on: only a language the catalog
-                    // DECLARES may be asked about its targets, so the rows come from
-                    // `coveredSources` and never from a device locale.
-                    onPick = { apply(LanguageChoices.pickSource(catalog, selection, it)) },
-                )
-                LanguageMenu(
-                    title = chrome.settingsLearningTitle,
-                    selected = selection.target ?: selection.source,
-                    choices = targets,
-                    catalog = catalog,
-                    modifier = Modifier.weight(1f),
-                    enabled = !model.switchingLanguage,
-                    onPick = { apply(LanguageChoices.pickTarget(selection, it)) },
-                )
-            }
-            // why: the re-join and box walk behind a pick take a beat — said here rather
-            // than left silent, so a second tap while it settles reads as "still working"
-            // and not as the row having ignored the first one.
-            if (model.switchingLanguage) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                    SettingHint(chrome.settingsProfileSwitching)
-                }
-            }
-            PlacementSetting(model, box)
-            // why: nothing can say this language — a row whose every option is silence is not a
-            // choice, and the two "on" segments would both promise a sound that cannot be made.
-            if (!audioSources.silent) {
-                ReadAloudSetting(model, box.joinStamp.target, targetName)
-            } else if (model.hasVoiceGap(box.joinStamp.target)) {
-                VoiceGapLink(model, box.joinStamp.target, targetName)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-                TextButton(
-                    onClick = {
-                        if (BoxBackup.offeredBeforeReset(model.numbers.stats)) {
-                            resetExport.launch(
-                                BoxBackup.fileName(box.joinStamp.target, model.now(), model.tz()) + ".json",
-                            )
-                        } else {
-                            confirmingReset = true
-                        }
-                    },
-                    contentPadding = SETTINGS_BUTTON_PADDING,
-                ) {
-                    SettingButtonLabel(SprossIcons.Reset, chrome.settingsResetButton.format(targetName), Theme.colors.wrong)
-                }
-                SettingHint(chrome.settingsResetHint.format(targetName))
+    Panel {
+        Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.lg)) {
+            LanguageMenu(
+                title = chrome.settingsKnownTitle,
+                selected = selection.source,
+                choices = catalog.coveredSources(),
+                catalog = catalog,
+                modifier = Modifier.weight(1f),
+                enabled = !model.switchingLanguage,
+                // The guard the whole picker rests on: only a language the catalog
+                // DECLARES may be asked about its targets, so the rows come from
+                // `coveredSources` and never from a device locale.
+                onPick = { apply(LanguageChoices.pickSource(catalog, selection, it)) },
+            )
+            LanguageMenu(
+                title = chrome.settingsLearningTitle,
+                selected = selection.target ?: selection.source,
+                choices = targets,
+                catalog = catalog,
+                modifier = Modifier.weight(1f),
+                enabled = !model.switchingLanguage,
+                onPick = { apply(LanguageChoices.pickTarget(selection, it)) },
+            )
+        }
+        // why: the re-join and box walk behind a pick take a beat — said here rather
+        // than left silent, so a second tap while it settles reads as "still working"
+        // and not as the row having ignored the first one.
+        if (model.switchingLanguage) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                SettingHint(chrome.settingsProfileSwitching)
             }
         }
-        Panel {
-            ReminderSetting(model)
-            LearnerNameSetting(model)
-            if (SyncProtocol.DEFAULT_BASE_URL != null) SyncSetting(model)
-            BackupSetting(model, catalog, box.joinStamp.target)
-            TextButton(onClick = { model.showTour() }, contentPadding = SETTINGS_BUTTON_PADDING) {
-                SettingButtonLabel(SprossIcons.Book, chrome.settingsTour)
-            }
+        PlacementSetting(model, box)
+        // why: nothing can say this language — a row whose every option is silence is not a
+        // choice, and the two "on" segments would both promise a sound that cannot be made.
+        if (!audioSources.silent) {
+            ReadAloudSetting(model, box.joinStamp.target, targetName)
+        } else if (model.hasVoiceGap(box.joinStamp.target)) {
+            VoiceGapLink(model, box.joinStamp.target, targetName)
         }
-        AboutFooter(model)
+        Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
+            TextButton(
+                onClick = {
+                    if (BoxBackup.offeredBeforeReset(model.numbers.stats)) {
+                        resetExport.launch(
+                            BoxBackup.fileName(box.joinStamp.target, model.now(), model.tz()) + ".json",
+                        )
+                    } else {
+                        confirmingReset = true
+                    }
+                },
+                contentPadding = SETTINGS_BUTTON_PADDING,
+            ) {
+                SettingButtonLabel(SprossIcons.Reset, chrome.settingsResetButton.format(targetName), Theme.colors.wrong)
+            }
+            SettingHint(chrome.settingsResetHint.format(targetName))
+        }
     }
 
     asking?.let { (source, target) ->
@@ -206,6 +193,20 @@ fun BoxSettingsSection(model: AppModel, catalog: Catalog, box: BoxState) {
                 TextButton(onClick = { confirmingReset = false }) { Text(chrome.commonCancel) }
             },
         )
+    }
+}
+
+/** The settings beside the language: reminders, name and sync, with the backup and the tour beneath them. */
+@Composable
+fun GeneralSettings(model: AppModel, catalog: Catalog, box: BoxState) {
+    Panel {
+        ReminderSetting(model)
+        LearnerNameSetting(model)
+        if (SyncProtocol.DEFAULT_BASE_URL != null) SyncSetting(model)
+        BackupSetting(model, catalog, box.joinStamp.target)
+        TextButton(onClick = { model.showTour() }, contentPadding = SETTINGS_BUTTON_PADDING) {
+            SettingButtonLabel(SprossIcons.Book, model.chrome.settingsTour)
+        }
     }
 }
 
