@@ -550,6 +550,7 @@ internal object ChromeEn : Chrome {
     override val memorySubtitle = "Your words face down, alone or with friends on one screen."
     override val memorySetupPlayers = "Players"
     override val memorySetupFaces = "Cards"
+    override val memorySetupSize = "Cards on the Table"
     override val memoryFacesWords = "Words Only"
     override val memoryFacesWordsWithPictures = "With Pictures"
     override val memoryFacesPictures = "Word and Picture"

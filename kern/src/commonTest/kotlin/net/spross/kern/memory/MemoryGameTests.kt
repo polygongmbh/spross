@@ -74,8 +74,8 @@ class MemoryGameTests {
 
     @Test
     fun noTwoWordsOnABoardShareAFace() {
-        val twins = (1..10).map { Box.word(it) } + (11..20).map { n ->
-            Box.word(n).copy(target = Realization("sw", "t${n - 10}"))
+        val twins = (1..15).map { Box.word(it) } + (16..30).map { n ->
+            Box.word(n).copy(target = Realization("sw", "t${n - 15}"))
         }
         val game = assertNotNull(MemoryPool.of(null, box(cards = twins)).deal(setup(), seed = 3))
         val texts = game.cards.groupBy { it.face.text }.values
@@ -84,19 +84,19 @@ class MemoryGameTests {
 
     @Test
     fun pictureFacesTakeOnlyWordsWhosePictureDepictsThem() {
-        val cards = (1..12).map { n -> Box.word(n).copy(emoji = "🍎$n", depicts = n <= 6) }
+        val cards = (1..24).map { n -> Box.word(n).copy(emoji = "🍎$n", depicts = n <= 12) }
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
-        assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
+        assertEquals((1..12).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
         assertEquals(listOf(MemorySize.Small), pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Pictures, MemorySize.entries))
     }
 
     @Test
     fun wordsWithPicturesTakeOnlyWordsThatHaveOne() {
-        val cards = (1..12).map { n -> Box.word(n).copy(emoji = if (n <= 6) "🍎$n" else null) }
+        val cards = (1..24).map { n -> Box.word(n).copy(emoji = if (n <= 12) "🍎$n" else null) }
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.WordsWithPictures), seed = 2))
-        assertEquals((1..6).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
+        assertEquals((1..12).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
     }
 
     /** A German owner's table reading English: every pair is the Swahili word and its English translation. */
@@ -110,18 +110,18 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aLargeWindowOffersRoomyBoardsHoweverItIsHeld() {
+    fun aLargeWindowOffersLargerBoardsHoweverItIsHeld() {
         val phone = MemorySize.offered(width = 320.0, height = 560.0, gap = 8.0)
         val foldable = MemorySize.offered(width = 669.0, height = 951.0, gap = 8.0)
-        assertTrue(phone.none { it.roomy })
-        assertEquals(MemorySize.entries, foldable)
+        assertEquals(listOf(MemorySize.Small), phone)
+        assertTrue(MemorySize.Large in foldable)
         assertEquals(foldable, MemorySize.offered(width = 951.0, height = 669.0, gap = 8.0))
     }
 
     /** 12 cards stand 3 × 4 and lie 4 × 3, each card keeping its neighbors: the last column becomes the first row. */
     @Test
     fun aWideWindowTurnsTheBoardAQuarter() {
-        val cards = MemorySize.Small.pairs * 2
+        val cards = 12
         val upright = MemoryGrid.of(cards, width = 600.0, height = 900.0, gap = 8.0)
         val turned = MemoryGrid.of(cards, width = 900.0, height = 600.0, gap = 8.0)
         assertEquals(3, upright.columns)
@@ -133,7 +133,7 @@ class MemoryGameTests {
     /** The same card shows a larger face on a tablet, and a phone's own on a phone. */
     @Test
     fun aTabletsCardsShowLargerFaces() {
-        val grid = MemoryGrid.of(MemorySize.Huge.pairs * 2, width = 960.0, height = 1160.0, gap = 8.0)
+        val grid = MemoryGrid.of(MemorySize.Medium.cards, width = 960.0, height = 1160.0, gap = 8.0)
         assertTrue(grid.faceScale(TypeScale(windowWidth = 1024.0, windowHeight = 1366.0)) > 1.0)
         assertEquals(1.0, grid.faceScale(TypeScale(windowWidth = 402.0, windowHeight = 874.0)))
     }
@@ -183,14 +183,14 @@ class MemoryGameTests {
     @Test
     fun anAreaDealsItsOwnWords() {
         val game = assertNotNull(MemoryPool.of(null, grown()).deal(setup(deck = MemoryDeck.Area("food")), seed = 4))
-        assertTrue(game.words().all { it.drop(1).toInt() in 11..20 })
+        assertTrue(game.words().containsAll((11..20).map { Box.id(it) }))
     }
 
     /** An area filling most of the board fills the rest with the met words, then the words the box would introduce next. */
     @Test
     fun aShortAreaFillsFromTheRestOfTheBox() {
-        val cards = (1..4).map { Box.word(it, area = "small") } + (5..20).map { Box.word(it) }
-        val game = assertNotNull(MemoryPool.of(null, box(cards = cards, met = 6)).deal(setup(deck = MemoryDeck.Area("small")), seed = 3))
+        val cards = (1..7).map { Box.word(it, area = "small") } + (8..20).map { Box.word(it) }
+        val game = assertNotNull(MemoryPool.of(null, box(cards = cards, met = 9)).deal(setup(deck = MemoryDeck.Area("small")), seed = 3))
         assertEquals((1..MemorySize.Small.pairs).map { Box.id(it) }.toSet(), game.words())
     }
 
@@ -223,14 +223,28 @@ class MemoryGameTests {
     fun theMetDeckLeavesUnmetWordsOut() {
         val pool = MemoryPool.of(null, box(met = 4))
         assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
-        assertEquals(MemorySize.entries, pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
+        assertTrue(MemorySize.DEFAULT in pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
     }
 
-    /** A board takes the largest size its words fill: nine words fill eight pairs. */
+    /** A board takes the largest size its words fill: fourteen words fill twelve pairs. */
     @Test
     fun aBoardTakesTheLargestSizeItsWordsFill() {
-        val pool = MemoryPool.of(null, box(words = 9))
-        assertEquals(MemorySize.Medium, pool.fitted(setup(deck = MemoryDeck.Everything), MemorySize.entries)?.size)
+        val pool = MemoryPool.of(null, box(words = 14))
+        assertEquals(MemorySize.Small, pool.fitted(setup(deck = MemoryDeck.Everything), MemorySize.entries)?.size)
+    }
+
+    /** A board larger than the default is dealt only once picked, and the next game opens on it. */
+    @Test
+    fun aLargerBoardIsThePlayersToPick() {
+        val pool = MemoryPool.of(null, box(words = 60))
+        val all = setup(deck = MemoryDeck.Everything)
+        assertEquals(MemorySize.DEFAULT, pool.fitted(all, MemorySize.entries)?.size)
+        val larger = pool.boards(all, MemorySize.entries).last()
+        val picked = assertNotNull(pool.fitted(all.copy(size = larger), MemorySize.entries))
+        assertEquals(larger, picked.size)
+        assertEquals(larger, MemorySetup.opening(pool, picked.remembered).size)
+        val phone = MemorySize.offered(width = 402.0, height = 874.0, gap = 8.0)
+        assertTrue(pool.boards(all, phone).isEmpty())
     }
 
     /** Laying the board open turns word-with-picture faces, whose halves match at sight, to word and picture. */
@@ -342,11 +356,12 @@ class MemoryGameTests {
     @Test
     fun aSharedBoardKeepsNoRecordAndATieIsShared() {
         var game = game(pair)
-        // Player 1 finds three pairs, misses once, and player 2 finds the other three.
+        // Player 1 finds half the pairs, misses once, and player 2 finds the other half.
+        val half = game.cards.size / 4
         var found = 0
         for (i in game.cards.indices) {
             if (game.state(i) == MemoryCardState.Found) continue
-            if (found == 3) game = flip(game, i, game.strangerOf(i)).game.let { MemoryGames.reduce(it, MemoryIntent.Hide).game }
+            if (found == half) game = flip(game, i, game.strangerOf(i)).game.let { MemoryGames.reduce(it, MemoryIntent.Hide).game }
             val reduction = flip(game, i, game.partnerOf(i))
             game = reduction.game
             found++

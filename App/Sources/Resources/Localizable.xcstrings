@@ -5036,6 +5036,23 @@
         }
       }
     },
+    "memory.setup.size" : {
+      "comment" : "Memory game setup, large screens only: how many cards the board holds, beside the numbers to pick from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten auf dem Tisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards on the Table"
+          }
+        }
+      }
+    },
     "memory.setup.translation" : {
       "comment" : "Memory game setup: the menu picking the one language every translation on the board is in.",
       "localizations" : {

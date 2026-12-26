@@ -3,7 +3,8 @@ import SprossKern
 
 /// What a memory game is played with: how many players and their names, then the faces, which bring their own words (`MemoryPool.facing`),
 /// the translation and the words.
-/// The board is always the largest the words fill in this window (`MemoryPool.fitted`); which faces, decks and languages there are is kern's.
+/// The board is the largest the words fill in this window (`MemoryPool.fitted`), with larger ones to pick where they fit (`MemoryPool.boards`);
+/// which faces, decks and languages there are is kern's.
 struct MemorySetupView: View {
     let model: AppModel
     let pool: MemoryPool
@@ -16,6 +17,7 @@ struct MemorySetupView: View {
 
     var body: some View {
         let game = pool.fitted(setup: setup, offered: offered)
+        let boards = pool.boards(setup: setup, offered: offered)
         return Form {
             Section {
                 LabeledContent("memory.setup.players") {
@@ -36,6 +38,15 @@ struct MemorySetupView: View {
                                     preview: pool.preview(translation: setup.translation, faces: option) ?? [],
                                     selected: option == setup.faces) { faces.wrappedValue = option }
                         .disabled(!fillable.contains(option) && option != setup.faces)
+                }
+                if let game, !boards.isEmpty {
+                    LabeledContent("memory.setup.size") {
+                        Picker("memory.setup.size", selection: size(of: game)) {
+                            ForEach(boards, id: \.self) { Text(verbatim: "\($0.cards)").tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                    }
                 }
                 if setup.faces != .pictures {
                     Picker("memory.setup.translation", selection: translation) {
@@ -72,6 +83,11 @@ struct MemorySetupView: View {
             .disabled(game == nil)
             .padding(Theme.spacing.lg)
         }
+    }
+
+    private func size(of game: MemorySetup) -> Binding<MemorySize> {
+        Binding(get: { game.size },
+                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched, open: setup.open) })
     }
 
     private var offered: [MemorySize] {

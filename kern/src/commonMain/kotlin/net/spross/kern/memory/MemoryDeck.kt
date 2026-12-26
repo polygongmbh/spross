@@ -74,17 +74,22 @@ sealed class MemoryDeck {
 
 /**
  * How many pairs a board holds; how its grid lies is the window's ([MemoryGrid]).
- * The [roomy] boards are offered only where their cards read at a glance ([offered]): on a phone they would not.
+ * A window offers those whose cards read at a glance, the smallest where none do ([offered]).
+ * A board is the largest up to [DEFAULT]; the ones past it are the player's to pick ([MemoryPool.boards]).
  */
-enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
-    Small(6),
-    Medium(8),
-    Large(10),
-    ExtraLarge(12, roomy = true),
-    Huge(15, roomy = true),
+enum class MemorySize(val pairs: Int) {
+    Small(12),
+    Medium(15),
+    Large(21),
+    Huge(27),
     ;
 
+    val cards: Int get() = pairs * 2
+
     companion object {
+        /** The largest board dealt unasked. */
+        val DEFAULT: MemorySize = Medium
+
         /** What a run's frame and the system's bars take off a window's width and height around an upright board. */
         private const val FRAME_WIDTH: Double = 32.0
         private const val FRAME_HEIGHT: Double = 160.0
@@ -97,7 +102,8 @@ enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
         fun offered(width: Double, height: Double, gap: Double): List<MemorySize> {
             val across = minOf(width, height) - FRAME_WIDTH
             val down = maxOf(width, height) - FRAME_HEIGHT
-            return entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, across, down, gap).upright >= MemoryGrid.ROOMY_CARD }
+            return entries.filter { MemoryGrid.of(it.cards, across, down, gap).upright >= MemoryGrid.READABLE_CARD }
+                .ifEmpty { listOf(Small) }
         }
     }
 }
@@ -131,10 +137,10 @@ data class MemorySetup(
 
     /**
      * The table as the device keeps it under [TABLE_KEY] once a board is dealt, for [opening] to seat again:
-     * the seat count ([seats]), then every name, the seated ones first.
+     * the seat count ([seats]) with the board's pairs, then every name, the seated ones first.
      */
     val remembered: String
-        get() = (listOf(seats.toString()) + (players + benched).map { it.name.orEmpty().replace('\n', ' ').trim() })
+        get() = (listOf("$seats ${size.pairs}") + (players + benched).map { it.name.orEmpty().replace('\n', ' ').trim() })
             .joinToString("\n")
 
     companion object {
@@ -145,15 +151,17 @@ data class MemorySetup(
 
         /**
          * The game Home opens on: the last dealt table ([remembered]; the owner alone before the first),
-         * translations in the owner's known language, words with pictures from every word, the smallest board.
+         * translations in the owner's known language, words with pictures from every word.
          */
         fun opening(pool: MemoryPool, remembered: String? = null): MemorySetup {
             val faces = MemoryFaces.WordsWithPictures
             val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, faces, MemorySize.Small, faces.deck)
             val lines = remembered?.split('\n') ?: return solo
-            val count = lines.first().toIntOrNull() ?: return solo
+            val table = lines.first().split(' ').map { it.toIntOrNull() }
+            val count = table.first() ?: return solo
+            val size = MemorySize.entries.find { it.pairs == table.getOrNull(1) } ?: solo.size
             val names = lines.drop(1).take(MAX_PLAYERS).map { MemoryPlayer(it.trim().ifEmpty { null }) }
-            return pool.seating(solo.copy(players = emptyList(), benched = names), count)
+            return pool.seating(solo.copy(players = emptyList(), benched = names, size = size), count)
         }
     }
 }
@@ -246,9 +254,14 @@ class MemoryPool internal constructor(
         return if (seated.open && !seated.faces.playsOpen) facing(seated, MemoryFaces.Pictures) else seated
     }
 
-    /** [setup] on the largest board among [offered] its words fill; null where they fill none. */
+    /** [setup] on the largest board among [offered] its words fill, past [MemorySize.DEFAULT] only up to the picked one; null where they fill none. */
     fun fitted(setup: MemorySetup, offered: List<MemorySize>): MemorySetup? =
-        sizes(setup.deck, setup.translation, setup.faces, offered).lastOrNull()?.let { setup.copy(size = it) }
+        sizes(setup.deck, setup.translation, setup.faces, offered)
+            .lastOrNull { it <= maxOf(setup.size, MemorySize.DEFAULT) }?.let { setup.copy(size = it) }
+
+    /** The boards among [offered] to pick from: [MemorySize.DEFAULT] and the larger ones [setup]'s words fill; empty where there is no larger one. */
+    fun boards(setup: MemorySetup, offered: List<MemorySize>): List<MemorySize> =
+        sizes(setup.deck, setup.translation, setup.faces, offered).filter { it >= MemorySize.DEFAULT }.takeIf { it.size > 1 }.orEmpty()
 
     /** Whether enough words are met for a game of them alone to feel like the owner's own. */
     private val metReady: Boolean get() = met.size >= MET_MINIMUM

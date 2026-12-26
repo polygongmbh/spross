@@ -5,6 +5,7 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 ## Unreleased
 
 - On iPad, Spross fills the whole screen, with a memory board big enough for everyone around the table.
+- Memory boards start at 24 cards, and large screens let you pick up to 54 for a real challenge.
 
 ## 11.1.3 — 2026-12-25
 

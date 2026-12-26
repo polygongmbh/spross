@@ -44,6 +44,7 @@ Nothing wears a prefix one scope wider than what it serves.
   and every face speaks its word on flip, so a guest's turn is exposure too.
   A board opens on the area in practice, so its words belong together and its share of new words shows how far the area has come;
   the setup also deals any other area, the met words, the shaky and upcoming ones, or every word of the pair (`MemoryDeck`).
+  Nobody picks a size on a phone; a screen with room for more offers larger boards, for a table that wants a longer game (`MemoryPool.boards`).
 - **A step of the ladder is a Sprosse in EVERY interface language**, plural Sprossen:
   it is the brand word,
   so English chrome says "Sprosse 5".

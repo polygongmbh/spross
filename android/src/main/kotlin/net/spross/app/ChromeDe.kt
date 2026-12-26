@@ -548,6 +548,7 @@ internal object ChromeDe : Chrome {
     override val memorySubtitle = "Deine Wörter verdeckt, allein oder mit anderen an einem Gerät."
     override val memorySetupPlayers = "Spieler"
     override val memorySetupFaces = "Karten"
+    override val memorySetupSize = "Karten auf dem Tisch"
     override val memoryFacesWords = "Nur Wörter"
     override val memoryFacesWordsWithPictures = "Mit Bildern"
     override val memoryFacesPictures = "Wort und Bild"

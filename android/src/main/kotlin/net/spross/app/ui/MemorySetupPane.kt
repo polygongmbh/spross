@@ -65,7 +65,8 @@ import net.spross.kern.memory.MemorySize
 /**
  * What a memory game is played with: how many players and their names, then the faces, which bring their own words ([MemoryPool.facing]),
  * the translation and the words.
- * The board is always the largest the words fill among [offered] ([MemoryPool.fitted]); which faces, decks and languages there are is kern's.
+ * The board is the largest the words fill among [offered] ([MemoryPool.fitted]), with larger ones to pick where they fit ([MemoryPool.boards]);
+ * which faces, decks and languages there are is kern's.
  */
 @Composable
 internal fun MemorySetupPane(
@@ -114,6 +115,13 @@ internal fun MemorySetupPane(
                 chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(),
                 selected = faces == setup.faces, enabled = faces in fillable || faces == setup.faces, modifier = modifier,
             ) { onChange(pool.facing(setup, faces)) }
+        }
+        val boards = pool.boards(setup, offered)
+        if (game != null && boards.isNotEmpty()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
+                Text(chrome.memorySetupSize, style = MaterialTheme.typography.bodyLarge)
+                Box(Modifier.weight(1f)) { Segments(boards, game.size, { "${it.cards}" }) { onChange(setup.copy(size = it)) } }
+            }
         }
         if (setup.faces != MemoryFaces.Pictures) {
             LanguageMenu(

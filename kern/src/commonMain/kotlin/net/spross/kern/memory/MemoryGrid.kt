@@ -41,8 +41,8 @@ data class MemoryGrid(
         /** The narrowest card a 16-letter face still reads on; a window too small for it scrolls. */
         const val MINIMUM_CARD: Double = 64.0
 
-        /** The [upright] card a [MemorySize.roomy] board needs to be offered: one that reads at a glance. */
-        const val ROOMY_CARD: Double = 72.0
+        /** The [upright] card a [MemorySize] needs to be offered: one that reads at a glance. */
+        const val READABLE_CARD: Double = 72.0
 
         /** The card a face fills at a session's own type: a picture over two lines. */
         private const val FACE_WIDTH: Double = 104.0
