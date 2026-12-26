@@ -224,7 +224,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
     var headerHeight by remember { mutableIntStateOf(0) }
     val shared = game.players.size > 1
     RunFrame(Theme.spacing.lg) {
-        RunTopBar(model, game.progress, { model.closeMemory() }, remaining = game.cards.size / 2 - game.found.size)
+        RunTopBar(model, game.progress, { model.closeMemory() }, remaining = game.cards.size / 2 - game.found.size, showsMuteButton = true)
         BoxWithConstraints(Modifier.weight(1f)) {
             val header = if (shared) with(LocalDensity.current) { headerHeight.toDp() } + Theme.spacing.md else 0.dp
             val density = LocalDensity.current

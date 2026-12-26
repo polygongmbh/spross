@@ -84,26 +84,31 @@ enum AudioSession {
         handBack()
     }
 
-    /// Whether a reading run holds the session, from `holdRun` to `releaseRun`.
-    private static var running = false
+    /// The screens of reading runs that hold the session, each from its `holdRun` to its `releaseRun`.
+    private static var holders: Set<UUID> = []
+    private static var running: Bool { !holders.isEmpty }
 
-    /// Holds the session for a run that reads aloud, so the volume keys stay on the media volume between words
-    /// and other audio stays ducked, or spoken audio paused, until `releaseRun`.
-    static func holdRun() {
-        guard !running, !listening else { return }
-        running = true
+    /// Holds the session for `holder`, a screen of a run that reads aloud, so the volume keys stay on the media volume
+    /// between words and other audio stays ducked, or spoken audio paused, until the last holder's `releaseRun`.
+    static func holdRun(_ holder: UUID) {
+        guard !listening else { return }
+        let held = running
+        holders.insert(holder)
+        guard !held else { return }
         change { session in
             setWordCategory(session)
             try? session.setActive(true)
         }
     }
 
-    /// Hands the run's session back: ducked music comes back up and paused audio resumes.
-    static func releaseRun() {
-        guard running else { return }
-        running = false
-        guard !holding else { return }
-        handBack()
+    /// Ends `holder`'s hold; the last one hands the session back: ducked music comes back up and paused audio resumes.
+    static func releaseRun(_ holder: UUID) {
+        guard holders.remove(holder) != nil, !running else { return }
+        // why: a screen replacing this one appears in the same pass, before or after it goes, and takes the hold over.
+        Task { @MainActor in
+            guard !running, !holding, !listening else { return }
+            handBack()
+        }
     }
 
     /// The category a word sounds under: ducking music and pausing spoken audio, as a navigation prompt does.
@@ -141,7 +146,7 @@ enum AudioSession {
     static func useListening() {
         guard !listening else { return }
         listening = true
-        running = false
+        holders = []
         holding = false
         waiting = nil
         change { session in

@@ -97,7 +97,7 @@ struct MemoryBoardView: View {
     }
 
     var body: some View {
-        SessionScaffold(position: game.found.count + 1, total: game.cards.count / 2, outcomes: game.progress, onClose: close) {
+        SessionScaffold(position: game.found.count + 1, total: game.cards.count / 2, outcomes: game.progress, showsMuteButton: true, onClose: close) {
             // why: the reader's size is the space offered, which a grid wider than it cannot stretch; a ScrollView's own size can.
             GeometryReader { space in
                 let grid = grid(in: space.size)

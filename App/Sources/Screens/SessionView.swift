@@ -117,6 +117,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                                           onTalk: model.hasBriefing ? { briefing = true } : nil,
                                           onPractice: { model.continueEndless() },
                                           onDone: { model.closeSession() })
+                        // why: practicing on brings the next card back, so the round's end keeps the audio too.
+                        .holdsRunAudio(!Pronouncer.shared.muted)
                 } else {
                     SessionScaffold.running(endless: model.sessionEndless,
                                             position: model.sessionPosition,

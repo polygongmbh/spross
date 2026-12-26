@@ -56,7 +56,8 @@ Neighbors: the recordings' licenses `audio-licensing.md`, the manifest's file fo
   `.ambient`, the one category the silent switch mutes, plays at the ringer volume and cannot duck.
   As with a navigation prompt, each word activates the session off the main thread and hands it back when it ends,
   and a chime hands it back once it has died away.
-- **A run that reads aloud keeps the volume keys on the media volume from its start to its end.**
+- **A run that reads aloud keeps the volume keys on the media volume from its start to its end**,
+  a summary or pause between its rounds included; the memory game is such a run.
   The keys follow the ringer whenever the app holds no audio, so between words they would flip from one volume to the other.
   On iOS such a run holds the session for its length (`AudioSession.holdRun`):
   music stays ducked under the whole run and a podcast pauses until it ends, as nobody follows a podcast through a review read aloud.
