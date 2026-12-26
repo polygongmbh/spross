@@ -46,7 +46,9 @@ struct Trees: View {
                 tapTarget(mark)
             }
         }
-        .frame(width: width, height: placed.height, alignment: .topLeading)
+        // why: the picture takes the width it is offered; set to the measured one, it would hold the page
+        // at the widest it ever was once the window narrows.
+        .frame(height: placed.height, alignment: .topLeading)
     }
 
     /// The area's emoji on the ground under its tree.
