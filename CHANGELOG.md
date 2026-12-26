@@ -4,9 +4,12 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-- On iPad, Spross fills the whole screen, with a memory board big enough for everyone around the table.
-- Memory boards start at 24 cards, and large screens let you pick up to 54 for a real challenge.
-- Play the memory game in any two languages, so everyone at the table can pick theirs.
+Summary: Play the memory game in any two languages and on bigger boards, now across the whole iPad.
+Zusammenfassung: Spiel „Paare finden“ in zwei beliebigen Sprachen und mit mehr Karten, jetzt auch auf dem ganzen iPad.
+
+- Play the memory game in any two languages, so everyone at the table can join in.
+- Memory boards start at 24 cards, and larger screens let you pick up to 54 for a real challenge.
+- On iPad, Spross fills the whole screen, upright or sideways.
 
 ## 11.1.3 — 2026-12-25
 

@@ -4,8 +4,12 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• More everyday words to talk about the world around you, from earth and roof to reason and result.
+• Play the memory game in any two languages, so everyone at the table can join in.
+• Bigger memory boards: from 24 cards on your phone up to 54 on iPad.
+• Spross now fills your whole iPad, upright or sideways.
 
 ## de-DE
 
-• Mehr Alltagswörter für die Welt um dich herum, von Erde und Dach bis Grund und Ergebnis.
+• Spiel „Paare finden“ in zwei beliebigen Sprachen, damit alle am Tisch mitmachen können.
+• Mehr Karten bei „Paare finden“: ab 24 auf dem Handy, bis zu 54 auf dem iPad.
+• Spross füllt jetzt dein ganzes iPad, hochkant und quer.

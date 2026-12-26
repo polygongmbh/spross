@@ -7,6 +7,11 @@ Framing: no card, row or line of text is cut at the bottom edge, and nothing but
 Home's top half (greeting, the day's card) cannot meet that on this phone: its cards stand 24 pt apart and the tab bar zone is 83 pt, so whatever follows the Meadow card is always cut. Home is therefore shown scrolled to its end.
 The Box's expanded areas run under the tab bar the same way; the search sheet stands in for them.
 
+## ipad-13 — light (iPad Air 13-inch, 2048×2732, shot 2026-12-26 for 11.2)
+One set per store language, each picture in another learned language; all from a grown box.
+- English: ★ en-fr_memory.png (three players mid-game) and en-fr_memory-wide.png, ★ en-es_home.png, en-it_box.png, en-de_session.png, en-sw_listening.png
+- German: ★ de-it_memory.png, ★ de-en_home.png, de-sw_box.png, de-es_session.png, de-uk_listening.png
+
 ## iphone-pro-max — light
 - ★ en-de_grown_home.png — Home at its end: Meadow (7 drills), Conversation, Last 14 days full with 🔥86 days, sample orchard (`-uitest-trees 0.85`), "1,220 settled · 85 growing"
 - en-de_grown_home-orchard.png — the same Home with the box's own 54-tree orchard; the top edge passes through the Meadow tiles under the status bar
