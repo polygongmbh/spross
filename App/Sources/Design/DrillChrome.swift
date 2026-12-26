@@ -70,8 +70,40 @@ struct DrillRunResult: Equatable {
     let summary: DrillRunSummary
     /// What was drilled — the exercise's own name (chrome), since a page can host several.
     let title: LocalizedStringKey
+    /// The memory topic this run made larger, offered under the figures.
+    var next: NextStep.Play?
     /// Each close its own value, so two runs with the same figures still read as two closes.
     let id = UUID()
+}
+
+extension EnvironmentValues {
+    /// Opens the memory game on a topic, from wherever a run's result stands; Home provides it.
+    @Entry var playTopic: PlayTopicAction?
+}
+
+struct PlayTopicAction {
+    let play: (MemoryTopic) -> Void
+    func callAsFunction(_ topic: MemoryTopic) { play(topic) }
+}
+
+/// The one step offered where a run or a board ends (`NextStep`), beside the usual buttons.
+struct NextStepButton: View {
+    let title: Text
+    /// The pairs the step adds to a memory topic; 0 says nothing about them.
+    let opens: Int
+    let action: () -> Void
+
+    var body: some View {
+        VStack(spacing: Theme.spacing.xs) {
+            Button(action: action) { title }
+                .secondaryAction()
+            if opens > 0 {
+                Text("next.pairs \(opens)")
+                    .font(Theme.typography.caption)
+                    .foregroundStyle(Theme.colors.textSecondary)
+            }
+        }
+    }
 }
 
 /// The result as the overview wears it: one tile above the picks, where the
@@ -81,10 +113,23 @@ struct DrillResultTile: View {
     /// Among every drill's chips (the hub), the run's own icon names it in place of its title.
     var onHub = false
     @Environment(\.locale) private var locale
+    @Environment(\.playTopic) private var playTopic
 
     private var summary: DrillRunSummary { result.summary }
 
     var body: some View {
+        VStack(spacing: Theme.spacing.md) {
+            figures
+            if let next = result.next, let playTopic {
+                NextStepButton(title: Text.concat(Text(verbatim: "🃏 "), Text("memory.title"), Text(verbatim: " · "),
+                                                  Text(LocalizedStringKey(next.topic.titleKeyName))),
+                               opens: Int(next.opens)) { playTopic(next.topic) }
+            }
+        }
+        .panelSurface(Theme.colors.surfaceTint)
+    }
+
+    private var figures: some View {
         HStack(alignment: .center, spacing: Theme.spacing.lg) {
             Text(verbatim: emoji)
                 .font(.system(size: 40)) // card-parity: the tile's own glyph, not a card prompt
@@ -133,7 +178,6 @@ struct DrillResultTile: View {
                     .foregroundStyle(Theme.colors.textSecondary)
             }
         }
-        .panelSurface(Theme.colors.surfaceTint)
         // why: one VoiceOver stop, unless a share button must stay reachable.
         .accessibilityElement(children: summary.timed?.replyCode == nil ? .combine : .contain)
     }

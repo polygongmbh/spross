@@ -5,6 +5,7 @@ import net.spross.kern.catalog.PronounceTrigger
 import net.spross.kern.memory.MemoryGames
 import net.spross.kern.memory.MemoryResult
 import net.spross.kern.memory.MemorySetup
+import net.spross.kern.memory.MemoryTopic
 import net.spross.kern.model.Language
 
 /**
@@ -24,9 +25,10 @@ class MemoryRecords(private val prefs: SharedPreferences) {
     fun keepTable(setup: MemorySetup) = prefs.edit().putString(MemorySetup.TABLE_KEY, setup.remembered).apply()
 }
 
-fun AppModel.startMemory() {
+/** The setup, on [topic] where a drill's result leads here. */
+fun AppModel.startMemory(topic: MemoryTopic? = null) {
     pronouncer.stop()
-    navigate(Screen.Memory)
+    navigate(Screen.Memory(topic))
 }
 
 /** The ✕ and Back: a game left unfinished books nothing. */

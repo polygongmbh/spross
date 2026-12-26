@@ -150,6 +150,7 @@ struct MemorySetupView: View {
 
     private func deckLabel(_ deck: MemoryDeck) -> String {
         switch deck {
+        case let topic as MemoryDeck.Topic: "\(topic.topic.emoji) \(ChromeStrings.string(topic.topic.titleKeyName, locale: locale))"
         case let area as MemoryDeck.Area: "\(model.areaEmoji(area.area)) \(model.areaTitle(area.area))"
         case is MemoryDeck.Met: ChromeStrings.string("memory.deck.met", locale: locale)
         case is MemoryDeck.Shaky: ChromeStrings.string("memory.deck.shaky", locale: locale)
@@ -157,11 +158,11 @@ struct MemorySetupView: View {
         }
     }
 
-    /// The board's words and their translations, each a menu on one row; a picture board shows no translation.
+    /// The board's words and their translations, each a menu on one row; a board without translations hides theirs.
     private var languages: some View {
         HStack {
             languageMenu("memory.setup.language", picked: setup.learned) { setup = setup.learning(language: $0) }
-            if setup.faces != .pictures {
+            if setup.translated {
                 Spacer()
                 Image(systemName: "arrow.left.arrow.right").foregroundStyle(.secondary).accessibilityHidden(true)
                 Spacer()
@@ -184,14 +185,25 @@ struct MemorySetupView: View {
         .accessibilityValue(Text(verbatim: LanguageNames.display(picked, catalog: model.catalog)))
     }
 
-    private func copy(players: [MemoryPlayer]? = nil, size: MemorySize? = nil, deck: MemoryDeck? = nil) -> MemorySetup {
+    private func copy(players: [MemoryPlayer]? = nil, size: MemorySize? = nil) -> MemorySetup {
         setup.doCopy(players: players ?? setup.players, learned: setup.learned, translation: setup.translation, faces: setup.faces,
-                     size: size ?? setup.size, deck: deck ?? setup.deck, benched: setup.benched, open: setup.open)
+                     size: size ?? setup.size, deck: setup.deck, benched: setup.benched, open: setup.open)
     }
 
     private var deck: Binding<MemoryDeck> {
         Binding(get: { setup.deck },
-                set: { setup = copy(deck: $0) })
+                set: { setup = pool.dealing(setup: setup, deck: $0) })
+    }
+}
+
+extension MemoryTopic {
+    /// What the topic is called in the words picker: its drill's own name where the two hold the same.
+    var titleKeyName: String {
+        switch self {
+        case .peoples: "memory.topic.peoples"
+        case .clock: "trainer.drill.numbers.exercise.clock"
+        case .countries, .numbers, .calendar, .opposites: drill.titleKeyName
+        }
     }
 }
 

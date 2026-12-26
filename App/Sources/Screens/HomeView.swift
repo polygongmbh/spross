@@ -13,6 +13,10 @@ struct HomeView: View {
 
     @State private var listeningPresented = false
     @State private var memoryPresented = false
+    /// The topic a drill's result opens the memory game on.
+    @State private var memoryTopic: MemoryTopic?
+    /// The drill a board's result leads on to, opened once the game has closed.
+    @State private var nextDrill: Drill?
     /// The conversation the app does not host (`BriefingSheet`).
     @State private var briefingPresented = false
     @State private var rulesPresented = false
@@ -26,7 +30,8 @@ struct HomeView: View {
     var body: some View {
         let offer = model.homeOffer
         let hub = TrainerHubView(model: model, destination: $drillDestination,
-                                 celebrate: { celebrations += 1 })
+                                 celebrate: { celebrations += 1 },
+                                 onPageClosed: { if memoryTopic != nil { memoryPresented = true } })
         let pick = hub.suggestedDrill
         let lead = dayLead(pick)
         let split = panes?.split == true
@@ -51,12 +56,28 @@ struct HomeView: View {
         .background(Theme.colors.background.ignoresSafeArea())
         .pageTitle(greeting)
         .overlay { ClosedRunConfetti(celebrations: celebrations) }
+        .environment(\.playTopic, PlayTopicAction(play: play))
+        #if DEBUG
+        // UI-test hook: `-uitest-memory numbers` opens the memory game on that topic.
+        .onAppear {
+            guard let raw = UserDefaults.standard.string(forKey: "uitest-memory"), memoryTopic == nil,
+                  let topic = MemoryTopic.allCases.first(where: { $0.name.lowercased() == raw.lowercased() }) else { return }
+            play(topic)
+        }
+        #endif
         .fullScreenCover(isPresented: $listeningPresented) {
             ListeningView(model: model)
                 .environment(\.locale, model.knownLocale)
         }
-        .fullScreenCover(isPresented: $memoryPresented) {
-            MemoryGameView(model: model)
+        // why: one screen opens only after the other has closed.
+        .fullScreenCover(isPresented: $memoryPresented, onDismiss: {
+            memoryTopic = nil
+            if let drill = nextDrill { drillDestination = hub.destination(for: drill) }
+            nextDrill = nil
+        }) {
+            MemoryGameView(model: model, topic: memoryTopic,
+                           drills: Drill.allCases.filter { hub.destination(for: $0) != nil },
+                           practice: { nextDrill = $0; memoryPresented = false })
                 .environment(\.locale, model.knownLocale)
         }
         .paneSheet(isPresented: $briefingPresented) {
@@ -81,6 +102,12 @@ struct HomeView: View {
         }
         // why: first arrival at Home and updates with new highlights present the tour once.
         .onAppear { model.showTourIfDue() }
+    }
+
+    /// Opens the memory game on `topic`, closing the drill page it was asked from first.
+    private func play(_ topic: MemoryTopic) {
+        memoryTopic = topic
+        if drillDestination == nil { memoryPresented = true } else { drillDestination = nil }
     }
 
     private var tourPresented: Binding<Bool> {

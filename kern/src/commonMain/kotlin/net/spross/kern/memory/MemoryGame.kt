@@ -180,7 +180,8 @@ object MemoryGames {
     const val RECALLED_SHARE: Double = 0.5
 
     /**
-     * [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair.
+     * [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair;
+     * the pairs of a [MemoryDeck.Topic] count to the day only, as its drill's answers do.
      * A board without the learned language practiced none of it and books nothing.
      */
     fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {
@@ -193,6 +194,7 @@ object MemoryGames {
     /** The settings key the solo best time of [setup] is kept under: one per open or closed board, faces, deck and size. */
     fun recordKey(setup: MemorySetup): String {
         val deck = when (val deck = setup.deck) {
+            is MemoryDeck.Topic -> "topic-${deck.topic.name.lowercase()}"
             is MemoryDeck.Area -> "area-${deck.area}"
             MemoryDeck.Met -> "met"
             MemoryDeck.Shaky -> "shaky"

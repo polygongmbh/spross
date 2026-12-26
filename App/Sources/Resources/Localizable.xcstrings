@@ -5119,6 +5119,23 @@
         }
       }
     },
+    "memory.topic.peoples" : {
+      "comment" : "Memory game setup, deck menu: what the people of a country are called, and the names of languages.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachen und Völker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Languages & Peoples"
+          }
+        }
+      }
+    },
     "memory.turn %@" : {
       "localizations" : {
         "de" : {
@@ -5148,6 +5165,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, go again!"
+          }
+        }
+      }
+    },
+    "next.pairs %lld" : {
+      "comment" : "Under the button to a drill or the memory game: how many more pairs of cards that step adds to the game.",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weiteres Paar zu finden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere Paare zu finden"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more pair to find"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more pairs to find"
+                }
+              }
+            }
           }
         }
       }

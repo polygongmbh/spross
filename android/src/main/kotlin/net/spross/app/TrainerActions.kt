@@ -1,6 +1,7 @@
 package net.spross.app
 
 import net.spross.kern.box.BoxEngine
+import net.spross.kern.memory.NextStep
 import net.spross.kern.trainer.Drill
 import net.spross.kern.trainer.DrillBookings
 import net.spross.kern.trainer.DrillRunSummary
@@ -101,6 +102,11 @@ fun AppModel.startDateDrill(reverse: Boolean, fast: Boolean, sprosse: Int) {
  */
 fun AppModel.finishDrill(back: Screen, summary: DrillRunSummary?, title: String, bookings: DrillBookings? = null) {
     pronouncer.stop()
+    // why: the step on compares the ladders before this run with those after it.
+    val next = box?.let { state ->
+        val drill = summary?.drill ?: return@let null
+        bookings?.let { NextStep.afterRun(catalog, state, trainer.store, drill, it) }
+    }
     if (bookings != null) {
         trainer.store.book(bookings, now())
         if (bookings.dayAnswers > 0) updateBox { BoxEngine.bookDrillAnswers(it, bookings.dayAnswers, now(), tz()) }
@@ -108,7 +114,7 @@ fun AppModel.finishDrill(back: Screen, summary: DrillRunSummary?, title: String,
     // why: a close kern celebrates ([DrillRunSummary.celebrated]) is cheered as it closes —
     // the tile the learner lands on carries the words, but not until they look.
     if (summary?.celebrated == true) cues.cheer()
-    if (back == Screen.Home) trainer.showOnHub(summary, title) else trainer.show(summary, title)
+    if (back == Screen.Home) trainer.showOnHub(summary, title, next) else trainer.show(summary, title, next)
     refreshTrainer()
     // why: a closing letter run lands back on the page that reads the report, and the
     // box it walks has moved — every other drill's page reads prefs alone.

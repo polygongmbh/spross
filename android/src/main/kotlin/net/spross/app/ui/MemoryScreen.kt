@@ -67,10 +67,13 @@ import kotlinx.coroutines.delay
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.closeMemory
+import net.spross.app.counted
 import net.spross.app.finishMemory
+import net.spross.app.offers
 import net.spross.app.speakMemoryFace
 import net.spross.kern.design.Palette
 import net.spross.kern.memory.MemoryCardState
+import net.spross.kern.memory.MemoryDeck
 import net.spross.kern.memory.MemoryEffect
 import net.spross.kern.memory.MemoryFace
 import net.spross.kern.memory.MemoryGame
@@ -81,7 +84,10 @@ import net.spross.kern.memory.MemoryPool
 import net.spross.kern.memory.MemoryResult
 import net.spross.kern.memory.MemorySetup
 import net.spross.kern.memory.MemorySize
+import net.spross.kern.memory.MemoryTopic
+import net.spross.kern.memory.NextStep
 import net.spross.kern.session.Cue
+import net.spross.kern.trainer.Drill
 
 /**
  * The memory game, opened from its Home card: the setup first, then the board, then the board again.
@@ -89,10 +95,10 @@ import net.spross.kern.session.Cue
  * this draws the setup, the grid and the flips, and books what a cleared board leaves ([finishMemory]).
  */
 @Composable
-fun MemoryScreen(model: AppModel) {
+fun MemoryScreen(model: AppModel, topic: MemoryTopic? = null) {
     val box = model.box ?: return
-    val pool = remember(box.joinStamp) { MemoryPool.of(model.catalog, box) }
-    var setup by remember { mutableStateOf(MemorySetup.opening(pool, model.memoryRecords.table())) }
+    val pool = remember(box.joinStamp) { MemoryPool.of(model.catalog, box, model.trainer.store) }
+    var setup by remember { mutableStateOf(MemorySetup.opening(pool, model.memoryRecords.table()).let { if (topic == null) it else pool.dealing(it, MemoryDeck.Topic(topic)) }) }
     var game by remember { mutableStateOf<MemoryGame?>(null) }
     var deals by remember { mutableIntStateOf(0) }
     var titleHeight by remember { mutableIntStateOf(0) }
@@ -101,7 +107,8 @@ fun MemoryScreen(model: AppModel) {
     val dealt = game
     if (dealt != null) {
         key(deals) {
-            MemoryBoard(model, dealt, again = {
+            val next = remember { NextStep.afterBoard(pool, dealt.setup, Drill.entries.filter { model.offers(it) }) }
+            MemoryBoard(model, dealt, next, again = {
                 game = pool.deal(dealt.setup, model.now())
                 deals += 1
             }, change = {
@@ -156,7 +163,7 @@ internal fun memoryTime(ms: Long): String {
 }
 
 @Composable
-private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, change: () -> Unit) {
+private fun MemoryBoard(model: AppModel, dealt: MemoryGame, next: NextStep.Practice?, again: () -> Unit, change: () -> Unit) {
     val chrome = model.chrome
     val view = LocalView.current
     var game by remember { mutableStateOf(dealt) }
@@ -258,7 +265,7 @@ private fun MemoryBoard(model: AppModel, dealt: MemoryGame, again: () -> Unit, c
                                 confetti += 1
                                 model.cues.cheer()
                             },
-                    ) { MemoryResultPanel(chrome, game, it, record, again, change) }
+                    ) { MemoryResultPanel(chrome, game, it, record, next, model::open, again, change) }
                 }
                 Confetti(confetti, Modifier.matchParentSize())
             }
@@ -321,7 +328,7 @@ private fun MemoryHeader(chrome: Chrome, game: MemoryGame) {
 }
 
 @Composable
-private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryResult, record: Boolean, again: () -> Unit, change: () -> Unit) {
+private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryResult, record: Boolean, next: NextStep.Practice?, practice: (Drill) -> Unit, again: () -> Unit, change: () -> Unit) {
     val names = result.winners.map { chrome.memoryName(game, it) }
     val headline = when {
         result.recordKey != null -> chrome.memoryResultCleared.format(memoryTime(result.elapsedMs))
@@ -332,6 +339,9 @@ private fun MemoryResultPanel(chrome: Chrome, game: MemoryGame, result: MemoryRe
         Text(headline, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         if (record) Text(chrome.memoryResultRecord, style = MaterialTheme.typography.titleMedium, color = Theme.colors.accent)
         Button(onClick = again, modifier = Modifier.fillMaxWidth()) { Text(chrome.memoryAgain) }
+        next?.let { step ->
+            NextStepButton("${step.drill.emoji} ${step.drill.title(chrome)} · ${chrome.trainerSprosse.format(chrome.counted(step.sprosse))}", step.opens, chrome) { practice(step.drill) }
+        }
         TextButton(onClick = change, modifier = Modifier.fillMaxWidth()) { Text(chrome.memoryResultChange) }
     }
 }

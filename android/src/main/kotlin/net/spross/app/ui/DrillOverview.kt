@@ -5,18 +5,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.closeOverview
+import net.spross.app.startMemory
 import net.spross.kern.trainer.SprosseMark
 
 /**
@@ -104,7 +105,7 @@ fun OverviewScaffold(
                     .padding(Theme.spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Theme.spacing.xl),
             ) {
-                result?.let { DrillResultTile(it, model.trainer.resultTitle, chrome) }
+                result?.let { DrillResultTile(it, model.trainer.resultTitle, chrome, next = model.trainer.next, play = { model.startMemory(it) }) }
                 OverviewHeading(chrome.trainerOverviewPractice)
                 content()
             }

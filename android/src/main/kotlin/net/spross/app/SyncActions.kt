@@ -44,5 +44,5 @@ internal fun Screen.takesSync(): Boolean = when (this) {
     Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates -> true
     Screen.Loading, Screen.Onboarding, Screen.Session, Screen.Listening,
     is Screen.NumbersRun, Screen.LetterDrill, Screen.WordScramble, Screen.SentenceScramble, Screen.Opposites,
-    is Screen.CountryDrill, is Screen.DateDrill, Screen.Memory -> false
+    is Screen.CountryDrill, is Screen.DateDrill, is Screen.Memory -> false
 }

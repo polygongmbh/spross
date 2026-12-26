@@ -32,6 +32,9 @@ struct TrainerHubView: View, LanguageNaming {
     /// Rains confetti over the screen the hub stands on — a card cannot hold it.
     var celebrate: () -> Void = {}
 
+    /// Runs once a page has closed, for a step that opens something else in its place.
+    var onPageClosed: () -> Void = {}
+
     /// The language being learned — every drill runs in it.
     var drillLanguage: String? { model.targetLanguage }
 
@@ -82,7 +85,7 @@ struct TrainerHubView: View, LanguageNaming {
             }
         }
         // The pages: a sheet, because an overview is read from and swiped away.
-        .paneSheet(item: presented { !$0.isRun }) { surface($0) }
+        .paneSheet(item: presented { !$0.isRun }, onDismiss: onPageClosed) { surface($0) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { lastRun = nil }
         }

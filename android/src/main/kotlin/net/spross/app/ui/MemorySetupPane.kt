@@ -61,6 +61,7 @@ import net.spross.kern.memory.MemoryPlayer
 import net.spross.kern.memory.MemoryPool
 import net.spross.kern.memory.MemorySetup
 import net.spross.kern.memory.MemorySize
+import net.spross.kern.memory.MemoryTopic
 
 /**
  * What a memory game is played with: how many players and their names, then the faces, which bring their own words ([MemoryPool.facing]),
@@ -125,18 +126,17 @@ internal fun MemorySetupPane(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
             LanguageMenu(chrome.memorySetupLanguage, setup.learned, pool.languages, catalog, { onChange(setup.learning(it)) }, Modifier.weight(1f))
-            // why: a picture board shows no translation.
-            if (setup.faces != MemoryFaces.Pictures) {
+            if (setup.translated) {
                 LanguageMenu(chrome.memorySetupTranslation, setup.translation, pool.languages, catalog, { onChange(setup.translating(it)) }, Modifier.weight(1f))
             }
         }
-        DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
+        DeckMenu(model, pool, setup) { onChange(pool.dealing(setup, it)) }
         if (game == null) Text(chrome.memorySetupShort, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary)
         Button(onClick = { game?.let(play) }, enabled = game != null, modifier = Modifier.fillMaxWidth()) { Text(chrome.memorySetupPlay) }
     }
 }
 
-/** Which words the board is dealt from, in kern's order ([MemoryPool.decks]): the three mixes, then the reached areas by their shelf's name. */
+/** Which words the board is dealt from, in kern's order ([MemoryPool.decks]): the topics, the three mixes, then the reached areas by their shelf's name. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPick: (MemoryDeck) -> Unit) {
@@ -164,7 +164,10 @@ private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPi
                     } else null,
                 )
             }
-            val (areas, mixes) = pool.decks(setup).partition { it is MemoryDeck.Area }
+            val (topics, own) = pool.decks(setup).partition { it is MemoryDeck.Topic }
+            val (areas, mixes) = own.partition { it is MemoryDeck.Area }
+            topics.forEach { item(it) }
+            if (topics.isNotEmpty()) HorizontalDivider()
             mixes.forEach { item(it) }
             HorizontalDivider()
             areas.forEach { item(it) }
@@ -172,12 +175,20 @@ private fun DeckMenu(model: AppModel, pool: MemoryPool, setup: MemorySetup, onPi
     }
 }
 
-/** A deck's name: an area by its shelf, a mix by what it holds. */
+/** A deck's name: a topic by its drill, an area by its shelf, a mix by what it holds. */
 private fun deckLabel(model: AppModel, deck: MemoryDeck): String = when (deck) {
+    is MemoryDeck.Topic -> "${deck.topic.emoji} ${deck.topic.title(model.chrome)}"
     is MemoryDeck.Area -> "${model.areaEmoji(deck.area)} ${model.areaTitle(deck.area)}"
     MemoryDeck.Met -> model.chrome.memoryDeckMet
     MemoryDeck.Shaky -> model.chrome.memoryDeckShaky
     else -> model.chrome.memoryDeckEverything
+}
+
+/** What a topic is called: its drill's own name where the two hold the same. */
+internal fun MemoryTopic.title(chrome: Chrome): String = when (this) {
+    MemoryTopic.Peoples -> chrome.memoryTopicPeoples
+    MemoryTopic.Clock -> chrome.trainerDrillNumbersExerciseClock
+    MemoryTopic.Countries, MemoryTopic.Numbers, MemoryTopic.Calendar, MemoryTopic.Opposites -> drill.title(chrome)
 }
 
 private fun Chrome.facesLabel(faces: MemoryFaces): String = when (faces) {

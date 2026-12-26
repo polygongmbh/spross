@@ -6,6 +6,11 @@ import SprossKern
 /// this draws the setup form, the grid and the flips, and books what a cleared board leaves (`AppModel.finishMemory`).
 struct MemoryGameView: View {
     let model: AppModel
+    /// The topic a handoff opens the setup on; nil opens on every word.
+    let topic: MemoryTopic?
+    /// The drills Home offers, and the way to one from a board's result.
+    let drills: [Drill]
+    let practice: (Drill) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var pool: MemoryPool?
@@ -19,7 +24,8 @@ struct MemoryGameView: View {
     var body: some View {
         Group {
             if let pool, let game {
-                MemoryBoardView(model: model, game: game, close: { dismiss() }, again: {
+                MemoryBoardView(model: model, game: game, next: NextStep.companion.afterBoard(pool: pool, setup: game.setup, offered: drills),
+                                practice: practice, close: { dismiss() }, again: {
                     self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
                     deals += 1
                 }, change: {
@@ -59,7 +65,16 @@ struct MemoryGameView: View {
         .onAppear {
             guard pool == nil, let fresh = model.memoryPool() else { return }
             pool = fresh
-            setup = MemorySetup.companion.opening(pool: fresh, remembered: model.memoryTable)
+            let opening = MemorySetup.companion.opening(pool: fresh, remembered: model.memoryTable)
+            setup = topic.map { fresh.dealing(setup: opening, deck: MemoryDeck.Topic(topic: $0)) } ?? opening
+            #if DEBUG
+            // UI-test hook: `-uitest-memory-faces pictures` deals the opened topic face up at once, for a screenshot of its cards.
+            if let raw = UserDefaults.standard.string(forKey: "uitest-memory-faces"), let start = setup,
+               let faces = MemoryFaces.allCases.first(where: { $0.name.lowercased() == raw.lowercased() }) {
+                let open = fresh.seating(setup: fresh.facing(setup: start, faces: faces), count: 0)
+                game = fresh.deal(setup: open, seed: 1)
+            }
+            #endif
         }
     }
 }
@@ -67,6 +82,9 @@ struct MemoryGameView: View {
 /// One board in play, and its result once cleared, in the session's frame: its bar fills with the pairs found.
 struct MemoryBoardView: View {
     let model: AppModel
+    /// The drill this board's topic leads on to (`NextStep`).
+    let next: NextStep.Practice?
+    let practice: (Drill) -> Void
     let close: () -> Void
     let again: () -> Void
     /// Back to the setup, keeping this board's choices.
@@ -89,8 +107,10 @@ struct MemoryBoardView: View {
     /// Bumped per confetti wave over a cleared board.
     @State private var confetti = 0
 
-    init(model: AppModel, game: MemoryGame, close: @escaping () -> Void, again: @escaping () -> Void, change: @escaping () -> Void) {
+    init(model: AppModel, game: MemoryGame, next: NextStep.Practice?, practice: @escaping (Drill) -> Void, close: @escaping () -> Void, again: @escaping () -> Void, change: @escaping () -> Void) {
         self.model = model
+        self.next = next
+        self.practice = practice
         self.close = close
         self.again = again
         self.change = change
@@ -268,6 +288,11 @@ struct MemoryBoardView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .alsoInSystemBar(go: BarAction("memory.again", .again, action: again))
+            if let next {
+                NextStepButton(title: Text.concat(Text(verbatim: "\(next.drill.emoji) "), Text(next.drill.titleKey), Text(verbatim: " · "),
+                                                  Text("trainer.sprosse \(next.sprosse.counted(locale))")),
+                               opens: Int(next.opens)) { practice(next.drill) }
+            }
             Button("memory.result.change", action: change)
                 .controlSize(.large)
                 .alsoInSystemBar(back: BarAction("memory.result.change", .back, action: change))

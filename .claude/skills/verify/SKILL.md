@@ -56,6 +56,9 @@ for the two things no finger reaches:
 - **instrumentation** — `-uitest-sound 1` and `-uitest-pronounce <form>` print WHICH
   branch played, which no screenshot shows.
 
+`-uitest-memory <topic>` opens the memory game on that topic, and `-uitest-memory-faces <faces>` deals it face up at once.
+On the iOS 27.2 simulator idb 1.7.8 loses every tap (`dtuhidd … invalidated`), so there a flag or Android stands in.
+
 `-uitest-screen box`, `-uitest-autostart 1`, `-uitest-reveal 1`, `-uitest-close 1` and
 the rest are navigation: idb reaches them all, and the flag only saves taps. Prefer the
 flag on a long path (Box settings is ~20 flick-swipes), idb on a short one.
