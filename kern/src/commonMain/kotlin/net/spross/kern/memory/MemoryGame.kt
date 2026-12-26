@@ -181,7 +181,7 @@ object MemoryGames {
 
     /**
      * [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair;
-     * a [MemoryDeck.Topic] holds no word of the box, so its pairs count to the day only, as its drill's answers do.
+     * the pairs of a [MemoryDeck.Topic] count to the day only, as its drill's answers do.
      * A board without the learned language practiced none of it and books nothing.
      */
     fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {

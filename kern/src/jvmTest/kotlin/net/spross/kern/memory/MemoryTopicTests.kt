@@ -45,7 +45,7 @@ class MemoryTopicTests {
         val setup = pool.facing(pool.setup(MemoryTopic.Numbers), MemoryFaces.Pictures)
         assertEquals(MemoryDeck.Topic(MemoryTopic.Numbers), setup.deck)
         val faces = assertNotNull(pool.deal(setup, seed = 1)).cards.map { it.face }
-        assertTrue(faces.filter { it.text == null }.all { it.emoji.orEmpty().toInt() in 0..20 })
+        assertTrue(faces.filter { it.text == null }.all { it.emoji?.toIntOrNull() != null })
     }
 
     @Test

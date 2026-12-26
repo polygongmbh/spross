@@ -7,10 +7,10 @@ import SprossKern
 struct MemoryGameView: View {
     let model: AppModel
     /// The topic a handoff opens the setup on; nil opens on every word.
-    var topic: MemoryTopic?
+    let topic: MemoryTopic?
     /// The drills Home offers, and the way to one from a board's result.
-    var drills: [Drill] = []
-    var practice: (Drill) -> Void = { _ in }
+    let drills: [Drill]
+    let practice: (Drill) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var pool: MemoryPool?
@@ -290,7 +290,7 @@ struct MemoryBoardView: View {
             .alsoInSystemBar(go: BarAction("memory.again", .again, action: again))
             if let next {
                 NextStepButton(title: Text.concat(Text(verbatim: "\(next.drill.emoji) "), Text(next.drill.titleKey), Text(verbatim: " · "),
-                                                  Text("trainer.sprosse \(Int(next.sprosse).formatted())")),
+                                                  Text("trainer.sprosse \(next.sprosse.counted(locale))")),
                                opens: Int(next.opens)) { practice(next.drill) }
             }
             Button("memory.result.change", action: change)

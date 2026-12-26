@@ -45,7 +45,7 @@ Nothing wears a prefix one scope wider than what it serves.
   A board opens on the area in practice, so its words belong together and its share of new words shows how far the area has come;
   the setup also deals any other area, the met words, the shaky and upcoming ones, or every word of the pair (`MemoryDeck`).
   Its topics deal a drill's content instead of the box's words, as far as the learner's ladder in that drill has opened it (`MemoryTopic`):
-  they book no review, as their drills book none, and none is ever too small to play.
+  they book no review, as their drills book none.
   Nobody picks a size on a phone; a screen with room for more offers larger boards, for a table that wants a longer game (`MemoryPool.boards`).
 - **A memory topic and its drill lead to each other** (`NextStep`):
   a cleared topic board offers the Sprosse that adds the next pairs, and a run that added some offers the board;
