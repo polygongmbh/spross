@@ -54,7 +54,7 @@ The mini-games stand on both phones too, each run on kern's rules.
 
 ## Install
 
-**iPhone and Apple Watch** — [**Spross on the App Store**](https://apps.apple.com/app/id6810577722) (`net.spross.app`).
+**iPhone, iPad and Apple Watch** — [**Spross on the App Store**](https://apps.apple.com/app/id6810577722) (`net.spross.app`).
 Android is not in a store yet, so it is sideloaded.
 
 **Android** — [**Add Spross to Obtainium**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https%3A%2F%2Fgithub.com%2Fpolygongmbh%2Fspross),
