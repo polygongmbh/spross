@@ -64,7 +64,7 @@ import net.spross.kern.memory.MemorySize
 
 /**
  * What a memory game is played with: how many players and their names, then the faces, which bring their own words ([MemoryPool.facing]),
- * the translation and the words.
+ * the two languages and the words.
  * The board is the largest the words fill among [offered] ([MemoryPool.fitted]), with larger ones to pick where they fit ([MemoryPool.boards]);
  * which faces, decks and languages there are is kern's.
  */
@@ -112,7 +112,7 @@ internal fun MemorySetupPane(
         val fillable = pool.faces(setup)
         FacesTiles { faces, modifier ->
             FacesTile(
-                chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(),
+                chrome.facesLabel(faces), pool.preview(setup, faces).orEmpty(),
                 selected = faces == setup.faces, enabled = faces in fillable || faces == setup.faces, modifier = modifier,
             ) { onChange(pool.facing(setup, faces)) }
         }
@@ -123,11 +123,12 @@ internal fun MemorySetupPane(
                 Box(Modifier.weight(1f)) { Segments(boards, game.size, { "${it.cards}" }) { onChange(setup.copy(size = it)) } }
             }
         }
-        if (setup.faces != MemoryFaces.Pictures) {
-            LanguageMenu(
-                chrome.memorySetupTranslation, setup.translation, pool.languages, catalog,
-                { onChange(setup.copy(translation = it)) }, Modifier.fillMaxWidth(),
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.sm)) {
+            LanguageMenu(chrome.memorySetupLanguage, setup.learned, pool.languages, catalog, { onChange(setup.learning(it)) }, Modifier.weight(1f))
+            // why: a picture board shows no translation.
+            if (setup.faces != MemoryFaces.Pictures) {
+                LanguageMenu(chrome.memorySetupTranslation, setup.translation, pool.languages, catalog, { onChange(setup.translating(it)) }, Modifier.weight(1f))
+            }
         }
         DeckMenu(model, pool, setup) { onChange(setup.copy(deck = it)) }
         if (game == null) Text(chrome.memorySetupShort, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary)

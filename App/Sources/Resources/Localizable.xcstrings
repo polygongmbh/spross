@@ -4988,6 +4988,23 @@
         }
       }
     },
+    "memory.setup.language" : {
+      "comment" : "Memory game setup, read by VoiceOver on iOS and shown on Android: the menu picking the language of the board's words, beside the one for their translations.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
     "memory.setup.play" : {
       "localizations" : {
         "de" : {

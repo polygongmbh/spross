@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// What a memory game is played with: how many players and their names, then the faces, which bring their own words (`MemoryPool.facing`),
-/// the translation and the words.
+/// the two languages and the words.
 /// The board is the largest the words fill in this window (`MemoryPool.fitted`), with larger ones to pick where they fit (`MemoryPool.boards`);
 /// which faces, decks and languages there are is kern's.
 struct MemorySetupView: View {
@@ -35,7 +35,7 @@ struct MemorySetupView: View {
             Section {
                 tiles { option in
                     MemoryFacesTile(title: facesKey(option),
-                                    preview: pool.preview(translation: setup.translation, faces: option) ?? [],
+                                    preview: pool.preview(setup: setup, faces: option) ?? [],
                                     selected: option == setup.faces) { faces.wrappedValue = option }
                         .disabled(!fillable.contains(option) && option != setup.faces)
                 }
@@ -48,14 +48,7 @@ struct MemorySetupView: View {
                         .labelsHidden()
                     }
                 }
-                if setup.faces != .pictures {
-                    Picker("memory.setup.translation", selection: translation) {
-                        ForEach(pool.languages, id: \.self) { code in
-                            Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                }
+                languages
                 Picker("memory.setup.deck", selection: deck) {
                     ForEach(pool.decks(setup: setup), id: \.self) { Text(verbatim: deckLabel($0)).tag($0) }
                 }
@@ -87,7 +80,7 @@ struct MemorySetupView: View {
 
     private func size(of game: MemorySetup) -> Binding<MemorySize> {
         Binding(get: { game.size },
-                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: $0, deck: setup.deck, benched: setup.benched, open: setup.open) })
+                set: { setup = copy(size: $0) })
     }
 
     private var offered: [MemorySize] {
@@ -139,7 +132,7 @@ struct MemorySetupView: View {
             set: { name in
                 var players = setup.players
                 players[index] = MemoryPlayer(name: name)
-                setup = setup.doCopy(players: players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched, open: setup.open)
+                setup = copy(players: players)
             }
         ))
         .textInputAutocapitalization(.words)
@@ -164,14 +157,41 @@ struct MemorySetupView: View {
         }
     }
 
-    private var translation: Binding<String> {
-        Binding(get: { setup.translation },
-                set: { setup = setup.doCopy(players: setup.players, translation: $0, faces: setup.faces, size: setup.size, deck: setup.deck, benched: setup.benched, open: setup.open) })
+    /// The board's words and their translations, each a menu on one row; a picture board shows no translation.
+    private var languages: some View {
+        HStack {
+            languageMenu("memory.setup.language", picked: setup.learned) { setup = setup.learning(language: $0) }
+            if setup.faces != .pictures {
+                Spacer()
+                Image(systemName: "arrow.left.arrow.right").foregroundStyle(.secondary).accessibilityHidden(true)
+                Spacer()
+                languageMenu("memory.setup.translation", picked: setup.translation) { setup = setup.translating(language: $0) }
+            }
+        }
+    }
+
+    private func languageMenu(_ title: LocalizedStringKey, picked: String, pick: @escaping (String) -> Void) -> some View {
+        Menu {
+            Picker(title, selection: Binding(get: { picked }, set: pick)) {
+                ForEach(pool.languages, id: \.self) { code in
+                    Text(verbatim: LanguageNames.pickerRow(code, catalog: model.catalog)).tag(code)
+                }
+            }
+        } label: {
+            Text(verbatim: LanguageNames.tile(picked, catalog: model.catalog)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(verbatim: LanguageNames.display(picked, catalog: model.catalog)))
+    }
+
+    private func copy(players: [MemoryPlayer]? = nil, size: MemorySize? = nil, deck: MemoryDeck? = nil) -> MemorySetup {
+        setup.doCopy(players: players ?? setup.players, learned: setup.learned, translation: setup.translation, faces: setup.faces,
+                     size: size ?? setup.size, deck: deck ?? setup.deck, benched: setup.benched, open: setup.open)
     }
 
     private var deck: Binding<MemoryDeck> {
         Binding(get: { setup.deck },
-                set: { setup = setup.doCopy(players: setup.players, translation: setup.translation, faces: setup.faces, size: setup.size, deck: $0, benched: setup.benched, open: setup.open) })
+                set: { setup = copy(deck: $0) })
     }
 }
 

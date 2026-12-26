@@ -99,11 +99,12 @@ enum class MemorySize(val pairs: Int) {
 
 /**
  * What the player picks before a game: who sits at the table or whether the cards lie [open], the faces, the board size,
- * and the ONE language every translation on the board is in ([MemoryPool.languages]) —
- * the whole table reads the same two languages, so no card switches language between pairs.
+ * and the board's two languages, any two of [MemoryPool.languages]: one for its words, one for their translations —
+ * the whole table reads the same two, so no card switches language between pairs.
  */
 data class MemorySetup(
     val players: List<MemoryPlayer>,
+    val learned: Language,
     val translation: Language,
     val faces: MemoryFaces,
     val size: MemorySize,
@@ -115,6 +116,17 @@ data class MemorySetup(
 ) {
     /** The seat count the setup shows: 0 for the [open] game, else the players at the table. */
     val seats: Int get() = if (open) 0 else players.size
+
+    /** The board's words in [language]; the language its translations are in trades places. */
+    fun learning(language: Language): MemorySetup =
+        copy(learned = language, translation = if (language == translation) learned else translation)
+
+    /** The board's translations in [language]; the language its words are in trades places. */
+    fun translating(language: Language): MemorySetup =
+        copy(translation = language, learned = if (language == learned) translation else learned)
+
+    /** The languages a face on the board shows: a picture board has no translation. */
+    val languages: Set<Language> get() = if (faces == MemoryFaces.Pictures) setOf(learned) else setOf(learned, translation)
 
     /** The table resized to [count] seats (0, the [open] game, to [MAX_PLAYERS]): the players standing keep their seat. */
     fun seating(count: Int): MemorySetup {
@@ -140,11 +152,11 @@ data class MemorySetup(
 
         /**
          * The game Home opens on: the last dealt table ([remembered]; the owner alone before the first),
-         * translations in the owner's known language, words with pictures from every word.
+         * in the owner's two languages, words with pictures from every word.
          */
         fun opening(pool: MemoryPool, remembered: String? = null): MemorySetup {
             val faces = MemoryFaces.WordsWithPictures
-            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.source, faces, MemorySize.Small, faces.deck)
+            val solo = MemorySetup(listOf(MemoryPlayer(null)), pool.target, pool.source, faces, MemorySize.Small, faces.deck)
             val lines = remembered?.split('\n') ?: return solo
             val table = lines.first().split(' ').map { it.toIntOrNull() }
             val count = table.first() ?: return solo

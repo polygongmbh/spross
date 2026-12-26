@@ -609,6 +609,7 @@ interface Chrome {
     val memoryFacesWordsWithPictures: String
     val memoryFacesPictures: String
     val memoryPlayerDefault: String      // %d
+    val memorySetupLanguage: String
     val memorySetupTranslation: String
     val memoryPlayersOpen: String
     val memorySetupDeck: String

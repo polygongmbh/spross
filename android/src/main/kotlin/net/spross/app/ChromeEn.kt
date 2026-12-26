@@ -555,6 +555,7 @@ internal object ChromeEn : Chrome {
     override val memoryFacesWordsWithPictures = "With Pictures"
     override val memoryFacesPictures = "Word and Picture"
     override val memoryPlayerDefault = "Player %d"
+    override val memorySetupLanguage = "Language"
     override val memorySetupTranslation = "Translation"
     override val memoryPlayersOpen = "Open"
     override val memorySetupDeck = "Words"

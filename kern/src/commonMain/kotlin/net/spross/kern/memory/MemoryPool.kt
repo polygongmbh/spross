@@ -20,13 +20,13 @@ import net.spross.kern.model.caseFolded
  *
  * Only single words stand on a board, whose faces fit a cell ([MAX_FACE_CHARS]),
  * and no two words on one board share a face's text or picture, so every card has exactly one partner.
- * Every pair shows the owner's learned word, its translation in the table's one language ([MemorySetup.translation]);
- * a translation the box does not hold comes from the catalog, and a word without one there stays off the board.
+ * Every pair is in the board's two languages ([MemorySetup.learned], [MemorySetup.translation]):
+ * the owner's own two read the box, any others the catalog, and a word missing there stays off the board.
  */
 class MemoryPool internal constructor(
     private val box: BoxState,
-    /** The languages a board's translations can be in: the catalog's, less the learned one; the owner's known one first. */
-    val languages: List<Language> = listOf(box.joinStamp.source),
+    /** The languages a board can be in: the owner's known and learned ones, then the catalog's others. */
+    val languages: List<Language> = listOf(box.joinStamp.source, box.joinStamp.target),
     private val join: (source: Language, target: Language) -> Map<String, Card>,
 ) {
     private val met: List<String> = Inventory.active(box)
@@ -42,10 +42,11 @@ class MemoryPool internal constructor(
         (box.queued + box.cards.values.sortedWith(Inventory.seedOrder).map { it.id }).filter(unseen).distinct()
     }
 
-    private val joins = mutableMapOf<Language, Map<String, Card>>()
+    private val joins = mutableMapOf<Pair<Language, Language>, Map<String, Card>>()
 
-    /** The owner's known language, which a setup's translations open on. */
+    /** The owner's known and learned languages, which a setup opens on. */
     val source: Language get() = box.joinStamp.source
+    val target: Language get() = box.joinStamp.target
 
     private val words: List<Card> = box.cards.values.filter { it.kind in WORD_KINDS }.sortedWith(Inventory.seedOrder)
 
@@ -151,12 +152,12 @@ class MemoryPool internal constructor(
     }
 
     /**
-     * One pair as [faces] would show it, for the setup's preview of each choice:
+     * One pair as [setup] would show it with [faces], for the setup's preview of each choice:
      * the shortest word whose picture depicts it, else the shortest with any picture,
      * else the shortest; null where these faces can show none.
      */
-    fun preview(translation: Language, faces: MemoryFaces): List<MemoryFace>? {
-        val joined = cards(translation)
+    fun preview(setup: MemorySetup, faces: MemoryFaces): List<MemoryFace>? {
+        val joined = cards(setup.copy(faces = faces))
         return words.mapNotNull { joined[it.id] }
             .sortedWith(
                 compareByDescending<Card> { it.emoji != null && it.depicts }
@@ -192,13 +193,13 @@ class MemoryPool internal constructor(
 
     private fun face(side: Realization, emoji: String? = null) = MemoryFace(side.text, side.lang, emoji)
 
-    // why: a picture board shows no translation, so it deals from the box whatever the table reads.
-    private fun cards(setup: MemorySetup): Map<String, Card> =
-        cards(if (setup.faces == MemoryFaces.Pictures) source else setup.translation)
-
-    /** The cards translated into [known]; the owner's own known language reads the box (own words included). */
-    private fun cards(known: Language): Map<String, Card> =
-        if (known == source) box.cards else joins.getOrPut(known) { join(known, box.joinStamp.target) }
+    /** The words in [setup]'s two languages; the owner's own two read the box (own words included). */
+    private fun cards(setup: MemorySetup): Map<String, Card> {
+        // why: a picture board shows no translation, so the learned language deals from the box whatever the table reads.
+        val known = if (setup.faces == MemoryFaces.Pictures && setup.learned == target) source else setup.translation
+        return if (known == source && setup.learned == target) box.cards
+        else joins.getOrPut(known to setup.learned) { join(known, setup.learned) }
+    }
 
     companion object {
         /** Letters a face may hold and still read in a cell of a four-column grid. */
@@ -215,12 +216,13 @@ class MemoryPool internal constructor(
 
         private val WORD_KINDS = setOf(CardKind.Noun, CardKind.Verb, CardKind.Adjective)
 
-        /** The pool over the owner's [box], reaching into [catalog] for translations into another language than the owner's. */
+        /** The pool over the owner's [box], reaching into [catalog] for every other pair of languages. */
         fun of(catalog: Catalog?, box: BoxState): MemoryPool {
-            val own = box.joinStamp
-            val catalogued = catalog?.languages?.keys.orEmpty().takeIf { own.target in it }.orEmpty()
-            val languages = listOf(own.source) + (catalogued - own.source - own.target).sorted()
-            return MemoryPool(box, languages) { source, target -> catalog?.join(source, target).orEmpty().associateBy { it.id } }
+            val catalogued = catalog?.languages?.keys.orEmpty()
+            val own = listOf(box.joinStamp.source, box.joinStamp.target)
+            return MemoryPool(box, own + (catalogued - own.toSet()).sorted()) { source, target ->
+                catalog?.takeIf { source in catalogued && target in catalogued }?.join(source, target).orEmpty().associateBy { it.id }
+            }
         }
     }
 }

@@ -52,9 +52,9 @@ struct MemoryGameView: View {
                           height: proxy.size.height + insets.top + insets.bottom)
         } action: { window = $0 }
         .measuresWindowPanes()
-        // why: a translation outside the pair has no recordings on the device; picking it fetches them while the setup is still open.
-        .task(id: setup?.translation) {
-            if let translation = setup?.translation { await model.fetchRecordings(also: [translation]) }
+        // why: a language outside the pair has no recordings on the device; picking it fetches them while the setup is still open.
+        .task(id: setup.map { [$0.learned, $0.translation] }) {
+            if let setup { await model.fetchRecordings(also: [setup.learned, setup.translation]) }
         }
         .onAppear {
             guard pool == nil, let fresh = model.memoryPool() else { return }

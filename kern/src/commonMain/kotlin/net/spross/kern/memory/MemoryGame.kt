@@ -167,6 +167,8 @@ data class MemoryResult(
      * none where both halves wore the picture ([MemoryFaces.playsOpen]), which matches them at sight.
      */
     val recalled: List<String>,
+    /** The languages the board showed ([MemorySetup.languages]). */
+    val languages: Set<String>,
 ) {
     /** Whether [elapsedMs] beats [bestMs], the time kept under [recordKey]; a first solo game always does. */
     fun beats(bestMs: Long?): Boolean = recordKey != null && (bestMs == null || elapsedMs < bestMs)
@@ -177,8 +179,12 @@ object MemoryGames {
     /** The share of a board's pairs, the first found, that count as knowing the word ([MemoryResult.recalled]). */
     const val RECALLED_SHARE: Double = 0.5
 
-    /** [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair. */
+    /**
+     * [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair.
+     * A board without the learned language practiced none of it and books nothing.
+     */
     fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {
+        if (box.joinStamp.target !in result.languages) return box
         val reviewed = result.recalled.filter { it in box.scheduling }
         val booked = reviewed.fold(box) { state, id -> BoxEngine.answer(state, id, Rating.Good, nowEpochMillis) }
         return BoxEngine.bookDrillAnswers(booked, result.found.size - reviewed.size, nowEpochMillis, tzId)
@@ -239,6 +245,7 @@ object MemoryGames {
             recordKey = if (solo) recordKey(game.setup) else null,
             found = done.found.keys.toList(),
             recalled = if (game.setup.faces.playsOpen) done.found.keys.take((done.found.size * RECALLED_SHARE).toInt()) else emptyList(),
+            languages = game.setup.languages,
         )
         return MemoryReduction(done, effects + MemoryEffect.Finished(result))
     }

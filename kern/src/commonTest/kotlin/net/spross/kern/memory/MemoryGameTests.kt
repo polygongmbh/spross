@@ -45,7 +45,7 @@ class MemoryGameTests {
         translation: String = "de",
         faces: MemoryFaces = MemoryFaces.Words,
         deck: MemoryDeck = MemoryDeck.Met,
-    ) = MemorySetup(players, translation, faces, MemorySize.Small, deck)
+    ) = MemorySetup(players, "sw", translation, faces, MemorySize.Small, deck)
 
     private fun MemoryGame.words(): Set<String> = cards.map { it.cardId }.toSet()
 
@@ -329,6 +329,31 @@ class MemoryGameTests {
         val next = flip(missed.game, third).game
         assertEquals(MemoryCardState.Down, next.state(0))
         assertEquals(MemoryCardState.Up, next.state(third))
+    }
+
+    /** Picking the language the other side holds swaps the two, so a board never pairs a language with itself. */
+    @Test
+    fun pickingTheOtherSidesLanguageSwapsThem() {
+        val swapped = setup().learning("de")
+        assertEquals("de" to "sw", swapped.learned to swapped.translation)
+        assertEquals(setup(), swapped.translating("de"))
+    }
+
+    /** A board in two languages the owner does not learn deals from the catalog and leaves the box as it was. */
+    @Test
+    fun aBoardWithoutTheLearnedLanguageBooksNothing() {
+        val french = (1..20).associate { n -> Box.id(n) to Box.word(n).copy(source = Realization("en", "e$n"), target = Realization("fr", "f$n")) }
+        val pool = MemoryPool(box()) { source, target -> if (source == "en" && target == "fr") french else emptyMap() }
+        var game = assertNotNull(pool.deal(setup(translation = "en").learning("fr"), seed = 5))
+        assertEquals(setOf("en", "fr"), game.cards.map { it.face.lang }.toSet())
+        var result: MemoryResult? = null
+        for (i in game.cards.indices) {
+            if (game.state(i) == MemoryCardState.Found) continue
+            val reduction = flip(game, i, game.partnerOf(i))
+            game = reduction.game
+            result = reduction.effects.filterIsInstance<MemoryEffect.Finished>().singleOrNull()?.result ?: result
+        }
+        assertEquals(box(), MemoryGames.book(box(), assertNotNull(result), now, Box.TZ))
     }
 
     @Test
