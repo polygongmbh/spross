@@ -26,7 +26,7 @@ enum AudioSession {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(duration + chimeTail))
             // why: a later chime, a word or a run owns the session now and hands it back itself.
-            guard token == chimes, !listening, !holding else { return }
+            guard token == chimes, !listening, !holding, !running else { return }
             change { try? $0.setActive(false, options: .notifyOthersOnDeactivation) }
         }
     }
