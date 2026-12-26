@@ -10,6 +10,7 @@ import net.spross.kern.box.Box
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.box.StreakHealth
+import net.spross.kern.design.TypeScale
 import net.spross.kern.model.Card
 import net.spross.kern.model.Rating
 import net.spross.kern.model.MemoryState
@@ -127,6 +128,14 @@ class MemoryGameTests {
         assertEquals((0 until cards).toList(), upright.slots)
         assertEquals(4, turned.columns)
         assertEquals(listOf(2, 5, 8, 11), turned.slots.take(4))
+    }
+
+    /** The same card shows a larger face on a tablet, and a phone's own on a phone. */
+    @Test
+    fun aTabletsCardsShowLargerFaces() {
+        val grid = MemoryGrid.of(MemorySize.Huge.pairs * 2, width = 960.0, height = 1160.0, gap = 8.0)
+        assertTrue(grid.faceScale(TypeScale(windowWidth = 1024.0, windowHeight = 1366.0)) > 1.0)
+        assertEquals(1.0, grid.faceScale(TypeScale(windowWidth = 402.0, windowHeight = 874.0)))
     }
 
     /** Two areas of ten, the first met through, the second three words in, and a third not yet reached. */

@@ -16,6 +16,8 @@ struct MemoryCardFace: View {
     /// Whether the face shows: turned, or on an open board, always (`MemoryGame.faceUp`).
     let faceUp: Bool
     var finder: Finder?
+    /// How much the face grows with its card (`MemoryGrid.faceScale`).
+    var scale: CGFloat = 1
     /// The back's color: the current player's on a shared board (`MemoryGame.turnInk`).
     var back = Theme.colors.accent
     /// Bumped as the card's pair is found: the card springs up once its face is turned.
@@ -72,7 +74,7 @@ struct MemoryCardFace: View {
     private var picture: some View {
         if let emoji = face.emoji {
             Text(verbatim: emoji)
-                .font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+                .font(.system(size: (face.text == nil ? 40 : 24) * scale)) // card-parity: the picture is the face
                 .minimumScaleFactor(face.text == nil ? 0.5 : 1)
         }
     }
@@ -81,7 +83,7 @@ struct MemoryCardFace: View {
     private var word: some View {
         if let text = face.text {
             Text(verbatim: text)
-                .font(Theme.typography.headline)
+                .font(Theme.typography.headline.scaled(by: scale))
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.6)
                 .lineLimit(2)
