@@ -88,9 +88,7 @@ instead of on pixels. A tap costs ~0.2 s, `ui text` ~0.2 s.
 Accessibility grant. Read the prompt out of `describe-all`, then type the answer that
 fits it: that ordering is why an unseeded drill RNG is no problem for a typed answer.
 
-The iPhone Duo boots folded: `idb hinge 180` opens it, `110` half-opens it, and `idb ui` answers once it is open.
-`xcrun devicectl device appResize start` (then `set --preferred-size 475x669`) narrows the app's window as Split View does;
-read the result with `describe-all`, since a screenshot of that display stays black.
+The iPhone Duo has no simulator here: the owner checks it on their own, so tell them what to look at.
 
 Box documents (per-target, progress evidence) live in the shared app group:
 `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/Containers/Shared/AppGroup/*/box/box-<target>.json`
