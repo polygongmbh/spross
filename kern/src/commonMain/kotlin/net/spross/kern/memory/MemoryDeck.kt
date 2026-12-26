@@ -44,6 +44,12 @@ enum class MemoryFaces {
  */
 sealed class MemoryDeck {
     /**
+     * A drill's content, as far as the owner's ladder in it has opened it ([MemoryTopic]);
+     * a small one is filled from what the next Sprossen open, so every topic plays from the first day.
+     */
+    data class Topic(val topic: MemoryTopic) : MemoryDeck()
+
+    /**
      * One area's words, met and unmet alike, so a board mirrors how far the area has come:
      * mostly new words early on, mostly held ones once it is well grown.
      * A board takes an area only where its own words fill more than half of it ([MemoryPool.sizes]);
@@ -125,8 +131,11 @@ data class MemorySetup(
     fun translating(language: Language): MemorySetup =
         copy(translation = language, learned = if (language == learned) translation else learned)
 
-    /** The languages a face on the board shows: a picture board has no translation. */
-    val languages: Set<Language> get() = if (faces == MemoryFaces.Pictures) setOf(learned) else setOf(learned, translation)
+    /** Whether the board shows its [translation]: a picture board and one of opposites have none. */
+    val translated: Boolean get() = faces != MemoryFaces.Pictures && deck != MemoryDeck.Topic(MemoryTopic.Opposites)
+
+    /** The languages a face on the board shows. */
+    val languages: Set<Language> get() = if (translated) setOf(learned, translation) else setOf(learned)
 
     /** The table resized to [count] seats (0, the [open] game, to [MAX_PLAYERS]): the players standing keep their seat. */
     fun seating(count: Int): MemorySetup {

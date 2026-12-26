@@ -7,10 +7,11 @@ import SprossKern
 /// The solo best times and the last dealt table live in UserDefaults, keyed by kern
 /// (`MemoryResult.recordKey`, `MemorySetup.TABLE_KEY`): a game touches no card, so both belong to this device, not box state.
 extension AppModel {
-    /// The pool a setup screen deals from, reaching into the catalog for players' other languages.
+    /// The pool a setup screen deals from, reaching into the catalog for players' other languages
+    /// and into the trainer store for how far each topic is open.
     func memoryPool() -> MemoryPool? {
         guard let box else { return nil }
-        return MemoryPool.companion.of(catalog: catalog, box: box)
+        return MemoryPool.companion.of(catalog: catalog, box: box, store: LadderStore())
     }
 
     /// The solo best time kept under `key`, in milliseconds; nil before the first cleared board.

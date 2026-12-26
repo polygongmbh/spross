@@ -11,6 +11,7 @@ import net.spross.kern.model.CardKind
 import net.spross.kern.model.Language
 import net.spross.kern.model.Realization
 import net.spross.kern.model.caseFolded
+import net.spross.kern.trainer.DrillLadders
 
 /**
  * The words a memory board can be dealt from: the owner's box, every word met at least once or placed as known
@@ -22,11 +23,13 @@ import net.spross.kern.model.caseFolded
  * and no two words on one board share a face's text or picture, so every card has exactly one partner.
  * Every pair is in the board's two languages ([MemorySetup.learned], [MemorySetup.translation]):
  * the owner's own two read the box, any others the catalog, and a word missing there stays off the board.
+ * A [MemoryDeck.Topic] deals a drill's content instead ([MemoryTopics]), as far as the owner's ladder has opened it.
  */
 class MemoryPool internal constructor(
     private val box: BoxState,
     /** The languages a board can be in: the owner's known and learned ones, then the catalog's others. */
     val languages: List<Language> = listOf(box.joinStamp.source, box.joinStamp.target),
+    internal val topics: MemoryTopics = MemoryTopics(null, box, null),
     private val join: (source: Language, target: Language) -> Map<String, Card>,
 ) {
     private val met: List<String> = Inventory.active(box)
@@ -48,6 +51,9 @@ class MemoryPool internal constructor(
     val source: Language get() = box.joinStamp.source
     val target: Language get() = box.joinStamp.target
 
+    /** The box's words in the owner's two languages, by id. */
+    internal val ownCards: Map<String, Card> get() = box.cards
+
     private val words: List<Card> = box.cards.values.filter { it.kind in WORD_KINDS }.sortedWith(Inventory.seedOrder)
 
     /**
@@ -65,16 +71,29 @@ class MemoryPool internal constructor(
     }
 
     /**
-     * The deck choices for [setup], in the order the picker lists them: every word, the met ones once there are [MET_MINIMUM], the shaky ones,
+     * The deck choices for [setup], in the order the picker lists them: the topics some faces can show, every word, the met ones once there are [MET_MINIMUM], the shaky ones,
      * then the reached areas from the furthest back that fill a board with the setup's faces and translation;
      * a picked area stays listed whatever the faces, so the choice still shows.
      */
     fun decks(setup: MemorySetup): List<MemoryDeck> =
-        listOfNotNull(MemoryDeck.Everything, MemoryDeck.Met.takeIf { metReady }, MemoryDeck.Shaky) +
+        MemoryTopic.entries.map { MemoryDeck.Topic(it) }.filter { it == setup.deck || faces(setup.copy(deck = it)).isNotEmpty() } +
+            listOfNotNull(MemoryDeck.Everything, MemoryDeck.Met.takeIf { metReady }, MemoryDeck.Shaky) +
             reached.reversed().map { MemoryDeck.Area(it) }.filter { it == setup.deck || fills(setup.copy(deck = it)) }
 
-    /** [setup] showing [faces], dealt from the words they suit ([MemoryFaces.deck]), or every word where those cannot fill a board. */
+    /** [setup] dealt from [deck]; a topic its faces cannot show turns to the first ones that can. */
+    fun dealing(setup: MemorySetup, deck: MemoryDeck): MemorySetup {
+        val dealt = setup.copy(deck = deck)
+        if (deck !is MemoryDeck.Topic || fills(dealt)) return dealt
+        return faces(dealt).firstOrNull()?.let { dealt.copy(faces = it) } ?: dealt
+    }
+
+    /**
+     * [setup] showing [faces], dealt from the words they suit ([MemoryFaces.deck]), or every word where those cannot fill a board.
+     * A picked topic stays wherever the faces can show it.
+     */
     fun facing(setup: MemorySetup, faces: MemoryFaces): MemorySetup {
+        val shown = setup.copy(faces = faces)
+        if (setup.deck is MemoryDeck.Topic && fills(shown)) return shown
         val suited = setup.copy(faces = faces, deck = faces.deck)
         val ready = suited.deck != MemoryDeck.Met || metReady
         return if (ready && fills(suited)) suited else suited.copy(deck = MemoryDeck.Everything)
@@ -111,7 +130,8 @@ class MemoryPool internal constructor(
 
     /** The most pairs a board of [setup] can hold; an area's own words fill more than half of it. */
     private fun capacity(setup: MemorySetup): Int {
-        val all = pick(order(setup, null), setup).size
+        val all = walk(setup, null).size
+        (setup.deck as? MemoryDeck.Topic)?.let { return minOf(all, maxOf(topic(it.topic, setup).open(setup.faces), MemorySize.DEFAULT.pairs)) }
         val area = setup.deck as? MemoryDeck.Area ?: return all
         return minOf(all, pick(inArea(area), setup).size * 2 - 1)
     }
@@ -120,6 +140,40 @@ class MemoryPool internal constructor(
     private fun inArea(area: MemoryDeck.Area): List<String> {
         val dealable = met.toSet() + upcoming
         return words.filter { it.area == area.area && it.id in dealable }.map { it.id }
+    }
+
+    /** The pairs of [setup]'s deck in the order its board takes them, no face twice. */
+    private fun walk(setup: MemorySetup, random: Random?): List<Pair<String, List<MemoryFace>>> = when (val deck = setup.deck) {
+        is MemoryDeck.Topic -> topic(deck.topic, setup).walk(random).unique { faced(it, setup.faces) }
+        else -> pick(order(setup, random), setup)
+    }
+
+    private val opened = mutableMapOf<Triple<MemoryTopic, Language, Language>, OpenTopic>()
+
+    private fun topic(topic: MemoryTopic, setup: MemorySetup): OpenTopic = opened.getOrPut(Triple(topic, setup.learned, setup.translation)) {
+        val pairs = topics.pairs(topic, setup.learned, setup.translation, cards(setup))
+        OpenTopic(pairs, topics.level(topic, setup.learned, setup.translation))
+    }
+
+    /** A topic's [pairs] with the owner's ladder standing at [level]. */
+    private inner class OpenTopic(val pairs: List<TopicPair>, val level: Int) {
+        private val open = pairs.filter { it.level <= level }
+
+        /** How many open pairs [faces] can show side by side. */
+        fun open(faces: MemoryFaces): Int = open.unique { faced(it, faces) }.size
+
+        /**
+         * The open pairs shuffled, those the ladder added last in turn with the rest so a fresh one turns up at once,
+         * and pairs with a word not yet met after them; then the ones the next Sprossen open, which fill a short board.
+         */
+        fun walk(random: Random?): List<TopicPair> {
+            fun List<TopicPair>.mixed() = if (random == null) this else shuffled(random)
+            val newest = open.maxOfOrNull { it.level }
+            val (held, unmet) = open.partition { it.met }
+            val (added, rest) = held.partition { it.level == newest }
+            val turns = added.mixed().zipLongest(rest.mixed())
+            return turns + unmet.mixed() + pairs.filter { it.level > level }
+        }
     }
 
     /** The words of [setup]'s deck in the order its board takes them; [random] shuffles it, null keeps the plain walk. */
@@ -134,9 +188,9 @@ class MemoryPool internal constructor(
                 val cards = cards(setup)
                 val showable = upcoming.filter { id -> cards[id]?.let { faced(it, setup.faces) } != null }
                 val next = showable.take(UPCOMING_SHUFFLED).mixed() + showable.drop(UPCOMING_SHUFFLED)
-                (0 until maxOf(shaky.size, next.size)).flatMap { listOfNotNull(shaky.getOrNull(it), next.getOrNull(it)) }
+                shaky.zipLongest(next)
             }
-            MemoryDeck.Everything -> words.map { it.id }.mixed()
+            MemoryDeck.Everything, is MemoryDeck.Topic -> words.map { it.id }.mixed()
         }
     }
 
@@ -145,7 +199,7 @@ class MemoryPool internal constructor(
         val random = Random(seed)
         // why: a shuffled walk can lose a word to a shared face that the capacity's walk kept; the plain walk always fills what it counted.
         val pairs = listOf(random, null).firstNotNullOfOrNull { walk ->
-            pick(order(setup, walk), setup).take(setup.size.pairs).takeIf { it.size == setup.size.pairs }
+            walk(setup, walk).take(setup.size.pairs).takeIf { it.size == setup.size.pairs }
         } ?: return null
         val cards = pairs.flatMap { (id, faces) -> faces.map { MemoryCard(id, it) } }.shuffled(random)
         return MemoryGame(cards = cards, setup = setup)
@@ -157,6 +211,9 @@ class MemoryPool internal constructor(
      * else the shortest; null where these faces can show none.
      */
     fun preview(setup: MemorySetup, faces: MemoryFaces): List<MemoryFace>? {
+        (setup.deck as? MemoryDeck.Topic)?.let { deck ->
+            topic(deck.topic, setup).walk(null).firstNotNullOfOrNull { faced(it, faces) }?.let { return it }
+        }
         val joined = cards(setup.copy(faces = faces))
         return words.mapNotNull { joined[it.id] }
             .sortedWith(
@@ -170,15 +227,34 @@ class MemoryPool internal constructor(
     /** The pairs [ids] make on a board of [setup], each word whose faces no earlier one shows. */
     private fun pick(ids: List<String>, setup: MemorySetup): List<Pair<String, List<MemoryFace>>> {
         val cards = cards(setup)
+        return ids.unique({ it }) { id -> cards[id]?.let { faced(it, setup.faces) } }
+    }
+
+    private fun List<TopicPair>.unique(faces: (TopicPair) -> List<MemoryFace>?) = unique({ it.id }, faces)
+
+    /** Each entry [faces] can show whose text and picture no earlier one shows, under its [id]. */
+    private fun <T> List<T>.unique(id: (T) -> String, faces: (T) -> List<MemoryFace>?): List<Pair<String, List<MemoryFace>>> {
         val shown = mutableSetOf<String>()
-        return ids.mapNotNull { id ->
-            val pair = cards[id]?.let { faced(it, setup.faces) } ?: return@mapNotNull null
+        return mapNotNull { entry ->
+            val pair = faces(entry) ?: return@mapNotNull null
             val marks = pair.flatMap { listOfNotNull(it.text?.let(::caseFolded), it.emoji) }
             if (marks.any { it in shown }) return@mapNotNull null
             shown += marks
-            id to pair
+            id(entry) to pair
         }
     }
+
+    /** The two cards of a topic's [pair], or null where [faces] cannot show it. */
+    private fun faced(pair: TopicPair, faces: MemoryFaces): List<MemoryFace>? {
+        val halves = listOf(pair.learned, pair.other)
+        return when (faces) {
+            MemoryFaces.Words -> halves.map { it.copy(emoji = null) }
+            MemoryFaces.WordsWithPictures -> halves.takeIf { sides -> sides.all { it.emoji != null } }
+            MemoryFaces.Pictures -> if (pair.pictured) listOf(pair.learned.copy(emoji = null), MemoryFace(null, null, pair.learned.emoji)) else null
+        }?.takeIf(::fits)
+    }
+
+    private fun fits(faces: List<MemoryFace>): Boolean = faces.all { it.text.orEmpty().length <= MAX_FACE_CHARS }
 
     /** The two cards of [card]'s pair, or null where [faces] cannot show it. */
     private fun faced(card: Card, faces: MemoryFaces): List<MemoryFace>? {
@@ -188,7 +264,7 @@ class MemoryPool internal constructor(
             MemoryFaces.WordsWithPictures -> picture?.let { listOf(face(card.target, it), face(card.source, it)) }
             MemoryFaces.Pictures -> picture?.takeIf { card.depicts }?.let { listOf(face(card.target), MemoryFace(null, null, it)) }
         }
-        return pair?.takeIf { cards -> cards.all { it.text.orEmpty().length <= MAX_FACE_CHARS } }
+        return pair?.takeIf(::fits)
     }
 
     private fun face(side: Realization, emoji: String? = null) = MemoryFace(side.text, side.lang, emoji)
@@ -216,11 +292,15 @@ class MemoryPool internal constructor(
 
         private val WORD_KINDS = setOf(CardKind.Noun, CardKind.Verb, CardKind.Adjective)
 
-        /** The pool over the owner's [box], reaching into [catalog] for every other pair of languages. */
-        fun of(catalog: Catalog?, box: BoxState): MemoryPool {
+        /** This list and [other] in turn, the longer one's rest at the end. */
+        private fun <T : Any> List<T>.zipLongest(other: List<T>): List<T> =
+            (0 until maxOf(size, other.size)).flatMap { listOfNotNull(getOrNull(it), other.getOrNull(it)) }
+
+        /** The pool over the owner's [box], reaching into [catalog] for every other pair of languages, and into [store] for how far each topic is open. */
+        fun of(catalog: Catalog?, box: BoxState, store: DrillLadders.Store? = null): MemoryPool {
             val catalogued = catalog?.languages?.keys.orEmpty()
             val own = listOf(box.joinStamp.source, box.joinStamp.target)
-            return MemoryPool(box, own + (catalogued - own.toSet()).sorted()) { source, target ->
+            return MemoryPool(box, own + (catalogued - own.toSet()).sorted(), MemoryTopics(catalog, box, store)) { source, target ->
                 catalog?.takeIf { source in catalogued && target in catalogued }?.join(source, target).orEmpty().associateBy { it.id }
             }
         }

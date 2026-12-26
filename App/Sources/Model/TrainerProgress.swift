@@ -112,3 +112,9 @@ enum TrainerProgress {
     }
     #endif
 }
+
+/// The trainer store, as kern reads the ladders in it.
+final class LadderStore: NSObject, DrillLaddersStore {
+    func reached(key: String) -> Int32 { Int32(TrainerProgress.best(for: key)) }
+    func cleared(key: String) -> Set<KotlinInt> { TrainerProgress.held(for: key) }
+}

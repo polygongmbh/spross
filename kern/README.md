@@ -328,6 +328,7 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
 - **The memory game plays the owner's words face down** (`net.spross.kern.memory`) --
   solo or pass-and-play, the owner's learned words beside their translations in one language the table picks.
   Only pairs found by knowing the word book a review, and never for a word not yet met: a game never introduces one.
+  Topics such as countries, numbers and opposites come from the drills and widen with their ladders (`MemoryTopic`).
   The deal, the mix, the faces and the turn rules are the KDoc on `MemoryPool` and `MemoryGame`.
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --
   at the learner's set times or the times they habitually start practicing, several a day where they practice several times;

@@ -8,6 +8,7 @@ Summary: Play the memory game in any two languages and on bigger boards, now acr
 Zusammenfassung: Spiel „Paare finden“ in zwei beliebigen Sprachen und mit mehr Karten, jetzt auch auf dem ganzen iPad.
 
 - Play the memory game in any two languages, so everyone at the table can join in.
+- Play Memory with countries and their flags, numbers, clock times, opposites and more, with new cards joining as you climb in the matching mini-game.
 - Memory boards start at 24 cards, and larger screens let you pick up to 54 for a real challenge.
 - On iPad, Spross fills the whole screen, upright or sideways.
 

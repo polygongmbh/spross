@@ -44,6 +44,8 @@ Nothing wears a prefix one scope wider than what it serves.
   and every face speaks its word on flip, so a guest's turn is exposure too.
   A board opens on the area in practice, so its words belong together and its share of new words shows how far the area has come;
   the setup also deals any other area, the met words, the shaky and upcoming ones, or every word of the pair (`MemoryDeck`).
+  Its topics deal a drill's content instead of the box's words, as far as the learner's ladder in that drill has opened it (`MemoryTopic`):
+  they book no review, as their drills book none, and none is ever too small to play.
   Nobody picks a size on a phone; a screen with room for more offers larger boards, for a table that wants a longer game (`MemoryPool.boards`).
 - **A step of the ladder is a Sprosse in EVERY interface language**, plural Sprossen:
   it is the brand word,

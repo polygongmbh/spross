@@ -40,12 +40,6 @@ extension TrainerHubView {
     }
 }
 
-/// The trainer store, as kern's ladder table reads it.
-private final class LadderStore: NSObject, DrillLaddersStore {
-    func reached(key: String) -> Int32 { Int32(TrainerProgress.best(for: key)) }
-    func cleared(key: String) -> Set<KotlinInt> { TrainerProgress.held(for: key) }
-}
-
 extension DrillSuggestion.Pick {
     /// Why the drill is named, in the words of whichever term carried it.
     var reasonText: Text {
