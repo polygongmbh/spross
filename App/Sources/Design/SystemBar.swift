@@ -76,6 +76,7 @@ extension View {
 extension View {
     /// A tab page's title in the bar's own row, beside the page's buttons and level with the system's status,
     /// so no empty bar stands above it. A long one shrinks to the row.
+    /// Under an iPad's tab bar on top it stands over the page instead.
     func pageTitle(_ title: Text?) -> some View {
         modifier(PageTitle(title: title))
     }
@@ -84,6 +85,7 @@ extension View {
 private struct PageTitle: ViewModifier {
     let title: Text?
     @Environment(\.windowPanes) private var panes
+    @Environment(\.tabBarPlacement) private var tabBar
     @State private var windowControls: CGFloat = 0
 
     /// Split, the title ends with the leading pane, clear of a foldable's hinge.
@@ -92,28 +94,56 @@ private struct PageTitle: ViewModifier {
         return CGFloat(panes.leading.frame.end) - Theme.spacing.xl
     }
 
+    private var underTabBar: Bool { tabBar == .topBar }
+
     func body(content: Content) -> some View {
-        content
+        titled(content)
             // Measured on the page: inside the bar, the corner reads as free.
             .measuresWindowControls($windowControls)
-            .navigationTitle(title ?? Text(verbatim: ""))
+            .navigationTitle(underTabBar ? Text(verbatim: "") : title ?? Text(verbatim: ""))
             .toolbar {
-                ToolbarItem(placement: .largeTitle) {
-                    title?
-                        .font(Theme.typography.hero)
-                        .foregroundStyle(Theme.colors.textPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                        // why: the bar offers less height than the title's own line, which would shrink it.
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: maxWidth, alignment: .leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.leading, windowControls)
-                        .accessibilityAddTraits(.isHeader)
+                if !underTabBar {
+                    ToolbarItem(placement: .largeTitle) {
+                        line
+                            // why: the bar offers less height than the title's own line, which would shrink it.
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: maxWidth, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, windowControls)
+                    }
                 }
             }
-            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbarTitleDisplayMode(underTabBar ? .inline : .inlineLarge)
             .toolbarBackground(.hidden, for: .navigationBar)
+    }
+
+    private var line: some View {
+        title?
+            .font(Theme.typography.hero)
+            .foregroundStyle(Theme.colors.textPrimary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// why: under a tab bar on top the system's large title cuts off a shrunk line, and stays collapsed over a page too short to scroll.
+    /// The page keeps one structure as an iPad's window narrows and the tab bar moves, so its sheets and scroll position stay.
+    @ViewBuilder
+    private func titled(_ content: Content) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            content.safeAreaInset(edge: .top, spacing: 0) {
+                if underTabBar {
+                    line
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, panes.map { $0.split ? CGFloat($0.leading.column.start) : 0 } ?? 0)
+                        .padding(.horizontal, Theme.spacing.xl)
+                        .padding(.bottom, Theme.spacing.sm)
+                        .background(Theme.colors.background.ignoresSafeArea(edges: .top))
+                }
+            }
+        } else {
+            content
+        }
     }
 }
 
