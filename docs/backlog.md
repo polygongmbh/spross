@@ -77,7 +77,6 @@ Neighbors: catalog content `../catalog/backlog.md`.
   screen readers and keyboard-only use beyond Tab and Enter are unchecked too.
 - The rules sheets' poster switch-over in `sprachposter`: re-measure every page against its A4 page now that the `fix(rules)` commits lengthened de, fr, it and es,
   regenerate every poster with a full `tools/build.sh` (needs WeasyPrint), then delete `templates/grammar/{fr-de,es-de,de-sw,de-uk,sw-de,uk-de}.html` and its README's "stays until" clause.
-- On the iPhone Duo `idb ui` fails on the dark cover display; it needs the lit display picked, as `xsim --shot` does with `simctl io screenshot --display=internal`.
 
 
 ## Revisit when it grows
