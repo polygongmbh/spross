@@ -88,7 +88,7 @@ class MemoryGameTests {
         val pool = MemoryPool.of(null, box(cards = cards))
         val game = assertNotNull(pool.deal(setup(faces = MemoryFaces.Pictures), seed = 2))
         assertEquals((1..12).map { Box.id(it) }.toSet(), game.cards.map { it.cardId }.toSet())
-        assertEquals(listOf(MemorySize.Small), pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Pictures, MemorySize.entries))
+        assertEquals(listOf(MemorySize.Small), pool.sizes(setup(faces = MemoryFaces.Pictures), MemorySize.entries))
     }
 
     @Test
@@ -164,7 +164,7 @@ class MemoryGameTests {
     fun anAreaWithoutPicturesPlaysOnlyWithWords() {
         val pool = MemoryPool.of(null, grown())
         assertTrue(pool.decks(setup(faces = MemoryFaces.WordsWithPictures)).none { it is MemoryDeck.Area })
-        assertEquals(listOf(MemoryFaces.Words), pool.faces(MemoryDeck.Area("food"), "de"))
+        assertEquals(listOf(MemoryFaces.Words), pool.faces(setup(deck = MemoryDeck.Area("food"))))
     }
 
     /** A dealt table opens again with its names, and a seat given up keeps its player for when it opens again. */
@@ -199,7 +199,7 @@ class MemoryGameTests {
         val cards = (1..2).map { Box.word(it, area = "tiny") } + (3..20).map { Box.word(it) }
         val pool = MemoryPool.of(null, box(cards = cards))
         assertTrue(MemoryDeck.Area("tiny") !in pool.decks(setup()))
-        assertTrue(pool.sizes(MemoryDeck.Area("tiny"), "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
+        assertTrue(pool.sizes(setup(deck = MemoryDeck.Area("tiny")), MemorySize.entries).isEmpty())
     }
 
     @Test
@@ -222,8 +222,8 @@ class MemoryGameTests {
     @Test
     fun theMetDeckLeavesUnmetWordsOut() {
         val pool = MemoryPool.of(null, box(met = 4))
-        assertTrue(pool.sizes(MemoryDeck.Met, "de", MemoryFaces.Words, MemorySize.entries).isEmpty())
-        assertTrue(MemorySize.DEFAULT in pool.sizes(MemoryDeck.Everything, "de", MemoryFaces.Words, MemorySize.entries))
+        assertTrue(pool.sizes(setup(), MemorySize.entries).isEmpty())
+        assertTrue(MemorySize.DEFAULT in pool.sizes(setup(deck = MemoryDeck.Everything), MemorySize.entries))
     }
 
     /** A board takes the largest size its words fill: fourteen words fill twelve pairs. */

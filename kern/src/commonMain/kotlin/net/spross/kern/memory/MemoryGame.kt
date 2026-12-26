@@ -191,7 +191,6 @@ object MemoryGames {
             MemoryDeck.Met -> "met"
             MemoryDeck.Shaky -> "shaky"
             MemoryDeck.Everything -> "everything"
-            MemoryDeck.Mix -> "mix"
         }
         val board = if (setup.open) "open" else "closed"
         return "memory.best.$board.${setup.faces.name.lowercase()}.$deck.${setup.size.pairs}"

@@ -109,7 +109,7 @@ internal fun MemorySetupPane(
             Box(Modifier.weight(1f)) { SetupTitle(chrome.memorySetupFaces) }
             game?.let(::best)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Theme.colors.textSecondary) }
         }
-        val fillable = pool.faces(setup.deck, setup.translation, setup.open)
+        val fillable = pool.faces(setup)
         FacesTiles { faces, modifier ->
             FacesTile(
                 chrome.facesLabel(faces), pool.preview(setup.translation, faces).orEmpty(),

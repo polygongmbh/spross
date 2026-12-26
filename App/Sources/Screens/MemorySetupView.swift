@@ -119,7 +119,7 @@ struct MemorySetupView: View {
 
     /// The faces the picked words fill a board with; an open board leaves out those matching at sight.
     private var fillable: [MemoryFaces] {
-        pool.faces(deck: setup.deck, translation: setup.translation, open: setup.open)
+        pool.faces(setup: setup)
     }
 
     private func facesKey(_ faces: MemoryFaces) -> LocalizedStringKey {
