@@ -49,6 +49,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .trailing)
         .background(Theme.colors.background.ignoresSafeArea())
+        .pageTitle(greeting)
         .overlay { ClosedRunConfetti(celebrations: celebrations) }
         .fullScreenCover(isPresented: $listeningPresented) {
             ListeningView(model: model)
@@ -108,7 +109,8 @@ struct HomeView: View {
     private func section(_ section: HomeSection, offer: SessionOffer, hub: TrainerHubView,
                          pick: DrillSuggestion.Pick?, lead: DayLead) -> some View {
         switch section {
-        case .header: header
+        // The greeting is the page's title.
+        case .header: EmptyView()
         case .voiceUpgrade: voiceUpgradeBanner
         case .reminderOffer: reminderOfferBanner
         case .day: day(offer: offer, hub: hub, pick: pick, lead: lead)
@@ -153,7 +155,8 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: Theme.spacing.xl) {
                 content()
             }
-            .padding(Theme.spacing.xl)
+            .padding([.horizontal, .bottom], Theme.spacing.xl)
+            .padding(.top, Theme.spacing.sm)
             .frame(maxWidth: pane?.columnWidth)
             .frame(maxWidth: .infinity)
         }

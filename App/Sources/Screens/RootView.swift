@@ -70,7 +70,6 @@ struct RootView: View {
                     boxArea = area
                     tab = .box
                 })
-                .toolbarBackground(.hidden, for: .navigationBar)
             }
             .measuresWindowPanes()
             .tabItem { Image(systemName: "house").accessibilityLabel(Text("home.name")) }

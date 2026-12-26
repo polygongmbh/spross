@@ -1,3 +1,4 @@
+import SprossKern
 import SwiftUI
 
 // MARK: - The system's bar
@@ -67,6 +68,53 @@ extension View {
         } else {
             self
         }
+    }
+}
+
+// MARK: - A tab page's title
+
+extension View {
+    /// A tab page's title in the bar's own row, beside the page's buttons and level with the system's status,
+    /// so no empty bar stands above it. A long one shrinks to the row.
+    func pageTitle(_ title: Text?) -> some View {
+        modifier(PageTitle(title: title))
+    }
+}
+
+private struct PageTitle: ViewModifier {
+    let title: Text?
+    @Environment(\.windowPanes) private var panes
+    /// The width an iPad's window controls take in the corner the title starts in; zero on a phone.
+    @State private var windowControls: CGFloat = 0
+
+    /// Split, the title ends with the leading pane, clear of a foldable's hinge.
+    private var maxWidth: CGFloat {
+        guard let panes, panes.split else { return .infinity }
+        return CGFloat(panes.leading.frame.end) - Theme.spacing.xl
+    }
+
+    func body(content: Content) -> some View {
+        content
+            // Measured on the page: inside the bar, the corner reads as free.
+            .onGeometryChange(for: CGFloat.self) { $0.containerCornerInsets.topLeading.width } action: { windowControls = $0 }
+            .navigationTitle(title ?? Text(verbatim: ""))
+            .toolbar {
+                ToolbarItem(placement: .largeTitle) {
+                    title?
+                        .font(Theme.typography.hero)
+                        .foregroundStyle(Theme.colors.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        // why: the bar offers less height than the title's own line, which would shrink it.
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: maxWidth, alignment: .leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, windowControls)
+                        .accessibilityAddTraits(.isHeader)
+                }
+            }
+            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbarBackground(.hidden, for: .navigationBar)
     }
 }
 

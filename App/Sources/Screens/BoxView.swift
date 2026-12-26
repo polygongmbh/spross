@@ -88,7 +88,7 @@ struct BoxView: View {
                 .accessibilityLabel("box.search.button")
             }
         }
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .pageTitle(Text("box.title"))
         // why: the reveal waits for the sheet to be GONE. Unfolding behind it is
         // harmless, but the scroll is not: the row it names is a lazy one that the
         // covered box has not laid out, so the proxy finds nothing and the box stays
@@ -109,7 +109,8 @@ struct BoxView: View {
         ScrollView {
             if let area {
                 BoxAreaSection(model: model, area: area, expanded: .constant(true))
-                    .padding(Theme.spacing.xl)
+                    .padding([.horizontal, .bottom], Theme.spacing.xl)
+                    .padding(.top, Theme.spacing.sm)
             }
         }
     }
@@ -138,7 +139,8 @@ struct BoxView: View {
                     BoxOwnContentSection(model: model)
                         .id(model.ownArea)
                 }
-                .padding(Theme.spacing.xl)
+                .padding([.horizontal, .bottom], Theme.spacing.xl)
+                .padding(.top, Theme.spacing.sm)
                 .scrollTargetLayout()
             }
             .scrollPosition(id: $scrollPositionID)
@@ -243,9 +245,6 @@ struct BoxView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.xs) {
-            Text("box.title")
-                .font(Theme.typography.hero)
-                .foregroundStyle(Theme.colors.textPrimary)
             subtitle
                 .font(Theme.typography.subheadline)
                 .foregroundStyle(Theme.colors.textSecondary)

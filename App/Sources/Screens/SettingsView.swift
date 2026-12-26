@@ -10,9 +10,10 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             BoxSettingsSection(model: model)
-                .padding(.vertical, Theme.spacing.xl)
+                .padding(.top, Theme.spacing.sm)
+                .padding(.bottom, Theme.spacing.xl)
         }
         .background(Theme.colors.background.ignoresSafeArea())
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .pageTitle(Text("settings.title"))
     }
 }

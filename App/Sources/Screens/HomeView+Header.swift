@@ -1,22 +1,8 @@
 import SwiftUI
 import SprossKern
 
-/// Home's header: the line that greets the learner.
+/// Home's title: the line that greets the learner.
 extension HomeView {
-
-    // MARK: - Header
-
-    /// A greeting that names the language being learned; a long one shrinks rather than taking a third line.
-    @ViewBuilder
-    var header: some View {
-        if let greeting {
-            greeting
-                .font(Theme.typography.hero)
-                .foregroundStyle(Theme.colors.textPrimary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-        }
-    }
 
     /// The language being learned, by its own name (`LanguageChoices.name`); nil before a profile
     /// picks one.

@@ -41,13 +41,9 @@ struct BoxSettingsSection: View {
 
     // MARK: Blocks
 
-    /// The title and the language learned.
+    /// The language learned.
     @ViewBuilder
     private var language: some View {
-        Text("settings.title")
-            .font(Theme.typography.hero)
-            .foregroundStyle(Theme.colors.textPrimary)
-
         VStack(alignment: .leading, spacing: Theme.spacing.lg) {
             profileRow
             Divider().overlay(Theme.colors.separator)
