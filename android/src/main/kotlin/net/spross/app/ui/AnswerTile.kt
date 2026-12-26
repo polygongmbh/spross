@@ -47,7 +47,7 @@ fun AnswerTile(
     ink: Color? = null,
     /** The color of the back of a tile that has one; null the accent. */
     back: Color? = null,
-    /** Whether the verdict's mark shows; a tile too low for it says the verdict another way. */
+    /** Whether the verdict's mark shows; a tile that says the verdict another way leaves it out. */
     marked: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {

@@ -65,11 +65,13 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
     val word = MaterialTheme.typography.titleSmall
     val picture = if (face.text == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall
     val gap = Theme.spacing.xs
+    // The finder's name takes the card's foot, and the face lies above it.
+    val foot = if (finder != null) with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() } else 0.dp
     // A picture over a word on a low card: the word keeps one line, and the picture shrinks into what is left.
-    val left = with(LocalDensity.current) { size.height.toPx() - gap.toPx() - word.lineHeight.toPx() }
+    val left = with(LocalDensity.current) { (size.height - foot - gap).toPx() - word.lineHeight.toPx() }
     val low = face.emoji != null && face.text != null &&
         with(LocalDensity.current) { left < picture.lineHeight.toPx() + word.lineHeight.toPx() + 2 * gap.toPx() }
-    // why: the finder's name covers a low card's foot, so the word moves up into the picture's place and the name stands for the mark.
+    // why: over the finder's name a low card has no room for both, so the word takes the picture's place.
     val named = low && finder != null
     AnswerTile(
         look = game.look(index),
@@ -78,7 +80,8 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         angle = angle,
         ink = finder,
         back = game.turnInk?.let { color(it, Theme.colors) },
-        marked = !named,
+        // why: the finder's name says the pair is found, and the mark would cover a long word.
+        marked = finder == null,
         modifier = Modifier.size(size)
             .graphicsLayer {
                 scaleX = scale.value
@@ -109,7 +112,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (low) 0.dp else gap),
-            modifier = if (low) Modifier.padding(horizontal = gap) else Modifier.padding(gap),
+            modifier = Modifier.padding(bottom = foot).then(if (low) Modifier.padding(horizontal = gap) else Modifier.padding(gap)),
         ) {
             face.emoji?.takeIf { !named }?.let {
                 val fitted = with(LocalDensity.current) { (left / EMOJI_LINE).toSp() }
@@ -123,9 +126,8 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
                     localizedTarget(text, lang),
                     style = word,
                     textAlign = TextAlign.Center,
-                    maxLines = if (low) 1 else 2,
+                    maxLines = if (low && !named) 1 else 2,
                     autoSize = WholeWordsAutoSize(min = word.fontSize * 0.6f, max = word.fontSize),
-                    modifier = if (named) Modifier.padding(bottom = with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() }) else Modifier,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

@@ -7,6 +7,8 @@ struct AnswerTile<Content: View>: View {
     let look: TileLook
     /// Whose found pair this is on a shared memory board: their ink in place of the verdict's green.
     var ink: Color?
+    /// Whether the verdict's mark shows; a tile that says the verdict another way leaves it out.
+    var marked = true
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -16,7 +18,7 @@ struct AnswerTile<Content: View>: View {
             .background(shape.fill(fill).background(shape.fill(Theme.colors.surface)))
             .overlay(shape.strokeBorder(outline, lineWidth: 2))
             .overlay(alignment: .topTrailing) {
-                if let mark = look.mark {
+                if marked, let mark = look.mark {
                     MarkImage(mark).font(.title3).padding(Theme.spacing.sm).accessibilityHidden(true)
                 }
             }

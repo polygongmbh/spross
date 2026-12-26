@@ -47,22 +47,44 @@ struct MemoryCardFace: View {
     private static let turned: TimeInterval = 0.3
 
     private var front: some View {
-        AnswerTile(look: look, ink: finder?.color) {
-            VStack(spacing: Theme.spacing.xs) {
-                if let emoji = face.emoji {
-                    Text(verbatim: emoji).font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+        // why: the finder's name says the pair is found, and the mark would cover a long word.
+        AnswerTile(look: look, ink: finder?.color, marked: finder == nil) {
+            VStack(spacing: 0) {
+                Group {
+                    if finder != nil, face.text != nil {
+                        // why: the name takes a low card's foot, so the picture makes way where the word would lose a line.
+                        ViewThatFits(in: .vertical) {
+                            VStack(spacing: Theme.spacing.xs) { picture; word }
+                            word
+                        }
+                    } else {
+                        VStack(spacing: Theme.spacing.xs) { picture; word }
+                    }
                 }
-                if let text = face.text {
-                    Text(verbatim: text)
-                        .font(Theme.typography.headline)
-                        .multilineTextAlignment(.center)
-                        .minimumScaleFactor(0.6)
-                        .lineLimit(2)
-                }
+                .padding(Theme.spacing.xs)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ribbon
             }
-            .padding(Theme.spacing.xs)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .overlay(alignment: .bottom) { ribbon }
+        }
+    }
+
+    @ViewBuilder
+    private var picture: some View {
+        if let emoji = face.emoji {
+            Text(verbatim: emoji)
+                .font(.system(size: face.text == nil ? 40 : 24)) // card-parity: the picture is the face
+                .minimumScaleFactor(face.text == nil ? 0.5 : 1)
+        }
+    }
+
+    @ViewBuilder
+    private var word: some View {
+        if let text = face.text {
+            Text(verbatim: text)
+                .font(Theme.typography.headline)
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.6)
+                .lineLimit(2)
         }
     }
 
