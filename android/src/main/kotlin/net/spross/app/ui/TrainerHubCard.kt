@@ -30,8 +30,9 @@ import net.spross.app.openCountries
 import net.spross.app.openDates
 import net.spross.app.openLetters
 import net.spross.app.openNumbers
-import net.spross.app.startSentenceScramble
+import net.spross.app.startMemory
 import net.spross.app.startOpposites
+import net.spross.app.startSentenceScramble
 import net.spross.app.startWordScramble
 import net.spross.app.trainerHubOffered
 import net.spross.kern.design.ChipRows
@@ -79,7 +80,7 @@ fun TrainerHubCard(model: AppModel) {
             append("  ")
             withStyle(subtitle) { append(chrome.trainerHubSubtitle) }
         })
-        model.trainer.hubResult?.let { DrillResultTile(it, model.trainer.hubResultTitle, chrome, onHub = true) }
+        model.trainer.hubResult?.let { DrillResultTile(it, model.trainer.hubResultTitle, chrome, onHub = true, next = model.trainer.next, play = { model.startMemory(it) }) }
         Column(verticalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {
             chipRows(chips).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md)) {

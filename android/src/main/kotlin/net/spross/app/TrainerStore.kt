@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import net.spross.kern.model.Language
+import net.spross.kern.memory.NextStep
 import net.spross.kern.trainer.CountryDrill
 import net.spross.kern.trainer.DateDrill
 import net.spross.kern.trainer.Drill
@@ -236,7 +237,12 @@ class TrainerStanding(val store: TrainerStore) {
         dates = store.typedStanding(TrainerStore.datesKey(source, target))
     }
 
-    fun show(summary: DrillRunSummary?, title: String) {
+    /** The memory topic the last closed run made larger, which its tile offers. */
+    var next by mutableStateOf<NextStep.Play?>(null)
+        private set
+
+    fun show(summary: DrillRunSummary?, title: String, next: NextStep.Play? = null) {
+        this.next = next
         result = summary
         resultTitle = title
         if (summary?.celebrated == true) confettiDue = true
@@ -260,7 +266,8 @@ class TrainerStanding(val store: TrainerStore) {
         private set
 
     /** A run too short to report clears the tile rather than leaving an older one standing. */
-    fun showOnHub(summary: DrillRunSummary?, title: String) {
+    fun showOnHub(summary: DrillRunSummary?, title: String, next: NextStep.Play? = null) {
+        this.next = next
         hubResult = summary?.takeIf { it.worthReporting }
         hubResultTitle = title
         if (summary?.celebrated == true) confettiDue = true

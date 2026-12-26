@@ -563,6 +563,8 @@ internal object ChromeEn : Chrome {
     override val memoryDeckShaky = "Shaky and up next"
     override val memoryDeckEverything = "All words"
     override val memoryTopicPeoples = "Languages & Peoples"
+    override val nextPairsOne = "%d more pair to find"
+    override val nextPairs = "%d more pairs to find"
     override val memorySetupPlay = "Play"
     override val memorySetupShort = "Not enough words in these languages for this board yet."
     override val memorySetupBest = "Best time: %s"

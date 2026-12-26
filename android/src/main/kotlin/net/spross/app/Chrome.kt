@@ -617,6 +617,8 @@ interface Chrome {
     val memoryDeckShaky: String
     val memoryDeckEverything: String
     val memoryTopicPeoples: String
+    val nextPairsOne: String             // %d
+    val nextPairs: String                // %d
     val memorySetupPlay: String
     val memorySetupShort: String
     val memorySetupBest: String          // %s

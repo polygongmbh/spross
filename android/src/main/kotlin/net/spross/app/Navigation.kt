@@ -1,5 +1,6 @@
 package net.spross.app
 
+import net.spross.kern.memory.MemoryTopic
 import net.spross.kern.trainer.NumbersChallenge
 import net.spross.kern.trainer.NumbersMode
 
@@ -20,8 +21,8 @@ sealed interface Screen {
      */
     data object Listening : Screen
 
-    /** The memory game: its setup, then the board. Nothing to save on the way out, so Back is a plain step home. */
-    data object Memory : Screen
+    /** The memory game: its setup, then the board. Nothing to save on the way out, so Back is a plain step home. [topic] is what a handoff opens the setup on. */
+    data class Memory(val topic: MemoryTopic? = null) : Screen
 
     data object Numbers : Screen
 
@@ -99,7 +100,7 @@ fun AppModel.closeAbout() {
 fun Screen.back(): Screen? = when (this) {
     is Screen.Box, Screen.Settings -> Screen.Home
     Screen.About -> Screen.Settings
-    Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates, Screen.Memory -> Screen.Home
+    Screen.Numbers, Screen.Letters, Screen.Countries, Screen.Dates, is Screen.Memory -> Screen.Home
     Screen.Loading, Screen.Onboarding, Screen.Home -> null
     Screen.Session, Screen.Listening -> null
     is Screen.NumbersRun, Screen.LetterDrill, Screen.WordScramble, Screen.SentenceScramble, Screen.Opposites,

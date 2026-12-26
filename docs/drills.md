@@ -47,6 +47,9 @@ Nothing wears a prefix one scope wider than what it serves.
   Its topics deal a drill's content instead of the box's words, as far as the learner's ladder in that drill has opened it (`MemoryTopic`):
   they book no review, as their drills book none, and none is ever too small to play.
   Nobody picks a size on a phone; a screen with room for more offers larger boards, for a table that wants a longer game (`MemoryPool.boards`).
+- **A memory topic and its drill lead to each other** (`NextStep`):
+  a cleared topic board offers the Sprosse that adds the next pairs, and a run that added some offers the board;
+  one step at a time, beside the usual buttons and locking nothing, so the learner's own choice stays first.
 - **A step of the ladder is a Sprosse in EVERY interface language**, plural Sprossen:
   it is the brand word,
   so English chrome says "Sprosse 5".

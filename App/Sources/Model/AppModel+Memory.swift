@@ -14,6 +14,12 @@ extension AppModel {
         return MemoryPool.companion.of(catalog: catalog, box: box, store: LadderStore())
     }
 
+    /// The memory topic a run about to be filed makes larger (`NextStep.afterRun`).
+    func memoryStep(after summary: DrillRunSummary, bookings: DrillBookings) -> NextStep.Play? {
+        guard let box, let drill = summary.drill else { return nil }
+        return NextStep.companion.afterRun(catalog: catalog, box: box, store: LadderStore(), drill: drill, bookings: bookings)
+    }
+
     /// The solo best time kept under `key`, in milliseconds; nil before the first cleared board.
     func memoryBest(_ key: String) -> Int64? {
         (UserDefaults.standard.object(forKey: key) as? NSNumber)?.int64Value

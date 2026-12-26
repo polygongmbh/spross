@@ -31,6 +31,8 @@ import net.spross.app.counted
 import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.trainer.ChallengeVerdict
 import net.spross.kern.trainer.DrillHighlight
+import net.spross.kern.memory.MemoryTopic
+import net.spross.kern.memory.NextStep
 import net.spross.kern.trainer.DrillRunSummary
 import net.spross.kern.trainer.AnswerStreakMilestone
 import net.spross.kern.trainer.TimedOutcome
@@ -97,12 +99,37 @@ fun DrillStopOffer(chrome: Chrome, onClick: () -> Unit) {
  * page, and a page they do not earn is one more ✕ between a learner and their next run.
  */
 @Composable
-fun DrillResultTile(summary: DrillRunSummary, title: String, chrome: Chrome, onHub: Boolean = false) {
-    Row(
+fun DrillResultTile(summary: DrillRunSummary, title: String, chrome: Chrome, onHub: Boolean = false, next: NextStep.Play? = null, play: (MemoryTopic) -> Unit = {}) {
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(Theme.colors.surfaceTint, MaterialTheme.shapes.medium)
-            .padding(Theme.spacing.lg)
+            .padding(Theme.spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.md),
+    ) {
+        ResultFigures(summary, title, chrome, onHub)
+        next?.let { step ->
+            NextStepButton("🃏 ${chrome.memoryTitle} · ${step.topic.title(chrome)}", step.opens, chrome) { play(step.topic) }
+        }
+    }
+}
+
+/** The one step offered where a run or a board ends ([NextStep]), with the pairs it adds to a memory topic; 0 says nothing about them. */
+@Composable
+internal fun NextStepButton(title: String, opens: Int, chrome: Chrome, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth(), colors = secondaryActionColors()) { Text(title, textAlign = TextAlign.Center) }
+        if (opens > 0) {
+            Text(chrome.countLine(chrome.nextPairsOne, chrome.nextPairs, opens), style = MaterialTheme.typography.bodySmall, color = Theme.colors.textSecondary)
+        }
+    }
+}
+
+@Composable
+private fun ResultFigures(summary: DrillRunSummary, title: String, chrome: Chrome, onHub: Boolean) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
             // why: one TalkBack stop, unless a share button must stay reachable.
             .semantics(mergeDescendants = summary.timed?.replyCode == null) { },
         verticalAlignment = Alignment.CenterVertically,

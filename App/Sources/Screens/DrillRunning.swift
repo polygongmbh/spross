@@ -197,6 +197,8 @@ extension DrillRunning {
         let closed = closing()
         run = closed.run
         for effect in closed.effects { apply(effect) }
+        // why: the step on compares the ladders before this run with those after it.
+        let next = closed.summary.flatMap { appModel?.memoryStep(after: $0, bookings: closed.bookings) }
         TrainerProgress.book(closed.bookings)
         appModel?.bookDrillAnswers(Int(closed.bookings.dayAnswers))
         guard let summary = closed.summary else {
@@ -207,7 +209,7 @@ extension DrillRunning {
         // why: confetti and cheer are one thing (`docs/design.md`); the page the
         // run closes onto rains the one, so the close sounds the other.
         if summary.celebrated { Sound.cheer() }
-        onFinish(DrillRunResult(summary: summary, title: resultTitle))
+        onFinish(DrillRunResult(summary: summary, title: resultTitle, next: next))
         dismiss()
     }
 
