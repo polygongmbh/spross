@@ -85,9 +85,20 @@ enum class MemorySize(val pairs: Int, val roomy: Boolean = false) {
     ;
 
     companion object {
-        /** The sizes a board space of [width] × [height] offers, [gap] between its cards ([MemoryGrid.of]). */
-        fun offered(width: Double, height: Double, gap: Double): List<MemorySize> =
-            entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, width, height, gap).upright >= MemoryGrid.ROOMY_CARD }
+        /** What a run's frame and the system's bars take off a window's width and height around an upright board. */
+        private const val FRAME_WIDTH: Double = 32.0
+        private const val FRAME_HEIGHT: Double = 160.0
+
+        /**
+         * The sizes a window of [width] × [height] offers, [gap] between the cards.
+         * The window counts whole, its bars and any keyboard included, and is judged standing upright,
+         * so a device deals the same board however it is held and whatever is open over the setup.
+         */
+        fun offered(width: Double, height: Double, gap: Double): List<MemorySize> {
+            val across = minOf(width, height) - FRAME_WIDTH
+            val down = maxOf(width, height) - FRAME_HEIGHT
+            return entries.filter { !it.roomy || MemoryGrid.of(it.pairs * 2, across, down, gap).upright >= MemoryGrid.ROOMY_CARD }
+        }
     }
 }
 

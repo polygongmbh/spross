@@ -109,11 +109,12 @@ class MemoryGameTests {
     }
 
     @Test
-    fun aLargeWindowOffersRoomyBoards() {
+    fun aLargeWindowOffersRoomyBoardsHoweverItIsHeld() {
         val phone = MemorySize.offered(width = 320.0, height = 560.0, gap = 8.0)
-        val tablet = MemorySize.offered(width = 800.0, height = 1000.0, gap = 8.0)
+        val foldable = MemorySize.offered(width = 669.0, height = 951.0, gap = 8.0)
         assertTrue(phone.none { it.roomy })
-        assertEquals(MemorySize.entries, tablet)
+        assertEquals(MemorySize.entries, foldable)
+        assertEquals(foldable, MemorySize.offered(width = 951.0, height = 669.0, gap = 8.0))
     }
 
     /** 12 cards stand 3 × 4 and lie 4 × 3, each card keeping its neighbors: the last column becomes the first row. */

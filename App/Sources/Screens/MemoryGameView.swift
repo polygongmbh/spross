@@ -13,7 +13,7 @@ struct MemoryGameView: View {
     @State private var game: MemoryGame?
     /// Bumped per deal, so a new board starts with a fresh view.
     @State private var deals = 0
-    /// The cover's size, which the board fills less the run's frame; the setup offers the sizes it fits.
+    /// The whole window's size, which the board sizes on offer are judged by (`MemorySize.offered`).
     @State private var window: CGSize?
 
     var body: some View {
@@ -45,7 +45,12 @@ struct MemoryGameView: View {
                 }
             }
         }
-        .onGeometryChange(for: CGSize.self) { $0.size } action: { window = $0 }
+        // why: the setup's keyboard shrinks the size and grows the insets, so only their sum is the window.
+        .onGeometryChange(for: CGSize.self) { proxy in
+            let insets = proxy.safeAreaInsets
+            return CGSize(width: proxy.size.width + insets.leading + insets.trailing,
+                          height: proxy.size.height + insets.top + insets.bottom)
+        } action: { window = $0 }
         .measuresWindowPanes()
         // why: a translation outside the pair has no recordings on the device; picking it fetches them while the setup is still open.
         .task(id: setup?.translation) {

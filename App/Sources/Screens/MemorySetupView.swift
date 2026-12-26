@@ -15,11 +15,7 @@ struct MemorySetupView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VerticalBarReader { form(inBar: $0) }
-    }
-
-    private func form(inBar: Bool) -> some View {
-        let game = pool.fitted(setup: setup, offered: offered(inBar: inBar))
+        let game = pool.fitted(setup: setup, offered: offered)
         return Form {
             Section {
                 LabeledContent("memory.setup.players") {
@@ -78,21 +74,13 @@ struct MemorySetupView: View {
         }
     }
 
-    /// The sizes the board would fit: the window less the run's frame (`SessionScaffold`),
-    /// whose bar stands in the system's vertical bar where there is one and over the board otherwise.
-    private func offered(inBar: Bool) -> [MemorySize] {
-        guard let window else { return MemorySize.companion.offered(width: 0, height: 0, gap: 0) }
-        let bar: CGFloat = inBar ? 0 : Self.topBar
-        return MemorySize.companion.offered(width: window.width - 2 * Theme.spacing.lg,
-                                            height: window.height - 5 * Theme.spacing.lg - bar,
-                                            gap: Theme.spacing.sm)
+    private var offered: [MemorySize] {
+        let window = window ?? .zero
+        return MemorySize.companion.offered(width: window.width, height: window.height, gap: Theme.spacing.sm)
     }
 
     /// Three rows of the words wheel: the picked one and one either side.
     private static let wheelHeight: CGFloat = 110
-
-    /// The run's top bar: its close button's height.
-    private static let topBar: CGFloat = 44
 
     /// The solo best time of `game`, as "1:23".
     private func best(_ game: MemorySetup) -> String? {

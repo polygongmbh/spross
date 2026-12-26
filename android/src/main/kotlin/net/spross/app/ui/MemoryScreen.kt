@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -111,33 +112,28 @@ fun MemoryScreen(model: AppModel) {
         }
         return
     }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        // The space a board will have under the run's top bar, which the sizes on offer are measured on.
-        val boardHeight = maxHeight - Theme.spacing.lg * 2 - RUN_BAR_ESTIMATE
-        val boardWidth = maxWidth - Theme.spacing.lg * 2
-        Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
+    // why: the whole window, since the setup's keyboard shrinks the space this screen is laid out in.
+    val window = LocalWindowInfo.current.containerSize
+    val density = LocalDensity.current.density
+    val offered = MemorySize.offered((window.width / density).toDouble(), (window.height / density).toDouble(), Theme.spacing.sm.value.toDouble())
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Theme.spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Theme.spacing.lg),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
-            ) {
-                RunCloseButton({ model.closeMemory() }, model.chrome.commonClose)
-                Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            }
-            val offered = MemorySize.offered(boardWidth.value.toDouble(), boardHeight.value.toDouble(), Theme.spacing.sm.value.toDouble())
-            MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) { picked ->
-                model.memoryRecords.keepTable(picked)
-                game = pool.deal(picked, model.now())
-                deals += 1
-            }
+            RunCloseButton({ model.closeMemory() }, model.chrome.commonClose)
+            Text(model.chrome.memoryTitle, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        }
+        MemorySetupPane(model, pool, setup, offered, onChange = { setup = it }) { picked ->
+            model.memoryRecords.keepTable(picked)
+            game = pool.deal(picked, model.now())
+            deals += 1
         }
     }
 }
-
-/** The run's top bar with its close button, as the board will stand under it. */
-private val RUN_BAR_ESTIMATE = 48.dp // card-parity: the run bar's height, for sizing only
 
 /** How far a cleared board fades under its result. */
 private const val DIMMED_BOARD = 0.35f
