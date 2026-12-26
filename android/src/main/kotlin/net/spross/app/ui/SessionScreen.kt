@@ -48,7 +48,6 @@ fun SessionScreen(model: AppModel) {
 
     RunFrame(Theme.spacing.lg) {
         if (ui.card == null && ui.board == null) {
-            MediaVolumeKeys(!model.pronouncer.muted)
             SessionSummary(model, ui)
             return@RunFrame
         }

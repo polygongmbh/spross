@@ -22,16 +22,21 @@ enum AudioSession {
         usePlayback()
         start()
         chimes += 1
+        chiming = true
         let token = chimes
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(duration + chimeTail))
             // why: a later chime, a word or a run owns the session now and hands it back itself.
-            guard token == chimes, !listening, !holding, !running else { return }
-            change { try? $0.setActive(false, options: .notifyOthersOnDeactivation) }
+            guard token == chimes else { return }
+            chiming = false
+            guard !listening, !holding, !running else { return }
+            handBack()
         }
     }
 
     private static var chimes = 0
+    /// Whether a chime still sounds, or its tail runs.
+    private static var chiming = false
     /// How long after a chime the session stays up, so a quick run of answers keeps one activation.
     private static let chimeTail: TimeInterval = 1
 
@@ -106,7 +111,8 @@ enum AudioSession {
         guard holders.remove(holder) != nil, !running else { return }
         // why: a screen replacing this one appears in the same pass, before or after it goes, and takes the hold over.
         Task { @MainActor in
-            guard !running, !holding, !listening else { return }
+            // why: handing the session back stops a chime still sounding, as the summary's cheer does; it hands back itself.
+            guard !running, !holding, !listening, !chiming else { return }
             handBack()
         }
     }

@@ -3,7 +3,7 @@ import SwiftUI
 extension View {
     /// Holds the audio for a run that reads aloud (`AudioSession.holdRun`) while this view is on screen,
     /// the app is active and `reading` stands: whether the run makes a sound by itself right now.
-    /// `SessionScaffold` holds for its own run; a screen standing in its place between rounds holds with this too.
+    /// A summary or pause standing in the run's place leaves the audio to others.
     func holdsRunAudio(_ reading: Bool) -> some View {
         modifier(RunAudioHold(reading: reading))
     }

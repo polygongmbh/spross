@@ -31,12 +31,10 @@ extension DrillRunning {
     /// The run's screen, or kern's pause in its place (`DrillPacing`): Done
     /// closes the run as the ✕ does, keep practicing carries it on. Every drill
     /// screen stands in this, so it is also where each question is read aloud.
-    /// `readsAloud` is whether the run sounds by itself, whose audio the pause keeps holding.
-    func pausable(_ screen: some View, readsAloud: Bool) -> some View {
+    func pausable(_ screen: some View) -> some View {
         Group {
             if run.pause != nil {
                 DrillPauseView(run: run, onDone: { closeRun() }, onKeepPracticing: { keepPracticing() })
-                    .holdsRunAudio(readsAloud)
                     .transition(.opacity)
             } else {
                 screen
@@ -63,8 +61,7 @@ extension DrillRunning {
                                              speaksPastMute: speaksPastMute,
                                              status: AnyView(scoreLine),
                                              onClose: { closeRun() },
-                                             content: content),
-                     readsAloud: speaksPastMute || (showsMuteButton && !Pronouncer.shared.muted))
+                                             content: content))
         } else {
             Theme.colors.background.ignoresSafeArea().onAppear { dismiss() }
         }

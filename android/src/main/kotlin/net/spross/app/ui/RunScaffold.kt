@@ -88,16 +88,6 @@ fun RunTopBar(
         if (showsMuteButton) ReadAloudSwitch(model)
     }
     val active = speaksPastMute || (showsMuteButton && !model.pronouncer.muted)
-    MediaVolumeKeys(active)
-    VolumeHint(model, active = active)
-}
-
-/**
- * Points the volume keys at the media volume while [active], whether a run makes a sound by itself.
- * [RunTopBar] does it for its own run; a screen standing in its place between rounds calls it too.
- */
-@Composable
-fun MediaVolumeKeys(active: Boolean) {
     val activity = LocalActivity.current
     // why: the keys follow the ringer whenever no word sounds, so a run that reads aloud
     // points them at the media volume until it ends or mutes (`docs/audio.md`).
@@ -105,6 +95,7 @@ fun MediaVolumeKeys(active: Boolean) {
         if (active) activity?.volumeControlStream = AudioManager.STREAM_MUSIC
         onDispose { activity?.volumeControlStream = AudioManager.USE_DEFAULT_STREAM_TYPE }
     }
+    VolumeHint(model, active = active)
 }
 
 /**
@@ -236,7 +227,6 @@ fun DrillRunScaffold(
         // why: kern's pause stands in place of the run — the body leaves composition, so
         // what it does on a question's arrival (autoplay, focus) waits for the run to go on.
         if (pause != null) {
-            MediaVolumeKeys(speaksPastMute || (showsMuteButton && !model.pronouncer.muted))
             DrillPause(run.progress, pause, model.chrome, onDone = leave, onKeepPracticing = run::keepPracticing, cheer = model.cues::cheer)
             return@RunFrame
         }
