@@ -84,7 +84,6 @@ extension View {
 private struct PageTitle: ViewModifier {
     let title: Text?
     @Environment(\.windowPanes) private var panes
-    /// The width an iPad's window controls take in the corner the title starts in; zero on a phone.
     @State private var windowControls: CGFloat = 0
 
     /// Split, the title ends with the leading pane, clear of a foldable's hinge.
@@ -96,7 +95,7 @@ private struct PageTitle: ViewModifier {
     func body(content: Content) -> some View {
         content
             // Measured on the page: inside the bar, the corner reads as free.
-            .onGeometryChange(for: CGFloat.self) { $0.containerCornerInsets.topLeading.width } action: { windowControls = $0 }
+            .measuresWindowControls($windowControls)
             .navigationTitle(title ?? Text(verbatim: ""))
             .toolbar {
                 ToolbarItem(placement: .largeTitle) {
@@ -115,6 +114,30 @@ private struct PageTitle: ViewModifier {
             }
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbarBackground(.hidden, for: .navigationBar)
+    }
+}
+
+// MARK: - An iPad window's controls
+
+extension View {
+    /// Starts a top row beside an iPad window's controls instead of under them; unchanged where the window has none.
+    func clearsWindowControls() -> some View {
+        modifier(ClearsWindowControls())
+    }
+
+    /// The width an iPad's window controls take in the view's top leading corner; zero on a phone.
+    fileprivate func measuresWindowControls(_ width: Binding<CGFloat>) -> some View {
+        onGeometryChange(for: CGFloat.self) { $0.containerCornerInsets.topLeading.width } action: { width.wrappedValue = $0 }
+    }
+}
+
+private struct ClearsWindowControls: ViewModifier {
+    @State private var windowControls: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.leading, windowControls)
+            .measuresWindowControls($windowControls)
     }
 }
 
