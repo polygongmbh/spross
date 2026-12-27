@@ -4,6 +4,8 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.2 — 2026-12-27
+
 Summary: The memory game grows: play countries, numbers and opposites, in any two languages and on bigger boards, now across the whole iPad.
 Zusammenfassung: „Paare finden“ wächst: Spiel mit Ländern, Zahlen und Gegenteilen, in zwei beliebigen Sprachen und mit mehr Karten, jetzt auch auf dem ganzen iPad.
 
