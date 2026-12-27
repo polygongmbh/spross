@@ -5,11 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.delay
 import net.spross.app.AppModel
-import net.spross.app.SessionCoach
 import net.spross.app.Chrome
+import net.spross.app.SessionCoach
 import net.spross.app.TurnFlow
 import net.spross.app.isSounding
 import net.spross.app.pronounceAction
+import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.session.Coaching
 
 /**
@@ -46,7 +47,7 @@ fun ReviewAnswer(
         // A turn that owes the MEANING names the source language in its field —
         // kern's `answerLang`; the write-out only ever copies the target.
         placeholder = if (writing) {
-            chrome.sessionCopyPlaceholder.format(model.languageName(flow.state.card.target.lang))
+            LanguageChoices.writeOutPlaceholder(model.catalog, flow.state.card.target.lang)
         } else {
             model.answerPlaceholder(flow.state.answerLang)
         },
@@ -58,7 +59,7 @@ fun ReviewAnswer(
         ),
         nextSubtitle = nextSubtitle,
         caption = Coaching.controlsLine(coached, writing)?.let { SessionCoach.line(chrome, it) },
-        languageHint = chrome.sessionRetypeLanguage.format(model.languageName(flow.state.card.target.lang)),
+        languageHint = LanguageChoices.languageReminder(model.catalog, flow.state.card.target.lang),
     ) { options, answer ->
         ChoiceGrid(
             options = options,

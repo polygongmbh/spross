@@ -90,8 +90,8 @@ UNEXTRACTABLE = {
     'home.offer.start',
     'session.grammar.plural.equals', 'session.grammar.plural.only', 'session.grammar.plural %@',
     'session.grammar.class %@',
-    'session.grammar.also %@', 'session.answer.placeholder %@', 'session.copy.placeholder %@',
-    'session.copy.mismatch', 'session.retype.language %@',
+    'session.grammar.also %@',
+    'session.copy.mismatch',
     # A drill tile's a11y label interpolates the glyph into a plain String —
     # no extractor follows an accessibilityLabel built at runtime either way.
     'a11y.glyph.letter %@',

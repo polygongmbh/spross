@@ -110,8 +110,6 @@ const Round = (() => {
     dl.hidden = rows.length === 0;
   }
 
-  const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
-
   function field(t) {
     const f = $("field");
     const typed = t.slot === "typed" || t.slot === "writeout";
@@ -119,8 +117,7 @@ const Round = (() => {
     f.hidden = !typed;
     f.className = t.fieldFeedback;
     f.lang = t.slotLang ?? "";
-    const lang = t.slotLang ? LANGUAGE_NAMES.of(t.slotLang) : "";
-    f.placeholder = t.slot === "writeout" ? `Write it once in ${lang} …` : t.slotAsk ?? "";
+    f.placeholder = t.slotAsk ?? "";
     if (typed && !shown) f.focus();
   }
 

@@ -227,7 +227,7 @@ fun AppModel.languageName(language: String): String =
 
 /** What an answer field asks for, in the language it wants ("Auf Deutsch …"). */
 fun AppModel.answerPlaceholder(language: String): String =
-    LanguageChoices.answerPlaceholder(language, catalog?.languages?.get(language))
+    LanguageChoices.answerPlaceholder(catalog, language)
 
 /** A section title on either overview page. */
 @Composable

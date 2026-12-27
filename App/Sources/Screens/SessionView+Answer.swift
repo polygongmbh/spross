@@ -18,8 +18,9 @@ extension SessionView {
                    nextLocale: targetChromeLocale,
                    caption: Coaching.shared.controlsLine(coaching: coachActive, writing: writing)
                        .map(SessionCoach.key),
-                   languageHint: turn.map { String(format: ChromeStrings.string("session.retype.language %@", locale: locale),
-                                                   languageName($0.card.target.lang)) }) { options, answer in
+                   languageHint: turn.map {
+                       LanguageChoices.shared.languageReminder(catalog: namingCatalog, code: $0.card.target.lang)
+                   }) { options, answer in
             choiceTiles(options, answer: answer)
         }
     }
@@ -73,12 +74,11 @@ extension SessionView {
         return answerPlaceholder(lang)
     }
 
-    /// The write-out's field: only the TARGET language is ever copied, so it asks for it by name.
+    /// The write-out's field: only the TARGET language is ever copied, so it asks in it.
     /// Which misses ask for a write-out and when it lets go are kern's (`TurnWriteOut`).
     private var copyPlaceholder: String {
         guard let target = targetLanguage else { return "" }
-        let name = LanguageNames.display(target, catalog: namingCatalog)
-        return String(format: ChromeStrings.string("session.copy.placeholder %@", locale: locale), name)
+        return LanguageChoices.shared.writeOutPlaceholder(catalog: namingCatalog, code: target)
     }
 
     /// The speaker beside a correction — none where the card was asked by ear:

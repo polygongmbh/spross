@@ -6686,23 +6686,6 @@
         }
       }
     },
-    "session.copy.placeholder %@" : {
-      "comment" : "%s = target language name — the write-it-out field",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einmal auf %@ abschreiben …"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write it once in %@ …"
-          }
-        }
-      }
-    },
     "session.done.growth.blooming.0" : {
       "localizations" : {
         "de" : {
@@ -7141,23 +7124,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap a word, then its meaning."
-          }
-        }
-      }
-    },
-    "session.retype.language %@" : {
-      "comment" : "%s = target language name — under the retype, when the word was typed in the learner's own language",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf %@, bitte"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In %@, please"
           }
         }
       }

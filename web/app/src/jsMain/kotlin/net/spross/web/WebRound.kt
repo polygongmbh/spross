@@ -210,8 +210,11 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
                 is AnswerControls.Slot.WriteOut -> slot.lang
                 else -> null
             },
-            slotAsk = (slot as? AnswerControls.Slot.Typed)
-                ?.let { LanguageChoices.answerPlaceholder(it.lang, app.catalog.languages[it.lang]) },
+            slotAsk = when (slot) {
+                is AnswerControls.Slot.Typed -> LanguageChoices.answerPlaceholder(app.catalog, slot.lang)
+                is AnswerControls.Slot.WriteOut -> LanguageChoices.writeOutPlaceholder(app.catalog, slot.lang)
+                else -> null
+            },
             options = choices?.options?.map {
                 WebOption(it, ChoiceTile.of(it, choices.answer, state.tilesChosen).name.lowercase())
             }?.toTypedArray() ?: emptyArray(),

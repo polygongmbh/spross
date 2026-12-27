@@ -2,7 +2,8 @@
  "de": {
   "name": "Deutsch",
   "englishName": "German",
-  "inLanguage": "Auf Deutsch",
+  "writeOut": "Einmal auf Deutsch abschreiben",
+  "reminder": "Auf Deutsch, bitte",
   "flag": "🇩🇪",
   "detachableParticles": ["sich "],
   "articles": ["der", "die", "das", "ein", "eine"],
@@ -11,7 +12,8 @@
  "en": {
   "name": "English",
   "englishName": "English",
-  "inLanguage": "In English",
+  "writeOut": "Write it once in English",
+  "reminder": "In English, please",
   "flag": "🇬🇧",
   "optionalVerbPrefixes": ["to "],
   "articles": ["the", "a", "an"]
@@ -19,21 +21,24 @@
  "eo": {
   "name": "Esperanto",
   "englishName": "Esperanto",
-  "inLanguage": "En Esperanto",
+  "writeOut": "Skribu ĝin unufoje en Esperanto",
+  "reminder": "En Esperanto, mi petas",
   "flag": "💚",
   "articles": ["la"]
  },
  "es": {
   "name": "Español",
   "englishName": "Spanish",
-  "inLanguage": "En español",
+  "writeOut": "Escríbelo una vez en español",
+  "reminder": "En español, por favor",
   "flag": "🇪🇸",
   "articles": ["el", "la", "los", "las", "un", "una"]
  },
  "fr": {
   "name": "Français",
   "englishName": "French",
-  "inLanguage": "En français",
+  "writeOut": "Écris-le une fois en français",
+  "reminder": "En français, s'il te plaît",
   "flag": "🇫🇷",
   "detachableParticles": ["se ", "s'"],
   "articles": ["le", "la", "les", "l'", "un", "une"]
@@ -41,16 +46,24 @@
  "it": {
   "name": "Italiano",
   "englishName": "Italian",
-  "inLanguage": "In italiano",
+  "writeOut": "Scrivilo una volta in italiano",
+  "reminder": "In italiano, per favore",
   "flag": "🇮🇹",
   "articles": ["il", "lo", "la", "l'", "i", "gli", "le", "un", "uno", "una"]
  },
  "sw": {
   "name": "Kiswahili",
   "englishName": "Swahili",
-  "inLanguage": "Kwa Kiswahili",
+  "writeOut": "Andika mara moja kwa Kiswahili",
+  "reminder": "Kwa Kiswahili, tafadhali",
   "flag": "🇹🇿",
   "optionalVerbPrefixes": ["ku", "kw"]
  },
- "uk": { "name": "Українська", "englishName": "Ukrainian", "inLanguage": "Українською", "flag": "🇺🇦" }
+ "uk": {
+  "name": "Українська",
+  "englishName": "Ukrainian",
+  "writeOut": "Напиши один раз українською",
+  "reminder": "Українською, будь ласка",
+  "flag": "🇺🇦"
+ }
 }

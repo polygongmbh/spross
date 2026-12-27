@@ -86,7 +86,7 @@ internal object CatalogParser {
                 path,
                 code,
                 setOf("name", "englishName", "flag", "optionalVerbPrefixes", "detachableParticles",
-                      "articles", "diacriticDigraphs", "inLanguage"),
+                      "articles", "diacriticDigraphs", "writeOut", "reminder"),
             )
             val name = o.requireString(path, code, "name")
             if (name.isBlank()) parseError(path, "$code: blank name")
@@ -108,7 +108,8 @@ internal object CatalogParser {
                 detachableParticles = o.stringList(path, code, "detachableParticles"),
                 articles = o.stringList(path, code, "articles"),
                 diacriticDigraphs = o.stringMap(path, code, "diacriticDigraphs"),
-                inLanguage = o.optionalTrimmedString(path, code, "inLanguage") ?: name,
+                writeOut = o.optionalTrimmedString(path, code, "writeOut"),
+                reminder = o.optionalTrimmedString(path, code, "reminder"),
             )
         }
     }

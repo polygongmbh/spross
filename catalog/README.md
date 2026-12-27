@@ -125,8 +125,8 @@ the content only supplies the default.
   language pickers use this so speakers always recognize their language.
 - `englishName` — English exonym ("German", "Ukrainian").
   Required, non-empty.
-- `inLanguage` — "in this language", said in it ("Auf Deutsch", "Kwa Kiswahili"), what an answer field asks for;
-  left out, the field shows `name`.
+- `writeOut`, `reminder` — what the write-out field asks for and what a word typed in the other language is told,
+  both said in this language ("Einmal auf Deutsch abschreiben", "Auf Deutsch, bitte").
 - `flag` — exactly ONE emoji flag sequence for chrome/badges (sw uses 🇹🇿 Tanzania);
   a language with no country of its own carries one badge emoji instead (eo 💚).
 - `articles` — the language's articles (de `der/die/das/ein/eine`, en `the/a/an`).

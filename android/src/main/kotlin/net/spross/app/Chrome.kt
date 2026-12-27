@@ -505,9 +505,7 @@ interface Chrome {
     val commonCopy: String
 
     // ── Session turn ────────────────────────────────────────────────────────────
-    val sessionCopyPlaceholder: String        // %s
     val sessionCopyMismatch: String
-    val sessionRetypeLanguage: String         // %s
     val sessionSkip: String
     val sessionHearCantListen: String
     val commonVolumeLow: String

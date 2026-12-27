@@ -72,7 +72,19 @@ object LanguageChoices {
     fun name(code: Language, info: LanguageInfo?): String = info?.name ?: code.uppercase()
 
     /** What an answer field asks for, in the language it wants whatever the chrome's: "Auf Deutsch …". */
-    fun answerPlaceholder(code: Language, info: LanguageInfo?): String = "${info?.inLanguage ?: code.uppercase()} …"
+    fun answerPlaceholder(catalog: Catalog?, code: Language): String = "${inLanguage(catalog, code)} …"
+
+    /** What the write-out field asks for, in the language being copied: "Einmal auf Deutsch abschreiben …". */
+    fun writeOutPlaceholder(catalog: Catalog?, code: Language): String =
+        "${catalog?.languages?.get(code)?.writeOut ?: inLanguage(catalog, code)} …"
+
+    /** Under a retype typed in the other language, in the one it wants: "Auf Deutsch, bitte". */
+    fun languageReminder(catalog: Catalog?, code: Language): String =
+        catalog?.languages?.get(code)?.reminder ?: inLanguage(catalog, code)
+
+    private fun inLanguage(catalog: Catalog?, code: Language): String =
+        catalog?.languageName(reader = code, named = code)?.inForm?.replaceFirstChar { it.uppercase() }
+            ?: name(code, catalog?.languages?.get(code))
 
     /**
      * A picker ROW: "🇺🇦 Українська · Ukrainian" — the flag, the language's own name, and the English exonym.

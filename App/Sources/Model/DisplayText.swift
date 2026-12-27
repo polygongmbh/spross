@@ -47,7 +47,7 @@ extension LanguageNaming {
 
     /// "Auf Deutsch …" — what the answer field asks for, in the language it wants.
     func answerPlaceholder(_ code: String) -> String {
-        LanguageChoices.shared.answerPlaceholder(code: code, info: namingCatalog?.languages[code])
+        LanguageChoices.shared.answerPlaceholder(catalog: namingCatalog, code: code)
     }
 
     /// Naming the language is right only while the answer is WORDS: a value —
