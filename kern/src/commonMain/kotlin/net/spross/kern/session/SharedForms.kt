@@ -70,8 +70,10 @@ internal class SharedForms private constructor(
                     side.forms.map { it.text to it.article }
             }
 
-        /** The source text a produce prompt shows: which concepts a prompt stands for. */
+        /** Every untagged form a produce prompt rotates through: which concepts a prompt stands for. */
         fun prompts(language: LanguageInfo, cards: Collection<Card>): SharedForms =
-            SharedForms(language, cards, Card::source) { side -> listOf(side.text to side.article) }
+            SharedForms(language, cards, Card::source) { side ->
+                listOf(side.text to side.article) + side.teaches.map { it to null }
+            }
     }
 }

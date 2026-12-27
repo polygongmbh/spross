@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import net.spross.kern.model.CardKind
 import net.spross.kern.model.FormTag
 import net.spross.kern.model.PluralForm
 import net.spross.kern.model.TaggedForm
@@ -26,6 +27,16 @@ class QuestionTests {
     fun aSharedFormOpensOntoEveryMeaning() {
         assertEquals("verlassen / aufhören", TurnFixture.opened(TurnFixture.recognize(TurnFixture.leave)).question.answer.text)
         assertEquals("verlassen", TurnFixture.produce(TurnFixture.leave).question.prompt.text)
+    }
+
+    /** RULE: a prompt asks with one form; the reveal lists what the meaning also teaches, a bound stem excepted. */
+    @Test
+    fun onlyTheRevealListsTheFamily() {
+        val car = TurnFixture.car
+        assertEquals("Auto", TurnFixture.produce(car).question.prompt.text)
+        assertEquals("Auto / Wagen", TurnFixture.opened(TurnFixture.recognize(car)).question.answer.text)
+        val his = TurnFixture.card("his", "-ake", "sein", CardKind.Phrase, sourceTeaches = listOf("wake", "yake"))
+        assertEquals("-ake", TurnFixture.opened(TurnFixture.recognize(his)).question.answer.text)
     }
 
     /** The plural is part of the reveal, whichever side the target word stands on. */

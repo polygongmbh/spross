@@ -20,8 +20,8 @@ internal const val FORM_JOIN = " / "
  * The review card as it stands: grammar on the target side only, and only on the form the
  * catalog cites — a rotated synonym is a different word and may carry another gender or plural.
  *
- * Each side is built once, the same whichever role asked it ([targetSide], [meaningSide]);
- * the turn's [TurnState.shape] only decides which of them asks and which the card opens onto.
+ * Each side is built once ([targetSide], [meaningSide]);
+ * the turn's [TurnState.shape] decides which of them asks, always with one form, and which the card opens onto.
  * The plural closes the card, so no prompt carries more than another.
  * A prompt in the target carries no context cue, since any cue precise enough to disambiguate
  * would hand over the answer. A prompt by ear is a sound, and the word takes its place
@@ -77,13 +77,17 @@ private val TurnState.targetSide: Question.Side
     }
 
 /**
- * The meaning in the prompt's form, with what its citation also teaches where it stands as the citation,
- * then what the prompted form means besides this card ([TurnState.alsoMeans], empty wherever the meaning is the prompt).
+ * The meaning: the one form asked with where it is the prompt.
+ * As the answer it is the whole family: the citation with what it also teaches,
+ * then what the prompted form means besides this card ([TurnState.alsoMeans]).
+ * A bound stem (sw `-ake`) stands alone, since what it teaches is itself with a prefix, no further meaning.
  */
 private val TurnState.meaningSide: Question.Side
     get() {
         val meaning = sourceForm
-        val synonyms = card.source.teaches.takeIf { meaning.text == card.source.text }.orEmpty()
+        val listsFamily = shape.asks == PromptSide.Target && meaning.text == card.source.text &&
+            !meaning.text.startsWith(MultipleChoice.BOUND_STEM)
+        val synonyms = if (listsFamily) card.source.teaches else emptyList()
         return Question.Side(
             text = (listOf(meaning.text) + synonyms + alsoMeans).distinct().joinToString(FORM_JOIN),
             lang = card.source.lang, form = Question.Form.Word,

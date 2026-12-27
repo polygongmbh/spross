@@ -68,15 +68,16 @@ class CatalogAnswerGrader(
     fun conceptsSharing(form: String, card: Card): List<Card> = sharedForms.concepts(form, card)
 
     /**
-     * Every OTHER concept whose source shows the same word as [card]'s, in [source]'s shape
+     * Every OTHER concept whose source shows [form] as [card]'s does, in [source]'s shape
      * ([SharedForms.prompts]) — a source-language merge (de `gehen` is to go AND to walk), so a
      * typed answer to the prompt may be any of their words. The article and citation prefix the
      * word is shown with (de `der Husten`, en "to ") keep noun/verb homographs apart.
+     * A tagged form is no key here, so it shares as its citation does.
      */
-    internal fun promptSharers(card: Card, source: LanguageInfo): List<Card> {
+    internal fun promptSharers(card: Card, source: LanguageInfo, form: String = card.source.text): List<Card> {
         val index = prompts?.takeIf { promptLanguage == source }
             ?: SharedForms.prompts(source, cards).also { prompts = it; promptLanguage = source }
-        return index.concepts(card.source.text, card)
+        return index.concepts(form.takeIf { it in card.source.teaches } ?: card.source.text, card)
     }
 
     private fun otherWord(input: String, card: Card): Match.OtherWord? {

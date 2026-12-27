@@ -41,7 +41,7 @@ object MultipleChoice {
     private const val PART_PENALTY: Int = 6
 
     /** A catalog text that is a bound stem — Swahili `-zuri` takes a class prefix. */
-    private const val BOUND_STEM: String = "-"
+    internal const val BOUND_STEM: String = "-"
 
     /**
      * One word as it can be offered: the [text] a learner reads on the asked

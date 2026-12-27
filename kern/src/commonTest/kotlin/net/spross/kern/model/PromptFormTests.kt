@@ -24,4 +24,10 @@ class PromptFormTests {
         assertEquals(setOf(PromptForm("teacher", null)), prompts(card(Realization("en", "teacher"), lehrer)))
         assertTrue(PromptForm("profesora", f) in prompts(card(profesor, lehrer)))
     }
+
+    @Test
+    fun productionAsksWithEachTaughtFormInTurn() {
+        val auto = Realization("de", "Auto", teaches = listOf("Wagen"))
+        assertEquals(setOf(PromptForm("Auto", null), PromptForm("Wagen", null)), prompts(card(auto, Realization("sw", "gari"))))
+    }
 }

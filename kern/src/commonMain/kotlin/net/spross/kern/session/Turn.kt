@@ -235,9 +235,12 @@ data class TurnState(
     val targetForm: String
         get() = if (shape.asks == PromptSide.Target) promptForm else counterpart(card.target, promptTag).text
 
-    /** The meaning in the prompt's form: its own where the source has one, else its citation and the marker for the rest. */
+    /**
+     * The meaning this turn puts on the card: the prompted form where the meaning asks,
+     * else the source's own form for the prompt's tag, or its citation and the marker for the rest.
+     */
     val sourceForm: Counterpart
-        get() = counterpart(card.source, promptTag)
+        get() = if (shape.asks == PromptSide.Source) Counterpart(promptForm, null) else counterpart(card.source, promptTag)
 
     /**
      * The language the ANSWER is written in. The one place a field's placeholder,

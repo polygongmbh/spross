@@ -47,7 +47,7 @@ internal class TurnGrading(
      */
     fun sharers(card: Card, shape: TurnShape, promptForm: String): List<String> {
         val sharers = if (shape.asks == PromptSide.Source) {
-            grader.promptSharers(card, meaningNormalizer.answerLanguage)
+            grader.promptSharers(card, meaningNormalizer.answerLanguage, promptForm)
         } else {
             grader.conceptsSharing(promptForm, card)
         }
@@ -114,7 +114,8 @@ internal class TurnGrading(
         if (state.answersInTarget) {
             val match = merged(
                 own = grader.grade(text, state.card, state.promptTag),
-                shared = grader.promptSharers(state.card, meaningNormalizer.answerLanguage).map { grader.grade(text, it, state.promptTag) },
+                shared = grader.promptSharers(state.card, meaningNormalizer.answerLanguage, state.promptForm)
+                    .map { grader.grade(text, it, state.promptTag) },
             )
             if (match !is Match.OtherWord || grader.otherOwners(text, state.card).none { family(it, state.card) }) return Graded(match)
             return Graded(Match.Typo(corrected = state.answerText), hold = AlmostReason.Family)

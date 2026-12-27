@@ -6,7 +6,7 @@ data class PromptForm(val text: String, val tag: FormTag?)
 /**
  * The form a turn asks with, by its [shape]:
  * a prompt in the target rotates the target's citation, its `teaches` and every tagged form;
- * a prompt in the source rotates the source's citation and those of its tagged forms whose tag the target has too,
+ * a prompt in the source rotates the source's citation, its `teaches` and those of its tagged forms whose tag the target has too,
  * so a prompt only ever asks for a form the answer side can give;
  * a prompt by ear plays the target citation.
  */
@@ -24,7 +24,7 @@ private fun recognitionForms(target: Realization): List<PromptForm> =
 
 private fun produceForms(card: Card): List<PromptForm> {
     val answerable = card.target.forms.mapTo(mutableSetOf()) { it.tag }
-    return listOf(PromptForm(card.source.text, null)) +
+    return (listOf(card.source.text) + card.source.teaches).map { PromptForm(it, null) } +
         card.source.forms.filter { it.tag in answerable }.map { PromptForm(it.text, it.tag) }
 }
 

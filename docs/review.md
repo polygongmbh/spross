@@ -7,6 +7,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 - **Every form gets prompted at no scheduling cost** (`turnPrompt`):
   a prompt rotates through the forms the answer side can give, the first exposure prompts the canonical text, `accepts` never rotates,
   and the reveal always shows the full family.
+  A prompt is always one form, in either language: a list of synonyms gives away more than any one of them asks.
 - **Three turns** (`presentationRole`): Recognize reads the word, Hear only plays it, Produce asks for it from the meaning.
   A word still landing alternates Recognize and Produce —
   Hear WITHDRAWS the meaning rather than adding support,
@@ -19,6 +20,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   and the reveal never NAMES another concept's target word, since that would teach in the language being learned.
   "Can't listen right now?" puts the word on the card for the rest of the run and changes nothing the answer is worth (`SessionRunState.cannotListen`).
 - **Every further meaning stands on the meaning line, joined with " / "** — the card's own, then other concepts' that share the prompted form (`TurnState.alsoMeans`), one way to show them all.
+  A bound stem (sw `-ake`) stands alone there, since its agreement forms are no further meanings.
   They appear with the reveal, and never where the meaning is the prompt.
 - **A settled word's produce turn is typed every other time** (`turnAnswer`), and picked off options in between:
   writing is the strongest recall and the one that teaches spelling,
