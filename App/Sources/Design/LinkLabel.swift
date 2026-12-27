@@ -9,6 +9,7 @@ import SwiftUI
 /// whether it sits in a `Button`, a `Menu`, or a `Link`.
 struct LinkLabel: View {
     @Environment(\.accessibilityShowButtonShapes) private var showButtonShapes
+    @Environment(\.font) private var inheritedFont
     private let text: Text
     private let icon: String?
     private let color: Color
@@ -38,7 +39,8 @@ struct LinkLabel: View {
                 text
             }
         }
-        .font(font)
+        // `.font(nil)` would reset to body size rather than inherit.
+        .font(font ?? inheritedFont)
         .foregroundStyle(color)
         .underline(showButtonShapes)
     }
