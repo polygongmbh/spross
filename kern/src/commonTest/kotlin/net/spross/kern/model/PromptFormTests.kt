@@ -16,8 +16,8 @@ class PromptFormTests {
     private val lehrer = Realization("de", "Lehrer", forms = listOf(TaggedForm(f, "Lehrerin")))
     private val profesor = Realization("es", "profesor", forms = listOf(TaggedForm(f, "profesora")))
 
-    private fun prompts(card: Card) =
-        (0..12).map { turnPrompt(card, PresentationRole.Produce, it, arrived = false) }.toSet()
+    private fun prompts(card: Card, arrived: Boolean = true) =
+        (0..12).map { turnPrompt(card, PresentationRole.Produce, it, arrived) }.toSet()
 
     @Test
     fun productionAsksOnlyForAFormBothSidesHave() {
@@ -26,8 +26,9 @@ class PromptFormTests {
     }
 
     @Test
-    fun productionAsksWithEachTaughtFormInTurn() {
-        val auto = Realization("de", "Auto", teaches = listOf("Wagen"))
-        assertEquals(setOf(PromptForm("Auto", null), PromptForm("Wagen", null)), prompts(card(auto, Realization("sw", "gari"))))
+    fun productionAsksWithEachTaughtFormInTurnOnceTheWordHasArrived() {
+        val car = card(Realization("de", "Auto", teaches = listOf("Wagen")), Realization("sw", "gari"))
+        assertEquals(setOf(PromptForm("Auto", null)), prompts(car, arrived = false))
+        assertEquals(setOf(PromptForm("Auto", null), PromptForm("Wagen", null)), prompts(car))
     }
 }

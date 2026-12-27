@@ -5,7 +5,7 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
 ## What a prompt shows
 
 - **Every form gets prompted at no scheduling cost** (`turnPrompt`):
-  a prompt rotates through the forms the answer side can give, the first exposure prompts the canonical text, `accepts` never rotates,
+  a prompt rotates through the forms the answer side can give, a word that has not arrived prompts the canonical text, `accepts` never rotates,
   and the reveal always shows the full family.
   A prompt is always one form, in either language: a list of synonyms gives away more than any one of them asks.
 - **Three turns** (`presentationRole`): Recognize reads the word, Hear only plays it, Produce asks for it from the meaning.

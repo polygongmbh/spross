@@ -9,14 +9,12 @@ data class PromptForm(val text: String, val tag: FormTag?)
  * a prompt in the source rotates the source's citation, its `teaches` and those of its tagged forms whose tag the target has too,
  * so a prompt only ever asks for a form the answer side can give;
  * a prompt by ear plays the target citation.
+ * Until the word has [arrived] every prompt keeps to the citation, so one form lands before the others join.
  */
 fun turnPrompt(card: Card, role: PresentationRole, reviewCount: Int, arrived: Boolean): PromptForm {
     val shape = role.shape
-    return when {
-        shape.asks == PromptSide.Source -> rotated(card.id, produceForms(card), reviewCount, arrived)
-        shape.byEar -> PromptForm(card.target.text, null)
-        else -> rotated(card.id, recognitionForms(card.target), reviewCount, arrived)
-    }
+    val forms = if (shape.asks == PromptSide.Source) produceForms(card) else recognitionForms(card.target)
+    return if (shape.byEar || !arrived) forms.first() else rotated(card.id, forms, reviewCount, arrived)
 }
 
 private fun recognitionForms(target: Realization): List<PromptForm> =
