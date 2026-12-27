@@ -77,10 +77,9 @@ private val TurnState.targetSide: Question.Side
     }
 
 /**
- * The meaning: the one form asked with where it is the prompt.
- * As the answer it is the whole family: the citation with what it also teaches,
+ * The meaning: one form as the prompt; as the answer the citation with what it also teaches,
  * then what the prompted form means besides this card ([TurnState.alsoMeans]).
- * A bound stem (sw `-ake`) stands alone, since what it teaches is itself with a prefix, no further meaning.
+ * A bound stem (sw `-ake`) stands alone, since the forms it teaches are no further meanings.
  */
 private val TurnState.meaningSide: Question.Side
     get() {

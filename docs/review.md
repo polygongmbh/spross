@@ -20,7 +20,6 @@ Neighbors: the evidence behind the schedule `scheduling.md`, what a card says al
   and the reveal never NAMES another concept's target word, since that would teach in the language being learned.
   "Can't listen right now?" puts the word on the card for the rest of the run and changes nothing the answer is worth (`SessionRunState.cannotListen`).
 - **Every further meaning stands on the meaning line, joined with " / "** — the card's own, then other concepts' that share the prompted form (`TurnState.alsoMeans`), one way to show them all.
-  A bound stem (sw `-ake`) stands alone there, since its agreement forms are no further meanings.
   They appear with the reveal, and never where the meaning is the prompt.
 - **A settled word's produce turn is typed every other time** (`turnAnswer`), and picked off options in between:
   writing is the strongest recall and the one that teaches spelling,

@@ -164,7 +164,6 @@ a second component takes a parameter tried and found not to fit.
   an action that needs its words, like a summary's Chat about them and Keep practicing, stays a labeled button in the content.
 - **A page's main button shows in the system's vertical bar too** (`alsoInSystemBar`):
   the iOS bar holds toolbar items only, so each way on that a symbol can say is declared on its button and repeated there.
-- A session's progress leaves the vertical bar while the keyboard is up, since the height left holds only the close and read-aloud buttons.
 - **A session's card keeps the whole width.**
 
 ## Design language

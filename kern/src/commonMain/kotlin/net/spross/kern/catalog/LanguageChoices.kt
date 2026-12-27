@@ -71,10 +71,7 @@ object LanguageChoices {
      */
     fun name(code: Language, info: LanguageInfo?): String = info?.name ?: code.uppercase()
 
-    /**
-     * What an answer field asks for: "Auf Deutsch …", in the language it wants,
-     * whatever language the chrome is in, so no preposition of one stands before the name of another.
-     */
+    /** What an answer field asks for, in the language it wants whatever the chrome's: "Auf Deutsch …". */
     fun answerPlaceholder(code: Language, info: LanguageInfo?): String = "${info?.inLanguage ?: code.uppercase()} …"
 
     /**
