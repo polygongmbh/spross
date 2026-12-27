@@ -26,6 +26,8 @@ struct SessionScaffold<Content: View>: View {
     var onClose: () -> Void = {}
     @ViewBuilder var content: Content
 
+    @State private var keyboardUp = false
+
     private var fraction: Double {
         guard total > 0 else { return 0 }
         return Double(position - 1) / Double(total)
@@ -45,7 +47,7 @@ struct SessionScaffold<Content: View>: View {
                 }
                 .typeScaled(session: true)
                 .barAwarePadding(Theme.spacing.lg)
-                .sessionSystemBar(enabled: inBar, readsAloud: showsMuteButton, onClose: onClose) {
+                .sessionSystemBar(enabled: inBar, showsProgress: !keyboardUp, readsAloud: showsMuteButton, onClose: onClose) {
                     VerticalBarReader { vertical in
                         progressBar(vertical: vertical)
                             .frame(width: vertical ? 10 : 160, height: vertical ? 240 : 10)
@@ -57,6 +59,9 @@ struct SessionScaffold<Content: View>: View {
             .background(Theme.colors.background.ignoresSafeArea())
         }
         .holdsRunAudio(holdsAudio)
+        // why: the upright bar is only as tall as the keyboard leaves it, too short for the progress beside its buttons.
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardUp = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardUp = false }
         }
     }
 

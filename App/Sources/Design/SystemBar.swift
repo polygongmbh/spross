@@ -31,7 +31,7 @@ extension View {
     /// A session's chrome as toolbar items: close, the progress (upright in a vertical bar), the read-aloud switch.
     @ViewBuilder
     func sessionSystemBar<Progress: View, Trailing: View>(
-        enabled: Bool, readsAloud: Bool, onClose: @escaping () -> Void,
+        enabled: Bool, showsProgress: Bool, readsAloud: Bool, onClose: @escaping () -> Void,
         @ViewBuilder progress: @escaping () -> Progress,
         @ViewBuilder readAloud: @escaping () -> Trailing
     ) -> some View {
@@ -43,8 +43,10 @@ extension View {
                             Button(action: onClose) { Image(systemName: "xmark") }
                                 .accessibilityLabel("a11y.action.endSession")
                         }
-                        ToolbarItem(placement: .primaryAction) { progress() }
-                            .axisBehavior(.verticalPreferred)
+                        if showsProgress {
+                            ToolbarItem(placement: .primaryAction) { progress() }
+                                .axisBehavior(.verticalPreferred)
+                        }
                         if readsAloud {
                             ToolbarItem(placement: .primaryAction) { readAloud() }
                         }
