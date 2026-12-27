@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The link-styled tap target used across Settings, Credits and the box's own-content
+/// The link-styled tap target used across Settings and the box's own-content
 /// row: tinted text, an optional icon, and the underline iOS's own "Show Borders"
 /// accessibility setting means to add. Drawn by hand rather than left to the system,
 /// because SwiftUI's automatic support for that setting treats `Button` and `Menu`
@@ -18,14 +18,6 @@ struct LinkLabel: View {
     init(_ title: LocalizedStringKey, icon: String? = nil,
          color: Color = Theme.colors.accent, font: Font? = nil) {
         self.text = Text(title)
-        self.icon = icon
-        self.color = color
-        self.font = font
-    }
-
-    init(verbatim: String, icon: String? = nil,
-         color: Color = Theme.colors.accent, font: Font? = nil) {
-        self.text = Text(verbatim: verbatim)
         self.icon = icon
         self.color = color
         self.font = font

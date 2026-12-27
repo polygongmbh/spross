@@ -68,7 +68,8 @@ extension CreditsView {
     @ViewBuilder
     private var contactValue: some View {
         if let url = URL(string: "mailto:\(Legal.contactAddress)") {
-            Link(destination: url) { LinkLabel(verbatim: Legal.contactAddress) }
+            Link(destination: url) { Text(verbatim: Legal.contactAddress) }
+                .foregroundStyle(Theme.colors.accent)
         } else {
             Text(verbatim: Legal.contactAddress)
         }
@@ -77,9 +78,9 @@ extension CreditsView {
     @ViewBuilder
     private var privacyLink: some View {
         if let url = URL(string: Legal.privacyUrl) {
-            Link(destination: url) {
-                LinkLabel("legal.privacy", icon: "hand.raised", font: Theme.typography.caption)
-            }
+            Link(destination: url) { Label("legal.privacy", systemImage: "hand.raised") }
+                .font(Theme.typography.caption)
+                .foregroundStyle(Theme.colors.accent)
         }
     }
 }

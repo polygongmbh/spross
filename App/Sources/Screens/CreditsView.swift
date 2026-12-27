@@ -145,9 +145,8 @@ private struct CreditGroupRow: View {
     @ViewBuilder
     private var license: some View {
         if let url = credit.licenseUrl.flatMap(URL.init(string:)) {
-            Link(destination: url) {
-                LinkLabel(verbatim: credit.license)
-            }
+            Link(destination: url) { Text(verbatim: credit.license) }
+                .foregroundStyle(Theme.colors.accent)
         } else {
             Text(verbatim: credit.license)
         }
