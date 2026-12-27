@@ -253,6 +253,8 @@ private struct MiniCard: View {
         VStack(spacing: 2) { // card-parity: a preview card, scaled below every token
             if let emoji = face.emoji {
                 Text(verbatim: emoji).font(.system(size: face.text == nil ? 20 : 13)) // card-parity: the picture is the face
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.3)
             }
             if let text = face.text {
                 Text(verbatim: text)

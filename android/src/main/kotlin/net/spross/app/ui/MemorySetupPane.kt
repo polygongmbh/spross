@@ -254,7 +254,10 @@ private fun MiniCard(face: MemoryFace) {
             .background(Theme.colors.surfaceTint)
             .padding(2.dp), // card-parity: a preview card, scaled below every token
     ) {
-        face.emoji?.let { Text(it, fontSize = if (face.text == null) 20.sp else 13.sp) } // card-parity: the picture is the face
+        face.emoji?.let {
+            val size = if (face.text == null) 20.sp else 13.sp // card-parity: the picture is the face
+            Text(it, fontSize = size, maxLines = 1, autoSize = digitsAutoSize(it, size))
+        }
         face.text?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = Theme.colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }

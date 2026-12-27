@@ -75,7 +75,9 @@ struct MemoryCardFace: View {
         if let emoji = face.emoji {
             Text(verbatim: emoji)
                 .font(.system(size: (face.text == nil ? 40 : 24) * scale)) // card-parity: the picture is the face
-                .minimumScaleFactor(face.text == nil ? 0.5 : 1)
+                .lineLimit(1)
+                // why: a number's digits stand in for the picture, and a million is far wider than an emoji.
+                .minimumScaleFactor(emoji.count > 1 ? 0.3 : face.text == nil ? 0.5 : 1)
         }
     }
 

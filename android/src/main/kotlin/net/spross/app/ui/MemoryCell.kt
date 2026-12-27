@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import kotlinx.coroutines.delay
@@ -118,7 +120,7 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
             face.emoji?.takeIf { !named }?.let {
                 val fitted = with(LocalDensity.current) { (left / EMOJI_LINE).toSp() }
                 val style = if (low && fitted < picture.fontSize) picture.copy(fontSize = fitted, lineHeight = EMOJI_LINE.em) else picture
-                Text(it, style = style, modifier = Modifier.clearAndSetSemantics { })
+                Text(it, style = style, maxLines = 1, autoSize = digitsAutoSize(it, style.fontSize), modifier = Modifier.clearAndSetSemantics { })
             }
             val text = face.text
             val lang = face.lang
@@ -149,6 +151,10 @@ internal fun MemoryCell(chrome: Chrome, game: MemoryGame, index: Int, row: Int, 
 }
 
 private fun TextStyle.scaled(by: Float): TextStyle = copy(fontSize = fontSize * by, lineHeight = lineHeight * by)
+
+/** Shrinks a [picture] of digits to its card's width: a million is far wider than an emoji, which keeps its size. */
+internal fun digitsAutoSize(picture: String, size: TextUnit): TextAutoSize? =
+    if (picture.any(Char::isDigit)) WholeWordsAutoSize(min = size * 0.3f, max = size) else null
 
 /** An emoji's line over its font size. */
 private const val EMOJI_LINE = 1.2f
