@@ -36,7 +36,7 @@ struct PlacementStartSheet: View {
                 }
             }
         }
-        .placementCommit($committing, pair: pair, languageName: languageName, draft: $draft,
+        .placementCommit($committing, pair: pair, draft: $draft,
                          onAreas: { result = $0; pickingAreas = true }, onDone: start)
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])
@@ -103,8 +103,7 @@ struct PlacementSettingsRow: View {
         }
         .paneSheet(isPresented: $adjusting) {
             if let pair {
-                PlacementAdjustSheet(pair: pair, box: model.box,
-                                     languageName: LanguageNames.display(pair.target, catalog: pair.catalog)) {
+                PlacementAdjustSheet(pair: pair, box: model.box) {
                     model.adjustPlacement($0)
                 }
             }
@@ -127,7 +126,6 @@ struct PlacementSettingsRow: View {
 struct PlacementAdjustSheet: View {
     let pair: PlacementPair
     let box: BoxState?
-    let languageName: String
     let onApply: (PlacementPick) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -136,10 +134,9 @@ struct PlacementAdjustSheet: View {
     @State private var pickingAreas = false
     @State private var result: Text?
 
-    init(pair: PlacementPair, box: BoxState?, languageName: String, onApply: @escaping (PlacementPick) -> Void) {
+    init(pair: PlacementPair, box: BoxState?, onApply: @escaping (PlacementPick) -> Void) {
         self.pair = pair
         self.box = box
-        self.languageName = languageName
         self.onApply = onApply
         let through = box?.placement?.throughArea
         _draft = State(initialValue: PlacementDraft(level: pair.ladder.level(throughArea: through), throughArea: through))
@@ -172,7 +169,7 @@ struct PlacementAdjustSheet: View {
                                    confirm: BarAction("common.done", .done) { apply(draft.pick(on: pair.ladder)) })
             }
         }
-        .placementCommit($committing, pair: pair, box: box, languageName: languageName, draft: $draft,
+        .placementCommit($committing, pair: pair, box: box, draft: $draft,
                          onAreas: { result = $0; pickingAreas = true }, onDone: apply)
         .tint(Theme.colors.accent)
         .presentationDetents([.medium, .large])

@@ -53,7 +53,6 @@ internal object ChromeDe : Chrome {
     override val commonNext = "Weiter"
     override val sessionGrammarAlso = "auch: %s"
     override val sessionOtherWord = "Übrigens: %1\$s heißt „%2\$s“"
-    override val sessionAnswerPlaceholder = "Auf %s …"
     override val sessionCoachRecognize = "Nimm dir einen Moment: Kommt es dir bekannt vor?"
     override val sessionCoachProduce = "Tippe das Wort ein oder tippe auf „Weiß ich nicht“."
     override val sessionCoachWrite = "Einmal abschreiben, damit es sitzt."

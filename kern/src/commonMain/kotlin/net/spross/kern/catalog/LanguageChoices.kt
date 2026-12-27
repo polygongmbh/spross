@@ -72,6 +72,12 @@ object LanguageChoices {
     fun name(code: Language, info: LanguageInfo?): String = info?.name ?: code.uppercase()
 
     /**
+     * What an answer field asks for: "Auf Deutsch …", in the language it wants,
+     * whatever language the chrome is in, so no preposition of one stands before the name of another.
+     */
+    fun answerPlaceholder(code: Language, info: LanguageInfo?): String = "${info?.inLanguage ?: code.uppercase()} …"
+
+    /**
      * A picker ROW: "🇺🇦 Українська · Ukrainian" — the flag, the language's own name, and the English exonym.
      *
      * Both names, because a flag beside a script the reader cannot read is easy to mistake

@@ -68,10 +68,7 @@ extension SessionView {
     /// one that is — the meaning on a card asked by ear, the target everywhere
     /// else — and this placeholder is the one place the learner is told.
     private var inputPlaceholder: String {
-        if let check = checkSession {
-            return String(format: ChromeStrings.string("session.answer.placeholder %@", locale: locale),
-                          check.languageName)
-        }
+        if let check = checkSession { return answerPlaceholder(check.pair.target) }
         guard let lang = turn?.answerLang ?? targetLanguage else { return "" }
         return answerPlaceholder(lang)
     }

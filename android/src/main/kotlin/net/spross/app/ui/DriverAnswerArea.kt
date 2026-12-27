@@ -62,7 +62,7 @@ fun DrillAnswerArea(
         placeholder = when {
             typed == null -> ""
             typed.digits -> chrome.numbersAnswerPlaceholder
-            else -> chrome.sessionAnswerPlaceholder.format(model.languageName(typed.lang))
+            else -> model.answerPlaceholder(typed.lang)
         },
         focus = focus,
         correctionVoice = CorrectionVoice(speakCorrection, model::isSounding),

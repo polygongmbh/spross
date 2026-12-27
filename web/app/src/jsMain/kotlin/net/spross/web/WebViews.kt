@@ -108,6 +108,8 @@ class WebTurn internal constructor(
     /** `typed`, `writeout`, `choices` or `none`. */
     val slot: String,
     val slotLang: String?,
+    /** What a typed slot asks for, in the language it wants ("Auf Deutsch …"). */
+    val slotAsk: String?,
     val options: Array<WebOption>,
     /** The tiles keep their place, blank, for the recall pause; a tap on one shows them early. */
     val held: Boolean,

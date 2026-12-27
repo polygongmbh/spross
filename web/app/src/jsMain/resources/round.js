@@ -120,7 +120,7 @@ const Round = (() => {
     f.className = t.fieldFeedback;
     f.lang = t.slotLang ?? "";
     const lang = t.slotLang ? LANGUAGE_NAMES.of(t.slotLang) : "";
-    f.placeholder = t.slot === "writeout" ? `Write it once in ${lang} …` : `In ${lang} …`;
+    f.placeholder = t.slot === "writeout" ? `Write it once in ${lang} …` : t.slotAsk ?? "";
     if (typed && !shown) f.focus();
   }
 

@@ -45,11 +45,9 @@ extension LanguageNaming {
         LanguageNames.display(code, catalog: namingCatalog)
     }
 
-    /// "Auf Suaheli …" — what the answer field asks for. A runtime `%@`, so it
-    /// resolves through `ChromeStrings` rather than the environment locale.
+    /// "Auf Deutsch …" — what the answer field asks for, in the language it wants.
     func answerPlaceholder(_ code: String) -> String {
-        String(format: ChromeStrings.string("session.answer.placeholder %@", locale: locale),
-               languageName(code))
+        LanguageChoices.shared.answerPlaceholder(code: code, info: namingCatalog?.languages[code])
     }
 
     /// Naming the language is right only while the answer is WORDS: a value —

@@ -219,11 +219,15 @@ fun milestoneEmoji(milestone: AnswerStreakMilestone): String = when (milestone) 
 }
 
 /**
- * What a language is called wherever a drill names one — a page title, a field's
- * placeholder. Kern picks the name so both phones say the same one.
+ * What a language is called wherever a drill names one — a page title.
+ * Kern picks the name so both phones say the same one.
  */
 fun AppModel.languageName(language: String): String =
     LanguageChoices.name(language, catalog?.languages?.get(language))
+
+/** What an answer field asks for, in the language it wants ("Auf Deutsch …"). */
+fun AppModel.answerPlaceholder(language: String): String =
+    LanguageChoices.answerPlaceholder(language, catalog?.languages?.get(language))
 
 /** A section title on either overview page. */
 @Composable

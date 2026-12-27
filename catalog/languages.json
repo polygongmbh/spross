@@ -2,6 +2,7 @@
  "de": {
   "name": "Deutsch",
   "englishName": "German",
+  "inLanguage": "Auf Deutsch",
   "flag": "🇩🇪",
   "detachableParticles": ["sich "],
   "articles": ["der", "die", "das", "ein", "eine"],
@@ -10,20 +11,29 @@
  "en": {
   "name": "English",
   "englishName": "English",
+  "inLanguage": "In English",
   "flag": "🇬🇧",
   "optionalVerbPrefixes": ["to "],
   "articles": ["the", "a", "an"]
  },
- "eo": { "name": "Esperanto", "englishName": "Esperanto", "flag": "💚", "articles": ["la"] },
+ "eo": {
+  "name": "Esperanto",
+  "englishName": "Esperanto",
+  "inLanguage": "En Esperanto",
+  "flag": "💚",
+  "articles": ["la"]
+ },
  "es": {
   "name": "Español",
   "englishName": "Spanish",
+  "inLanguage": "En español",
   "flag": "🇪🇸",
   "articles": ["el", "la", "los", "las", "un", "una"]
  },
  "fr": {
   "name": "Français",
   "englishName": "French",
+  "inLanguage": "En français",
   "flag": "🇫🇷",
   "detachableParticles": ["se ", "s'"],
   "articles": ["le", "la", "les", "l'", "un", "une"]
@@ -31,14 +41,16 @@
  "it": {
   "name": "Italiano",
   "englishName": "Italian",
+  "inLanguage": "In italiano",
   "flag": "🇮🇹",
   "articles": ["il", "lo", "la", "l'", "i", "gli", "le", "un", "uno", "una"]
  },
  "sw": {
   "name": "Kiswahili",
   "englishName": "Swahili",
+  "inLanguage": "Kwa Kiswahili",
   "flag": "🇹🇿",
   "optionalVerbPrefixes": ["ku", "kw"]
  },
- "uk": { "name": "Українська", "englishName": "Ukrainian", "flag": "🇺🇦" }
+ "uk": { "name": "Українська", "englishName": "Ukrainian", "inLanguage": "Українською", "flag": "🇺🇦" }
 }

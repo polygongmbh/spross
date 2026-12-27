@@ -73,7 +73,6 @@ interface Chrome {
     val commonNext: String
     val sessionGrammarAlso: String              // %s
     val sessionOtherWord: String     // %1$s %2$s
-    val sessionAnswerPlaceholder: String // %s
     /** The lines the FIRST round teaches itself with, one per moment ([SessionCoach]). */
     val sessionCoachRecognize: String
     val sessionCoachProduce: String

@@ -3,6 +3,7 @@
 package net.spross.web
 
 import net.spross.kern.box.BoxEngine
+import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.design.ChoiceTile
 import net.spross.kern.model.PluralForm
 import net.spross.kern.model.presentationRole
@@ -209,6 +210,8 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
                 is AnswerControls.Slot.WriteOut -> slot.lang
                 else -> null
             },
+            slotAsk = (slot as? AnswerControls.Slot.Typed)
+                ?.let { LanguageChoices.answerPlaceholder(it.lang, app.catalog.languages[it.lang]) },
             options = choices?.options?.map {
                 WebOption(it, ChoiceTile.of(it, choices.answer, state.tilesChosen).name.lowercase())
             }?.toTypedArray() ?: emptyArray(),

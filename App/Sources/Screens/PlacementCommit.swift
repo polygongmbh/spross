@@ -7,10 +7,10 @@ extension View {
     /// the check full-screen on the session's own card where the level has one,
     /// then `onAreas` with the line the check ended on where areas are left to start with, else `onDone` with the pick.
     /// `box` is the box the pick lands in, nil for one not opened yet.
-    func placementCommit(_ isCommitting: Binding<Bool>, pair: PlacementPair?, box: BoxState? = nil, languageName: String,
+    func placementCommit(_ isCommitting: Binding<Bool>, pair: PlacementPair?, box: BoxState? = nil,
                          draft: Binding<PlacementDraft>, coached: Bool = false,
                          onAreas: @escaping (Text?) -> Void, onDone: @escaping (PlacementPick) -> Void) -> some View {
-        modifier(PlacementCommitter(isCommitting: isCommitting, pair: pair, box: box, languageName: languageName,
+        modifier(PlacementCommitter(isCommitting: isCommitting, pair: pair, box: box,
                                     draft: draft, coached: coached, onAreas: onAreas, onDone: onDone))
     }
 }
@@ -19,7 +19,6 @@ private struct PlacementCommitter: ViewModifier {
     @Binding var isCommitting: Bool
     let pair: PlacementPair?
     let box: BoxState?
-    let languageName: String
     @Binding var draft: PlacementDraft
     let coached: Bool
     let onAreas: (Text?) -> Void
@@ -45,7 +44,6 @@ private struct PlacementCommitter: ViewModifier {
                         pair: pair,
                         run: run,
                         floor: draft.checkFloor(on: pair.ladder),
-                        languageName: languageName,
                         coached: coached,
                         onClose: { current in
                             if let current, !current.check.answers.isEmpty {

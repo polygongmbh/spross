@@ -310,7 +310,7 @@ struct OnboardingView: View {
         .padding(.top, Theme.spacing.sm)
         .alsoInSystemBar(go: BarAction(leadsOn ? "common.next" : "onboarding.start", leadsOn ? .next : .start,
                                        enabled: ready, action: commit))
-        .placementCommit($committingLevel, pair: currentPair, languageName: learningLanguageName, draft: $placement, coached: true,
+        .placementCommit($committingLevel, pair: currentPair, draft: $placement, coached: true,
                          onAreas: { areasResult = $0; turn(to: page.next) }, onDone: start(with:))
     }
 

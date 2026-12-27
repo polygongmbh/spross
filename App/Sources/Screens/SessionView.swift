@@ -21,7 +21,6 @@ struct PlacementCheckSession {
     let pair: PlacementPair
     let run: PlacementCheckRun
     let floor: String?
-    let languageName: String
     let coached: Bool
     let onClose: (PlacementCheckStep?) -> Void
     let onFinished: (PlacementCheckStep) -> Void

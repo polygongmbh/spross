@@ -48,7 +48,7 @@ fun ReviewAnswer(
         placeholder = if (writing) {
             chrome.sessionCopyPlaceholder.format(model.languageName(flow.state.card.target.lang))
         } else {
-            chrome.sessionAnswerPlaceholder.format(model.answerName(flow))
+            model.answerPlaceholder(flow.state.answerLang)
         },
         // why: no speaker where the answer is the meaning — the correction is then a
         // SOURCE word, and the target voice would say a German word in Swahili.

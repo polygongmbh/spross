@@ -6604,23 +6604,6 @@
         }
       }
     },
-    "session.answer.placeholder %@" : {
-      "comment" : "%s = target language name",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf %@ …"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In %@ …"
-          }
-        }
-      }
-    },
     "session.coach.produce" : {
       "localizations" : {
         "de" : {

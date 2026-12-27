@@ -32,4 +32,6 @@ data class LanguageInfo(
      * none (every one but German today) folds nothing.
      */
     val diacriticDigraphs: Map<String, String> = emptyMap(),
+    /** "In this language", said in it ("Auf Deutsch", "Kwa Kiswahili") — what an answer field asks for. */
+    val inLanguage: String = name,
 )
