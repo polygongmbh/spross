@@ -4,14 +4,14 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
-Summary: Play the memory game in any two languages and on bigger boards, now across the whole iPad.
-Zusammenfassung: Spiel „Paare finden“ in zwei beliebigen Sprachen und mit mehr Karten, jetzt auch auf dem ganzen iPad.
+Summary: The memory game grows: play countries, numbers and opposites, in any two languages and on bigger boards, now across the whole iPad.
+Zusammenfassung: „Paare finden“ wächst: Spiel mit Ländern, Zahlen und Gegenteilen, in zwei beliebigen Sprachen und mit mehr Karten, jetzt auch auf dem ganzen iPad.
 
-- Play the memory game in any two languages, so everyone at the table can join in.
 - Play Memory with countries and their flags, numbers, clock times, opposites and more, with new cards joining as you climb in the matching mini-game.
-- After a game or a mini-game, Spross suggests a good next step, so one leads into the other.
+- Play Memory in any two languages, so everyone at the table can join in.
 - Memory boards start at 24 cards, and larger screens let you pick up to 54 for a real challenge.
 - On iPad, Spross fills the whole screen, upright or sideways.
+- After a round of Memory or a mini-game, Spross suggests a good next step.
 
 ## 11.1.3 — 2026-12-25
 

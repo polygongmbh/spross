@@ -102,7 +102,6 @@ Neighbors: catalog content `../catalog/backlog.md`.
 
 - A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
 
-- iPad before the 11.2 tag: upload `marketing/screenshots/ipad-13/` to the version in App Store Connect, since the tag submits for review by itself; the store keeps iPad support for good once it ships.
 - Resetting a language: canceling the save sheet it opens leaves the reset confirmation unshown, though the code comment promises it (`backupExporter` in `BackupRow.swift` handles no cancel).
 
 - Watch snapshot entry cap (`WatchSnapshotBuilder.ENTRY_CAP`, 120):
