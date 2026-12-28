@@ -11,6 +11,7 @@
   "studies": { "text": "studi", "grammar": { "article": "gli", "plural": "only" } },
   "to-study-at-university": { "text": "studiare all'università" },
   "lecture": { "text": "lezione frontale", "grammar": { "article": "la" } },
+  "summary": { "text": "riassunto", "grammar": { "article": "il" } },
   "school-diploma": { "text": "diploma di maturità", "accepts": ["maturità"], "grammar": { "article": "il" } },
   "vocational-training": {
    "text": "formazione professionale",

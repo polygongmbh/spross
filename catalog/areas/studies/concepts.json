@@ -4,6 +4,7 @@
  { "slug": "studies", "kind": "noun", "emoji": "🎓" },
  { "slug": "to-study-at-university", "kind": "verb" },
  { "slug": "lecture", "kind": "noun" },
+ { "slug": "summary", "kind": "noun" },
  { "slug": "school-diploma", "kind": "noun", "emoji": "📜" },
  { "slug": "vocational-training", "kind": "noun", "emoji": "🛠️" },
  { "slug": "vocational-school", "kind": "noun" },

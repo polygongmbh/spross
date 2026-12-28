@@ -78,5 +78,7 @@
  ["partially", "completely"],
  ["full-time", "part-time"],
  ["past-time", "future-time"],
- ["formerly", "nowadays"]
+ ["formerly", "nowadays"],
+ ["funny", "serious"],
+ ["both", "neither"]
 ]

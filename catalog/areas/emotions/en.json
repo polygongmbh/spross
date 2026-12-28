@@ -12,6 +12,7 @@
   "shame": { "text": "shame" },
   "jealousy": { "text": "jealousy" },
   "smile": { "text": "smile" },
+  "joke": { "text": "joke" },
   "to-smile": { "text": "to smile" },
   "to-feel": { "text": "to feel" },
   "to-cry": { "text": "to cry" },
@@ -25,6 +26,9 @@
   "happy": { "text": "happy" },
   "sad": { "text": "sad" },
   "angry": { "text": "angry", "teaches": ["mad"] },
+  "funny": { "text": "funny" },
+  "boring": { "text": "boring" },
+  "serious": { "text": "serious" },
   "im-scared": { "text": "I'm scared.", "accepts": ["I am scared.", "I'm afraid.", "I am afraid."] },
   "are-you-sad": { "text": "Are you sad?" }
  }

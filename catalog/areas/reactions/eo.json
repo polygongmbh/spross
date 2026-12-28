@@ -4,6 +4,8 @@
  "words": {
   "of-course": { "text": "Kompreneble!" },
   "exactly": { "text": "Ĝuste!" },
-  "really": { "text": "Ĉu vere?" }
+  "you-are-right": { "text": "Vi pravas." },
+  "really": { "text": "Ĉu vere?" },
+  "i-dont-feel-like-it": { "text": "Mi ne emas.", "accepts": ["Mi ne emas al tio.", "Mi ne havas emon."] }
  }
 }

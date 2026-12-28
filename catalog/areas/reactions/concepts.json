@@ -1,5 +1,7 @@
 [
  { "slug": "of-course", "kind": "phrase", "components": [] },
  { "slug": "exactly", "kind": "phrase", "components": [] },
- { "slug": "really", "kind": "phrase", "components": [] }
+ { "slug": "you-are-right", "kind": "phrase", "components": [] },
+ { "slug": "really", "kind": "phrase", "components": [] },
+ { "slug": "i-dont-feel-like-it", "kind": "phrase", "components": [] }
 ]

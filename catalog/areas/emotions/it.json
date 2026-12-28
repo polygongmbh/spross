@@ -17,6 +17,7 @@
   "shame": { "text": "vergogna", "grammar": { "article": "la" } },
   "jealousy": { "text": "gelosia", "grammar": { "article": "la" } },
   "smile": { "text": "sorriso", "grammar": { "article": "il" } },
+  "joke": { "text": "barzelletta", "accepts": ["lo scherzo"], "grammar": { "article": "la" } },
   "to-smile": { "text": "sorridere" },
   "to-feel": { "text": "sentirsi", "notes": { "it": "come ti senti? · mi sento bene." } },
   "to-cry": { "text": "piangere" },
@@ -30,6 +31,9 @@
   "happy": { "text": "felice" },
   "sad": { "text": "triste" },
   "angry": { "text": "arrabbiato", "forms": { "f": "arrabbiata" } },
+  "funny": { "text": "divertente", "accepts": ["buffo"] },
+  "boring": { "text": "noioso", "forms": { "f": "noiosa" } },
+  "serious": { "text": "serio", "forms": { "f": "seria" } },
   "im-scared": { "text": "Ho paura." },
   "are-you-sad": { "text": "Sei triste?" }
  }

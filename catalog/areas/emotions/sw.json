@@ -12,6 +12,7 @@
   "shame": { "text": "aibu", "grammar": { "plural": "=", "class": "N" } },
   "jealousy": { "text": "wivu", "grammar": { "plural": "=", "class": "U" } },
   "smile": { "text": "tabasamu", "grammar": { "plural": "=", "class": "JI_MA" } },
+  "joke": { "text": "kichekesho", "accepts": ["utani"], "forms": { "pl": "vichekesho" } },
   "to-smile": { "text": "kutabasamu" },
   "to-feel": { "text": "kujisikia" },
   "to-cry": { "text": "kulia" },
@@ -25,6 +26,22 @@
   "happy": { "text": "mwenye furaha", "forms": { "pl": "wenye furaha" } },
   "sad": { "text": "mwenye huzuni", "forms": { "pl": "wenye huzuni" } },
   "angry": { "text": "mwenye hasira", "forms": { "pl": "wenye hasira" } },
+  "funny": {
+   "text": "-a kuchekesha",
+   "teaches": [
+    "wa kuchekesha",
+    "ya kuchekesha",
+    "cha kuchekesha",
+    "la kuchekesha",
+    "vya kuchekesha",
+    "za kuchekesha"
+   ]
+  },
+  "boring": {
+   "text": "-a kuchosha",
+   "teaches": ["wa kuchosha", "ya kuchosha", "cha kuchosha", "la kuchosha", "vya kuchosha", "za kuchosha"]
+  },
+  "serious": { "text": "makini" },
   "im-scared": { "text": "Ninaogopa.", "accepts": ["Naogopa."] },
   "are-you-sad": { "text": "Una huzuni?" }
  }

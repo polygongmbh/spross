@@ -41,6 +41,7 @@
   "light": { "text": "Licht", "forms": { "pl": "die Lichter" }, "grammar": { "article": "das" } },
   "wall": { "text": "Wand", "forms": { "pl": "die Wände" }, "grammar": { "article": "die" } },
   "movie": { "text": "Film", "forms": { "pl": "die Filme" }, "grammar": { "article": "der" } },
+  "subtitles": { "text": "Untertitel", "grammar": { "article": "die", "plural": "only" } },
   "to-sit": {
    "text": "sich setzen",
    "accepts": ["sich hinsetzen"],

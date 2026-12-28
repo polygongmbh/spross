@@ -7,6 +7,7 @@
   "studies": { "text": "studies", "grammar": { "plural": "only" } },
   "to-study-at-university": { "text": "to study at university", "accepts": ["to go to university"] },
   "lecture": { "text": "lecture" },
+  "summary": { "text": "summary", "forms": { "pl": "summaries" } },
   "school-diploma": { "text": "high school diploma" },
   "vocational-training": { "text": "vocational training" },
   "vocational-school": { "text": "vocational school" },

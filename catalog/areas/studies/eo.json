@@ -7,6 +7,7 @@
   "studies": { "text": "studado" },
   "to-study-at-university": { "text": "studi en universitato" },
   "lecture": { "text": "prelego" },
+  "summary": { "text": "resumo" },
   "school-diploma": { "text": "abiturienta atestilo", "accepts": ["abiturienta diplomo"] },
   "vocational-training": { "text": "profesia trejnado", "accepts": ["metilernado", "profesia edukado"] },
   "vocational-school": { "text": "metilernejo" },

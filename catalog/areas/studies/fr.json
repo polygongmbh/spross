@@ -21,6 +21,7 @@
    "forms": { "pl": "les cours magistraux" },
    "grammar": { "article": "le" }
   },
+  "summary": { "text": "résumé", "grammar": { "article": "le" } },
   "school-diploma": { "text": "baccalauréat", "accepts": ["bac"], "grammar": { "article": "le" } },
   "vocational-training": {
    "text": "formation professionnelle",

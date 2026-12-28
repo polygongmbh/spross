@@ -26,6 +26,8 @@
   "gladly": { "text": "kwa furaha" },
   "completely": { "text": "kabisa" },
   "all": { "text": "-ote", "teaches": ["wote", "yote", "zote", "chote", "vyote", "lote", "pote"] },
+  "both": { "text": "vyote viwili", "teaches": ["wote wawili", "zote mbili", "yote mawili"] },
+  "neither": { "text": "hakuna hata moja" },
   "some": { "text": "baadhi ya", "notes": { "sw": "baadhi ya maneno · baadhi ya siku · siku kadhaa" } },
   "every": { "text": "kila", "notes": { "sw": "kila siku, kila mtu, kila neno" } },
   "most": {

@@ -13,6 +13,8 @@
  { "slug": "gladly", "kind": "adjective" },
  { "slug": "completely", "kind": "adjective", "emoji": "💯" },
  { "slug": "all", "kind": "adjective" },
+ { "slug": "both", "kind": "adjective" },
+ { "slug": "neither", "kind": "adjective" },
  { "slug": "some", "kind": "adjective" },
  { "slug": "every", "kind": "adjective" },
  { "slug": "most", "kind": "adjective" },

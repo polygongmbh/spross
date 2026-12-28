@@ -9,6 +9,7 @@
  { "slug": "shame", "kind": "noun", "emoji": "😳" },
  { "slug": "jealousy", "kind": "noun", "emoji": "😒" },
  { "slug": "smile", "kind": "noun", "emoji": "🙂" },
+ { "slug": "joke", "kind": "noun" },
  { "slug": "to-smile", "kind": "verb", "emoji": "🙂" },
  { "slug": "to-feel", "kind": "verb" },
  { "slug": "to-cry", "kind": "verb" },
@@ -22,6 +23,9 @@
  { "slug": "happy", "kind": "adjective", "emoji": "😃" },
  { "slug": "sad", "kind": "adjective", "emoji": "😞" },
  { "slug": "angry", "kind": "adjective", "emoji": "😡" },
+ { "slug": "funny", "kind": "adjective" },
+ { "slug": "boring", "kind": "adjective" },
+ { "slug": "serious", "kind": "adjective" },
  { "slug": "im-scared", "kind": "phrase", "emoji": "😨", "components": ["fear"] },
  { "slug": "are-you-sad", "kind": "phrase", "emoji": "😞", "components": ["sad"] }
 ]

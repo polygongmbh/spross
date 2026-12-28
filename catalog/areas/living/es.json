@@ -55,6 +55,7 @@
   "light": { "text": "luz", "grammar": { "article": "la" } },
   "wall": { "text": "pared", "grammar": { "article": "la" } },
   "movie": { "text": "película", "accepts": ["peli"], "grammar": { "article": "la" } },
+  "subtitles": { "text": "subtítulos", "grammar": { "article": "los", "plural": "only" } },
   "to-sit": {
    "text": "sentarse",
    "notes": { "es": "Me siento aquí (la acción) · estoy sentado (el estado)." }

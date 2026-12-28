@@ -12,6 +12,7 @@
   "shame": { "text": "Scham", "grammar": { "article": "die" } },
   "jealousy": { "text": "Eifersucht", "grammar": { "article": "die" } },
   "smile": { "text": "Lächeln", "grammar": { "article": "das" } },
+  "joke": { "text": "Witz", "forms": { "pl": "die Witze" }, "grammar": { "article": "der" } },
   "to-smile": { "text": "lächeln" },
   "to-feel": { "text": "sich fühlen" },
   "to-cry": { "text": "weinen" },
@@ -25,6 +26,9 @@
   "happy": { "text": "glücklich" },
   "sad": { "text": "traurig" },
   "angry": { "text": "wütend", "teaches": ["sauer"] },
+  "funny": { "text": "lustig", "accepts": ["witzig"] },
+  "boring": { "text": "langweilig" },
+  "serious": { "text": "ernst", "accepts": ["ernsthaft"] },
   "im-scared": { "text": "Ich habe Angst." },
   "are-you-sad": { "text": "Bist du traurig?" }
  }

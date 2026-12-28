@@ -4,6 +4,11 @@
  "words": {
   "of-course": { "text": "Natürlich!", "teaches": ["Klar!"] },
   "exactly": { "text": "Genau!" },
-  "really": { "text": "Wirklich?" }
+  "you-are-right": {
+   "text": "Du hast recht.",
+   "accepts": ["Sie haben recht.", "Du hast Recht.", "Sie haben Recht."]
+  },
+  "really": { "text": "Wirklich?" },
+  "i-dont-feel-like-it": { "text": "Ich habe keine Lust darauf.", "accepts": ["Ich habe keine Lust.", "Keine Lust."] }
  }
 }

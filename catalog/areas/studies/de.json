@@ -16,6 +16,11 @@
   "studies": { "text": "Studium", "forms": { "pl": "die Studien" }, "grammar": { "article": "das" } },
   "to-study-at-university": { "text": "an der Uni studieren", "accepts": ["studieren", "an der Universität studieren"] },
   "lecture": { "text": "Vorlesung", "forms": { "pl": "die Vorlesungen" }, "grammar": { "article": "die" } },
+  "summary": {
+   "text": "Zusammenfassung",
+   "forms": { "pl": "die Zusammenfassungen" },
+   "grammar": { "article": "die" }
+  },
   "school-diploma": {
    "text": "Schulabschluss",
    "forms": { "pl": "die Schulabschlüsse" },

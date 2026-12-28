@@ -7,6 +7,7 @@
   "studies": { "text": "masomo ya chuo kikuu", "grammar": { "plural": "only", "class": "JI_MA" } },
   "to-study-at-university": { "text": "kusoma chuo kikuu" },
   "lecture": { "text": "mhadhara", "forms": { "pl": "mihadhara" } },
+  "summary": { "text": "muhtasari", "forms": { "pl": "mihtasari" }, "grammar": { "class": "M_MI" } },
   "school-diploma": { "text": "cheti cha kumaliza shule", "forms": { "pl": "vyeti vya kumaliza shule" } },
   "vocational-training": { "text": "mafunzo ya kazi", "grammar": { "plural": "only", "class": "JI_MA" } },
   "vocational-school": { "text": "chuo cha ufundi", "forms": { "pl": "vyuo vya ufundi" } },

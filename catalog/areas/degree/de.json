@@ -18,6 +18,8 @@
   "gladly": { "text": "gerne" },
   "completely": { "text": "völlig" },
   "all": { "text": "alle" },
+  "both": { "text": "beide", "teaches": ["beides"] },
+  "neither": { "text": "keines von beiden", "accepts": ["keins von beiden"] },
   "some": { "text": "einige", "accepts": ["ein paar"] },
   "every": { "text": "jeder", "forms": { "f": "jede", "n": "jedes" } },
   "most": { "text": "die meisten" },

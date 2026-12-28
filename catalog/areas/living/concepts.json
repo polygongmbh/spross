@@ -15,6 +15,7 @@
  { "slug": "to-laugh", "kind": "verb", "emoji": "😂" },
  { "slug": "to-relax", "kind": "verb", "emoji": "😌" },
  { "slug": "movie", "kind": "noun", "emoji": "🎬" },
+ { "slug": "subtitles", "kind": "noun" },
  { "slug": "game", "kind": "noun", "emoji": "🎲" },
  { "slug": "dining-table", "kind": "noun", "emoji": "🍽️" },
  { "slug": "lamp", "kind": "noun", "emoji": "💡" },

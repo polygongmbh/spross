@@ -7,6 +7,7 @@
   "studies": { "text": "carrera", "accepts": ["estudios"], "grammar": { "article": "la" } },
   "to-study-at-university": { "text": "estudiar en la universidad" },
   "lecture": { "text": "clase magistral", "grammar": { "article": "la" } },
+  "summary": { "text": "resumen", "forms": { "pl": "los resúmenes" }, "grammar": { "article": "el" } },
   "school-diploma": { "text": "título de bachillerato", "accepts": ["bachillerato"], "grammar": { "article": "el" } },
   "vocational-training": {
    "text": "formación profesional",

@@ -12,6 +12,7 @@
   "shame": { "text": "honto" },
   "jealousy": { "text": "ĵaluzo" },
   "smile": { "text": "rideto" },
+  "joke": { "text": "ŝerco" },
   "to-smile": { "text": "rideti" },
   "to-feel": {
    "text": "senti sin",
@@ -30,6 +31,9 @@
   "happy": { "text": "feliĉa" },
   "sad": { "text": "malĝoja" },
   "angry": { "text": "kolera" },
+  "funny": { "text": "amuza" },
+  "boring": { "text": "enuiga" },
+  "serious": { "text": "serioza" },
   "im-scared": { "text": "Mi timas." },
   "are-you-sad": { "text": "Ĉu vi estas malĝoja?", "accepts": ["Ĉu vi malĝojas?"] }
  }

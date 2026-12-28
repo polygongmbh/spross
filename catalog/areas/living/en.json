@@ -37,6 +37,7 @@
   "light": { "text": "light" },
   "wall": { "text": "wall" },
   "movie": { "text": "movie" },
+  "subtitles": { "text": "subtitles", "grammar": { "plural": "only" } },
   "to-sit": { "text": "to sit down" },
   "to-be-sitting": { "text": "to sit" },
   "to-laugh": { "text": "to laugh" },

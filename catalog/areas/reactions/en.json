@@ -4,6 +4,8 @@
  "words": {
   "of-course": { "text": "Of course!" },
   "exactly": { "text": "Exactly!" },
-  "really": { "text": "Really?" }
+  "you-are-right": { "text": "You're right.", "accepts": ["You are right."] },
+  "really": { "text": "Really?" },
+  "i-dont-feel-like-it": { "text": "I don't feel like it." }
  }
 }
