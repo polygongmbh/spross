@@ -4,9 +4,6 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 
 ## Ready to build
 
-- `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
-  port it to the catalog join, or delete the tool if nothing uses it any more.
-
 ## Questions for the owner
 
 - The repo grants nobody anything —
@@ -51,3 +48,4 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
   due-first ranking keeps due cards on-watch until then (`snapshots.md`).
 - If a number band grows: Android's `NumberReferenceTable` renders every band eagerly inside one `verticalScroll` —
   fine at today's ~50 rows (`android/.../ui/NumberReference.kt`).
+- If passive wrist-raise exposure is revisited: export 24 due or growing card PNGs for an Apple Watch Photos face from the iOS app (replacing the retired pre-KMP `tools/FaceGen`).
