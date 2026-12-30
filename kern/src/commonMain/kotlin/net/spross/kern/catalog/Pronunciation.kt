@@ -6,6 +6,7 @@ import net.spross.kern.model.apostropheFolded
 import net.spross.kern.model.articledForm
 import net.spross.kern.model.nfcNormalized
 import net.spross.kern.model.shownArticle
+import net.spross.kern.model.stressFolded
 
 /**
  * Characters a written form may carry at its edges but no one ever says —
@@ -18,8 +19,8 @@ private const val EDGE_PUNCTUATION = "!?¡¿.,;:…\"'«»„“”‘’‹›"
 /**
  * The normative speech normalization, which `scripts/audio/gates.py` mirrors: trim whitespace, strip ONE
  * leading `-` (the adjective stem citation Swahili authors as `-zuri`), strip leading and
- * trailing sentence punctuation, NFC, lowercase, and fold the inner apostrophe class
- * to U+02BC.
+ * trailing sentence punctuation, NFC, drop U+0301 stress marks, lowercase, and fold the inner
+ * apostrophe class to U+02BC.
  *
  * Applied IDENTICALLY to a manifest's `matches` when the index is built and to the
  * visible form at lookup, so a recording of "hallo" answers a card showing "Hallo!"
@@ -28,7 +29,7 @@ private const val EDGE_PUNCTUATION = "!?¡¿.,;:…\"'«»„“”‘’‹›"
  */
 fun speechKey(form: String): String {
     val stem = form.trim().removePrefix("-")
-    val key = nfcNormalized(stem.trim { it.isWhitespace() || it in EDGE_PUNCTUATION }).lowercase()
+    val key = stressFolded(nfcNormalized(stem.trim { it.isWhitespace() || it in EDGE_PUNCTUATION })).lowercase()
     return apostropheFolded(key)
 }
 

@@ -98,7 +98,7 @@ def apostrophe_folded(text):
 
 def speech_key(form):
     """Port of kern's `speechKey`: strip a leading stem dash and edge punctuation, NFC,
-    lower, fold the inner apostrophe class to U+02BC."""
+    drop U+0301, lower, fold the inner apostrophe class to U+02BC."""
     stem = form.strip()
     if stem.startswith('-'):
         stem = stem[1:]
@@ -106,7 +106,7 @@ def speech_key(form):
         stem = stem[1:]
     while stem and (stem[-1].isspace() or stem[-1] in EDGE_PUNCTUATION):
         stem = stem[:-1]
-    return apostrophe_folded(unicodedata.normalize('NFC', stem).lower())
+    return apostrophe_folded(stress_free(unicodedata.normalize('NFC', stem)).lower())
 
 
 def stress_free(text):

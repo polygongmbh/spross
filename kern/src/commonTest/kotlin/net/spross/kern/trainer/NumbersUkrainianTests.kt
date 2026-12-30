@@ -54,41 +54,41 @@ class NumbersUkrainianTests {
     @Test
     fun theFullHourIsTheOrdinalWithDroppableHodynaAndDayPart() {
         val two = clock(14, 0)
-        assertEquals("друга година дня", two.display)
-        assertTrue("друга" in two.accepted)
+        assertEquals("дру́га годи́на дня", two.display)
+        assertTrue("дру́га" in two.accepted)
     }
 
     /** The half hour is пів на + the accusative of the next hour. */
     @Test
     fun theHalfHourIsPivNaTheNextHour() {
-        assertEquals("пів на третю ночі", clock(2, 30).display)
-        assertTrue("пів третьої" in clock(2, 30).accepted)
+        assertEquals("пів на тре́тю но́чі", clock(2, 30).display)
+        assertTrue("пів тре́тьої" in clock(2, 30).accepted)
     }
 
     /** Before the half, the minutes count on to the next hour in the accusative: чверть на, хвилин на. */
     @Test
     fun beforeTheHalfTheMinutesCountOnToTheNextHour() {
-        assertEquals("чверть на третю ночі", clock(2, 15).display)
-        assertEquals("двадцять хвилин на третю дня", clock(14, 20).display)
+        assertEquals("чверть на тре́тю но́чі", clock(2, 15).display)
+        assertEquals("двадцять хвили́н на тре́тю дня", clock(14, 20).display)
     }
 
     /** Past the half, за counts the minutes down to the next hour in the nominative. */
     @Test
     fun pastTheHalfZaCountsDownToTheNextHour() {
-        assertEquals("за двадцять п'ять третя дня", clock(14, 35).display)
-        assertTrue("чверть до третьої" in clock(2, 45).accepted)
+        assertEquals("за двадцять п'ять тре́тя дня", clock(14, 35).display)
+        assertTrue("чверть до тре́тьої" in clock(2, 45).accepted)
     }
 
     @Test
     fun aMinuteOffTheGridIsReadOut() {
-        assertEquals("друга сімнадцять дня", clock(14, 17).display)
+        assertEquals("дру́га сімнадцять дня", clock(14, 17).display)
     }
 
     /** Minutes count хвилина, which is feminine — "дві", never "два". */
     @Test
     fun minutesAreCountedAsTheFeminineNounTheyAre() {
-        assertTrue("дві хвилини на третю" in clock(14, 2).accepted)
-        assertTrue("за одну хвилину третя" in clock(14, 59).accepted)
+        assertTrue("дві хвили́ни на тре́тю" in clock(14, 2).accepted)
+        assertTrue("за одну́ хвили́ну тре́тя" in clock(14, 59).accepted)
         val masculine = clock(14, 2).accepted.filter { "два" in it.split(' ') }
         assertTrue(masculine.isEmpty(), masculine.toString())
     }
@@ -99,26 +99,26 @@ class NumbersUkrainianTests {
      */
     @Test
     fun theDayPartFollowsTheHourTheReadingNames() {
-        assertEquals("за чверть дванадцята дня", clock(11, 45).display)
-        assertEquals("за чверть шоста вечора", clock(17, 45).display)
+        assertEquals("за чверть двана́дцята дня", clock(11, 45).display)
+        assertEquals("за чверть шо́ста ве́чора", clock(17, 45).display)
         // Overlapping boundaries accept both readings.
-        assertTrue("третя година ночі" in clock(3, 0).accepted)
-        assertTrue("третя година ранку" in clock(3, 0).accepted)
+        assertTrue("тре́тя годи́на но́чі" in clock(3, 0).accepted)
+        assertTrue("тре́тя годи́на ра́нку" in clock(3, 0).accepted)
     }
 
     @Test
     fun midnightAndNoonAreNamedAndTheOfficialClockIsAccepted() {
-        assertEquals("північ", clock(0, 0).display)
-        assertTrue("полудень" in clock(12, 0).accepted)
+        assertEquals("пі́вніч", clock(0, 0).display)
+        assertTrue("по́лудень" in clock(12, 0).accepted)
         // Timetables and news run 0–23, and never name a part of the day.
-        assertTrue("шістнадцята сорок п'ять" in clock(16, 45).accepted)
+        assertTrue("шістна́дцята сорок п'ять" in clock(16, 45).accepted)
     }
 
     /** Saying WHEN, «о» governs the locative — «об» before a vowel — in both registers. */
     @Test
     fun theTimeWhenTakesTheLocativeAfterO() {
-        assertTrue("о четвертій дня" in clock(16, 0).accepted)
-        assertTrue("о шістнадцятій тридцять" in clock(16, 30).accepted)
-        assertTrue("об одинадцятій" in clock(11, 0).accepted)
+        assertTrue("о четве́ртій дня" in clock(16, 0).accepted)
+        assertTrue("о шістна́дцятій тридцять" in clock(16, 30).accepted)
+        assertTrue("об одина́дцятій" in clock(11, 0).accepted)
     }
 }

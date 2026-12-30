@@ -112,9 +112,9 @@ class CatalogAudioLintTest {
                 catalog.alphabet(lang),
                 "audio/$lang ships text recordings but no alphabet is authored",
             )
-            val authored = alphabet.entries.mapNotNull { it.exampleText }.toSet()
+            val authored = alphabet.entries.mapNotNull { it.exampleText }.mapTo(mutableSetOf()) { speechKey(it) }
             for (form in manifest.texts.keys) {
-                assertTrue(form in authored, "audio/$lang text \"$form\": no alphabet row cites it")
+                assertTrue(speechKey(form) in authored, "audio/$lang text \"$form\": no alphabet row cites it")
             }
         }
     }

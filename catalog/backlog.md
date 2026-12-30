@@ -4,11 +4,7 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 ## Ready to build
 
-- ~29 component-free non-greeting phrases (`im-tired`, `wash-your-hands`, `i-love-you`, …): treat genuine everyday chunks as building blocks,
-  and author the missing word or move the phrase via `scripts/catalog-move.py` only where the base word belongs in the curriculum.
-- Culture-bound concepts carry a loan only in their own language: audit the rest like `eating/ugali` (sw + de Maisbrei only) and `food/cassava` (sw, en, es, fr only) — every other language gets a native word or no realization, never a transliteration that teaches nothing.
 - sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
-- uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.
 - Alphabet hints and contexts carry de+en only (`catalog/alphabet/*.json`), so a sw- or
   uk-reading learner — both already selectable as source — meets unhinted rows, and each
   needs its own hint pass rather than a translation of the English: the German pivot prose
@@ -19,8 +15,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
   carry the rule in different wordings and 11 carry nothing, so turning them into phrases the
   way `colors/a-white-car` does (a `concepts.json` entry with emoji and `components` plus a
   realization in all eight language files) is a content project.
-- Mark Ukrainian stress, so far on card texts alone (`areas/README.md`), on the alphabet sheet's
-  example words, the phrase frames, the clock readings and the calendar and country names.
 
 ## Questions for the owner
 

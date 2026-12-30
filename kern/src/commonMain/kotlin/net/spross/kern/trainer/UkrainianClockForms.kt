@@ -11,21 +11,23 @@ package net.spross.kern.trainer
 internal object UkrainianClockForms {
 
     // index 1..12
-    val nominative = listOf("", "перша", "друга", "третя", "четверта", "п'ята", "шоста", "сьома", "восьма", "дев'ята", "десята", "одинадцята", "дванадцята")
-    val accusative = listOf("", "першу", "другу", "третю", "четверту", "п'яту", "шосту", "сьому", "восьму", "дев'яту", "десяту", "одинадцяту", "дванадцяту")
-    val locative = listOf("", "першій", "другій", "третій", "четвертій", "п'ятій", "шостій", "сьомій", "восьмій", "дев'ятій", "десятій", "одинадцятій", "дванадцятій")
-    val genitive = listOf("", "першої", "другої", "третьої", "четвертої", "п'ятої", "шостої", "сьомої", "восьмої", "дев'ятої", "десятої", "одинадцятої", "дванадцятої")
+    val nominative = listOf("", "пе́рша", "дру́га", "тре́тя", "четве́рта", "п'я́та", "шо́ста", "сьо́ма", "во́сьма", "дев'я́та", "деся́та", "одина́дцята", "двана́дцята")
+    val accusative = listOf("", "пе́ршу", "дру́гу", "тре́тю", "четве́рту", "п'я́ту", "шо́сту", "сьо́му", "во́сьму", "дев'я́ту", "деся́ту", "одина́дцяту", "двана́дцяту")
+    val locative = listOf("", "пе́ршій", "дру́гій", "тре́тій", "четве́ртій", "п'я́тій", "шо́стій", "сьо́мій", "во́сьмій", "дев'я́тій", "деся́тій", "одина́дцятій", "двана́дцятій")
+    val genitive = listOf("", "пе́ршої", "дру́гої", "тре́тьої", "четве́ртої", "п'я́тої", "шо́стої", "сьо́мої", "во́сьмої", "дев'я́тої", "деся́тої", "одина́дцятої", "двана́дцятої")
 
     /** The official register's ordinals, index 0..23 — timetables, news, announcements. */
     val official = listOf(
-        "нульова", "перша", "друга", "третя", "четверта", "п'ята", "шоста", "сьома",
-        "восьма", "дев'ята", "десята", "одинадцята", "дванадцята", "тринадцята",
-        "чотирнадцята", "п'ятнадцята", "шістнадцята", "сімнадцята", "вісімнадцята",
-        "дев'ятнадцята", "двадцята", "двадцять перша", "двадцять друга", "двадцять третя",
+        "нульова́", "пе́рша", "дру́га", "тре́тя", "четве́рта", "п'я́та", "шо́ста", "сьо́ма",
+        "во́сьма", "дев'я́та", "деся́та", "одина́дцята", "двана́дцята", "трина́дцята",
+        "чотирна́дцята", "п'ятна́дцята", "шістна́дцята", "сімна́дцята", "вісімна́дцята",
+        "дев'ятна́дцята", "двадця́та", "два́дцять пе́рша", "два́дцять дру́га", "два́дцять тре́тя",
     )
 
-    /** [official] in the locative «о» governs: `двадцять перша` → `двадцять першій`. */
-    val officialLocative = official.map { it.dropLast(1) + "ій" }
+    /** [official] in the locative «о» governs: `два́дцять пе́рша` → `два́дцять пе́ршій`. */
+    val officialLocative = official.map {
+        if (it.endsWith("а\u0301")) it.dropLast(2) + "і\u0301й" else it.dropLast(1) + "ій"
+    }
 
     /** The time-when preposition on a locative hour: «о» before a consonant, «об» before a vowel. */
     fun at(locative: String): String = if (locative.first() in "аеєиіїоуюя") "об $locative" else "о $locative"
@@ -42,27 +44,27 @@ internal object UkrainianClockForms {
      * Boundaries overlap where speakers do; both readings are accepted there.
      */
     fun dayParts(namedHour: Int): List<String> = when (namedHour) {
-        0, 1, 2 -> listOf("ночі")
-        3 -> listOf("ночі", "ранку")
-        in 4..11 -> listOf("ранку")
+        0, 1, 2 -> listOf("но́чі")
+        3 -> listOf("но́чі", "ра́нку")
+        in 4..11 -> listOf("ра́нку")
         in 12..16 -> listOf("дня")
-        17 -> listOf("вечора", "дня")
-        in 18..22 -> listOf("вечора")
-        else -> listOf("вечора", "ночі")
+        17 -> listOf("ве́чора", "дня")
+        in 18..22 -> listOf("ве́чора")
+        else -> listOf("ве́чора", "но́чі")
     }
 
-    /** 1 → хвилина/хвилину, 2–4 → хвилини, else (11–14 included) → хвилин. */
+    /** 1 → хвили́на/хвили́ну, 2–4 → хвили́ни, else (11–14 included) → хвили́н. */
     fun minuteNoun(n: Int, accusative: Boolean = false): String = when {
-        n % 100 in 11..14 -> "хвилин"
-        n % 10 == 1 -> if (accusative) "хвилину" else "хвилина"
-        n % 10 in 2..4 -> "хвилини"
-        else -> "хвилин"
+        n % 100 in 11..14 -> "хвили́н"
+        n % 10 == 1 -> if (accusative) "хвили́ну" else "хвили́на"
+        n % 10 in 2..4 -> "хвили́ни"
+        else -> "хвили́н"
     }
 
-    /** Feminine numeral for a minute count: `дві хвилини`, `двадцять одна хвилина`. */
+    /** Feminine numeral for a minute count: `дві хвили́ни`, `двадцять одна хвилина`. */
     fun minuteNumeral(n: Int): String = UkrainianNumbers.feminine(n.toLong())
 
-    /** The same numeral under `за`, which governs the accusative: `за одну хвилину`. */
+    /** The same numeral under `за`, which governs the accusative: `за одну́ хвили́ну`. */
     fun minuteNumeralAccusative(n: Int): String =
-        minuteNumeral(n).let { if (it.endsWith("одна")) it.dropLast(4) + "одну" else it }
+        minuteNumeral(n).let { if (it.endsWith("одна")) it.dropLast(4) + "одну́" else it }
 }

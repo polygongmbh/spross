@@ -14,32 +14,35 @@
   ]
  },
  "weekdays": [
-  { "text": "понеділок", "abbr": "пн" },
-  { "text": "вівторок", "abbr": "вт" },
-  { "text": "середа", "abbr": "ср" },
-  { "text": "четвер", "abbr": "чт" },
-  { "text": "п'ятниця", "abbr": "пт" },
-  { "text": "субота", "abbr": "сб" },
-  { "text": "неділя", "abbr": "нд" }
+  { "text": "понеді́лок", "abbr": "пн" },
+  { "text": "вівто́рок", "abbr": "вт" },
+  { "text": "середа́", "abbr": "ср" },
+  { "text": "четве́р", "abbr": "чт" },
+  { "text": "п'я́тниця", "abbr": "пт" },
+  { "text": "субо́та", "abbr": "сб" },
+  { "text": "неді́ля", "abbr": "нд" }
  ],
  "months": [
-  { "text": "січень", "dateForm": "січня" },
-  { "text": "лютий", "dateForm": "лютого" },
-  { "text": "березень", "dateForm": "березня" },
-  { "text": "квітень", "dateForm": "квітня" },
-  { "text": "травень", "dateForm": "травня" },
-  { "text": "червень", "dateForm": "червня" },
-  { "text": "липень", "dateForm": "липня" },
-  { "text": "серпень", "dateForm": "серпня" },
-  { "text": "вересень", "dateForm": "вересня" },
-  { "text": "жовтень", "dateForm": "жовтня" },
-  { "text": "листопад", "dateForm": "листопада" },
-  { "text": "грудень", "dateForm": "грудня" }
+  { "text": "сі́чень", "dateForm": "сі́чня" },
+  { "text": "лю́тий", "dateForm": "лю́того" },
+  { "text": "бе́резень", "dateForm": "бе́резня" },
+  { "text": "кві́тень", "dateForm": "кві́тня" },
+  { "text": "тра́вень", "dateForm": "тра́вня" },
+  { "text": "че́рвень", "dateForm": "че́рвня" },
+  { "text": "ли́пень", "dateForm": "ли́пня" },
+  { "text": "се́рпень", "dateForm": "се́рпня" },
+  { "text": "ве́ресень", "dateForm": "ве́ресня" },
+  { "text": "жо́втень", "dateForm": "жо́втня" },
+  { "text": "листопа́д", "dateForm": "листопа́да" },
+  { "text": "гру́день", "dateForm": "гру́дня" }
  ],
  "numeric": "{d}.{m}.{y}",
  "patterns": {
   "dayMonth": { "text": "{day} {month}" },
   "date": { "text": "{weekday}, {day} {month}" },
-  "dateWithYear": { "text": "{weekday}, {day} {month} {year} року", "accepts": ["{weekday}, {day} {month} {year}"] }
+  "dateWithYear": {
+   "text": "{weekday}, {day} {month} {year} ро́ку",
+   "accepts": ["{weekday}, {day} {month} {year}"]
+  }
  }
 }

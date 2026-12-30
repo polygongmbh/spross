@@ -1,194 +1,215 @@
 {
  "germany": {
-  "text": "Німеччина",
-  "nationality": { "text": "німці", "accepts": ["німець", "німкеня", "німкиня"] }
+  "text": "Німе́ччина",
+  "nationality": { "text": "ні́мці", "accepts": ["німець", "німкеня", "німкиня"] }
  },
  "austria": {
-  "text": "Австрія",
-  "nationality": { "text": "австрійці", "accepts": ["австрієць", "австрійка"] }
+  "text": "А́встрія",
+  "nationality": { "text": "австрі́йці", "accepts": ["австрієць", "австрійка"] }
  },
  "switzerland": {
-  "text": "Швейцарія",
-  "nationality": { "text": "швейцарці", "accepts": ["швейцарець", "швейцарка"] }
+  "text": "Швейца́рія",
+  "nationality": { "text": "швейца́рці", "accepts": ["швейцарець", "швейцарка"] }
  },
  "united-kingdom": {
-  "text": "Велика Британія",
+  "text": "Вели́ка Брита́нія",
   "accepts": ["Сполучене Королівство", "Великобританія", "Британія"],
-  "nationality": { "text": "британці", "accepts": ["британець", "британка", "англієць", "англійка", "англійці"] }
+  "nationality": { "text": "брита́нці", "accepts": ["британець", "британка", "англієць", "англійка", "англійці"] }
  },
  "usa": {
   "text": "США",
   "accepts": ["Сполучені Штати", "Сполучені Штати Америки", "Америка"],
-  "nationality": { "text": "американці", "accepts": ["американець", "американка"] }
+  "nationality": { "text": "америка́нці", "accepts": ["американець", "американка"] }
  },
- "spain": { "text": "Іспанія", "nationality": { "text": "іспанці", "accepts": ["іспанець", "іспанка"] } },
+ "spain": { "text": "Іспа́нія", "nationality": { "text": "іспа́нці", "accepts": ["іспанець", "іспанка"] } },
  "mexico": {
-  "text": "Мексика",
-  "nationality": { "text": "мексиканці", "accepts": ["мексиканець", "мексиканка"] }
+  "text": "Ме́ксика",
+  "nationality": { "text": "мексика́нці", "accepts": ["мексиканець", "мексиканка"] }
  },
- "kenya": { "text": "Кенія", "nationality": { "text": "кенійці", "accepts": ["кенієць", "кенійка"] } },
+ "kenya": { "text": "Ке́нія", "nationality": { "text": "кені́йці", "accepts": ["кенієць", "кенійка"] } },
  "tanzania": {
-  "text": "Танзанія",
-  "nationality": { "text": "танзанійці", "accepts": ["танзанієць", "танзанійка"] }
+  "text": "Танза́нія",
+  "nationality": { "text": "танзані́йці", "accepts": ["танзанієць", "танзанійка"] }
  },
- "ukraine": { "text": "Україна", "nationality": { "text": "українці", "accepts": ["українець", "українка"] } },
- "france": { "text": "Франція", "nationality": { "text": "французи", "accepts": ["француз", "француженка"] } },
- "italy": { "text": "Італія", "nationality": { "text": "італійці", "accepts": ["італієць", "італійка"] } },
+ "ukraine": {
+  "text": "Украї́на",
+  "nationality": { "text": "украї́нці", "accepts": ["українець", "українка"] }
+ },
+ "france": {
+  "text": "Фра́нція",
+  "nationality": { "text": "францу́зи", "accepts": ["француз", "француженка"] }
+ },
+ "italy": { "text": "Іта́лія", "nationality": { "text": "італі́йці", "accepts": ["італієць", "італійка"] } },
  "portugal": {
-  "text": "Португалія",
-  "nationality": { "text": "португальці", "accepts": ["португалець", "португалка"] }
+  "text": "Португа́лія",
+  "nationality": { "text": "португа́льці", "accepts": ["португалець", "португалка"] }
  },
  "brazil": {
-  "text": "Бразилія",
-  "nationality": { "text": "бразильці", "accepts": ["бразилець", "бразилійка"] }
+  "text": "Брази́лія",
+  "nationality": { "text": "брази́льці", "accepts": ["бразилець", "бразилійка"] }
  },
  "netherlands": {
-  "text": "Нідерланди",
+  "text": "Нідерла́нди",
   "accepts": ["Голландія"],
   "nationality": {
-   "text": "нідерландці",
+   "text": "нідерла́ндці",
    "accepts": ["нідерландець", "нідерландка", "голландець", "голландка", "голландці"]
   }
  },
  "belgium": {
-  "text": "Бельгія",
-  "nationality": { "text": "бельгійці", "accepts": ["бельгієць", "бельгійка"] }
+  "text": "Бе́льгія",
+  "nationality": { "text": "бельгі́йці", "accepts": ["бельгієць", "бельгійка"] }
  },
- "poland": { "text": "Польща", "nationality": { "text": "поляки", "accepts": ["поляк", "полька"] } },
+ "poland": { "text": "По́льща", "nationality": { "text": "поля́ки", "accepts": ["поляк", "полька"] } },
  "turkey": {
-  "text": "Туреччина",
-  "nationality": { "text": "турки", "accepts": ["турок", "туркеня", "турчанка"] }
+  "text": "Туре́ччина",
+  "nationality": { "text": "ту́рки", "accepts": ["турок", "туркеня", "турчанка"] }
  },
  "greece": {
-  "text": "Греція",
-  "nationality": { "text": "греки", "accepts": ["грек", "грекиня", "гречанка"] }
+  "text": "Гре́ція",
+  "nationality": { "text": "гре́ки", "accepts": ["грек", "грекиня", "гречанка"] }
  },
- "sweden": { "text": "Швеція", "nationality": { "text": "шведи", "accepts": ["швед", "шведка"] } },
+ "sweden": { "text": "Шве́ція", "nationality": { "text": "шве́ди", "accepts": ["швед", "шведка"] } },
  "czechia": {
-  "text": "Чехія",
+  "text": "Че́хія",
   "accepts": ["Чеська Республіка"],
-  "nationality": { "text": "чехи", "accepts": ["чех", "чешка"] }
+  "nationality": { "text": "че́хи", "accepts": ["чех", "чешка"] }
  },
- "russia": { "text": "Росія", "nationality": { "text": "росіяни", "accepts": ["росіянин", "росіянка"] } },
- "china": { "text": "Китай", "nationality": { "text": "китайці", "accepts": ["китаєць", "китаянка"] } },
- "japan": { "text": "Японія", "nationality": { "text": "японці", "accepts": ["японець", "японка"] } },
- "india": { "text": "Індія", "nationality": { "text": "індійці", "accepts": ["індієць", "індійка"] } },
+ "russia": { "text": "Росі́я", "nationality": { "text": "росія́ни", "accepts": ["росіянин", "росіянка"] } },
+ "china": { "text": "Кита́й", "nationality": { "text": "кита́йці", "accepts": ["китаєць", "китаянка"] } },
+ "japan": { "text": "Япо́нія", "nationality": { "text": "япо́нці", "accepts": ["японець", "японка"] } },
+ "india": { "text": "І́ндія", "nationality": { "text": "інді́йці", "accepts": ["індієць", "індійка"] } },
  "argentina": {
-  "text": "Аргентина",
-  "nationality": { "text": "аргентинці", "accepts": ["аргентинець", "аргентинка"] }
+  "text": "Аргенти́на",
+  "nationality": { "text": "аргенти́нці", "accepts": ["аргентинець", "аргентинка"] }
  },
- "canada": { "text": "Канада", "nationality": { "text": "канадці", "accepts": ["канадець", "канадка"] } },
- "egypt": { "text": "Єгипет", "nationality": { "text": "єгиптяни", "accepts": ["єгиптянин", "єгиптянка"] } },
+ "canada": { "text": "Кана́да", "nationality": { "text": "кана́дці", "accepts": ["канадець", "канадка"] } },
+ "egypt": {
+  "text": "Єги́пет",
+  "nationality": { "text": "єгиптя́ни", "accepts": ["єгиптянин", "єгиптянка"] }
+ },
  "morocco": {
-  "text": "Марокко",
-  "nationality": { "text": "марокканці", "accepts": ["марокканець", "марокканка"] }
+  "text": "Маро́кко",
+  "nationality": { "text": "марокка́нці", "accepts": ["марокканець", "марокканка"] }
  },
  "colombia": {
-  "text": "Колумбія",
-  "nationality": { "text": "колумбійці", "accepts": ["колумбієць", "колумбійка"] }
+  "text": "Колу́мбія",
+  "nationality": { "text": "колумбі́йці", "accepts": ["колумбієць", "колумбійка"] }
  },
- "ireland": { "text": "Ірландія", "nationality": { "text": "ірландці", "accepts": ["ірландець", "ірландка"] } },
- "norway": { "text": "Норвегія", "nationality": { "text": "норвежці", "accepts": ["норвежець", "норвежка"] } },
+ "ireland": {
+  "text": "Ірла́ндія",
+  "nationality": { "text": "ірла́ндці", "accepts": ["ірландець", "ірландка"] }
+ },
+ "norway": {
+  "text": "Норве́гія",
+  "nationality": { "text": "норве́жці", "accepts": ["норвежець", "норвежка"] }
+ },
  "denmark": {
-  "text": "Данія",
-  "nationality": { "text": "данці", "accepts": ["данець", "данка", "датчанин", "датчанка", "датчани"] }
+  "text": "Да́нія",
+  "nationality": { "text": "да́нці", "accepts": ["данець", "данка", "датчанин", "датчанка", "датчани"] }
  },
- "finland": { "text": "Фінляндія", "nationality": { "text": "фіни", "accepts": ["фін", "фінка"] } },
- "hungary": { "text": "Угорщина", "nationality": { "text": "угорці", "accepts": ["угорець", "угорка"] } },
- "romania": { "text": "Румунія", "nationality": { "text": "румуни", "accepts": ["румун", "румунка"] } },
- "bulgaria": { "text": "Болгарія", "nationality": { "text": "болгари", "accepts": ["болгарин", "болгарка"] } },
- "croatia": { "text": "Хорватія", "nationality": { "text": "хорвати", "accepts": ["хорват", "хорватка"] } },
- "serbia": { "text": "Сербія", "nationality": { "text": "серби", "accepts": ["серб", "сербка"] } },
- "slovakia": { "text": "Словаччина", "nationality": { "text": "словаки", "accepts": ["словак", "словачка"] } },
+ "finland": { "text": "Фінля́ндія", "nationality": { "text": "фі́ни", "accepts": ["фін", "фінка"] } },
+ "hungary": { "text": "Уго́рщина", "nationality": { "text": "уго́рці", "accepts": ["угорець", "угорка"] } },
+ "romania": { "text": "Руму́нія", "nationality": { "text": "руму́ни", "accepts": ["румун", "румунка"] } },
+ "bulgaria": { "text": "Болга́рія", "nationality": { "text": "болга́ри", "accepts": ["болгарин", "болгарка"] } },
+ "croatia": { "text": "Хорва́тія", "nationality": { "text": "хорва́ти", "accepts": ["хорват", "хорватка"] } },
+ "serbia": { "text": "Се́рбія", "nationality": { "text": "се́рби", "accepts": ["серб", "сербка"] } },
+ "slovakia": { "text": "Слова́ччина", "nationality": { "text": "слова́ки", "accepts": ["словак", "словачка"] } },
  "luxembourg": {
-  "text": "Люксембург",
-  "nationality": { "text": "люксембуржці", "accepts": ["люксембуржець", "люксембурженка"] }
+  "text": "Люксембу́рг",
+  "nationality": { "text": "люксембу́ржці", "accepts": ["люксембуржець", "люксембурженка"] }
  },
  "south-korea": {
-  "text": "Південна Корея",
+  "text": "Півде́нна Коре́я",
   "accepts": ["Корея"],
   "nationality": {
-   "text": "корейці",
+   "text": "коре́йці",
    "accepts": ["кореєць", "кореянка", "південнокореєць", "південнокореянка", "південнокорейці"]
   }
  },
  "vietnam": {
-  "text": "В'єтнам",
+  "text": "В'єтна́м",
   "accepts": ["В’єтнам"],
   "nationality": {
-   "text": "в'єтнамці",
+   "text": "в'єтна́мці",
    "accepts": ["в'єтнамець", "в'єтнамка", "в’єтнамець", "в’єтнамка", "в’єтнамці"]
   }
  },
- "thailand": { "text": "Таїланд", "nationality": { "text": "тайці", "accepts": ["таєць", "тайка"] } },
+ "thailand": { "text": "Таїла́нд", "nationality": { "text": "та́йці", "accepts": ["таєць", "тайка"] } },
  "indonesia": {
-  "text": "Індонезія",
-  "nationality": { "text": "індонезійці", "accepts": ["індонезієць", "індонезійка"] }
+  "text": "Індоне́зія",
+  "nationality": { "text": "індонезі́йці", "accepts": ["індонезієць", "індонезійка"] }
  },
  "israel": {
-  "text": "Ізраїль",
-  "nationality": { "text": "ізраїльтяни", "accepts": ["ізраїльтянин", "ізраїльтянка"] }
+  "text": "Ізра́їль",
+  "nationality": { "text": "ізраїльтя́ни", "accepts": ["ізраїльтянин", "ізраїльтянка"] }
  },
- "iran": { "text": "Іран", "nationality": { "text": "іранці", "accepts": ["іранець", "іранка"] } },
+ "iran": { "text": "Іра́н", "nationality": { "text": "іра́нці", "accepts": ["іранець", "іранка"] } },
  "saudi-arabia": {
-  "text": "Саудівська Аравія",
-  "nationality": { "text": "саудівці", "accepts": ["саудівець", "саудівка"] }
+  "text": "Сау́дівська Ара́вія",
+  "nationality": { "text": "сау́дівці", "accepts": ["саудівець", "саудівка"] }
  },
  "singapore": {
-  "text": "Сінгапур",
-  "nationality": { "text": "сінгапурці", "accepts": ["сінгапурець", "сінгапурка"] }
+  "text": "Сінгапу́р",
+  "nationality": { "text": "сінгапу́рці", "accepts": ["сінгапурець", "сінгапурка"] }
  },
  "nigeria": {
-  "text": "Нігерія",
-  "nationality": { "text": "нігерійці", "accepts": ["нігерієць", "нігерійка"] }
+  "text": "Ніге́рія",
+  "nationality": { "text": "нігері́йці", "accepts": ["нігерієць", "нігерійка"] }
  },
- "ethiopia": { "text": "Ефіопія", "nationality": { "text": "ефіопи", "accepts": ["ефіоп", "ефіопка"] } },
+ "ethiopia": { "text": "Ефіо́пія", "nationality": { "text": "ефіо́пи", "accepts": ["ефіоп", "ефіопка"] } },
  "south-africa": {
-  "text": "Південно-Африканська Республіка",
+  "text": "Півде́нно-Африка́нська Респу́бліка",
   "accepts": ["ПАР", "Південна Африка"],
-  "nationality": { "text": "південноафриканці", "accepts": ["південноафриканець", "південноафриканка"] }
+  "nationality": { "text": "південноафрика́нці", "accepts": ["південноафриканець", "південноафриканка"] }
  },
- "ghana": { "text": "Гана", "nationality": { "text": "ганці", "accepts": ["ганець", "ганка"] } },
- "uganda": { "text": "Уганда", "nationality": { "text": "угандійці", "accepts": ["угандієць", "угандійка"] } },
- "rwanda": { "text": "Руанда", "nationality": { "text": "руандійці", "accepts": ["руандієць", "руандійка"] } },
+ "ghana": { "text": "Га́на", "nationality": { "text": "га́нці", "accepts": ["ганець", "ганка"] } },
+ "uganda": {
+  "text": "Уга́нда",
+  "nationality": { "text": "уганді́йці", "accepts": ["угандієць", "угандійка"] }
+ },
+ "rwanda": {
+  "text": "Руа́нда",
+  "nationality": { "text": "руанді́йці", "accepts": ["руандієць", "руандійка"] }
+ },
  "senegal": {
-  "text": "Сенегал",
-  "nationality": { "text": "сенегальці", "accepts": ["сенегалець", "сенегалка"] }
+  "text": "Сенега́л",
+  "nationality": { "text": "сенега́льці", "accepts": ["сенегалець", "сенегалка"] }
  },
- "algeria": { "text": "Алжир", "nationality": { "text": "алжирці", "accepts": ["алжирець", "алжирка"] } },
- "tunisia": { "text": "Туніс", "nationality": { "text": "тунісці", "accepts": ["тунісець", "туніска"] } },
+ "algeria": { "text": "Алжи́р", "nationality": { "text": "алжи́рці", "accepts": ["алжирець", "алжирка"] } },
+ "tunisia": { "text": "Туні́с", "nationality": { "text": "туні́сці", "accepts": ["тунісець", "туніска"] } },
  "dr-congo": {
-  "text": "Демократична Республіка Конго",
+  "text": "Демократи́чна Респу́бліка Ко́нго",
   "accepts": ["ДР Конго", "Конго"],
-  "nationality": { "text": "конголезці", "accepts": ["конголезець", "конголезка"] }
+  "nationality": { "text": "конголе́зці", "accepts": ["конголезець", "конголезка"] }
  },
- "mozambique": { "text": "Мозамбік", "nationality": { "text": "мозамбікці", "accepts": ["мозамбікець"] } },
- "angola": { "text": "Ангола", "nationality": { "text": "ангольці", "accepts": ["анголець", "анголка"] } },
- "chile": { "text": "Чилі", "nationality": { "text": "чилійці", "accepts": ["чилієць", "чилійка"] } },
- "peru": { "text": "Перу", "nationality": { "text": "перуанці", "accepts": ["перуанець", "перуанка"] } },
- "cuba": { "text": "Куба", "nationality": { "text": "кубинці", "accepts": ["кубинець", "кубинка"] } },
+ "mozambique": { "text": "Мозамбі́к", "nationality": { "text": "мозамбі́кці", "accepts": ["мозамбікець"] } },
+ "angola": { "text": "Анго́ла", "nationality": { "text": "анго́льці", "accepts": ["анголець", "анголка"] } },
+ "chile": { "text": "Чи́лі", "nationality": { "text": "чилі́йці", "accepts": ["чилієць", "чилійка"] } },
+ "peru": { "text": "Перу́", "nationality": { "text": "перуа́нці", "accepts": ["перуанець", "перуанка"] } },
+ "cuba": { "text": "Ку́ба", "nationality": { "text": "куби́нці", "accepts": ["кубинець", "кубинка"] } },
  "venezuela": {
-  "text": "Венесуела",
-  "nationality": { "text": "венесуельці", "accepts": ["венесуелець", "венесуелка"] }
+  "text": "Венесуе́ла",
+  "nationality": { "text": "венесуе́льці", "accepts": ["венесуелець", "венесуелка"] }
  },
  "ecuador": {
-  "text": "Еквадор",
-  "nationality": { "text": "еквадорці", "accepts": ["еквадорець", "еквадорка"] }
+  "text": "Еквадо́р",
+  "nationality": { "text": "еквадо́рці", "accepts": ["еквадорець", "еквадорка"] }
  },
  "uruguay": {
-  "text": "Уругвай",
-  "nationality": { "text": "уругвайці", "accepts": ["уругваєць", "уругвайка", "уругвайець"] }
+  "text": "Уругва́й",
+  "nationality": { "text": "уругва́йці", "accepts": ["уругваєць", "уругвайка", "уругвайець"] }
  },
  "costa-rica": {
-  "text": "Коста-Рика",
-  "nationality": { "text": "костариканці", "accepts": ["костариканець", "костариканка"] }
+  "text": "Ко́ста-Ри́ка",
+  "nationality": { "text": "костарика́нці", "accepts": ["костариканець", "костариканка"] }
  },
  "australia": {
-  "text": "Австралія",
-  "nationality": { "text": "австралійці", "accepts": ["австралієць", "австралійка"] }
+  "text": "Австра́лія",
+  "nationality": { "text": "австралі́йці", "accepts": ["австралієць", "австралійка"] }
  },
  "new-zealand": {
-  "text": "Нова Зеландія",
-  "nationality": { "text": "новозеландці", "accepts": ["новозеландець", "новозеландка"] }
+  "text": "Нова́ Зела́ндія",
+  "nationality": { "text": "новозела́ндці", "accepts": ["новозеландець", "новозеландка"] }
  }
 }

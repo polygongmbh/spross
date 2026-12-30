@@ -168,8 +168,7 @@ class CatalogDatesLintTest {
         "es" to setOf("el", "de", "del"),
         // The article a bare French date leads with; once the weekday is named it goes.
         "fr" to setOf("le"),
-        // The Italian article, and the `l'` it elides to before a vowel-initial day
-        // ("l'otto marzo") — accept-only, because a pattern cannot elide by itself.
+        // The Italian article, and the `l'` it elides to before a vowel-initial day ("l'otto marzo").
         "it" to setOf("il", "l"),
         // `tarehe` — the word a Swahili date counts from, no article in sight — and the
         // year's own noun with the associative `wa` that hangs it off the date; the
@@ -198,9 +197,9 @@ class CatalogDatesLintTest {
         }
     }
 
-    /** Lowercase word tokens, joiners dropped in-word — mirrors AnswerNormalizer. */
+    /** Lowercase word tokens, joiners and combining stress marks dropped in-word — mirrors AnswerNormalizer. */
     private fun tokens(text: String): List<String> {
-        val joined = text.lowercase().filter { it != '\'' && it != '’' && it != '-' }
+        val joined = text.lowercase().filter { it != '\'' && it != '’' && it != '-' && it != '\u0301' }
         return joined.map { if (it.isLetter()) it else ' ' }.joinToString("")
             .split(" ").filter { it.isNotEmpty() }
     }

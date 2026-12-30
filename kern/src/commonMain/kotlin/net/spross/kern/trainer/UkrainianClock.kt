@@ -80,7 +80,7 @@ internal object UkrainianClock {
         val forms = when {
             // why: the full hour has no colloquial alternative — counting zero minutes
             // into the coming hour ("нуль хвилин на третю") is what nobody says.
-            m == 0 -> listOf(Core("${Forms.nominative[cur]} година", h)) + official +
+            m == 0 -> listOf(Core("${Forms.nominative[cur]} годи́на", h)) + official +
                 Core(Forms.nominative[cur], h)
             m == 15 -> listOf(into("чверть"), into(counted), after("чверть"), after(counted)) +
                 into(count) + after(count) + digital + official
@@ -94,14 +94,14 @@ internal object UkrainianClock {
                 val lead = if (m in ROUND_STEPS) into(counted) else digital.first()
                 val glossed = if (m in ROUND_STEPS) listOf(after(counted), official.first())
                 else listOf(into(counted), after(counted))
-                // why: at a count of one the numeral is dropped, not spelled — "хвилина
-                // на третю", the way Ukrainian counts a single anything — and the noun
+                // why: at a count of one the numeral is dropped, not spelled — "хвили́на
+                // на тре́тю", the way Ukrainian counts a single anything — and the noun
                 // carries that count on its own, so the bare "одна на третю" is no reading.
-                val shortened = if (m == 1) listOf(into("хвилина"), after("хвилина"))
+                val shortened = if (m == 1) listOf(into("хвили́на"), after("хвили́на"))
                 else listOf(into(count), after(count))
                 listOf(lead) + glossed + into(counted) + after(counted) + shortened + digital + official
             }
-            rest == 1 -> listOf(digital.first(), ahead("одну хвилину"), before("хвилина"), ahead("хвилину")) +
+            rest == 1 -> listOf(digital.first(), ahead("одну́ хвили́ну"), before("хвили́на"), ahead("хвили́ну")) +
                 digital + official
             else -> {
                 val lead = if (rest in ROUND_STEPS) ahead(left) else digital.first()
@@ -132,7 +132,7 @@ internal object UkrainianClock {
         val hour = Forms.at(Forms.locative[cur])
         val count = Forms.minuteNumeral(m)
         val colloquial = when {
-            m == 0 -> listOf(hour, "$hour годині")
+            m == 0 -> listOf(hour, "$hour годи́ні")
             m < 10 -> listOf("$hour нуль $count", "$hour $count")
             else -> listOf("$hour $count")
         }
@@ -143,48 +143,48 @@ internal object UkrainianClock {
     /** [official] after «о»; hour zero again takes no clipped reading. */
     private fun officialWhen(h: Int, m: Int): List<String> {
         val hour = Forms.at(Forms.officialLocative[h])
-        if (m == 0) return if (h == 0) listOf("$hour годині") else listOf(hour, "$hour годині")
-        val full = "$hour годині ${Forms.minuteNumeral(m)} ${Forms.minuteNoun(m)}"
+        if (m == 0) return if (h == 0) listOf("$hour годи́ні") else listOf(hour, "$hour годи́ні")
+        val full = "$hour годи́ні ${Forms.minuteNumeral(m)} ${Forms.minuteNoun(m)}"
         return if (h == 0) listOf(full) else listOf(full, "$hour ${Forms.minuteNumeral(m)}")
     }
 
     /**
-     * The 0–23 register. Hour zero has an ordinal (`нульова`) but no clipped reading —
+     * The 0–23 register. Hour zero has an ordinal (`нульова́`) but no clipped reading —
      * "нульова п'ять" is not Ukrainian.
      * `нуль годин` stays out: a calque, and one edit from a digital reading of another hour.
      */
     private fun official(h: Int, m: Int): List<Core> {
         val hourWord = Forms.official[h]
         if (m == 0) {
-            if (h == 0) return listOf(Core("нульова година", null))
+            if (h == 0) return listOf(Core("нульова́ годи́на", null))
             return listOf(
-                Core("$hourWord година", null),
+                Core("$hourWord годи́на", null),
                 Core("${UkrainianNumbers.cardinal(h.toLong())} нуль нуль", null),
             )
         }
-        val full = Core("$hourWord година ${Forms.minuteNumeral(m)} ${Forms.minuteNoun(m)}", null)
+        val full = Core("$hourWord годи́на ${Forms.minuteNumeral(m)} ${Forms.minuteNoun(m)}", null)
         if (h == 0) return listOf(full)
         return listOf(full, Core("$hourWord ${Forms.minuteNumeral(m)}", null))
     }
 
     private val NAMED_MIDNIGHT = ClockReading(
-        "північ",
+        "пі́вніч",
         listOf(
-            "північ", "опівночі", "дванадцята година ночі", "дванадцята ночі",
-            "дванадцята година", "дванадцята", "нульова година", "двадцять четверта година",
-            "о дванадцятій ночі", "о дванадцятій годині ночі", "о дванадцятій", "о дванадцятій годині",
-            "о нульовій годині",
+            "пі́вніч", "опі́вночі", "двана́дцята годи́на но́чі", "двана́дцята но́чі",
+            "двана́дцята годи́на", "двана́дцята", "нульова́ годи́на", "два́дцять четве́рта годи́на",
+            "о двана́дцятій но́чі", "о двана́дцятій годи́ні но́чі", "о двана́дцятій", "о двана́дцятій годи́ні",
+            "о нульові́й годи́ні",
         ),
-        "також: опівночі, нульова година",
+        "також: опі́вночі, нульова́ годи́на",
     )
 
     private val NAMED_NOON = ClockReading(
-        "дванадцята година дня",
+        "двана́дцята годи́на дня",
         listOf(
-            "дванадцята година дня", "дванадцята дня", "полудень", "опівдні",
-            "дванадцята година", "дванадцята", "дванадцять нуль нуль",
-            "о дванадцятій дня", "о дванадцятій годині дня", "о дванадцятій", "о дванадцятій годині",
+            "двана́дцята годи́на дня", "двана́дцята дня", "по́лудень", "опі́вдні",
+            "двана́дцята годи́на", "двана́дцята", "двана́дцять нуль нуль",
+            "о двана́дцятій дня", "о двана́дцятій годи́ні дня", "о двана́дцятій", "о двана́дцятій годи́ні",
         ),
-        "також: полудень, опівдні",
+        "також: по́лудень, опі́вдні",
     )
 }

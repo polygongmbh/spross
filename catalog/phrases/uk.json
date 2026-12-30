@@ -15,32 +15,33 @@
  },
  "frames": {
   "train-departs-at": {
-   "text": "Поїзд вирушає о {slot}.",
+   "text": "По́їзд вируша́є о {slot}.",
    "accepts": ["Потяг вирушає о {slot}."],
    "notes": {
     "de": "«о» + Lokativ sagt, WANN: о четвертій, о шістнадцятій — vor Vokal «об»: об одинадцятій.",
     "en": "«о» + locative says WHEN: о четвертій, о шістнадцятій — «об» before a vowel: об одинадцятій."
    }
   },
-  "bus-arrives-at": { "text": "Автобус прибуває о {slot}." },
-  "i-wake-up-at": { "text": "Я прокидаюся о {slot}.", "accepts": ["Я прокидаюсь о {slot}."] },
-  "we-eat-at": { "text": "Ми їмо о {slot}." },
+  "bus-arrives-at": { "text": "Авто́бус прибува́є о {slot}." },
+  "i-wake-up-at": { "text": "Я прокида́юся о {slot}.", "accepts": ["Я прокидаюсь о {slot}."] },
+  "we-eat-at": { "text": "Ми їмо́ о {slot}." },
+  "meeting-is-at": { "text": "Зу́стріч о {slot}." },
   "it-is-now": {
-   "text": "Зараз {slot}.",
+   "text": "За́раз {slot}.",
    "notes": {
     "en": "Saying what time it IS, the hour stays nominative: зараз четверта, but «о четвертій» for when."
    }
   },
   "alarm-clock-shows": {
-   "text": "На будильнику {slot}.",
+   "text": "На буди́льнику {slot}.",
    "notes": {
     "de": "wörtl.: „Auf dem Wecker [ist] …“",
     "en": "literally „On the alarm clock [is] …“ — the time stands as the predicate, in the nominative."
    }
   },
   "i-have-n-notebooks": {
-   "text": "У мене є {slot} {count}.",
-   "count": { "one": "зошит", "few": "зошити", "many": "зошитів" },
+   "text": "У ме́не є {slot} {count}.",
+   "count": { "one": "зо́шит", "few": "зо́шити", "many": "зо́шитів" },
    "notes": {
     "de": "Zahlwort-Kongruenz: 1 → зошит, 2–4 → зошити, 5+ → зошитів",
     "en": "Counted-noun agreement: 1 → зошит, 2–4 → зошити, 5+ → зошитів"
@@ -48,32 +49,32 @@
   },
   "we-have-n-chairs": {
    "text": "У нас є {slot} {count}.",
-   "count": { "one": "стілець", "few": "стільці", "many": "стільців" },
+   "count": { "one": "стіле́ць", "few": "стільці́", "many": "стільці́в" },
    "notes": {
     "de": "Zahlwort-Kongruenz: 1 → стілець, 2–4 → стільці, 5+ → стільців",
     "en": "Counted-noun agreement: 1 → стілець, 2–4 → стільці, 5+ → стільців"
    }
   },
   "i-have-n-keys": {
-   "text": "У мене є {slot} {count}.",
-   "count": { "one": "ключ", "few": "ключі", "many": "ключів" },
+   "text": "У ме́не є {slot} {count}.",
+   "count": { "one": "ключ", "few": "ключі́", "many": "ключі́в" },
    "notes": {
     "de": "Zahlwort-Kongruenz: 1 → ключ, 2–4 → ключі, 5+ → ключів",
     "en": "Counted-noun agreement: 1 → ключ, 2–4 → ключі, 5+ → ключів"
    }
   },
   "it-costs-n-euros": {
-   "text": "Це {slot} євро.",
+   "text": "Це {slot} є́вро.",
    "masculineNumeral": true,
    "notes": {
     "de": "wörtl.: „Das sind … Euro.“ — євро ist unveränderlich, das Zahlwort bleibt männlich (один, два)",
     "en": "literally „That is … euros.“ — євро never inflects, and the numeral stays masculine (один, два)."
    }
   },
-  "repeat-please": { "text": "Повторіть, будь ласка: {slot}.", "accepts": ["Повтори, будь ласка: {slot}."] },
-  "write-please": { "text": "Напиши, будь ласка: {slot}.", "accepts": ["Напишіть, будь ласка: {slot}."] },
+  "repeat-please": { "text": "Повторі́ть, будь ла́ска: {slot}.", "accepts": ["Повтори, будь ласка: {slot}."] },
+  "write-please": { "text": "Напиши́, будь ла́ска: {slot}.", "accepts": ["Напишіть, будь ласка: {slot}."] },
   "repeat-the-year": {
-   "text": "Повторіть, будь ласка, дату: {slot}.",
+   "text": "Повторі́ть, будь ла́ска, да́ту: {slot}.",
    "accepts": [
     "Повтори, будь ласка, дату: {slot}.",
     "Повторіть, будь ласка: {slot}.",
@@ -85,13 +86,13 @@
    }
   },
   "write-the-year": {
-   "text": "Напиши, будь ласка, дату: {slot}.",
+   "text": "Напиши́, будь ла́ска, да́ту: {slot}.",
    "accepts": ["Напишіть, будь ласка, дату: {slot}.", "Напиши, будь ласка: {slot}."],
    "notes": {
     "de": "Diktat-Rahmen: die Jahreszahl wird als reine Kardinalzahl geschrieben; „дату“ ist der Akkusativ von „дата“",
     "en": "Dictation frame: the year is written as a plain cardinal; „дату“ is the accusative of „дата“."
    }
   },
-  "my-phone-number-is": { "text": "Мій номер телефону — {slot}." }
+  "my-phone-number-is": { "text": "Мій но́мер телефо́ну — {slot}." }
  }
 }
