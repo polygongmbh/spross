@@ -1,16 +1,58 @@
 {
  "sections": [
-  { "id": "accents", "title": { "de": "Die Akzente", "en": "The accent marks" } },
-  { "id": "nasals", "title": { "de": "Die Nasalvokale", "en": "The nasal vowels" } },
-  { "id": "vowel-teams", "title": { "de": "Vokalpaare", "en": "Vowel teams" } },
+  {
+   "id": "accents",
+   "title": {
+    "de": "Die Akzente",
+    "en": "The accent marks",
+    "sw": "Alama za lafudhi",
+    "uk": "Діакритичні знаки"
+   }
+  },
+  {
+   "id": "nasals",
+   "title": {
+    "de": "Die Nasalvokale",
+    "en": "The nasal vowels",
+    "sw": "Irabu za pua",
+    "uk": "Носові голосні"
+   }
+  },
+  {
+   "id": "vowel-teams",
+   "title": {
+    "de": "Vokalpaare",
+    "en": "Vowel teams",
+    "sw": "Jozi za irabu",
+    "uk": "Буквосполучення голосних"
+   }
+  },
   {
    "id": "consonants",
-   "title": { "de": "Konsonanten mit eigener Regel", "en": "Consonants with a rule of their own" }
+   "title": {
+    "de": "Konsonanten mit eigener Regel",
+    "en": "Consonants with a rule of their own",
+    "sw": "Konsonanti zenye kanuni yake",
+    "uk": "Приголосні з власним правилом"
+   }
   },
-  { "id": "silent", "title": { "de": "Was stumm bleibt", "en": "What stays silent" } },
+  {
+   "id": "silent",
+   "title": {
+    "de": "Was stumm bleibt",
+    "en": "What stays silent",
+    "sw": "Visivyotamkwa",
+    "uk": "Що лишається німим"
+   }
+  },
   {
    "id": "single-letters",
-   "title": { "de": "Einzelbuchstaben mit Überraschung", "en": "Single letters that surprise" }
+   "title": {
+    "de": "Einzelbuchstaben mit Überraschung",
+    "en": "Single letters that surprise",
+    "sw": "Herufi moja zenye mshangao",
+    "uk": "Окремі літери з несподіванкою"
+   }
   }
  ],
  "entries": [
@@ -23,7 +65,9 @@
    "example": "school",
    "hints": {
     "de": "geschlossenes e wie in Tee: école = „ekol“ — der Akzent ist kein Betonungszeichen, er sagt nur, welches e du sprichst",
-    "en": "a tight, closed e like the ay in “day” without the glide: école = “ay-kol” — the accent marks the sound, never the stress"
+    "en": "a tight, closed e like the ay in “day” without the glide: école = “ay-kol” — the accent marks the sound, never the stress",
+    "sw": "e iliyofungwa na kali (midomo imekaribiana zaidi kuliko meza): école = «e-kol» — alama inaonyesha sauti, si mkazo",
+    "uk": "закрите напружене «е» (щелепа вище, ніж у «небо»): école = «еколь» — знак позначає звук, а не наголос"
    },
    "confusable": { "look": ["è", "ê", "e-mute"] }
   },
@@ -36,7 +80,9 @@
    "example": "mother",
    "hints": {
     "de": "offenes e wie in hätte: mère, père, frère — der Mund steht weiter offen als bei é",
-    "en": "an open e as in “bed”: mère, père, frère — jaw lower than for é"
+    "en": "an open e as in “bed”: mère, père, frère — jaw lower than for é",
+    "sw": "e iliyo wazi kama katika meza: mère, père, frère — taya liko chini zaidi kuliko é",
+    "uk": "відкрите «е», як у «небо»: mère, père, frère — щелепа нижче, ніж для é"
    },
    "confusable": { "look": ["ê"] }
   },
@@ -49,7 +95,9 @@
    "example": "head",
    "hints": {
     "de": "klingt wie è, offenes e: tête. Das Dach steht meist für ein verlorenes s — forêt (Forst), hôpital (Hospital), fenêtre (Fenster): denk das s dazu, dann erkennst du das Wort. Auf â, î, ô, û ändert es am Laut fast nichts.",
-    "en": "sounds exactly like è: tête. The hat usually marks a lost s — forêt (forest), hôpital (hospital), île (isle): put the s back and the English word appears. On â, î, ô, û it changes almost nothing."
+    "en": "sounds exactly like è: tête. The hat usually marks a lost s — forêt (forest), hôpital (hospital), île (isle): put the s back and the English word appears. On â, î, ô, û it changes almost nothing.",
+    "sw": "inasikika sawa na è: tête. Kofia hii mara nyingi inaonyesha s iliyopotea zamani: forêt, hôpital, fenêtre. Juu ya â, î, ô, û haibadilishi sauti sana.",
+    "uk": "звучить точно як è: tête. «Дашок» зазвичай позначає втрачену s: forêt, hôpital, fenêtre. На â, î, ô, û майже не змінює звука."
    }
   },
   {
@@ -59,7 +107,9 @@
    "example": "there",
    "hints": {
     "de": "Auf a und u ändert der Accent grave den Laut nicht — er hält Wörter auseinander: a (hat) / à (nach, in), la (die) / là (dort), ou (oder) / où (wo). ù kommt nur in où vor.",
-    "en": "On a and u the grave changes no sound — it keeps look-alike words apart: a (has) / à (to), la (the) / là (there), ou (or) / où (where). ù exists in one word only: où."
+    "en": "On a and u the grave changes no sound — it keeps look-alike words apart: a (has) / à (to), la (the) / là (there), ou (or) / où (where). ù exists in one word only: où.",
+    "sw": "Juu ya a na u, alama hii haibadilishi sauti — hutofautisha maneno yanayofanana: a (ana) / à (kwa), la (ile) / là (huko), ou (au) / où (wapi). ù ipo kwenye neno où pekee.",
+    "uk": "На a та u гравіс не змінює звука — він розрізняє схожі слова: a (має) / à (до, в), la (артикль) / là (там), ou (або) / où (де). ù трапляється лише в où."
    }
   },
   {
@@ -69,7 +119,9 @@
    "exampleText": "Noël",
    "hints": {
     "de": "Die zwei Punkte trennen ein Vokalpaar: beide Vokale werden einzeln gesprochen — Noël = „no-el“ (nicht wie eau), maïs = „ma-iss“ (nicht wie ai in lait), naïf.",
-    "en": "The two dots split a vowel team so each vowel is said on its own — Noël = “no-el”, never the eau sound; maïs = “ma-eess”, never the ai of lait."
+    "en": "The two dots split a vowel team so each vowel is said on its own — Noël = “no-el”, never the eau sound; maïs = “ma-eess”, never the ai of lait.",
+    "sw": "Nukta mbili hutenganisha jozi ya irabu ili kila irabu itamkwe peke yake — Noël = «no-el», maïs = «ma-is».",
+    "uk": "Дві крапки розділяють пару голосних, щоб кожна звучала окремо — Noël = «ноель», не як eau; maïs = «маїс», не як ai у lait."
    }
   },
   {
@@ -79,12 +131,16 @@
    "ipa": "ɑ̃",
    "context": {
     "de": "vor einem Konsonanten (am genauso) oder am Wortende",
-    "en": "before a consonant (am too) or at the end of a word"
+    "en": "before a consonant (am too) or at the end of a word",
+    "sw": "kabla ya konsonanti (am pia) au mwishoni mwa neno",
+    "uk": "перед приголосною (як і am) або в кінці слова"
    },
    "example": "big",
    "hints": {
     "de": "EIN Laut, nicht a + n: Mund wie für a, Luft durch die Nase, das n wird nie berührt — grand endet auf dem Nasal, nicht auf „nd“; am macht dasselbe: champ, jambe",
-    "en": "one nasal vowel, not a plus n: hold your mouth for “ah”, send the air through your nose, never touch the n — grand ends on the vowel; am does the same: champ, jambe"
+    "en": "one nasal vowel, not a plus n: hold your mouth for “ah”, send the air through your nose, never touch the n — grand ends on the vowel; am does the same: champ, jambe",
+    "sw": "irabu moja ya puani, si a + n: tengeneza mdomo wa a, sukuma hewa kupitia pua, usitamke n — grand inaishia kwenye irabu; am ni vivyo hivyo: champ, jambe",
+    "uk": "один носовий звук, не «а» + «н»: рот як для «а», повітря йде крізь ніс, без «н» — grand закінчується на носову голосну; am працює так само: champ, jambe"
    },
    "confusable": { "look": ["en", "on"] }
   },
@@ -93,11 +149,18 @@
    "kind": "contextual",
    "section": "nasals",
    "ipa": "ɑ̃",
-   "context": { "de": "vor einem Konsonanten (em genauso)", "en": "before a consonant (em too)" },
+   "context": {
+    "de": "vor einem Konsonanten (em genauso)",
+    "en": "before a consonant (em too)",
+    "sw": "kabla ya konsonanti (em pia)",
+    "uk": "перед приголосною (як і em)"
+   },
    "example": "wind",
    "hints": {
     "de": "derselbe Nasal wie an, kein e-Laut: vent, temps — enfant fängt an und hört auf mit genau demselben Laut. Die Verbendung -ent bleibt dagegen ganz stumm: ils parlent = „parl“.",
-    "en": "the same nasal as an, with no e in it: vent, temps — enfant begins and ends on the identical sound. The verb ending -ent is silent instead: ils parlent = “parl”."
+    "en": "the same nasal as an, with no e in it: vent, temps — enfant begins and ends on the identical sound. The verb ending -ent is silent instead: ils parlent = “parl”.",
+    "sw": "sauti sawa ya pua kama an, bila e: vent, temps — enfant huanza na kuishia kwa sauti ileile. Mwisho wa kitenzi -ent hautamkwi: ils parlent = «parl».",
+    "uk": "той самий носовий звук, що й an, без «е»: vent, temps — enfant починається і закінчується однаковим звуком. Дієслівне закінчення -ent німе: ils parlent = «парль»."
    },
    "confusable": { "look": ["an", "in"] }
   },
@@ -108,12 +171,16 @@
    "ipa": "ɔ̃",
    "context": {
     "de": "vor einem Konsonanten oder am Wortende (om genauso)",
-    "en": "before a consonant or at the end of a word (om too)"
+    "en": "before a consonant or at the end of a word (om too)",
+    "sw": "kabla ya konsonanti au mwishoni mwa neno (om pia)",
+    "uk": "перед приголосною або в кінці слова (як і om)"
    },
    "example": "bridge",
    "hints": {
     "de": "Nasal-o: die Lippen rund wie für o, das n bleibt unhörbar — pont, bonjour, maison; om genauso: nom, tomber",
-    "en": "a nasal o: round your lips as for o and let no n out — pont, bonjour, maison; om does the same: nom, tomber"
+    "en": "a nasal o: round your lips as for o and let no n out — pont, bonjour, maison; om does the same: nom, tomber",
+    "sw": "o ya puani: viringisha midomo kama o (moto) na sukuma hewa puani bila kutamka n — pont, bonjour, maison; om pia: nom, tomber",
+    "uk": "носове «о»: округліть губи, як для «о», і не вимовляйте «н» — pont, bonjour, maison; om так само: nom, tomber"
    },
    "confusable": { "look": ["an", "un"] }
   },
@@ -124,12 +191,16 @@
    "ipa": "ɛ̃",
    "context": {
     "de": "vor einem Konsonanten oder am Wortende (im genauso)",
-    "en": "before a consonant or at the end of a word (im too)"
+    "en": "before a consonant or at the end of a word (im too)",
+    "sw": "kabla ya konsonanti au mwishoni mwa neno (im pia)",
+    "uk": "перед приголосною або в кінці слова (як і im)"
    },
    "example": "morning",
    "hints": {
     "de": "Nasal-ä: Mund wie für ä in hätte, Luft durch die Nase — matin, vin, jardin. Genau gleich klingen ain, ein, aim: pain, main, plein, faim.",
-    "en": "a nasal a as in “cat”, pushed through the nose — matin, vin, jardin. ain, ein and aim sound identical: pain, main, plein, faim."
+    "en": "a nasal a as in “cat”, pushed through the nose — matin, vin, jardin. ain, ein and aim sound identical: pain, main, plein, faim.",
+    "sw": "e iliyo wazi (kati ya e na a) ikisukumwa puani bila n — matin, vin, jardin. ain, ein na aim husikika sawa: pain, main, plein, faim.",
+    "uk": "носове відкрите «е» (трохи ближче до «а»), крізь ніс і без «н» — matin, vin, jardin. ain, ein та aim звучать так само: pain, main, plein, faim."
    },
    "confusable": { "look": ["un", "an"], "sound": ["un"] }
   },
@@ -140,12 +211,16 @@
    "ipa": "œ̃",
    "context": {
     "de": "vor einem Konsonanten (um genauso) oder am Wortende",
-    "en": "before a consonant (um too) or at the end of a word"
+    "en": "before a consonant (um too) or at the end of a word",
+    "sw": "kabla ya konsonanti (um pia) au mwishoni mwa neno",
+    "uk": "перед приголосною (як і um) або в кінці слова"
    },
    "exampleText": "lundi",
    "hints": {
     "de": "gerundeter Nasal, wie in mit vorgestülpten Lippen: lundi, brun, parfum. Die meisten Sprecher machen daraus heute schlicht in — das ist überall verständlich.",
-    "en": "a rounded nasal — say in with your lips pushed forward: lundi, brun, parfum. Most speakers now merge it into in, which is safe everywhere."
+    "en": "a rounded nasal — say in with your lips pushed forward: lundi, brun, parfum. Most speakers now merge it into in, which is safe everywhere.",
+    "sw": "sauti ya pua iliyoviringishwa — sema in huku ukisukuma midomo mbele: lundi, brun, parfum. Wazungumzaji wengi sasa huitamka sawa na in.",
+    "uk": "округлений носовий — скажіть in із витягнутими вперед губами: lundi, brun, parfum. Більшість носіїв нині зливають його з in — це зрозуміло скрізь."
    }
   },
   {
@@ -154,12 +229,16 @@
    "section": "nasals",
    "context": {
     "de": "wenn ein Vokal oder ein zweites n/m folgt",
-    "en": "when a vowel or a second n/m follows"
+    "en": "when a vowel or a second n/m follows",
+    "sw": "irabu au n/m ya pili inapofuata",
+    "uk": "коли слідом іде голосна або друге n/m"
    },
    "example": "person",
    "hints": {
     "de": "Dann ist der Vokal NICHT nasal und das n wird gesprochen: bon → bonne, un → une, an → année, personne. Genau daran hört man das Femininum: italien / italienne.",
-    "en": "The vowel then stops being nasal and the n is sounded: bon → bonne, un → une, an → année, personne. That break is what you hear in the feminine: italien / italienne."
+    "en": "The vowel then stops being nasal and the n is sounded: bon → bonne, un → une, an → année, personne. That break is what you hear in the feminine: italien / italienne.",
+    "sw": "Hapo irabu huacha kuwa ya pua na n hutamkwa: bon → bonne, un → une, an → année, personne. Hii ndiyo tofauti ya kike: italien / italienne.",
+    "uk": "Тоді голосна перестає бути носовою і n вимовляється: bon → bonne, un → une, an → année, personne. Саме це чути в жіночому роді: italien / italienne."
    }
   },
   {
@@ -170,7 +249,9 @@
    "example": "red",
    "hints": {
     "de": "immer ein u wie in Schule: rouge, jour, beaucoup — nie getrennt „o-u“ und nie wie das deutsche au",
-    "en": "always oo as in “food”: rouge, jour, beaucoup — never the ow of “house”"
+    "en": "always oo as in “food”: rouge, jour, beaucoup — never the ow of “house”",
+    "sw": "daima ni u kama katika kuku: rouge, jour, beaucoup — kamwe si o-u",
+    "uk": "завжди «у», як у «рука»: rouge, jour, beaucoup — ніколи не «о-у»"
    },
    "confusable": { "look": ["oi", "au", "eu"], "sound": ["u"] }
   },
@@ -179,11 +260,18 @@
    "kind": "digraph",
    "section": "vowel-teams",
    "ipa": "wa",
-   "context": { "de": "außer vor n", "en": "except before n" },
+   "context": {
+    "de": "außer vor n",
+    "en": "except before n",
+    "sw": "isipokuwa kabla ya n",
+    "uk": "окрім позиції перед n"
+   },
    "example": "black",
    "hints": {
     "de": "gesprochen „ua“: noir = „nuar“, moi, voiture, trois. Vor n wird daraus ein Nasal: moins, loin. Ein Sonderling: oignon klingt wie „onjon“.",
-    "en": "says “wah”: noir = “nwar”, moi, voiture, trois. Before n it turns nasal: moins, loin. One oddity: oignon sounds like “ognon”."
+    "en": "says “wah”: noir = “nwar”, moi, voiture, trois. Before n it turns nasal: moins, loin. One oddity: oignon sounds like “ognon”.",
+    "sw": "inasikika «wa» (kama watu): noir = «nwa», moi, voiture, trois. Kabla ya n huwa ya pua: moins, loin. Neno la pekee: oignon ≈ «onyon».",
+    "uk": "звучить «уа» (або коротке «ва»): noir = «нуар», moi, voiture, trois. Перед n стає носовим: moins, loin. Виняток: oignon ≈ «оньйон»."
    }
   },
   {
@@ -194,7 +282,9 @@
    "example": "hair",
    "hints": {
     "de": "wie ö in schön: cheveux, feu, deux — nie „e-u“ nacheinander. Vor einem gesprochenen r öffnet es sich wie das ö in können: fleur, heure.",
-    "en": "the German ö — say “ay” and round your lips: cheveux, feu, deux; never “ee-oo”. Before a sounded r it opens up: fleur, heure."
+    "en": "the German ö — say “ay” and round your lips: cheveux, feu, deux; never “ee-oo”. Before a sounded r it opens up: fleur, heure.",
+    "sw": "sema e (meza) kisha viringisha midomo kama o (moto): cheveux, feu, deux — si e-u. Kabla ya r inayotamkwa hufunguka zaidi: fleur, heure.",
+    "uk": "скажіть «е» й округліть губи, як для «о»: cheveux, feu, deux — не «е-у». Перед вимовленою r відкривається ширше: fleur, heure."
    },
    "confusable": { "look": ["eau"], "sound": ["u"] }
   },
@@ -206,7 +296,9 @@
    "example": "yellow",
    "hints": {
     "de": "ein einfaches o wie in Boot: jaune, restaurant, chaussure — nie wie das au in Haus",
-    "en": "a plain o as in “boat”: jaune, restaurant, chaussure — never the ow of “now”"
+    "en": "a plain o as in “boat”: jaune, restaurant, chaussure — never the ow of “now”",
+    "sw": "o ya kawaida kama katika moto: jaune, restaurant, chaussure — si a-u",
+    "uk": "звичайне «о», як у «сон», «вода»: jaune, restaurant, chaussure — не «ау»"
    },
    "confusable": { "look": ["eau"] }
   },
@@ -218,7 +310,9 @@
    "example": "ship",
    "hints": {
     "de": "drei Buchstaben, ein Laut: o. bateau, couteau, tableau — und das Wort eau (Wasser) ist einfach „o“.",
-    "en": "three letters, one sound: o. bateau, couteau, tableau — and the word eau (water) is just “o”."
+    "en": "three letters, one sound: o. bateau, couteau, tableau — and the word eau (water) is just “o”.",
+    "sw": "herufi tatu, sauti moja: o (kama moto). bateau, couteau, tableau — na neno eau (maji) ni «o» tu.",
+    "uk": "три літери — один звук: «о». bateau, couteau, tableau — а слово eau (вода) звучить просто «о»."
    }
   },
   {
@@ -226,11 +320,18 @@
    "kind": "digraph",
    "section": "vowel-teams",
    "ipa": "ɛ",
-   "context": { "de": "außer vor n und m", "en": "except before n or m" },
+   "context": {
+    "de": "außer vor n und m",
+    "en": "except before n or m",
+    "sw": "isipokuwa kabla ya n na m",
+    "uk": "окрім позиції перед n або m"
+   },
    "example": "milk",
    "hints": {
     "de": "offenes e wie è: lait, maison, semaine, j'aime — nie wie das ai in Mai. Vor n oder m wird daraus der Nasal in: pain, main, faim.",
-    "en": "an open e, the same sound as è: lait rhymes with “let”, maison, semaine — never the English “eye”. Before n or m it becomes the nasal in: pain, main, faim."
+    "en": "an open e, the same sound as è: lait rhymes with “let”, maison, semaine — never the English “eye”. Before n or m it becomes the nasal in: pain, main, faim.",
+    "sw": "e iliyo wazi, sawa na è (kama meza): lait, maison, semaine, j'aime — si a-i. Kabla ya n au m huwa ya pua kama in: pain, main, faim.",
+    "uk": "відкрите «е», те саме, що й è: lait, maison, semaine, j'aime — не «ай». Перед n або m стає носовим in: pain, main, faim."
    },
    "confusable": { "look": ["in", "oi"] }
   },
@@ -240,11 +341,18 @@
    "id": "c-soft",
    "section": "consonants",
    "ipa": "s",
-   "context": { "de": "vor e, i und y", "en": "before e, i and y" },
+   "context": {
+    "de": "vor e, i und y",
+    "en": "before e, i and y",
+    "sw": "kabla ya e, i na y",
+    "uk": "перед e, i та y"
+   },
    "example": "cinema",
    "hints": {
     "de": "scharfes s: cinéma, ceci, merci, place — vor a, o, u dagegen k",
-    "en": "an s sound: cinéma, ceci, merci, place — before a, o and u it is k instead"
+    "en": "an s sound: cinéma, ceci, merci, place — before a, o and u it is k instead",
+    "sw": "sauti ya s (kama saa): cinéma, ceci, merci, place — kabla ya a, o, u ni k",
+    "uk": "звук «с»: cinéma, ceci, merci, place — перед a, o та u стає «к»"
    },
    "confusable": { "look": ["c-hard", "ç"] }
   },
@@ -254,11 +362,18 @@
    "id": "c-hard",
    "section": "consonants",
    "ipa": "k",
-   "context": { "de": "vor a, o, u und vor einem Konsonanten", "en": "before a, o, u and before a consonant" },
+   "context": {
+    "de": "vor a, o, u und vor einem Konsonanten",
+    "en": "before a, o, u and before a consonant",
+    "sw": "kabla ya a, o, u na kabla ya konsonanti",
+    "uk": "перед a, o, u та перед приголосною"
+   },
    "example": "coffee",
    "hints": {
     "de": "wie k, ohne Hauch: café, couleur, classe — vor e und i dagegen ein scharfes s",
-    "en": "k with no puff of air: café, couleur, classe — before e and i it is s instead"
+    "en": "k with no puff of air: café, couleur, classe — before e and i it is s instead",
+    "sw": "kama k katika kuku, bila pumzi kali: café, couleur, classe — kabla ya e na i ni s",
+    "uk": "«к» без придиху: café, couleur, classe — перед e та i стає «с»"
    },
    "confusable": { "look": ["ç"] }
   },
@@ -271,7 +386,9 @@
    "example": "boy",
    "hints": {
     "de": "der Haken hält das c weich, wo es hart würde: garçon, français, reçu — deshalb steht ç nur vor a, o, u; vor e und i ist das c von selbst ein s",
-    "en": "the hook keeps c soft where it would go hard: garçon, français, reçu — so it only ever appears before a, o, u; before e and i c is already s"
+    "en": "the hook keeps c soft where it would go hard: garçon, français, reçu — so it only ever appears before a, o, u; before e and i c is already s",
+    "sw": "kulabu huweka c kuwa laini (s) ambapo ingekuwa k: garçon, français, reçu — hutokea kabla ya a, o, u pekee; kabla ya e na i c tayari ni s",
+    "uk": "гачок залишає c мʼяким («с») там, де воно стало б «к»: garçon, français, reçu — тому ç буває лише перед a, o, u"
    }
   },
   {
@@ -280,11 +397,18 @@
    "id": "g-soft",
    "section": "consonants",
    "ipa": "ʒ",
-   "context": { "de": "vor e, i und y", "en": "before e, i and y" },
+   "context": {
+    "de": "vor e, i und y",
+    "en": "before e, i and y",
+    "sw": "kabla ya e, i na y",
+    "uk": "перед e, i та y"
+   },
    "example": "money",
    "hints": {
     "de": "wie das J in Journal: argent, âge, gilet — nie das deutsche g und nie wie das englische g in gin",
-    "en": "like the s in “measure”: argent, âge, gilet — never the hard g of “go”, never the j of “gin”"
+    "en": "like the s in “measure”: argent, âge, gilet — never the hard g of “go”, never the j of “gin”",
+    "sw": "kama sh ya shule lakini yenye sauti ya koo inayovuma (bila d ya jiko): argent, âge, gilet — si g ya gari wala j ya jiko",
+    "uk": "як «ж» у «жаба»: argent, âge, gilet — ніколи не тверде «ґ» і не «дж»"
    },
    "confusable": { "look": ["g-hard", "j"] }
   },
@@ -294,11 +418,18 @@
    "id": "g-hard",
    "section": "consonants",
    "ipa": "ɡ",
-   "context": { "de": "vor a, o, u und vor einem Konsonanten", "en": "before a, o, u and before a consonant" },
+   "context": {
+    "de": "vor a, o, u und vor einem Konsonanten",
+    "en": "before a, o, u and before a consonant",
+    "sw": "kabla ya a, o, u na kabla ya konsonanti",
+    "uk": "перед a, o, u та перед приголосною"
+   },
    "example": "train-station",
    "hints": {
     "de": "hartes g wie in Garten: gare, gâteau, grand",
-    "en": "a hard g as in “go”: gare, gâteau, grand"
+    "en": "a hard g as in “go”: gare, gâteau, grand",
+    "sw": "g ngumu kama katika gari: gare, gâteau, grand",
+    "uk": "тверде «ґ», як у «ґанок»: gare, gâteau, grand"
    },
    "confusable": { "look": ["gu"] }
   },
@@ -307,11 +438,13 @@
    "kind": "digraph",
    "section": "consonants",
    "ipa": "ɡ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "language",
    "hints": {
     "de": "das u ist ein Schild, kein Laut: es hält das g hart und wird nicht gesprochen — langue, guérir, guitare",
-    "en": "the u is a shield, not a sound: it keeps g hard and stays silent — langue, guérir, guitare"
+    "en": "the u is a shield, not a sound: it keeps g hard and stays silent — langue, guérir, guitare",
+    "sw": "u ni ngao tu, si sauti: huweka g kuwa ngumu (gari) na haisikiki — langue, guérir, guitare",
+    "uk": "літера u тут щит, а не звук: вона тримає g твердим («ґ») і лишається німою — langue, guérir, guitare"
    },
    "confusable": { "look": ["g-soft"] }
   },
@@ -323,7 +456,9 @@
    "example": "mountain",
    "hints": {
     "de": "wie nj in Tanja oder gn in Champagner: montagne, signer, gagner — nie g und n getrennt",
-    "en": "like ny in “canyon”: montagne, signer, gagner — never a separate g and n"
+    "en": "like ny in “canyon”: montagne, signer, gagner — never a separate g and n",
+    "sw": "kama ny katika nyumba: montagne, signer, gagner — si g na n tofauti",
+    "uk": "мʼяке «нь», як у «кінь», «няня»: montagne, signer, gagner — не окремі «ґ» та «н»"
    },
    "confusable": { "sound": ["ill"] }
   },
@@ -335,7 +470,9 @@
    "example": "cat",
    "hints": {
     "de": "wie sch in Schule: chat, chien, chercher — nie wie das ch in Bach und nie wie tsch",
-    "en": "like sh in “shoe”: chat, chien, chercher — never the ch of “cheese”"
+    "en": "like sh in “shoe”: chat, chien, chercher — never the ch of “cheese”",
+    "sw": "kama sh katika shule: chat, chien, chercher — kamwe si ch katika chumba",
+    "uk": "як «ш» у «школа»: chat, chien, chercher — ніколи не «ч»"
    }
   },
   {
@@ -346,7 +483,9 @@
    "example": "who",
    "hints": {
     "de": "einfach k, das u ist stumm: qui = „ki“, quatre, banque — nie „kw“ wie in Quelle",
-    "en": "just k, the u is silent: qui = “kee”, quatre, banque — never the “kw” of “queen”"
+    "en": "just k, the u is silent: qui = “kee”, quatre, banque — never the “kw” of “queen”",
+    "sw": "k ya kawaida (kuku), u haisikiki: qui = «ki», quatre, banque — si «kw»",
+    "uk": "просто «к», літера u німа: qui = «кі», quatre, banque — не «кв»"
    },
    "confusable": { "look": ["gu"] }
   },
@@ -359,7 +498,9 @@
    "mine": false,
    "hints": {
     "de": "nach einem Vokal ein j: oreille, travailler, famille — das l wird nicht gesprochen. Ein paar Wörter behalten ein echtes l: ville, village, mille, tranquille.",
-    "en": "after a vowel it is a y-sound: oreille, travailler, famille — no l at all. A handful keep a real l: ville, village, mille, tranquille."
+    "en": "after a vowel it is a y-sound: oreille, travailler, famille — no l at all. A handful keep a real l: ville, village, mille, tranquille.",
+    "sw": "baada ya irabu ni sauti ya y (yai): oreille, travailler, famille — hakuna l. Maneno machache huhifadhi l: ville, village, mille, tranquille.",
+    "uk": "після голосної — «й» (як у «йод»): oreille, travailler, famille — без «л». Кілька слів зберігають «л»: ville, village, mille, tranquille."
    },
    "confusable": { "sound": ["y"] }
   },
@@ -368,11 +509,18 @@
    "kind": "digraph",
    "section": "consonants",
    "ipa": "sjɔ̃",
-   "context": { "de": "außer nach s", "en": "except after s" },
+   "context": {
+    "de": "außer nach s",
+    "en": "except after s",
+    "sw": "isipokuwa baada ya s",
+    "uk": "окрім позиції після s"
+   },
    "example": "caution",
    "hints": {
     "de": "gesprochen „ßjon“ mit Nasal am Ende: attention, administration, inscription — das t klingt wie ein s. Nach einem s bleibt es ein t: question.",
-    "en": "says “syon” with a nasal ending: attention, administration, inscription — the t is an s. After an s it stays a t: question."
+    "en": "says “syon” with a nasal ending: attention, administration, inscription — the t is an s. After an s it stays a t: question.",
+    "sw": "inasikika «syon» na mwisho wa pua: attention, administration, inscription — t ni s. Baada ya s hubaki t: question.",
+    "uk": "звучить «сьон» із носовим кінцем: attention, administration, inscription — t стає «с». Після s лишається «т»: question."
    }
   },
   {
@@ -381,11 +529,18 @@
    "id": "s-voiced",
    "section": "consonants",
    "ipa": "z",
-   "context": { "de": "zwischen zwei Vokalen", "en": "between two vowels" },
+   "context": {
+    "de": "zwischen zwei Vokalen",
+    "en": "between two vowels",
+    "sw": "kati ya irabu mbili",
+    "uk": "між двома голосними"
+   },
    "example": "house",
    "hints": {
     "de": "stimmhaft wie das s in Rose: maison, chaise, cousin — sonst scharf. Genau daran hängt der Unterschied zwischen poison (Gift) und poisson (Fisch).",
-    "en": "voiced like z: maison, chaise, cousin — sharp everywhere else. This one rule is the whole difference between poison and poisson."
+    "en": "voiced like z: maison, chaise, cousin — sharp everywhere else. This one rule is the whole difference between poison and poisson.",
+    "sw": "ina sauti ya z kama zawadi: maison, chaise, cousin — kwingineko ni s kali. Kanuni hii ndiyo tofauti ya poison (sumu) na poisson (samaki).",
+    "uk": "дзвінке «з», як у «зима»: maison, chaise, cousin — в інших місцях глухе «с». Це вся різниця між poison (отрута) і poisson (риба)."
    },
    "confusable": { "look": ["ss"] }
   },
@@ -397,18 +552,27 @@
    "example": "fish",
    "hints": {
     "de": "doppeltes s bleibt scharf: poisson, tasse, adresse — deshalb schreibt man es zwischen Vokalen doppelt",
-    "en": "a doubled s stays sharp: poisson, tasse, adresse — which is exactly why it is doubled between vowels"
+    "en": "a doubled s stays sharp: poisson, tasse, adresse — which is exactly why it is doubled between vowels",
+    "sw": "s mbili hubaki kali (saa): poisson, tasse, adresse — ndiyo maana huandikwa mara mbili kati ya irabu",
+    "uk": "подвійне ss лишається глухим «с»: poisson, tasse, adresse — саме тому його подвоюють між голосними"
    }
   },
   {
    "glyph": "s t d x z p",
    "kind": "rule",
    "section": "silent",
-   "context": { "de": "am Wortende", "en": "at the end of a word" },
+   "context": {
+    "de": "am Wortende",
+    "en": "at the end of a word",
+    "sw": "mwishoni mwa neno",
+    "uk": "у кінці слова"
+   },
    "example": "small",
    "hints": {
     "de": "meist stumm: petit, grand, trois, nez, beaucoup — auch das Plural-s hört man nie (le livre und les livres klingen gleich). Gesprochen werden dagegen oft c, r, f, l: avec, bonjour, neuf, mal. Vor einem Vokal wacht der stumme Buchstabe auf und hängt sich ans nächste Wort: les amis, un petit enfant.",
-    "en": "usually silent: petit, grand, trois, nez, beaucoup — the plural -s is never heard either (le livre and les livres sound alike). c, r, f and l often DO sound: avec, bonjour, neuf, mal. Before a vowel the silent letter wakes up and links onto the next word: les amis = “lay-zah-mee”."
+    "en": "usually silent: petit, grand, trois, nez, beaucoup — the plural -s is never heard either (le livre and les livres sound alike). c, r, f and l often DO sound: avec, bonjour, neuf, mal. Before a vowel the silent letter wakes up and links onto the next word: les amis = “lay-zah-mee”.",
+    "sw": "mara nyingi hazitamkwi: petit, grand, trois, nez, beaucoup — hata -s ya wingi haisikiki (le livre na les livres husikika sawa). c, r, f na l mara nyingi HUTAMKWA: avec, bonjour, neuf, mal. Kabla ya irabu, herufi iliyolala huamka na kuungana na neno lifuatalo: les amis.",
+    "uk": "зазвичай німі: petit, grand, trois, nez, beaucoup — навіть -s множини не чути (le livre і les livres звучать однаково). c, r, f і l часто ЧУТИ: avec, bonjour, neuf, mal. Перед голосною німа літера «прокидається» і зливається з наступним словом: les amis."
    }
   },
   {
@@ -418,12 +582,16 @@
    "ipa": "e",
    "context": {
     "de": "am Wortende, vor allem im Infinitiv auf -er",
-    "en": "at the end of a word, above all the -er infinitive"
+    "en": "at the end of a word, above all the -er infinitive",
+    "sw": "mwishoni mwa neno, hasa vitenzi vya -er",
+    "uk": "у кінці слова, передусім в інфінітиві на -er"
    },
    "example": "to-eat",
    "hints": {
     "de": "das r ist stumm, übrig bleibt é: manger, parler, écouter — die Endung -ez klingt genauso: vous parlez",
-    "en": "the r is silent and what is left is é: manger = “mahn-ZHAY”, parler, écouter — the ending -ez sounds the same: vous parlez"
+    "en": "the r is silent and what is left is é: manger = “mahn-ZHAY”, parler, écouter — the ending -ez sounds the same: vous parlez",
+    "sw": "r haisikiki na kinachobaki ni é: manger, parler, écouter — mwisho -ez husikika sawa: vous parlez",
+    "uk": "r німа, лишається закрите é: manger, parler, écouter — закінчення -ez звучить так само: vous parlez"
    },
    "confusable": { "look": ["e-mute"] }
   },
@@ -435,12 +603,16 @@
    "ipa": "ə",
    "context": {
     "de": "ohne Akzent am Wortende und in unbetonten Silben",
-    "en": "unaccented at the end of a word and in unstressed syllables"
+    "en": "unaccented at the end of a word and in unstressed syllables",
+    "sw": "bila alama mwishoni mwa neno na katika silabi zisizo na mkazo",
+    "uk": "без наголосу/знака в кінці слова та в ненаголошених складах"
    },
    "example": "dress",
    "hints": {
     "de": "am Wortende stumm — robe = „rob“ — aber es macht den Konsonanten davor hörbar: grand / grande, petit / petite. In der Wortmitte ein kurzes ö oder ganz weg: petit = „pti“, samedi = „samdi“.",
-    "en": "silent at the end — robe = “rob” — but it makes the consonant before it sound: grand / grande, petit / petite. Inside a word it is a short uh or drops out entirely: petit = “ptee”, samedi = “sam-dee”."
+    "en": "silent at the end — robe = “rob” — but it makes the consonant before it sound: grand / grande, petit / petite. Inside a word it is a short uh or drops out entirely: petit = “ptee”, samedi = “sam-dee”.",
+    "sw": "mwishoni haisikiki — robe = «rob» — lakini hufanya konsonanti ya mbele yake isikike: grand / grande, petit / petite. Ndani ya neno ni fupi sana au hupotea: petit = «pti», samedi = «samdi».",
+    "uk": "у кінці німе — robe = «роб» — але змушує звучати попередню приголосну: grand / grande, petit / petite. Усередині слова — дуже коротке або зникає: petit = «пті», samedi = «самді»."
    },
    "drill": false,
    "confusable": { "look": ["é", "è"] }
@@ -453,7 +625,9 @@
    "example": "hour",
    "hints": {
     "de": "nie hörbar: heure, hôtel, hôpital. Meist zählt es gar nicht mit, das Wort beginnt für die Grammatik mit dem Vokal — l'heure, l'hôtel. Ein paar Wörter haben ein h aspiré, das genau das blockiert: le haricot, en haut.",
-    "en": "never sounded: heure, hôtel, hôpital. Usually it does not count at all — the word starts on its vowel: l'heure, l'hôtel. A few words carry an “aspirate h” that blocks the link: le haricot, en haut."
+    "en": "never sounded: heure, hôtel, hôpital. Usually it does not count at all — the word starts on its vowel: l'heure, l'hôtel. A few words carry an “aspirate h” that blocks the link: le haricot, en haut.",
+    "sw": "haitamkwi kamwe: heure, hôtel, hôpital. Mara nyingi haihesabiwi — neno huanza na irabu yake: l'heure, l'hôtel. Maneno machache yana h inayozuia muunganisho: le haricot, en haut.",
+    "uk": "ніколи не вимовляється: heure, hôtel, hôpital. Зазвичай не рахується — слово починається з голосної: l'heure, l'hôtel. Кілька слів мають «придихове h», що блокує злиття: le haricot, en haut."
    },
    "drill": false,
    "confusable": { "look": ["ch"] }
@@ -467,7 +641,9 @@
    "example": "rice",
    "hints": {
     "de": "ganz hinten im Rachen, fast gegurgelt — verwandt mit dem deutschen r in rot, aber kräftiger; die Zungenspitze bleibt unten: riz, rue, Paris",
-    "en": "made far back in the throat, close to a gargle — never the English r, and never rolled with the tip of the tongue: riz, rue, Paris"
+    "en": "made far back in the throat, close to a gargle — never the English r, and never rolled with the tip of the tongue: riz, rue, Paris",
+    "sw": "hutolewa nyuma kabisa kooni, karibu na gh katika ghali — ncha ya ulimi hukaa chini, haizungushwi kama r ya Kiswahili: riz, rue, Paris",
+    "uk": "утворюється глибоко в горлі (увулярно), не кінчиком язика, як українське «р»: riz, rue, Paris"
    }
   },
   {
@@ -479,7 +655,9 @@
    "example": "street",
    "hints": {
     "de": "wie ü in über: rue, tu, salut — nie wie das u in Schule; diesen Laut schreibt Französisch ou",
-    "en": "the German ü — say “ee” and round your lips: rue, tu, salut — never “oo”; the oo sound is spelled ou"
+    "en": "the German ü — say “ee” and round your lips: rue, tu, salut — never “oo”; the oo sound is spelled ou",
+    "sw": "sema i (kama kiti) kisha viringisha midomo kama u (kama kuku): rue, tu, salut — kamwe si u ya kawaida; sauti ya kuku huandikwa ou",
+    "uk": "скажіть «і» й округліть губи, як для «у»: rue, tu, salut — ніколи не звичайне «у»; звук «у» пишеться ou"
    }
   },
   {
@@ -491,7 +669,9 @@
    "example": "pen",
    "hints": {
     "de": "meist ein einfaches i: stylo, système; der Buchstabe heißt „i grec“, griechisches i. Zwischen zwei Vokalen zählt er doppelt und wird zum j: voyage, payer.",
-    "en": "usually a plain i: stylo, système; the letter is called “i grec”, Greek i. Between two vowels it counts double and turns into a y-sound: voyage, payer."
+    "en": "usually a plain i: stylo, système; the letter is called “i grec”, Greek i. Between two vowels it counts double and turns into a y-sound: voyage, payer.",
+    "sw": "mara nyingi ni i ya kawaida: stylo, système; herufi hii huitwa «i grec», i ya Kigiriki. Kati ya irabu mbili huhesabiwa mara mbili na kuwa y (yai): voyage, payer.",
+    "uk": "зазвичай просте «і»: stylo, système; літера називається «i grec», грецьке «і». Між двома голосними подвоюється і дає «й»: voyage, payer."
    }
   },
   {
@@ -503,7 +683,9 @@
    "example": "day",
    "hints": {
     "de": "wie das J in Journal, nie wie das deutsche j in ja: jour, jaune, déjà. Beim Buchstabieren aufpassen: j heißt „ji“, g heißt „gé“ — im Englischen ist es genau umgekehrt.",
-    "en": "like the s in “measure”, never the j of “jam”: jour, jaune, déjà. When spelling aloud, watch out: j is called “ji” and g is called “gé” — the reverse of English."
+    "en": "like the s in “measure”, never the j of “jam”: jour, jaune, déjà. When spelling aloud, watch out: j is called “ji” and g is called “gé” — the reverse of English.",
+    "sw": "kama sh ya shule yenye sauti ya koo inayovuma — kamwe si j ya jiko wala y ya yai: jour, jaune, déjà. Unapotaja herufi: j ni «ji», g ni «jé».",
+    "uk": "як «ж» у «жаба», ніколи не «дж» і не «й»: jour, jaune, déjà. Називаючи літери: j — «жі», g — «же»."
    }
   }
  ]

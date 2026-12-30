@@ -1,15 +1,39 @@
 {
  "sections": [
-  { "id": "y-sounds", "title": { "de": "ll und y klingen gleich", "en": "ll and y sound alike" } },
-  { "id": "throat", "title": { "de": "Der j-Laut", "en": "The j sound" } },
+  {
+   "id": "y-sounds",
+   "title": {
+    "de": "ll und y klingen gleich",
+    "en": "ll and y sound alike",
+    "sw": "ll na y hufanana sauti",
+    "uk": "ll та y звучать однаково"
+   }
+  },
+  {
+   "id": "throat",
+   "title": { "de": "Der j-Laut", "en": "The j sound", "sw": "Sauti ya j", "uk": "Звук j" }
+  },
   {
    "id": "s-sounds",
-   "title": { "de": "c, z, s — und das harte k", "en": "c, z, s — and the hard k" }
+   "title": {
+    "de": "c, z, s — und das harte k",
+    "en": "c, z, s — and the hard k",
+    "sw": "c, z, s — na k ngumu",
+    "uk": "c, z, s — і тверде k"
+   }
   },
-  { "id": "r-sounds", "title": { "de": "Die zwei r", "en": "The two r sounds" } },
+  {
+   "id": "r-sounds",
+   "title": { "de": "Die zwei r", "en": "The two r sounds", "sw": "Sauti mbili za r", "uk": "Два звуки r" }
+  },
   {
    "id": "single-letters",
-   "title": { "de": "Einzelbuchstaben mit Überraschung", "en": "Single letters that surprise" }
+   "title": {
+    "de": "Einzelbuchstaben mit Überraschung",
+    "en": "Single letters that surprise",
+    "sw": "Herufi moja zenye mshangao",
+    "uk": "Окремі літери з несподіванкою"
+   }
   }
  ],
  "entries": [
@@ -20,7 +44,12 @@
    "section": "y-sounds",
    "ipa": "ʝ",
    "example": "street",
-   "hints": { "de": "wie j in ja — nie wie l", "en": "like y in yes — never like l" }
+   "hints": {
+    "de": "wie j in ja — nie wie l",
+    "en": "like y in yes — never like l",
+    "sw": "kama y katika yai — kamwe si l kama leo",
+    "uk": "як «й» у «йод», «я» — ніколи не «л»"
+   }
   },
   {
    "glyph": "y",
@@ -32,7 +61,9 @@
    "example": "help",
    "hints": {
     "de": "als Konsonant wie j in ja — derselbe Laut wie ll",
-    "en": "as a consonant like y in yes — the same sound as ll"
+    "en": "as a consonant like y in yes — the same sound as ll",
+    "sw": "kama konsonanti ni y katika yai — sauti ileile kama ll",
+    "uk": "як приголосна звучить «й» (як у «я») — той самий звук, що й ll"
    },
    "confusable": { "look": ["y-vowel"] }
   },
@@ -42,11 +73,18 @@
    "id": "y-vowel",
    "section": "y-sounds",
    "ipa": "i",
-   "context": { "de": "am Wortende und als das Wort y (= und)", "en": "at word end and as the word y (= and)" },
+   "context": {
+    "de": "am Wortende und als das Wort y (= und)",
+    "en": "at word end and as the word y (= and)",
+    "sw": "mwishoni mwa neno na kama neno y (= na)",
+    "uk": "у кінці слова та як окреме слово y (= і)"
+   },
    "example": "today",
    "hints": {
     "de": "dort das i eines Diphthongs: hoy = „o-i“ in einer Silbe — nicht der eu-Laut von „heute“; das Wort y (= und) ist einfach „i“",
-    "en": "the i of a diphthong there — hoy stays one syllable, rhyming with boy; the word y (= and) is just “ee”, never “why”"
+    "en": "the i of a diphthong there — hoy stays one syllable, rhyming with boy; the word y (= and) is just “ee”, never “why”",
+    "sw": "hapo ni i ya jozi ya irabu: hoy inabaki silabi moja («o-i»); neno y (= na) ni «i» tu",
+    "uk": "тут це коротке «й» у дифтонзі: hoy лишається одним складом («ой»); слово y (= і) звучить просто «і»"
    }
   },
   {
@@ -58,7 +96,9 @@
    "example": "soap",
    "hints": {
     "de": "wie ch in Bach — nie wie deutsches j",
-    "en": "a harsh h, like ch in Scottish loch — never like English j"
+    "en": "a harsh h, like ch in Scottish loch — never like English j",
+    "sw": "sauti kavu kutoka kooni, kama gh ya ghali bila mtetemo (au kh ya kheri) — kamwe si j ya jiko",
+    "uk": "тверде «х», як у «хата», «хліб» — ніколи не «дж»"
    }
   },
   {
@@ -66,11 +106,13 @@
    "kind": "contextual",
    "section": "throat",
    "ipa": "x",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "page",
    "hints": {
     "de": "wie ch in Bach — derselbe Laut wie j; sonst hartes g",
-    "en": "a harsh h like ch in Scottish loch — the same sound as j; hard g elsewhere"
+    "en": "a harsh h like ch in Scottish loch — the same sound as j; hard g elsewhere",
+    "sw": "sauti kavu ya kooni kama j; kwingineko ni g ngumu kama katika gari",
+    "uk": "тверде «х» (як у «хата») — той самий звук, що й j; в інших позиціях тверде «ґ»"
    }
   },
   {
@@ -78,11 +120,13 @@
    "kind": "digraph",
    "section": "throat",
    "ipa": "ɡ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "exampleText": "guitarra",
    "hints": {
     "de": "hartes g, das u ist stumm: guitarra = „gitarra“",
-    "en": "hard g, the u is silent: guitarra = “ghee-tarra” — never a j-sound"
+    "en": "hard g, the u is silent: guitarra = “ghee-tarra” — never a j-sound",
+    "sw": "g ngumu (kama gari), u haisikiki: guitarra = «gitara» — kamwe si sauti ya j",
+    "uk": "тверде «ґ», літера u німа: guitarra = «ґітарра» — ніколи не «х»"
    },
    "confusable": { "look": ["g", "qu"], "sound": ["qu"] }
   },
@@ -91,11 +135,18 @@
    "kind": "digraph",
    "section": "throat",
    "ipa": "ɡw",
-   "context": { "de": "vor e und i (güe, güi)", "en": "before e and i (güe, güi)" },
+   "context": {
+    "de": "vor e und i (güe, güi)",
+    "en": "before e and i (güe, güi)",
+    "sw": "kabla ya e na i (güe, güi)",
+    "uk": "перед e та i (güe, güi)"
+   },
    "exampleText": "pingüino",
    "hints": {
     "de": "die zwei Punkte machen das u hörbar: pingüino ≈ „pin-gu-ino“ — das u klingt wie das w in englisch water, nie wie ein deutsches w",
-    "en": "the two dots make the u audible: pingüino = “pin-gwee-no”"
+    "en": "the two dots make the u audible: pingüino = “pin-gwee-no”",
+    "sw": "nukta mbili hufanya u isikike: pingüino ≈ «pin-gwi-no» (w kama katika watu)",
+    "uk": "дві крапки роблять u чутною: pingüino ≈ «пінґвіно» (коротке губне «у», як «в» у «пауза» чи «вода»)"
    },
    "confusable": { "look": ["gu", "g"] }
   },
@@ -105,11 +156,13 @@
    "id": "c-soft",
    "section": "s-sounds",
    "ipa": "θ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "pharmacy",
    "hints": {
     "de": "wie englisches th in thing (europäisches Spanisch); sonst k — cocina hat beides",
-    "en": "like th in thing (European Spanish); k elsewhere — cocina has both"
+    "en": "like th in thing (European Spanish); k elsewhere — cocina has both",
+    "sw": "kama th katika theluji na thamani (Kihispania cha Ulaya); kwingineko ni k — cocina ina zote mbili",
+    "uk": "міжзубне «с» — кінчик язика між зубами (європейська іспанська); в інших позиціях «к» — cocina має обидва"
    },
    "confusable": { "look": ["c-hard"], "sound": ["s"] }
   },
@@ -119,11 +172,18 @@
    "id": "c-hard",
    "section": "s-sounds",
    "ipa": "k",
-   "context": { "de": "vor a, o und u", "en": "before a, o and u" },
+   "context": {
+    "de": "vor a, o und u",
+    "en": "before a, o and u",
+    "sw": "kabla ya a, o na u",
+    "uk": "перед a, o та u"
+   },
    "example": "house",
    "hints": {
     "de": "wie k — vor e und i dagegen wie englisches th",
-    "en": "like k — before e and i like th in thing"
+    "en": "like k — before e and i like th in thing",
+    "sw": "kama k katika kuku — kabla ya e na i ni th kama katika theluji",
+    "uk": "як «к» — перед e та i звучить як міжзубне «с»"
    }
   },
   {
@@ -135,7 +195,9 @@
    "example": "shoe",
    "hints": {
     "de": "wie englisches th in thing — Zungenspitze locker zwischen die Zähne; nie ts wie im Deutschen (europäisches Spanisch)",
-    "en": "like th in thing, never an English z (European Spanish)"
+    "en": "like th in thing, never an English z (European Spanish)",
+    "sw": "kama th katika theluji, kamwe si z kama katika zawadi (Kihispania cha Ulaya)",
+    "uk": "міжзубне «с» — кінчик язика між зубами; ніколи не «з» і не «ц» (європейська іспанська)"
    },
    "confusable": { "sound": ["s"] }
   },
@@ -148,7 +210,9 @@
    "example": "cheese",
    "hints": {
     "de": "immer scharf wie das ß in Straße — nie stimmhaft wie das s in Sonne oder Rose: queso = „keßo“",
-    "en": "always hissed like the s in sun — never the z-sound English gives it between vowels: casa = “CAH-sah”, not “CAH-zah”"
+    "en": "always hissed like the s in sun — never the z-sound English gives it between vowels: casa = “CAH-sah”, not “CAH-zah”",
+    "sw": "daima ni s kali kama katika saa — kamwe si z hata katikati ya irabu: casa = «ka-sa», si «ka-za»",
+    "uk": "завжди глухе «с», як у «сіль» — ніколи не «з», навіть між голосними: casa = «каса», не «каза»"
    }
   },
   {
@@ -156,11 +220,13 @@
    "kind": "digraph",
    "section": "s-sounds",
    "ipa": "k",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "cheese",
    "hints": {
     "de": "wie k, das u ist stumm: queso = „keßo“ (scharfes s)",
-    "en": "like k, the u is silent: queso = “keso”"
+    "en": "like k, the u is silent: queso = “keso”",
+    "sw": "kama k (kuku), u haisikiki: queso = «keso»",
+    "uk": "як «к», літера u німа: queso = «кесо»"
    }
   },
   {
@@ -173,7 +239,9 @@
    "exampleText": "pero",
    "hints": {
     "de": "ein kurzer Schlag der Zungenspitze, wie das tt in amerikanisch „butter“ — nie das deutsche Rachen-r",
-    "en": "a single tongue-tip tap, like tt in American “butter”"
+    "en": "a single tongue-tip tap, like tt in American “butter”",
+    "sw": "mguso mmoja mfupi wa ncha ya ulimi, kama r laini katika rafiki",
+    "uk": "один короткий удар кінчика язика (як легке українське «р»)"
    },
    "confusable": { "look": ["r-strong"], "sound": ["rr", "r-strong", "d"] }
   },
@@ -186,7 +254,9 @@
    "exampleText": "perro",
    "hints": {
     "de": "lang gerolltes Zungenspitzen-r — pero (aber) und perro (Hund) sind zwei verschiedene Wörter",
-    "en": "a strongly rolled r — pero (but) and perro (dog) are different words"
+    "en": "a strongly rolled r — pero (but) and perro (dog) are different words",
+    "sw": "r inayozungushwa kwa nguvu na kwa muda mrefu — pero (lakini) na perro (mbwa) ni maneno mawili tofauti",
+    "uk": "сильно розкотисте «р» — pero (але) і perro (собака) — різні слова"
    },
    "confusable": { "look": ["r-tap", "r-strong"] }
   },
@@ -196,9 +266,19 @@
    "id": "r-strong",
    "section": "r-sounds",
    "ipa": "r",
-   "context": { "de": "am Wortanfang und nach l, n, s", "en": "at word start and after l, n, s" },
+   "context": {
+    "de": "am Wortanfang und nach l, n, s",
+    "en": "at word start and after l, n, s",
+    "sw": "mwanzoni mwa neno na baada ya l, n, s",
+    "uk": "на початку слова та після l, n, s"
+   },
    "example": "river",
-   "hints": { "de": "dort gerollt wie rr: río", "en": "rolled like rr there: río" }
+   "hints": {
+    "de": "dort gerollt wie rr: río",
+    "en": "rolled like rr there: río",
+    "sw": "hapo huzungushwa kama rr: río",
+    "uk": "тут звучить розкотисто, як rr: río"
+   }
   },
   {
    "glyph": "h",
@@ -208,7 +288,9 @@
    "example": "hello",
    "hints": {
     "de": "stumm — hola klingt wie „ola“; nur im Digraph ch wird sie mitgesprochen",
-    "en": "silent — hola sounds like “ola”; only in the digraph ch does it do any work"
+    "en": "silent — hola sounds like “ola”; only in the digraph ch does it do any work",
+    "sw": "haisikiki — hola husikika kama «ola»; hufanya kazi katika jozi ch pekee",
+    "uk": "німа — hola звучить як «ола»; працює лише в буквосполученні ch"
    },
    "drill": false,
    "confusable": { "sound": ["j", "g"] }
@@ -220,7 +302,12 @@
    "section": "single-letters",
    "ipa": "ɲ",
    "example": "tomorrow",
-   "hints": { "de": "wie nj in Tanja oder gn in Champagner", "en": "like ny in canyon" }
+   "hints": {
+    "de": "wie nj in Tanja oder gn in Champagner",
+    "en": "like ny in canyon",
+    "sw": "kama ny katika nyumba na nyama",
+    "uk": "мʼяке «нь», як у «кінь», «няня»"
+   }
   },
   {
    "glyph": "ch",
@@ -229,7 +316,12 @@
    "section": "single-letters",
    "ipa": "t͡ʃ",
    "example": "shower",
-   "hints": { "de": "wie tsch in Tschüss — nie wie deutsches ch", "en": "like ch in cheese" }
+   "hints": {
+    "de": "wie tsch in Tschüss — nie wie deutsches ch",
+    "en": "like ch in cheese",
+    "sw": "kama ch katika chumba na chai",
+    "uk": "як «ч» у «чай»"
+   }
   },
   {
    "glyph": "b",
@@ -240,7 +332,9 @@
    "example": "to-drink",
    "hints": {
     "de": "identisch mit v — beber und vivir beginnen mit demselben Laut",
-    "en": "identical to v — beber and vivir start with the same sound"
+    "en": "identical to v — beber and vivir start with the same sound",
+    "sw": "sawa kabisa na v — beber na vivir huanza kwa sauti ileile",
+    "uk": "така сама, як v — beber і vivir починаються з однакового звука"
    }
   },
   {
@@ -252,7 +346,9 @@
    "example": "to-live",
    "hints": {
     "de": "genau wie b — vivir und beber beginnen mit demselben Laut; nie wie das v in Vater (f) und nie wie das w in Wasser",
-    "en": "exactly like b — Spanish has no v-sound; vivir and beber start identically"
+    "en": "exactly like b — Spanish has no v-sound; vivir and beber start identically",
+    "sw": "sawa kabisa na b — Kihispania hakina sauti ya v kama viatu; vivir na beber huanza sawa",
+    "uk": "точно як b — в іспанській немає звука «в»; vivir і beber починаються однаково"
    }
   },
   {
@@ -262,12 +358,16 @@
    "ipa": "ð",
    "context": {
     "de": "überall außer am Satzanfang und nach n oder l",
-    "en": "everywhere except after a pause and after n or l"
+    "en": "everywhere except after a pause and after n or l",
+    "sw": "popote isipokuwa baada ya kituo na baada ya n au l",
+    "uk": "усюди, окрім позиції після паузи та після n або l"
    },
    "example": "goodbye",
    "hints": {
     "de": "weich wie englisches th in this; am Wortende oft kaum hörbar (usted klingt fast wie „usté“)",
-    "en": "soft like th in this; at word end often barely heard (usted ≈ “usté”)"
+    "en": "soft like th in this; at word end often barely heard (usted ≈ “usté”)",
+    "sw": "laini kama dh katika dhambi na dhahabu; mwishoni mwa neno mara nyingi husikika kwa shida (usted ≈ «usté»)",
+    "uk": "мʼяке міжзубне «з» (кінчик язика між зубами); у кінці слова майже не чути (usted ≈ «усте»)"
    }
   }
  ]

@@ -1,22 +1,53 @@
 {
  "sections": [
-  { "id": "vowels", "title": { "de": "Die fünf Vokale", "en": "The five vowels" } },
+  {
+   "id": "vowels",
+   "title": { "de": "Die fünf Vokale", "en": "The five vowels", "sw": "Irabu tano", "uk": "Пʼять голосних" }
+  },
   {
    "id": "hard-soft",
-   "title": { "de": "Hart oder weich: c und g", "en": "Hard or soft: c and g" }
+   "title": {
+    "de": "Hart oder weich: c und g",
+    "en": "Hard or soft: c and g",
+    "sw": "Ngumu au laini: c na g",
+    "uk": "Тверді чи мʼякі: c та g"
+   }
   },
   {
    "id": "clusters",
-   "title": { "de": "Buchstabengruppen mit eigenem Laut", "en": "Letter groups with a sound of their own" }
+   "title": {
+    "de": "Buchstabengruppen mit eigenem Laut",
+    "en": "Letter groups with a sound of their own",
+    "sw": "Makundi ya herufi yenye sauti yake",
+    "uk": "Буквосполучення з власним звуком"
+   }
   },
   {
    "id": "s-z",
-   "title": { "de": "s, z und die Doppelkonsonanten", "en": "s, z and the double consonants" }
+   "title": {
+    "de": "s, z und die Doppelkonsonanten",
+    "en": "s, z and the double consonants",
+    "sw": "s, z na konsonanti maradufu",
+    "uk": "s, z і подвоєні приголосні"
+   }
   },
-  { "id": "letters", "title": { "de": "Die übrigen Buchstaben", "en": "The remaining letters" } },
+  {
+   "id": "letters",
+   "title": {
+    "de": "Die übrigen Buchstaben",
+    "en": "The remaining letters",
+    "sw": "Herufi zilizobaki",
+    "uk": "Решта літер"
+   }
+  },
   {
    "id": "foreign",
-   "title": { "de": "Die fünf fremden Buchstaben", "en": "The five foreign letters" }
+   "title": {
+    "de": "Die fünf fremden Buchstaben",
+    "en": "The five foreign letters",
+    "sw": "Herufi tano za kigeni",
+    "uk": "Пʼять іншомовних літер"
+   }
   }
  ],
  "entries": [
@@ -29,7 +60,9 @@
    "example": "hand",
    "hints": {
     "de": "immer ein klares, offenes a wie in Wasser — auch unbetont: banana klingt dreimal gleich, nie zu einem gemurmelten e abgeschwächt",
-    "en": "always a clear, open ah as in father — even unstressed: banana has the same vowel three times, never the three different ones English gives it"
+    "en": "always a clear, open ah as in father — even unstressed: banana has the same vowel three times, never the three different ones English gives it",
+    "sw": "daima ni a safi na wazi kama katika baba — hata bila mkazo: banana ina irabu ileile mara tatu",
+    "uk": "завжди чисте відкрите «а», як у «мама» — навіть без наголосу: у banana всі три «а» однакові"
    }
   },
   {
@@ -41,7 +74,9 @@
    "example": "bread",
    "hints": {
     "de": "ein reines e — offen wie in Bett (sette) oder geschlossen wie in Beere (pesce); am Wortende nie stumm und nie gemurmelt: pane = „PA-ne“",
-    "en": "a pure e — open as in bed (sette) or closer as in they but without the y-glide; a final -e is always spoken: pane = “PAH-neh”, never “payn”"
+    "en": "a pure e — open as in bed (sette) or closer as in they but without the y-glide; a final -e is always spoken: pane = “PAH-neh”, never “payn”",
+    "sw": "e safi — wazi (sette) au iliyofungwa kidogo (pesce); mwishoni mwa neno hutamkwa daima: pane = «PA-ne»",
+    "uk": "чисте «е» — відкрите (sette) або трохи закритіше (pesce); кінцеве -e завжди вимовляється: pane = «ПА-не»"
    }
   },
   {
@@ -53,7 +88,9 @@
    "example": "book",
    "hints": {
     "de": "immer gespannt wie das i in Miete, nie das lockere i in Tisch: libro; vor einem anderen Vokal wird es zum j: ieri, piede",
-    "en": "always the ee of see, never the i of sit: libro; before another vowel it turns into a y-glide: ieri, piede"
+    "en": "always the ee of see, never the i of sit: libro; before another vowel it turns into a y-glide: ieri, piede",
+    "sw": "daima ni i safi kama katika kiti: libro; kabla ya irabu nyingine huwa y (yai): ieri, piede",
+    "uk": "завжди чітке «і», як у «ліс», ніколи не «и»: libro; перед іншою голосною стає «й»: ieri, piede"
    }
   },
   {
@@ -65,7 +102,9 @@
    "example": "eye",
    "hints": {
     "de": "ein reines, rundes o — offen wie in Sonne (occhio) oder geschlossen wie in Ofen (sole); nie ein Diphthong wie im englischen go",
-    "en": "a pure, rounded o — open as in law (occhio) or closer as in note but without the w-glide: sole = “SO-leh”, never “SOH-oo-leh”"
+    "en": "a pure, rounded o — open as in law (occhio) or closer as in note but without the w-glide: sole = “SO-leh”, never “SOH-oo-leh”",
+    "sw": "o safi iliyoviringishwa — wazi (occhio) au iliyofungwa kidogo (sole); kamwe si jozi ya irabu: sole = «SO-le»",
+    "uk": "чисте округле «о» — відкрите (occhio) або трохи закритіше (sole), без ковзання до «у»"
    }
   },
   {
@@ -77,18 +116,27 @@
    "example": "moon",
    "hints": {
     "de": "immer wie das u in Schule — nie ü und nie das englische „ju“: luna = „LU-na“, università beginnt mit „u-ni“",
-    "en": "always oo as in moon — never the “yoo” of university: università starts “oo-nee-”"
+    "en": "always oo as in moon — never the “yoo” of university: università starts “oo-nee-”",
+    "sw": "daima ni u kama katika kuku — kamwe si «yu»: luna = «LU-na», università huanza «u-ni-»",
+    "uk": "завжди «у», як у «рука» — ніколи не «ю»: università починається «у-ні-»"
    }
   },
   {
    "glyph": "à è é ì ò ù",
    "kind": "rule",
    "section": "vowels",
-   "context": { "de": "auf dem letzten Vokal eines Wortes", "en": "on the last vowel of a word" },
+   "context": {
+    "de": "auf dem letzten Vokal eines Wortes",
+    "en": "on the last vowel of a word",
+    "sw": "kwenye irabu ya mwisho ya neno",
+    "uk": "на останній голосній слова"
+   },
    "example": "city",
    "hints": {
     "de": "der Akzent sagt nur, dass die letzte Silbe betont ist: città, caffè, perché — der Buchstabe bleibt derselbe. Der Strich zeigt die Klangfarbe: è offen, é geschlossen. Er unterscheidet auch einsilbige Wörter: è (ist) gegen e (und), sì (ja) gegen si, là (dort) gegen la.",
-    "en": "the accent only says the last syllable is stressed: città, caffè, perché — the letter itself does not change. Its direction shows the quality: è open, é close. It also tells one-syllable words apart: è (is) against e (and), sì (yes) against si, là (there) against la."
+    "en": "the accent only says the last syllable is stressed: città, caffè, perché — the letter itself does not change. Its direction shows the quality: è open, é close. It also tells one-syllable words apart: è (is) against e (and), sì (yes) against si, là (there) against la.",
+    "sw": "alama inaonyesha tu kwamba silabi ya mwisho ina mkazo: città, caffè, perché — herufi haibadiliki. Mwelekeo unaonyesha sauti: è wazi, é iliyofungwa. Pia hutofautisha maneno: è (ni) / e (na), sì (ndiyo) / si, là (huko) / la.",
+    "uk": "наголос означає лише, що наголошений останній склад: città, caffè, perché — літера та сама. Напрям показує якість: è відкрите, é закрите. Також розрізняє односкладові слова: è (є) / e (і), sì (так) / si, là (там) / la."
    }
   },
   {
@@ -99,11 +147,18 @@
    "name": "ci",
    "section": "hard-soft",
    "ipa": "k",
-   "context": { "de": "vor a, o, u und vor Konsonanten", "en": "before a, o, u and before consonants" },
+   "context": {
+    "de": "vor a, o, u und vor Konsonanten",
+    "en": "before a, o, u and before consonants",
+    "sw": "kabla ya a, o, u na kabla ya konsonanti",
+    "uk": "перед a, o, u та перед приголосними"
+   },
    "example": "dog",
    "hints": {
     "de": "wie k: cane, come, cucina — vor e und i wird derselbe Buchstabe weich",
-    "en": "like k: cane, come, cucina — before e and i the same letter goes soft"
+    "en": "like k: cane, come, cucina — before e and i the same letter goes soft",
+    "sw": "kama k katika kuku: cane, come, cucina — kabla ya e na i herufi ileile huwa laini (ch)",
+    "uk": "як «к»: cane, come, cucina — перед e та i та сама літера стає мʼякою («ч»)"
    },
    "confusable": { "look": ["c-soft"], "sound": ["ch", "q", "k"] }
   },
@@ -113,11 +168,13 @@
    "id": "c-soft",
    "section": "hard-soft",
    "ipa": "t͡ʃ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "dinner",
    "hints": {
     "de": "wie tsch in Tschüss: cena, cinema, dolce — ein hartes k schreibt man hier ch: che, chi",
-    "en": "like ch in cheese: cena, cinema, dolce — the hard k sound is spelled ch here: che, chi"
+    "en": "like ch in cheese: cena, cinema, dolce — the hard k sound is spelled ch here: che, chi",
+    "sw": "kama ch katika chumba: cena, cinema, dolce — sauti ngumu ya k huandikwa ch hapa: che, chi",
+    "uk": "як «ч» у «чай»: cena, cinema, dolce — тверде «к» тут пишуть ch: che, chi"
    },
    "confusable": { "look": ["c-hard", "ci"], "sound": ["sc"] }
   },
@@ -126,11 +183,13 @@
    "kind": "digraph",
    "section": "hard-soft",
    "ipa": "k",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "key",
    "hints": {
     "de": "immer hartes k — nie tsch und nie das deutsche ch: chiave = „KJA-we“, chi = „ki“",
-    "en": "always a hard k — never the ch of cheese and never the throaty German ch: chiave = “KYAH-veh”, chi = “kee”"
+    "en": "always a hard k — never the ch of cheese and never the throaty German ch: chiave = “KYAH-veh”, chi = “kee”",
+    "sw": "daima ni k ngumu (kuku) — kamwe si ch ya chumba: chiave = «KYA-ve», chi = «ki»",
+    "uk": "завжди тверде «к» — ніколи не «ч» і не «х»: chiave = «КʼЯ-ве», chi = «кі»"
    },
    "confusable": { "look": ["c-soft", "gh", "sch"] }
   },
@@ -139,11 +198,18 @@
    "kind": "digraph",
    "section": "hard-soft",
    "ipa": "t͡ʃ",
-   "context": { "de": "vor a, o und u", "en": "before a, o and u" },
+   "context": {
+    "de": "vor a, o und u",
+    "en": "before a, o and u",
+    "sw": "kabla ya a, o na u",
+    "uk": "перед a, o та u"
+   },
    "example": "shirt",
    "hints": {
     "de": "das i ist hier stumm und macht nur das c weich: camicia = „ka-MI-tscha“, ciao = „tschau“ — vor einem Konsonanten ist es ein echter Vokal: cinque",
-    "en": "the i is silent here and only softens the c: camicia = “ka-MEE-cha”, ciao = “chow” — before a consonant it is a real vowel: cinque"
+    "en": "the i is silent here and only softens the c: camicia = “ka-MEE-cha”, ciao = “chow” — before a consonant it is a real vowel: cinque",
+    "sw": "i haisikiki hapa na hufanya c kuwa ch tu: camicia = «ka-MI-cha», ciao = «chau» — kabla ya konsonanti ni irabu halisi: cinque",
+    "uk": "тут i німа й лише робить c звуком «ч»: camicia = «ка-МІ-ча», ciao = «чао» — перед приголосною це справжня голосна: cinque"
    },
    "confusable": { "look": ["ch", "gi", "sci"] }
   },
@@ -155,11 +221,18 @@
    "name": "gi",
    "section": "hard-soft",
    "ipa": "ɡ",
-   "context": { "de": "vor a, o, u und vor Konsonanten", "en": "before a, o, u and before consonants" },
+   "context": {
+    "de": "vor a, o, u und vor Konsonanten",
+    "en": "before a, o, u and before consonants",
+    "sw": "kabla ya a, o, u na kabla ya konsonanti",
+    "uk": "перед a, o, u та перед приголосними"
+   },
    "example": "cat",
    "hints": {
     "de": "wie g in gut: gatto, guanto, grande — vor e und i wird derselbe Buchstabe weich",
-    "en": "like g in go: gatto, guanto, grande — before e and i the same letter goes soft"
+    "en": "like g in go: gatto, guanto, grande — before e and i the same letter goes soft",
+    "sw": "kama g katika gari: gatto, guanto, grande — kabla ya e na i herufi ileile huwa j (jiko)",
+    "uk": "як «ґ»: gatto, guanto, grande — перед e та i та сама літера стає «дж»"
    },
    "confusable": { "look": ["g-soft"], "sound": ["gh"] }
   },
@@ -169,11 +242,13 @@
    "id": "g-soft",
    "section": "hard-soft",
    "ipa": "d͡ʒ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "parents",
    "hints": {
     "de": "wie dsch in Dschungel: genitori, gelato, ginocchio — ein hartes g schreibt man hier gh: spaghetti",
-    "en": "like j in jeans: genitori, gelato, ginocchio — the hard g sound is spelled gh here: spaghetti"
+    "en": "like j in jeans: genitori, gelato, ginocchio — the hard g sound is spelled gh here: spaghetti",
+    "sw": "kama j katika jiko: genitori, gelato, ginocchio — g ngumu huandikwa gh hapa: spaghetti",
+    "uk": "як «дж» у «джем»: genitori, gelato, ginocchio — тверде «ґ» тут пишуть gh: spaghetti"
    },
    "confusable": { "look": ["g-hard", "gi", "gn", "gli"], "sound": ["j"] }
   },
@@ -182,11 +257,13 @@
    "kind": "digraph",
    "section": "hard-soft",
    "ipa": "ɡ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "exampleText": "spaghetti",
    "hints": {
     "de": "das h hält das g hart: spaghetti, funghi, ghiaccio — nie dsch, und das h selbst hört man nie",
-    "en": "the h keeps the g hard: spaghetti, funghi, ghiaccio — never a j sound, and the h itself is never heard"
+    "en": "the h keeps the g hard: spaghetti, funghi, ghiaccio — never a j sound, and the h itself is never heard",
+    "sw": "h huweka g kuwa ngumu (gari): spaghetti, funghi, ghiaccio — kamwe si j ya jiko, na h haisikiki",
+    "uk": "літера h тримає g твердим («ґ»): spaghetti, funghi, ghiaccio — ніколи не «дж», а сама h німа"
    },
    "confusable": { "look": ["ch", "g-soft"] }
   },
@@ -195,11 +272,18 @@
    "kind": "digraph",
    "section": "hard-soft",
    "ipa": "d͡ʒ",
-   "context": { "de": "vor a, o und u", "en": "before a, o and u" },
+   "context": {
+    "de": "vor a, o und u",
+    "en": "before a, o and u",
+    "sw": "kabla ya a, o na u",
+    "uk": "перед a, o та u"
+   },
    "example": "jacket",
    "hints": {
     "de": "das i ist stumm und macht nur das g weich: giacca = „DSCHAK-ka“, giorno = „DSCHOR-no“ — vor einem Konsonanten ist es ein echter Vokal: ginocchio",
-    "en": "the i is silent and only softens the g: giacca = “JAHK-ka”, giorno = “JOR-no” — before a consonant it is a real vowel: ginocchio"
+    "en": "the i is silent and only softens the g: giacca = “JAHK-ka”, giorno = “JOR-no” — before a consonant it is a real vowel: ginocchio",
+    "sw": "i haisikiki na hufanya g kuwa j (jiko) tu: giacca = «JA-ka», giorno = «JOR-no» — kabla ya konsonanti ni irabu halisi: ginocchio",
+    "uk": "літера i німа й лише робить g звуком «дж»: giacca = «ДЖАК-ка», giorno = «ДЖОР-но» — перед приголосною це справжня голосна: ginocchio"
    },
    "confusable": { "look": ["ci", "gn", "gli"] }
   },
@@ -211,7 +295,9 @@
    "example": "board",
    "hints": {
     "de": "ein einziger Laut wie gn in Champagner oder nj in Tanja: lavagna, montagna, sognare — nie g und n getrennt",
-    "en": "one sound, like ny in canyon: lavagna, montagna, sognare — never a g followed by a separate n"
+    "en": "one sound, like ny in canyon: lavagna, montagna, sognare — never a g followed by a separate n",
+    "sw": "sauti moja, kama ny katika nyumba: lavagna, montagna, sognare — si g na n tofauti",
+    "uk": "один звук — мʼяке «нь», як у «кінь», «няня»: lavagna, montagna, sognare — не окремі «ґ» і «н»"
    },
    "confusable": { "look": ["gli", "gi"] }
   },
@@ -223,7 +309,9 @@
    "example": "wife",
    "hints": {
     "de": "auch ein einziger Laut: der Zungenrücken liegt flach am Gaumen, etwa wie das lj in Familie — moglie, famiglia, figlio; ein einzelnes l hört man nie",
-    "en": "one sound too, the tongue flat against the palate — like the lli in million: moglie, famiglia, figlio; you never hear a separate l"
+    "en": "one sound too, the tongue flat against the palate — like the lli in million: moglie, famiglia, figlio; you never hear a separate l",
+    "sw": "sauti moja pia: ulimi bapa kwenye kaakaa, kama l + y zimeunganishwa pamoja — moglie, famiglia, figlio; husikii l peke yake",
+    "uk": "також один звук — мʼяке «ль», як у «сіль», «літо» (язик пласко до піднебіння): moglie, famiglia, figlio; окремого «ґ» немає"
    },
    "confusable": { "look": ["gn", "gi"] }
   },
@@ -232,11 +320,13 @@
    "kind": "digraph",
    "section": "clusters",
    "ipa": "ʃ",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "fish",
    "hints": {
     "de": "wie sch in Schule: pesce, scendere, uscire — vor a, o und u dagegen sk: scuola, bosco",
-    "en": "like sh in shoe: pesce, scendere, uscire — before a, o and u it is sk instead: scuola, bosco"
+    "en": "like sh in shoe: pesce, scendere, uscire — before a, o and u it is sk instead: scuola, bosco",
+    "sw": "kama sh katika shule: pesce, scendere, uscire — kabla ya a, o na u ni sk: scuola, bosco",
+    "uk": "як «ш» у «школа»: pesce, scendere, uscire — перед a, o та u буде «ск»: scuola, bosco"
    },
    "confusable": { "look": ["sch", "sci"], "sound": ["c-soft"] }
   },
@@ -245,11 +335,18 @@
    "kind": "digraph",
    "section": "clusters",
    "ipa": "ʃ",
-   "context": { "de": "vor a, o und u", "en": "before a, o and u" },
+   "context": {
+    "de": "vor a, o und u",
+    "en": "before a, o and u",
+    "sw": "kabla ya a, o na u",
+    "uk": "перед a, o та u"
+   },
    "example": "towel",
    "hints": {
     "de": "dasselbe sch, und das i ist wieder stumm: asciugamano = „a-schu-ga-MA-no“, lasciare, prosciutto",
-    "en": "the same sh, and the i is silent again: asciugamano = “ah-shoo-gah-MAH-no”, lasciare, prosciutto"
+    "en": "the same sh, and the i is silent again: asciugamano = “ah-shoo-gah-MAH-no”, lasciare, prosciutto",
+    "sw": "sauti ileile ya sh (shule), na i haisikiki tena: asciugamano = «a-shu-ga-MA-no», lasciare, prosciutto",
+    "uk": "той самий звук «ш», а i знову німа: asciugamano = «а-шу-ґа-МА-но», lasciare, prosciutto"
    },
    "confusable": { "look": ["sc", "ci"] }
   },
@@ -258,11 +355,13 @@
    "kind": "digraph",
    "section": "clusters",
    "ipa": "sk",
-   "context": { "de": "vor e und i", "en": "before e and i" },
+   "context": { "de": "vor e und i", "en": "before e and i", "sw": "kabla ya e na i", "uk": "перед e та i" },
    "example": "back",
    "hints": {
     "de": "nicht sch, sondern sk: schiena = „SKJE-na“, schermo, moschea — das h hält das c hart, genau wie bei ch",
-    "en": "not sh but sk: schiena = “SKYEH-na”, schermo, moschea — the h keeps the c hard, exactly as in ch"
+    "en": "not sh but sk: schiena = “SKYEH-na”, schermo, moschea — the h keeps the c hard, exactly as in ch",
+    "sw": "si sh, bali sk: schiena = «SKYE-na», schermo, moschea — h huweka c kuwa k ngumu kama kwenye ch",
+    "uk": "не «ш», а «ск»: schiena = «СКʼЄ-на», schermo, moschea — h тримає c твердим, як і в ch"
    },
    "confusable": { "look": ["sc", "ch"] }
   },
@@ -276,12 +375,16 @@
    "ipa": "s",
    "context": {
     "de": "am Wortanfang, vor stimmlosen Konsonanten und als ss",
-    "en": "at the start of a word, before voiceless consonants and as ss"
+    "en": "at the start of a word, before voiceless consonants and as ss",
+    "sw": "mwanzoni mwa neno, kabla ya konsonanti zisizo na sauti na kama ss",
+    "uk": "на початку слова, перед глухими приголосними та як ss"
    },
    "example": "sun",
    "hints": {
     "de": "scharf wie das ß in Straße: sole, studente, rosso — nie stimmhaft wie das s in Sonne",
-    "en": "hissed like the s in sun: sole, studente, rosso"
+    "en": "hissed like the s in sun: sole, studente, rosso",
+    "sw": "s kali kama katika saa: sole, studente, rosso",
+    "uk": "глухе «с», як у «сонце»: sole, studente, rosso"
    },
    "confusable": { "look": ["s-sonora"], "sound": ["z"] }
   },
@@ -293,12 +396,16 @@
    "ipa": "z",
    "context": {
     "de": "zwischen zwei Vokalen und vor b, d, g, l, m, n, r, v",
-    "en": "between two vowels and before b, d, g, l, m, n, r, v"
+    "en": "between two vowels and before b, d, g, l, m, n, r, v",
+    "sw": "kati ya irabu mbili na kabla ya b, d, g, l, m, n, r, v",
+    "uk": "між двома голосними та перед b, d, g, l, m, n, r, v"
    },
    "example": "nose",
    "hints": {
     "de": "stimmhaft wie das s in Rose: naso, chiesa, sbagliare — im Süden bleibt es hier oft trotzdem scharf",
-    "en": "voiced like the s in rose: naso, chiesa, sbagliare — southern speakers often keep it hissed"
+    "en": "voiced like the s in rose: naso, chiesa, sbagliare — southern speakers often keep it hissed",
+    "sw": "z inayovuma kama katika zawadi: naso, chiesa, sbagliare — kusini mwa Italia mara nyingi hubaki s kali",
+    "uk": "дзвінке «з», як у «зима»: naso, chiesa, sbagliare — на півдні часто лишається глухим «с»"
    },
    "confusable": { "look": ["s-sorda"], "sound": ["z"] }
   },
@@ -311,7 +418,9 @@
    "example": "uncle",
    "hints": {
     "de": "zwei mögliche Laute, und die Schreibung verrät nicht welcher: meist ts wie in Zahl (zio, grazie), manchmal ds (zaino, mezzo); zwischen Vokalen klingt sie immer doppelt: pizza",
-    "en": "two possible sounds, and the spelling never says which: usually ts as in cats (zio, grazie), sometimes dz as in adds (zaino, mezzo); between vowels it always sounds doubled: pizza"
+    "en": "two possible sounds, and the spelling never says which: usually ts as in cats (zio, grazie), sometimes dz as in adds (zaino, mezzo); between vowels it always sounds doubled: pizza",
+    "sw": "sauti mbili zinazowezekana: mara nyingi ts (zio, grazie), wakati mwingine dz (zaino, mezzo); kati ya irabu daima husikika maradufu: pizza",
+    "uk": "два можливі звуки (на письмі не видно який): зазвичай «ц» (zio, grazie), іноді «дз» (zaino, mezzo); між голосними завжди подвоєний: pizza"
    },
    "confusable": { "sound": ["s-sorda", "s-sonora"] }
   },
@@ -319,11 +428,18 @@
    "glyph": "cc ll nn rr ss tt zz",
    "kind": "rule",
    "section": "s-z",
-   "context": { "de": "zwischen zwei Vokalen", "en": "between two vowels" },
+   "context": {
+    "de": "zwischen zwei Vokalen",
+    "en": "between two vowels",
+    "sw": "kati ya irabu mbili",
+    "uk": "між двома голосними"
+   },
    "example": "grandfather",
    "hints": {
     "de": "ein doppelter Konsonant wird wirklich länger gehalten, und er unterscheidet Wörter: nonno (Großvater) gegen nono (neunter), cane (Hund) gegen canne (Rohre), sete (Durst) gegen sette (sieben). Außer h kann jeder Konsonant doppelt stehen; der Vokal davor bleibt kurz.",
-    "en": "a doubled consonant is really held longer, and it tells words apart: nonno (grandfather) against nono (ninth), cane (dog) against canne (reeds), sete (thirst) against sette (seven). Every consonant but h can double, and the vowel in front of it stays short."
+    "en": "a doubled consonant is really held longer, and it tells words apart: nonno (grandfather) against nono (ninth), cane (dog) against canne (reeds), sete (thirst) against sette (seven). Every consonant but h can double, and the vowel in front of it stays short.",
+    "sw": "konsonanti maradufu hushikiliwa kwa muda mrefu zaidi na hubadilisha maana: nonno (babu) / nono (wa tisa), cane (mbwa) / canne (mianzi), sete (kiu) / sette (saba). Kila konsonanti isipokuwa h inaweza kuongezwa mara mbili, na irabu ya mbele hubaki fupi.",
+    "uk": "подвоєна приголосна справді тягнеться довше (як в українських «ванна», «життя») і змінює значення: nonno (дідусь) / nono (девʼятий), cane (собака) / canne (очерет), sete (спрага) / sette (сім). Подвоюється кожна приголосна крім h."
    }
   },
   { "glyph": "b", "upper": "B", "name": "bi", "section": "letters", "ipa": "b", "example": "mouth" },
@@ -336,7 +452,9 @@
    "example": "tooth",
    "hints": {
     "de": "die Zungenspitze berührt die Zähne, nicht den Damm dahinter — dasselbe gilt für t, n und l",
-    "en": "the tongue tip touches the teeth, not the ridge behind them — the same goes for t, n and l"
+    "en": "the tongue tip touches the teeth, not the ridge behind them — the same goes for t, n and l",
+    "sw": "ncha ya ulimi hugusa meno, si fizi za nyuma — vivyo hivyo kwa t, n na l",
+    "uk": "кінчик язика торкається зубів, а не ясен — те саме для t, n та l (як в українській)"
    }
   },
   {
@@ -355,7 +473,9 @@
    "exampleText": "hanno",
    "hints": {
     "de": "immer stumm: hanno (sie haben) klingt genau wie anno (Jahr). Sie steht in ho, hai, ha, hanno, hinter c und g, um sie hart zu machen — und in Fremdwörtern wie hotel und hobby.",
-    "en": "always silent: hanno (they have) sounds exactly like anno (year). It appears in ho, hai, ha, hanno, after c and g to keep them hard — and in loanwords like hotel and hobby."
+    "en": "always silent: hanno (they have) sounds exactly like anno (year). It appears in ho, hai, ha, hanno, after c and g to keep them hard — and in loanwords like hotel and hobby.",
+    "sw": "haisikiki kamwe: hanno (wana) husikika sawa na anno (mwaka). Hutokea katika ho, hai, ha, hanno, baada ya c na g kuziweka ngumu — na katika maneno ya kigeni kama hotel na hobby.",
+    "uk": "завжди німа: hanno (мають) звучить точно як anno (рік). Пишеться у ho, hai, ha, hanno, після c і g, щоб лишались твердими, та в запозиченнях (hotel, hobby)."
    },
    "confusable": { "look": ["ch", "gh"] }
   },
@@ -368,7 +488,9 @@
    "example": "milk",
    "hints": {
     "de": "immer hell wie das l in Liebe — nie das dunkle l des Englischen in full",
-    "en": "always light and clear as in leaf — never the dark l of full or milk"
+    "en": "always light and clear as in leaf — never the dark l of full or milk",
+    "sw": "daima ni l safi na nyepesi kama katika leo na lala",
+    "uk": "завжди легке, ясне «л» (не тверде задньоязикове)"
    }
   },
   {
@@ -388,7 +510,9 @@
    "example": "snow",
    "hints": {
     "de": "vor c, g und q klingt sie wie ng in lange: banca, lungo, cinque",
-    "en": "before c, g and q it turns into the ng of sing: banca, lungo, cinque"
+    "en": "before c, g and q it turns into the ng of sing: banca, lungo, cinque",
+    "sw": "kabla ya c, g na q huwa kama ngʼ katika ngʼombe: banca, lungo, cinque",
+    "uk": "перед c, g та q звучить як задньоязиковий носовий «н» (перед самим «к/ґ»): banca, lungo, cinque"
    }
   },
   {
@@ -400,7 +524,9 @@
    "example": "father",
    "hints": {
     "de": "ohne Hauch — kein Luftstoß wie im deutschen Panne, eher wie das p in Spiel",
-    "en": "no puff of air — unlike English pie, more like the p after s in spin"
+    "en": "no puff of air — unlike English pie, more like the p after s in spin",
+    "sw": "bila pumzi kali — kama p ya kawaida katika paka",
+    "uk": "без придиху — чітке, сухе «п»"
    }
   },
   {
@@ -412,7 +538,9 @@
    "example": "water",
    "hints": {
     "de": "steht immer vor u und klingt kw: quattro, questo, quando; nach einem Vokal wird daraus cqu: acqua = „AK-kwa“. Achtung: cuore und scuola haben denselben Laut, aber cu.",
-    "en": "always stands before u and sounds kw: quattro, questo, quando; after a vowel it doubles as cqu: acqua = “AHK-kwah”. Watch out: cuore and scuola have that same sound spelled cu."
+    "en": "always stands before u and sounds kw: quattro, questo, quando; after a vowel it doubles as cqu: acqua = “AHK-kwah”. Watch out: cuore and scuola have that same sound spelled cu.",
+    "sw": "daima hukaa kabla ya u na kusikika kw (k + w ya watu): quattro, questo, quando; baada ya irabu huandikwa cqu: acqua = «AK-kwa». Tahadhari: cuore na scuola zina sauti ileile kwa cu.",
+    "uk": "завжди стоїть перед u і звучить «кв» (з губним «у»): quattro, questo, quando; після голосної подвоюється як cqu: acqua = «АК-ква». Увага: cuore і scuola мають той самий звук із cu."
    },
    "confusable": { "sound": ["c-hard", "ch", "k"] }
   },
@@ -425,7 +553,9 @@
    "example": "rice",
    "hints": {
     "de": "mit der Zungenspitze gerollt — nie das deutsche Rachen-r; doppeltes rr wird länger gerollt und unterscheidet Wörter: caro (teuer) gegen carro (Karren)",
-    "en": "rolled with the tip of the tongue — never the throaty English, French or German r; a double rr rolls longer and tells words apart: caro (dear) against carro (cart)"
+    "en": "rolled with the tip of the tongue — never the throaty English, French or German r; a double rr rolls longer and tells words apart: caro (dear) against carro (cart)",
+    "sw": "inazungushwa kwa ncha ya ulimi — rr maradufu huzungushwa zaidi na hutofautisha maneno: caro (mpendwa/ghali) / carro (mkokoteni)",
+    "uk": "розкотисте «р» кінчиком язика (як українське «р»); подвійне rr тягнеться довше: caro (дорогий) / carro (віз)"
    }
   },
   {
@@ -437,7 +567,9 @@
    "example": "tea",
    "hints": {
     "de": "ohne Hauch und an den Zähnen gebildet: tè klingt trocken wie das t in Stein",
-    "en": "no puff of air, and formed against the teeth: tè is a crisp “teh”, like the t after s in stop"
+    "en": "no puff of air, and formed against the teeth: tè is a crisp “teh”, like the t after s in stop",
+    "sw": "bila pumzi kali na kwenye meno — kama t ya kawaida katika tatu",
+    "uk": "без придиху, біля зубів — чітке «т»"
    }
   },
   {
@@ -449,7 +581,9 @@
    "example": "wind",
    "hints": {
     "de": "wie das deutsche w in Wasser — nie f wie in Vater: vento, vino, uva",
-    "en": "like the v in van: vento, vino, uva"
+    "en": "like the v in van: vento, vino, uva",
+    "sw": "kama v katika viatu: vento, vino, uva",
+    "uk": "як «в» у «вітер», «вино»: vento, vino, uva"
    },
    "confusable": { "sound": ["w"] }
   },
@@ -462,7 +596,9 @@
    "exampleText": "jeans",
    "hints": {
     "de": "gehört nicht zum italienischen Alphabet: jeans und jazz behalten das englische dsch, ältere italienische Namen sprechen sie wie j in ja: Jacopo = „Iacopo“",
-    "en": "not part of the Italian alphabet: jeans and jazz keep their English j, while older Italian names give it the y of yes: Jacopo = “Yacopo”"
+    "en": "not part of the Italian alphabet: jeans and jazz keep their English j, while older Italian names give it the y of yes: Jacopo = “Yacopo”",
+    "sw": "si ya alfabeti ya Kiitaliano: jeans na jazz huhifadhi j (jiko), wakati majina ya zamani ya Kiitaliano huitamka y (yai): Jacopo = «Yacopo»",
+    "uk": "не входить до італійської абетки: у jeans, jazz зберігається «дж», у давніх італійських іменах звучить «й»: Jacopo = «Якопо»"
    },
    "confusable": { "sound": ["g-soft"] }
   },
@@ -475,7 +611,9 @@
    "exampleText": "kiwi",
    "hints": {
     "de": "nur in Fremdwörtern: kiwi, karate, koala — den eigenen k-Laut schreibt Italienisch c oder ch",
-    "en": "only in loanwords: kiwi, karate, koala — Italian writes its own k sound as c or ch"
+    "en": "only in loanwords: kiwi, karate, koala — Italian writes its own k sound as c or ch",
+    "sw": "katika maneno ya kigeni pekee: kiwi, karate, koala — Kiitaliano huandika sauti yake ya k kwa c au ch",
+    "uk": "лише в запозиченнях: kiwi, karate, koala — власне «к» італійська пише як c або ch"
    },
    "confusable": { "sound": ["c-hard", "ch", "q"] }
   },
@@ -487,7 +625,9 @@
    "exampleText": "wifi",
    "hints": {
     "de": "nur in Fremdwörtern, und der Laut kommt aus der Herkunftssprache mit: wifi und weekend wie englisch w, würstel und water (die Toilette) wie deutsch w, also v",
-    "en": "only in loanwords, and the sound comes along from the source language: wifi and weekend keep the English w, while würstel and water (Italian for toilet) sound like a v"
+    "en": "only in loanwords, and the sound comes along from the source language: wifi and weekend keep the English w, while würstel and water (Italian for toilet) sound like a v",
+    "sw": "katika maneno ya kigeni pekee, na sauti hutoka lugha asili: wifi na weekend kama w ya watu, würstel na water (choo) kama v ya viatu",
+    "uk": "лише в запозиченнях, звук залежить від мови походження: wifi і weekend — губне «у/в», а würstel і water (туалет) — «в» як у «вітер»"
    },
    "confusable": { "sound": ["v"] }
   },
@@ -500,7 +640,9 @@
    "example": "taxi",
    "hints": {
     "de": "nur in Fremd- und Fachwörtern, gesprochen ks: taxi, extra, xilofono",
-    "en": "only in loanwords and technical terms, pronounced ks: taxi, extra, xilofono"
+    "en": "only in loanwords and technical terms, pronounced ks: taxi, extra, xilofono",
+    "sw": "katika maneno ya kigeni na ya kitaalamu pekee, hutamkwa ks: taxi, extra, xilofono",
+    "uk": "лише в запозиченнях і термінах, читається «кс»: taxi, extra, xilofono"
    }
   },
   {
@@ -512,7 +654,9 @@
    "exampleText": "yogurt",
    "hints": {
     "de": "nur in Fremdwörtern: am Wortanfang wie j in ja (yogurt, yoga), am Ende englischer Lehnwörter wie i (hobby, whisky); sie heißt auch i greca, das „griechische i“",
-    "en": "only in loanwords: at the start of a word it is the y of yes (yogurt, yoga), at the end of English loans it is an ee (hobby, whisky); it is also called i greca, the Greek i"
+    "en": "only in loanwords: at the start of a word it is the y of yes (yogurt, yoga), at the end of English loans it is an ee (hobby, whisky); it is also called i greca, the Greek i",
+    "sw": "katika maneno ya kigeni pekee: mwanzoni ni y ya yai (yogurt, yoga), mwishoni mwa maneno ya Kiingereza ni i (hobby, whisky); pia huitwa i greca",
+    "uk": "лише в запозиченнях: на початку — «й» (yogurt, yoga), у кінці англійських слів — «і» (hobby, whisky); зветься також i greca"
    },
    "confusable": { "look": ["i"] }
   }

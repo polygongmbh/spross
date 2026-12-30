@@ -3,11 +3,18 @@
   {
    "glyph": "a e i o u",
    "kind": "rule",
-   "context": { "de": "in jedem Wort", "en": "in every word" },
+   "context": {
+    "de": "in jedem Wort",
+    "en": "in every word",
+    "sw": "katika kila neno",
+    "uk": "у кожному слові"
+   },
    "example": "sugar",
    "hints": {
     "de": "Esperanto wird gelesen, wie es geschrieben steht: jeder Buchstabe klingt immer gleich, keiner ist stumm, keiner ändert sich nach seiner Stellung. Die fünf Vokale behalten ihren vollen Wert auch unbetont — nie ein Schwa wie das e in „bitte“ —, und jeder Vokal ist eine eigene Silbe. Betont wird immer die vorletzte: su-KE-ro, fa-mi-LI-o.",
-    "en": "Esperanto is read exactly as it is written: every letter always has the same value, none is silent, none changes with its position. The five vowels keep their full value even unstressed — never a schwa — and every vowel is a syllable of its own. The stress always falls on the second-to-last one: su-KE-ro, fa-mi-LI-o."
+    "en": "Esperanto is read exactly as it is written: every letter always has the same value, none is silent, none changes with its position. The five vowels keep their full value even unstressed — never a schwa — and every vowel is a syllable of its own. The stress always falls on the second-to-last one: su-KE-ro, fa-mi-LI-o.",
+    "sw": "Kiesperanto husomwa kama kinavyoandikwa: kila herufi ina sauti moja daima, hakuna iliyo kimya, na irabu tano huhifadhi sauti yake hata bila mkazo. Kila irabu ni silabi yake. Mkazo daima huanguka kwenye silabi ya pili kutoka mwisho (kama Kiswahili!): su-KE-ro, fa-mi-LI-o.",
+    "uk": "Есперанто читається точно як пишеться: кожна літера завжди має один звук, жодної німої, жодних змін від позиції. Пʼять голосних звучать чітко навіть без наголосу, і кожна утворює окремий склад. Наголос завжди на передостанньому складі: su-KE-ro, fa-mi-LI-o."
    }
   },
   {
@@ -18,7 +25,9 @@
    "example": "water",
    "hints": {
     "de": "immer offen wie das a in Vater — betont oder unbetont derselbe Laut",
-    "en": "always ah as in father — never the a of cat and never the ay of name"
+    "en": "always ah as in father — never the a of cat and never the ay of name",
+    "sw": "daima ni a safi kama katika baba",
+    "uk": "завжди відкрите чисте «а», як у «мама»"
    }
   },
   { "glyph": "b", "upper": "B", "name": "bo", "ipa": "b", "example": "bird" },
@@ -30,7 +39,9 @@
    "example": "onion",
    "hints": {
     "de": "wie z in Zahl — nie k und nie s: cepo klingt „tsepo“",
-    "en": "ts as in cats, even at the start of a word: cepo = “TSEH-po” — never k, never s"
+    "en": "ts as in cats, even at the start of a word: cepo = “TSEH-po” — never k, never s",
+    "sw": "t + s pamoja kama sauti moja, hata mwanzoni mwa neno: cepo = «tse-po» — kamwe si k wala s",
+    "uk": "«ц», як у «цукор», навіть на початку слова: cepo = «цепо» — ніколи не «к» і не «с»"
    },
    "confusable": { "look": ["ĉ"], "sound": ["ĉ", "s", "z"] }
   },
@@ -42,7 +53,9 @@
    "example": "room",
    "hints": {
     "de": "wie tsch in Tschüss — c mit Hut, ein eigener Buchstabe mit eigenem Platz im Wörterbuch",
-    "en": "like ch in church — c with a hat, and a letter in its own right"
+    "en": "like ch in church — c with a hat, and a letter in its own right",
+    "sw": "kama ch katika chumba — c yenye kofia, herufi yake kamili",
+    "uk": "як «ч» у «чай» — c із «дашком», окрема літера"
    },
    "confusable": { "sound": ["ŝ", "ĝ"] }
   },
@@ -52,7 +65,11 @@
    "name": "do",
    "ipa": "d",
    "example": "house",
-   "hints": { "de": "am Wortende bleibt es ein d: sed endet auf einem echten d, nie wie „set“" }
+   "hints": {
+    "de": "am Wortende bleibt es ein d: sed endet auf einem echten d, nie wie „set“",
+    "sw": "mwishoni mwa neno hubaki d (dawa): sed huishia kwa d halisi, si t, wala usiongeze irabu",
+    "uk": "у кінці слова лишається дзвінким «д» (як в українському «сад»): sed не оглушується до «т»"
+   }
   },
   {
    "glyph": "e",
@@ -62,7 +79,9 @@
    "example": "husband",
    "hints": {
     "de": "immer voll wie das e in Bett — auch am Wortende: bone endet auf einem echten e, nie auf dem stummen e von „Sonne“",
-    "en": "always the e of bed, never the ay of day and never a schwa: bone = “BO-neh”"
+    "en": "always the e of bed, never the ay of day and never a schwa: bone = “BO-neh”",
+    "sw": "daima ni e safi kama katika meza — hata mwishoni mwa neno: bone = «bo-ne»",
+    "uk": "завжди чисте «е», як у «небо» — навіть у кінці слова: bone = «боне»"
    }
   },
   { "glyph": "f", "upper": "F", "name": "fo", "ipa": "f", "example": "flower" },
@@ -74,7 +93,9 @@
    "example": "knee",
    "hints": {
     "de": "immer hart wie in geben — auch vor e und i: genuo = „ge-NU-o“",
-    "en": "always hard as in go, even before e and i: genuo = “geh-NOO-o” — never the g of gem"
+    "en": "always hard as in go, even before e and i: genuo = “geh-NOO-o” — never the g of gem",
+    "sw": "daima ni g ngumu kama katika gari, hata kabla ya e na i: genuo = «ge-NU-o» — kamwe si j ya jiko",
+    "uk": "завжди тверде «ґ», навіть перед e та i: genuo = «ґе-НУ-о» — ніколи не «дж»"
    },
    "confusable": { "look": ["ĝ"], "sound": ["ĝ"] }
   },
@@ -86,7 +107,9 @@
    "example": "bye",
    "hints": {
     "de": "wie dsch in Dschungel oder das g in Gin — g mit Hut",
-    "en": "like j in jam or the g in gin — g with a hat"
+    "en": "like j in jam or the g in gin — g with a hat",
+    "sw": "kama j katika jiko — g yenye kofia",
+    "uk": "як «дж» у «джем» — g із «дашком»"
    },
    "confusable": { "sound": ["ĵ"] }
   },
@@ -98,7 +121,9 @@
    "example": "dog",
    "hints": {
     "de": "immer gehaucht wie in Haus — ein h dehnt hier nie einen Vokal, und stumm ist es nie",
-    "en": "always a breathed h as in house — never silent, and never the throaty sound; that one is ĥ"
+    "en": "always a breathed h as in house — never silent, and never the throaty sound; that one is ĥ",
+    "sw": "daima ni h inayopumuliwa kama katika hapa — haikazi wala kurefusha irabu, na si ĥ ya kooni",
+    "uk": "завжди дзвінке придихове «г» (як у «гора», «ага») — ніколи не німа і не тверде «х» (це ĥ)"
    },
    "confusable": { "look": ["ĥ"], "sound": ["ĥ"] }
   },
@@ -110,7 +135,9 @@
    "exampleText": "eĥo",
    "hints": {
     "de": "wie ch in Bach — der seltenste Buchstabe; viele Wörter dürfen ihn heute durch k ersetzen: teĥniko = tekniko",
-    "en": "like ch in Scottish loch — the rarest letter; many words now allow a k instead: teĥniko = tekniko"
+    "en": "like ch in Scottish loch — the rarest letter; many words now allow a k instead: teĥniko = tekniko",
+    "sw": "sauti kavu kutoka kooni, kama gh ya ghali bila mtetemo (au kh ya kheri) — herufi adimu zaidi; maneno mengi sasa hukubali k badala yake: teĥniko = tekniko",
+    "uk": "тверде «х», як у «хата» — найрідкісніша літера; багато слів нині допускають «к»: teĥniko = tekniko"
    },
    "confusable": { "sound": ["k"] }
   },
@@ -122,7 +149,9 @@
    "example": "child",
    "hints": {
     "de": "immer gespannt wie das i in Kino — auch kurz und unbetont: infano = „in-FA-no“",
-    "en": "always ee as in machine, never the i of bit"
+    "en": "always ee as in machine, never the i of bit",
+    "sw": "daima ni i safi kama katika kiti, hata bila mkazo: infano = «in-FA-no»",
+    "uk": "завжди чітке «і», як у «ліс», ніколи не «и»: infano = «ін-ФА-но»"
    }
   },
   {
@@ -133,7 +162,9 @@
    "example": "year",
    "hints": {
     "de": "wie j in ja; nach einem Vokal der Nachklang wie in Mai — die Mehrzahl -oj klingt wie das „oi“ in Konvoi: vortoj",
-    "en": "like y in yes; after a vowel it is the glide of boy — the plural -oj is “oy”: vortoj = “VOR-toy”"
+    "en": "like y in yes; after a vowel it is the glide of boy — the plural -oj is “oy”: vortoj = “VOR-toy”",
+    "sw": "kama y katika yai (KAMWE si j ya jiko); baada ya irabu ni sauti ya kuunganisha — wingi -oj husikika «oi»: vortoj = «VOR-toi»",
+    "uk": "як «й» у «йод», «рай»; після голосної утворює дифтонг — множина -oj звучить «ой»: vortoj = «ВОР-той»"
    },
    "confusable": { "look": ["ĵ"], "sound": ["ĵ"] }
   },
@@ -145,7 +176,9 @@
    "example": "pajamas",
    "hints": {
     "de": "wie das J in Journal oder das g in Garage — j mit Hut",
-    "en": "like the s in measure or the g in mirage — j with a hat"
+    "en": "like the s in measure or the g in mirage — j with a hat",
+    "sw": "kama sh ya shule yenye sauti ya koo inayovuma (bila d ya jiko) — j yenye kofia",
+    "uk": "як «ж» у «жаба» — j із «дашком»"
    },
    "confusable": { "sound": ["ŝ"] }
   },
@@ -156,7 +189,11 @@
    "name": "lo",
    "ipa": "l",
    "example": "milk",
-   "hints": { "en": "always the clear l of leaf, never the dark l of full" },
+   "hints": {
+    "en": "always the clear l of leaf, never the dark l of full",
+    "sw": "daima ni l safi na nyepesi kama katika leo na lala",
+    "uk": "завжди легке, ясне «л» (не надто тверде)"
+   },
    "confusable": { "sound": ["r"] }
   },
   { "glyph": "m", "upper": "M", "name": "mo", "ipa": "m", "example": "hand" },
@@ -169,7 +206,9 @@
    "example": "eye",
    "hints": {
     "de": "immer ein volles, rundes o wie in rot — auch unbetont: nomo endet auf einem echten o, nie auf einem Schwa",
-    "en": "always a pure o as in more — never the “oh-oo” glide of go, and never reduced: nomo = “NO-mo”"
+    "en": "always a pure o as in more — never the “oh-oo” glide of go, and never reduced: nomo = “NO-mo”",
+    "sw": "daima ni o safi kama katika moto — hata bila mkazo: nomo = «NO-mo»",
+    "uk": "завжди чисте «о», як у «сон» — навіть без наголосу: nomo = «НО-мо»"
    }
   },
   { "glyph": "p", "upper": "P", "name": "po", "ipa": "p", "example": "bread" },
@@ -181,7 +220,9 @@
    "example": "rice",
    "hints": {
     "de": "mit der Zungenspitze gerollt wie im Italienischen — nie das deutsche Rachen-r, und am Wortende nie zu einem „a“ verschluckt",
-    "en": "a rolled tongue-tip r as in Spanish or Italian — never the English r, and always sounded, also at the end of a word"
+    "en": "a rolled tongue-tip r as in Spanish or Italian — never the English r, and always sounded, also at the end of a word",
+    "sw": "r inayozungushwa kwa ncha ya ulimi — hutamkwa daima, hata mwishoni mwa neno",
+    "uk": "розкотисте «р» кінчиком язика (як українське «р») — звучить завжди, навіть у кінці слова"
    }
   },
   {
@@ -192,7 +233,9 @@
    "example": "soap",
    "hints": {
     "de": "immer scharf wie das ß in Straße — nie stimmhaft wie das s in Sonne: sapo = „ßapo“",
-    "en": "always hissed like the s in sun — never the z-sound English gives it between vowels"
+    "en": "always hissed like the s in sun — never the z-sound English gives it between vowels",
+    "sw": "daima ni s kali kama katika saa — kamwe si z hata kati ya irabu",
+    "uk": "завжди глухе «с», як у «сіль» — ніколи не «з», навіть між голосними"
    },
    "confusable": { "look": ["ŝ"], "sound": ["ŝ", "z"] }
   },
@@ -202,7 +245,12 @@
    "name": "ŝo",
    "ipa": "ʃ",
    "example": "shoe",
-   "hints": { "de": "wie sch in Schuh — s mit Hut", "en": "like sh in shoe — s with a hat" }
+   "hints": {
+    "de": "wie sch in Schuh — s mit Hut",
+    "en": "like sh in shoe — s with a hat",
+    "sw": "kama sh katika shule — s yenye kofia",
+    "uk": "як «ш» у «школа» — s із «дашком»"
+   }
   },
   { "glyph": "t", "upper": "T", "name": "to", "ipa": "t", "example": "tea" },
   {
@@ -213,7 +261,9 @@
    "example": "city",
    "hints": {
     "de": "immer wie das u in Schule — nie ü und nie „ju“: universitato beginnt mit einem klaren u",
-    "en": "always oo as in moon — never the “yoo” of use: universitato starts “oo-”"
+    "en": "always oo as in moon — never the “yoo” of use: universitato starts “oo-”",
+    "sw": "daima ni u kama katika kuku — kamwe si «yu»: universitato huanza «u-»",
+    "uk": "завжди «у», як у «рука» — ніколи не «ю»: universitato починається з «у-»"
    }
   },
   {
@@ -223,12 +273,16 @@
    "ipa": "u̯",
    "context": {
     "de": "nur nach a und e, als zweiter Teil eines Zwielauts",
-    "en": "only after a or e, as the second half of a diphthong"
+    "en": "only after a or e, as the second half of a diphthong",
+    "sw": "baada ya a au e pekee, kama nusu ya pili ya jozi ya irabu",
+    "uk": "лише після a або e, як друга частина дифтонга"
    },
    "example": "car",
    "hints": {
     "de": "keine eigene Silbe: aŭ klingt wie au in Haus, eŭ wie e und u in einem Rutsch — und das Zeichen ist ein Bogen, kein Hut",
-    "en": "never a syllable of its own: aŭ is the ow of how, eŭ is “eh-oo” run together — and the mark is a breve, not a circumflex"
+    "en": "never a syllable of its own: aŭ is the ow of how, eŭ is “eh-oo” run together — and the mark is a breve, not a circumflex",
+    "sw": "kamwe si silabi yake: aŭ ni «au» katika silabi moja, eŭ ni «e-u» pamoja haraka — na alama ni upinde, si kofia",
+    "uk": "ніколи не окремий склад: aŭ звучить як «ау» / «ав» (як у «пауза» чи «мав»), eŭ — «еу» разом — і знак є дужкою, не «дашком»"
    },
    "confusable": { "look": ["u"], "sound": ["u", "v"] }
   },
@@ -240,7 +294,9 @@
    "example": "word",
    "hints": {
     "de": "wie das deutsche w in Wasser — nie wie das v in Vater: vorto = „worto“",
-    "en": "like v in van — the w sound belongs to ŭ"
+    "en": "like v in van — the w sound belongs to ŭ",
+    "sw": "kama v katika viatu — sauti ya w ni ya ŭ",
+    "uk": "як «в» у «вітер», «вино» — губне «у» належить ŭ"
    }
   },
   {
@@ -251,7 +307,9 @@
    "example": "nose",
    "hints": {
     "de": "stimmhaftes s wie in Rose — nie ts: der ts-Laut ist c",
-    "en": "like z in zoo — never ts; the ts sound is c"
+    "en": "like z in zoo — never ts; the ts sound is c",
+    "sw": "kama z katika zawadi — kamwe si ts; sauti ya ts ni c",
+    "uk": "як «з» у «зима» — ніколи не «ц»; звук «ц» — це c"
    }
   },
   {
@@ -260,7 +318,9 @@
    "exampleText": "Eĥoŝanĝo ĉiuĵaŭde",
    "hints": {
     "de": "Diese sechs Zeichen gibt es nur im Esperanto: fünf mit Hut und das ŭ mit Bogen. Jedes ist ein eigener Buchstabe und steht im Alphabet direkt hinter seinem Zwilling ohne Zeichen. Der Merksatz Eĥoŝanĝo ĉiuĵaŭde („Echowechsel jeden Donnerstag“) enthält alle sechs. Fehlen sie auf der Tastatur, behilft man sich im Netz mit cx, gx … (x-System) oder ch, gh … (h-System) — Eingabetricks, keine Schreibweisen: Spross erwartet den echten Buchstaben.",
-    "en": "These six belong to Esperanto alone: five hats and the ŭ with a breve. Each is a letter in its own right and stands in the alphabet right after its plain twin. The memory phrase Eĥoŝanĝo ĉiuĵaŭde (“an echo-change every Thursday”) carries all six. Where a keyboard cannot make them, people type cx, gx … (the x-system) or ch, gh … (the h-system) — input workarounds, not spellings: Spross wants the real letter."
+    "en": "These six belong to Esperanto alone: five hats and the ŭ with a breve. Each is a letter in its own right and stands in the alphabet right after its plain twin. The memory phrase Eĥoŝanĝo ĉiuĵaŭde (“an echo-change every Thursday”) carries all six. Where a keyboard cannot make them, people type cx, gx … (the x-system) or ch, gh … (the h-system) — input workarounds, not spellings: Spross wants the real letter.",
+    "sw": "Herufi hizi sita ni za Kiesperanto pekee: tano zenye kofia na ŭ yenye upinde. Kila moja ni herufi kamili inayofuata pacha wake kwenye alfabeti. Sentensi ya kukumbuka Eĥoŝanĝo ĉiuĵaŭde («mabadiliko ya mwangwi kila Alhamisi») ina zote sita. Kibodi ikikosa, watu huandika cx, gx … (mfumo wa x) au ch, gh … (mfumo wa h) — hizo ni mbinu za kuandika tu: Spross inataka herufi halisi.",
+    "uk": "Ці шість літер належать лише есперанто: пʼять із «дашком» і ŭ з дужкою. Кожна — окрема літера в абетці одразу після свого простого двійника. Фраза-підказка Eĥoŝanĝo ĉiuĵaŭde («зміна луни щочетверга») містить усі шість. Без потрібної клавіатури пишуть cx, gx … (x-система) або ch, gh … (h-система) — це лише спосіб набору, а Spross очікує справжню літеру."
    }
   },
   {
@@ -268,7 +328,9 @@
    "kind": "rule",
    "hints": {
     "de": "Diese vier gehören nicht zum Alphabet — es hat 28 Buchstaben und keine Ausnahmen. Man trifft sie nur in Formeln, in nicht angepassten Fremdnamen und als Notbehelf im x-System; sonst werden Namen umgeschrieben: Ŝekspiro, Nov-Jorko.",
-    "en": "These four are not in the alphabet — 28 letters, no exceptions. You meet them only in formulas, in foreign names left unadapted, and as the x-system workaround; otherwise names get respelled: Ŝekspiro, Nov-Jorko."
+    "en": "These four are not in the alphabet — 28 letters, no exceptions. You meet them only in formulas, in foreign names left unadapted, and as the x-system workaround; otherwise names get respelled: Ŝekspiro, Nov-Jorko.",
+    "sw": "Herufi hizi nne hazipo katika alfabeti — ina herufi 28 bila vighairi. Hupatikana tu katika fomula, majina ya kigeni ambayo hayajabadilishwa, na mfumo wa x; vinginevyo majina huandikwa upya: Ŝekspiro, Nov-Jorko.",
+    "uk": "Цих чотирьох немає в абетці — у ній 28 літер без винятків. Вони трапляються лише у формулах, неадаптованих іншомовних іменах та в x-системі; інакше імена переписують: Ŝekspiro, Nov-Jorko."
    }
   }
  ]
