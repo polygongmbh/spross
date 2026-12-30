@@ -7,7 +7,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 - Italian dates: make date patterns elision-aware in kern so dayMonth reveals teach `l'otto` / `l'undici marzo` instead of `il otto` / `il undici marzo` (`catalog/dates/it.json`).
 - ~29 component-free non-greeting phrases (`im-tired`, `wash-your-hands`, `i-love-you`, …): treat genuine everyday chunks as building blocks,
   and author the missing word or move the phrase via `scripts/catalog-move.py` only where the base word belongs in the curriculum.
-- Drop the unused `CountryAtlas.notes` field (no `catalog/countries/*.json` authors `notes`).
 - Culture-bound concepts carry a loan only in their own language: audit the rest like `eating/ugali` (sw + de Maisbrei only) and `food/cassava` (sw, en, es, fr only) — every other language gets a native word or no realization, never a transliteration that teaches nothing.
 - sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
 - uk leaves the `meeting-is-at` clock frame unrealized until a `зустріч` card exists for `PhraseVocabAuditTests`.

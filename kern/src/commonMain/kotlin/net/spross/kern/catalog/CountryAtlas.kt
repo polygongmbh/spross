@@ -43,8 +43,6 @@ data class CountryName(
     val grammar: Map<String, String> = emptyMap(),
     /** The person noun — every country carries one; the triple is country/nationality/language. */
     val nationality: NationalityName,
-    /** Keyed by explanation language, as a realization's notes are; no fallback. */
-    val notes: Map<Language, String> = emptyMap(),
 )
 
 /** What someone from a country is CALLED, with its accept-only gender alternates. */

@@ -35,7 +35,7 @@ no `atlas.json`, no drill; a language without `countries/<lang>.json` has no atl
 - `nationality` is REQUIRED — each entry teaches the triple
   **country, nationality, language**: "Germany, being a German, speaking German".
   The masculine is `text` and the feminine an `accepts` entry; a common-gender word (es *belga*) carries none.
-- `grammar` and `notes` follow the realization schema.
+- `grammar` follows the realization schema.
 
 Every country is realized in **every** declared language, and every manifest language is
 named by every declared language — `CountryAtlasLintTest` holds both, plus the slugs'

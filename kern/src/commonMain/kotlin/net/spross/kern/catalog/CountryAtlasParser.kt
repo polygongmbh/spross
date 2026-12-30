@@ -16,7 +16,7 @@ import net.spross.kern.model.Language
 internal object CountryAtlasParser {
     private val SLUG_PATTERN = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
     private val CODE_PATTERN = Regex("^[a-z]{2,3}$")
-    private val NAME_KEYS = setOf("text", "accepts", "grammar", "nationality", "notes")
+    private val NAME_KEYS = setOf("text", "accepts", "grammar", "nationality")
 
     /** The authored range; tier 1 is derived per profile and must never stand in a file. */
     private const val MIN_TIER = 2
@@ -62,25 +62,18 @@ internal object CountryAtlasParser {
 
     /**
      * `catalog/countries/<lang>.json` → slug → name. [known] bounds the keys: a slug the
-     * manifest never lists would be a file nobody reads, and [declared] bounds the note
-     * readers exactly as a realization's do.
+     * manifest never lists would be a file nobody reads.
      */
     fun parseNames(
         path: String,
         text: String,
         known: Set<String>,
-        declared: Set<Language>,
     ): Map<String, CountryName> {
         val root = parseJson(path, text).obj(path, "root")
         return root.entries.associate { (slug, el) ->
             if (slug !in known) parseError(path, "\"$slug\" is not a country the atlas lists")
             val o = el.obj(path, slug)
             o.rejectUnknownKeys(path, slug, NAME_KEYS)
-            val notes = o.stringMap(path, slug, "notes")
-            for ((reader, note) in notes) {
-                if (reader !in declared) parseError(path, "$slug: note for undeclared language \"$reader\"")
-                if (note.isBlank()) parseError(path, "$slug: blank note.$reader")
-            }
             val nationality = o["nationality"]?.obj(path, "$slug.nationality")
                 ?: parseError(path, "$slug: missing \"nationality\"")
             nationality.rejectUnknownKeys(path, "$slug.nationality", setOf("text", "accepts"))
@@ -92,7 +85,6 @@ internal object CountryAtlasParser {
                     text = nationality.trimmedString(path, "$slug.nationality", "text"),
                     accepts = accepts(path, "$slug.nationality", nationality),
                 ),
-                notes = notes,
             )
         }
     }

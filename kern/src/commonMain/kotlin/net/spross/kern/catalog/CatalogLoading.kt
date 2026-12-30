@@ -45,7 +45,7 @@ internal fun loadCatalog(source: CatalogSource): Catalog {
     val countryNames = languages.keys.mapNotNull { lang ->
         val path = "countries/$lang.json"
         source.read(path)?.let {
-            lang to CountryAtlasParser.parseNames(path, it, countrySlugs, languages.keys)
+            lang to CountryAtlasParser.parseNames(path, it, countrySlugs)
         }
     }.toMap()
     // why: read through the RAW source, like the atlas — a calendar name drills, it
