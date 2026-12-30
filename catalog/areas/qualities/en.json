@@ -72,6 +72,7 @@
   "flat": { "text": "flat" },
   "a-lot-of-water": { "text": "a lot of water" },
   "safe": { "text": "safe" },
-  "peaceful": { "text": "peaceful" }
+  "peaceful": { "text": "peaceful" },
+  "a-new-book": { "text": "A new book." }
  }
 }

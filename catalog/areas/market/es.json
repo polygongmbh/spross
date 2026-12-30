@@ -28,6 +28,8 @@
    "text": "¿Puede bajar un poco el precio?",
    "accepts": ["¿Me lo deja un poco más barato?"],
    "orders": ["¿Puede bajar el precio un poco?"]
-  }
+  },
+  "fresh-vegetables": { "text": "Verduras frescas." },
+  "ripe-fruit": { "text": "Fruta madura." }
  }
 }

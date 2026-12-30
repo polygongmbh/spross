@@ -22,7 +22,7 @@
   "to-iron": { "text": "kupiga pasi" },
   "tired": {
    "text": "-chovu",
-   "teaches": ["mchovu", "wachovu"],
+   "forms": { "1": "mchovu", "2": "wachovu" },
    "notes": {
     "sw": "Nimechoka = nina uchovu · mtu mchovu, watu wachovu",
     "de": "im Alltag sagt man meist das Verb: Nimechoka = ich bin müde."

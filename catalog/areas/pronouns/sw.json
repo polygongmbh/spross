@@ -12,20 +12,23 @@
   "they": { "text": "wao", "notes": { "sw": "wa- (wa-nasikia) na -wa- (ni-na-wa-sikia)." } },
   "my": {
    "text": "-angu",
-   "teaches": ["wangu", "yangu", "langu", "changu", "zangu", "vyangu"],
+   "forms": { "1": "wangu", "5": "langu", "7": "changu", "8": "vyangu", "9": "yangu", "10": "zangu" },
    "notes": { "sw": "jina langu, lugha yangu, kitanda changu, mji wangu." }
   },
   "your": {
    "text": "-ako",
-   "teaches": ["wako", "yako", "lako", "chako", "zako", "vyako"],
+   "forms": { "1": "wako", "5": "lako", "7": "chako", "8": "vyako", "9": "yako", "10": "zako" },
    "notes": { "sw": "jina lako, nchi yako, kitanda chako, mji wako." }
   },
   "his": {
    "text": "-ake",
-   "teaches": ["wake", "yake", "lake", "chake", "zake", "vyake"],
+   "forms": { "1": "wake", "5": "lake", "7": "chake", "8": "vyake", "9": "yake", "10": "zake" },
    "notes": { "sw": "mama yake, jina lake, kitanda chake." }
   },
-  "her": { "text": "-ake", "teaches": ["wake", "yake", "lake", "chake", "zake", "vyake"] },
+  "her": {
+   "text": "-ake",
+   "forms": { "1": "wake", "5": "lake", "7": "chake", "8": "vyake", "9": "yake", "10": "zake" }
+  },
   "something": { "text": "kitu" },
   "nothing": { "text": "hakuna kitu" },
   "everything": { "text": "kila kitu" },
@@ -37,12 +40,12 @@
   "anyone": { "text": "yeyote" },
   "our": {
    "text": "-etu",
-   "teaches": ["wetu", "yetu", "letu", "chetu", "zetu", "vyetu"],
+   "forms": { "1": "wetu", "5": "letu", "7": "chetu", "8": "vyetu", "9": "yetu", "10": "zetu" },
    "notes": { "sw": "jina letu, lugha yetu, kitanda chetu, mji wetu." }
   },
   "your-plural": {
    "text": "-enu",
-   "teaches": ["wenu", "yenu", "lenu", "chenu", "zenu", "vyenu"],
+   "forms": { "1": "wenu", "5": "lenu", "7": "chenu", "8": "vyenu", "9": "yenu", "10": "zenu" },
    "notes": { "sw": "jina lenu, lugha yenu, kitanda chenu, mji wenu." }
   },
   "this": {

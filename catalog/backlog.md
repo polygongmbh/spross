@@ -4,18 +4,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 ## Ready to build
 
-- sw class agreement is only partly tagged: the `-zuri`-style stems still list their agreement forms as untagged `teaches`, and `wa`/`ya` agreements (`wa kutosha`, `wa pili`) stay `accepts` — tag them with their class (`forms`, `catalog/README.md`) for future agreement-built phrases.
-- Alphabet hints and contexts carry de+en only (`catalog/alphabet/*.json`), so a sw- or
-  uk-reading learner — both already selectable as source — meets unhinted rows, and each
-  needs its own hint pass rather than a translation of the English: the German pivot prose
-  for de is parked in the drafts' notes, while sw needs authoring from scratch (sw `j` is /ɟ/,
-  so the en "y in yes" anchor is wrong).
-- Swahili concord is taught by note, not exposure: 26 stem entries (`text` opening with `-`)
-  across `colors`, `degree`, `desk`, `illness`, `market`, `qualities`, `questions` and `time`
-  carry the rule in different wordings and 11 carry nothing, so turning them into phrases the
-  way `colors/a-white-car` does (a `concepts.json` entry with emoji and `components` plus a
-  realization in all eight language files) is a content project.
-
 ## Questions for the owner
 
 - Rule on the five cross-cutting es calls in `data/orchestration/audio-langs-2026-07/es-content/final/REPORT.md` §5 C (external workspace) — C2 `desk/internet` without `article`, C3 cross-gender synonyms under the wrong article tint, C6 `accepts` as a demotion bucket, C7 Tatoeba-verbatim strings, C8 cross-area accept-set overlaps: how does each go?
@@ -48,3 +36,5 @@ Neighbors: app and code issues `../docs/backlog.md`.
   `swahiliNounClass` prefixes a cardinal stem where an ordinal's `-a` concord belongs to the
   frame — ordinals are drilled bare meanwhile, and Swahili cannot
   drill them at all.
+- Once `qualities` is split (now at 50/50): concord phrases for its remaining Swahili dashed stems (`-zuri`, `-baya`, `-kubwa`, `-dogo`, `-refu`, `-fupi`, `-zito`, `-epesi`, `-gumu`, `-kali`, `-ingine`, `-tupu`, `-kavu`, `-rembo`, `-zima`, `-changa`, `-bovu`).
+- Once `UkrainianNumbers.kt` carries U+0301 stress marks: minute and cardinal numerals inside Ukrainian clock readings (`двадцять`, `тридцять`, `сорок`, `сімнадцять`) will carry stress too.

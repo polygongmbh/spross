@@ -46,6 +46,7 @@
   "i-have-no-time": { "text": "I have no time." },
   "two-in-the-afternoon": { "text": "two in the afternoon" },
   "nine-am-sharp": { "text": "nine a.m. sharp" },
-  "next-week": { "text": "next week" }
+  "next-week": { "text": "next week" },
+  "the-last-day": { "text": "The last day." }
  }
 }

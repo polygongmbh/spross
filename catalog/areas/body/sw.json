@@ -49,11 +49,22 @@
   "nipple": { "text": "chuchu", "grammar": { "plural": "=", "class": "N" } },
   "tall": {
    "text": "-refu",
-   "teaches": ["ndefu", "mrefu", "warefu", "kirefu", "virefu", "marefu", "mirefu"]
+   "forms": {
+    "1": "mrefu",
+    "2": "warefu",
+    "4": "mirefu",
+    "6": "marefu",
+    "7": "kirefu",
+    "8": "virefu",
+    "9": "ndefu"
+   }
   },
-  "thin": { "text": "-embamba", "teaches": ["mwembamba", "wembamba"] },
-  "fat": { "text": "-nene", "teaches": ["mnene", "wanene"] },
-  "ugly": { "text": "-baya", "teaches": ["mbaya", "wabaya", "kibaya", "vibaya", "mabaya", "mibaya"] },
+  "thin": { "text": "-embamba", "forms": { "1": "mwembamba", "2": "wembamba" } },
+  "fat": { "text": "-nene", "forms": { "1": "mnene", "2": "wanene" } },
+  "ugly": {
+   "text": "-baya",
+   "forms": { "1": "mbaya", "2": "wabaya", "4": "mibaya", "6": "mabaya", "7": "kibaya", "8": "vibaya" }
+  },
   "beard": { "text": "ndevu", "grammar": { "plural": "=", "class": "U" } },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },

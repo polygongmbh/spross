@@ -5,15 +5,42 @@
   "color": { "text": "rangi", "grammar": { "plural": "=", "class": "N" } },
   "white": {
    "text": "-eupe",
-   "teaches": ["nyeupe", "mweupe", "weupe", "cheupe", "vyeupe", "jeupe", "meupe", "myeupe"]
+   "forms": {
+    "1": "mweupe",
+    "2": "weupe",
+    "4": "myeupe",
+    "5": "jeupe",
+    "6": "meupe",
+    "7": "cheupe",
+    "8": "vyeupe",
+    "9": "nyeupe"
+   }
   },
   "black": {
    "text": "-eusi",
-   "teaches": ["nyeusi", "mweusi", "weusi", "cheusi", "vyeusi", "jeusi", "meusi", "myeusi"]
+   "forms": {
+    "1": "mweusi",
+    "2": "weusi",
+    "4": "myeusi",
+    "5": "jeusi",
+    "6": "meusi",
+    "7": "cheusi",
+    "8": "vyeusi",
+    "9": "nyeusi"
+   }
   },
   "red": {
    "text": "-ekundu",
-   "teaches": ["nyekundu", "mwekundu", "wekundu", "chekundu", "vyekundu", "jekundu", "mekundu", "myekundu"]
+   "forms": {
+    "1": "mwekundu",
+    "2": "wekundu",
+    "4": "myekundu",
+    "5": "jekundu",
+    "6": "mekundu",
+    "7": "chekundu",
+    "8": "vyekundu",
+    "9": "nyekundu"
+   }
   },
   "blue": { "text": "buluu", "accepts": ["bluu", "samawati"] },
   "green": { "text": "kijani", "accepts": ["kijani kibichi"] },
@@ -23,6 +50,7 @@
   "purple": { "text": "zambarau" },
   "what-color-is-it": { "text": "Ni rangi gani?", "accepts": ["Hii ni rangi gani?"] },
   "a-white-car": { "text": "Gari jeupe." },
-  "the-red-one": { "text": "Ile nyekundu, tafadhali.", "accepts": ["Nyekundu, tafadhali."] }
+  "the-red-one": { "text": "Ile nyekundu, tafadhali.", "accepts": ["Nyekundu, tafadhali."] },
+  "a-black-bag": { "text": "Mfuko mweusi." }
  }
 }

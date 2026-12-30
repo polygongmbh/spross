@@ -28,5 +28,8 @@
  { "slug": "more-or-less", "kind": "phrase", "components": ["more", "less"], "emoji": "⚖️" },
  { "slug": "i-am-always-there", "kind": "phrase", "components": ["always"], "emoji": "🙋" },
  { "slug": "hang-it-higher", "kind": "phrase", "emoji": "⬆️", "components": ["higher"] },
- { "slug": "is-that-enough", "kind": "phrase", "components": ["enough"] }
+ { "slug": "is-that-enough", "kind": "phrase", "components": ["enough"] },
+ { "slug": "all-the-people", "kind": "phrase", "emoji": "👥", "components": ["all"] },
+ { "slug": "most-days", "kind": "phrase", "components": ["most"] },
+ { "slug": "a-few-words", "kind": "phrase", "components": ["few"] }
 ]

@@ -11,12 +11,13 @@
   "which": { "text": "gani", "notes": { "sw": "neno gani? habari gani? shida gani?" } },
   "how-many": {
    "text": "-ngapi",
-   "teaches": ["wangapi", "vingapi", "mangapi", "mingapi"],
+   "forms": { "2": "wangapi", "4": "mingapi", "6": "mangapi", "8": "vingapi" },
    "notes": { "sw": "maneno mangapi? shida ngapi?" }
   },
   "where-are-they": { "text": "Wako wapi?" },
   "who-is-there": { "text": "Nani yuko pale?" },
   "when-does-it-start": { "text": "Inaanza lini?" },
-  "what-time-is-it": { "text": "Saa ngapi?" }
+  "what-time-is-it": { "text": "Saa ngapi?" },
+  "how-many-people": { "text": "Watu wangapi?" }
  }
 }

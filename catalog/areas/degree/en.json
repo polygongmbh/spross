@@ -43,6 +43,9 @@
   "more-or-less": { "text": "more or less" },
   "i-am-always-there": { "text": "I'm always there for you.", "accepts": ["I am always there for you."] },
   "hang-it-higher": { "text": "Hang it higher." },
-  "is-that-enough": { "text": "Is that enough?" }
+  "is-that-enough": { "text": "Is that enough?" },
+  "all-the-people": { "text": "All the people." },
+  "most-days": { "text": "Most days." },
+  "a-few-words": { "text": "A few words." }
  }
 }

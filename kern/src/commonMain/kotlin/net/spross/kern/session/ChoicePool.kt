@@ -61,7 +61,7 @@ class ChoicePool internal constructor(
     private fun options(cards: List<Card>, side: (Card) -> Realization) = cards.map { it.id to option(it, side(it)) }
 
     private fun option(card: Card, side: Realization): MultipleChoice.Option {
-        val forms = MultipleChoice.offeredForms(side.text, side.teaches)
+        val forms = MultipleChoice.offeredForms(side.text, side.teaches + side.forms.map { it.text })
         val form = rotatedForm(card.id, forms, reviewCounts[card.id] ?: 0)
         return MultipleChoice.Option(
             text = MultipleChoice.optionForm(form, card.kind, citationPrefixes[side.lang].orEmpty()),

@@ -31,6 +31,9 @@
   "more-or-less": { "text": "más o menos" },
   "i-am-always-there": { "text": "Siempre estoy aquí para ti.", "accepts": ["Siempre estoy ahí para ti."] },
   "hang-it-higher": { "text": "Cuélguelo más alto.", "accepts": ["Cuélgalo más alto."] },
-  "is-that-enough": { "text": "¿Eso es suficiente?", "orders": ["¿Es eso suficiente?"] }
+  "is-that-enough": { "text": "¿Eso es suficiente?", "orders": ["¿Es eso suficiente?"] },
+  "all-the-people": { "text": "Todas las personas." },
+  "most-days": { "text": "La mayoría de los días." },
+  "a-few-words": { "text": "Unas pocas palabras.", "accepts": ["Pocas palabras."] }
  }
 }

@@ -10,5 +10,6 @@
  { "slug": "where-are-they", "kind": "phrase", "emoji": "🔍", "components": ["where"] },
  { "slug": "who-is-there", "kind": "phrase", "emoji": "🚪", "components": ["who"] },
  { "slug": "when-does-it-start", "kind": "phrase", "emoji": "⏰", "components": ["when"] },
- { "slug": "what-time-is-it", "kind": "phrase", "emoji": "🕐", "components": ["how-many"] }
+ { "slug": "what-time-is-it", "kind": "phrase", "emoji": "🕐", "components": ["how-many"] },
+ { "slug": "how-many-people", "kind": "phrase", "emoji": "👥", "components": ["how-many"] }
 ]

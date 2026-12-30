@@ -41,6 +41,9 @@
    "notes": { "eo": "-ig- = fari tia: klara → klarigi · Pendigu ĝin pli alte!" },
    "orders": ["Pli alte pendigu ĝin."]
   },
-  "is-that-enough": { "text": "Ĉu tio sufiĉas?" }
+  "is-that-enough": { "text": "Ĉu tio sufiĉas?" },
+  "all-the-people": { "text": "Ĉiuj homoj." },
+  "most-days": { "text": "Plej multaj tagoj." },
+  "a-few-words": { "text": "Kelkaj vortoj." }
  }
 }

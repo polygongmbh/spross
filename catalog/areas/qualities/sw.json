@@ -4,50 +4,135 @@
  "words": {
   "good": {
    "text": "-zuri",
-   "teaches": ["nzuri", "mzuri", "wazuri", "kizuri", "vizuri", "mazuri", "mizuri"],
+   "forms": {
+    "1": "mzuri",
+    "2": "wazuri",
+    "4": "mizuri",
+    "6": "mazuri",
+    "7": "kizuri",
+    "8": "vizuri",
+    "9": "nzuri"
+   },
    "notes": {
     "sw": "mji mzuri · kitanda kizuri · meza nzuri",
     "de": "Adjektive bekommen die Vorsilbe der Nomenklasse: mtu mzuri, kitu kizuri, nyumba nzuri. Bei einer Person heißt mzuri oft hübsch, nicht nur gut."
    }
   },
-  "bad": { "text": "-baya", "teaches": ["mbaya", "wabaya", "kibaya", "vibaya", "mabaya", "mibaya"] },
-  "big": { "text": "-kubwa", "teaches": ["mkubwa", "wakubwa", "kikubwa", "vikubwa", "makubwa", "mikubwa"] },
+  "bad": {
+   "text": "-baya",
+   "forms": { "1": "mbaya", "2": "wabaya", "4": "mibaya", "6": "mabaya", "7": "kibaya", "8": "vibaya" }
+  },
+  "big": {
+   "text": "-kubwa",
+   "forms": { "1": "mkubwa", "2": "wakubwa", "4": "mikubwa", "6": "makubwa", "7": "kikubwa", "8": "vikubwa" }
+  },
   "small": {
    "text": "-dogo",
-   "teaches": ["ndogo", "mdogo", "wadogo", "kidogo", "vidogo", "madogo", "midogo"]
+   "forms": {
+    "1": "mdogo",
+    "2": "wadogo",
+    "4": "midogo",
+    "6": "madogo",
+    "7": "kidogo",
+    "8": "vidogo",
+    "9": "ndogo"
+   }
   },
   "much": {
    "text": "-ingi",
-   "teaches": ["nyingi", "wengi", "mengi", "vingi", "mingi", "mwingi", "kingi"],
+   "forms": {
+    "1": "mwingi",
+    "2": "wengi",
+    "4": "mingi",
+    "6": "mengi",
+    "7": "kingi",
+    "8": "vingi",
+    "9": "nyingi"
+   },
    "notes": { "sw": "maji mengi · maneno mengi · lugha nyingi" }
   },
-  "new": { "text": "-pya", "teaches": ["mpya", "wapya", "jipya", "kipya", "vipya", "mapya", "mipya"] },
+  "new": {
+   "text": "-pya",
+   "forms": {
+    "1": "mpya",
+    "2": "wapya",
+    "4": "mipya",
+    "5": "jipya",
+    "6": "mapya",
+    "7": "kipya",
+    "8": "vipya"
+   }
+  },
   "old": {
    "text": "-zee",
-   "teaches": ["-kuukuu", "mzee", "wazee", "mkuukuu", "kikuukuu", "vikuukuu", "makuukuu", "mikuukuu"],
+   "teaches": ["-kuukuu"],
    "accepts": ["kuukuu"],
+   "forms": {
+    "1": "mzee",
+    "2": "wazee",
+    "3": "mkuukuu",
+    "4": "mikuukuu",
+    "6": "makuukuu",
+    "7": "kikuukuu",
+    "8": "vikuukuu"
+   },
    "notes": { "sw": "mzee, wazee · kitu kikuukuu, vitu vikuukuu" }
   },
   "slow": { "text": "polepole" },
   "fast": { "text": "haraka", "notes": { "sw": "Fanya haraka! · jibu la haraka" } },
   "long": {
    "text": "-refu",
-   "teaches": ["ndefu", "mrefu", "warefu", "kirefu", "virefu", "marefu", "mirefu"],
+   "forms": {
+    "1": "mrefu",
+    "2": "warefu",
+    "4": "mirefu",
+    "6": "marefu",
+    "7": "kirefu",
+    "8": "virefu",
+    "9": "ndefu"
+   },
    "notes": { "sw": "mtu mrefu · sentensi ndefu · kitanda kirefu" }
   },
-  "short": { "text": "-fupi", "teaches": ["mfupi", "wafupi", "kifupi", "vifupi", "mafupi", "mifupi"] },
+  "short": {
+   "text": "-fupi",
+   "forms": { "1": "mfupi", "2": "wafupi", "4": "mifupi", "6": "mafupi", "7": "kifupi", "8": "vifupi" }
+  },
   "heavy": {
    "text": "-zito",
-   "teaches": ["nzito", "mzito", "wazito", "kizito", "vizito", "mazito", "mizito"]
+   "forms": {
+    "1": "mzito",
+    "2": "wazito",
+    "4": "mizito",
+    "6": "mazito",
+    "7": "kizito",
+    "8": "vizito",
+    "9": "nzito"
+   }
   },
   "lightweight": {
    "text": "-epesi",
-   "teaches": ["nyepesi", "mwepesi", "wepesi", "chepesi", "vyepesi", "mepesi", "myepesi"],
+   "forms": {
+    "1": "mwepesi",
+    "2": "wepesi",
+    "4": "myepesi",
+    "6": "mepesi",
+    "7": "chepesi",
+    "8": "vyepesi",
+    "9": "nyepesi"
+   },
    "notes": { "sw": "kitanda chepesi, sentensi nyepesi" }
   },
   "difficult": {
    "text": "-gumu",
-   "teaches": ["ngumu", "mgumu", "wagumu", "kigumu", "vigumu", "magumu", "migumu"],
+   "forms": {
+    "1": "mgumu",
+    "2": "wagumu",
+    "4": "migumu",
+    "6": "magumu",
+    "7": "kigumu",
+    "8": "vigumu",
+    "9": "ngumu"
+   },
    "notes": { "sw": "swali gumu, lugha ngumu, kitanda kigumu" }
   },
   "easy": { "text": "rahisi", "notes": { "sw": "swali rahisi · rahisi pia ni bei ndogo" } },
@@ -57,10 +142,13 @@
   "clean-adj": { "text": "safi", "notes": { "sw": "maji safi, nyumba safi · Safi! = vizuri!" } },
   "sharp": {
    "text": "-kali",
-   "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"],
+   "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" },
    "notes": { "sw": "mtu mkali · sauti kali", "de": "gilt auch für Menschen (streng): mwalimu mkali." }
   },
-  "spicy": { "text": "-kali", "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"] },
+  "spicy": {
+   "text": "-kali",
+   "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" }
+  },
   "available": {
    "text": "kupatikana",
    "accepts": ["patikana"],
@@ -71,12 +159,23 @@
   },
   "other": {
    "text": "-ingine",
-   "teaches": ["nyingine", "mwingine", "wengine", "kingine", "vingine", "mengine", "mingine"],
+   "forms": {
+    "1": "mwingine",
+    "2": "wengine",
+    "4": "mingine",
+    "6": "mengine",
+    "7": "kingine",
+    "8": "vingine",
+    "9": "nyingine"
+   },
    "notes": { "sw": "neno jingine · meza nyingine · maji mengine = maji zaidi" }
   },
   "hot": { "text": "moto" },
   "cold-adj": { "text": "baridi", "notes": { "sw": "maji baridi, usiku baridi · Leo ni baridi." } },
-  "empty": { "text": "-tupu", "teaches": ["mtupu", "watupu", "kitupu", "vitupu", "matupu", "mitupu"] },
+  "empty": {
+   "text": "-tupu",
+   "forms": { "1": "mtupu", "2": "watupu", "4": "mitupu", "6": "matupu", "7": "kitupu", "8": "vitupu" }
+  },
   "full": {
    "text": "kujaa",
    "accepts": ["jaa", "imejaa", "limejaa", "umejaa"],
@@ -86,44 +185,60 @@
    }
   },
   "dirty": { "text": "chafu" },
-  "dry": { "text": "-kavu", "teaches": ["mkavu", "wakavu", "kikavu", "vikavu", "makavu", "mikavu"] },
+  "dry": {
+   "text": "-kavu",
+   "forms": { "1": "mkavu", "2": "wakavu", "4": "mikavu", "6": "makavu", "7": "kikavu", "8": "vikavu" }
+  },
   "pretty": {
    "text": "-zuri",
-   "teaches": ["nzuri", "mzuri", "wazuri", "kizuri", "vizuri", "mazuri", "mizuri"]
+   "forms": {
+    "1": "mzuri",
+    "2": "wazuri",
+    "4": "mizuri",
+    "6": "mazuri",
+    "7": "kizuri",
+    "8": "vizuri",
+    "9": "nzuri"
+   }
   },
   "beautiful": {
    "text": "-rembo",
-   "teaches": ["mrembo", "warembo", "mirembo", "kirembo", "virembo", "marembo"],
+   "forms": { "1": "mrembo", "2": "warembo", "4": "mirembo", "6": "marembo", "7": "kirembo", "8": "virembo" },
    "notes": { "sw": "mtu mrembo, nyumba nzuri · urembo = pambo, uzuri" }
   },
   "health": { "text": "afya", "grammar": { "class": "N" } },
   "healthy": {
    "text": "-zima",
-   "teaches": ["mzima", "wazima", "nzima"],
+   "forms": { "1": "mzima", "2": "wazima", "9": "nzima" },
    "notes": { "sw": "mzima = mwenye afya · nyumba nzima = nyumba yote" }
   },
   "firm": { "text": "imara", "notes": { "sw": "nyumba imara, msimamo imara, afya imara" } },
   "liquid": { "text": "majimaji" },
-  "young": { "text": "-changa", "teaches": ["mchanga", "wachanga", "kichanga", "vichanga"] },
+  "young": {
+   "text": "-changa",
+   "forms": { "1": "mchanga", "2": "wachanga", "7": "kichanga", "8": "vichanga" }
+  },
   "important": { "text": "muhimu" },
   "ready": { "text": "tayari" },
   "finished": { "text": "tayari" },
-  "broken": { "text": "-bovu", "teaches": ["mbovu", "wabovu", "kibovu", "vibovu", "mabovu", "mibovu"] },
+  "broken": {
+   "text": "-bovu",
+   "forms": { "1": "mbovu", "2": "wabovu", "4": "mibovu", "6": "mabovu", "7": "kibovu", "8": "vibovu" }
+  },
   "possible": { "text": "inawezekana" },
   "allowed": { "text": "inaruhusiwa" },
   "soft": { "text": "laini" },
   "round": {
    "text": "ya mviringo",
-   "accepts": ["wa mviringo"],
-   "forms": { "7": "cha mviringo", "8": "vya mviringo", "10": "za mviringo" }
+   "forms": { "3": "wa mviringo", "7": "cha mviringo", "8": "vya mviringo", "10": "za mviringo" }
   },
   "square": {
    "text": "ya mraba",
-   "accepts": ["wa mraba"],
-   "forms": { "7": "cha mraba", "8": "vya mraba", "10": "za mraba" }
+   "forms": { "3": "wa mraba", "7": "cha mraba", "8": "vya mraba", "10": "za mraba" }
   },
   "a-lot-of-water": { "text": "maji mengi" },
   "safe": { "text": "salama" },
-  "peaceful": { "text": "salama" }
+  "peaceful": { "text": "salama" },
+  "a-new-book": { "text": "Kitabu kipya." }
  }
 }

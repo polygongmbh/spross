@@ -46,6 +46,8 @@
     "es": "Es idiomático, no un literal «¿puede bajar un poco?» — pregunta en general si hay margen para negociar el precio."
    },
    "orders": ["Da geht noch was am Preis?"]
-  }
+  },
+  "fresh-vegetables": { "text": "Frisches Gemüse." },
+  "ripe-fruit": { "text": "Reifes Obst." }
  }
 }

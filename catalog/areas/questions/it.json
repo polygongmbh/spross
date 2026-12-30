@@ -13,6 +13,7 @@
   "where-are-they": { "text": "Dove sono?" },
   "who-is-there": { "text": "Chi è?", "accepts": ["Chi c'è?"] },
   "when-does-it-start": { "text": "Quando comincia?", "accepts": ["Quando inizia?"] },
-  "what-time-is-it": { "text": "Che ore sono?", "accepts": ["Che ora è?"] }
+  "what-time-is-it": { "text": "Che ore sono?", "accepts": ["Che ora è?"] },
+  "how-many-people": { "text": "Quante persone?" }
  }
 }

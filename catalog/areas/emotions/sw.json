@@ -28,18 +28,25 @@
   "angry": { "text": "mwenye hasira", "forms": { "pl": "wenye hasira" } },
   "funny": {
    "text": "-a kuchekesha",
-   "teaches": [
-    "wa kuchekesha",
-    "ya kuchekesha",
-    "cha kuchekesha",
-    "la kuchekesha",
-    "vya kuchekesha",
-    "za kuchekesha"
-   ]
+   "forms": {
+    "1": "wa kuchekesha",
+    "5": "la kuchekesha",
+    "7": "cha kuchekesha",
+    "8": "vya kuchekesha",
+    "9": "ya kuchekesha",
+    "10": "za kuchekesha"
+   }
   },
   "boring": {
    "text": "-a kuchosha",
-   "teaches": ["wa kuchosha", "ya kuchosha", "cha kuchosha", "la kuchosha", "vya kuchosha", "za kuchosha"]
+   "forms": {
+    "1": "wa kuchosha",
+    "5": "la kuchosha",
+    "7": "cha kuchosha",
+    "8": "vya kuchosha",
+    "9": "ya kuchosha",
+    "10": "za kuchosha"
+   }
   },
   "serious": { "text": "makini" },
   "im-scared": { "text": "Ninaogopa.", "accepts": ["Naogopa."] },

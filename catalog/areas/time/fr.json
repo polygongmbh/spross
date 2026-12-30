@@ -70,6 +70,7 @@
    "text": "neuf heures du matin pile",
    "accepts": ["neuf heures pile du matin", "neuf heures précises du matin"]
   },
-  "next-week": { "text": "la semaine prochaine" }
+  "next-week": { "text": "la semaine prochaine" },
+  "the-last-day": { "text": "Le dernier jour." }
  }
 }

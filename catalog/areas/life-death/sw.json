@@ -16,7 +16,7 @@
   "youth": { "text": "ujana", "grammar": { "class": "U" } },
   "to-grow-up": { "text": "kukua" },
   "to-get-old": { "text": "kuzeeka" },
-  "dead": { "text": "-fu", "teaches": ["mfu", "wafu"], "accepts": ["aliyekufa", "waliokufa"] },
+  "dead": { "text": "-fu", "accepts": ["aliyekufa", "waliokufa"], "forms": { "1": "mfu", "2": "wafu" } },
   "funeral": { "text": "mazishi", "grammar": { "plural": "only", "class": "JI_MA" } },
   "grave": { "text": "kaburi", "forms": { "pl": "makaburi" } },
   "cemetery": { "text": "makaburi", "accepts": ["makaburini"], "grammar": { "class": "JI_MA" } },

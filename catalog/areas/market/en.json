@@ -16,6 +16,8 @@
   "lets-meet-at-the-market": { "text": "Let's meet at the market." },
   "a-kilo-of-tomatoes": { "text": "A kilo of tomatoes, please." },
   "what-does-a-kilo-cost": { "text": "What does a kilo cost?" },
-  "can-you-come-down-a-bit": { "text": "Can you come down a bit?" }
+  "can-you-come-down-a-bit": { "text": "Can you come down a bit?" },
+  "fresh-vegetables": { "text": "Fresh vegetables." },
+  "ripe-fruit": { "text": "Ripe fruit." }
  }
 }

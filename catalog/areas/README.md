@@ -71,7 +71,7 @@ and two concepts one language writes alike are a merge, answered by every concep
 **Ukrainian marks its stress**, which a reader cannot guess:
 U+0301 after the stressed vowel on `text`, `teaches` and tagged `forms`, leaving `accepts` bare.
 One-syllable words and words no dictionary confidently stresses stay unmarked, and a phrase is marked once every word in it is known.
-Grading ignores the mark; a recording is filed under the stressed form.
+Grading and audio lookup ignore the mark.
 
 **Realizations and notes write the typewriter apostrophe** (U+0027); U+02BC belongs only in `alphabet/`
 (`CatalogLintTest.contentWritesTheTypewriterApostrophe`).

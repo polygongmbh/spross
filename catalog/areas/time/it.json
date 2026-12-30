@@ -61,6 +61,7 @@
    "text": "alle nove in punto del mattino",
    "accepts": ["alle nove del mattino in punto", "alle nove in punto di mattina"]
   },
-  "next-week": { "text": "prossima settimana", "accepts": ["la prossima settimana"] }
+  "next-week": { "text": "prossima settimana", "accepts": ["la prossima settimana"] },
+  "the-last-day": { "text": "L'ultimo giorno." }
  }
 }

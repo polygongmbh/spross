@@ -31,6 +31,9 @@
   "more-or-less": { "text": "mehr oder weniger" },
   "i-am-always-there": { "text": "Ich bin immer für dich da." },
   "hang-it-higher": { "text": "Häng es höher." },
-  "is-that-enough": { "text": "Ist das genug?", "orders": ["Das ist genug?"] }
+  "is-that-enough": { "text": "Ist das genug?", "orders": ["Das ist genug?"] },
+  "all-the-people": { "text": "Alle Leute." },
+  "most-days": { "text": "Die meisten Tage." },
+  "a-few-words": { "text": "Ein paar Worte.", "accepts": ["Ein paar Wörter.", "Wenige Wörter."] }
  }
 }

@@ -27,7 +27,10 @@
   "to-compare": { "text": "kulinganisha" },
   "positive": { "text": "chanya" },
   "negative": { "text": "hasi" },
-  "aggressive": { "text": "-kali", "teaches": ["mkali", "wakali", "kikali", "vikali", "makali", "mikali"] },
+  "aggressive": {
+   "text": "-kali",
+   "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" }
+  },
   "equality": { "text": "usawa", "grammar": { "class": "U" } },
   "than": { "text": "kuliko", "notes": { "sw": "mkubwa kuliko mimi." } },
   "like": { "text": "kama" }

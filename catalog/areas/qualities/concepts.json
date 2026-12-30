@@ -47,5 +47,6 @@
  { "slug": "round", "kind": "adjective" },
  { "slug": "square", "kind": "adjective" },
  { "slug": "flat", "kind": "adjective" },
- { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] }
+ { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] },
+ { "slug": "a-new-book", "kind": "phrase", "emoji": "📕", "components": ["new"] }
 ]

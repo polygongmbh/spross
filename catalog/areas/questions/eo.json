@@ -27,6 +27,7 @@
    "text": "Kioma horo estas?",
    "accepts": ["Kiom estas la horo?"],
    "notes": { "eo": "Kioma horo? — la tria, la kvara · Kiom? — tri, kvar." }
-  }
+  },
+  "how-many-people": { "text": "Kiom da homoj?" }
  }
 }

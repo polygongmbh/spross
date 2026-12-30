@@ -49,19 +49,17 @@
   "night": { "text": "usiku", "grammar": { "plural": "=", "class": "U" } },
   "first": {
    "text": "kwanza",
-   "accepts": ["wa kwanza", "ya kwanza"],
-   "forms": { "7": "cha kwanza" },
+   "forms": { "1": "wa kwanza", "7": "cha kwanza", "9": "ya kwanza" },
    "notes": { "sw": "mtu wa kwanza, siku ya kwanza · kwanza peke yake = mwanzoni" }
   },
   "second": {
    "text": "pili",
-   "accepts": ["wa pili", "ya pili"],
-   "forms": { "7": "cha pili" },
+   "forms": { "1": "wa pili", "7": "cha pili", "9": "ya pili" },
    "notes": { "sw": "mtu wa pili, siku ya pili, neno la pili" }
   },
   "next": {
    "text": "-jayo",
-   "teaches": ["ijayo", "ujao", "yajayo", "zijazo", "kijacho"],
+   "forms": { "6": "yajayo", "7": "kijacho", "9": "ijayo", "10": "zijazo", "11": "ujao" },
    "notes": { "sw": "wiki ijayo, mwezi ujao, mwaka ujao" }
   },
   "a-while-ago": {
@@ -75,7 +73,14 @@
   "future-time": { "text": "wakati ujao", "grammar": { "class": "U" } },
   "last": {
    "text": "-a mwisho",
-   "teaches": ["wa mwisho", "ya mwisho", "za mwisho", "cha mwisho", "la mwisho", "vya mwisho"],
+   "forms": {
+    "1": "wa mwisho",
+    "5": "la mwisho",
+    "7": "cha mwisho",
+    "8": "vya mwisho",
+    "9": "ya mwisho",
+    "10": "za mwisho"
+   },
    "notes": { "sw": "mwisho = ukomo · siku ya mwisho, mtu wa mwisho" }
   },
   "day-after-tomorrow": { "text": "kesho kutwa" },
@@ -103,6 +108,7 @@
     "de": "Die Saa-Zählung liegt sechs Stunden versetzt: 9 Uhr morgens ist die dritte Stunde des Tages."
    }
   },
-  "next-week": { "text": "wiki ijayo" }
+  "next-week": { "text": "wiki ijayo" },
+  "the-last-day": { "text": "Siku ya mwisho." }
  }
 }

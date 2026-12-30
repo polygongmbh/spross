@@ -15,8 +15,7 @@
   "too": { "text": "mno", "notes": { "sw": "kubwa mno, ndogo mno, moto mno" } },
   "enough": {
    "text": "ya kutosha",
-   "accepts": ["wa kutosha"],
-   "forms": { "7": "cha kutosha", "8": "vya kutosha", "10": "za kutosha" },
+   "forms": { "3": "wa kutosha", "7": "cha kutosha", "8": "vya kutosha", "10": "za kutosha" },
    "notes": {
     "sw": "maji ya kutosha · msaada wa kutosha · meza za kutosha",
     "de": "Es reicht. heißt Inatosha."
@@ -25,27 +24,36 @@
   "partially": { "text": "kwa sehemu" },
   "gladly": { "text": "kwa furaha" },
   "completely": { "text": "kabisa" },
-  "all": { "text": "-ote", "teaches": ["wote", "yote", "zote", "chote", "vyote", "lote", "pote"] },
-  "both": { "text": "vyote viwili", "teaches": ["wote wawili", "zote mbili", "yote mawili"] },
+  "all": {
+   "text": "-ote",
+   "forms": { "2": "wote", "5": "lote", "7": "chote", "8": "vyote", "9": "yote", "10": "zote", "16": "pote" }
+  },
+  "both": {
+   "text": "vyote viwili",
+   "forms": { "2": "wote wawili", "6": "yote mawili", "10": "zote mbili" }
+  },
   "neither": { "text": "hakuna hata moja" },
   "some": { "text": "baadhi ya", "notes": { "sw": "baadhi ya maneno · baadhi ya siku · siku kadhaa" } },
   "every": { "text": "kila", "notes": { "sw": "kila siku, kila mtu, kila neno" } },
   "most": {
    "text": "-ingi zaidi",
-   "teaches": [
-    "nyingi zaidi",
-    "wengi zaidi",
-    "mengi zaidi",
-    "vingi zaidi",
-    "mingi zaidi",
-    "mwingi zaidi",
-    "kingi zaidi"
-   ]
+   "forms": {
+    "1": "mwingi zaidi",
+    "2": "wengi zaidi",
+    "4": "mingi zaidi",
+    "6": "mengi zaidi",
+    "7": "kingi zaidi",
+    "8": "vingi zaidi",
+    "9": "nyingi zaidi"
+   }
   },
   "almost": { "text": "takriban" },
   "approximately": { "text": "takriban", "accepts": ["takribani"] },
   "a-little": { "text": "kidogo", "notes": { "sw": "Subiri kidogo · maji kidogo, moto kidogo" } },
-  "few": { "text": "-chache", "teaches": ["wachache", "vichache", "machache", "michache"] },
+  "few": {
+   "text": "-chache",
+   "forms": { "2": "wachache", "4": "michache", "6": "machache", "8": "vichache" }
+  },
   "once": { "text": "mara moja", "notes": { "sw": "mara moja, mara nyingi · mara moja pia = papo hapo" } },
   "more-or-less": { "text": "zaidi au pungufu" },
   "i-am-always-there": {
@@ -54,6 +62,9 @@
    "orders": ["Daima nipo kwa ajili yako."]
   },
   "hang-it-higher": { "text": "Itundike juu zaidi." },
-  "is-that-enough": { "text": "Inatosha?" }
+  "is-that-enough": { "text": "Inatosha?" },
+  "all-the-people": { "text": "Watu wote." },
+  "most-days": { "text": "Siku nyingi zaidi." },
+  "a-few-words": { "text": "Maneno machache." }
  }
 }

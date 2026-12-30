@@ -130,6 +130,7 @@
   "flat": { "text": "plat", "forms": { "f": "plate" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
   "safe": { "text": "sûr" },
-  "peaceful": { "text": "paisible" }
+  "peaceful": { "text": "paisible" },
+  "a-new-book": { "text": "Un nouveau livre." }
  }
 }

@@ -18,6 +18,7 @@
   "purple": { "text": "morado", "accepts": ["violeta"], "forms": { "f": "morada" } },
   "what-color-is-it": { "text": "¿De qué color es?" },
   "a-white-car": { "text": "Un coche blanco." },
-  "the-red-one": { "text": "El rojo, por favor." }
+  "the-red-one": { "text": "El rojo, por favor." },
+  "a-black-bag": { "text": "Una bolsa negra." }
  }
 }

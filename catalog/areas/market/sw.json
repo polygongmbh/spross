@@ -11,15 +11,17 @@
   "liter": { "text": "lita", "grammar": { "plural": "=", "class": "N" } },
   "fresh": {
    "text": "-bichi",
-   "teaches": ["mbichi", "kibichi", "vibichi", "mabichi"],
+   "forms": { "6": "mabichi", "7": "kibichi", "8": "vibichi", "9": "mbichi" },
    "notes": { "sw": "nyanya mbichi, matunda mabichi · nyama mbichi = isiyopikwa" }
   },
-  "ripe": { "text": "-bivu", "teaches": ["mbivu", "kibivu", "vibivu", "mabivu"] },
+  "ripe": { "text": "-bivu", "forms": { "6": "mabivu", "7": "kibivu", "8": "vibivu", "9": "mbivu" } },
   "to-haggle": { "text": "kupatana bei" },
   "market": { "text": "soko", "forms": { "pl": "masoko" } },
   "lets-meet-at-the-market": { "text": "Tukutane sokoni.", "orders": ["Sokoni tukutane."] },
   "a-kilo-of-tomatoes": { "text": "Kilo moja ya nyanya, tafadhali." },
   "what-does-a-kilo-cost": { "text": "Kilo moja ni bei gani?" },
-  "can-you-come-down-a-bit": { "text": "Unaweza kupunguza kidogo?" }
+  "can-you-come-down-a-bit": { "text": "Unaweza kupunguza kidogo?" },
+  "fresh-vegetables": { "text": "Mboga mbichi." },
+  "ripe-fruit": { "text": "Matunda mabivu." }
  }
 }

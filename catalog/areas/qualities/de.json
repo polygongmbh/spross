@@ -61,6 +61,7 @@
    }
   },
   "safe": { "text": "sicher" },
-  "peaceful": { "text": "friedlich" }
+  "peaceful": { "text": "friedlich" },
+  "a-new-book": { "text": "Ein neues Buch." }
  }
 }

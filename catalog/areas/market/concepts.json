@@ -13,5 +13,7 @@
  { "slug": "lets-meet-at-the-market", "kind": "phrase", "emoji": "🛒", "components": ["market"] },
  { "slug": "a-kilo-of-tomatoes", "kind": "phrase", "components": ["kilo"] },
  { "slug": "what-does-a-kilo-cost", "kind": "phrase", "components": ["kilo"] },
- { "slug": "can-you-come-down-a-bit", "kind": "phrase", "components": ["to-haggle"] }
+ { "slug": "can-you-come-down-a-bit", "kind": "phrase", "components": ["to-haggle"] },
+ { "slug": "fresh-vegetables", "kind": "phrase", "emoji": "🥬", "components": ["fresh"] },
+ { "slug": "ripe-fruit", "kind": "phrase", "components": ["ripe"] }
 ]

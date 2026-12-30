@@ -26,6 +26,8 @@
   "can-you-come-down-a-bit": {
    "text": "Ĉu vi povas iom malaltigi la prezon?",
    "orders": ["Ĉu la prezon vi povas iom malaltigi?"]
-  }
+  },
+  "fresh-vegetables": { "text": "Freŝaj legomoj." },
+  "ripe-fruit": { "text": "Maturaj fruktoj." }
  }
 }

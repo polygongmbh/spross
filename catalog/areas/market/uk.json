@@ -24,6 +24,8 @@
   },
   "a-kilo-of-tomatoes": { "text": "Кілогра́м помідо́рів, будь ла́ска." },
   "what-does-a-kilo-cost": { "text": "Скі́льки ко́штує кілогра́м?" },
-  "can-you-come-down-a-bit": { "text": "Мо́жете тро́хи поступи́тися?" }
+  "can-you-come-down-a-bit": { "text": "Мо́жете тро́хи поступи́тися?" },
+  "fresh-vegetables": { "text": "Сві́жі о́вочі." },
+  "ripe-fruit": { "text": "Сти́глі фру́кти." }
  }
 }

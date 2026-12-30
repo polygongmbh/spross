@@ -63,6 +63,7 @@
    "text": "precize je la naŭa matene",
    "accepts": ["ĝuste je la naŭa matene", "je la naŭa matene precize"]
   },
-  "next-week": { "text": "la sekva semajno", "accepts": ["venontan semajnon"] }
+  "next-week": { "text": "la sekva semajno", "accepts": ["venontan semajnon"] },
+  "the-last-day": { "text": "La lasta tago." }
  }
 }

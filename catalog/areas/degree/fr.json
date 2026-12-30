@@ -35,6 +35,9 @@
   "more-or-less": { "text": "plus ou moins" },
   "i-am-always-there": { "text": "Je suis toujours là pour toi." },
   "hang-it-higher": { "text": "Accroche-le plus haut." },
-  "is-that-enough": { "text": "C'est assez ?" }
+  "is-that-enough": { "text": "C'est assez ?" },
+  "all-the-people": { "text": "Tous les gens." },
+  "most-days": { "text": "La plupart des jours." },
+  "a-few-words": { "text": "Quelques mots." }
  }
 }
