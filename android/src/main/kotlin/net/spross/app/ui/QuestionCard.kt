@@ -65,8 +65,10 @@ fun QuestionCard(
     replayFocus: FocusRequester? = null,
     /** Opens the rules on this word's plural or class; set, the plural line is a link to them. */
     openRules: (() -> Unit)? = null,
+    /** Opens the rules on elided-article gender; set, the `m.` / `f.` chip beside an `l'` headword is a link to them. */
+    openGenderRules: (() -> Unit)? = null,
 ) {
-    val card = CardContext(question, chrome, voice, promptLabel, replayFocus, openRules)
+    val card = CardContext(question, chrome, voice, promptLabel, replayFocus, openRules, openGenderRules)
     when (surface) {
         QuestionSurface.Drill -> card.DrillFace(modifier)
         QuestionSurface.Review -> card.ReviewFace(modifier)
@@ -106,6 +108,7 @@ internal class CardContext(
     val promptLabel: String?,
     val replayFocus: FocusRequester?,
     val openRules: (() -> Unit)?,
+    val openGenderRules: (() -> Unit)?,
 ) {
     val opens: Boolean get() = question.opens
 

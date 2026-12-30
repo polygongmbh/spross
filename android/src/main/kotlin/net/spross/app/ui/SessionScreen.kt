@@ -35,6 +35,7 @@ import net.spross.kern.box.PlacementCheckRun
 import net.spross.kern.box.PlacementCheckStep
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.LanguageChoices
+import net.spross.kern.catalog.elidedGenderRulesSection
 import net.spross.kern.catalog.rulesSection
 import net.spross.kern.catalog.rulesSheet
 import net.spross.kern.model.Card
@@ -215,6 +216,13 @@ internal fun SessionTurnBody(
     } else {
         null
     }
+    val genderRulesAnchor = if (target != null && source != null &&
+        (flow.question.prompt.elidedGender != null || flow.question.answer.elidedGender != null)
+    ) {
+        catalog?.elidedGenderRulesSection(target, source)
+    } else {
+        null
+    }
     var rulesOpen by remember(flow) { mutableStateOf<String?>(null) }
     // Whether this card carries the round's one rules aside — it keeps it until it leaves.
     var rulesAsideHere by remember(flow) { mutableStateOf(false) }
@@ -231,6 +239,7 @@ internal fun SessionTurnBody(
                     surface = QuestionSurface.Review,
                     voice = voice,
                     openRules = rulesAnchor?.let { anchor -> { rulesOpen = anchor } },
+                    openGenderRules = genderRulesAnchor?.let { anchor -> { rulesOpen = anchor } },
                 )
             }
         }
@@ -243,7 +252,8 @@ internal fun SessionTurnBody(
         // ever graded against a language it was not learned with (contract §3).
         val coachLine = Coaching.promptLine(
             coached, flow.state.role, flow.answerRevealed,
-            linksRules = rulesAnchor != null, rulesOwed = rulesOwed || rulesAsideHere,
+            linksRules = rulesAnchor != null || genderRulesAnchor != null,
+            rulesOwed = rulesOwed || rulesAsideHere,
         )
         // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
         LaunchedEffect(coachLine) {

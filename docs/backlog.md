@@ -4,7 +4,6 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 
 ## Ready to build
 
-- `l'` noun gender chip: add a quiet `m.` / `f.` chip beside `l'` headwords linking the rules sheet's `genus-marker` / `elision` section, fixing the color-only cue.
 - `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
   port it to the catalog join, or delete the tool if nothing uses it any more.
 

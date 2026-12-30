@@ -32,6 +32,8 @@ struct QuestionCardView: View {
     var replayFocus: AccessibilityFocusState<Bool>.Binding?
     /// Opens the rules on this word's plural or class; set, the plural line is a link to them.
     var openRules: (() -> Void)?
+    /// Opens the rules on elided-article gender; set, the `m.` / `f.` chip beside an `l'` headword is a link to them.
+    var openGenderRules: (() -> Void)?
 
     @Environment(\.locale) var locale
     @Environment(\.prompt) var prompt

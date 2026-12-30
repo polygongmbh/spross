@@ -8,6 +8,7 @@
  "sections": [
   {
    "id": "gender",
+   "topics": ["genus-marker", "elision"],
    "title": { "de": "Zwei Geschlechter: il & la", "en": "Two genders: il & la" },
    "poster": { "col": 1 },
    "blocks": [

@@ -124,7 +124,7 @@ extension QuestionCardView {
             replayGlyph
         } else if let text = side.text {
             SpokenWord(pronounce: pronounce(side), isPlaying: isPlaying(side),
-                       badge: side.marker.map { AnyView(FormBadge(tag: $0)) }) {
+                       badge: sideBadge(side)) {
                 let spoken = articledForm(article: side.article, form: text)
                 // why: tagged with its language, article included, as the line reads on screen.
                 WholeWords(text: headlineText(side, text, emphasized: emphasized),
@@ -132,6 +132,16 @@ extension QuestionCardView {
                     .spoken(spoken, language: side.lang)
             }
         }
+    }
+
+    private func sideBadge(_ side: Question.Side) -> AnyView? {
+        guard side.marker != nil || side.elidedGender != nil else { return nil }
+        return AnyView(HStack(spacing: Theme.spacing.xs) {
+            if let marker = side.marker { FormBadge(tag: marker) }
+            if let gender = side.elidedGender {
+                ElidedGenderChip(gender: gender, openRules: openGenderRules)
+            }
+        })
     }
 
     /// The article inline in its gender's color before the word (poster style); the answer pops
@@ -203,6 +213,30 @@ struct FormBadge: View {
         case "m": Theme.colors.der
         case "n": Theme.colors.das
         default: Theme.colors.textSecondary
+        }
+    }
+}
+
+/// Quiet `m.` / `f.` chip beside an elided article (`l'`), carrying gender beyond hue and linking the rules sheet.
+private struct ElidedGenderChip: View {
+    let gender: SprossKern.Gender
+    let openRules: (() -> Void)?
+
+    private var label: String { gender == .masculine ? "m." : "f." }
+    private var spoken: LocalizedStringKey {
+        gender == .masculine ? "a11y.glyph.masculineForm" : "a11y.glyph.feminineForm"
+    }
+
+    var body: some View {
+        let chip = Text(verbatim: label)
+            .pill(Theme.genderColor(gender))
+            .accessibilityLabel(spoken)
+        if let openRules {
+            Button(action: openRules) { chip }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("a11y.rules.link"))
+        } else {
+            chip
         }
     }
 }

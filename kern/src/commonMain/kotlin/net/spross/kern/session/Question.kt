@@ -1,5 +1,6 @@
 package net.spross.kern.session
 
+import net.spross.kern.model.APOSTROPHES
 import net.spross.kern.model.Alternate
 import net.spross.kern.model.EmojiCue
 import net.spross.kern.model.FormTag
@@ -66,7 +67,11 @@ data class Question(
         val fixedLeading: Int = 0,
         /** What the speaker beside [text] says; null draws no speaker. */
         val saying: Saying? = null,
-    )
+    ) {
+        /** The gender when an elided article (`l'`) hides it, so the card can show a quiet `m.` / `f.` chip. */
+        val elidedGender: Gender?
+            get() = gender?.takeIf { article?.lastOrNull() in APOSTROPHES }
+    }
 
     /** What a side is made of, which decides how large it is set and what stands in for missing text. */
     enum class Form {

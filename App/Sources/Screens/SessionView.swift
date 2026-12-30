@@ -244,7 +244,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
             // why: the input, the button and the keyboard share this
             // screen with the card — the picture goes beside the words.
             QuestionCardView(question: question, surface: .review, voice: reviewModel?.cardVoice ?? .silent,
-                             openRules: rulesAnchor.map { anchor in { rulesOpen = RulesAnchor(id: anchor) } })
+                             openRules: rulesAnchor.map { anchor in { rulesOpen = RulesAnchor(id: anchor) } },
+                             openGenderRules: genderRulesAnchor.map { anchor in { rulesOpen = RulesAnchor(id: anchor) } })
                 // why: only once the answer is out — before it, the learner has
                 // not seen the translation they would be reporting, and a menu
                 // over the prompt is a menu over a question. A typo's hold counts:
@@ -252,7 +253,8 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
                 .contextMenu { if let card, let model = reviewModel, answerOut { cardMenu(card, model: model) } }
         } area: { controls in
             if let line = Coaching.shared.promptLine(coaching: coachActive, role: turn?.role,
-                                                     revealed: revealed, linksRules: rulesAnchor != nil,
+                                                     revealed: revealed,
+                                                     linksRules: rulesAnchor != nil || genderRulesAnchor != nil,
                                                      rulesOwed: coachRulesOwed || rulesAsideHere) {
                 Text(SessionCoach.key(line)).pauseLine()
                     // why: the rules aside shows on one card a round — the first to carry it spends it and keeps it.
@@ -286,6 +288,12 @@ struct SessionView: View, LanguageNaming, QuestionDriving {
         guard let closing = question?.closing, let target = targetLanguage else { return nil }
         return namingCatalog?.rulesSection(learned: target, reader: sourceLanguage, plural: closing.plural,
                                             nounClass: closing.nounClass)
+    }
+
+    private var genderRulesAnchor: String? {
+        guard let question, let target = targetLanguage,
+              question.prompt.elidedGender != nil || question.answer.elidedGender != nil else { return nil }
+        return namingCatalog?.elidedGenderRulesSection(learned: target, reader: sourceLanguage)
     }
 
     /// The two things a learner can say about the word in front of them, and they

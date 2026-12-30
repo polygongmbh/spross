@@ -22,6 +22,12 @@ enum class RulesTopic(val id: String) {
 
     /** The noun's class, which decides its plural and all agreement with it. */
     NounClass("noun-class"),
+
+    /** Gender markers where the article alone cannot show them. */
+    GenusMarker("genus-marker"),
+
+    /** Elided articles (`l'`) that hide grammatical gender. */
+    Elision("elision"),
     ;
 
     companion object {
@@ -129,6 +135,15 @@ fun Catalog.rulesSheet(learned: Language, reader: Language): List<RulesSection>?
  */
 fun Catalog.rulesSection(learned: Language, reader: Language, plural: PluralForm?, nounClass: NounClass?): String? {
     val topics = listOfNotNull(nounClass?.let { RulesTopic.NounClass }, plural?.let { RulesTopic.of(it) })
+    return rulesSection(learned, reader, topics)
+}
+
+/** The section for an elided article's gender chip (`m.` / `f.` beside `l'`), or null where the sheet has none. */
+fun Catalog.elidedGenderRulesSection(learned: Language, reader: Language): String? =
+    rulesSection(learned, reader, listOf(RulesTopic.Elision, RulesTopic.GenusMarker))
+
+/** The first section in [learned]'s sheet carrying any of [topics] in priority order, readable by [reader]. */
+fun Catalog.rulesSection(learned: Language, reader: Language, topics: List<RulesTopic>): String? {
     val sheet = rulesSheets[learned] ?: return null
     val id = topics.firstNotNullOfOrNull { topic -> sheet.sections.firstOrNull { topic in it.topics }?.id } ?: return null
     return id.takeIf { sheet.read(reader).any { it.id == id } }

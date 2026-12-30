@@ -111,6 +111,7 @@ internal fun CardContext.HeadwordBlock(side: Question.Side, emphasized: Boolean)
             )
         }
         side.marker?.let { FormBadge(it, chrome) }
+        side.elidedGender?.let { ElidedGenderChip(it, chrome, openGenderRules) }
     }
 }
 

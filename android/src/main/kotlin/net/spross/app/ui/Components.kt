@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -77,6 +78,26 @@ fun FormBadge(tag: FormTag, chrome: Chrome, modifier: Modifier = Modifier) {
     // why: ♀/♂/⚲ are glyphs TalkBack either skips or reads as a symbol name; the badge says
     // what it marks instead, which is the only way the grammar reaches a spoken card.
     Pill(CardDisplay.marker(tag, chrome), color, modifier.semantics { contentDescription = CardDisplay.markerSpoken(tag, chrome) })
+}
+
+/** Quiet `m.` / `f.` chip beside an elided article (`l'`), carrying gender beyond hue and linking the rules sheet. */
+@Composable
+fun ElidedGenderChip(
+    gender: Gender,
+    chrome: Chrome,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val label = if (gender == Gender.Masculine) "m." else "f."
+    val spoken = if (gender == Gender.Masculine) chrome.a11yGlyphMasculineForm else chrome.a11yGlyphFeminineForm
+    val color = Theme.colors.genderTint(gender) ?: Theme.colors.textSecondary
+    val shape = RoundedCornerShape(percent = 50)
+    val interactive = if (onClick != null) {
+        modifier.clip(shape).clickable(onClickLabel = chrome.a11yRulesLink, onClick = onClick)
+    } else {
+        modifier
+    }
+    Pill(label, color, interactive.semantics { contentDescription = spoken })
 }
 
 /**

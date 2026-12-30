@@ -3,6 +3,7 @@ package net.spross.kern.catalog
 import net.spross.kern.model.Gender
 import net.spross.kern.model.NounClass
 import net.spross.kern.model.PluralForm
+import net.spross.kern.session.Question
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -56,6 +57,18 @@ class RulesSheetTest {
         val classed = catalog(sheet.replace("\"id\": \"gender\",", "\"id\": \"classes\", \"topics\": [\"noun-class\"],"))
         assertEquals("classes", classed.rulesSection("uk", "en", PluralForm.Form("viti"), NounClass.KI_VI))
         assertEquals("classes", classed.rulesSection("uk", "en", null, NounClass.U))
+    }
+
+    @Test
+    fun anElidedArticleOpensTheGenderRulesSection() {
+        val gendered = catalog(sheet.replace("\"id\": \"gender\",", "\"id\": \"gender\", \"topics\": [\"genus-marker\", \"elision\"],"))
+        assertEquals("gender", gendered.elidedGenderRulesSection("uk", "en"))
+        assertEquals(
+            Gender.Feminine,
+            Question.Side("eau", "fr", Question.Form.Word, article = "l'", gender = Gender.Feminine).elidedGender,
+        )
+        assertNull(Question.Side("table", "fr", Question.Form.Word, article = "la", gender = Gender.Feminine).elidedGender)
+        assertNull(Question.Side("élève", "fr", Question.Form.Word, article = "l'", gender = null).elidedGender)
     }
 
     @Test
