@@ -195,6 +195,12 @@
   "possible": { "text": "inawezekana" },
   "allowed": { "text": "inaruhusiwa" },
   "a-lot-of-water": { "text": "maji mengi" },
-  "a-new-book": { "text": "Kitabu kipya." }
+  "a-new-book": { "text": "Kitabu kipya." },
+  "a-good-person": { "text": "Mtu mzuri." },
+  "bad-people": { "text": "Watu wabaya." },
+  "heavy-bags": { "text": "Mifuko mizito." },
+  "difficult-questions": { "text": "Maswali magumu." },
+  "a-broken-chair": { "text": "Kiti kibovu." },
+  "small-things": { "text": "Vitu vidogo." }
  }
 }

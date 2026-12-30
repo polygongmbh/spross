@@ -40,6 +40,12 @@
   "possible": { "text": "можли́вий" },
   "allowed": { "text": "дозво́лений" },
   "a-lot-of-water": { "text": "бага́то води́" },
-  "a-new-book": { "text": "Нова́ кни́га." }
+  "a-new-book": { "text": "Нова́ кни́га." },
+  "a-good-person": { "text": "До́бра люди́на." },
+  "bad-people": { "text": "Пога́ні лю́ди." },
+  "heavy-bags": { "text": "Важкі́ су́мки." },
+  "difficult-questions": { "text": "Складні́ пита́ння." },
+  "a-broken-chair": { "text": "Зла́маний стіле́ць." },
+  "small-things": { "text": "Мале́нькі ре́чі." }
  }
 }

@@ -97,6 +97,12 @@
   "possible": { "text": "possibile" },
   "allowed": { "text": "permesso", "forms": { "f": "permessa" } },
   "a-lot-of-water": { "text": "molta acqua" },
-  "a-new-book": { "text": "Un libro nuovo." }
+  "a-new-book": { "text": "Un libro nuovo." },
+  "a-good-person": { "text": "Una brava persona.", "accepts": ["Una buona persona."] },
+  "bad-people": { "text": "Brutte persone.", "accepts": ["Cattive persone."] },
+  "heavy-bags": { "text": "Borse pesanti." },
+  "difficult-questions": { "text": "Domande difficili." },
+  "a-broken-chair": { "text": "Una sedia rotta." },
+  "small-things": { "text": "Piccole cose." }
  }
 }

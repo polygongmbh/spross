@@ -71,6 +71,12 @@
   "possible": { "text": "ebla" },
   "allowed": { "text": "permesita" },
   "a-lot-of-water": { "text": "multe da akvo" },
-  "a-new-book": { "text": "Nova libro." }
+  "a-new-book": { "text": "Nova libro." },
+  "a-good-person": { "text": "Bona homo." },
+  "bad-people": { "text": "Malbonaj homoj." },
+  "heavy-bags": { "text": "Pezaj sakoj." },
+  "difficult-questions": { "text": "Malfacilaj demandoj." },
+  "a-broken-chair": { "text": "Rompita seĝo." },
+  "small-things": { "text": "Malgrandaj aferoj." }
  }
 }

@@ -40,6 +40,12 @@
     "es": "viel queda sin terminación ante un nombre de materia, y en plural es viele: viele Freunde."
    }
   },
-  "a-new-book": { "text": "Ein neues Buch." }
+  "a-new-book": { "text": "Ein neues Buch." },
+  "a-good-person": { "text": "Ein guter Mensch." },
+  "bad-people": { "text": "Schlechte Menschen." },
+  "heavy-bags": { "text": "Schwere Taschen." },
+  "difficult-questions": { "text": "Schwierige Fragen." },
+  "a-broken-chair": { "text": "Ein kaputter Stuhl." },
+  "small-things": { "text": "Kleine Dinge." }
  }
 }

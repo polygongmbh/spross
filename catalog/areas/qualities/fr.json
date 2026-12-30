@@ -104,6 +104,12 @@
   "possible": { "text": "possible" },
   "allowed": { "text": "permis", "forms": { "f": "permise" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
-  "a-new-book": { "text": "Un nouveau livre." }
+  "a-new-book": { "text": "Un nouveau livre." },
+  "a-good-person": { "text": "Une bonne personne." },
+  "bad-people": { "text": "De mauvaises personnes." },
+  "heavy-bags": { "text": "Des sacs lourds." },
+  "difficult-questions": { "text": "Des questions difficiles." },
+  "a-broken-chair": { "text": "Une chaise cassée." },
+  "small-things": { "text": "De petites choses." }
  }
 }

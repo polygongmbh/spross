@@ -55,6 +55,12 @@
   "possible": { "text": "possible" },
   "allowed": { "text": "allowed" },
   "a-lot-of-water": { "text": "a lot of water" },
-  "a-new-book": { "text": "A new book." }
+  "a-new-book": { "text": "A new book." },
+  "a-good-person": { "text": "A good person." },
+  "bad-people": { "text": "Bad people." },
+  "heavy-bags": { "text": "Heavy bags." },
+  "difficult-questions": { "text": "Difficult questions." },
+  "a-broken-chair": { "text": "A broken chair." },
+  "small-things": { "text": "Small things." }
  }
 }

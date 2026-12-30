@@ -36,5 +36,4 @@ Neighbors: app and code issues `../docs/backlog.md`.
   `swahiliNounClass` prefixes a cardinal stem where an ordinal's `-a` concord belongs to the
   frame — ordinals are drilled bare meanwhile, and Swahili cannot
   drill them at all.
-- Once `qualities` is split (now at 50/50): concord phrases for its remaining Swahili dashed stems (`-zuri`, `-baya`, `-kubwa`, `-dogo`, `-refu`, `-fupi`, `-zito`, `-epesi`, `-gumu`, `-kali`, `-ingine`, `-tupu`, `-kavu`, `-rembo`, `-zima`, `-changa`, `-bovu`).
 - Once `UkrainianNumbers.kt` carries U+0301 stress marks: minute and cardinal numerals inside Ukrainian clock readings (`двадцять`, `тридцять`, `сорок`, `сімнадцять`) will carry stress too.

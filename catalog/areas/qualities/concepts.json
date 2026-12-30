@@ -30,5 +30,11 @@
  { "slug": "possible", "kind": "adjective" },
  { "slug": "allowed", "kind": "adjective" },
  { "slug": "a-lot-of-water", "kind": "phrase", "emoji": "💦", "components": ["much"] },
- { "slug": "a-new-book", "kind": "phrase", "emoji": "📕", "components": ["new"] }
+ { "slug": "a-new-book", "kind": "phrase", "emoji": "📕", "components": ["new"] },
+ { "slug": "a-good-person", "kind": "phrase", "components": ["good"] },
+ { "slug": "bad-people", "kind": "phrase", "components": ["bad"] },
+ { "slug": "heavy-bags", "kind": "phrase", "components": ["heavy"] },
+ { "slug": "difficult-questions", "kind": "phrase", "components": ["difficult"] },
+ { "slug": "a-broken-chair", "kind": "phrase", "components": ["broken"] },
+ { "slug": "small-things", "kind": "phrase", "components": ["small"] }
 ]

@@ -91,6 +91,12 @@
   "possible": { "text": "posible" },
   "allowed": { "text": "permitido", "forms": { "f": "permitida" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
-  "a-new-book": { "text": "Un libro nuevo." }
+  "a-new-book": { "text": "Un libro nuevo." },
+  "a-good-person": { "text": "Una buena persona." },
+  "bad-people": { "text": "Malas personas." },
+  "heavy-bags": { "text": "Bolsas pesadas." },
+  "difficult-questions": { "text": "Preguntas difíciles." },
+  "a-broken-chair": { "text": "Una silla rota." },
+  "small-things": { "text": "Cosas pequeñas." }
  }
 }
