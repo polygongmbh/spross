@@ -10,7 +10,11 @@
   "offer": { "text": "ofa", "grammar": { "plural": "=", "class": "N" } },
   "size": { "text": "saizi", "grammar": { "plural": "=", "class": "N" } },
   "to-shop": { "text": "kwenda madukani" },
-  "to-deliver": { "text": "kupeleka" },
+  "to-deliver": {
+   "text": "kupeleka",
+   "accepts": ["kufikisha"],
+   "notes": { "sw": "kupeleka chakula nyumbani · kupeleka mtoto shuleni" }
+  },
   "store": { "text": "duka", "forms": { "pl": "maduka" } },
   "open": { "text": "wazi", "notes": { "sw": "duka liko wazi · ni wazi kwamba amechelewa" } },
   "to-choose": { "text": "kuchagua" },

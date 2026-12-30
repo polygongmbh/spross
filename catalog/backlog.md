@@ -24,11 +24,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 - `life-death` ships 5 concepts and `people/to-be-born` is the obvious sixth, but moving it
   thins `people`'s family block — does this stay a watch note, or go until a seventh candidate
   (`funeral`? `grave`? `to-grow-up`?) turns up?
-- `shopping/to-deliver` liefern ↔ sw `kupeleka` mirrors hinbringen (take somebody or something
-  somewhere), not liefern; an honest re-cut touches all eight languages.
-- sw `verbs/to-send` lost the `kutuma`/`kupeleka` contrast when its German note was cut, and it
-  stays lost: `kupeleka` is `shopping/to-deliver`'s own card, so naming it here would break "a note
-  explains its own word and no other". The pair wants a contrast card if it wants anything.
 - The catalog-wide gap sweep reaches only plain digraphs, so two gaps stay one word deep:
   Ukrainian gains nothing (33 of its 35 rows are `letter` rows asked by spoken name, and it
   authors no digraph to sweep), and every position-bound row (de `ch`×3, `s`×2, the
