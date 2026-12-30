@@ -75,4 +75,23 @@ class RealCatalogDateDrillTest {
         assertContains(task.accepted, "tarehe moja Januari")
     }
 
+    /** Italian elides `il` to `l'` before vowel-initial day readings (`otto`, `undici`) only. */
+    @Test
+    fun theItalianDayMonthElidesBeforeVowels() {
+        val it = content("de", "it")
+        val eighth = DateDrillTasks.dayMonth(it, 8, 2)
+        assertEquals("l'otto marzo", eighth.display)
+        assertEquals(listOf("l'otto marzo"), eighth.accepted)
+
+        val eleventh = DateDrillTasks.dayMonth(it, 11, 2)
+        assertEquals("l'undici marzo", eleventh.display)
+
+        val third = DateDrillTasks.dayMonth(it, 3, 2)
+        assertEquals("il tre marzo", third.display)
+        assertEquals(listOf("il tre marzo"), third.accepted)
+
+        val dated = DateDrillTasks.fullDateWithYear(it, 8, 2, 2026, weekdayFree = true)
+        assertEquals(true, dated.display.startsWith("l'otto marzo "))
+    }
+
 }

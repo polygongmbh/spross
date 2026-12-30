@@ -228,8 +228,25 @@ internal object DateDrillTasks {
 
     /** The accepted set: each pattern form crossed with every reading of every part. */
     private fun fill(pattern: DatePattern, slots: List<Pair<String, List<String>>>): List<String> {
-        var forms = pattern.forms
-        for ((marker, options) in slots) {
+        val elided = pattern.elided
+        if (elided == null) {
+            var forms = pattern.forms
+            for ((marker, options) in slots) {
+                forms = forms.flatMap { form -> options.map { form.replace(marker, it) } }
+            }
+            return forms.distinct()
+        }
+        val daySlot = slots.firstOrNull { it.first == "{day}" }?.second.orEmpty()
+        val otherSlots = slots.filterNot { it.first == "{day}" }
+        val canonicalForms = daySlot.map { day ->
+            val template = if (startsWithVowel(day)) elided else pattern.text
+            template.replace("{day}", day)
+        }
+        val alternateForms = (pattern.teaches + pattern.accepts).flatMap { template ->
+            daySlot.map { day -> template.replace("{day}", day) }
+        }
+        var forms = canonicalForms + alternateForms
+        for ((marker, options) in otherSlots) {
             forms = forms.flatMap { form -> options.map { form.replace(marker, it) } }
         }
         return forms.distinct()
@@ -244,10 +261,23 @@ internal object DateDrillTasks {
      */
     private fun taught(pattern: DatePattern, day: Int, slots: List<Pair<String, List<String>>>): String {
         val taught = pattern.taught
-        return slots.fold(taught[(day - 1) % taught.size]) { form, (marker, options) ->
+        val picked = taught[(day - 1) % taught.size]
+        val elided = pattern.elided
+        val canonicalDay = slots.firstOrNull { it.first == "{day}" }?.second?.firstOrNull()
+        val base = if (picked == pattern.text && elided != null && canonicalDay != null && startsWithVowel(canonicalDay)) {
+            elided
+        } else {
+            picked
+        }
+        return slots.fold(base) { form, (marker, options) ->
             form.replace(marker, options.first())
         }
     }
+
+    private fun startsWithVowel(word: String): Boolean =
+        word.firstOrNull()?.lowercaseChar() in VOWELS
+
+    private val VOWELS = setOf('a', 'e', 'i', 'o', 'u')
 
     /**
      * The numeric format with its year dropped, for the Sprossen that ask no year. The year

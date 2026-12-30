@@ -4,7 +4,6 @@ Neighbors: app and code issues `../docs/backlog.md`.
 
 ## Ready to build
 
-- Italian dates: make date patterns elision-aware in kern so dayMonth reveals teach `l'otto` / `l'undici marzo` instead of `il otto` / `il undici marzo` (`catalog/dates/it.json`).
 - ~29 component-free non-greeting phrases (`im-tired`, `wash-your-hands`, `i-love-you`, …): treat genuine everyday chunks as building blocks,
   and author the missing word or move the phrase via `scripts/catalog-move.py` only where the base word belongs in the curriculum.
 - Culture-bound concepts carry a loan only in their own language: audit the rest like `eating/ugali` (sw + de Maisbrei only) and `food/cassava` (sw, en, es, fr only) — every other language gets a native word or no realization, never a transliteration that teaches nothing.

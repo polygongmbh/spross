@@ -109,14 +109,17 @@ internal object DateCalendarParser {
     private fun optionalPattern(path: String, o: JsonObject, key: String): DatePattern? {
         val where = "patterns.$key"
         val row = o[key]?.obj(path, where) ?: return null
-        row.rejectUnknownKeys(path, where, setOf("text", "teaches", "accepts"))
+        row.rejectUnknownKeys(path, where, setOf("text", "teaches", "accepts", "elided"))
         val markers = PATTERN_MARKERS.getValue(key)
         val text = row.trimmedString(path, where, "text")
         requireMarkers(path, where, text, markers)
+        val elided = row.optionalTrimmedString(path, where, "elided")
+        if (elided != null) requireMarkers(path, where, elided, markers)
         val pattern = DatePattern(
             text = text,
             teaches = forms(path, where, row, "teaches"),
             accepts = forms(path, where, row, "accepts"),
+            elided = elided,
         )
         for (alternate in pattern.forms.drop(1)) requireMarkers(path, where, alternate, markers)
         return pattern

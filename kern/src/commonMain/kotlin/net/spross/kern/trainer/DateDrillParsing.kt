@@ -89,6 +89,7 @@ internal object DateDrillParsing {
             text = patterns.dayMonth.text + join,
             teaches = patterns.dayMonth.teaches.map { it + join },
             accepts = patterns.dayMonth.accepts.map { it + join },
+            elided = patterns.dayMonth.elided?.let { it + join },
         )
     }
 

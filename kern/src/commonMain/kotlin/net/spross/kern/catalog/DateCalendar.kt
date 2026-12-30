@@ -74,6 +74,8 @@ data class DatePattern(
     val text: String,
     val teaches: List<String> = emptyList(),
     val accepts: List<String> = emptyList(),
+    /** Used in place of [text] when `{day}` starts with a vowel (it `l'otto marzo`). */
+    val elided: String? = null,
 ) {
     /** Every assembly that grades, the taught ones first. */
     val forms: List<String> get() = taught + accepts
