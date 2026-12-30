@@ -33,6 +33,7 @@
   "to-introduce-oneself": { "text": "kujitambulisha" },
   "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] },
   "just-a-moment": { "text": "Dakika moja!" },
-  "me-too": { "text": "Mimi pia." }
+  "me-too": { "text": "Mimi pia." },
+  "you-are-right": { "text": "Uko sahihi.", "accepts": ["Upo sahihi."] }
  }
 }

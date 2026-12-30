@@ -19,7 +19,6 @@
   "completely": { "text": "completely" },
   "all": { "text": "all" },
   "both": { "text": "both" },
-  "neither": { "text": "neither", "accepts": ["neither of them"] },
   "some": {
    "text": "some",
    "notes": {

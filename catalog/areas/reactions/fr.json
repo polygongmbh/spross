@@ -4,8 +4,6 @@
  "words": {
   "of-course": { "text": "Bien sûr !" },
   "exactly": { "text": "Exactement !" },
-  "you-are-right": { "text": "Tu as raison.", "accepts": ["Vous avez raison."] },
-  "really": { "text": "Vraiment ?" },
-  "i-dont-feel-like-it": { "text": "Je n'en ai pas envie.", "accepts": ["Je n'ai pas envie.", "J'en ai pas envie."] }
+  "really": { "text": "Vraiment ?" }
  }
 }

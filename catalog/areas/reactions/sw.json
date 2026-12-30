@@ -4,8 +4,6 @@
  "words": {
   "of-course": { "text": "Bila shaka!" },
   "exactly": { "text": "Hasa!", "teaches": ["Kabisa!"] },
-  "you-are-right": { "text": "Uko sahihi.", "accepts": ["Upo sahihi."] },
-  "really": { "text": "Kweli?" },
-  "i-dont-feel-like-it": { "text": "Sijisikii." }
+  "really": { "text": "Kweli?" }
  }
 }

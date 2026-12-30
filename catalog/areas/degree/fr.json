@@ -19,11 +19,6 @@
   "completely": { "text": "complètement" },
   "all": { "text": "tous", "forms": { "f": "toutes" } },
   "both": { "text": "les deux", "accepts": ["tous les deux", "toutes les deux"] },
-  "neither": {
-   "text": "aucun des deux",
-   "accepts": ["ni l'un ni l'autre"],
-   "forms": { "f": "aucune des deux" }
-  },
   "some": { "text": "quelques" },
   "every": { "text": "chaque" },
   "most": { "text": "la plupart" },

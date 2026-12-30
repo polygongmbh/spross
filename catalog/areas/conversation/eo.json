@@ -45,6 +45,7 @@
   "to-introduce-oneself": { "text": "prezenti sin", "accepts": ["sin prezenti"] },
   "what-happened": { "text": "Kio okazis?" },
   "just-a-moment": { "text": "Momenton!" },
-  "me-too": { "text": "Ankaŭ mi." }
+  "me-too": { "text": "Ankaŭ mi." },
+  "you-are-right": { "text": "Vi pravas." }
  }
 }

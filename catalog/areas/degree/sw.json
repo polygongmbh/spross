@@ -32,7 +32,6 @@
    "text": "vyote viwili",
    "forms": { "2": "wote wawili", "6": "yote mawili", "10": "zote mbili" }
   },
-  "neither": { "text": "hakuna hata moja" },
   "some": { "text": "baadhi ya", "notes": { "sw": "baadhi ya maneno · baadhi ya siku · siku kadhaa" } },
   "every": { "text": "kila", "notes": { "sw": "kila siku, kila mtu, kila neno" } },
   "most": {

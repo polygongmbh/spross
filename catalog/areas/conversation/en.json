@@ -33,6 +33,7 @@
   "to-introduce-oneself": { "text": "to introduce oneself" },
   "what-happened": { "text": "What happened?" },
   "just-a-moment": { "text": "Just a moment!", "accepts": ["One moment!"] },
-  "me-too": { "text": "Me too." }
+  "me-too": { "text": "Me too." },
+  "you-are-right": { "text": "You're right.", "accepts": ["You are right."] }
  }
 }

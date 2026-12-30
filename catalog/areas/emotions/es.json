@@ -39,6 +39,7 @@
    "text": "Te quiero.",
    "accepts": ["Te amo."],
    "notes": { "es": "Te quiero en el día a día; te amo suena a película." }
-  }
+  },
+  "i-dont-feel-like-it": { "text": "No tengo ganas.", "accepts": ["No tengo ganas de eso."] }
  }
 }

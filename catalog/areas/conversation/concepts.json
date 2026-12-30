@@ -30,5 +30,6 @@
  { "slug": "what-is-this-called", "kind": "phrase", "emoji": "❓", "components": [] },
  { "slug": "what-happened", "kind": "phrase", "components": ["to-happen"] },
  { "slug": "just-a-moment", "kind": "phrase", "emoji": "☝️", "components": [] },
- { "slug": "me-too", "kind": "phrase", "components": [] }
+ { "slug": "me-too", "kind": "phrase", "components": [] },
+ { "slug": "you-are-right", "kind": "phrase", "components": [] }
 ]

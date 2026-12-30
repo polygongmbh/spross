@@ -30,7 +30,6 @@
    "accepts": ["tutte e due"],
    "forms": { "f": "entrambe" }
   },
-  "neither": { "text": "nessuno dei due", "forms": { "f": "nessuna delle due" } },
   "some": { "text": "alcuni", "accepts": ["qualche"], "forms": { "f": "alcune" } },
   "every": { "text": "ogni" },
   "most": { "text": "la maggior parte" },

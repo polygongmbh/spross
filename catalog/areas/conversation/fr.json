@@ -57,6 +57,7 @@
   "to-introduce-oneself": { "text": "se présenter" },
   "what-happened": { "text": "Qu'est-ce qui s'est passé ?" },
   "just-a-moment": { "text": "Un instant !", "accepts": ["Un moment !"] },
-  "me-too": { "text": "Moi aussi." }
+  "me-too": { "text": "Moi aussi." },
+  "you-are-right": { "text": "Tu as raison.", "accepts": ["Vous avez raison."] }
  }
 }

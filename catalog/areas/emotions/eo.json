@@ -36,6 +36,7 @@
   "serious": { "text": "serioza" },
   "im-scared": { "text": "Mi timas." },
   "are-you-sad": { "text": "Ĉu vi estas malĝoja?", "accepts": ["Ĉu vi malĝojas?"] },
-  "i-love-you": { "text": "Mi amas vin.", "orders": ["Vin mi amas."] }
+  "i-love-you": { "text": "Mi amas vin.", "orders": ["Vin mi amas."] },
+  "i-dont-feel-like-it": { "text": "Mi ne emas.", "accepts": ["Mi ne emas al tio.", "Mi ne havas emon."] }
  }
 }

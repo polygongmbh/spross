@@ -4,8 +4,6 @@
  "words": {
   "of-course": { "text": "Звича́йно!", "teaches": ["Зві́сно!"] },
   "exactly": { "text": "То́чно!" },
-  "you-are-right": { "text": "Ти ма́єш ра́цію.", "accepts": ["Ви маєте рацію."] },
-  "really": { "text": "Спра́вді?" },
-  "i-dont-feel-like-it": { "text": "Мені́ не хо́четься.", "accepts": ["У мене немає бажання."] }
+  "really": { "text": "Спра́вді?" }
  }
 }

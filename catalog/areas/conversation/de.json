@@ -44,6 +44,10 @@
   "to-introduce-oneself": { "text": "sich vorstellen" },
   "what-happened": { "text": "Was ist passiert?" },
   "just-a-moment": { "text": "Einen Moment!" },
-  "me-too": { "text": "Ich auch." }
+  "me-too": { "text": "Ich auch." },
+  "you-are-right": {
+   "text": "Du hast recht.",
+   "accepts": ["Sie haben recht.", "Du hast Recht.", "Sie haben Recht."]
+  }
  }
 }

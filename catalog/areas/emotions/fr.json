@@ -39,6 +39,7 @@
   "serious": { "text": "sérieux", "forms": { "f": "sérieuse" } },
   "im-scared": { "text": "J'ai peur." },
   "are-you-sad": { "text": "Tu es triste ?", "accepts": ["Es-tu triste ?"] },
-  "i-love-you": { "text": "Je t'aime." }
+  "i-love-you": { "text": "Je t'aime." },
+  "i-dont-feel-like-it": { "text": "Je n'en ai pas envie.", "accepts": ["Je n'ai pas envie.", "J'en ai pas envie."] }
  }
 }

@@ -39,6 +39,7 @@
   "i-love-you": {
    "text": "Ti amo.",
    "notes": { "it": "ti amo si dice al partner · alla famiglia si dice ti voglio bene." }
-  }
+  },
+  "i-dont-feel-like-it": { "text": "Non ne ho voglia.", "accepts": ["Non ho voglia."] }
  }
 }

@@ -31,6 +31,7 @@
   "serious": { "text": "serious" },
   "im-scared": { "text": "I'm scared.", "accepts": ["I am scared.", "I'm afraid.", "I am afraid."] },
   "are-you-sad": { "text": "Are you sad?" },
-  "i-love-you": { "text": "I love you." }
+  "i-love-you": { "text": "I love you." },
+  "i-dont-feel-like-it": { "text": "I don't feel like it." }
  }
 }
