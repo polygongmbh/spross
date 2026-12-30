@@ -63,83 +63,75 @@ struct PlacementStartSheet: View {
     }
 }
 
-/// Settings' level row: the level the box was placed at and the words that placed, or that none was chosen.
-/// Tapping it adjusts the placement (`AppModel.adjustPlacement`).
-struct PlacementSettingsRow: View {
+/// The Box's level row, opening the sheet that adjusts the placement (`AppModel.adjustPlacement`).
+struct PlacementAdjustRow: View {
     let model: AppModel
+    /// Asks whether the level fits, while the learner is settling in (`BoxStatistics.settlingIn`).
+    let early: Bool
 
     /// The current box's pair, built once per join.
     @State private var pair: PlacementPair?
     @State private var adjusting = false
-
-    private var ladder: PlacementLadder? { pair?.ladder }
-    @Environment(\.locale) private var locale
 
     private var joinKey: String {
         "\(model.sourceLanguage)-\(model.targetLanguage ?? "")-\(model.cardTotal)"
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.sm) {
-            SettingTitle("placement.settings.title", icon: "chart.bar")
-            Button { adjusting = true } label: {
-                HStack(spacing: Theme.spacing.xs) {
-                    value
-                        .font(Theme.typography.subheadline)
-                        .foregroundStyle(Theme.colors.textPrimary)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(Theme.colors.textSecondary)
+        Button { adjusting = true } label: {
+            HStack(spacing: Theme.spacing.sm) {
+                VStack(alignment: .leading, spacing: Theme.spacing.xs) {
+                    if early {
+                        Text("placement.adjust.early")
+                            .font(Theme.typography.subheadline)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                    SettingTitle("placement.adjust.title", icon: "chart.bar")
                 }
-                .contentShape(Rectangle())
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(Theme.colors.textSecondary)
             }
-            .buttonStyle(.plain)
-            .disabled(ladder == nil)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .disabled(pair == nil)
         .task(id: joinKey) {
             guard let catalog = model.catalog, let target = model.targetLanguage else { return }
             pair = await PlacementPair.build(catalog: catalog, source: model.sourceLanguage, target: target)
         }
         .paneSheet(isPresented: $adjusting) {
-            if let pair {
-                PlacementAdjustSheet(pair: pair, box: model.box) {
+            if let pair, let box = model.box {
+                PlacementAdjustSheet(pair: pair, box: box) {
                     model.adjustPlacement($0)
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    private var value: some View {
-        if let ladder, let placement = model.box?.placement {
-            let words = ladder.wordsThrough(throughArea: placement.throughArea).counted(locale)
-            Text("placement.settings.value \(ladder.level(throughArea: placement.throughArea).label) \(words)")
-        } else {
-            Text("placement.settings.unset")
         }
     }
 }
 
 /// Moving an existing box to another level, refined by the check, then the areas to start with (`placementCommit`):
 /// raising adds words, lowering takes back placed words nobody answered. `onApply` gets the pick.
+/// It opens on the level the box has reached, which only another level commits.
 struct PlacementAdjustSheet: View {
     let pair: PlacementPair
-    let box: BoxState?
+    let box: BoxState
     let onApply: (PlacementPick) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    private let reached: PlacementLevel
     @State private var draft: PlacementDraft
     @State private var committing = false
     @State private var pickingAreas = false
     @State private var result: Text?
 
-    init(pair: PlacementPair, box: BoxState?, onApply: @escaping (PlacementPick) -> Void) {
+    init(pair: PlacementPair, box: BoxState, onApply: @escaping (PlacementPick) -> Void) {
         self.pair = pair
         self.box = box
         self.onApply = onApply
-        let through = box?.placement?.throughArea
-        _draft = State(initialValue: PlacementDraft(level: pair.ladder.level(throughArea: through), throughArea: through))
+        reached = pair.ladder.reached(box: box)
+        _draft = State(initialValue: PlacementDraft(level: reached, throughArea: pair.ladder.floor(level: reached)))
     }
 
     var body: some View {
@@ -158,12 +150,12 @@ struct PlacementAdjustSheet: View {
                 .barAwarePadding(Theme.spacing.xl)
             }
             .background(Theme.colors.background.ignoresSafeArea())
-            .navigationTitle("placement.settings.title")
+            .navigationTitle("placement.adjust.title")
             .navigationBarTitleDisplayMode(.inline)
             .presentationActions(close: BarAction("common.cancel", .close) { dismiss() },
                                  confirm: draft.leadsOn(on: pair.ladder, box: box)
-                                     ? BarAction("common.next", .next) { committing = true }
-                                     : BarAction("placement.apply", .done) { committing = true })
+                                     ? BarAction("common.next", .next, enabled: draft.level != reached) { committing = true }
+                                     : BarAction("placement.apply", .done, enabled: draft.level != reached) { committing = true })
             .navigationDestination(isPresented: $pickingAreas) {
                 PlacementAreasStep(pair: pair, box: box, draft: $draft, result: result,
                                    confirm: BarAction("common.done", .done) { apply(draft.pick(on: pair.ladder)) })

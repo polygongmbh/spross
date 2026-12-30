@@ -2,7 +2,7 @@ import SwiftUI
 import SprossKern
 
 /// What the settings hold, in three blocks: the language — known language (source),
-/// learning language (target, one box each), the level the box was placed at (`PlacementSettingsRow`),
+/// learning language (target, one box each),
 /// read-aloud source (`SettingsAudioRow`, only where the language has a sound), and the reset of this language's box;
 /// then practice reminders (`SettingsRemindersRow`), learner name, sync (`SyncRow`), the backup (`BackupRow`) and the tour beneath it.
 /// The profile persists in UserDefaults + the box document.
@@ -46,8 +46,6 @@ struct BoxSettingsSection: View {
     private var language: some View {
         VStack(alignment: .leading, spacing: Theme.spacing.lg) {
             profileRow
-            Divider().overlay(Theme.colors.separator)
-            PlacementSettingsRow(model: model)
             // why: nothing can say this language — a row whose every option is silence
             // is not a choice, and both "on" segments would promise a sound that
             // cannot be made.

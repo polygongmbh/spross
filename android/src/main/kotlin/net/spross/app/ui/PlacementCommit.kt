@@ -29,7 +29,7 @@ import net.spross.kern.box.PlacementStep
 import net.spross.kern.catalog.Catalog
 
 /**
- * Commits [draft]'s level in kern's order ([PlacementFlow]), wherever a level is asked — setup, a language with no box yet, the settings row:
+ * Commits [draft]'s level in kern's order ([PlacementFlow]), wherever a level is asked — setup, a language with no box yet, the Box's level row:
  * the check full-screen on the session's own card ([PlacementCheckScreen]) where the level has one,
  * then [onAreas] with the line the check ended on where areas are left to start with, else [onDone] with the pick.
  * Shown from the commit until one of them is called; back on the check calls [onCancel], which commits nothing.

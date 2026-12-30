@@ -3,7 +3,7 @@ import SprossKern
 
 extension View {
     /// Commits `draft`'s level in kern's order (`PlacementFlow`) each time `isCommitting` turns true,
-    /// wherever a level is asked — setup, a language with no box yet, the settings row:
+    /// wherever a level is asked — setup, a language with no box yet, the Box's level row:
     /// the check full-screen on the session's own card where the level has one,
     /// then `onAreas` with the line the check ended on where areas are left to start with, else `onDone` with the pick.
     /// `box` is the box the pick lands in, nil for one not opened yet.

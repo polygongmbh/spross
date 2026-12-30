@@ -199,4 +199,24 @@ class PlacementTests {
         assertNull(merged.placement)
         assertTrue(merged.scheduling.isEmpty())
     }
+
+    /** Learning raises the level the box stands at as a placement does. */
+    @Test
+    fun theLevelReachedFollowsWhatWasLearned() {
+        assertEquals(PlacementLevel.Starting, ladder.reached(fresh))
+        assertEquals(PlacementLevel.Basics, ladder.reached(placed(PlacementLevel.Basics)))
+        val learned = (1..20).fold(fresh) { box, n -> BoxEngine.answer(box, Box.id(n), Rating.Good, Box.day1) }
+        assertEquals(PlacementLevel.GettingBy, ladder.reached(learned))
+    }
+
+    /** Days of reviews settle a learner in, however many a single day holds; placed words are no reviews. */
+    @Test
+    fun aLearnerSettlesInOverDaysOfReviews() {
+        fun settlingIn(box: BoxState) = BoxEngine.statistics(box, Box.day1, Box.TZ).settlingIn
+        val start = placed(PlacementLevel.Comfortable)
+        val oneDay = (1..20).fold(start) { box, n -> BoxEngine.answer(box, Box.id(n), Rating.Good, Box.day1) }
+        val week = (1..7).fold(start) { box, n -> BoxEngine.answer(box, Box.id(n), Rating.Good, Box.plusDays(Box.day1, n.toDouble())) }
+        assertTrue(settlingIn(oneDay))
+        assertEquals(false, settlingIn(week))
+    }
 }

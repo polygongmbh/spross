@@ -651,9 +651,8 @@ interface Chrome {
     val placementShelfPick: String
     val placementShelfInOrder: String
     val placementShelfInOrderSubtitle: String
-    val placementSettingsTitle: String
-    val placementSettingsValue: String   // %1$s level %2$s [counted]
-    val placementSettingsUnset: String
+    val placementAdjustTitle: String
+    val placementAdjustEarly: String
     val placementAdjustHint: String
     val placementApply: String
     val placementStart: String

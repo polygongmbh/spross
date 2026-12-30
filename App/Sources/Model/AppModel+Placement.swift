@@ -1,7 +1,7 @@
 import Foundation
 import SprossKern
 
-// Placement: a new box starting grown, and the settings row that adjusts it (`docs/placement.md`).
+// Placement: a new box starting grown, and the Box's level row that adjusts it (`docs/placement.md`).
 
 /// What the learner chose for a box that does not exist yet: the check's `answers` booked as the reviews they were
 /// (none where no check ran), placed through `throughArea` (none where nil),
@@ -78,7 +78,7 @@ extension AppModel {
         await store.holds(target: target)
     }
 
-    /// The settings row's adjustment: raising seeds, lowering takes back unanswered placed words,
+    /// The level row's adjustment: raising seeds, lowering takes back unanswered placed words,
     /// and the picked areas are queued (`BoxEngine.start`).
     func adjustPlacement(_ pick: PlacementPick) {
         mutate { $0 = AppModel.placed($0, pick) }

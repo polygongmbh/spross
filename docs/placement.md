@@ -82,7 +82,7 @@ with an assessment or just basic judgement and start with a grown orchard."
 
 ## One flow
 
-- Setup, a language with no box and the settings row commit a level through the same flow (`PlacementFlow`):
+- Setup, a language with no box and the Box's level row commit a level through the same flow (`PlacementFlow`):
   the level, the check, then the areas to start with.
   The check alone takes the full screen; the areas are a step of the screen that asked the level
   (onboarding's last page, a pushed step in the settings sheets), so the way back from them is back to the level (owner, 2026-12).
@@ -94,6 +94,11 @@ with an assessment or just basic judgement and start with a grown orchard."
   the picked ones lead the first rounds in the list's order, and none keeps the box's own order.
 - **A completed check counts as onboarding's first round** (`PlacementFlow.opensFirstRound`):
   its answers are already today's reviews, so onboarding lands on Home; without check answers it opens the first round.
+- **The level row stands in the Box** (owner, 2026-12, moved from the settings), since the level decides which words stand there:
+  on top until the third day with reviews in the language, when a wrong level is noticed, and last on the page after.
+  Days rather than rounds or words: several rounds fit in the first hour, and placed words count as met.
+  It names no level, since the one chosen at the start goes out of date;
+  its sheet opens on the level reached by then (`PlacementLadder.reached`), and only another level can be committed.
 - **A level adjusts as well as places**: raising seeds what the box has not met,
   lowering takes back only placed cards nobody has answered,
   since a word answered since its placement is the learner's own progress.

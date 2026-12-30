@@ -28,7 +28,7 @@ data class PlacementShelf(val area: String, val words: List<String>)
 /**
  * The placement a box was given ([BoxEngine.place]): every area through [throughArea] was seeded
  * (none where it is null), at [at]. The schedules are the truth; this names the choice,
- * so a settings row and a later adjustment read it rather than guessing it back from the seeds.
+ * so a later adjustment reads it rather than guessing it back from the seeds.
  */
 data class BoxPlacement(val throughArea: String?, val at: Instant)
 
@@ -74,6 +74,18 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
     }
 
     /**
+     * The level [box] has reached, by placement or by learning:
+     * the highest with [REACHED_SHARE] of the words through its floor met, and never below the placement's.
+     */
+    fun reached(box: BoxState): PlacementLevel {
+        val learned = PlacementLevel.entries.lastOrNull { level ->
+            val words = floor(level)?.let(::seededIds).orEmpty()
+            words.isNotEmpty() && words.count { it in box.scheduling } >= REACHED_SHARE * words.size
+        } ?: PlacementLevel.Starting
+        return maxOf(learned, level(box.placement?.throughArea))
+    }
+
+    /**
      * The topic groups [level] covers beyond the level below it —
      * what a level's choice names under it by [AreaGroup.label]; none for [PlacementLevel.Starting].
      */
@@ -107,6 +119,8 @@ class PlacementLadder(cards: Collection<Card>, private val groups: List<AreaGrou
     internal fun shelfIndex(area: String?): Int = shelves.indexOfFirst { it.area == area }
 
     private companion object {
+        /** Short of all, so a word paused or newly added to the catalog takes no level back. */
+        const val REACHED_SHARE = 0.9
         val WORD_KINDS = setOf(CardKind.Noun, CardKind.Verb, CardKind.Adjective)
     }
 }

@@ -23,34 +23,35 @@ import androidx.compose.ui.semantics.Role
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.PlacementPick
-import net.spross.app.counted
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.BoxState
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.catalog.LanguageChoices
 
-/** The box's level: what it was placed at, and a sheet that raises or lowers it. */
+/**
+ * The Box's level row, opening the sheet that raises or lowers it.
+ * [early] asks whether the level fits, while the learner is settling in ([net.spross.kern.box.BoxStatistics.settlingIn]).
+ */
 @Composable
-internal fun PlacementSetting(model: AppModel, box: BoxState) {
+internal fun PlacementAdjustRow(model: AppModel, box: BoxState, early: Boolean, modifier: Modifier = Modifier) {
     val chrome = model.chrome
     val placement = rememberPlacementCards(model.catalog, box.joinStamp.source, box.joinStamp) { box.cards.values.toList() }
     var adjusting by remember { mutableStateOf(false) }
-    val value = box.placement?.let { placed ->
-        placement?.ladder?.let {
-            chrome.placementSettingsValue.format(
-                chrome.placementLevelLabel(it.level(placed.throughArea)),
-                chrome.counted(it.wordsThrough(placed.throughArea)),
-            )
-        }
-    } ?: chrome.placementSettingsUnset
     Row(
-        modifier = Modifier.fillMaxWidth()
-            .clickable(enabled = placement != null, role = Role.Button) { adjusting = true },
+        modifier = modifier.fillMaxWidth()
+            .clickable(enabled = placement != null, role = Role.Button) { adjusting = true }
+            .padding(vertical = Theme.spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs)) {
-            SettingTitle(SprossIcons.Seal, chrome.placementSettingsTitle)
-            Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (early) {
+                Text(
+                    chrome.placementAdjustEarly,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            SettingTitle(SprossIcons.Seal, chrome.placementAdjustTitle)
         }
         Icon(SprossIcons.ChevronRight, contentDescription = null, tint = Theme.colors.textSecondary)
     }
@@ -62,13 +63,13 @@ internal fun PlacementSetting(model: AppModel, box: BoxState) {
 /**
  * The level a box stands at, changed in place and refined by the check, then the areas to start with ([PlacementCommit]):
  * kern adds or takes back placed words and queues the picked areas ([BoxEngine.start]).
+ * It opens on the level the box has reached, which only another level commits.
  */
 @Composable
 private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box: BoxState, onDismiss: () -> Unit) {
     val chrome = model.chrome
-    val draft = remember {
-        PlacementDraft(placement.ladder.level(box.placement?.throughArea), box.placement?.throughArea)
-    }
+    val reached = remember { placement.ladder.reached(box) }
+    val draft = remember { PlacementDraft(reached, placement.ladder.floor(reached)) }
     var committing by remember { mutableStateOf(false) }
     // The areas step's check line once it is open, else null.
     var areas by remember { mutableStateOf<AreasStep?>(null) }
@@ -87,7 +88,7 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
                 Text(chrome.placementShelfPick, style = MaterialTheme.typography.titleLarge)
                 PlacementAreasStep(chrome, catalog, stamp.source, placement, draft, box, step.result)
             } else {
-                Text(chrome.placementSettingsTitle, style = MaterialTheme.typography.titleLarge)
+                Text(chrome.placementAdjustTitle, style = MaterialTheme.typography.titleLarge)
                 PlacementLevelPicker(chrome, placement, draft)
                 SettingHint(chrome.placementAdjustHint)
             }
@@ -96,7 +97,8 @@ private fun PlacementAdjustSheet(model: AppModel, placement: PlacementCards, box
             if (areas != null) {
                 SheetPrimary(chrome.commonDone) { place(draft.pick(placement.ladder)) }
             } else {
-                SheetPrimary(if (draft.leadsOn(placement.ladder, box)) chrome.commonNext else chrome.placementApply) { committing = true }
+                val label = if (draft.leadsOn(placement.ladder, box)) chrome.commonNext else chrome.placementApply
+                SheetPrimary(label, enabled = draft.level != reached) { committing = true }
             }
         },
     )

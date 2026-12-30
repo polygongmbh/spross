@@ -18,6 +18,8 @@ data class BoxStatistics(
     /** What today still owes the run — see [streakHealth]. */
     val streakHealth: StreakHealth,
     val areas: List<AreaStatistics>,
+    /** Fewer than [SETTLING_IN_DAYS] days with reviews in this language, so the Box offers its level first. */
+    val settlingIn: Boolean,
 ) {
     val activeCount: Int get() = stages.active
     val allSettledCount: Int get() = stages.allSettled
@@ -48,6 +50,9 @@ data class AreaStatistics(
 
 internal object Statistics {
 
+    /** Days of reviews by which a learner can tell whether the level fits: placed words have come back by then. */
+    const val SETTLING_IN_DAYS: Int = 3
+
     fun statistics(
         state: BoxState,
         nowEpochMillis: Long,
@@ -66,6 +71,7 @@ internal object Statistics {
             streak = streak(combinedDailyStats, nowEpochMillis, tzId),
             streakHealth = streakHealth(combinedDailyStats, nowEpochMillis, tzId),
             areas = areaStatistics(state, active),
+            settlingIn = answerDays(state.scheduling, tzId).size < SETTLING_IN_DAYS,
         )
     }
 

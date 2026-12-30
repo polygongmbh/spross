@@ -10,7 +10,7 @@ enum class PlacementStep {
 }
 
 /**
- * The one order a level commits in, wherever it is asked — setup, a language with no box yet, the settings row:
+ * The one order a level commits in, wherever it is asked — setup, a language with no box yet, the Box's level row:
  * the level, then the check where the level has a floor to refine, then the areas to start with where any are left;
  * then the pick is placed ([BoxEngine.start]). [box] is the box the pick lands in, null for one not opened yet.
  */

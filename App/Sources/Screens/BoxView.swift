@@ -138,6 +138,9 @@ struct BoxView: View {
                     // brought, and unlike a shelf it is always there.
                     BoxOwnContentSection(model: model)
                         .id(model.ownArea)
+                    if !settlingIn {
+                        PlacementAdjustRow(model: model, early: false)
+                    }
                 }
                 .padding([.horizontal, .bottom], Theme.spacing.xl)
                 .padding(.top, Theme.spacing.sm)
@@ -253,8 +256,15 @@ struct BoxView: View {
             if anyWordCanBeHeard {
                 ReferenceTapHint(textKey: "box.tapToHear")
             }
+            if settlingIn {
+                PlacementAdjustRow(model: model, early: true)
+                    .padding(.top, Theme.spacing.md)
+            }
         }
     }
+
+    /// The level row stands on top while this holds, and ends the page after.
+    private var settlingIn: Bool { model.stats?.settlingIn ?? false }
 
     private var subtitle: Text {
         let active = model.stats?.activeCards ?? 0

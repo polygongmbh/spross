@@ -5631,13 +5631,30 @@
         }
       }
     },
-    "placement.adjust.hint" : {
-      "comment" : "Under the level choice when changing it in settings.",
+    "placement.adjust.early" : {
+      "comment" : "Line above placement.adjust.title in the first days of a language.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niedrigere Vorkenntnisse nehmen nur Wörter zurück, die du noch nicht beantwortet hast; schon wiederholte bleiben."
+            "value" : "Zu leicht oder zu schwer?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too easy or too hard?"
+          }
+        }
+      }
+    },
+    "placement.adjust.hint" : {
+      "comment" : "Under the level choice when changing it later.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine niedrigere Einstufung nimmt nur Wörter zurück, die du noch nicht beantwortet hast; schon wiederholte bleiben."
           }
         },
         "en" : {
@@ -5648,8 +5665,25 @@
         }
       }
     },
+    "placement.adjust.title" : {
+      "comment" : "Box row and sheet title: changing how much of the language counts as known.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstufung anpassen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust Level"
+          }
+        }
+      }
+    },
     "placement.apply" : {
-      "comment" : "Applies a changed level in settings.",
+      "comment" : "Applies a changed level.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5846,57 +5880,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Just starting"
-          }
-        }
-      }
-    },
-    "placement.settings.title" : {
-      "comment" : "Box settings row naming how much of the language the learner said they knew.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorkenntnisse"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Level"
-          }
-        }
-      }
-    },
-    "placement.settings.unset" : {
-      "comment" : "Value of the level row for a box never placed.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nicht festgelegt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not set"
-          }
-        }
-      }
-    },
-    "placement.settings.value %@ %@" : {
-      "comment" : "Value of the level row. %1$@ = the level, %2$@ = words it places, pre-formatted.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ Wörter"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ words"
           }
         }
       }

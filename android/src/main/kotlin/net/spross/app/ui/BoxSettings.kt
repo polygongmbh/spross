@@ -133,7 +133,6 @@ fun LanguageSettings(model: AppModel, catalog: Catalog, box: BoxState) {
                 SettingHint(chrome.settingsProfileSwitching)
             }
         }
-        PlacementSetting(model, box)
         // why: nothing can say this language — a row whose every option is silence is not a
         // choice, and the two "on" segments would both promise a sound that cannot be made.
         if (!audioSources.silent) {

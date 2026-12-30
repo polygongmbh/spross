@@ -64,7 +64,7 @@ struct PlacementDraft: Equatable {
 }
 
 extension PlacementLevel {
-    /// The level's name, as the level list and the settings row show it.
+    /// The level's name, as the level list shows it.
     var label: Text {
         switch self {
         case .starting: Text("placement.level.starting")

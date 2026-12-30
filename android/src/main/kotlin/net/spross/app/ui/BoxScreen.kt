@@ -69,6 +69,7 @@ private sealed interface BoxItem {
     data class Group(val section: AreaGroupSection) : BoxItem
     data class Area(val area: String) : BoxItem
     data object OwnContent : BoxItem
+    data object Level : BoxItem
 }
 
 @Composable
@@ -108,7 +109,7 @@ private fun BoxBrowserScreen(
     var writing by remember { mutableStateOf<OwnWordDraft?>(null) }
     val listState = rememberLazyListState()
 
-    val items = remember(sections, openGroups) {
+    val items = remember(sections, openGroups, stats.settlingIn) {
         buildList {
             sections.forEach { section ->
                 add(BoxItem.Group(section))
@@ -119,6 +120,7 @@ private fun BoxBrowserScreen(
             // nothing over them. They stand in the section below instead, after everything
             // the catalog brought. Kern still lists the area; only the box stops drawing it.
             add(BoxItem.OwnContent)
+            if (!stats.settlingIn) add(BoxItem.Level)
         }
     }
 
@@ -209,6 +211,7 @@ private fun BoxBrowserScreen(
                         if (anyWordCanBeHeard) {
                             TapToHearHint(chrome, chrome.boxTapToHear)
                         }
+                        if (stats.settlingIn) PlacementAdjustRow(model, box, early = true)
                     }
                 }
                 itemsIndexed(items, key = { _, item -> itemKey(item) }) { _, item ->
@@ -250,6 +253,8 @@ private fun BoxBrowserScreen(
                         )
 
                         BoxItem.OwnContent -> BoxOwnSection(model, onWriteOwn = { writing = it })
+
+                        BoxItem.Level -> PlacementAdjustRow(model, box, early = false)
                     }
                 }
             }
@@ -283,6 +288,7 @@ private fun itemKey(item: BoxItem): String = when (item) {
     is BoxItem.Group -> "group:${item.section.id}"
     is BoxItem.Area -> "area:${item.area}"
     BoxItem.OwnContent -> "own"
+    BoxItem.Level -> "level"
 }
 
 /** The page's title, with the rules sheet where the learned language has one, and the search. */

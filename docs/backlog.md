@@ -21,7 +21,7 @@ Neighbors: catalog content `../catalog/backlog.md`.
 - Real hardware has never seen watch pairing,
   and complication rendering was never screenshot-verified (no simctl affordance).
 - Real hardware has never run placement on either phone: the level rows and counts, the check on the session's card, the area list, the first round,
-  the settings row, a new target, and a sync between two devices after lowering a level (`docs/placement.md`).
+  the Box's level row, a new target, and a sync between two devices after lowering a level (`docs/placement.md`).
 - Posters for it, eo and en: their rules sheets render, but no `sprachposter` spec places their rooms yet (`catalog/rules/README.md`).
 - Real hardware once: on the emulator with a hardware keyboard, Enter after `input text` could walk focus onto the session top-bar mute toggle and flip it, probably an emulator artifact (`android/.../ui/SessionScreen.kt` top bar).
 
