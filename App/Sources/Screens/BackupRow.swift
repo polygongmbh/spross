@@ -166,9 +166,10 @@ struct BackupFile: FileDocument {
 extension View {
     /// The save sheet for a backup file, standing while `file` holds one.
     func backupExporter(_ file: Binding<BackupFile?>,
+                        onCancellation: @escaping () -> Void = {},
                         onCompletion: @escaping (Result<URL, any Error>) -> Void) -> some View {
         fileExporter(isPresented: Binding(presenting: file), document: file.wrappedValue,
                      contentType: .json, defaultFilename: file.wrappedValue?.name ?? "Spross",
-                     onCompletion: onCompletion)
+                     onCompletion: onCompletion, onCancellation: onCancellation)
     }
 }

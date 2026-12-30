@@ -174,7 +174,7 @@ struct BoxSettingsSection: View {
                           color: Theme.colors.wrong, font: Theme.typography.subheadline)
             }
             .buttonStyle(.plain)
-            .backupExporter($pendingResetExport) { _ in
+            .backupExporter($pendingResetExport, onCancellation: { confirmingReset = true }) { _ in
                 confirmingReset = true
             }
             .confirmationDialog(
