@@ -7,7 +7,6 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 - A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
 - Resetting a language: canceling the save sheet it opens leaves the reset confirmation unshown, though the code comment promises it (`backupExporter` in `BackupRow.swift` handles no cancel).
 - iOS secondary buttons (`View.secondaryAction`): keep `.bordered` on iOS and fix label contrast via iOS's own tint/foreground rather than Material outlines.
-- Missed letter-name tile (`LetterDrillRunState` / `showsAnswer`): keep the card closed on tile misses when there is no extra word or gloss to reveal.
 - `l'` noun gender chip: add a quiet `m.` / `f.` chip beside `l'` headwords linking the rules sheet's `genus-marker` / `elision` section, fixing the color-only cue.
 - `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
   port it to the catalog join, or delete the tool if nothing uses it any more.

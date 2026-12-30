@@ -114,6 +114,7 @@ data class LetterDrillRunState(
      * its replay says [LetterDrillTask.promptText], through the recording the drill's own player resolves.
      * A gap question opens onto the whole word it blanked, which is its gloss, so it carries no note.
      * Only a dictated word carries a speaker: every other answer is a bare glyph, which nothing may be asked to say.
+     * A missed tile question with no gap word or gloss keeps the card closed because the tiles already mark the right glyph.
      * An accepted answer grows the meaning alone, which the sound never put on screen.
      */
     override val question: Question?
@@ -138,7 +139,7 @@ data class LetterDrillRunState(
                 ),
                 emoji = null,
                 emojiCue = EmojiCue.Upfront,
-                opens = showsAnswer,
+                opens = showsAnswer && (typing || gap || t.gloss != null),
                 growsNote = answerAccepted,
                 closing = Question.Closing(note = t.gloss?.takeUnless { gap }),
             )

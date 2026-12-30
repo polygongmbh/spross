@@ -3,6 +3,7 @@ package net.spross.kern.trainer
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import net.spross.kern.model.Card
@@ -122,6 +123,16 @@ class LetterDrillRunTest {
 
         state = reduce(state, LetterDrillIntent.ConfirmPending, rng).state
         assertEquals(listOf(AnswerOutcome.Wrong), state.outcomes)
+    }
+
+    @Test
+    fun aMissedLetterNameTileKeepsTheCardClosed() {
+        val rng = Random(7)
+        var state = LetterDrillRun.openAt(config(report(refs = listOf("m", "n", "u", "v", "f"))), 5, rng)
+        val wrong = assertNotNull(state.task?.choices).first { it != state.task?.display }
+        state = reduce(state, LetterDrillIntent.Choose(wrong), rng).state
+        assertTrue(state.showsAnswer)
+        assertFalse(assertNotNull(state.question).opens)
     }
 
     // MARK: - Typed and dictated
