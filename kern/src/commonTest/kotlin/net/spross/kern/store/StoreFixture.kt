@@ -48,6 +48,6 @@ internal object StoreFixture {
         s = Box.answered(s, fridge, Rating.Good, Box.day1)
         s = Box.answered(s, fridge, Rating.Good, Box.plusSeconds(Box.day1, 600))
         s = Box.answered(s, "fixture-verb", Rating.Again, Box.day1)
-        return BoxEngine.queue(s, listOf("fixture-phrase"))
+        return BoxEngine.queue(s, listOf("fixture-phrase"), Box.day1)
     }
 }

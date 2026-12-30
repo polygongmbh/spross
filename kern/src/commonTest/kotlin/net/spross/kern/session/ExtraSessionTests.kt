@@ -18,7 +18,7 @@ class ExtraSessionTests {
     @Test
     fun queuedWordsLeadTheRoundInTheOrderTheyWereQueued() {
         val queued = listOf("w12", "w15", "w18")
-        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), queued)
+        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), queued, Box.day1)
 
         val round = SessionComposer.composeRound(state, day0, Box.TZ)
 
@@ -28,7 +28,7 @@ class ExtraSessionTests {
     @Test
     fun aCardOnItsLearningStepIsNotPulledBackBeforeItIsDue() {
         var state = Box.state((1..5).map { Box.word(it) })
-        state = BoxEngine.queue(state, listOf("w01"))
+        state = BoxEngine.queue(state, listOf("w01"), Box.day1)
         // w01 missed → the ladder's first 10-minute step, then FSRS.
         state = Box.answered(state, "w01", Rating.Again, day0)
 

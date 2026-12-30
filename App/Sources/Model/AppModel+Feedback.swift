@@ -52,7 +52,7 @@ extension AppModel {
 
     /// Withdraw a report; the card's schedule is untouched either way.
     func dismissReportedIssue(cardID: String) {
-        mutate { $0 = BoxEngine.shared.dismissReportedIssue(state: $0, cardId: cardID) }
+        mutate { $0 = BoxEngine.shared.dismissReportedIssue(state: $0, cardId: cardID, nowEpochMillis: Date().epochMillis) }
     }
 
     /// Whether this card can carry a report at all — what decides if the action is

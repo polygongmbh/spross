@@ -61,6 +61,10 @@ data class BoxState(
     val forgottenAt: Map<String, Instant> = emptyMap(),
     /** When each own word was taken back out, by its id — removed, merged onto a catalog word, or cleared with the outbox. */
     val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
+    /** When each card was last queued or unqueued, by card id, so a merge keeps a removal while a later re-queue wins. */
+    val queueChangedAt: Map<String, Instant> = emptyMap(),
+    /** When each card's report was last dismissed or cleared with the outbox, by card id. */
+    val reportsDismissedAt: Map<String, Instant> = emptyMap(),
     /** When the learner last reset the box ([BoxEngine.reset]); null where they never have. */
     val resetAt: Instant? = null,
     /** How much of the target the learner said they knew ([BoxEngine.place]); null where they were never asked. */

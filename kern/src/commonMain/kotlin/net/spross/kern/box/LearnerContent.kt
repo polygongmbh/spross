@@ -32,7 +32,7 @@ internal object LearnerContent {
         if (added.isEmpty()) return state
         val all = state.ownWords + added
         val next = state.copy(ownWords = all, cards = rebuilt(state, all))
-        return Curation.queue(next, added.map { it.id }.filter { next.cards[it] != null })
+        return Curation.queue(next, added.map { it.id }.filter { next.cards[it] != null }, stampOf(nowEpochMillis))
     }
 
     /**
@@ -56,7 +56,7 @@ internal object LearnerContent {
         val next = state.copy(ownWords = words, cards = rebuilt(state, words))
         val joinsNow = next.cards[word.id] != null
         return if (joinsNow && next.scheduling[word.id] == null) {
-            Curation.queue(next, listOf(word.id))
+            Curation.queue(next, listOf(word.id), stored.addedAt.takeIf { it != Instant.DISTANT_PAST })
         } else {
             next
         }
@@ -126,7 +126,7 @@ internal object LearnerContent {
             },
             ownWordsRemovedAt = state.ownWordsRemovedAt + (wordId to at),
         )
-        return Curation.queue(merged, listOf(cardId))
+        return Curation.queue(merged, listOf(cardId), at)
     }
 
     /**
@@ -153,6 +153,7 @@ internal object LearnerContent {
             reportedIssues = emptyMap(),
             ownWordsRemovedAt = state.ownWordsRemovedAt +
                 state.ownWords.filterNot { it.isPair }.associate { it.id to at },
+            reportsDismissedAt = state.reportsDismissedAt + state.reportedIssues.keys.associateWith { at },
         )
     }
 
@@ -207,9 +208,12 @@ internal object LearnerContent {
     }
 
     /** Withdraw a report; no-op when the card carries none. */
-    fun dismissReport(state: BoxState, cardId: String): BoxState {
+    fun dismissReport(state: BoxState, cardId: String, at: Instant): BoxState {
         if (cardId !in state.reportedIssues) return state
-        return state.copy(reportedIssues = state.reportedIssues - cardId)
+        return state.copy(
+            reportedIssues = state.reportedIssues - cardId,
+            reportsDismissedAt = state.reportsDismissedAt + (cardId to at),
+        )
     }
 
     /**

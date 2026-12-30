@@ -35,7 +35,7 @@ class PlacementFlowTests {
 
     @Test
     fun aBoxAlreadyLearningAnAreaDoesNotOfferIt() {
-        val learning = BoxEngine.queue(Box.state(words), words.filter { it.area == "area4" }.map { it.id })
+        val learning = BoxEngine.queue(Box.state(words), words.filter { it.area == "area4" }.map { it.id }, Box.day1)
         assertEquals(listOf("area2", "area3"), PlacementFlow(ladder, learning).startAreas("area1"))
     }
 

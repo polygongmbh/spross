@@ -71,7 +71,7 @@ class FeedbackTests {
     @Test
     fun dismissingWithdrawsTheReport() {
         val state = BoxEngine.reportIssue(box(), "w01", "wrong", null, Box.day1)
-        assertTrue(BoxEngine.dismissReportedIssue(state, "w01").reportedIssues.isEmpty())
+        assertTrue(BoxEngine.dismissReportedIssue(state, "w01", Box.day1).reportedIssues.isEmpty())
     }
 
     @Test

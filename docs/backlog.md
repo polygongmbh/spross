@@ -4,7 +4,6 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 
 ## Ready to build
 
-- A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
 - Resetting a language: canceling the save sheet it opens leaves the reset confirmation unshown, though the code comment promises it (`backupExporter` in `BackupRow.swift` handles no cancel).
 - iOS secondary buttons (`View.secondaryAction`): keep `.bordered` on iOS and fix label contrast via iOS's own tint/foreground rather than Material outlines.
 - `l'` noun gender chip: add a quiet `m.` / `f.` chip beside `l'` headwords linking the rules sheet's `genus-marker` / `elision` section, fixing the color-only cue.

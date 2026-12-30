@@ -22,22 +22,29 @@ internal object Curation {
      * in one call would introduce backwards — its last word first — the moment anything else
      * was ever queued on top of it. A single word queued on its own is unaffected either way.
      */
-    fun queue(state: BoxState, cardIds: List<String>): BoxState {
+    fun queue(state: BoxState, cardIds: List<String>, at: Instant? = null): BoxState {
         val queued = state.queued.toMutableList()
         val seen = state.queued.toMutableSet()
+        val added = mutableListOf<String>()
 
         fun append(id: String) {
             if (id in seen || state.cards[id] == null) return
             if (state.scheduling[id] != null) return
             queued += id
             seen += id
+            added += id
         }
 
         for (id in cardIds.asReversed()) {
             state.cards[id]?.components?.forEach(::append)
             append(id)
         }
-        return state.copy(queued = queued)
+        val queueChangedAt = if (at != null && added.isNotEmpty()) {
+            state.queueChangedAt + added.associateWith { at }
+        } else {
+            state.queueChangedAt
+        }
+        return state.copy(queued = queued, queueChangedAt = queueChangedAt)
     }
 
     /**
@@ -47,9 +54,12 @@ internal object Curation {
      * never held. Unqueuing a phrase leaves its auto-prepended component words queued —
      * they are separate cards the learner may still want.
      */
-    fun unqueue(state: BoxState, cardId: String): BoxState {
+    fun unqueue(state: BoxState, cardId: String, at: Instant): BoxState {
         if (cardId !in state.queued) return state
-        return state.copy(queued = state.queued.filterNot { it == cardId })
+        return state.copy(
+            queued = state.queued.filterNot { it == cardId },
+            queueChangedAt = state.queueChangedAt + (cardId to at),
+        )
     }
 
     /**
@@ -58,10 +68,13 @@ internal object Curation {
      * A card belonging to another area that rode in as a phrase's component is untouched,
      * same as a single [unqueue] leaves it: it is a separate word the learner may still want.
      */
-    fun unqueueArea(state: BoxState, area: String): BoxState {
+    fun unqueueArea(state: BoxState, area: String, at: Instant): BoxState {
         val leaving = state.queued.filterTo(mutableSetOf()) { state.cards[it]?.area == area }
         if (leaving.isEmpty()) return state
-        return state.copy(queued = state.queued.filterNot { it in leaving })
+        return state.copy(
+            queued = state.queued.filterNot { it in leaving },
+            queueChangedAt = state.queueChangedAt + leaving.associateWith { at },
+        )
     }
 
     /**

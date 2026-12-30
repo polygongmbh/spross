@@ -219,7 +219,7 @@ private fun CardStanding(
         // whole queue out through the shelf's own control (QueueControl) instead.
         is CardRowState.Queued -> if (standing.removalOffered) {
             QueueButton(QueueDirection.Out, chrome.boxCardUnqueue) {
-                model.updateBox { BoxEngine.unqueue(it, card.id) }
+                model.updateBox { BoxEngine.unqueue(it, card.id, model.now()) }
             }
         } else {
             // A pill, not an icon: a bare tray glyph reads as a control here too, and

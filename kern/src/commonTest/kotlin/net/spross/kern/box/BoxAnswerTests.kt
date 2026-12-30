@@ -68,7 +68,7 @@ class BoxAnswerTests {
     @Test
     fun answeringAQueuedWordUnqueuesIt() {
         var state = Box.state(listOf(Box.word(1)))
-        state = BoxEngine.queue(state, listOf("w01"))
+        state = BoxEngine.queue(state, listOf("w01"), now)
         state = Box.answered(state, "w01", Rating.Good, now)
         assertTrue(state.queued.isEmpty())
     }

@@ -161,9 +161,9 @@ internal fun AreaSection(
             ) {
                 QueueControl(chrome, naming.title(area), control,
                     onQueue = {
-                        model.updateBox { BoxEngine.queue(it, BoxBrowser.queueableCardIds(it, area)) }
+                        model.updateBox { BoxEngine.queue(it, BoxBrowser.queueableCardIds(it, area), model.now()) }
                     },
-                    onUnqueue = { model.updateBox { BoxEngine.unqueueArea(it, area) } })
+                    onUnqueue = { model.updateBox { BoxEngine.unqueueArea(it, area, model.now()) } })
                 Icon(
                     if (showsCards) SprossIcons.ChevronDown else SprossIcons.ChevronRight,
                     contentDescription = null,

@@ -56,7 +56,7 @@ function control(s) {
     b.textContent = s.control === "queue" ? "+" : "−";
     b.setAttribute("aria-label", `${s.control === "queue" ? "Sow" : "Unsow"} the words from ${s.title}`);
     b.addEventListener("click", () => {
-      s.control === "queue" ? app.queueArea(s.area) : app.unqueueArea(s.area);
+      s.control === "queue" ? app.queueArea(s.area, now()) : app.unqueueArea(s.area, now());
       save();
       showBox();
     });
@@ -98,7 +98,7 @@ function rows(area) {
       b.addEventListener("click", () => { fn(); save(); showBox(); });
       li.append(b);
     };
-    if (c.state === "queued") act("Unsow", () => app.unqueueCard(c.id));
+    if (c.state === "queued") act("Unsow", () => app.unqueueCard(c.id, now()));
     if (c.state === "suspended") act("Wake", () => app.setSuspended(c.id, false, now()));
     if (STATES[c.state] && !["queued", "suspended"].includes(c.state)) act("Stop asking", () => app.setSuspended(c.id, true, now()));
     list.append(li);

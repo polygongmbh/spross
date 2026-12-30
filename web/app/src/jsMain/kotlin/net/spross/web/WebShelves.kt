@@ -73,13 +73,16 @@ internal fun WebApp.areaCards(area: String): Array<WebCardRow> {
 }
 
 /** The shelf's own control: queue every word it can still take in. */
-internal fun WebApp.queueShelf(area: String) = change { BoxEngine.queue(it, BoxBrowser.queueableCardIds(it, area)) }
+internal fun WebApp.queueShelf(area: String, nowMillis: Double) =
+    change { BoxEngine.queue(it, BoxBrowser.queueableCardIds(it, area), nowMillis.toLong()) }
 
 /** The shelf's own control: take its queued words back out. */
-internal fun WebApp.unqueueShelf(area: String) = change { BoxEngine.unqueueArea(it, area) }
+internal fun WebApp.unqueueShelf(area: String, nowMillis: Double) =
+    change { BoxEngine.unqueueArea(it, area, nowMillis.toLong()) }
 
 /** A queued row's way back out. */
-internal fun WebApp.unqueueWord(cardId: String) = change { BoxEngine.unqueue(it, cardId) }
+internal fun WebApp.unqueueWord(cardId: String, nowMillis: Double) =
+    change { BoxEngine.unqueue(it, cardId, nowMillis.toLong()) }
 
 /** "Stop asking this", and waking it again. */
 internal fun WebApp.suspendWord(cardId: String, suspended: Boolean, nowMillis: Double) =

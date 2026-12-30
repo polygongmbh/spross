@@ -167,7 +167,7 @@ class PlacementTests {
 
     @Test
     fun raisingLeavesQueuedAndSuspendedWordsAlone() {
-        val curated = BoxEngine.setSuspended(BoxEngine.queue(fresh, listOf("w03")), "w04", true, Box.day1)
+        val curated = BoxEngine.setSuspended(BoxEngine.queue(fresh, listOf("w03"), Box.day1), "w04", true, Box.day1)
         val box = placed(PlacementLevel.Basics, curated)
         assertTrue("w03" in box.queued)
         assertNull(box.scheduling.getValue("w04").seed)

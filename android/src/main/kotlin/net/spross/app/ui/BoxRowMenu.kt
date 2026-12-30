@@ -78,12 +78,12 @@ internal fun BoxRowMenu(
             when (standing) {
                 CardRowState.QueueOffered -> MenuAction(chrome.boxCardQueue) {
                     close()
-                    model.updateBox { BoxEngine.queue(it, listOf(card.id)) }
+                    model.updateBox { BoxEngine.queue(it, listOf(card.id), model.now()) }
                 }
 
                 is CardRowState.Queued -> MenuAction(chrome.boxCardUnqueue) {
                     close()
-                    model.updateBox { BoxEngine.unqueue(it, card.id) }
+                    model.updateBox { BoxEngine.unqueue(it, card.id, model.now()) }
                 }
 
                 is CardRowState.Standing -> MenuAction(chrome.boxCardSuspend) {

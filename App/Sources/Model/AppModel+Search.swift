@@ -27,7 +27,7 @@ extension AppModel {
         guard box?.cards[cardID] != nil, scheduling(for: cardID) == nil,
               !isQueued(cardID)
         else { return }
-        mutate { $0 = BoxEngine.shared.queue(state: $0, cardIds: [cardID]) }
+        mutate { $0 = BoxEngine.shared.queue(state: $0, cardIds: [cardID], nowEpochMillis: Date().epochMillis) }
     }
 
     /// Waiting in the priority queue: queued, not yet met.

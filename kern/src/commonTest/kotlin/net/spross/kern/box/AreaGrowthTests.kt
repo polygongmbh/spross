@@ -19,7 +19,7 @@ class AreaGrowthTests {
     @Test
     fun anAreaCountsTheWordsItHasMetApartFromThoseQueued() {
         var state = Box.state((1..4).map { Box.word(it) } + Box.word(8, area = "other"))
-        state = BoxEngine.queue(state, listOf("w01"))
+        state = BoxEngine.queue(state, listOf("w01"), now)
         state = Box.inject(state, Box.sched("w02", phase = CardPhase.Learning, stability = 0.5, dueMillis = future, lastReviewMillis = now))
         state = Box.inject(state, Box.sched("w03", stability = SETTLED_STABILITY, dueMillis = future, lastReviewMillis = now))
 

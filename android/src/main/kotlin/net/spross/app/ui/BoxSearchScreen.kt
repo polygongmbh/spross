@@ -205,7 +205,7 @@ fun BoxSearchScreen(
                                     model,
                                     card,
                                     queue = {
-                                        model.updateBox { BoxEngine.queue(it, listOf(card.id)) }
+                                        model.updateBox { BoxEngine.queue(it, listOf(card.id), model.now()) }
                                     },
                                     onWriteOwn = { writing = it },
                                     // why: a word found by typing is shown alone, so the

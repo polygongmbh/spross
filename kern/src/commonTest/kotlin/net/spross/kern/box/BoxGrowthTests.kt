@@ -41,7 +41,7 @@ class BoxGrowthTests {
 
     @Test
     fun aQueuedWordLeadsTheRound() {
-        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), listOf("w15"))
+        val state = BoxEngine.queue(Box.state((1..20).map { Box.word(it) }), listOf("w15"), Box.day1)
         assertEquals("w15", Box.candidates(state).newCards.first())
     }
 
@@ -50,6 +50,7 @@ class BoxGrowthTests {
         val state = BoxEngine.queue(
             Box.state((1..10).map { Box.word(it) } + Box.phrase("p1", components = listOf("w08", "w09"))),
             listOf("p1"),
+            Box.day1,
         )
         val round = Box.candidates(state).newCards
         assertEquals(setOf("w08", "w09"), round.take(2).toSet())
@@ -59,9 +60,9 @@ class BoxGrowthTests {
     @Test
     fun unqueueTakesAQueuedWordBackOut() {
         var state = Box.state((1..3).map { Box.word(it) })
-        state = BoxEngine.queue(state, listOf("w01", "w02"))
+        state = BoxEngine.queue(state, listOf("w01", "w02"), Box.day1)
 
-        state = BoxEngine.unqueue(state, "w01")
+        state = BoxEngine.unqueue(state, "w01", Box.day1)
         assertEquals(listOf("w02"), state.queued)
     }
 
@@ -70,9 +71,9 @@ class BoxGrowthTests {
         var state = Box.state(
             (1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"),
         )
-        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"))
+        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"), Box.day1)
 
-        state = BoxEngine.unqueueArea(state, "kitchen")
+        state = BoxEngine.unqueueArea(state, "kitchen", Box.day1)
         assertEquals(listOf("w04"), state.queued)
     }
 }

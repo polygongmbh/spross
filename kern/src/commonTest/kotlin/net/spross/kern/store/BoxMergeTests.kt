@@ -21,7 +21,7 @@ class BoxMergeTests {
     private val origin: BoxState = Box.state(cards)
         .let { Box.answered(it, "w01", Rating.Good, Box.day1) }
         .let { Box.answered(it, "w02", Rating.Good, Box.day1) }
-        .let { BoxEngine.queue(it, listOf("w03", "w04")) }
+        .let { BoxEngine.queue(it, listOf("w03", "w04"), Box.day1) }
 
     private val day3 = Box.plusDays(Box.day1, 2.0)
     private val day4 = Box.plusDays(Box.day1, 3.0)
@@ -128,5 +128,34 @@ class BoxMergeTests {
         assertEquals(setOf("w04"), merged.scheduling.keys)
         assertEquals(emptyList(), merged.queued)
         assertEquals(merged, BoxMerge.merge(stored(reset), stored(later)))
+    }
+
+    /** Unqueued on one side stays gone both ways round; queuing it again later wins. */
+    @Test
+    fun anUnqueuedCardStaysOutUnlessRequeuedLater() {
+        val unqueued = BoxEngine.unqueue(origin, "w04", day3)
+        assertFalse("w04" in BoxMerge.merge(stored(unqueued), stored(origin)).queued)
+        assertFalse("w04" in BoxMerge.merge(stored(origin), stored(unqueued)).queued)
+
+        val requeued = BoxEngine.queue(unqueued, listOf("w04"), day4)
+        assertTrue("w04" in BoxMerge.merge(stored(unqueued), stored(requeued)).queued)
+        assertTrue("w04" in BoxMerge.merge(stored(requeued), stored(unqueued)).queued)
+    }
+
+    /** A dismissed or cleared report stays gone both ways round; filing it again later wins. */
+    @Test
+    fun aDismissedOrClearedReportStaysGoneUnlessRefiledLater() {
+        val reported = BoxEngine.reportIssue(origin, "w01", "wrong", null, Box.day1)
+        val dismissed = BoxEngine.dismissReportedIssue(reported, "w01", day3)
+        assertTrue(BoxMerge.merge(stored(reported), stored(dismissed)).reportedIssues.isEmpty())
+        assertTrue(BoxMerge.merge(stored(dismissed), stored(reported)).reportedIssues.isEmpty())
+
+        val cleared = BoxEngine.clearFeedback(reported, day3)
+        assertTrue(BoxMerge.merge(stored(reported), stored(cleared)).reportedIssues.isEmpty())
+        assertTrue(BoxMerge.merge(stored(cleared), stored(reported)).reportedIssues.isEmpty())
+
+        val refiled = BoxEngine.reportIssue(dismissed, "w01", "still wrong", null, day4)
+        assertEquals("still wrong", BoxMerge.merge(stored(dismissed), stored(refiled)).reportedIssues["w01"]?.comment)
+        assertEquals("still wrong", BoxMerge.merge(stored(refiled), stored(dismissed)).reportedIssues["w01"]?.comment)
     }
 }

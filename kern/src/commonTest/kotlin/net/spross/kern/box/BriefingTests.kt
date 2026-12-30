@@ -50,7 +50,7 @@ class BriefingTests {
     @Test
     fun ownWordsLeaveTheDeviceNowhere() {
         val own = (1..3).map { Box.word(it, area = OwnWords.AREA) }
-        var box = BoxEngine.queue(state(own), listOf("w03"))
+        var box = BoxEngine.queue(state(own), listOf("w03"), Box.day1)
         box = Box.inject(box, settled("w01"))
         box = Box.inject(box, learning("w02"))
 
@@ -64,7 +64,7 @@ class BriefingTests {
     @Test
     fun theHarvestFenceRoundTrips() {
         val started = Box.inject(state(listOf(Box.word(1), Box.word(2))), learning("w01"))
-        val box = BoxEngine.queue(started, listOf("w02"))
+        val box = BoxEngine.queue(started, listOf("w02"), Box.day1)
         val brief = brief(box)
         val example = brief.queued.first()
 

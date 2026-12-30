@@ -38,9 +38,11 @@ data class StoredBox(
     val drillDays: Map<String, Int> = emptyMap(),
     /** When each card's suspension last changed ([BoxState.suspensionChangedAt]). */
     val suspensionChangedAt: Map<String, Instant> = emptyMap(),
-    /** The deletion records ([BoxState.forgottenAt], [BoxState.ownWordsRemovedAt], [BoxState.resetAt]). */
+    /** The deletion records ([BoxState.forgottenAt], [BoxState.ownWordsRemovedAt], [BoxState.queueChangedAt], [BoxState.reportsDismissedAt], [BoxState.resetAt]). */
     val forgottenAt: Map<String, Instant> = emptyMap(),
     val ownWordsRemovedAt: Map<String, Instant> = emptyMap(),
+    val queueChangedAt: Map<String, Instant> = emptyMap(),
+    val reportsDismissedAt: Map<String, Instant> = emptyMap(),
     val resetAt: Instant? = null,
     /** The placement the box was given ([BoxState.placement]). */
     val placement: BoxPlacement? = null,
@@ -54,7 +56,8 @@ data class StoredBox(
     val hasContent: Boolean
         get() = scheduling.isNotEmpty() || queued.isNotEmpty() ||
             ownWords.isNotEmpty() || reportedIssues.isNotEmpty() || drillDays.isNotEmpty() ||
-            forgottenAt.isNotEmpty() || ownWordsRemovedAt.isNotEmpty() || resetAt != null
+            forgottenAt.isNotEmpty() || ownWordsRemovedAt.isNotEmpty() ||
+            queueChangedAt.isNotEmpty() || reportsDismissedAt.isNotEmpty() || resetAt != null
 
     /**
      * Attach a fresh catalog join to obtain a live [BoxState]. Calibration belongs to the
@@ -78,6 +81,8 @@ data class StoredBox(
         suspensionChangedAt = suspensionChangedAt,
         forgottenAt = forgottenAt,
         ownWordsRemovedAt = ownWordsRemovedAt,
+        queueChangedAt = queueChangedAt,
+        reportsDismissedAt = reportsDismissedAt,
         resetAt = resetAt,
         placement = placement,
     )
@@ -94,6 +99,8 @@ data class StoredBox(
             suspensionChangedAt = state.suspensionChangedAt,
             forgottenAt = state.forgottenAt,
             ownWordsRemovedAt = state.ownWordsRemovedAt,
+            queueChangedAt = state.queueChangedAt,
+            reportsDismissedAt = state.reportsDismissedAt,
             resetAt = state.resetAt,
             placement = state.placement,
         )

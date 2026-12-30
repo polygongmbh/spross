@@ -53,7 +53,7 @@ fun AppModel.carriedReportInput(cardId: String, typed: String): String? =
 
 /** Withdraw a report; the card's schedule is untouched either way. */
 fun AppModel.dismissReportedIssue(cardId: String) {
-    updateBox { BoxEngine.dismissReportedIssue(it, cardId) }
+    updateBox { BoxEngine.dismissReportedIssue(it, cardId, now()) }
 }
 
 /** Drop one word's progress: back to new, card and report kept ([BoxEngine.forget]). */

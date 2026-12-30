@@ -67,6 +67,10 @@ internal data class StoredBoxDto(
     val forgottenAt: Map<String, Long> = emptyMap(),
     /** Own word id → when it was taken out, seconds. */
     val ownWordsRemovedAt: Map<String, Long> = emptyMap(),
+    /** cardId → when it was last queued or unqueued, seconds. */
+    val queueChangedAt: Map<String, Long> = emptyMap(),
+    /** cardId → when its report was last dismissed or cleared, seconds. */
+    val reportsDismissedAt: Map<String, Long> = emptyMap(),
     /** When the box was last reset, seconds. */
     val resetAt: Long? = null,
     /** The placement the box was given; absent where it never was. */
@@ -147,6 +151,8 @@ private fun storedBoxDto(box: StoredBox): StoredBoxDto = StoredBoxDto(
     suspensionChangedAt = box.suspensionChangedAt.mapValues { it.value.epochSeconds },
     forgottenAt = box.forgottenAt.mapValues { it.value.epochSeconds },
     ownWordsRemovedAt = box.ownWordsRemovedAt.mapValues { it.value.epochSeconds },
+    queueChangedAt = box.queueChangedAt.mapValues { it.value.epochSeconds },
+    reportsDismissedAt = box.reportsDismissedAt.mapValues { it.value.epochSeconds },
     resetAt = box.resetAt?.epochSeconds,
     placement = box.placement?.let { StoredPlacementDto(it.throughArea, it.at.epochSeconds) },
 )
@@ -260,6 +266,8 @@ private fun StoredBoxDto.toStored(target: Language): StoredBox {
         suspensionChangedAt = suspensionChangedAt.mapValues { Instant.fromEpochSeconds(it.value) },
         forgottenAt = forgottenAt.mapValues { Instant.fromEpochSeconds(it.value) },
         ownWordsRemovedAt = ownWordsRemovedAt.mapValues { Instant.fromEpochSeconds(it.value) },
+        queueChangedAt = queueChangedAt.mapValues { Instant.fromEpochSeconds(it.value) },
+        reportsDismissedAt = reportsDismissedAt.mapValues { Instant.fromEpochSeconds(it.value) },
         resetAt = resetAt?.let { Instant.fromEpochSeconds(it) },
         placement = placement?.let { BoxPlacement(it.through, Instant.fromEpochSeconds(it.at)) },
     )

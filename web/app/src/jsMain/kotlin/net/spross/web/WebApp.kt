@@ -155,13 +155,13 @@ class WebApp(
     fun shelfCards(area: String): Array<WebCardRow> = areaCards(area)
 
     /** The shelf's own control: queue every word it can still take in. */
-    fun queueArea(area: String) = queueShelf(area)
+    fun queueArea(area: String, nowMillis: Double) = queueShelf(area, nowMillis)
 
     /** The shelf's own control: take its queued words back out. */
-    fun unqueueArea(area: String) = unqueueShelf(area)
+    fun unqueueArea(area: String, nowMillis: Double) = unqueueShelf(area, nowMillis)
 
     /** A queued row's way back out. */
-    fun unqueueCard(cardId: String) = unqueueWord(cardId)
+    fun unqueueCard(cardId: String, nowMillis: Double) = unqueueWord(cardId, nowMillis)
 
     /** "Stop asking this", and waking it again. */
     fun setSuspended(cardId: String, suspended: Boolean, nowMillis: Double) = suspendWord(cardId, suspended, nowMillis)

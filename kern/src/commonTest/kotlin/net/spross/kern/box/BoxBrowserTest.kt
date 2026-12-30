@@ -62,19 +62,19 @@ class BoxBrowserTest {
     fun queuingOffersOnlyWhatTheEngineWouldTakeIn() {
         var state = Box.state((1..3).map { Box.word(it, area = "kitchen") })
         state = Box.inject(state, Box.sched("w01", dueMillis = future, lastReviewMillis = now))
-        state = BoxEngine.queue(state, listOf("w03"))
+        state = BoxEngine.queue(state, listOf("w03"), now)
 
         // w01 is already scheduled, w03 already queued — only w02 is left to add.
         assertEquals(listOf("w02"), BoxBrowser.queueableCardIds(state, "kitchen"))
 
-        val queued = BoxEngine.queue(state, BoxBrowser.queueableCardIds(state, "kitchen"))
+        val queued = BoxEngine.queue(state, BoxBrowser.queueableCardIds(state, "kitchen"), now)
         assertEquals(emptyList(), BoxBrowser.queueableCardIds(queued, "kitchen"))
     }
 
     @Test
     fun unqueueableCardsAreTheAreasQueuedCards() {
         var state = Box.state((1..3).map { Box.word(it, area = "kitchen") } + Box.word(4, area = "office"))
-        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"))
+        state = BoxEngine.queue(state, listOf("w01", "w03", "w04"), now)
 
         assertEquals(setOf("w01", "w03"), BoxBrowser.unqueueableCardIds(state, "kitchen").toSet())
     }
@@ -91,7 +91,7 @@ class BoxBrowserTest {
     @Test
     fun aSearchedWordOffersQueuingAndUnqueuing() {
         var state = Box.state(listOf(Box.word(1), Box.word(2)))
-        state = BoxEngine.queue(state, listOf("w02"))
+        state = BoxEngine.queue(state, listOf("w02"), now)
 
         assertEquals(CardRowState.QueueOffered, BoxBrowser.cardRowState(state, "w01", queueOffered = true))
         assertEquals(

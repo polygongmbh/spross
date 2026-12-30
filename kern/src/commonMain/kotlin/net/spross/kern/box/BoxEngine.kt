@@ -64,6 +64,7 @@ object BoxEngine {
         reportedIssues = state.reportedIssues,
         lastExportAt = state.lastExportAt,
         ownWordsRemovedAt = state.ownWordsRemovedAt,
+        reportsDismissedAt = state.reportsDismissedAt,
         resetAt = stampOf(nowEpochMillis),
     )
 
@@ -131,21 +132,24 @@ object BoxEngine {
     ): BoxState = LearnerContent.flagRecording(state, cardId, lang, form, recordingPath, nowEpochMillis)
 
     /** Withdraw a report; no-op when the card carries none. */
-    fun dismissReportedIssue(state: BoxState, cardId: String): BoxState =
-        LearnerContent.dismissReport(state, cardId)
+    fun dismissReportedIssue(state: BoxState, cardId: String, nowEpochMillis: Long): BoxState =
+        LearnerContent.dismissReport(state, cardId, stampOf(nowEpochMillis))
 
     /** Record that the learner just took their words and reports out; see [LearnerContent.markExported]. */
     fun markExported(state: BoxState, nowEpochMillis: Long, scope: FeedbackScope): BoxState =
         LearnerContent.markExported(state, nowEpochMillis, scope)
 
     /** Queue cards for introduction, a phrase's missing words ahead of it; see [Curation.queue]. */
-    fun queue(state: BoxState, cardIds: List<String>): BoxState = Curation.queue(state, cardIds)
+    fun queue(state: BoxState, cardIds: List<String>, nowEpochMillis: Long): BoxState =
+        Curation.queue(state, cardIds, stampOf(nowEpochMillis))
 
     /** Take one queued word back out before a round brings it in; see [Curation.unqueue]. */
-    fun unqueue(state: BoxState, cardId: String): BoxState = Curation.unqueue(state, cardId)
+    fun unqueue(state: BoxState, cardId: String, nowEpochMillis: Long): BoxState =
+        Curation.unqueue(state, cardId, stampOf(nowEpochMillis))
 
     /** Take a whole area's queued words back out at once; see [Curation.unqueueArea]. */
-    fun unqueueArea(state: BoxState, area: String): BoxState = Curation.unqueueArea(state, area)
+    fun unqueueArea(state: BoxState, area: String, nowEpochMillis: Long): BoxState =
+        Curation.unqueueArea(state, area, stampOf(nowEpochMillis))
 
     /** Drop ONE card's schedule, back to New; see [Curation.forget]. */
     fun forget(state: BoxState, cardId: String, nowEpochMillis: Long): BoxState =

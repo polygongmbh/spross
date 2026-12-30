@@ -12,7 +12,7 @@ extension AppModel {
         guard let box else { return }
         let ids = BoxBrowser.shared.queueableCardIds(state: box, area: area)
         guard !ids.isEmpty else { return }
-        mutate { $0 = BoxEngine.shared.queue(state: $0, cardIds: ids) }
+        mutate { $0 = BoxEngine.shared.queue(state: $0, cardIds: ids, nowEpochMillis: Date().epochMillis) }
     }
 
     func setSuspended(cardID: String, suspended: Bool) {
@@ -32,13 +32,13 @@ extension AppModel {
     /// offered only where a single word was queued by name (`BoxCardRow.queue`). A no-op
     /// once a round has already brought the card in (`BoxEngine.unqueue`).
     func unqueue(cardID: String) {
-        mutate { $0 = BoxEngine.shared.unqueue(state: $0, cardId: cardID) }
+        mutate { $0 = BoxEngine.shared.unqueue(state: $0, cardId: cardID, nowEpochMillis: Date().epochMillis) }
     }
 
     /// Take a whole shelf's queue back out at once — the opposite of `queueArea`,
     /// offered by the shelf's own control once queuing has emptied (`BoxEngine.unqueueArea`).
     func unqueueArea(_ area: String) {
-        mutate { $0 = BoxEngine.shared.unqueueArea(state: $0, area: area) }
+        mutate { $0 = BoxEngine.shared.unqueueArea(state: $0, area: area, nowEpochMillis: Date().epochMillis) }
     }
 
     /// Destructive fresh start: every schedule and tally goes, the join, the

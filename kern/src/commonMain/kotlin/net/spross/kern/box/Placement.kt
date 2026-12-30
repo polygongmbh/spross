@@ -227,7 +227,7 @@ internal object Placing {
     fun start(state: BoxState, throughArea: String?, startAreas: List<String>, answers: List<PlacementAnswer>, at: Instant): BoxState {
         val placed = place(book(state, throughArea, answers), throughArea, at)
         val open = PlacementLadder(placed.cards.values, groups = emptyList()).areasAfter(throughArea).toSet()
-        return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) })
+        return Curation.queue(placed, startAreas.filter { it in open }.flatMap { BoxBrowser.queueableCardIds(placed, it) }, at)
     }
 
     /**

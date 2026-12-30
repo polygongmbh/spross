@@ -60,6 +60,8 @@ object BoxMerge {
         val resetAt = later(local.resetAt, remote.resetAt)
         val forgottenAt = latest(local.forgottenAt, remote.forgottenAt).filterValues { after(it, resetAt) }
         val removedAt = latest(local.ownWordsRemovedAt, remote.ownWordsRemovedAt)
+        val queueChangedAt = latest(local.queueChangedAt, remote.queueChangedAt).filterValues { after(it, resetAt) }
+        val reportsDismissedAt = latest(local.reportsDismissedAt, remote.reportsDismissedAt)
         val changedAt = latest(local.suspensionChangedAt, remote.suspensionChangedAt).filterValues { after(it, resetAt) }
         val cutoff = { id: String -> later(later(resetAt, forgottenAt[id]), removedAt[id]) }
 
@@ -76,22 +78,26 @@ object BoxMerge {
         val goneIds = gone.map { it.id }.toSet()
         val current = listOf(local, remote).filter { it.resetAt == resetAt }
         val queued = current.flatMap { it.queued }.distinct()
-            .filter { scheduling[it]?.memory == null && it !in goneIds }
+            .filter { scheduling[it]?.memory == null && it !in goneIds && isQueued(it, local, remote, resetAt) }
+        val reportedIssues = (remote.reportedIssues.keys + local.reportedIssues.keys - goneIds)
+            .mapNotNull { id ->
+                val latestReport = listOfNotNull(local.reportedIssues[id], remote.reportedIssues[id]).maxBy { it.reportedAt }
+                if (after(latestReport.reportedAt, reportsDismissedAt[id])) id to latestReport else null
+            }.toMap()
         return StoredBox(
             source = local.source ?: remote.source,
             scheduling = scheduling,
             queued = queued,
             ownWords = ownWords.sortedWith(compareBy({ it.addedAt }, { it.id })),
-            reportedIssues = (remote.reportedIssues.keys + local.reportedIssues.keys - goneIds)
-                .associateWith { id ->
-                    listOfNotNull(local.reportedIssues[id], remote.reportedIssues[id]).maxBy { it.reportedAt }
-                },
+            reportedIssues = reportedIssues,
             lastExportAt = later(local.lastExportAt, remote.lastExportAt),
             drillDays = current.flatMap { it.drillDays.keys }.toSet()
                 .associateWith { day -> current.maxOf { it.drillDays[day] ?: 0 } },
             suspensionChangedAt = changedAt,
             forgottenAt = forgottenAt,
             ownWordsRemovedAt = removedAt,
+            queueChangedAt = queueChangedAt,
+            reportsDismissedAt = reportsDismissedAt,
             resetAt = resetAt,
             placement = listOfNotNull(local.placement, remote.placement).filter { after(it.at, resetAt) }
                 .maxWithOrNull(compareBy<BoxPlacement>({ it.at }, { it.throughArea.orEmpty() })),
@@ -146,6 +152,20 @@ object BoxMerge {
         val mineAt = local.suspensionChangedAt[id]
         val theirsAt = remote.suspensionChangedAt[id]
         if (cutoff != null && !after(later(mineAt, theirsAt) ?: return false, cutoff)) return false
+        return when {
+            mineAt == theirsAt -> mine || theirs
+            theirsAt == null -> mine
+            mineAt == null -> theirs
+            theirsAt > mineAt -> theirs
+            else -> mine
+        }
+    }
+
+    private fun isQueued(id: String, local: StoredBox, remote: StoredBox, resetAt: Instant?): Boolean {
+        val mine = local.resetAt == resetAt && id in local.queued
+        val theirs = remote.resetAt == resetAt && id in remote.queued
+        val mineAt = local.queueChangedAt[id]?.takeIf { after(it, resetAt) }
+        val theirsAt = remote.queueChangedAt[id]?.takeIf { after(it, resetAt) }
         return when {
             mineAt == theirsAt -> mine || theirs
             theirsAt == null -> mine

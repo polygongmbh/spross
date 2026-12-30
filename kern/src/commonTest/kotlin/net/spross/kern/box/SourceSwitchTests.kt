@@ -32,7 +32,7 @@ class SourceSwitchTests {
 
     @Test
     fun queuedEntriesSurviveInertAndRevive() {
-        val de = BoxEngine.queue(Box.state(deJoin + Box.word(3)), listOf("w02"))
+        val de = BoxEngine.queue(Box.state(deJoin + Box.word(3)), listOf("w02"), Box.day1)
 
         val en = BoxEngine.rejoin(de, enJoin + Box.word(3), enStamp)
         assertFalse("w02" in Box.candidates(en).newCards)
