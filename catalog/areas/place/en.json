@@ -20,7 +20,7 @@
   "far": { "text": "far" },
   "place": { "text": "place" },
   "space": { "text": "space" },
-  "country": { "text": "country" },
+  "country": { "text": "country", "forms": { "pl": "countries" } },
   "world": { "text": "world" },
   "in-front": { "text": "in front" },
   "in-front-of": { "text": "in front of" },

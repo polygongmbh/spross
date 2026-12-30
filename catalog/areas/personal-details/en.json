@@ -15,7 +15,7 @@
   "zip-code": { "text": "zip code", "accepts": ["postal code", "postcode"] },
   "phone-number": { "text": "phone number", "accepts": ["telephone number"] },
   "email-address": { "text": "email address", "accepts": ["e-mail address"] },
-  "nationality": { "text": "nationality", "accepts": ["citizenship"] },
+  "nationality": { "text": "nationality", "accepts": ["citizenship"], "forms": { "pl": "nationalities" } },
   "sex": { "text": "sex", "accepts": ["gender"] },
   "male": { "text": "male" },
   "female": { "text": "female" },

@@ -12,7 +12,7 @@
   "place-of-birth": { "text": "lieu de naissance", "grammar": { "article": "le" } },
   "place-of-residence": { "text": "lieu de résidence", "grammar": { "article": "le" } },
   "house-number": { "text": "numéro de rue", "accepts": ["numéro"], "grammar": { "article": "le" } },
-  "zip-code": { "text": "code postal", "grammar": { "article": "le" } },
+  "zip-code": { "text": "code postal", "grammar": { "article": "le" }, "forms": { "pl": "les codes postaux" } },
   "phone-number": { "text": "numéro de téléphone", "grammar": { "article": "le" } },
   "email-address": {
    "text": "adresse e-mail",

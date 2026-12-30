@@ -12,7 +12,7 @@
   "thyroid": { "text": "thyroid" },
   "to-breathe": { "text": "to breathe" },
   "stomach-organ": { "text": "stomach" },
-  "artery": { "text": "artery" },
+  "artery": { "text": "artery", "forms": { "pl": "arteries" } },
   "joint": { "text": "joint" },
   "gland": { "text": "gland" },
   "spleen": { "text": "spleen" },

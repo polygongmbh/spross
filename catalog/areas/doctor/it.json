@@ -5,7 +5,7 @@
   "doctor": {
    "text": "medico",
    "accepts": ["dottore"],
-   "forms": { "f": "la dottoressa" },
+   "forms": { "f": "la dottoressa", "pl": "i medici" },
    "grammar": { "article": "il" },
    "notes": { "it": "si dice la dottoressa · medico resta al maschile: è un bravo medico." }
   },

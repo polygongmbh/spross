@@ -19,7 +19,7 @@
   "hat": { "text": "beanie", "accepts": ["knit hat", "knit cap"] },
   "brimmed-hat": { "text": "hat" },
   "underwear": { "text": "underwear" },
-  "underpants": { "text": "underpants" },
+  "underpants": { "text": "underpants", "grammar": { "plural": "only" } },
   "undershirt": { "text": "undershirt" },
   "skirt": { "text": "skirt" },
   "jeans": { "text": "jeans", "grammar": { "plural": "only" } },

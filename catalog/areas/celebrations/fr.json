@@ -9,7 +9,7 @@
    "accepts": ["l'anniversaire"],
    "grammar": { "article": "l'", "gender": "m" }
   },
-  "gift": { "text": "cadeau", "grammar": { "article": "le" } },
+  "gift": { "text": "cadeau", "grammar": { "article": "le" }, "forms": { "pl": "les cadeaux" } },
   "to-give-a-present": { "text": "offrir" },
   "to-congratulate": { "text": "féliciter" },
   "wedding": { "text": "mariage", "grammar": { "article": "le" } },

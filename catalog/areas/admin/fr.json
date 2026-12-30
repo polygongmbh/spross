@@ -100,7 +100,7 @@
   "office-hours": {
    "text": "horaires d'accueil",
    "accepts": ["heures d'accueil", "horaires d'ouverture"],
-   "grammar": { "article": "les", "gender": "m" },
+   "grammar": { "article": "les", "gender": "m", "plural": "only" },
    "notes": { "fr": "les horaires d'accueil du public · une permanence est un jour précis." }
   },
   "waiting-room": { "text": "salle d'attente", "grammar": { "article": "la" } },

@@ -29,7 +29,11 @@
   "visa": { "text": "visa" },
   "fine": { "text": "fine" },
   "receipt": { "text": "receipt" },
-  "authority": { "text": "authority", "accepts": ["agency", "the authorities"] },
+  "authority": {
+   "text": "authority",
+   "accepts": ["agency", "the authorities"],
+   "forms": { "pl": "authorities" }
+  },
   "responsible": { "text": "responsible", "accepts": ["in charge"] },
   "to-submit-application": {
    "text": "to submit an application",

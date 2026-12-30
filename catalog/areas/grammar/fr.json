@@ -10,7 +10,7 @@
   "past": { "text": "passé", "grammar": { "article": "le" } },
   "present": { "text": "présent", "grammar": { "article": "le" } },
   "future": { "text": "futur", "grammar": { "article": "le" } },
-  "case": { "text": "cas", "grammar": { "article": "le" } },
+  "case": { "text": "cas", "grammar": { "article": "le", "plural": "=" } },
   "conjugation": { "text": "conjugaison", "grammar": { "article": "la" } }
  }
 }

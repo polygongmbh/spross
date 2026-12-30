@@ -11,7 +11,7 @@
   "ceiling": { "text": "ceiling" },
   "roof": { "text": "roof" },
   "song": { "text": "song" },
-  "story": { "text": "story" },
+  "story": { "text": "story", "forms": { "pl": "stories" } },
   "shelf": { "text": "shelf", "forms": { "pl": "shelves" } },
   "plant": { "text": "plant" },
   "window": { "text": "window" },

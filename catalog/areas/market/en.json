@@ -4,7 +4,7 @@
  "words": {
   "stall": { "text": "stall" },
   "trader": { "text": "trader", "teaches": ["vendor"] },
-  "scales": { "text": "scales", "accepts": ["scale"] },
+  "scales": { "text": "scales", "accepts": ["scale"], "grammar": { "plural": "only" } },
   "to-weigh": { "text": "to weigh" },
   "kilo": { "text": "kilo", "accepts": ["kilogram"] },
   "gram": { "text": "gram" },

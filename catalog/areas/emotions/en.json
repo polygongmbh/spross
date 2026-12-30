@@ -7,7 +7,7 @@
   "anger": { "text": "anger" },
   "fear": { "text": "fear" },
   "surprise": { "text": "surprise" },
-  "worry": { "text": "worry" },
+  "worry": { "text": "worry", "forms": { "pl": "worries" } },
   "love": { "text": "love" },
   "shame": { "text": "shame" },
   "jealousy": { "text": "jealousy" },

@@ -3,7 +3,11 @@
  "subtitle": "Où le prix est déjà sur l'étiquette.",
  "words": {
   "supermarket": { "text": "supermarché", "grammar": { "article": "le" } },
-  "mall": { "text": "centre commercial", "grammar": { "article": "le" } },
+  "mall": {
+   "text": "centre commercial",
+   "grammar": { "article": "le" },
+   "forms": { "pl": "les centres commerciaux" }
+  },
   "checkout": { "text": "caisse", "grammar": { "article": "la" } },
   "shop-assistant": { "text": "vendeur", "forms": { "f": "la vendeuse" }, "grammar": { "article": "le" } },
   "shopping-cart": { "text": "chariot", "grammar": { "article": "le" } },
