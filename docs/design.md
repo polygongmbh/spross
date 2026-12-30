@@ -173,3 +173,5 @@ a noun taking both genders (l'élève) stays neutral.
 Colors come from `Palette` only.
 A status icon is a `Mark`, one symbol in one color on each phone:
 a screen picks the mark and never tints it, so no symbol means two things by color alone.
+Kern owns semantic glyphs tied to domain concepts (`Drill.emoji`, `DrillPauseReason.emoji`, card pictures);
+each platform owns celebration and chrome glyphs (`AnswerStreakMilestone`, empty-state stand-ins).

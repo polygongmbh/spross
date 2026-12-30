@@ -90,6 +90,8 @@ or a quirk that exists only because these two languages met.
 **Keep a note only if it changes what the learner would say or do**, about its own word alone.
 Which prefix a word takes is carried by the dashed stem and its `teaches` (`../README.md`);
 where the rule is what the learner practices, a phrase that exercises it beats any wording of it.
+Never claim a Swahili word is invariable from N-class examples alone (where concord is zero);
+check at least two noun classes, and omit "does not change" notes that change nothing a learner would say.
 
 **A contrast pair is two phrases whose difference IS the lesson**,
 on a concept the other targets also draw a line through, so it is worth a slot in more than one language.
