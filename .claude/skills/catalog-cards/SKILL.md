@@ -1,6 +1,6 @@
 ---
 name: catalog-cards
-description: Add, review, split or merge catalog cards. Use when the owner or a learner suggests a word or phrase, asks whether it deserves its own card, or remarks on a card's translation, wording, accepts or forms.
+description: Add, review, split, move or merge catalog cards and reorganize areas. Use when the owner or a learner suggests a word or phrase, asks whether it deserves its own card, remarks on a card's translation, wording, accepts or forms, or proposes moving cards between areas or splitting an area.
 ---
 
 # Add or review a card across its languages
@@ -40,6 +40,7 @@ EOF
 ## 2. Weigh whether the card earns its place
 
 Before any wording, test the card against § What earns a card.
+When moving cards between areas or splitting an area, check every moved card against `catalog/areas/README.md` § What comes early (pointability, circumlocution, urgency) before proposing destinations.
 Lay it beside the cards that share its words (same area, compounds, phrases built on it): it must teach something they don't.
 Weigh a word sense by sense, by majority: a sense most languages have a separate word for is its own card,
 one most say alike widens the existing card.
