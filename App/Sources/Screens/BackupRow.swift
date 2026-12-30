@@ -169,7 +169,7 @@ extension View {
                         onCancellation: @escaping () -> Void = {},
                         onCompletion: @escaping (Result<URL, any Error>) -> Void) -> some View {
         fileExporter(isPresented: Binding(presenting: file), document: file.wrappedValue,
-                     contentType: .json, defaultFilename: file.wrappedValue?.name ?? "Spross",
+                     contentTypes: [.json], defaultFilename: file.wrappedValue?.name ?? "Spross",
                      onCompletion: onCompletion, onCancellation: onCancellation)
     }
 }
