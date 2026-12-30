@@ -7,6 +7,12 @@
   "plastic": { "text": "plastic" },
   "glass-material": { "text": "glass" },
   "paper": { "text": "paper" },
-  "leather": { "text": "leather" }
+  "leather": { "text": "leather" },
+  "round": { "text": "round" },
+  "square": { "text": "square" },
+  "flat": { "text": "flat" },
+  "soft": { "text": "soft" },
+  "firm": { "text": "firm", "teaches": ["sturdy"] },
+  "liquid": { "text": "liquid" }
  }
 }

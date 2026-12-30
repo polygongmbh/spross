@@ -66,9 +66,6 @@
   },
   "difficult": { "text": "difficile" },
   "easy": { "text": "facile" },
-  "problem": { "text": "problème", "grammar": { "article": "le" } },
-  "to-solve": { "text": "résoudre" },
-  "challenge": { "text": "défi", "forms": { "pl": "les défis" }, "grammar": { "article": "le" } },
   "clean-adj": { "text": "propre", "notes": { "fr": "une chambre propre · ma propre chambre = à moi." } },
   "sharp": {
    "text": "tranchant",
@@ -77,8 +74,6 @@
    "forms": { "f": "tranchante" },
    "notes": { "fr": "tranchant, c'est la lame, pas le goût." }
   },
-  "spicy": { "text": "épicé", "teaches": ["piquant"], "forms": { "f": "épicée" } },
-  "available": { "text": "disponible" },
   "other": { "text": "autre", "forms": { "pl": "autres" } },
   "hot": { "text": "chaud", "forms": { "f": "chaude" } },
   "cold-adj": {
@@ -91,17 +86,6 @@
   "dirty": { "text": "sale" },
   "dry": { "text": "sec" },
   "pretty": { "text": "joli", "forms": { "f": "jolie" } },
-  "beautiful": { "text": "beau", "accepts": ["bel"], "forms": { "f": "belle" } },
-  "health": { "text": "santé", "grammar": { "article": "la" } },
-  "healthy": {
-   "text": "sain",
-   "teaches": ["en bonne santé"],
-   "forms": { "f": "saine" },
-   "notes": { "fr": "une alimentation saine · je suis en bonne santé." }
-  },
-  "firm": { "text": "solide" },
-  "liquid": { "text": "liquide" },
-  "young": { "text": "jeune" },
   "important": { "text": "important", "forms": { "f": "importante" } },
   "ready": {
    "text": "prêt",
@@ -111,7 +95,6 @@
     "de": "prêt heißt „bereit“: je suis prêt. Fertig im Sinne von beendet ist fini oder terminé."
    }
   },
-  "finished": { "text": "fini", "accepts": ["terminé", "terminée"], "forms": { "f": "finie" } },
   "broken": {
    "text": "cassé",
    "accepts": ["en panne", "abîmé"],
@@ -120,17 +103,7 @@
   },
   "possible": { "text": "possible" },
   "allowed": { "text": "permis", "forms": { "f": "permise" } },
-  "soft": {
-   "text": "doux",
-   "forms": { "f": "douce" },
-   "notes": { "fr": "une peau douce, une voix douce." }
-  },
-  "round": { "text": "rond", "forms": { "f": "ronde" } },
-  "square": { "text": "carré", "forms": { "f": "carrée" } },
-  "flat": { "text": "plat", "forms": { "f": "plate" } },
   "a-lot-of-water": { "text": "beaucoup d'eau" },
-  "safe": { "text": "sûr" },
-  "peaceful": { "text": "paisible" },
   "a-new-book": { "text": "Un nouveau livre." }
  }
 }

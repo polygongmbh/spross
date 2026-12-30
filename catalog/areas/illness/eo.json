@@ -29,6 +29,8 @@
   "splint": { "text": "ŝino" },
   "to-recover": { "text": "resaniĝi", "accepts": ["saniĝi"] },
   "allergy": { "text": "alergio" },
+  "health": { "text": "sano" },
+  "healthy": { "text": "sana" },
   "my-throat-hurts-a-lot": {
    "text": "Mia gorĝo tre doloras.",
    "accepts": ["Tre doloras al mi la gorĝo."],

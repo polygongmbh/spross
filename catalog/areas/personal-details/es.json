@@ -39,6 +39,7 @@
     "de": "vivir = wohnen und leben."
    }
   },
+  "name": { "text": "nombre", "grammar": { "article": "el" } },
   "what-is-your-last-name": { "text": "¿Cuál es su apellido?" },
   "she-is-divorced": { "text": "Está divorciada.", "accepts": ["Ella está divorciada."] },
   "how-old-are-you": { "text": "¿Cuántos años tiene?", "accepts": ["¿Cuántos años tienes?"] },

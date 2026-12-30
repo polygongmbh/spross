@@ -21,6 +21,7 @@
   "grave": { "text": "tombe", "grammar": { "article": "la" } },
   "cemetery": { "text": "cimetière", "grammar": { "article": "le" } },
   "to-bury": { "text": "enterrer" },
+  "young": { "text": "jeune" },
   "my-condolences": { "text": "Toutes mes condoléances.", "accepts": ["Sincères condoléances."] },
   "where-did-you-grow-up": { "text": "Où avez-vous grandi ?" },
   "my-grandpa-died-last-year": {

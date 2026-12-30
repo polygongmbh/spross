@@ -34,6 +34,15 @@
   },
   "to-start": { "text": "kuanza" },
   "to-finish": { "text": "kumaliza" },
+  "available": {
+   "text": "kupatikana",
+   "accepts": ["patikana"],
+   "notes": {
+    "sw": "Maji yanapatikana · msaada haupatikani.",
+    "de": "Swahili sagt es als Verb: inapatikana = es ist zu haben · haipatikani = das gibt es nicht."
+   }
+  },
+  "finished": { "text": "tayari" },
   "i-would-like-to-arrange-an-appointment": { "text": "Ningependa kupanga miadi." },
   "ask-deadline": { "text": "Tarehe ya mwisho ni lini?" },
   "lets-postpone": { "text": "Tunaweza kuahirisha hadi Ijumaa?", "accepts": ["Tunaweza kuahirisha mpaka Ijumaa?"] },

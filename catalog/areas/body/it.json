@@ -93,6 +93,7 @@
   "fat": { "text": "grasso", "forms": { "f": "grassa" } },
   "ugly": { "text": "brutto", "forms": { "f": "brutta" } },
   "beard": { "text": "barba", "grammar": { "article": "la" } },
+  "beautiful": { "text": "bello", "forms": { "f": "bella" } },
   "my-head-hurts": { "text": "Mi fa male la testa.", "orders": ["La testa mi fa male."] },
   "give-me-your-hand": { "text": "Dammi la mano.", "accepts": ["Dammi la tua mano."] },
   "open-your-mouth": { "text": "Apri la bocca." },

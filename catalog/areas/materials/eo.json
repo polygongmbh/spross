@@ -7,6 +7,12 @@
   "plastic": { "text": "plasto" },
   "glass-material": { "text": "vitro" },
   "paper": { "text": "papero" },
-  "leather": { "text": "ledo" }
+  "leather": { "text": "ledo" },
+  "round": { "text": "ronda" },
+  "square": { "text": "kvadrata" },
+  "flat": { "text": "plata" },
+  "soft": { "text": "mola", "notes": { "eo": "mola kiel lito aŭ haŭto · glata estas sen malglataĵoj." } },
+  "firm": { "text": "firma" },
+  "liquid": { "text": "likva" }
  }
 }

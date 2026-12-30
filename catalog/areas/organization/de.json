@@ -27,6 +27,8 @@
   "to-take-care-of": { "text": "erledigen", "teaches": ["sich kümmern um"] },
   "to-start": { "text": "anfangen" },
   "to-finish": { "text": "beenden" },
+  "available": { "text": "verfügbar" },
+  "finished": { "text": "fertig" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Ich möchte einen Termin vereinbaren.",
    "orders": ["Einen Termin möchte ich vereinbaren."]

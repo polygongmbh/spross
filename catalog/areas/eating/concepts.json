@@ -12,6 +12,7 @@
  { "slug": "cooked-rice", "kind": "noun", "emoji": "🍚", "depicts": true },
  { "slug": "porridge", "kind": "noun", "emoji": "🥣" },
  { "slug": "ugali", "kind": "noun" },
+ { "slug": "spicy", "kind": "adjective", "emoji": "🌶️" },
  { "slug": "im-hungry", "kind": "phrase", "emoji": "🤤", "components": ["hunger"] },
  { "slug": "whats-for-dinner", "kind": "phrase", "components": ["dinner"], "emoji": "🌆" },
  { "slug": "the-food-is-ready", "kind": "phrase", "emoji": "🍲", "components": ["food"] },

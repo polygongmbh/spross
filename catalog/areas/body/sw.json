@@ -66,6 +66,11 @@
    "forms": { "1": "mbaya", "2": "wabaya", "4": "mibaya", "6": "mabaya", "7": "kibaya", "8": "vibaya" }
   },
   "beard": { "text": "ndevu", "grammar": { "plural": "=", "class": "U" } },
+  "beautiful": {
+   "text": "-rembo",
+   "forms": { "1": "mrembo", "2": "warembo", "4": "mirembo", "6": "marembo", "7": "kirembo", "8": "virembo" },
+   "notes": { "sw": "mtu mrembo, nyumba nzuri · urembo = pambo, uzuri" }
+  },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },
   "open-your-mouth": { "text": "Fungua mdomo." },

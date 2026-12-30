@@ -17,6 +17,9 @@
  { "slug": "to-say", "kind": "verb", "emoji": "🗨️" },
  { "slug": "to-introduce-oneself", "kind": "verb", "emoji": "🙋" },
  { "slug": "to-happen", "kind": "verb" },
+ { "slug": "problem", "kind": "noun" },
+ { "slug": "to-thank", "kind": "verb", "emoji": "🙏" },
+ { "slug": "to-be-called", "kind": "verb" },
  { "slug": "i-dont-understand", "kind": "phrase", "emoji": "😕", "components": ["to-understand"] },
  { "slug": "can-you-repeat-that", "kind": "phrase", "emoji": "🔁", "components": ["to-repeat-word"] },
  { "slug": "slower", "kind": "phrase", "emoji": "🐌", "components": [] },
@@ -25,5 +28,7 @@
  { "slug": "i-need-help", "kind": "phrase", "components": ["to-need", "help"] },
  { "slug": "i-dont-know", "kind": "phrase", "emoji": "🤷", "components": ["to-know-something"] },
  { "slug": "what-is-this-called", "kind": "phrase", "emoji": "❓", "components": [] },
- { "slug": "what-happened", "kind": "phrase", "components": ["to-happen"] }
+ { "slug": "what-happened", "kind": "phrase", "components": ["to-happen"] },
+ { "slug": "just-a-moment", "kind": "phrase", "emoji": "☝️", "components": [] },
+ { "slug": "me-too", "kind": "phrase", "components": [] }
 ]

@@ -25,6 +25,8 @@
   "to-decide": { "text": "decidi" },
   "to-notice": { "text": "rimarki" },
   "to-concentrate": { "text": "koncentriĝi", "accepts": ["koncentri sin"] },
+  "to-solve": { "text": "solvi" },
+  "challenge": { "text": "defio" },
   "good-idea": { "text": "Bona ideo!" },
   "im-not-sure": { "text": "Mi ne estas certa." },
   "i-forgot": { "text": "Mi forgesis." }

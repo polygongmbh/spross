@@ -29,6 +29,7 @@
   "profession": { "text": "profession" },
   "to-work": { "text": "to work" },
   "to-live": { "text": "to live" },
+  "name": { "text": "name" },
   "what-is-your-last-name": { "text": "What is your last name?" },
   "she-is-divorced": { "text": "She is divorced." },
   "how-old-are-you": { "text": "How old are you?" },

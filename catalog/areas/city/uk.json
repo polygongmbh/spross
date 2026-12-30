@@ -18,6 +18,7 @@
   "bridge": { "text": "міст", "forms": { "pl": "мости́" } },
   "thief": { "text": "зло́дій", "forms": { "f": "зло́дійка" } },
   "to-steal": { "text": "кра́сти" },
+  "safe": { "text": "безпе́чний" },
   "is-there-a-bank-here": { "text": "Тут є банк?" },
   "i-live-in-this-neighborhood": { "text": "Я живу́ в цьому́ райо́ні.", "orders": ["В цьому районі я живу."] },
   "phone-stolen": { "text": "У ме́не вкра́ли телефо́н." }

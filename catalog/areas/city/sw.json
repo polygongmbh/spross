@@ -22,6 +22,7 @@
   "bridge": { "text": "daraja", "forms": { "pl": "madaraja" } },
   "thief": { "text": "mwizi", "forms": { "pl": "wezi" } },
   "to-steal": { "text": "kuiba" },
+  "safe": { "text": "salama" },
   "is-there-a-bank-here": { "text": "Kuna benki hapa?", "orders": ["Hapa kuna benki?"] },
   "i-live-in-this-neighborhood": { "text": "Ninaishi katika mtaa huu.", "orders": ["Katika mtaa huu ninaishi."] },
   "phone-stolen": { "text": "Nimeibiwa simu." }

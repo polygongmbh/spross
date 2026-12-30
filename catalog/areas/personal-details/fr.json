@@ -50,6 +50,7 @@
    "text": "habiter",
    "notes": { "fr": "habiter à Paris, dans une maison · vivre, c'est être en vie." }
   },
+  "name": { "text": "nom", "grammar": { "article": "le" } },
   "what-is-your-last-name": { "text": "Quel est votre nom de famille ?" },
   "she-is-divorced": { "text": "Elle est divorcée." },
   "how-old-are-you": { "text": "Quel âge avez-vous ?", "accepts": ["Quel âge as-tu ?", "Tu as quel âge ?"] },

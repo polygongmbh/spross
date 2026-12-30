@@ -22,6 +22,7 @@
   "sauce": { "text": "salsa", "grammar": { "article": "la" } },
   "cooked-rice": { "text": "arroz cocido" },
   "porridge": { "text": "gachas", "grammar": { "article": "las" } },
+  "spicy": { "text": "picante" },
   "im-hungry": { "text": "Tengo hambre." },
   "whats-for-dinner": { "text": "¿Qué hay para cenar?" },
   "the-food-is-ready": { "text": "¡La comida está lista!", "orders": ["¡Está lista la comida!"] },

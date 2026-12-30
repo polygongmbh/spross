@@ -44,6 +44,11 @@
    "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
   },
   "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
+  "available": {
+   "text": "havebla",
+   "notes": { "eo": "havebla = oni povas havi ĝin · disponebla = preta por uzo." }
+  },
+  "finished": { "text": "finita" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Mi ŝatus aranĝi rendevuon.",
    "accepts": ["Mi volus aranĝi rendevuon.", "Mi ŝatus fiksi rendevuon."],

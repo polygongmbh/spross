@@ -62,6 +62,7 @@
   "fat": { "text": "gordo", "forms": { "f": "gorda" } },
   "ugly": { "text": "feo", "forms": { "f": "fea" } },
   "beard": { "text": "barba", "grammar": { "article": "la" } },
+  "beautiful": { "text": "hermoso", "forms": { "f": "hermosa" } },
   "my-head-hurts": { "text": "Me duele la cabeza.", "orders": ["La cabeza me duele."] },
   "give-me-your-hand": { "text": "Dame la mano.", "accepts": ["Dame tu mano."] },
   "open-your-mouth": { "text": "Abre la boca." },

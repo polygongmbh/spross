@@ -46,6 +46,7 @@
   "fat": { "text": "dika" },
   "ugly": { "text": "malbela" },
   "beard": { "text": "barbo" },
+  "beautiful": { "text": "bela", "accepts": ["bele"] },
   "my-head-hurts": { "text": "Mia kapo doloras.", "accepts": ["Doloras al mi la kapo."] },
   "give-me-your-hand": { "text": "Donu al mi vian manon.", "orders": ["Vian manon donu al mi."] },
   "open-your-mouth": { "text": "Malfermu la buŝon.", "accepts": ["Malfermu vian buŝon."] },

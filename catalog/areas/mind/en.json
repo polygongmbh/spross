@@ -19,6 +19,8 @@
   "to-decide": { "text": "to decide" },
   "to-notice": { "text": "to notice" },
   "to-concentrate": { "text": "to concentrate", "accepts": ["to focus"] },
+  "to-solve": { "text": "to solve" },
+  "challenge": { "text": "challenge" },
   "good-idea": { "text": "Good idea!" },
   "im-not-sure": { "text": "I'm not sure." },
   "i-forgot": { "text": "I forgot." }

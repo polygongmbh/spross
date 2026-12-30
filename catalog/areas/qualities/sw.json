@@ -136,26 +136,11 @@
    "notes": { "sw": "swali gumu, lugha ngumu, kitanda kigumu" }
   },
   "easy": { "text": "rahisi", "notes": { "sw": "swali rahisi · rahisi pia ni bei ndogo" } },
-  "problem": { "text": "shida", "grammar": { "plural": "=", "class": "N" }, "teaches": ["tatizo"] },
-  "to-solve": { "text": "kutatua", "notes": { "sw": "kutatua tatizo, kutatua ugomvi" } },
-  "challenge": { "text": "changamoto", "grammar": { "plural": "=", "class": "N" } },
   "clean-adj": { "text": "safi", "notes": { "sw": "maji safi, nyumba safi · Safi! = vizuri!" } },
   "sharp": {
    "text": "-kali",
    "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" },
    "notes": { "sw": "mtu mkali · sauti kali", "de": "gilt auch für Menschen (streng): mwalimu mkali." }
-  },
-  "spicy": {
-   "text": "-kali",
-   "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" }
-  },
-  "available": {
-   "text": "kupatikana",
-   "accepts": ["patikana"],
-   "notes": {
-    "sw": "Maji yanapatikana · msaada haupatikani.",
-    "de": "Swahili sagt es als Verb: inapatikana = es ist zu haben · haipatikani = das gibt es nicht."
-   }
   },
   "other": {
    "text": "-ingine",
@@ -201,44 +186,15 @@
     "9": "nzuri"
    }
   },
-  "beautiful": {
-   "text": "-rembo",
-   "forms": { "1": "mrembo", "2": "warembo", "4": "mirembo", "6": "marembo", "7": "kirembo", "8": "virembo" },
-   "notes": { "sw": "mtu mrembo, nyumba nzuri · urembo = pambo, uzuri" }
-  },
-  "health": { "text": "afya", "grammar": { "class": "N" } },
-  "healthy": {
-   "text": "-zima",
-   "forms": { "1": "mzima", "2": "wazima", "9": "nzima" },
-   "notes": { "sw": "mzima = mwenye afya · nyumba nzima = nyumba yote" }
-  },
-  "firm": { "text": "imara", "notes": { "sw": "nyumba imara, msimamo imara, afya imara" } },
-  "liquid": { "text": "majimaji" },
-  "young": {
-   "text": "-changa",
-   "forms": { "1": "mchanga", "2": "wachanga", "7": "kichanga", "8": "vichanga" }
-  },
   "important": { "text": "muhimu" },
   "ready": { "text": "tayari" },
-  "finished": { "text": "tayari" },
   "broken": {
    "text": "-bovu",
    "forms": { "1": "mbovu", "2": "wabovu", "4": "mibovu", "6": "mabovu", "7": "kibovu", "8": "vibovu" }
   },
   "possible": { "text": "inawezekana" },
   "allowed": { "text": "inaruhusiwa" },
-  "soft": { "text": "laini" },
-  "round": {
-   "text": "ya mviringo",
-   "forms": { "3": "wa mviringo", "7": "cha mviringo", "8": "vya mviringo", "10": "za mviringo" }
-  },
-  "square": {
-   "text": "ya mraba",
-   "forms": { "3": "wa mraba", "7": "cha mraba", "8": "vya mraba", "10": "za mraba" }
-  },
   "a-lot-of-water": { "text": "maji mengi" },
-  "safe": { "text": "salama" },
-  "peaceful": { "text": "salama" },
   "a-new-book": { "text": "Kitabu kipya." }
  }
 }

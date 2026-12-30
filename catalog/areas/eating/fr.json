@@ -23,6 +23,7 @@
   "sauce": { "text": "sauce", "grammar": { "article": "la" } },
   "cooked-rice": { "text": "riz cuit" },
   "porridge": { "text": "bouillie", "grammar": { "article": "la" } },
+  "spicy": { "text": "épicé", "teaches": ["piquant"], "forms": { "f": "épicée" } },
   "im-hungry": { "text": "J'ai faim." },
   "whats-for-dinner": {
    "text": "Qu'est-ce qu'il y a pour le dîner ?",

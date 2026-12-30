@@ -49,6 +49,7 @@
     "de": "abitare heißt wohnen; vivere heißt leben und kann auch wohnen bedeuten."
    }
   },
+  "name": { "text": "nome", "grammar": { "article": "il" } },
   "what-is-your-last-name": { "text": "Qual è il suo cognome?" },
   "she-is-divorced": { "text": "È divorziata.", "accepts": ["Lei è divorziata."] },
   "how-old-are-you": { "text": "Quanti anni ha?", "accepts": ["Quanti anni hai?"] },

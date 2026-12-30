@@ -22,6 +22,7 @@
   "to-govern": { "text": "kutawala" },
   "soldier": { "text": "mwanajeshi", "forms": { "pl": "wanajeshi" } },
   "law": { "text": "sheria", "grammar": { "plural": "=", "class": "N" } },
+  "peaceful": { "text": "salama" },
   "who-are-you-voting-for": { "text": "Unampigia kura nani?" }
  }
 }

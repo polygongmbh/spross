@@ -18,6 +18,7 @@
   "bridge": { "text": "ponto" },
   "thief": { "text": "ŝtelisto", "forms": { "f": "ŝtelistino" } },
   "to-steal": { "text": "ŝteli" },
+  "safe": { "text": "sekura" },
   "is-there-a-bank-here": {
    "text": "Ĉu estas banko ĉi tie?",
    "accepts": ["Ĉu ĉi tie estas banko?", "Ĉu troviĝas banko ĉi tie?"],

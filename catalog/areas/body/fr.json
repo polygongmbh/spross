@@ -64,6 +64,7 @@
   "fat": { "text": "gros", "forms": { "f": "grosse" } },
   "ugly": { "text": "laid", "teaches": ["moche"], "forms": { "f": "laide" } },
   "beard": { "text": "barbe", "grammar": { "article": "la" } },
+  "beautiful": { "text": "beau", "accepts": ["bel"], "forms": { "f": "belle" } },
   "my-head-hurts": { "text": "J'ai mal à la tête.", "accepts": ["Ma tête me fait mal."] },
   "give-me-your-hand": { "text": "Donne-moi la main.", "accepts": ["Donne-moi ta main."] },
   "open-your-mouth": { "text": "Ouvre la bouche." },

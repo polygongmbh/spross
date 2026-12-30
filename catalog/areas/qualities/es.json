@@ -57,13 +57,8 @@
   "lightweight": { "text": "ligero", "forms": { "f": "ligera" } },
   "difficult": { "text": "difícil" },
   "easy": { "text": "fácil" },
-  "problem": { "text": "problema", "grammar": { "article": "el" } },
-  "to-solve": { "text": "resolver", "teaches": ["solucionar"] },
-  "challenge": { "text": "desafío", "forms": { "pl": "los desafíos" }, "grammar": { "article": "el" } },
   "clean-adj": { "text": "limpio", "forms": { "f": "limpia" } },
   "sharp": { "text": "afilado", "forms": { "f": "afilada" } },
-  "spicy": { "text": "picante" },
-  "available": { "text": "disponible" },
   "other": { "text": "otro", "forms": { "f": "otra", "pl": "otros", "f.pl": "otras" } },
   "hot": { "text": "caliente" },
   "cold-adj": {
@@ -79,23 +74,11 @@
   "dirty": { "text": "sucio", "forms": { "f": "sucia" } },
   "dry": { "text": "seco" },
   "pretty": { "text": "bonito", "forms": { "f": "bonita" } },
-  "beautiful": { "text": "hermoso", "forms": { "f": "hermosa" } },
-  "health": { "text": "salud", "grammar": { "article": "la" } },
-  "healthy": {
-   "text": "sano",
-   "teaches": ["saludable"],
-   "forms": { "f": "sana" },
-   "notes": { "es": "Estoy sano · agua saludable" }
-  },
-  "firm": { "text": "firme" },
-  "liquid": { "text": "líquido", "forms": { "f": "líquida" } },
-  "young": { "text": "joven" },
   "important": { "text": "importante" },
   "ready": {
    "text": "listo",
    "notes": { "es": "Con estar: ya estoy listo · ser listo es tener inteligencia." }
   },
-  "finished": { "text": "terminado", "accepts": ["acabado", "acabada"], "forms": { "f": "terminada" } },
   "broken": {
    "text": "roto",
    "accepts": ["estropeado", "averiado"],
@@ -107,18 +90,7 @@
   },
   "possible": { "text": "posible" },
   "allowed": { "text": "permitido", "forms": { "f": "permitida" } },
-  "soft": {
-   "text": "blando",
-   "teaches": ["suave"],
-   "forms": { "f": "blanda" },
-   "notes": { "es": "blando = almohada, cojín · suave = piel, tela." }
-  },
-  "round": { "text": "redondo", "forms": { "f": "redonda" } },
-  "square": { "text": "cuadrado", "forms": { "f": "cuadrada" } },
-  "flat": { "text": "plano", "forms": { "f": "plana" } },
   "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
-  "safe": { "text": "seguro" },
-  "peaceful": { "text": "pacífico", "forms": { "f": "pacífica" } },
   "a-new-book": { "text": "Un libro nuevo." }
  }
 }

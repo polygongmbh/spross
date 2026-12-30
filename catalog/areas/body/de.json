@@ -36,6 +36,7 @@
   "fat": { "text": "dick" },
   "ugly": { "text": "hässlich" },
   "beard": { "text": "Bart", "forms": { "pl": "die Bärte" }, "grammar": { "article": "der" } },
+  "beautiful": { "text": "wunderschön", "notes": { "de": "schön → wunderschön · schöner geht nicht." } },
   "my-head-hurts": { "text": "Mein Kopf tut weh." },
   "give-me-your-hand": { "text": "Gib mir deine Hand." },
   "open-your-mouth": { "text": "Mach den Mund auf.", "accepts": ["Öffne den Mund."] },

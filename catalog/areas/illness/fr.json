@@ -50,6 +50,13 @@
    "notes": { "fr": "je guéris vite · le médecin me guérit." }
   },
   "allergy": { "text": "allergie", "accepts": ["l'allergie"], "grammar": { "article": "l'", "gender": "f" } },
+  "health": { "text": "santé", "grammar": { "article": "la" } },
+  "healthy": {
+   "text": "sain",
+   "teaches": ["en bonne santé"],
+   "forms": { "f": "saine" },
+   "notes": { "fr": "une alimentation saine · je suis en bonne santé." }
+  },
   "my-throat-hurts-a-lot": { "text": "J'ai très mal à la gorge.", "accepts": ["Ma gorge me fait très mal."] },
   "ive-had-a-fever-since-yesterday": { "text": "J'ai de la fièvre depuis hier.", "orders": ["Depuis hier, j'ai de la fièvre."] },
   "get-well-soon": { "text": "Bon rétablissement !", "accepts": ["Remets-toi vite !"] },

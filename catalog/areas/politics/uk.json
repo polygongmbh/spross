@@ -18,6 +18,7 @@
   "to-govern": { "text": "керува́ти", "accepts": ["правити"] },
   "soldier": { "text": "солда́т" },
   "law": { "text": "зако́н" },
+  "peaceful": { "text": "ми́рний", "forms": { "f": "ми́рна", "n": "ми́рне" } },
   "who-are-you-voting-for": { "text": "За ко́го ти голосу́єш?" }
  }
 }

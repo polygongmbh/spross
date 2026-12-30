@@ -7,6 +7,12 @@
   "plastic": { "text": "plastica", "grammar": { "article": "la" } },
   "glass-material": { "text": "vetro", "grammar": { "article": "il" } },
   "paper": { "text": "carta", "grammar": { "article": "la" } },
-  "leather": { "text": "pelle", "accepts": ["cuoio"], "grammar": { "article": "la" } }
+  "leather": { "text": "pelle", "accepts": ["cuoio"], "grammar": { "article": "la" } },
+  "round": { "text": "rotondo", "forms": { "f": "rotonda" } },
+  "square": { "text": "quadrato", "forms": { "f": "quadrata" } },
+  "flat": { "text": "piatto", "forms": { "f": "piatta" } },
+  "soft": { "text": "morbido", "forms": { "f": "morbida" } },
+  "firm": { "text": "solido", "forms": { "f": "solida" } },
+  "liquid": { "text": "liquido", "forms": { "f": "liquida" } }
  }
 }

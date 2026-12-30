@@ -2,9 +2,6 @@
  "title": "Saluti e cortesia",
  "subtitle": "Piacere!",
  "words": {
-  "to-thank": { "text": "ringraziare" },
-  "name": { "text": "nome", "grammar": { "article": "il" } },
-  "to-be-called": { "text": "chiamarsi" },
   "hello": { "text": "Ciao!", "accepts": ["Salve!"] },
   "good-day": {
    "text": "Buongiorno!",
@@ -47,8 +44,6 @@
   "whats-your-name": { "text": "Come si chiama?", "accepts": ["Come ti chiami?"] },
   "my-name-is": { "text": "Mi chiamo …" },
   "yes": { "text": "Sì." },
-  "no": { "text": "No." },
-  "me-too": { "text": "Anch'io." },
-  "just-a-moment": { "text": "Un attimo!", "accepts": ["Un momento!"] }
+  "no": { "text": "No." }
  }
 }

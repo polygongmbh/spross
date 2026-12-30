@@ -19,6 +19,8 @@
   "splint": { "text": "ши́на" },
   "to-recover": { "text": "оду́жувати", "accepts": ["одужати"] },
   "allergy": { "text": "алергі́я" },
+  "health": { "text": "здоро́в'я" },
+  "healthy": { "text": "здоро́вий" },
   "my-throat-hurts-a-lot": { "text": "У ме́не ду́же боли́ть го́рло.", "orders": ["У мене горло дуже болить."] },
   "ive-had-a-fever-since-yesterday": { "text": "У ме́не з учо́ра температу́ра.", "orders": ["З учора у мене температура."] },
   "get-well-soon": { "text": "Швидко́го оду́жання!" },

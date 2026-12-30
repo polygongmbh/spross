@@ -19,6 +19,9 @@
   "to-tell": { "text": "kusimulia" },
   "to-say": { "text": "kusema" },
   "to-happen": { "text": "kutukia", "accepts": ["kutokea", "kufanyika"] },
+  "problem": { "text": "shida", "grammar": { "plural": "=", "class": "N" }, "teaches": ["tatizo"] },
+  "to-thank": { "text": "kushukuru" },
+  "to-be-called": { "text": "kuitwa" },
   "i-dont-understand": { "text": "Sielewi.", "accepts": ["Sikuelewi."] },
   "can-you-repeat-that": { "text": "Unaweza kurudia?" },
   "slower": { "text": "Polepole zaidi!" },
@@ -28,6 +31,8 @@
   "i-dont-know": { "text": "Sijui." },
   "what-is-this-called": { "text": "Hii inaitwaje?" },
   "to-introduce-oneself": { "text": "kujitambulisha" },
-  "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] }
+  "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] },
+  "just-a-moment": { "text": "Dakika moja!" },
+  "me-too": { "text": "Mimi pia." }
  }
 }

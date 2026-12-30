@@ -18,6 +18,7 @@
   "bridge": { "text": "puente", "grammar": { "article": "el" } },
   "thief": { "text": "ladrón", "forms": { "f": "la ladrona" }, "grammar": { "article": "el" } },
   "to-steal": { "text": "robar" },
+  "safe": { "text": "seguro" },
   "is-there-a-bank-here": { "text": "¿Hay un banco por aquí?", "orders": ["¿Por aquí hay un banco?"] },
   "i-live-in-this-neighborhood": { "text": "Vivo en este barrio.", "orders": ["En este barrio vivo."] },
   "phone-stolen": {

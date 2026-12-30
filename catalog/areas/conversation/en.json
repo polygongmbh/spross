@@ -19,6 +19,9 @@
   "to-tell": { "text": "to tell" },
   "to-say": { "text": "to say" },
   "to-happen": { "text": "to happen" },
+  "problem": { "text": "problem" },
+  "to-thank": { "text": "to thank" },
+  "to-be-called": { "text": "to be called" },
   "i-dont-understand": { "text": "I don't understand." },
   "can-you-repeat-that": { "text": "Can you repeat that?" },
   "slower": { "text": "Slower!" },
@@ -28,6 +31,8 @@
   "i-dont-know": { "text": "I don't know." },
   "what-is-this-called": { "text": "What is this called?" },
   "to-introduce-oneself": { "text": "to introduce oneself" },
-  "what-happened": { "text": "What happened?" }
+  "what-happened": { "text": "What happened?" },
+  "just-a-moment": { "text": "Just a moment!", "accepts": ["One moment!"] },
+  "me-too": { "text": "Me too." }
  }
 }

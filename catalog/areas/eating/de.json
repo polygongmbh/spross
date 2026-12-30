@@ -25,6 +25,7 @@
    "grammar": { "article": "der" }
   },
   "ugali": { "text": "Maisbrei", "grammar": { "article": "der" } },
+  "spicy": { "text": "scharf" },
   "im-hungry": { "text": "Ich habe Hunger." },
   "whats-for-dinner": { "text": "Was gibt es zum Abendessen?", "accepts": ["Was gibt's zum Abendessen?"] },
   "the-food-is-ready": { "text": "Das Essen ist fertig!" },

@@ -23,6 +23,8 @@
   "to-decide": { "text": "décider" },
   "to-notice": { "text": "remarquer" },
   "to-concentrate": { "text": "se concentrer" },
+  "to-solve": { "text": "résoudre" },
+  "challenge": { "text": "défi", "forms": { "pl": "les défis" }, "grammar": { "article": "le" } },
   "good-idea": { "text": "Bonne idée !" },
   "im-not-sure": { "text": "Je ne suis pas sûr.", "forms": { "f": "Je ne suis pas sûre." } },
   "i-forgot": { "text": "J'ai oublié." }

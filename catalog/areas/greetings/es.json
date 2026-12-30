@@ -2,9 +2,6 @@
  "title": "Saludos y cortesía",
  "subtitle": "¡Mucho gusto!",
  "words": {
-  "to-thank": { "text": "agradecer", "teaches": ["dar las gracias"] },
-  "name": { "text": "nombre", "grammar": { "article": "el" } },
-  "to-be-called": { "text": "llamarse" },
   "hello": { "text": "¡Hola!" },
   "good-day": {
    "text": "¡Buenos días!",
@@ -40,8 +37,6 @@
   "whats-your-name": { "text": "¿Cómo se llama usted?", "accepts": ["¿Cómo se llama?", "¿Cómo te llamas?"] },
   "my-name-is": { "text": "Me llamo …" },
   "yes": { "text": "Sí." },
-  "no": { "text": "No." },
-  "me-too": { "text": "Yo también." },
-  "just-a-moment": { "text": "¡Un momento!" }
+  "no": { "text": "No." }
  }
 }

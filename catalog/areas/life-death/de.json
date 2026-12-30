@@ -22,6 +22,7 @@
   "grave": { "text": "Grab", "forms": { "pl": "die Gräber" }, "grammar": { "article": "das" } },
   "cemetery": { "text": "Friedhof", "forms": { "pl": "die Friedhöfe" }, "grammar": { "article": "der" } },
   "to-bury": { "text": "begraben", "accepts": ["beerdigen"] },
+  "young": { "text": "jung" },
   "my-condolences": { "text": "Mein herzliches Beileid." },
   "where-did-you-grow-up": { "text": "Wo seid ihr aufgewachsen?" },
   "my-grandpa-died-last-year": {

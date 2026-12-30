@@ -18,6 +18,7 @@
   "to-govern": { "text": "gobernar" },
   "soldier": { "text": "soldado", "grammar": { "article": "el" } },
   "law": { "text": "ley", "grammar": { "article": "la" } },
+  "peaceful": { "text": "pacífico", "forms": { "f": "pacífica" } },
   "who-are-you-voting-for": { "text": "¿Por quién votas?" }
  }
 }

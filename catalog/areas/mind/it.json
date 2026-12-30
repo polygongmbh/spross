@@ -29,6 +29,8 @@
   "to-decide": { "text": "decidere" },
   "to-notice": { "text": "notare", "accepts": ["accorgersi"] },
   "to-concentrate": { "text": "concentrarsi" },
+  "to-solve": { "text": "risolvere" },
+  "challenge": { "text": "sfida", "forms": { "pl": "le sfide" }, "grammar": { "article": "la" } },
   "good-idea": { "text": "Buona idea!" },
   "im-not-sure": { "text": "Non sono sicuro.", "forms": { "f": "Non sono sicura." } },
   "i-forgot": { "text": "Ho dimenticato." }

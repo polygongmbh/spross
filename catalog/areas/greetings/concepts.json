@@ -19,11 +19,6 @@
  { "slug": "sorry-to-hear-that", "kind": "phrase", "emoji": "🫂", "components": [] },
  { "slug": "yes", "kind": "phrase", "emoji": "✅", "components": [] },
  { "slug": "no", "kind": "phrase", "emoji": "❌", "components": [] },
- { "slug": "me-too", "kind": "phrase", "components": [] },
- { "slug": "just-a-moment", "kind": "phrase", "emoji": "☝️", "components": [] },
- { "slug": "name", "kind": "noun", "emoji": "🏷️" },
- { "slug": "to-be-called", "kind": "verb" },
- { "slug": "to-thank", "kind": "verb", "emoji": "🙏" },
- { "slug": "whats-your-name", "kind": "phrase", "components": ["to-be-called"] },
- { "slug": "my-name-is", "kind": "phrase", "components": ["to-be-called"] }
+ { "slug": "whats-your-name", "kind": "phrase", "components": [] },
+ { "slug": "my-name-is", "kind": "phrase", "components": [] }
 ]

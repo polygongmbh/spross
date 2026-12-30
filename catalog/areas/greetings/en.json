@@ -2,9 +2,6 @@
  "title": "Greetings and Courtesies",
  "subtitle": "Nice to meet you!",
  "words": {
-  "to-thank": { "text": "to thank" },
-  "name": { "text": "name" },
-  "to-be-called": { "text": "to be called" },
   "hello": { "text": "Hello!" },
   "good-day": { "text": "Good day!" },
   "good-morning": { "text": "Good morning!" },
@@ -26,8 +23,6 @@
   "whats-your-name": { "text": "What is your name?" },
   "my-name-is": { "text": "My name is …" },
   "yes": { "text": "Yes." },
-  "no": { "text": "No." },
-  "me-too": { "text": "Me too." },
-  "just-a-moment": { "text": "Just a moment!", "accepts": ["One moment!"] }
+  "no": { "text": "No." }
  }
 }

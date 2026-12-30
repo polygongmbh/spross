@@ -19,6 +19,8 @@
   "splint": { "text": "Schiene", "forms": { "pl": "die Schienen" }, "grammar": { "article": "die" } },
   "to-recover": { "text": "gesund werden", "accepts": ["genesen"] },
   "allergy": { "text": "Allergie", "forms": { "pl": "die Allergien" }, "grammar": { "article": "die" } },
+  "health": { "text": "Gesundheit", "grammar": { "article": "die" } },
+  "healthy": { "text": "gesund" },
   "my-throat-hurts-a-lot": { "text": "Mein Hals tut sehr weh." },
   "ive-had-a-fever-since-yesterday": { "text": "Ich habe seit gestern Fieber.", "orders": ["Seit gestern habe ich Fieber."] },
   "get-well-soon": { "text": "Gute Besserung!" },

@@ -18,6 +18,12 @@
   "band-aid": { "text": "plasta", "grammar": { "plural": "=", "class": "N" } },
   "to-recover": { "text": "kupona" },
   "allergy": { "text": "mzio", "forms": { "pl": "mizio" } },
+  "health": { "text": "afya", "grammar": { "class": "N" } },
+  "healthy": {
+   "text": "-zima",
+   "forms": { "1": "mzima", "2": "wazima", "9": "nzima" },
+   "notes": { "sw": "mzima = mwenye afya · nyumba nzima = nyumba yote" }
+  },
   "my-throat-hurts-a-lot": {
    "text": "Koo linaniuma sana.",
    "notes": {

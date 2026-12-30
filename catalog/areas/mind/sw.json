@@ -19,6 +19,8 @@
   "to-decide": { "text": "kuamua" },
   "to-notice": { "text": "kugundua", "accepts": ["kutambua"] },
   "to-concentrate": { "text": "kuzingatia" },
+  "to-solve": { "text": "kutatua", "notes": { "sw": "kutatua tatizo, kutatua ugomvi" } },
+  "challenge": { "text": "changamoto", "grammar": { "plural": "=", "class": "N" } },
   "good-idea": { "text": "Wazo zuri!" },
   "im-not-sure": { "text": "Sina uhakika." },
   "i-forgot": { "text": "Nimesahau." }

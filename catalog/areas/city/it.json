@@ -28,6 +28,7 @@
   "bridge": { "text": "ponte", "grammar": { "article": "il" } },
   "thief": { "text": "ladro", "forms": { "f": "la ladra" }, "grammar": { "article": "il" } },
   "to-steal": { "text": "rubare" },
+  "safe": { "text": "sicuro" },
   "is-there-a-bank-here": {
    "text": "C'è una banca qui?",
    "accepts": ["C'è una banca qui vicino?", "Qui c'è una banca?"],

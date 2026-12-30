@@ -15,6 +15,10 @@
   "cooked-rice": { "text": "wali", "grammar": { "class": "U" } },
   "porridge": { "text": "uji", "grammar": { "plural": "=", "class": "U" } },
   "ugali": { "text": "ugali", "grammar": { "class": "U" } },
+  "spicy": {
+   "text": "-kali",
+   "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" }
+  },
   "im-hungry": { "text": "Nina njaa." },
   "whats-for-dinner": { "text": "Chakula cha jioni ni nini?" },
   "the-food-is-ready": { "text": "Chakula kiko tayari!" },

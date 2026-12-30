@@ -19,6 +19,8 @@
  { "slug": "to-take-care-of", "kind": "verb" },
  { "slug": "to-start", "kind": "verb", "emoji": "▶️" },
  { "slug": "to-finish", "kind": "verb", "emoji": "🏁" },
+ { "slug": "available", "kind": "adjective" },
+ { "slug": "finished", "kind": "adjective" },
  {
   "slug": "i-would-like-to-arrange-an-appointment",
   "kind": "phrase",

@@ -2,9 +2,6 @@
  "title": "Salutations et politesse",
  "subtitle": "Enchanté !",
  "words": {
-  "to-thank": { "text": "remercier" },
-  "name": { "text": "nom", "grammar": { "article": "le" } },
-  "to-be-called": { "text": "s'appeler" },
   "hello": { "text": "Salut !", "notes": { "fr": "Salut ! ton familier · au guichet, Bonjour !" } },
   "good-day": { "text": "Bonjour !", "notes": { "fr": "Bonjour ! · dès 18 h, Bonsoir !" } },
   "good-morning": { "text": "Bonjour !" },
@@ -28,8 +25,6 @@
   },
   "my-name-is": { "text": "Je m'appelle …" },
   "yes": { "text": "Oui.", "notes": { "fr": "Tu n'y vas pas ? — Si ! · Si, pas Oui." } },
-  "no": { "text": "Non." },
-  "me-too": { "text": "Moi aussi." },
-  "just-a-moment": { "text": "Un instant !", "accepts": ["Un moment !"] }
+  "no": { "text": "Non." }
  }
 }

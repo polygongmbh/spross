@@ -4,5 +4,11 @@
  { "slug": "plastic", "kind": "noun" },
  { "slug": "glass-material", "kind": "noun" },
  { "slug": "paper", "kind": "noun" },
- { "slug": "leather", "kind": "noun" }
+ { "slug": "leather", "kind": "noun" },
+ { "slug": "round", "kind": "adjective" },
+ { "slug": "square", "kind": "adjective" },
+ { "slug": "flat", "kind": "adjective" },
+ { "slug": "soft", "kind": "adjective", "emoji": "🧸" },
+ { "slug": "firm", "kind": "adjective" },
+ { "slug": "liquid", "kind": "adjective" }
 ]

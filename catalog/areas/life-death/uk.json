@@ -17,6 +17,7 @@
   "grave": { "text": "моги́ла" },
   "cemetery": { "text": "кладовище", "accepts": ["цвинтар"] },
   "to-bury": { "text": "похова́ти", "accepts": ["ховати"] },
+  "young": { "text": "молоди́й", "forms": { "f": "молода́" } },
   "my-condolences": { "text": "Мої́ щи́рі співчуття́.", "accepts": ["Щиро співчуваю."] },
   "where-did-you-grow-up": { "text": "Де ви ви́росли?" },
   "my-grandpa-died-last-year": { "text": "Мій діду́сь поме́р мину́лого ро́ку.", "orders": ["Минулого року мій дідусь помер."] }

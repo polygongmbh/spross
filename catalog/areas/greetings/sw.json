@@ -2,9 +2,6 @@
  "title": "Salamu na adabu",
  "subtitle": "Karibu sana!",
  "words": {
-  "to-thank": { "text": "kushukuru" },
-  "name": { "text": "jina", "forms": { "pl": "majina" } },
-  "to-be-called": { "text": "kuitwa" },
   "hello": { "text": "Hujambo!", "notes": { "sw": "Hujambo? — Sijambo. · Hamjambo? — Hatujambo." } },
   "good-day": {
    "text": "Habari!",
@@ -48,8 +45,6 @@
   "whats-your-name": { "text": "Unaitwaje?", "accepts": ["Unaitwa nani?"] },
   "my-name-is": { "text": "Naitwa …" },
   "yes": { "text": "Ndiyo." },
-  "no": { "text": "Hapana." },
-  "me-too": { "text": "Mimi pia." },
-  "just-a-moment": { "text": "Dakika moja!" }
+  "no": { "text": "Hapana." }
  }
 }

@@ -58,17 +58,12 @@
   "lightweight": { "text": "leggero", "forms": { "f": "leggera" } },
   "difficult": { "text": "difficile" },
   "easy": { "text": "facile" },
-  "problem": { "text": "problema", "forms": { "pl": "i problemi" }, "grammar": { "article": "il" } },
-  "to-solve": { "text": "risolvere" },
-  "challenge": { "text": "sfida", "forms": { "pl": "le sfide" }, "grammar": { "article": "la" } },
   "clean-adj": { "text": "pulito", "forms": { "f": "pulita" } },
   "sharp": {
    "text": "affilato",
    "forms": { "f": "affilata" },
    "notes": { "it": "affilato è la lama · piccante è il peperoncino." }
   },
-  "spicy": { "text": "piccante" },
-  "available": { "text": "disponibile" },
   "other": { "text": "altro", "forms": { "f": "altra", "pl": "altri", "f.pl": "altre" } },
   "hot": { "text": "caldo", "forms": { "f": "calda" } },
   "cold-adj": {
@@ -84,12 +79,6 @@
   "dirty": { "text": "sporco", "forms": { "f": "sporca" } },
   "dry": { "text": "secco" },
   "pretty": { "text": "carino", "forms": { "f": "carina" } },
-  "beautiful": { "text": "bello", "forms": { "f": "bella" } },
-  "health": { "text": "salute", "grammar": { "article": "la" } },
-  "healthy": { "text": "sano", "forms": { "f": "sana" } },
-  "firm": { "text": "solido", "forms": { "f": "solida" } },
-  "liquid": { "text": "liquido", "forms": { "f": "liquida" } },
-  "young": { "text": "giovane" },
   "important": { "text": "importante" },
   "ready": {
    "text": "pronto",
@@ -99,7 +88,6 @@
     "de": "sono pronto = ich bin fertig (bereit); ho finito = ich bin fertig (damit)."
    }
   },
-  "finished": { "text": "finito", "forms": { "f": "finita" } },
   "broken": {
    "text": "rotto",
    "accepts": ["guasto"],
@@ -108,13 +96,7 @@
   },
   "possible": { "text": "possibile" },
   "allowed": { "text": "permesso", "forms": { "f": "permessa" } },
-  "soft": { "text": "morbido", "forms": { "f": "morbida" } },
-  "round": { "text": "rotondo", "forms": { "f": "rotonda" } },
-  "square": { "text": "quadrato", "forms": { "f": "quadrata" } },
-  "flat": { "text": "piatto", "forms": { "f": "piatta" } },
   "a-lot-of-water": { "text": "molta acqua" },
-  "safe": { "text": "sicuro" },
-  "peaceful": { "text": "pacifico", "forms": { "f": "pacifica" } },
   "a-new-book": { "text": "Un libro nuovo." }
  }
 }

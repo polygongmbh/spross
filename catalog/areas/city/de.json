@@ -22,6 +22,7 @@
    "grammar": { "article": "der" }
   },
   "to-steal": { "text": "stehlen" },
+  "safe": { "text": "sicher" },
   "is-there-a-bank-here": {
    "text": "Gibt es hier eine Bank?",
    "orders": ["Es gibt hier eine Bank?", "Hier gibt es eine Bank?"]

@@ -22,6 +22,8 @@
   "to-take-care-of": { "text": "to take care of", "teaches": ["to deal with"] },
   "to-start": { "text": "to start" },
   "to-finish": { "text": "to finish" },
+  "available": { "text": "available" },
+  "finished": { "text": "finished", "teaches": ["done"] },
   "i-would-like-to-arrange-an-appointment": { "text": "I would like to arrange an appointment." },
   "ask-deadline": { "text": "When is the deadline?", "accepts": ["What's the deadline?"] },
   "lets-postpone": { "text": "Can we postpone to Friday?", "accepts": ["Can we postpone until Friday?"] },

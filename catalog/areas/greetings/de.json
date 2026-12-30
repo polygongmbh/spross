@@ -2,9 +2,6 @@
  "title": "Grüße und Höflichkeit",
  "subtitle": "Freut mich!",
  "words": {
-  "to-thank": { "text": "danken" },
-  "name": { "text": "Name", "forms": { "pl": "die Namen" }, "grammar": { "article": "der" } },
-  "to-be-called": { "text": "heißen" },
   "hello": { "text": "Hallo!" },
   "good-day": { "text": "Guten Tag!" },
   "good-morning": { "text": "Guten Morgen!" },
@@ -30,8 +27,6 @@
   "whats-your-name": { "text": "Wie heißen Sie?", "accepts": ["Wie heißt du?"] },
   "my-name-is": { "text": "Ich heiße …" },
   "yes": { "text": "Ja." },
-  "no": { "text": "Nein." },
-  "me-too": { "text": "Ich auch." },
-  "just-a-moment": { "text": "Einen Moment!" }
+  "no": { "text": "Nein." }
  }
 }

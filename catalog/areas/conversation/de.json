@@ -19,6 +19,9 @@
   "to-tell": { "text": "erzählen" },
   "to-say": { "text": "sagen" },
   "to-happen": { "text": "passieren", "accepts": ["geschehen"] },
+  "problem": { "text": "Problem", "forms": { "pl": "die Probleme" }, "grammar": { "article": "das" } },
+  "to-thank": { "text": "danken" },
+  "to-be-called": { "text": "heißen" },
   "i-dont-understand": {
    "text": "Ich verstehe nicht.",
    "accepts": ["Ich verstehe Sie nicht.", "Ich verstehe dich nicht."]
@@ -39,6 +42,8 @@
   "i-dont-know": { "text": "Ich weiß nicht." },
   "what-is-this-called": { "text": "Wie nennt man das?" },
   "to-introduce-oneself": { "text": "sich vorstellen" },
-  "what-happened": { "text": "Was ist passiert?" }
+  "what-happened": { "text": "Was ist passiert?" },
+  "just-a-moment": { "text": "Einen Moment!" },
+  "me-too": { "text": "Ich auch." }
  }
 }

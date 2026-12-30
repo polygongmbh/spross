@@ -15,6 +15,7 @@
  { "slug": "bridge", "kind": "noun", "emoji": "🌉", "depicts": true },
  { "slug": "thief", "kind": "noun" },
  { "slug": "to-steal", "kind": "verb" },
+ { "slug": "safe", "kind": "adjective", "emoji": "🛡️" },
  { "slug": "is-there-a-bank-here", "kind": "phrase", "emoji": "🏦", "components": ["bank"] },
  { "slug": "i-live-in-this-neighborhood", "kind": "phrase", "components": ["neighborhood"] },
  { "slug": "phone-stolen", "kind": "phrase", "components": ["to-steal"] }

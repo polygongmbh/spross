@@ -35,6 +35,8 @@
   "to-take-care-of": { "text": "s'occuper de" },
   "to-start": { "text": "commencer", "accepts": ["débuter"] },
   "to-finish": { "text": "finir", "teaches": ["terminer"] },
+  "available": { "text": "disponible" },
+  "finished": { "text": "fini", "accepts": ["terminé", "terminée"], "forms": { "f": "finie" } },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Je voudrais prendre un rendez-vous.",
    "accepts": [

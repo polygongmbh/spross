@@ -17,17 +17,8 @@
   "lightweight": { "text": "leicht", "notes": { "de": "ein leichter Tisch · eine leichte Frage = einfach." } },
   "difficult": { "text": "schwierig" },
   "easy": { "text": "einfach" },
-  "problem": { "text": "Problem", "forms": { "pl": "die Probleme" }, "grammar": { "article": "das" } },
-  "to-solve": { "text": "lösen" },
-  "challenge": {
-   "text": "Herausforderung",
-   "forms": { "pl": "die Herausforderungen" },
-   "grammar": { "article": "die" }
-  },
   "clean-adj": { "text": "sauber" },
   "sharp": { "text": "scharf" },
-  "spicy": { "text": "scharf" },
-  "available": { "text": "verfügbar" },
   "other": { "text": "andere", "forms": { "m": "anderer", "n": "anderes" } },
   "hot": { "text": "heiß" },
   "cold-adj": { "text": "kalt" },
@@ -36,22 +27,11 @@
   "dirty": { "text": "schmutzig" },
   "dry": { "text": "trocken" },
   "pretty": { "text": "schön" },
-  "beautiful": { "text": "wunderschön", "notes": { "de": "schön → wunderschön · schöner geht nicht." } },
-  "health": { "text": "Gesundheit", "grammar": { "article": "die" } },
-  "healthy": { "text": "gesund" },
-  "firm": { "text": "fest", "teaches": ["stabil"] },
-  "liquid": { "text": "flüssig" },
-  "young": { "text": "jung" },
   "important": { "text": "wichtig" },
   "ready": { "text": "fertig" },
-  "finished": { "text": "fertig" },
   "broken": { "text": "kaputt", "accepts": ["defekt"] },
   "possible": { "text": "möglich" },
   "allowed": { "text": "erlaubt" },
-  "soft": { "text": "weich" },
-  "round": { "text": "rund" },
-  "square": { "text": "quadratisch" },
-  "flat": { "text": "flach" },
   "a-lot-of-water": {
    "text": "viel Wasser",
    "notes": {
@@ -60,8 +40,6 @@
     "es": "viel queda sin terminación ante un nombre de materia, y en plural es viele: viele Freunde."
    }
   },
-  "safe": { "text": "sicher" },
-  "peaceful": { "text": "friedlich" },
   "a-new-book": { "text": "Ein neues Buch." }
  }
 }

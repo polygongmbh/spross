@@ -15,5 +15,6 @@
  { "slug": "to-govern", "kind": "verb" },
  { "slug": "soldier", "kind": "noun", "emoji": "🪖" },
  { "slug": "law", "kind": "noun", "emoji": "⚖️" },
+ { "slug": "peaceful", "kind": "adjective" },
  { "slug": "who-are-you-voting-for", "kind": "phrase", "emoji": "🗳️", "components": ["to-vote"] }
 ]

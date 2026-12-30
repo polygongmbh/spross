@@ -21,6 +21,10 @@
   "grave": { "text": "kaburi", "forms": { "pl": "makaburi" } },
   "cemetery": { "text": "makaburi", "accepts": ["makaburini"], "grammar": { "class": "JI_MA" } },
   "to-bury": { "text": "kuzika" },
+  "young": {
+   "text": "-changa",
+   "forms": { "1": "mchanga", "2": "wachanga", "7": "kichanga", "8": "vichanga" }
+  },
   "my-condolences": {
    "text": "Pole sana.",
    "notes": {

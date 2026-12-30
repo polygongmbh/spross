@@ -14,6 +14,7 @@
   "sauce": { "text": "saŭco" },
   "cooked-rice": { "text": "kuirita rizo" },
   "porridge": { "text": "kaĉo" },
+  "spicy": { "text": "akra" },
   "im-hungry": { "text": "Mi malsatas.", "accepts": ["Mi estas malsata."] },
   "whats-for-dinner": { "text": "Kio estas por vespermanĝo?", "accepts": ["Kio estas por la vespermanĝo?"] },
   "the-food-is-ready": { "text": "La manĝaĵo estas preta!", "accepts": ["La manĝo estas preta!"] },

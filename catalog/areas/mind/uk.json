@@ -19,6 +19,8 @@
   "to-decide": { "text": "виріша́ти" },
   "to-notice": { "text": "поміча́ти" },
   "to-concentrate": { "text": "зосере́джуватися" },
+  "to-solve": { "text": "вирі́шувати", "teaches": ["розв'я́зувати"], "accepts": ["вирішити"] },
+  "challenge": { "text": "ви́клик" },
   "good-idea": { "text": "Га́рна іде́я!", "accepts": ["Добра ідея!"] },
   "im-not-sure": { "text": "Я не впе́внений.", "forms": { "f": "Я не впе́внена." } },
   "i-forgot": { "text": "Я забу́в.", "forms": { "f": "Я забу́ла." } }

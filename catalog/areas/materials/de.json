@@ -7,6 +7,12 @@
   "plastic": { "text": "Plastik", "grammar": { "article": "das" } },
   "glass-material": { "text": "Glas", "grammar": { "article": "das" } },
   "paper": { "text": "Papier", "forms": { "pl": "die Papiere" }, "grammar": { "article": "das" } },
-  "leather": { "text": "Leder", "grammar": { "article": "das" } }
+  "leather": { "text": "Leder", "grammar": { "article": "das" } },
+  "round": { "text": "rund" },
+  "square": { "text": "quadratisch" },
+  "flat": { "text": "flach" },
+  "soft": { "text": "weich" },
+  "firm": { "text": "fest", "teaches": ["stabil"] },
+  "liquid": { "text": "flüssig" }
  }
 }

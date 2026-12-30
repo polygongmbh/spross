@@ -2,9 +2,6 @@
  "title": "Salutoj kaj ĝentilaĵoj",
  "subtitle": "Estas plezuro!",
  "words": {
-  "to-thank": { "text": "danki" },
-  "name": { "text": "nomo" },
-  "to-be-called": { "text": "nomiĝi", "notes": { "eo": "nomi iun → nomiĝi · -iĝ- = al si mem." } },
   "hello": { "text": "Saluton!" },
   "good-day": {
    "text": "Bonan tagon!",
@@ -41,8 +38,6 @@
   },
   "my-name-is": { "text": "Mi nomiĝas …" },
   "yes": { "text": "Jes." },
-  "no": { "text": "Ne." },
-  "me-too": { "text": "Ankaŭ mi." },
-  "just-a-moment": { "text": "Momenton!" }
+  "no": { "text": "Ne." }
  }
 }

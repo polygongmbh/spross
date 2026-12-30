@@ -24,13 +24,8 @@
   },
   "difficult": { "text": "difficult", "teaches": ["hard"] },
   "easy": { "text": "easy" },
-  "problem": { "text": "problem" },
-  "to-solve": { "text": "to solve" },
-  "challenge": { "text": "challenge" },
   "clean-adj": { "text": "clean" },
   "sharp": { "text": "sharp" },
-  "spicy": { "text": "spicy" },
-  "available": { "text": "available" },
   "other": {
    "text": "other",
    "notes": {
@@ -54,25 +49,12 @@
     "de": "pretty heißt auch ziemlich: pretty good."
    }
   },
-  "beautiful": { "text": "beautiful" },
-  "health": { "text": "health" },
-  "healthy": { "text": "healthy" },
-  "firm": { "text": "firm", "teaches": ["sturdy"] },
-  "liquid": { "text": "liquid" },
-  "young": { "text": "young" },
   "important": { "text": "important" },
   "ready": { "text": "ready" },
-  "finished": { "text": "finished", "teaches": ["done"] },
   "broken": { "text": "broken" },
   "possible": { "text": "possible" },
   "allowed": { "text": "allowed" },
-  "soft": { "text": "soft" },
-  "round": { "text": "round" },
-  "square": { "text": "square" },
-  "flat": { "text": "flat" },
   "a-lot-of-water": { "text": "a lot of water" },
-  "safe": { "text": "safe" },
-  "peaceful": { "text": "peaceful" },
   "a-new-book": { "text": "A new book." }
  }
 }

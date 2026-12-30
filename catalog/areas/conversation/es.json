@@ -19,6 +19,9 @@
   "to-tell": { "text": "contar" },
   "to-say": { "text": "decir" },
   "to-happen": { "text": "pasar", "accepts": ["ocurrir"] },
+  "problem": { "text": "problema", "grammar": { "article": "el" } },
+  "to-thank": { "text": "agradecer", "teaches": ["dar las gracias"] },
+  "to-be-called": { "text": "llamarse" },
   "i-dont-understand": {
    "text": "No entiendo.",
    "teaches": ["No comprendo."],
@@ -39,6 +42,8 @@
   "i-dont-know": { "text": "No lo sé.", "accepts": ["No sé."] },
   "what-is-this-called": { "text": "¿Cómo se llama esto?" },
   "to-introduce-oneself": { "text": "presentarse" },
-  "what-happened": { "text": "¿Qué ha pasado?", "accepts": ["¿Qué pasó?"] }
+  "what-happened": { "text": "¿Qué ha pasado?", "accepts": ["¿Qué pasó?"] },
+  "just-a-moment": { "text": "¡Un momento!" },
+  "me-too": { "text": "Yo también." }
  }
 }

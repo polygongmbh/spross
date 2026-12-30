@@ -40,6 +40,8 @@
   "to-take-care-of": { "text": "occuparsi di", "teaches": ["sbrigare"] },
   "to-start": { "text": "cominciare", "teaches": ["iniziare"] },
   "to-finish": { "text": "finire", "teaches": ["terminare"], "accepts": ["concludere"] },
+  "available": { "text": "disponibile" },
+  "finished": { "text": "finito", "forms": { "f": "finita" } },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Vorrei fissare un appuntamento.",
    "accepts": ["Vorrei prendere un appuntamento.", "Voglio fissare un appuntamento."]

@@ -16,6 +16,8 @@
  { "slug": "band-aid", "kind": "noun" },
  { "slug": "splint", "kind": "noun", "emoji": "🦴" },
  { "slug": "allergy", "kind": "noun" },
+ { "slug": "health", "kind": "noun", "emoji": "💚" },
+ { "slug": "healthy", "kind": "adjective", "emoji": "💪" },
  { "slug": "my-throat-hurts-a-lot", "kind": "phrase", "emoji": "😣", "components": ["to-hurt"] },
  {
   "slug": "ive-had-a-fever-since-yesterday",

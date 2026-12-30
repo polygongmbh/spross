@@ -7,6 +7,16 @@
   "plastic": { "text": "plastique", "grammar": { "article": "le" } },
   "glass-material": { "text": "verre", "grammar": { "article": "le" } },
   "paper": { "text": "papier", "grammar": { "article": "le" } },
-  "leather": { "text": "cuir", "grammar": { "article": "le" } }
+  "leather": { "text": "cuir", "grammar": { "article": "le" } },
+  "round": { "text": "rond", "forms": { "f": "ronde" } },
+  "square": { "text": "carré", "forms": { "f": "carrée" } },
+  "flat": { "text": "plat", "forms": { "f": "plate" } },
+  "soft": {
+   "text": "doux",
+   "forms": { "f": "douce" },
+   "notes": { "fr": "une peau douce, une voix douce." }
+  },
+  "firm": { "text": "solide" },
+  "liquid": { "text": "liquide" }
  }
 }

@@ -33,6 +33,7 @@
   },
   "to-work": { "text": "kufanya kazi" },
   "to-live": { "text": "kuishi" },
+  "name": { "text": "jina", "forms": { "pl": "majina" } },
   "what-is-your-last-name": { "text": "Jina lako la ukoo ni nani?" },
   "she-is-divorced": { "text": "Ametalikiwa." },
   "how-old-are-you": { "text": "Una umri gani?" },

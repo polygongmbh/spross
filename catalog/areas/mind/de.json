@@ -19,6 +19,12 @@
   "to-decide": { "text": "entscheiden", "accepts": ["sich entscheiden"] },
   "to-notice": { "text": "bemerken", "accepts": ["merken"] },
   "to-concentrate": { "text": "sich konzentrieren" },
+  "to-solve": { "text": "lösen" },
+  "challenge": {
+   "text": "Herausforderung",
+   "forms": { "pl": "die Herausforderungen" },
+   "grammar": { "article": "die" }
+  },
   "good-idea": { "text": "Gute Idee!" },
   "im-not-sure": { "text": "Ich bin mir nicht sicher." },
   "i-forgot": { "text": "Ich habe es vergessen.", "accepts": ["Das habe ich vergessen."] }

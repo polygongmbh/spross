@@ -22,6 +22,8 @@
   "to-take-care-of": { "text": "подба́ти про", "teaches": ["зала́годити"] },
   "to-start": { "text": "почина́ти" },
   "to-finish": { "text": "закі́нчувати" },
+  "available": { "text": "досту́пний", "teaches": ["ная́вний"] },
+  "finished": { "text": "закі́нчений" },
   "i-would-like-to-arrange-an-appointment": { "text": "Я хо́чу записа́тися на прийо́м." },
   "ask-deadline": { "text": "До коли́ трива́є строк?" },
   "lets-postpone": { "text": "Чи мо́жемо перенести́ на п'я́тницю?" },

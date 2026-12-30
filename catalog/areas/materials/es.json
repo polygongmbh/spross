@@ -7,6 +7,17 @@
   "plastic": { "text": "plástico", "grammar": { "article": "el" } },
   "glass-material": { "text": "vidrio", "accepts": ["cristal"], "grammar": { "article": "el" } },
   "paper": { "text": "papel", "grammar": { "article": "el" } },
-  "leather": { "text": "cuero", "grammar": { "article": "el" } }
+  "leather": { "text": "cuero", "grammar": { "article": "el" } },
+  "round": { "text": "redondo", "forms": { "f": "redonda" } },
+  "square": { "text": "cuadrado", "forms": { "f": "cuadrada" } },
+  "flat": { "text": "plano", "forms": { "f": "plana" } },
+  "soft": {
+   "text": "blando",
+   "teaches": ["suave"],
+   "forms": { "f": "blanda" },
+   "notes": { "es": "blando = almohada, cojín · suave = piel, tela." }
+  },
+  "firm": { "text": "firme" },
+  "liquid": { "text": "líquido", "forms": { "f": "líquida" } }
  }
 }

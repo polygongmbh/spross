@@ -14,6 +14,7 @@
  { "slug": "grave", "kind": "noun", "emoji": "🪦", "depicts": true },
  { "slug": "cemetery", "kind": "noun" },
  { "slug": "to-bury", "kind": "verb" },
+ { "slug": "young", "kind": "adjective" },
  { "slug": "my-condolences", "kind": "phrase", "components": [] },
  { "slug": "where-did-you-grow-up", "kind": "phrase", "components": ["to-grow-up"] },
  { "slug": "my-grandpa-died-last-year", "kind": "phrase", "components": ["to-die"] }

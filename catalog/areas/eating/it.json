@@ -27,6 +27,7 @@
   },
   "cooked-rice": { "text": "riso cotto", "accepts": ["riso bollito"] },
   "porridge": { "text": "pappa", "grammar": { "article": "la" } },
+  "spicy": { "text": "piccante" },
   "im-hungry": { "text": "Ho fame." },
   "whats-for-dinner": { "text": "Cosa c'è per cena?", "accepts": ["Che cosa c'è per cena?", "Cosa si mangia stasera?"] },
   "the-food-is-ready": {

@@ -51,16 +51,8 @@
   },
   "difficult": { "text": "malfacila" },
   "easy": { "text": "facila" },
-  "problem": { "text": "problemo" },
-  "to-solve": { "text": "solvi" },
-  "challenge": { "text": "defio" },
   "clean-adj": { "text": "pura" },
   "sharp": { "text": "akra" },
-  "spicy": { "text": "akra" },
-  "available": {
-   "text": "havebla",
-   "notes": { "eo": "havebla = oni povas havi ĝin · disponebla = preta por uzo." }
-  },
   "other": { "text": "alia" },
   "hot": { "text": "varmega", "notes": { "eo": "granda → grandega · bona → bonega: -eg- fortigas." } },
   "cold-adj": { "text": "malvarma", "accepts": ["malvarme"] },
@@ -69,15 +61,8 @@
   "dirty": { "text": "malpura" },
   "dry": { "text": "seka" },
   "pretty": { "text": "beleta", "accepts": ["belete"] },
-  "beautiful": { "text": "bela", "accepts": ["bele"] },
-  "health": { "text": "sano" },
-  "healthy": { "text": "sana" },
-  "firm": { "text": "firma" },
-  "liquid": { "text": "likva" },
-  "young": { "text": "juna" },
   "important": { "text": "grava" },
   "ready": { "text": "preta" },
-  "finished": { "text": "finita" },
   "broken": {
    "text": "difektita",
    "accepts": ["rompita", "difekta"],
@@ -85,13 +70,7 @@
   },
   "possible": { "text": "ebla" },
   "allowed": { "text": "permesita" },
-  "soft": { "text": "mola", "notes": { "eo": "mola kiel lito aŭ haŭto · glata estas sen malglataĵoj." } },
-  "round": { "text": "ronda" },
-  "square": { "text": "kvadrata" },
-  "flat": { "text": "plata" },
   "a-lot-of-water": { "text": "multe da akvo" },
-  "safe": { "text": "sekura" },
-  "peaceful": { "text": "paca" },
   "a-new-book": { "text": "Nova libro." }
  }
 }

@@ -38,6 +38,13 @@
   "splint": { "text": "férula", "grammar": { "article": "la" } },
   "to-recover": { "text": "recuperarse", "accepts": ["reponerse"] },
   "allergy": { "text": "alergia", "grammar": { "article": "la" } },
+  "health": { "text": "salud", "grammar": { "article": "la" } },
+  "healthy": {
+   "text": "sano",
+   "teaches": ["saludable"],
+   "forms": { "f": "sana" },
+   "notes": { "es": "Estoy sano · agua saludable" }
+  },
   "my-throat-hurts-a-lot": { "text": "Me duele mucho la garganta.", "orders": ["La garganta me duele mucho."] },
   "ive-had-a-fever-since-yesterday": { "text": "Tengo fiebre desde ayer.", "orders": ["Desde ayer tengo fiebre."] },
   "get-well-soon": { "text": "¡Que te mejores!", "accepts": ["¡Que se mejore!", "¡Mejórate pronto!"] },
