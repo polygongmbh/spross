@@ -31,4 +31,10 @@ class PromptFormTests {
         assertEquals(setOf(PromptForm("Auto", null)), prompts(car, arrived = false))
         assertEquals(setOf(PromptForm("Auto", null), PromptForm("Wagen", null)), prompts(car))
     }
+
+    @Test
+    fun nounClassTagNeverMarksAnUninflectedCounterpart() {
+        val cl7 = FormTag.parse("7")!!
+        assertEquals(Counterpart("gut", null), counterpart(Realization("de", "gut"), cl7))
+    }
 }

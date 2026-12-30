@@ -44,7 +44,8 @@ fun pluralForm(realization: Realization): PluralForm? {
  */
 fun alternates(realization: Realization, shown: List<String>, forms: List<TaggedForm>): List<Alternate> =
     (listOf(realization.text) + realization.teaches).filterNot { it in shown }.map { Alternate(it, null) } +
-        forms.filterNot { it.text in shown }.map { Alternate(it.written, it.tag) }
+        forms.filterNot { it.text in shown || FormDimension.NounClass in it.tag.dimensions }
+            .map { Alternate(it.written, it.tag) }
 
 /** What stands between two halves of one word on a single line, the learning side first. */
 internal const val PAIR_JOINER = " → "

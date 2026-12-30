@@ -16,6 +16,13 @@ class DisplayTextTest {
         assertNull(pluralForm(realization("nyumba", plural = "")))
     }
 
+    @Test
+    fun nounClassFormsStayOutOfAlsoLine() {
+        val cl7 = FormTag.parse("7")!!
+        val good = Realization("sw", "-zuri", forms = listOf(TaggedForm(cl7, "kizuri")))
+        assertEquals(emptyList(), alternates(good, shown = listOf("-zuri"), forms = good.forms))
+    }
+
     private fun realization(text: String, plural: String? = null) = Realization(
         lang = "de",
         text = text,

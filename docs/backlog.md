@@ -49,3 +49,4 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 - If a number band grows: Android's `NumberReferenceTable` renders every band eagerly inside one `verticalScroll` —
   fine at today's ~50 rows (`android/.../ui/NumberReference.kt`).
 - If passive wrist-raise exposure is revisited: export 24 due or growing card PNGs for an Apple Watch Photos face from the iOS app (replacing the retired pre-KMP `tools/FaceGen`).
+- Agreement forms as rotating mini-phrases on a word's own schedule: language-general across gendered and noun-class languages (`de`, `fr`, `es`, `it`, `uk`, `sw`), pairing an inflected `forms` entry with a known noun of matching gender or class rather than listing bare agreement tables.

@@ -39,6 +39,6 @@ fun counterpart(side: Realization, tag: FormTag?): Counterpart {
     val inflected = side.inflectedDimensions
     val own = tag.values.filterKeys { it in inflected }
     val form = if (own.isEmpty()) side.text else side.forms.firstOrNull { it.tag.values == own }?.text
-    val unshown = if (form == null) tag.values else tag.values - own.keys
+    val unshown = (if (form == null) tag.values else tag.values - own.keys) - FormDimension.NounClass
     return Counterpart(form ?: side.text, FormTag(unshown).takeIf { unshown.isNotEmpty() })
 }
