@@ -1,8 +1,28 @@
 # Backlog — session-discovered, out-of-scope issues
-Out-of-scope issues, one pointered bullet each, filed by who moves them next: the owner, a decision (ends in its question), ready for any session, or revisit when it grows.
+Out-of-scope issues, one pointered bullet each, filed by what happens next: ready for any session to build (bugs first), a question for the owner (ends in a recommended answer), a task only the owner can do (accounts, legal, going live), or later (opens with what it waits for); never a routine device check, since the owner tests on real hardware.
 Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 
-## Needs the owner
+## Ready to build
+
+- A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
+- Resetting a language: canceling the save sheet it opens leaves the reset confirmation unshown, though the code comment promises it (`backupExporter` in `BackupRow.swift` handles no cancel).
+- iOS secondary buttons (`View.secondaryAction`): keep `.bordered` on iOS and fix label contrast via iOS's own tint/foreground rather than Material outlines.
+- Missed letter-name tile (`LetterDrillRunState` / `showsAnswer`): keep the card closed on tile misses when there is no extra word or gloss to reveal.
+- `l'` noun gender chip: add a quiet `m.` / `f.` chip beside `l'` headwords linking the rules sheet's `genus-marker` / `elision` section, fixing the color-only cue.
+- `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
+  port it to the catalog join, or delete the tool if nothing uses it any more.
+
+## Questions for the owner
+
+- The repo grants nobody anything —
+  there is no `LICENSE` file, while `docs/sync.md` plans a paid service around a free and open app;
+  which licenses?
+  Recommended: Apache-2.0 for app and kern, AGPL-3.0 for the sync server, CC BY-SA 4.0 for the catalog (`docs/source-license.md`).
+- German's rules sheet has no plural section, so its always-present plural line links nothing —
+  add a short one, and should `poster` hints allow app-only sections instead of squeezing the de-sw and de-uk A4 poster pages? (`catalog/rules/de.json`, `catalog/rules/README.md`)
+  Recommended: yes to both, so the app is not held to a poster's page.
+
+## Tasks for the owner
 
 - Sync stays hidden on the phones (`SyncProtocol.DEFAULT_BASE_URL` unset) until it has run end to end on two real devices, then gets back its changelog line ("Sync, free during the beta, keeps your progress the same on all your phones once you sign in with your email address."); its live setup: the SMTP account for `/srv/spross-sync/.env` (until then sign-in codes only reach `docker logs spross-sync`),
   the App Store privacy label and Play data-safety form for email address and app activity,
@@ -15,55 +35,24 @@ Neighbors: catalog content `../catalog/backlog.md`, web work `web-backlog.md`.
 - Real hardware still has to answer three things about the Android player (`android/.../audio/Pronouncer.kt`):
   how the boost and lead skip sound, one letter-drill run end to end,
   and whether `MODIFY_AUDIO_SETTINGS` is needed for a session-scoped effect.
-- Real hardware has never seen watch pairing,
-  and complication rendering was never screenshot-verified (no simctl affordance).
-- Real hardware has never run placement on either phone: the level rows and counts, the check on the session's card, the area list, the first round,
-  the settings row, a new target, and a sync between two devices after lowering a level (`docs/placement.md`).
-- Real hardware once: on the emulator with a hardware keyboard, Enter after `input text` could walk focus onto the session top-bar mute toggle and flip it, probably an emulator artifact (`android/.../ui/SessionScreen.kt` top bar).
 
-## Needs a decision
+## Later
 
-- The repo grants nobody anything —
-  there is no `LICENSE` file, while `docs/sync.md` plans a paid service around a free and open app;
-  the options and what constrains them are `docs/source-license.md`, and the decision is the owner's.
-- `tools/FaceGen --seed` reads the retired `vocab-*.json` and a `../../content` that no longer exists —
-  port it to the catalog join or delete it.
-- German's rules sheet has no plural section, so its always-present plural line links nothing —
-  add a short one, and should `poster` hints allow app-only sections instead of squeezing the de-sw and de-uk A4 poster pages? (`catalog/rules/de.json`, `catalog/rules/README.md`)
-
-## Ready
-
-### Apps & tooling
-- iOS secondary buttons (`View.secondaryAction`): keep `.bordered` on iOS and fix label contrast via iOS's own tint/foreground rather than Material outlines.
-- Missed letter-name tile (`LetterDrillRunState` / `showsAnswer`): keep the card closed on tile misses when there is no extra word or gloss to reveal.
-- `l'` noun gender chip: add a quiet `m.` / `f.` chip beside `l'` headwords linking the rules sheet's `genus-marker` / `elision` section, fixing the color-only cue.
-
-## Revisit when it grows
-
-- Android ships every recording: the APK carries all of `catalog/audio/` (207 MB), and per-language Play asset packs wait on a Play listing (`plans/audio-delivery.md`).
-- Paying for hosted sync (`docs/sync.md` § What it serves): a web checkout serves Android and direct installs,
+- Once Android has a Play listing: per-language asset packs, since the APK carries all of `catalog/audio/` (207 MB) (`plans/audio-delivery.md`).
+- Once sync is live: paying for it (`docs/sync.md` § What it serves): a web checkout serves Android and direct installs,
   while iOS generally needs in-app purchase and its link-out rules moved in 2025 and differ by region, to be checked against the current guidelines before any paywall —
   web checkout plus Apple IAP on iOS, yearly with an optional supporter tier.
-- "Know this already?" (owner, 2026-12-14: after 11.0 has been out a while): an area not yet started offers a short check, as placement's, and a passed one seeds it as known — placement as an ongoing skip-ahead rather than one look at the start (`docs/placement.md`).
-
-- Nearby play for the memory game (owner, 2026-12: not now): two phones, each its own box, one board of concepts both have arrived, each drawing its own target —
+- Once 11.0 has been out a while (owner, 2026-12-14): "Know this already?", where an area not yet started offers a short check, as placement's, and a passed one seeds it as known — placement as an ongoing skip-ahead rather than one look at the start (`docs/placement.md`).
+- Once the domain serves the association files: a link in the sign-in mail that opens the app (universal link / app link) (`docs/sync.md` § Signing in).
+- If players ask (owner, 2026-12: not now): nearby play for the memory game: two phones, each its own box, one board of concepts both have arrived, each drawing its own target —
   Nearby Connections reaches both platforms where MultipeerConnectivity reaches Apple only, and sharing which concepts a learner holds draws a privacy line (`MemoryGame`).
-- The memory game has no on-screen clock, no celebration of a new record and no way to change the setup after a game; add them if players ask (`MemoryGame`, `MemoryResult`).
-
-- A file transport for sync: the backup document in a folder Syncthing, Nextcloud or WebDAV keeps in step,
+- If players ask: an on-screen clock for the memory game, a celebration of a new record and a way to change the setup after a game (`MemoryGame`, `MemoryResult`).
+- If learners want sync without an account: a file transport, the backup document in a folder Syncthing, Nextcloud or WebDAV keeps in step,
   free, with no server of ours, and working without Play services (`docs/sync.md`).
-- iCloud as an extra, Apple-only sync transport (CloudKit private database) for learners whose devices are all Apple —
+- If Apple-only learners ask: iCloud as an extra, Apple-only sync transport (CloudKit private database) for learners whose devices are all Apple —
   never the foundation, since it serves none of the Android half (`docs/sync.md`).
-- The sign-in mail could carry a link that opens the app (universal link / app link), once the domain serves the association files (`docs/sync.md` § Signing in).
-
-- Example audio on the rules sheets, where a recording exists (`catalog/rules/README.md`).
-
-- A word taken back out of the queue and a report dismissed or cleared leave no deletion record, so another copy brings them back on import or sync (`BoxMerge`, beside `forgottenAt`).
-
-- Resetting a language: canceling the save sheet it opens leaves the reset confirmation unshown, though the code comment promises it (`backupExporter` in `BackupRow.swift` handles no cancel).
-
-- Watch snapshot entry cap (`WatchSnapshotBuilder.ENTRY_CAP`, 120):
-  due-first ranking keeps due cards on-watch,
-  but revisit the cap if the active box outgrows it (`snapshots.md`).
-- Android's `NumberReferenceTable` renders every band eagerly inside one `verticalScroll` —
-  fine at today's ~50 rows, revisit if a band grows (`android/.../ui/NumberReference.kt`).
+- Once enough of their examples have recordings: example audio on the rules sheets (`catalog/rules/README.md`).
+- If the active box outgrows it: the watch snapshot entry cap (`WatchSnapshotBuilder.ENTRY_CAP`, 120):
+  due-first ranking keeps due cards on-watch until then (`snapshots.md`).
+- If a number band grows: Android's `NumberReferenceTable` renders every band eagerly inside one `verticalScroll` —
+  fine at today's ~50 rows (`android/.../ui/NumberReference.kt`).
