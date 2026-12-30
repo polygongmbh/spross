@@ -38,5 +38,11 @@
   "slug": "the-doctor-will-examine-you-shortly",
   "kind": "phrase",
   "components": ["doctor", "to-examine"]
+ },
+ {
+  "slug": "ill-send-the-doctors-note-right-away",
+  "kind": "phrase",
+  "emoji": "📄",
+  "components": ["doctors-note"]
  }
 ]

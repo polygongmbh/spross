@@ -17,5 +17,6 @@
  { "slug": "to-notice", "kind": "verb" },
  { "slug": "to-concentrate", "kind": "verb" },
  { "slug": "good-idea", "kind": "phrase", "emoji": "💡", "components": ["idea"] },
- { "slug": "im-not-sure", "kind": "phrase", "emoji": "🤷", "components": [] }
+ { "slug": "im-not-sure", "kind": "phrase", "emoji": "🤷", "components": [] },
+ { "slug": "i-forgot", "kind": "phrase", "emoji": "💨", "components": ["to-forget"] }
 ]

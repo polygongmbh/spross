@@ -32,10 +32,8 @@
   "employer": { "text": "роботода́вець" },
   "customer": { "text": "кліє́нт" },
   "tomorrow-i-have-a-job-interview": { "text": "За́втра я предста́влюся у фі́рмі.", "orders": ["Я завтра представлюся у фірмі."] },
-  "ill-send-the-doctors-note-right-away": { "text": "Я одра́зу надішлю́ вам лікарня́ний.", "orders": ["Я вам одразу надішлю лікарняний."] },
   "read-the-contract-carefully": { "text": "Прочитайте договір уважно!", "orders": ["Уважно прочитайте договір!"] },
   "we-knock-off-at-5": { "text": "Сього́дні закі́нчуємо о 5-ій.", "orders": ["Закінчуємо сьогодні о 5-ій."] },
-  "for-a-living": { "text": "Ким ви працю́єте?" },
   "im-a-cook": { "text": "Я ку́хар.", "forms": { "f": "Я ку́харка." } },
   "workplace": { "text": "о́фіс" }
  }

@@ -24,6 +24,7 @@
   "to-notice": { "text": "remarquer" },
   "to-concentrate": { "text": "se concentrer" },
   "good-idea": { "text": "Bonne idée !" },
-  "im-not-sure": { "text": "Je ne suis pas sûr.", "forms": { "f": "Je ne suis pas sûre." } }
+  "im-not-sure": { "text": "Je ne suis pas sûr.", "forms": { "f": "Je ne suis pas sûre." } },
+  "i-forgot": { "text": "J'ai oublié." }
  }
 }

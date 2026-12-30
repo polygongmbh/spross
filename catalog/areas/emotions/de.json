@@ -30,6 +30,7 @@
   "boring": { "text": "langweilig" },
   "serious": { "text": "ernst", "accepts": ["ernsthaft"] },
   "im-scared": { "text": "Ich habe Angst." },
-  "are-you-sad": { "text": "Bist du traurig?" }
+  "are-you-sad": { "text": "Bist du traurig?" },
+  "i-love-you": { "text": "Ich liebe dich.", "orders": ["Dich liebe ich."] }
  }
 }

@@ -21,6 +21,7 @@
   "deadline": { "text": "scadenza", "accepts": ["termine", "data di scadenza"], "grammar": { "article": "la" } },
   "plan": { "text": "piano", "accepts": ["programma"], "grammar": { "article": "il" } },
   "to-meet": { "text": "incontrarsi" },
+  "meeting": { "text": "riunione", "grammar": { "article": "la" } },
   "to-invite": { "text": "invitare" },
   "to-arrange": {
    "text": "fissare",
@@ -49,6 +50,7 @@
   },
   "lets-postpone": { "text": "Possiamo rimandare a venerdì?", "accepts": ["Possiamo rinviare a venerdì?"] },
   "i-have-an-appointment-at-ten": { "text": "Ho un appuntamento alle dieci.", "orders": ["Alle dieci ho un appuntamento."] },
-  "ill-take-care-of-it": { "text": "Me ne occupo io.", "orders": ["Io me ne occupo."] }
+  "ill-take-care-of-it": { "text": "Me ne occupo io.", "orders": ["Io me ne occupo."] },
+  "im-in-a-meeting": { "text": "Sono in riunione.", "accepts": ["Sono in una riunione."] }
  }
 }

@@ -48,11 +48,6 @@
   "to-break": { "text": "rompi" },
   "to-send": { "text": "sendi" },
   "to-use": { "text": "uzi" },
-  "im-in-a-meeting": {
-   "text": "Mi estas en kunsido.",
-   "accepts": ["Mi estas en renkontiĝo."],
-   "orders": ["En kunsido mi estas."]
-  },
   "dont-disturb-me": { "text": "Ne ĝenu min!", "accepts": ["Ne ĝeni!"] },
   "the-laptop-wont-charge-anymore": {
    "text": "La tekokomputilo ne plu ŝargiĝas.",

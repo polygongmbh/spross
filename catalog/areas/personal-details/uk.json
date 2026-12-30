@@ -38,6 +38,7 @@
   },
   "what-is-your-last-name": { "text": "Яке́ ва́ше прі́звище?" },
   "she-is-divorced": { "text": "Вона́ розлу́чена." },
-  "how-old-are-you": { "text": "Скільки вам років?", "accepts": ["Скільки тобі років?"] }
+  "how-old-are-you": { "text": "Скільки вам років?", "accepts": ["Скільки тобі років?"] },
+  "for-a-living": { "text": "Ким ви працю́єте?" }
  }
 }

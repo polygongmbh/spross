@@ -18,6 +18,7 @@
   "im-hungry": { "text": "Nina njaa." },
   "whats-for-dinner": { "text": "Chakula cha jioni ni nini?" },
   "the-food-is-ready": { "text": "Chakula kiko tayari!" },
-  "enjoy-your-meal": { "text": "Karibu chakula!", "accepts": ["Karibuni chakula!"] }
+  "enjoy-your-meal": { "text": "Karibu chakula!", "accepts": ["Karibuni chakula!"] },
+  "id-like-some-water": { "text": "Naomba maji.", "notes": { "sw": "Naomba maji · Naomba chai · tafadhali haihitajiki" } }
  }
 }

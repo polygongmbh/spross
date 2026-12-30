@@ -64,6 +64,7 @@
   "how-much-is-the-fare": { "text": "¿Cuál es la tarifa?", "accepts": ["¿Cuánto cuesta el pasaje?"] },
   "the-bus-has-already-departed": { "text": "El autobús ya ha salido.", "orders": ["Ya ha salido el autobús."] },
   "my-parents-are-coming-by-train": { "text": "Mis padres vienen en tren.", "orders": ["En tren vienen mis padres."] },
-  "tire": { "text": "neumático", "grammar": { "article": "el" } }
+  "tire": { "text": "neumático", "grammar": { "article": "el" } },
+  "how-do-i-get-to-the-station": { "text": "¿Cómo llego a la estación?" }
  }
 }

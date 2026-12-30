@@ -20,6 +20,7 @@
   "to-notice": { "text": "to notice" },
   "to-concentrate": { "text": "to concentrate", "accepts": ["to focus"] },
   "good-idea": { "text": "Good idea!" },
-  "im-not-sure": { "text": "I'm not sure." }
+  "im-not-sure": { "text": "I'm not sure." },
+  "i-forgot": { "text": "I forgot." }
  }
 }

@@ -44,16 +44,11 @@
    "text": "Kesho nitajitambulisha kwenye kampuni.",
    "orders": ["Nitajitambulisha kwenye kampuni kesho."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "Nitakutumia cheti cha daktari mara moja.",
-   "orders": ["Mara moja nitakutumia cheti cha daktari."]
-  },
   "read-the-contract-carefully": { "text": "Soma mkataba vizuri!" },
   "we-knock-off-at-5": {
    "text": "Leo tunamaliza kazi saa kumi na moja.",
    "orders": ["Tunamaliza kazi saa kumi na moja leo."]
   },
-  "for-a-living": { "text": "Unafanya kazi gani?" },
   "im-a-cook": { "text": "Mimi ni mpishi." },
   "workplace": { "text": "ofisi", "grammar": { "plural": "=", "class": "N" } }
  }

@@ -41,7 +41,6 @@
    "text": "Tu as mis le réveil ?",
    "accepts": ["As-tu mis le réveil ?", "Tu as réglé le réveil ?"]
   },
-  "i-love-you": { "text": "Je t'aime." },
   "i-have-to-rest": { "text": "Je dois me reposer." },
   "cant-you-fall-asleep": {
    "text": "Tu n'arrives pas à t'endormir ?",

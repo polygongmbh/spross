@@ -17,6 +17,7 @@
   "im-hungry": { "text": "I'm hungry." },
   "whats-for-dinner": { "text": "What's for dinner?" },
   "the-food-is-ready": { "text": "The food is ready!" },
-  "enjoy-your-meal": { "text": "Enjoy your meal!", "accepts": ["Bon appétit!", "Bon appetit!"] }
+  "enjoy-your-meal": { "text": "Enjoy your meal!", "accepts": ["Bon appétit!", "Bon appetit!"] },
+  "id-like-some-water": { "text": "Could I have some water?" }
  }
 }

@@ -41,5 +41,11 @@
   "kind": "phrase",
   "emoji": "🚆",
   "components": ["train"]
+ },
+ {
+  "slug": "how-do-i-get-to-the-station",
+  "kind": "phrase",
+  "emoji": "🚉",
+  "components": ["train-station"]
  }
 ]

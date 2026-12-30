@@ -71,6 +71,11 @@
   "the-doctor-will-examine-you-shortly": {
    "text": "Der Arzt wird Sie gleich untersuchen.",
    "orders": ["Gleich wird der Arzt Sie untersuchen."]
+  },
+  "ill-send-the-doctors-note-right-away": {
+   "text": "Ich schicke Ihnen die Krankmeldung sofort.",
+   "accepts": ["Ich schicke dir die Krankmeldung sofort."],
+   "orders": ["Die Krankmeldung schicke ich Ihnen sofort."]
   }
  }
 }

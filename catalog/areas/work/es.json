@@ -99,11 +99,6 @@
    "accepts": ["Mañana me presento en la compañía."],
    "orders": ["Me presento en la empresa mañana."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "Le envío la baja enseguida.",
-   "accepts": ["Te envío la baja enseguida.", "Le mando la baja enseguida."],
-   "orders": ["Enseguida le envío la baja."]
-  },
   "read-the-contract-carefully": {
    "text": "Lea bien el contrato.",
    "accepts": ["Lee bien el contrato.", "Lea el contrato con atención."],
@@ -113,7 +108,6 @@
    "text": "Hoy salimos del trabajo a las cinco.",
    "orders": ["Salimos del trabajo a las cinco hoy."]
   },
-  "for-a-living": { "text": "¿En qué trabaja?", "accepts": ["¿A qué se dedica?"] },
   "im-a-cook": { "text": "Soy cocinero.", "forms": { "f": "Soy cocinera." } },
   "workplace": { "text": "oficina", "forms": { "pl": "las oficinas" }, "grammar": { "article": "la" } }
  }

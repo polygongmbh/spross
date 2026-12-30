@@ -46,6 +46,16 @@
    "orders": ["Al kuracisto mi devas iri."]
   },
   "call-an-ambulance": { "text": "Voku ambulancon!" },
-  "the-doctor-will-examine-you-shortly": { "text": "La kuracisto tuj ekzamenos vin.", "orders": ["Tuj la kuracisto ekzamenos vin."] }
+  "the-doctor-will-examine-you-shortly": { "text": "La kuracisto tuj ekzamenos vin.", "orders": ["Tuj la kuracisto ekzamenos vin."] },
+  "ill-send-the-doctors-note-right-away": {
+   "text": "Mi tuj sendos al vi la malsanateston.",
+   "accepts": [
+    "Mi tuj sendos al vi la kuracistan atestilon.",
+    "Mi tuj sendos al vi la malsanatestilon.",
+    "Mi sendos al vi la kuracistan atestilon tuj.",
+    "Mi sendos al vi la malsanateston tuj."
+   ],
+   "orders": ["La malsanateston mi tuj sendos al vi."]
+  }
  }
 }

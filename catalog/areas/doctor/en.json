@@ -30,6 +30,11 @@
   "the-doctor-will-examine-you-shortly": {
    "text": "The doctor will examine you shortly.",
    "orders": ["Shortly, the doctor will examine you."]
+  },
+  "ill-send-the-doctors-note-right-away": {
+   "text": "I'll send you the doctor's note right away.",
+   "accepts": ["I'll send you the sick note right away."],
+   "orders": ["Right away, I'll send you the doctor's note."]
   }
  }
 }

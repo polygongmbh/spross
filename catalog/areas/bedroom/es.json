@@ -29,11 +29,6 @@
   "good-morning-my-love": { "text": "¡Buenos días, mi amor!", "accepts": ["¡Buenos días, cariño!"] },
   "im-tired": { "text": "Estoy cansado.", "forms": { "f": "Estoy cansada." } },
   "did-you-set-the-alarm": { "text": "¿Has puesto el despertador?", "accepts": ["¿Pusiste el despertador?"] },
-  "i-love-you": {
-   "text": "Te quiero.",
-   "accepts": ["Te amo."],
-   "notes": { "es": "Te quiero en el día a día; te amo suena a película." }
-  },
   "i-have-to-rest": { "text": "Tengo que descansar." },
   "cant-you-fall-asleep": { "text": "¿No puedes dormirte?", "accepts": ["¿No te puedes dormir?"] },
   "the-children-are-already-asleep": { "text": "Los niños ya duermen.", "accepts": ["Los niños ya están dormidos."] },

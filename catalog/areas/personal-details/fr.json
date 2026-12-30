@@ -52,6 +52,10 @@
   },
   "what-is-your-last-name": { "text": "Quel est votre nom de famille ?" },
   "she-is-divorced": { "text": "Elle est divorcée." },
-  "how-old-are-you": { "text": "Quel âge avez-vous ?", "accepts": ["Quel âge as-tu ?", "Tu as quel âge ?"] }
+  "how-old-are-you": { "text": "Quel âge avez-vous ?", "accepts": ["Quel âge as-tu ?", "Tu as quel âge ?"] },
+  "for-a-living": {
+   "text": "Qu'est-ce que vous faites dans la vie ?",
+   "accepts": ["Que faites-vous dans la vie ?"]
+  }
  }
 }

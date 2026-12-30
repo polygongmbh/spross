@@ -22,6 +22,5 @@
   "emoji": "↩️",
   "components": ["to-turn", "corner"]
  },
- { "slug": "how-do-i-get-to-the-station", "kind": "phrase", "emoji": "🚉", "components": [] },
  { "slug": "im-lost", "kind": "phrase", "components": ["to-get-lost"] }
 ]

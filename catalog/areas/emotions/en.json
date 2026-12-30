@@ -30,6 +30,7 @@
   "boring": { "text": "boring" },
   "serious": { "text": "serious" },
   "im-scared": { "text": "I'm scared.", "accepts": ["I am scared.", "I'm afraid.", "I am afraid."] },
-  "are-you-sad": { "text": "Are you sad?" }
+  "are-you-sad": { "text": "Are you sad?" },
+  "i-love-you": { "text": "I love you." }
  }
 }

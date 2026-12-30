@@ -8,6 +8,7 @@
   "deadline": { "text": "строк", "teaches": ["те́рмін"] },
   "plan": { "text": "план" },
   "to-meet": { "text": "зустріча́тися" },
+  "meeting": { "text": "зу́стріч" },
   "to-invite": { "text": "запро́шувати" },
   "to-arrange": { "text": "домовля́тися" },
   "to-confirm": { "text": "підтве́рджувати" },
@@ -25,6 +26,7 @@
   "ask-deadline": { "text": "До коли́ трива́є строк?" },
   "lets-postpone": { "text": "Чи мо́жемо перенести́ на п'я́тницю?" },
   "i-have-an-appointment-at-ten": { "text": "У ме́не за́пис на деся́ту годи́ну.", "orders": ["На десяту годину у мене запис."] },
-  "ill-take-care-of-it": { "text": "Я про це подба́ю.", "orders": ["Про це я подбаю."] }
+  "ill-take-care-of-it": { "text": "Я про це подба́ю.", "orders": ["Про це я подбаю."] },
+  "im-in-a-meeting": { "text": "Я на зу́стрічі." }
  }
 }

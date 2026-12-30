@@ -34,6 +34,11 @@
   "boring": { "text": "aburrido", "forms": { "f": "aburrida" } },
   "serious": { "text": "serio", "forms": { "f": "seria" } },
   "im-scared": { "text": "Tengo miedo." },
-  "are-you-sad": { "text": "¿Estás triste?" }
+  "are-you-sad": { "text": "¿Estás triste?" },
+  "i-love-you": {
+   "text": "Te quiero.",
+   "accepts": ["Te amo."],
+   "notes": { "es": "Te quiero en el día a día; te amo suena a película." }
+  }
  }
 }

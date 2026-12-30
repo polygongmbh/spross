@@ -28,6 +28,7 @@
   "im-hungry": { "text": "Ich habe Hunger." },
   "whats-for-dinner": { "text": "Was gibt es zum Abendessen?", "accepts": ["Was gibt's zum Abendessen?"] },
   "the-food-is-ready": { "text": "Das Essen ist fertig!" },
-  "enjoy-your-meal": { "text": "Guten Appetit!" }
+  "enjoy-your-meal": { "text": "Guten Appetit!" },
+  "id-like-some-water": { "text": "Ich hätte gern Wasser.", "orders": ["Wasser hätte ich gern."] }
  }
 }

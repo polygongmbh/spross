@@ -41,7 +41,6 @@
   "to-break": { "text": "kaputt machen" },
   "to-send": { "text": "schicken" },
   "to-use": { "text": "benutzen" },
-  "im-in-a-meeting": { "text": "Ich bin in einem Meeting." },
   "dont-disturb-me": { "text": "Stör mich nicht!", "accepts": ["Nicht stören!"] },
   "the-laptop-wont-charge-anymore": { "text": "Der Laptop lädt nicht mehr." },
   "it-works": { "text": "Es funktioniert.", "accepts": ["Es geht wieder."] },

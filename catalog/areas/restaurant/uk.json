@@ -19,7 +19,6 @@
   "a-table-for-two": { "text": "Сто́лик на двох, будь ла́ска." },
   "id-like-to-order": { "text": "Я хоті́в би замо́вити.", "forms": { "f": "Я хоті́ла б замо́вити." } },
   "is-this-vegetarian": { "text": "Це вегетаріа́нське?" },
-  "the-bill-please": { "text": "Раху́нок, будь ла́ска." },
-  "id-like-some-water": { "text": "Мо́жна води́?" }
+  "the-bill-please": { "text": "Раху́нок, будь ла́ска." }
  }
 }

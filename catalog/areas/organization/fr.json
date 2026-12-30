@@ -17,6 +17,7 @@
   },
   "plan": { "text": "plan", "grammar": { "article": "le" } },
   "to-meet": { "text": "se réunir" },
+  "meeting": { "text": "réunion", "grammar": { "article": "la" } },
   "to-invite": { "text": "inviter" },
   "to-arrange": {
    "text": "fixer",
@@ -52,6 +53,7 @@
    "accepts": ["J'ai un rendez-vous à dix heures."],
    "orders": ["À dix heures, j'ai rendez-vous."]
   },
-  "ill-take-care-of-it": { "text": "Je m'en occupe." }
+  "ill-take-care-of-it": { "text": "Je m'en occupe." },
+  "im-in-a-meeting": { "text": "Je suis en réunion." }
  }
 }

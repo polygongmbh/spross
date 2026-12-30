@@ -54,6 +54,7 @@
   },
   "the-bus-has-already-departed": { "text": "La aŭtobuso jam forveturis.", "orders": ["Jam forveturis la aŭtobuso."] },
   "my-parents-are-coming-by-train": { "text": "Miaj gepatroj venas per trajno.", "orders": ["Per trajno venas miaj gepatroj."] },
-  "tire": { "text": "pneŭo" }
+  "tire": { "text": "pneŭo" },
+  "how-do-i-get-to-the-station": { "text": "Kiel mi atingas la stacidomon?" }
  }
 }

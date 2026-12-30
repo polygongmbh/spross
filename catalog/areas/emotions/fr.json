@@ -38,6 +38,7 @@
   "boring": { "text": "ennuyeux", "forms": { "f": "ennuyeuse" } },
   "serious": { "text": "sérieux", "forms": { "f": "sérieuse" } },
   "im-scared": { "text": "J'ai peur." },
-  "are-you-sad": { "text": "Tu es triste ?", "accepts": ["Es-tu triste ?"] }
+  "are-you-sad": { "text": "Tu es triste ?", "accepts": ["Es-tu triste ?"] },
+  "i-love-you": { "text": "Je t'aime." }
  }
 }

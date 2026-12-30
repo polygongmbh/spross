@@ -31,6 +31,7 @@
   "to-live": { "text": "to live" },
   "what-is-your-last-name": { "text": "What is your last name?" },
   "she-is-divorced": { "text": "She is divorced." },
-  "how-old-are-you": { "text": "How old are you?" }
+  "how-old-are-you": { "text": "How old are you?" },
+  "for-a-living": { "text": "What do you do for a living?", "accepts": ["What do you do for work?"] }
  }
 }

@@ -43,6 +43,7 @@
   },
   "serious": { "text": "makini" },
   "im-scared": { "text": "Ninaogopa.", "accepts": ["Naogopa."] },
-  "are-you-sad": { "text": "Una huzuni?" }
+  "are-you-sad": { "text": "Una huzuni?" },
+  "i-love-you": { "text": "Nakupenda." }
  }
 }

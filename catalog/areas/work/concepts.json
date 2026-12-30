@@ -36,18 +36,11 @@
   "components": ["company"]
  },
  {
-  "slug": "ill-send-the-doctors-note-right-away",
-  "kind": "phrase",
-  "emoji": "📄",
-  "components": []
- },
- {
   "slug": "read-the-contract-carefully",
   "kind": "phrase",
   "emoji": "📋",
   "components": ["contract"]
  },
  { "slug": "we-knock-off-at-5", "kind": "phrase", "emoji": "🕔" },
- { "slug": "for-a-living", "kind": "phrase", "components": [] },
  { "slug": "im-a-cook", "kind": "phrase", "emoji": "🧑‍🍳", "components": ["cook"] }
 ]

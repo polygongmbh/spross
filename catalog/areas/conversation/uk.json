@@ -30,7 +30,6 @@
   "do-you-speak-english": { "text": "Ви розмовля́єте англі́йською?", "orders": ["Ви англійською розмовляєте?"] },
   "i-need-help": { "text": "Мені́ потрі́бна допомо́га.", "orders": ["Допомога мені потрібна."] },
   "i-dont-know": { "text": "Я не зна́ю." },
-  "i-forgot": { "text": "Я забу́в.", "forms": { "f": "Я забу́ла." } },
   "what-is-this-called": { "text": "Як це назива́ється?" },
   "to-introduce-oneself": { "text": "представля́тися" },
   "what-happened": { "text": "Що ста́лося?" }

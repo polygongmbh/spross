@@ -52,7 +52,6 @@
    "accepts": ["Doble a la izquierda en la esquina.", "Gira a la izquierda en la esquina."],
    "orders": ["En la esquina gire a la izquierda."]
   },
-  "how-do-i-get-to-the-station": { "text": "¿Cómo llego a la estación?" },
   "im-lost": { "text": "Me he perdido.", "accepts": ["Estoy perdido.", "Estoy perdida."] },
   "to-get-lost": { "text": "perderse" }
  }

@@ -20,6 +20,7 @@
   "to-notice": { "text": "bemerken", "accepts": ["merken"] },
   "to-concentrate": { "text": "sich konzentrieren" },
   "good-idea": { "text": "Gute Idee!" },
-  "im-not-sure": { "text": "Ich bin mir nicht sicher." }
+  "im-not-sure": { "text": "Ich bin mir nicht sicher." },
+  "i-forgot": { "text": "Ich habe es vergessen.", "accepts": ["Das habe ich vergessen."] }
  }
 }

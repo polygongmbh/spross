@@ -16,6 +16,7 @@
   "deadline": { "text": "plazo", "teaches": ["fecha límite"], "grammar": { "article": "el" } },
   "plan": { "text": "plan", "grammar": { "article": "el" } },
   "to-meet": { "text": "reunirse" },
+  "meeting": { "text": "reunión", "forms": { "pl": "las reuniones" }, "grammar": { "article": "la" } },
   "to-invite": { "text": "invitar" },
   "to-arrange": { "text": "concertar", "teaches": ["acordar"], "accepts": ["pedir"] },
   "to-confirm": { "text": "confirmar" },
@@ -43,6 +44,7 @@
    "accepts": ["Tengo una cita a las diez.", "Tengo cita a las diez en punto."],
    "orders": ["A las diez tengo cita."]
   },
-  "ill-take-care-of-it": { "text": "Yo me encargo.", "orders": ["Me encargo yo."] }
+  "ill-take-care-of-it": { "text": "Yo me encargo.", "orders": ["Me encargo yo."] },
+  "im-in-a-meeting": { "text": "Estoy en una reunión." }
  }
 }

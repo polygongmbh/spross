@@ -58,6 +58,7 @@
   "to-live": { "text": "wohnen" },
   "what-is-your-last-name": { "text": "Wie ist Ihr Familienname?", "accepts": ["Wie ist Ihr Nachname?"] },
   "she-is-divorced": { "text": "Sie ist geschieden." },
-  "how-old-are-you": { "text": "Wie alt sind Sie?", "accepts": ["Wie alt bist du?"] }
+  "how-old-are-you": { "text": "Wie alt sind Sie?", "accepts": ["Wie alt bist du?"] },
+  "for-a-living": { "text": "Was machen Sie beruflich?", "accepts": ["Was sind Sie von Beruf?"] }
  }
 }

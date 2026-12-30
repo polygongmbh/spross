@@ -26,7 +26,6 @@
   "do-you-speak-english": { "text": "Unazungumza Kiingereza?" },
   "i-need-help": { "text": "Nahitaji msaada." },
   "i-dont-know": { "text": "Sijui." },
-  "i-forgot": { "text": "Nimesahau." },
   "what-is-this-called": { "text": "Hii inaitwaje?" },
   "to-introduce-oneself": { "text": "kujitambulisha" },
   "what-happened": { "text": "Nini kimetukia?", "accepts": ["Nini kimetokea?", "Kumetokea nini?"] }

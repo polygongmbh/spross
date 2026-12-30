@@ -22,7 +22,6 @@
  { "slug": "good-morning-my-love", "kind": "phrase", "emoji": "💕", "components": [] },
  { "slug": "im-tired", "kind": "phrase", "emoji": "🥱", "components": ["tired"] },
  { "slug": "did-you-set-the-alarm", "kind": "phrase", "emoji": "⏰", "components": ["alarm-clock"] },
- { "slug": "i-love-you", "kind": "phrase", "emoji": "❤️", "components": [] },
  { "slug": "i-have-to-rest", "kind": "phrase", "emoji": "🛌", "components": ["to-rest"] },
  {
   "slug": "cant-you-fall-asleep",

@@ -65,6 +65,7 @@
   },
   "the-bus-has-already-departed": { "text": "L'autobus è già partito." },
   "my-parents-are-coming-by-train": { "text": "I miei genitori vengono in treno.", "orders": ["In treno vengono i miei genitori."] },
-  "tire": { "text": "pneumatico", "grammar": { "article": "il" }, "forms": { "pl": "i pneumatici" } }
+  "tire": { "text": "pneumatico", "grammar": { "article": "il" }, "forms": { "pl": "i pneumatici" } },
+  "how-do-i-get-to-the-station": { "text": "Come arrivo alla stazione?" }
  }
 }

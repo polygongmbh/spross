@@ -35,6 +35,10 @@
   "boring": { "text": "noioso", "forms": { "f": "noiosa" } },
   "serious": { "text": "serio", "forms": { "f": "seria" } },
   "im-scared": { "text": "Ho paura." },
-  "are-you-sad": { "text": "Sei triste?" }
+  "are-you-sad": { "text": "Sei triste?" },
+  "i-love-you": {
+   "text": "Ti amo.",
+   "notes": { "it": "ti amo si dice al partner · alla famiglia si dice ti voglio bene." }
+  }
  }
 }

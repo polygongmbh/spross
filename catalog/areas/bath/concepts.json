@@ -44,7 +44,7 @@
   "emoji": "🪥",
   "components": ["to-brush-teeth"]
  },
- { "slug": "wash-your-hands", "kind": "phrase", "emoji": "🧼", "components": [] },
+ { "slug": "wash-your-hands", "kind": "phrase", "emoji": "🧼", "components": ["to-wash-up"] },
  {
   "slug": "the-laundry-is-being-washed",
   "kind": "phrase",

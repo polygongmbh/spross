@@ -20,6 +20,7 @@
   "to-notice": { "text": "kugundua", "accepts": ["kutambua"] },
   "to-concentrate": { "text": "kuzingatia" },
   "good-idea": { "text": "Wazo zuri!" },
-  "im-not-sure": { "text": "Sina uhakika." }
+  "im-not-sure": { "text": "Sina uhakika." },
+  "i-forgot": { "text": "Nimesahau." }
  }
 }

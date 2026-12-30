@@ -34,6 +34,7 @@
   "how-much-is-the-fare": { "text": "How much is the fare?" },
   "the-bus-has-already-departed": { "text": "The bus has already left." },
   "my-parents-are-coming-by-train": { "text": "My parents are coming by train." },
-  "tire": { "text": "tire" }
+  "tire": { "text": "tire" },
+  "how-do-i-get-to-the-station": { "text": "How do I get to the station?" }
  }
 }

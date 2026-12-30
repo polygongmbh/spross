@@ -35,14 +35,8 @@
    "text": "Tomorrow I will introduce myself at the company.",
    "orders": ["I will introduce myself at the company tomorrow."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "I'll send you the doctor's note right away.",
-   "accepts": ["I'll send you the sick note right away."],
-   "orders": ["Right away, I'll send you the doctor's note."]
-  },
   "read-the-contract-carefully": { "text": "Read the contract carefully!", "orders": ["Carefully, read the contract!"] },
   "we-knock-off-at-5": { "text": "We knock off at 5 today.", "orders": ["Today, we knock off at 5."] },
-  "for-a-living": { "text": "What do you do for a living?", "accepts": ["What do you do for work?"] },
   "im-a-cook": { "text": "I'm a cook.", "accepts": ["I am a cook."] },
   "workplace": { "text": "office" }
  }

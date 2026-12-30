@@ -24,7 +24,6 @@
  { "slug": "do-you-speak-english", "kind": "phrase", "emoji": "🇬🇧", "components": ["to-speak"] },
  { "slug": "i-need-help", "kind": "phrase", "components": ["to-need", "help"] },
  { "slug": "i-dont-know", "kind": "phrase", "emoji": "🤷", "components": ["to-know-something"] },
- { "slug": "i-forgot", "kind": "phrase", "emoji": "💨", "components": [] },
  { "slug": "what-is-this-called", "kind": "phrase", "emoji": "❓", "components": [] },
  { "slug": "what-happened", "kind": "phrase", "components": ["to-happen"] }
 ]

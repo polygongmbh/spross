@@ -26,6 +26,7 @@
   "to-notice": { "text": "rimarki" },
   "to-concentrate": { "text": "koncentriĝi", "accepts": ["koncentri sin"] },
   "good-idea": { "text": "Bona ideo!" },
-  "im-not-sure": { "text": "Mi ne estas certa." }
+  "im-not-sure": { "text": "Mi ne estas certa." },
+  "i-forgot": { "text": "Mi forgesis." }
  }
 }

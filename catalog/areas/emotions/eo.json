@@ -35,6 +35,7 @@
   "boring": { "text": "enuiga" },
   "serious": { "text": "serioza" },
   "im-scared": { "text": "Mi timas." },
-  "are-you-sad": { "text": "Ĉu vi estas malĝoja?", "accepts": ["Ĉu vi malĝojas?"] }
+  "are-you-sad": { "text": "Ĉu vi estas malĝoja?", "accepts": ["Ĉu vi malĝojas?"] },
+  "i-love-you": { "text": "Mi amas vin.", "orders": ["Vin mi amas."] }
  }
 }

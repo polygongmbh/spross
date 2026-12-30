@@ -118,17 +118,11 @@
    "accepts": ["Domani mi presento in ditta.", "Domani mi presento all'azienda."],
    "orders": ["Mi presento domani in azienda."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "Le mando subito il certificato medico.",
-   "accepts": ["Ti mando subito il certificato medico.", "Le invio subito il certificato medico."],
-   "orders": ["Le mando il certificato medico subito."]
-  },
   "read-the-contract-carefully": {
    "text": "Legga bene il contratto.",
    "accepts": ["Leggi bene il contratto.", "Legga attentamente il contratto."]
   },
   "we-knock-off-at-5": { "text": "Oggi stacchiamo alle 5.", "orders": ["Stacchiamo oggi alle 5."] },
-  "for-a-living": { "text": "Che lavoro fa?" },
   "im-a-cook": { "text": "Sono cuoco.", "accepts": ["Faccio il cuoco."], "forms": { "f": "Sono cuoca." } },
   "workplace": { "text": "ufficio", "grammar": { "article": "l'", "gender": "m" }, "accepts": ["l'ufficio"] }
  }

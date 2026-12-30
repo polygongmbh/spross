@@ -109,6 +109,11 @@
   "the-practice-is-closed": { "text": "L'ambulatorio è chiuso." },
   "i-have-to-see-a-doctor": { "text": "Devo andare dal medico." },
   "call-an-ambulance": { "text": "Chiami un'ambulanza!", "accepts": ["Chiama un'ambulanza!"] },
-  "the-doctor-will-examine-you-shortly": { "text": "Il medico la visiterà subito." }
+  "the-doctor-will-examine-you-shortly": { "text": "Il medico la visiterà subito." },
+  "ill-send-the-doctors-note-right-away": {
+   "text": "Le mando subito il certificato medico.",
+   "accepts": ["Ti mando subito il certificato medico.", "Le invio subito il certificato medico."],
+   "orders": ["Le mando il certificato medico subito."]
+  }
  }
 }

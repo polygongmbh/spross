@@ -38,7 +38,6 @@
    "accepts": ["Ĉu vi metis la vekhorloĝon?", "Ĉu vi agordis la vekilon?"],
    "orders": ["Ĉu la vekhorloĝon vi agordis?"]
   },
-  "i-love-you": { "text": "Mi amas vin.", "orders": ["Vin mi amas."] },
   "i-have-to-rest": { "text": "Mi devas ripozi." },
   "cant-you-fall-asleep": { "text": "Ĉu vi ne povas ekdormi?" },
   "the-children-are-already-asleep": { "text": "La infanoj jam dormas." },

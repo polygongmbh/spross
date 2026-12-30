@@ -77,7 +77,6 @@
   "to-break": { "text": "casser" },
   "to-send": { "text": "envoyer" },
   "to-use": { "text": "utiliser" },
-  "im-in-a-meeting": { "text": "Je suis en réunion." },
   "dont-disturb-me": { "text": "Ne me dérange pas !", "accepts": ["Ne pas déranger !"] },
   "the-laptop-wont-charge-anymore": {
    "text": "L'ordinateur portable ne charge plus.",

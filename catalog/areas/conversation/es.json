@@ -37,7 +37,6 @@
   },
   "i-need-help": { "text": "Necesito ayuda." },
   "i-dont-know": { "text": "No lo sé.", "accepts": ["No sé."] },
-  "i-forgot": { "text": "Lo olvidé.", "accepts": ["Se me olvidó."] },
   "what-is-this-called": { "text": "¿Cómo se llama esto?" },
   "to-introduce-oneself": { "text": "presentarse" },
   "what-happened": { "text": "¿Qué ha pasado?", "accepts": ["¿Qué pasó?"] }

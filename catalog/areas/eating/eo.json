@@ -17,6 +17,7 @@
   "im-hungry": { "text": "Mi malsatas.", "accepts": ["Mi estas malsata."] },
   "whats-for-dinner": { "text": "Kio estas por vespermanĝo?", "accepts": ["Kio estas por la vespermanĝo?"] },
   "the-food-is-ready": { "text": "La manĝaĵo estas preta!", "accepts": ["La manĝo estas preta!"] },
-  "enjoy-your-meal": { "text": "Bonan apetiton!" }
+  "enjoy-your-meal": { "text": "Bonan apetiton!" },
+  "id-like-some-water": { "text": "Mi ŝatus akvon.", "orders": ["Akvon mi ŝatus."] }
  }
 }

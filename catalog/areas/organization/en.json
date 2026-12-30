@@ -8,6 +8,7 @@
   "deadline": { "text": "deadline" },
   "plan": { "text": "plan" },
   "to-meet": { "text": "to meet" },
+  "meeting": { "text": "meeting" },
   "to-invite": { "text": "to invite" },
   "to-arrange": { "text": "to arrange" },
   "to-confirm": { "text": "to confirm" },
@@ -25,6 +26,7 @@
   "ask-deadline": { "text": "When is the deadline?", "accepts": ["What's the deadline?"] },
   "lets-postpone": { "text": "Can we postpone to Friday?", "accepts": ["Can we postpone until Friday?"] },
   "i-have-an-appointment-at-ten": { "text": "I have an appointment at ten.", "orders": ["At ten, I have an appointment."] },
-  "ill-take-care-of-it": { "text": "I'll take care of it." }
+  "ill-take-care-of-it": { "text": "I'll take care of it." },
+  "im-in-a-meeting": { "text": "I'm in a meeting." }
  }
 }

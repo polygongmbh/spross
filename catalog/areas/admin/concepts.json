@@ -49,7 +49,12 @@
   "emoji": "📑",
   "components": ["documents"]
  },
- { "slug": "the-decision-comes-by-mail", "kind": "phrase", "emoji": "📬", "components": [] },
+ {
+  "slug": "the-decision-comes-by-mail",
+  "kind": "phrase",
+  "emoji": "📬",
+  "components": ["notification"]
+ },
  { "slug": "when-does-my-id-expire", "kind": "phrase", "emoji": "📆", "components": ["id-card"] },
  { "slug": "who-is-responsible-for-this", "kind": "phrase", "components": ["responsible"] }
 ]

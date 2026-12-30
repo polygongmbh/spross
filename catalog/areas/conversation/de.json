@@ -37,7 +37,6 @@
   },
   "i-need-help": { "text": "Ich brauche Hilfe." },
   "i-dont-know": { "text": "Ich weiß nicht." },
-  "i-forgot": { "text": "Ich habe es vergessen.", "accepts": ["Das habe ich vergessen."] },
   "what-is-this-called": { "text": "Wie nennt man das?" },
   "to-introduce-oneself": { "text": "sich vorstellen" },
   "what-happened": { "text": "Was ist passiert?" }

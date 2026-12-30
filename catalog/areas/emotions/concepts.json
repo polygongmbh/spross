@@ -27,5 +27,6 @@
  { "slug": "boring", "kind": "adjective" },
  { "slug": "serious", "kind": "adjective" },
  { "slug": "im-scared", "kind": "phrase", "emoji": "😨", "components": ["fear"] },
- { "slug": "are-you-sad", "kind": "phrase", "emoji": "😞", "components": ["sad"] }
+ { "slug": "are-you-sad", "kind": "phrase", "emoji": "😞", "components": ["sad"] },
+ { "slug": "i-love-you", "kind": "phrase", "emoji": "❤️", "components": ["to-love"] }
 ]

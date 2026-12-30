@@ -32,7 +32,6 @@
   "to-break": { "text": "to break" },
   "to-send": { "text": "to send" },
   "to-use": { "text": "to use" },
-  "im-in-a-meeting": { "text": "I'm in a meeting." },
   "dont-disturb-me": { "text": "Don't disturb me!" },
   "the-laptop-wont-charge-anymore": { "text": "The laptop won't charge anymore." },
   "it-works": { "text": "It works.", "accepts": ["It works again."] },

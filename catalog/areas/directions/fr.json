@@ -34,7 +34,6 @@
    "accepts": ["Tourne à gauche au coin."],
    "orders": ["Au coin, tournez à gauche."]
   },
-  "how-do-i-get-to-the-station": { "text": "Comment aller à la gare ?", "accepts": ["Comment je vais à la gare ?"] },
   "im-lost": {
    "text": "Je me suis perdu.",
    "accepts": ["Je suis perdu."],

@@ -34,7 +34,6 @@
   },
   "i-need-help": { "text": "Mi bezonas helpon.", "orders": ["Helpon mi bezonas."] },
   "i-dont-know": { "text": "Mi ne scias." },
-  "i-forgot": { "text": "Mi forgesis." },
   "what-is-this-called": {
    "text": "Kiel oni nomas tion?",
    "accepts": ["Kiel tio nomiĝas?"],

@@ -8,6 +8,12 @@
   "deadline": { "text": "Frist", "forms": { "pl": "die Fristen" }, "grammar": { "article": "die" } },
   "plan": { "text": "Plan", "forms": { "pl": "die Pläne" }, "grammar": { "article": "der" } },
   "to-meet": { "text": "sich treffen" },
+  "meeting": {
+   "text": "Meeting",
+   "teaches": ["Treffen"],
+   "forms": { "pl": "die Meetings" },
+   "grammar": { "article": "das" }
+  },
   "to-invite": { "text": "einladen" },
   "to-arrange": { "text": "vereinbaren" },
   "to-confirm": { "text": "bestätigen" },
@@ -34,6 +40,7 @@
    "orders": ["Wir können auf Freitag verschieben?"]
   },
   "i-have-an-appointment-at-ten": { "text": "Ich habe um zehn Uhr einen Termin.", "orders": ["Um zehn Uhr habe ich einen Termin."] },
-  "ill-take-care-of-it": { "text": "Ich kümmere mich darum.", "orders": ["Darum kümmere ich mich."] }
+  "ill-take-care-of-it": { "text": "Ich kümmere mich darum.", "orders": ["Darum kümmere ich mich."] },
+  "im-in-a-meeting": { "text": "Ich bin in einem Meeting." }
  }
 }

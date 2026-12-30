@@ -99,6 +99,14 @@
   "the-doctor-will-examine-you-shortly": {
    "text": "Le médecin vous examinera tout de suite.",
    "orders": ["Tout de suite, le médecin vous examinera."]
+  },
+  "ill-send-the-doctors-note-right-away": {
+   "text": "Je vous envoie l'arrêt de travail tout de suite.",
+   "accepts": [
+    "Je t'envoie l'arrêt de travail tout de suite.",
+    "Je vous envoie l'arrêt maladie tout de suite."
+   ],
+   "orders": ["Tout de suite, je vous envoie l'arrêt de travail."]
   }
  }
 }

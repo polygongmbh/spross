@@ -15,5 +15,6 @@
  { "slug": "im-hungry", "kind": "phrase", "emoji": "🤤", "components": ["hunger"] },
  { "slug": "whats-for-dinner", "kind": "phrase", "components": ["dinner"], "emoji": "🌆" },
  { "slug": "the-food-is-ready", "kind": "phrase", "emoji": "🍲", "components": ["food"] },
- { "slug": "enjoy-your-meal", "kind": "phrase", "emoji": "🍽️" }
+ { "slug": "enjoy-your-meal", "kind": "phrase", "emoji": "🍽️" },
+ { "slug": "id-like-some-water", "kind": "phrase", "components": ["water"] }
 ]

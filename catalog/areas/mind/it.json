@@ -30,6 +30,7 @@
   "to-notice": { "text": "notare", "accepts": ["accorgersi"] },
   "to-concentrate": { "text": "concentrarsi" },
   "good-idea": { "text": "Buona idea!" },
-  "im-not-sure": { "text": "Non sono sicuro.", "forms": { "f": "Non sono sicura." } }
+  "im-not-sure": { "text": "Non sono sicuro.", "forms": { "f": "Non sono sicura." } },
+  "i-forgot": { "text": "Ho dimenticato." }
  }
 }

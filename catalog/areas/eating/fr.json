@@ -36,6 +36,7 @@
     "de": "Fertig ist le repas (die Mahlzeit), nicht la nourriture; am Tisch ruft man À table !"
    }
   },
-  "enjoy-your-meal": { "text": "Bon appétit !" }
+  "enjoy-your-meal": { "text": "Bon appétit !" },
+  "id-like-some-water": { "text": "Je voudrais de l'eau." }
  }
 }

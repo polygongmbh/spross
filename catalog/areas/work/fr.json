@@ -100,23 +100,11 @@
    "text": "Demain, je me présente à l'entreprise.",
    "orders": ["Je me présente à l'entreprise demain."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "Je vous envoie l'arrêt de travail tout de suite.",
-   "accepts": [
-    "Je t'envoie l'arrêt de travail tout de suite.",
-    "Je vous envoie l'arrêt maladie tout de suite."
-   ],
-   "orders": ["Tout de suite, je vous envoie l'arrêt de travail."]
-  },
   "read-the-contract-carefully": {
    "text": "Lisez bien le contrat !",
    "accepts": ["Lis bien le contrat !", "Lisez attentivement le contrat !"]
   },
   "we-knock-off-at-5": { "text": "Aujourd'hui, on débauche à 5h.", "orders": ["On débauche à 5h aujourd'hui."] },
-  "for-a-living": {
-   "text": "Qu'est-ce que vous faites dans la vie ?",
-   "accepts": ["Que faites-vous dans la vie ?"]
-  },
   "im-a-cook": { "text": "Je suis cuisinier.", "forms": { "f": "Je suis cuisinière." } },
   "workplace": {
    "text": "bureau",

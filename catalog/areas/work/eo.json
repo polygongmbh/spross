@@ -43,16 +43,6 @@
    "accepts": ["Morgaŭ mi prezentos min ĉe la entrepreno."],
    "orders": ["Mi morgaŭ prezentos min ĉe la firmao."]
   },
-  "ill-send-the-doctors-note-right-away": {
-   "text": "Mi tuj sendos al vi la malsanateston.",
-   "accepts": [
-    "Mi tuj sendos al vi la kuracistan atestilon.",
-    "Mi tuj sendos al vi la malsanatestilon.",
-    "Mi sendos al vi la kuracistan atestilon tuj.",
-    "Mi sendos al vi la malsanateston tuj."
-   ],
-   "orders": ["La malsanateston mi tuj sendos al vi."]
-  },
   "read-the-contract-carefully": {
    "text": "Tralegu la kontrakton!",
    "accepts": ["Legu atente la kontrakton!", "Legu la kontrakton!"],
@@ -62,7 +52,6 @@
    "text": "Hodiaŭ ni finas la laboron je la 5-a.",
    "orders": ["Ni hodiaŭ finas la laboron je la 5-a."]
   },
-  "for-a-living": { "text": "Kian laboron vi faras?" },
   "im-a-cook": { "text": "Mi estas kuiristo.", "forms": { "f": "Mi estas kuiristino." } },
   "workplace": { "text": "oficejo" }
  }

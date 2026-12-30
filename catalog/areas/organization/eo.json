@@ -18,6 +18,7 @@
   },
   "plan": { "text": "plano" },
   "to-meet": { "text": "renkontiĝi" },
+  "meeting": { "text": "kunsido" },
   "to-invite": { "text": "inviti" },
   "to-arrange": { "text": "aranĝi", "teaches": ["interkonsenti"], "accepts": ["fiksi"] },
   "to-confirm": { "text": "konfirmi" },
@@ -55,6 +56,11 @@
    "accepts": ["Mi havas rendevuon je la deka horo."],
    "orders": ["Je la deka mi havas rendevuon."]
   },
-  "ill-take-care-of-it": { "text": "Mi prizorgos tion.", "orders": ["Tion mi prizorgos."] }
+  "ill-take-care-of-it": { "text": "Mi prizorgos tion.", "orders": ["Tion mi prizorgos."] },
+  "im-in-a-meeting": {
+   "text": "Mi estas en kunsido.",
+   "accepts": ["Mi estas en renkontiĝo."],
+   "orders": ["En kunsido mi estas."]
+  }
  }
 }

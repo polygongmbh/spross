@@ -15,6 +15,7 @@
   "deadline": { "text": "tarehe ya mwisho", "forms": { "pl": "tarehe za mwisho" } },
   "plan": { "text": "mpango", "forms": { "pl": "mipango" } },
   "to-meet": { "text": "kukutana" },
+  "meeting": { "text": "mkutano", "forms": { "pl": "mikutano" } },
   "to-invite": { "text": "kualika" },
   "to-arrange": { "text": "kupanga" },
   "to-confirm": { "text": "kuthibitisha" },
@@ -50,6 +51,7 @@
     "sw": "Nitashughulikia. = Nitalifanya jambo hilo.",
     "de": "-ta- ist die Zukunft; ein „darum“ braucht der Satz nicht."
    }
-  }
+  },
+  "im-in-a-meeting": { "text": "Niko kwenye mkutano." }
  }
 }
