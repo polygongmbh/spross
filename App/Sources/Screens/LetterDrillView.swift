@@ -123,8 +123,7 @@ struct LetterDrillView: View, LanguageNaming {
     /// focus: a keyboard dismissed on every replay makes dictation unusable.
     var replayAction: (() -> Void)? {
         guard let task = current, let pronunciation = model.promptPronunciation(for: task),
-              Pronouncer.shared.canPronounce(pronunciation,
-                                             recordingURL: model.audioURL(pronunciation.recordingPath))
+              Pronouncer.shared.canPronounce(pronunciation)
         else { return nil }
         return {
             playPrompt(trigger: .tap)

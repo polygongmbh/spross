@@ -216,12 +216,14 @@ extension LettersOverview {
     /// A tap that sounds — nil where the device can neither play nor speak the
     /// form, so the speaker is absent rather than dead.
     private func play(_ pronunciation: Pronunciation?) -> (() -> Void)? {
-        guard let pronunciation else { return nil }
-        let url = model.audioURL(pronunciation.recordingPath)
-        guard Pronouncer.shared.canPronounce(pronunciation, recordingURL: url) else { return nil }
+        guard let pronunciation, Pronouncer.shared.canPronounce(pronunciation) else { return nil }
         // why: `.tap` — an explicit request is heard even while reading aloud
         // is switched off, exactly as tapping a word on a card is.
-        return { Pronouncer.shared.pronounce(pronunciation, recordingURL: url, trigger: .tap) }
+        return {
+            Pronouncer.shared.pronounce(pronunciation,
+                                        recordingURL: model.audioURL(pronunciation.recordingPath),
+                                        trigger: .tap)
+        }
     }
 
     /// The sign that this line has a sound, and the aimed target for it.

@@ -41,8 +41,7 @@ extension AppModel {
         else { return false }
         return !Pronouncer.shared.muted
             && !UIAccessibility.isVoiceOverRunning
-            && Pronouncer.shared.canPronounce(pronunciation,
-                                              recordingURL: audioURL(pronunciation.recordingPath))
+            && Pronouncer.shared.canPronounce(pronunciation)
     }
 
     // MARK: - Letters
@@ -110,13 +109,13 @@ extension AppModel {
     func pronounceAction(for form: String, lang: String,
                          article: String? = nil) -> (() -> Void)? {
         guard let pronunciation = catalog?.pronunciation(lang: lang, visibleForm: form,
-                                                         article: article) else { return nil }
-        let recordingURL = audioURL(pronunciation.recordingPath)
-        guard Pronouncer.shared.canPronounce(pronunciation, recordingURL: recordingURL) else { return nil }
+                                                         article: article),
+              Pronouncer.shared.canPronounce(pronunciation) else { return nil }
         // why: a tap is a request, not autoplay — it speaks even while reading
-        // aloud is switched off.
+        // aloud is switched off; the recording URL is resolved on tap rather than during rendering.
         return {
-            Pronouncer.shared.pronounce(pronunciation, recordingURL: recordingURL,
+            Pronouncer.shared.pronounce(pronunciation,
+                                        recordingURL: self.audioURL(pronunciation.recordingPath),
                                         trigger: .tap, article: article)
         }
     }

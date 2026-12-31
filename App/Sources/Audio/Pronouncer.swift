@@ -108,8 +108,8 @@ final class Pronouncer {
     /// Whether this form can be heard at all — gates the tap-to-replay
     /// affordance so a word with neither a recording nor a voice grows no
     /// gesture that does nothing.
-    func canPronounce(_ pronunciation: Pronunciation, recordingURL: URL?) -> Bool {
-        recordingURL != nil || canSpeak(language: pronunciation.lang)
+    func canPronounce(_ pronunciation: Pronunciation) -> Bool {
+        pronunciation.recordingPath != nil || canSpeak(language: pronunciation.lang)
     }
 
     /// Says the form: the recording when one matched, else the live voice.
