@@ -23,6 +23,59 @@ class DisplayTextTest {
         assertEquals(emptyList(), alternates(good, shown = listOf("-zuri"), forms = good.forms))
     }
 
+    @Test
+    fun pluralFormStaysOutOfAlsoLine() {
+        val tunda = Realization("sw", "tunda", forms = listOf(TaggedForm(FormTag.PLURAL, "matunda")))
+        assertEquals(emptyList(), alternates(tunda, shown = listOf("tunda"), forms = tunda.forms))
+        val card = Card(
+            id = "fruit",
+            area = "food",
+            kind = CardKind.Noun,
+            emoji = null,
+            components = emptyList(),
+            seedIndex = 0,
+            source = Realization("de", "Obst", teaches = listOf("Frucht")),
+            target = tunda,
+        )
+        val details = wordDetails(card)
+        assertEquals(PluralForm.Form("matunda"), details.plural)
+        assertEquals(NounClass.JI_MA, details.nounClass)
+        assertEquals(emptyList(), details.alternates)
+        assertEquals(listOf("Frucht"), details.sourceTeaches)
+    }
+
+    @Test
+    fun wordDetailsKeepsFeminineAndDropsPluralForms() {
+        val f = FormTag.parse("f")!!
+        val fPl = FormTag.parse("f.pl")!!
+        val dieb = Realization(
+            lang = "de",
+            text = "Dieb",
+            grammar = mapOf("article" to "der"),
+            forms = listOf(
+                TaggedForm(FormTag.PLURAL, "Diebe", article = "die"),
+                TaggedForm(f, "Diebin", article = "die"),
+                TaggedForm(fPl, "Diebinnen", article = "die"),
+            ),
+        )
+        val card = Card(
+            id = "thief",
+            area = "city",
+            kind = CardKind.Noun,
+            emoji = null,
+            components = emptyList(),
+            seedIndex = 0,
+            source = Realization("en", "thief"),
+            target = dieb,
+        )
+        val details = wordDetails(card)
+        assertEquals(PluralForm.Form("die Diebe"), details.plural)
+        assertEquals(listOf(Alternate("die Diebin", f)), details.alternates)
+
+        val bound = card.copy(source = Realization("sw", "-ake", teaches = listOf("wake", "yake")))
+        assertEquals(emptyList(), wordDetails(bound).sourceTeaches)
+    }
+
     private fun realization(text: String, plural: String? = null) = Realization(
         lang = "de",
         text = text,

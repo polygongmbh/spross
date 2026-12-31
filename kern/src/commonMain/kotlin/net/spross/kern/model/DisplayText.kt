@@ -44,8 +44,40 @@ fun pluralForm(realization: Realization): PluralForm? {
  */
 fun alternates(realization: Realization, shown: List<String>, forms: List<TaggedForm>): List<Alternate> =
     (listOf(realization.text) + realization.teaches).filterNot { it in shown }.map { Alternate(it, null) } +
-        forms.filterNot { it.text in shown || FormDimension.NounClass in it.tag.dimensions }
-            .map { Alternate(it.written, it.tag) }
+        forms.filterNot {
+            it.text in shown || FormDimension.NounClass in it.tag.dimensions || it.tag == FormTag.PLURAL
+        }.map { Alternate(it.written, it.tag) }
+
+/**
+ * What a card's citation form carries beyond the headword itself:
+ * its plural and Swahili noun class (the grammar line), its remaining non-plural family
+ * (the "also" line — never plural forms, which belong to the grammar line), its note,
+ * and any additional meanings the known side teaches (excluding bound stems).
+ *
+ * Read by both platforms' box-row long-press previews so they stay in step with the session reveal.
+ */
+data class WordDetails(
+    val plural: PluralForm? = null,
+    val nounClass: NounClass? = null,
+    val alternates: List<Alternate> = emptyList(),
+    val note: String? = null,
+    val sourceTeaches: List<String> = emptyList(),
+) {
+    val hasAnything: Boolean
+        get() = plural != null || nounClass != null || alternates.isNotEmpty() || note != null || sourceTeaches.isNotEmpty()
+}
+
+fun wordDetails(card: Card): WordDetails = WordDetails(
+    plural = pluralForm(card.target),
+    nounClass = nounClass(card),
+    alternates = alternates(
+        realization = card.target,
+        shown = listOf(card.target.text),
+        forms = card.target.forms.filterNot { FormDimension.Number in it.tag.dimensions },
+    ),
+    note = card.target.note,
+    sourceTeaches = if (card.source.text.startsWith("-")) emptyList() else card.source.teaches,
+)
 
 /** What stands between two halves of one word on a single line, the learning side first. */
 internal const val PAIR_JOINER = " → "
