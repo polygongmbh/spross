@@ -134,7 +134,7 @@ interface Chrome {
     val reminderChannel: String
     val reminderTitle: String // %s
     val reminderBodyDue: String // %d
-    val reminderBodyFresh: String
+    val reminderBodyFresh: String // %s (optional)
     /** The title on the day a miss would end the streak, one per variant kern picks from (%s optional). */
     val reminderTitleLastCall: List<String>
     val creditsTitle: String

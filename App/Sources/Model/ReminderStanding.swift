@@ -81,7 +81,8 @@ final class ReminderStanding {
             content.body = fire.dueCount > 0
                 ? String(format: ChromeStrings.string("reminder.body.due %lld", locale: locale),
                          locale: locale, Int(fire.dueCount))
-                : ChromeStrings.string("reminder.body.fresh", locale: locale)
+                : String(format: ChromeStrings.string("reminder.body.fresh", locale: locale),
+                         locale: locale, targetName)
             content.sound = .default
             content.threadIdentifier = "reminders"
             let date = Date(epochMillis: fire.atEpochMillis)

@@ -113,7 +113,7 @@ internal object ChromeDe : Chrome {
     override val reminderChannel = "Übungserinnerungen"
     override val reminderTitle = "Nimm dir einen Moment für %s"
     override val reminderBodyDue = "%d Wörter sind startklar für dich."
-    override val reminderBodyFresh = "Bereit, ein paar neue Wörter zu säen?"
+    override val reminderBodyFresh = "Bereit, ein paar Wörter zu säen?"
     override val reminderTitleLastCall = listOf(
         "Schau noch fix vorbei für %s!",
         "Eine kurze Runde %s geht noch!",

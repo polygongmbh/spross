@@ -115,7 +115,7 @@ internal object ChromeEn : Chrome {
     override val reminderChannel = "Practice Reminders"
     override val reminderTitle = "Take a few minutes for %s"
     override val reminderBodyDue = "%d words are ready for you."
-    override val reminderBodyFresh = "Ready to sow a few new words?"
+    override val reminderBodyFresh = "Ready to sow some %s?"
     override val reminderTitleLastCall = listOf(
         "Last chance for your streak!",
         "Your flame is flickering!",
@@ -480,7 +480,7 @@ internal object ChromeEn : Chrome {
     override val headlineStreak = listOf(
         "Keep the streak burning!",
         "Feed the flame today!",
-        "Stoke the fire!",
+        "A little %s keeps it going!",
     )
     override val homeTallySomeCards = "A few cards for you."
     override val homeOfferHeldBack = "%d more ready for you."

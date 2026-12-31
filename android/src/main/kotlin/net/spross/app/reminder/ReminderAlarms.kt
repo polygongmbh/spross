@@ -98,7 +98,7 @@ object ReminderAlarms {
             Intent(context, SprossActivity::class.java).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE,
         )
-        val body = if (due > 0) chrome.reminderBodyDue.format(due) else chrome.reminderBodyFresh
+        val body = if (due > 0) chrome.reminderBodyDue.format(due) else chrome.reminderBodyFresh.format(targetName)
         val notification = Notification.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_sprout)
             .setContentTitle(title(chrome, fire, targetName))
