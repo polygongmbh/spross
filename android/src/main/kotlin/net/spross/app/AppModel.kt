@@ -32,6 +32,7 @@ import net.spross.kern.catalog.FeatureTourPage
 import net.spross.kern.catalog.countryDrillContent
 import net.spross.kern.catalog.dateDrillContent
 import net.spross.kern.model.JoinStamp
+import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.reminder.ReminderMode
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.SessionEffect
@@ -46,7 +47,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     internal val store: BoxStore = BoxStore(
         BoxFiles(File(app.filesDir, "box")),
         redrawWidget = { WordWidget.refresh(app) },
-        replanReminders = { reminders.replan(it, store.everyLanguage(), now(), tz()) },
+        replanReminders = {
+            val name = LanguageChoices.name(it.joinStamp.target, catalog?.languages?.get(it.joinStamp.target))
+            reminders.replan(it, store.everyLanguage(), name, now(), tz())
+        },
     )
     internal val prefs = app.getSharedPreferences(ProfileStore.PREFS_NAME, Context.MODE_PRIVATE)
     internal val profile = ProfileStore(prefs)
@@ -217,7 +221,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** why: on every return, so a day that has turned since the last save drops what it already answered. */
     fun replanReminders() {
         val state = box ?: return
-        viewModelScope.launch(Dispatchers.IO) { reminders.replan(state, store.everyLanguage(), now(), tz()) }
+        val name = LanguageChoices.name(state.joinStamp.target, catalog?.languages?.get(state.joinStamp.target))
+        viewModelScope.launch(Dispatchers.IO) { reminders.replan(state, store.everyLanguage(), name, now(), tz()) }
     }
 
     /** How a surface outside this file changes what is on screen — the screen stays the model's. */

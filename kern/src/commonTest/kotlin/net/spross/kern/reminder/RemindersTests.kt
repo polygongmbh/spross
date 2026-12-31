@@ -73,4 +73,20 @@ class RemindersTests {
         val stopped = plan(ReminderMode.Fixed, listOf(20 * 60), listOf(at(1, 8)), now = at(28, 6))
         assertTrue(stopped.fires.isEmpty() && stopped.paused)
     }
+
+    @Test
+    fun dueCountOnlySpeaksOnceEnoughWordsAreDue() {
+        fun withDue(count: Int): Int {
+            val words = (1..count).map { Box.word(it) }
+            val state = words.fold(Box.state(words)) { acc, w ->
+                Box.inject(acc, Box.sched(w.id, dueMillis = at(1, 7).toEpochMilliseconds(), lastReviewMillis = at(1, 0).toEpochMilliseconds()))
+            }
+            return Reminders.plan(
+                ReminderMode.Fixed, listOf(8 * 60), at(1, 0).toEpochMilliseconds(),
+                state, StoredBoxes(), at(1, 6).toEpochMilliseconds(), tz,
+            ).fires.first().dueCount
+        }
+        assertEquals(0, withDue(1))
+        assertEquals(5, withDue(5))
+    }
 }

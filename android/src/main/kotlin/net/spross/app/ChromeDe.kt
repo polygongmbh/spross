@@ -111,14 +111,13 @@ internal object ChromeDe : Chrome {
     override val settingsRemindersAdd = "Zeit hinzufügen"
     override val settingsRemindersRemove = "%s entfernen"
     override val reminderChannel = "Übungserinnerungen"
-    override val reminderTitle = "Zeit für deine Wörter"
-    override val reminderBodyDue = "%d Wörter sind bereit zur Wiederholung."
-    override val reminderBodyDueOne = "%d Wort ist bereit zur Wiederholung."
-    override val reminderBodyFresh = "Ein paar Minuten mit deinen Wörtern?"
+    override val reminderTitle = "Nimm dir einen Moment für %s"
+    override val reminderBodyDue = "%d Wörter sind startklar für dich."
+    override val reminderBodyFresh = "Bereit, ein paar neue Wörter zu säen?"
     override val reminderTitleLastCall = listOf(
-        "Letzte Chance für deine Serie!",
-        "Deine Flamme flackert!",
-        "Eine Runde hält das Feuer am Leben!",
+        "Schau noch fix vorbei für %s!",
+        "Eine kurze Runde %s geht noch!",
+        "Noch kurz Zeit, bevor der Tag rum ist?",
     )
     override val creditsTitle = "Impressum & Lizenzen"
     override val creditsRecordings = "%d Aufnahmen"
@@ -479,7 +478,7 @@ internal object ChromeDe : Chrome {
     override val headlineStreak = listOf(
         "Bleib heute am Ball!",
         "Heute geht noch was!",
-        "Fach die Glut wieder an!",
+        "Gönne dir noch ein wenig %s!",
     )
     override val homeTallySomeCards = "Ein paar Karten für dich."
     override val homeOfferHeldBack = "%d weitere sind startklar."

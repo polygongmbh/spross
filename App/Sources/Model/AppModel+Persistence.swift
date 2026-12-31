@@ -9,17 +9,19 @@ extension AppModel {
     /// sure it reaches disk, snapshots and all, before the app can be suspended.
     func saveNow() {
         guard let box else { return }
+        let targetName = LanguageNames.display(box.joinStamp.target, catalog: catalog)
         pushWatchSnapshot()
         // why: the main actor cannot wait on the store's actor here; the write starts
         // at once and runs inside the time a backgrounded scene is given.
-        Task { [store] in try? await store.saveNow(state: box, scope: BoxChange.leaving.saveScope) }
+        Task { [store] in try? await store.saveNow(state: box, scope: BoxChange.leaving.saveScope, targetName: targetName) }
     }
 
     /// The one way a change to the box goes to disk: the store writes it behind the caller,
     /// with what `scope` carries (`BoxStore.save`), and the watch gets its snapshot alongside.
     func save(_ state: BoxState, _ scope: SaveScope) {
+        let targetName = LanguageNames.display(state.joinStamp.target, catalog: catalog)
         if scope.writesSnapshots { pushWatchSnapshot() }
-        Task { [store] in await store.save(state: state, scope: scope) }
+        Task { [store] in await store.save(state: state, scope: scope, targetName: targetName) }
     }
 
     /// Apply a change nothing derived reads, and let it ride out with the next save.

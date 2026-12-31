@@ -45,6 +45,10 @@ class ReminderStore(private val prefs: SharedPreferences) {
             prefs.edit().putString(KEY_ARMED, value.joinToString(";") { "${it.atEpochMillis}:${it.dueCount}:${it.tone.name}:${it.variant}" }).apply()
         }
 
+    var targetName: String?
+        get() = prefs.getString(KEY_TARGET_NAME, null)
+        set(value) { prefs.edit().putString(KEY_TARGET_NAME, value).apply() }
+
     var bannerDismissed: Boolean
         get() = prefs.getBoolean(KEY_BANNER_DISMISSED, false)
         set(value) { prefs.edit().putBoolean(KEY_BANNER_DISMISSED, value).apply() }
@@ -54,6 +58,7 @@ class ReminderStore(private val prefs: SharedPreferences) {
         const val KEY_TIMES = "reminder.times"
         const val KEY_ENABLED_AT = "reminder.enabledAt"
         const val KEY_ARMED = "reminder.armed"
+        const val KEY_TARGET_NAME = "reminder.targetName"
         const val KEY_BANNER_DISMISSED = "reminder.bannerDismissed"
         const val DEFAULT_MINUTE = 19 * 60
     }

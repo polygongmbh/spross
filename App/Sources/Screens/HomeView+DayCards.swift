@@ -9,7 +9,8 @@ extension HomeView {
     func sessionCard(_ offer: SessionOffer) -> some View {
         VStack(spacing: Theme.spacing.lg) {
             sessionStats
-            Text(LocalizedStringKey(offer.headlineKey))
+            Text(verbatim: String(format: ChromeStrings.string(offer.headlineKey, locale: locale),
+                                  locale: locale, targetLanguageName ?? ""))
                 .font(Theme.typography.title)
                 .foregroundStyle(Theme.colors.textPrimary)
                 .multilineTextAlignment(.center)

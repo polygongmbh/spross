@@ -21,6 +21,7 @@ actor BoxStore {
         let box: StoredBox
         let scope: SaveScope
         let at: Int64
+        let targetName: String
     }
 
     private struct SiblingDays {
@@ -74,14 +75,14 @@ actor BoxStore {
     }
 
     /// Hands `state` over to be written behind the caller, with what `scope` carries.
-    func save(state: BoxState, scope: SaveScope) {
-        hold(state, scope: scope)
+    func save(state: BoxState, scope: SaveScope, targetName: String? = nil) {
+        hold(state, scope: scope, targetName: targetName)
         Task { [weak self] in try? await self?.flush() }
     }
 
     /// Writes `state`, with what `scope` carries, before it returns.
-    func saveNow(state: BoxState, scope: SaveScope) throws {
-        hold(state, scope: scope)
+    func saveNow(state: BoxState, scope: SaveScope, targetName: String? = nil) throws {
+        hold(state, scope: scope, targetName: targetName)
         try flush()
     }
 
@@ -93,14 +94,15 @@ actor BoxStore {
             if save.scope.writesBox { try write(save.box, target: target) }
             if save.scope.writesSnapshots {
                 writeWidgetSnapshot(state: save.state, at: save.at)
-                replanReminders(state: save.state)
+                replanReminders(state: save.state, targetName: save.targetName)
             }
         }
     }
 
     /// Posts the practice reminders for `state`, planned over every language's answers.
-    func replanReminders(state: BoxState) {
-        ReminderStanding.replan(state: state, boxes: everyLanguage())
+    func replanReminders(state: BoxState, targetName: String? = nil) {
+        ReminderStanding.replan(state: state, boxes: everyLanguage(),
+                                targetName: targetName ?? state.joinStamp.target.uppercased())
     }
 
     /// The export's text — `only`, or every language worth carrying, minus what belongs to
@@ -151,12 +153,13 @@ actor BoxStore {
         return StoredBoxes(boxes: held)
     }
 
-    private func hold(_ state: BoxState, scope: SaveScope) {
+    private func hold(_ state: BoxState, scope: SaveScope, targetName: String?) {
         let target = state.joinStamp.target
         let box = StoredBox.companion.of(state: state)
         held[target] = box
         let owed = waiting[target].map { $0.scope.plus(other: scope) } ?? scope
-        waiting[target] = Waiting(state: state, box: box, scope: owed, at: Date().epochMillis)
+        let name = targetName ?? waiting[target]?.targetName ?? target.uppercased()
+        waiting[target] = Waiting(state: state, box: box, scope: owed, at: Date().epochMillis, targetName: name)
     }
 
     private func write(_ box: StoredBox, target: String) throws {

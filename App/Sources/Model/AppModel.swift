@@ -333,7 +333,8 @@ final class AppModel {
     /// Re-posts the practice reminders from the box standing now.
     func replanReminders() {
         guard let box else { return }
-        Task { await store.replanReminders(state: box) }
+        let targetName = LanguageNames.display(box.joinStamp.target, catalog: catalog)
+        Task { await store.replanReminders(state: box, targetName: targetName) }
     }
 
     // MARK: - Persistence & stats

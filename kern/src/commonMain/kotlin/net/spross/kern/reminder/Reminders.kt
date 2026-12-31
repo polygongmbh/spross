@@ -20,6 +20,7 @@ import net.spross.kern.box.streakHealth
 import net.spross.kern.box.streakSpeaksUp
 import net.spross.kern.box.zoneOf
 import net.spross.kern.session.HeadlineKind
+import net.spross.kern.session.SessionOffer
 import net.spross.kern.store.StoredBoxes
 
 /** When the learner asked to be reminded; [Off] until they turn it on. */
@@ -40,7 +41,7 @@ enum class ReminderTone(val variants: Int) {
     LastCall(3),
 }
 
-/** One reminder to post: when, how many words of the box it was planned from stand due by then, and what its title says. */
+/** One reminder to post: when, how many words stand due by then (0 below [SessionOffer.REVIEWS_LEAD_FROM], where the reminder frames the round as fresh), and what its title says. */
 data class ReminderFire(
     val atEpochMillis: Long,
     val dueCount: Int,
@@ -101,9 +102,10 @@ object Reminders {
         return ReminderPlan(
             fires = times.map {
                 val at = it.toEpochMilliseconds()
+                val due = BoxEngine.dueCount(state, at)
                 val tone = tone(runDays, at, tzId)
                 val variant = (localDate(at, tzId).toEpochDays() % tone.variants).toInt()
-                ReminderFire(at, BoxEngine.dueCount(state, at), tone, variant)
+                ReminderFire(at, if (due >= SessionOffer.REVIEWS_LEAD_FROM) due else 0, tone, variant)
             },
             paused = paused,
         )

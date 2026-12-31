@@ -98,8 +98,9 @@ fun SessionCard(model: AppModel, standing: HomeStanding, streak: Int, health: St
         // A run wears its own flame; without one there is nothing to grade, so the day
         // gets a plain mark instead.
         DayMark(DayMarkRule.offer(streak), streak, health, chrome)
+        val targetName = model.box?.joinStamp?.target?.let { model.languageName(it) }.orEmpty()
         Text(
-            headlineText(chrome, offer.headline(model.now(), model.tz())),
+            headlineText(chrome, offer.headline(model.now(), model.tz()), targetName),
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
         )

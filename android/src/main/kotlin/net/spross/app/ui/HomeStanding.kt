@@ -46,14 +46,14 @@ private const val PART_JOIN = " · "
  * ([SessionOffer.headline]) — the same answer on both platforms and across launches — so
  * this only looks the phrasing up, and never re-rolls it.
  */
-fun headlineText(chrome: Chrome, headline: SessionHeadline): String {
+fun headlineText(chrome: Chrome, headline: SessionHeadline, targetName: String = ""): String {
     val variants = when (headline.kind) {
         HeadlineKind.Reviews -> chrome.headlineReviews
         HeadlineKind.WarmUp -> chrome.headlineWarmUp
         HeadlineKind.NewSet -> chrome.headlineNewSet
         HeadlineKind.StreakReminder -> chrome.headlineStreak
     }
-    return variants[headline.variant % variants.size]
+    return variants[headline.variant % variants.size].format(targetName)
 }
 
 /**

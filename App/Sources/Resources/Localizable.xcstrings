@@ -3584,7 +3584,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fach die Glut wieder an!"
+            "value" : "Gönne dir noch ein wenig %@!"
           }
         },
         "en" : {
@@ -6114,42 +6114,18 @@
       }
     },
     "reminder.body.due %lld" : {
-      "comment" : "Body of a practice reminder; %lld = words due by the time it goes off",
+      "comment" : "Body of a practice reminder; %lld = words due by the time it goes off, only shown from SessionOffer.REVIEWS_LEAD_FROM (3) up so no singular is reachable",
       "localizations" : {
         "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Wort ist bereit zur Wiederholung."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Wörter sind bereit zur Wiederholung."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Wörter sind startklar für dich."
           }
         },
         "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld word is ready for review."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld words are ready for review."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld words are ready for you."
           }
         }
       }
@@ -6160,13 +6136,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein paar Minuten mit deinen Wörtern?"
+            "value" : "Bereit, ein paar neue Wörter zu säen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A few minutes with your words?"
+            "value" : "Ready to sow a few new words?"
           }
         }
       }
@@ -6189,29 +6165,29 @@
       }
     },
     "reminder.title" : {
-      "comment" : "Title of a practice reminder notification",
+      "comment" : "Title of a practice reminder notification; %@ = target language name",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeit für deine Wörter"
+            "value" : "Nimm dir einen Moment für %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Time for your words"
+            "value" : "Take a few minutes for %@"
           }
         }
       }
     },
     "reminder.title.lastCall.0" : {
-      "comment" : "Title of a practice reminder on the day a miss would end the streak",
+      "comment" : "Title of a practice reminder on the day a miss would end the streak; %@ = target language name",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letzte Chance für deine Serie!"
+            "value" : "Schau noch fix vorbei für %@!"
           }
         },
         "en" : {
@@ -6223,12 +6199,12 @@
       }
     },
     "reminder.title.lastCall.1" : {
-      "comment" : "Title of a practice reminder on the day a miss would end the streak",
+      "comment" : "Title of a practice reminder on the day a miss would end the streak; %@ = target language name",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Flamme flackert!"
+            "value" : "Eine kurze Runde %@ geht noch!"
           }
         },
         "en" : {
@@ -6245,13 +6221,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Runde hält das Feuer am Leben!"
+            "value" : "Noch kurz Zeit, bevor der Tag rum ist?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One round keeps the fire alive!"
+            "value" : "One %@ round keeps the fire alive!"
           }
         }
       }

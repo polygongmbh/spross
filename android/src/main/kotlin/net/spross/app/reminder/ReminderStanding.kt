@@ -44,9 +44,10 @@ class ReminderStanding(private val context: Context, private val store: Reminder
     }
 
     /** Arms kern's plan for [state] in place of the reminders armed before. Runs off the main thread. */
-    fun replan(state: BoxState, boxes: StoredBoxes, nowEpochMillis: Long, tzId: String) {
+    fun replan(state: BoxState, boxes: StoredBoxes, targetName: String, nowEpochMillis: Long, tzId: String) {
         val plan = Reminders.plan(store.mode, store.setMinutes, store.enabledAt, state, boxes, nowEpochMillis, tzId)
-        ReminderAlarms.arm(context, store, plan.fires)
+        store.targetName = targetName
+        ReminderAlarms.arm(context, store, plan.fires, targetName)
         // why: a replan runs on every save and return, so a reminder still posted predates the practice or the opening and is stale.
         ReminderAlarms.dismissPosted(context)
         Handler(Looper.getMainLooper()).post { paused = plan.paused }

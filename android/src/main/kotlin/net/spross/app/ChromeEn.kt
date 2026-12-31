@@ -113,14 +113,13 @@ internal object ChromeEn : Chrome {
     override val settingsRemindersAdd = "Add Time"
     override val settingsRemindersRemove = "Remove %s"
     override val reminderChannel = "Practice Reminders"
-    override val reminderTitle = "Time for your words"
-    override val reminderBodyDue = "%d words are ready for review."
-    override val reminderBodyDueOne = "%d word is ready for review."
-    override val reminderBodyFresh = "A few minutes with your words?"
+    override val reminderTitle = "Take a few minutes for %s"
+    override val reminderBodyDue = "%d words are ready for you."
+    override val reminderBodyFresh = "Ready to sow a few new words?"
     override val reminderTitleLastCall = listOf(
         "Last chance for your streak!",
         "Your flame is flickering!",
-        "One round keeps the fire alive!",
+        "One %s round keeps the fire alive!",
     )
     override val creditsTitle = "Legal & Licenses"
     override val creditsRecordings = "%d recordings"

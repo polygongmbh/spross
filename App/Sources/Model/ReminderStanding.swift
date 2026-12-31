@@ -61,7 +61,7 @@ final class ReminderStanding {
     }
 
     /// Posts kern's plan for `state` in place of every reminder posted before, delivered ones included. Runs on the box store's actor.
-    nonisolated static func replan(state: BoxState, boxes: StoredBoxes) {
+    nonisolated static func replan(state: BoxState, boxes: StoredBoxes, targetName: String) {
         let defaults = UserDefaults.standard
         let plan = Reminders.shared.plan(
             mode: storedMode,
@@ -76,7 +76,8 @@ final class ReminderStanding {
         center.removeAllDeliveredNotifications()
         for (index, fire) in plan.fires.enumerated() {
             let content = UNMutableNotificationContent()
-            content.title = ChromeStrings.string(titleKey(fire), locale: locale)
+            content.title = String(format: ChromeStrings.string(titleKey(fire), locale: locale),
+                                   locale: locale, targetName)
             content.body = fire.dueCount > 0
                 ? String(format: ChromeStrings.string("reminder.body.due %lld", locale: locale),
                          locale: locale, Int(fire.dueCount))

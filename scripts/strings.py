@@ -25,7 +25,6 @@ How the copy speaks, on every surface either catalog reaches:
 copy states what is on the table and never personifies waiting
 ("Zeit für neue Wörter!", not "Neue Wörter warten auf dich"); a sentence that puts the
 learner under an expectation becomes an availability statement or a question.
-A reminder names what is ready, never the streak.
 English title-cases names (screens, drills, exercises, modifiers, sections) and keeps
 sentences in sentence case; German has no title case and is left alone.
 
