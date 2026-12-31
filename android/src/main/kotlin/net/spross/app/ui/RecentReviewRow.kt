@@ -33,7 +33,7 @@ internal fun RecentReviewRow(
     val small = MaterialTheme.typography.bodySmall
     Column(
         Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small),
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium),
     ) {
         BoxCardRow(model, review.card, onWriteOwn = onWriteOwn, onShowInBox = onShowInBox, embedded = true)
         Row(

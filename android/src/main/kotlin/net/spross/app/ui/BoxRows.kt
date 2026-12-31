@@ -111,7 +111,7 @@ fun BoxCardRow(
             .sizeIn(minHeight = 48.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceVariant,
-                MaterialTheme.shapes.small,
+                if (queue != null) MaterialTheme.shapes.medium else MaterialTheme.shapes.small,
             )
     }
     Row(

@@ -178,11 +178,16 @@ struct BoxCardRow: View {
         .padding(.top, Theme.spacing.xs + 2)
         .padding(.bottom, embedded ? 0 : Theme.spacing.xs + 2)
         .background {
-            // why: the row sits INSIDE the area card now — surface on surface
-            // would leave the rows without an edge of their own.
+            // why: standalone search hits match the tile radius of sibling rows;
+            // rows inside a panel draw concentrically against that panel's corners.
             if !embedded {
-                RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
-                    .fill(Theme.colors.surfaceTint)
+                if queue != nil {
+                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                        .fill(Theme.colors.surfaceTint)
+                } else {
+                    ConcentricRectangle(corners: .concentric(minimum: .fixed(Theme.radius.control)), isUniform: true)
+                        .fill(Theme.colors.surfaceTint)
+                }
             }
         }
         .saysOnTap(pronounce)

@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
  * tonal tint (`surfaceTint = Transparent`), so the elevation shows as its shadow alone.
  */
 @Composable
-fun Modifier.panel(shape: Shape = MaterialTheme.shapes.medium): Modifier = this
+fun Modifier.panel(shape: Shape = MaterialTheme.shapes.large): Modifier = this
     .shadow(PANEL_ELEVATION, shape, clip = false)
     .background(MaterialTheme.colorScheme.surface, shape)
 
@@ -37,7 +37,7 @@ fun Modifier.panel(shape: Shape = MaterialTheme.shapes.medium): Modifier = this
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = MaterialTheme.shapes.large,
     spacing: Dp = Theme.spacing.lg,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable ColumnScope.() -> Unit,

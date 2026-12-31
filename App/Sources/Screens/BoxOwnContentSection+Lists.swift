@@ -167,7 +167,7 @@ private extension View {
         padding(.horizontal, Theme.spacing.md)
             .padding(.vertical, Theme.spacing.xs + 2)
             .background(
-                RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+                ConcentricRectangle(corners: .concentric(minimum: .fixed(Theme.radius.control)), isUniform: true)
                     .fill(Theme.colors.surfaceTint)
             )
     }

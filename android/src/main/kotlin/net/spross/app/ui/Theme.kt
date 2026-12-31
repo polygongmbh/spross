@@ -30,16 +30,17 @@ import net.spross.kern.model.Gender
 // reserve scales, and the theme that provides them. The colors are ThemeColors.kt.
 
 /**
- * One corner family, three sizes — control 14, tile 20, card 28.
+ * One corner family, three sizes — control 12, tile 20, card 28.
  *
  * The extra-small slot takes the control radius too: the only thing reading it here is a
- * text field, and a text field is a control. A filled button asks for a full pill unless
- * its call site says otherwise, so those pass `shapes.small` by hand. Compose has no
- * continuous (squircle) corner; a plain rounded one is the accepted difference.
+ * text field, and a text field is a control. Nested rows inside a `large` panel with `lg`
+ * inset (`28 - 16 = 12`) sit concentric at `small`. A filled button asks for a full pill
+ * unless its call site says otherwise, so those pass `shapes.small` by hand. Compose has
+ * no continuous (squircle) corner; a plain rounded one is the accepted difference.
  */
 val SprossShapes = Shapes(
-    extraSmall = RoundedCornerShape(14.dp),
-    small = RoundedCornerShape(14.dp),
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(12.dp),
     medium = RoundedCornerShape(20.dp),
     large = RoundedCornerShape(28.dp),
     extraLarge = RoundedCornerShape(28.dp),

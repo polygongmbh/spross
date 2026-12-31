@@ -32,7 +32,7 @@ struct RecentReviewRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
                 .fill(Theme.colors.surfaceTint)
         )
     }

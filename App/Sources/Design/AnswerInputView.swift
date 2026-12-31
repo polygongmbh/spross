@@ -103,11 +103,11 @@ struct AnswerInputView: View {
         .padding(.horizontal, Theme.spacing.lg)
         .frame(minHeight: 56) // card-parity: the field's own height, not a card reserve
         .background(
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
                 .fill(Theme.colors.surfaceTint)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
                 .strokeBorder(feedback is TurnFeedbackNeutral ? .clear : borderColor, lineWidth: 2)
         )
         .shadow(
@@ -198,11 +198,11 @@ struct AnswerInputView: View {
         }
         .padding(Theme.spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
                 .fill(Color(verdict.ink).opacity(Palette.shared.WASH))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
                 .strokeBorder(Color(verdict.ink).opacity(Palette.shared.EDGE), lineWidth: 1)
         )
         // why: `contain`, not `combine` — caption and form stay two stops, and the

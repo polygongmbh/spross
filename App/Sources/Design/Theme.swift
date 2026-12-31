@@ -45,12 +45,12 @@ enum Theme {
     // MARK: Corner radius family (one family, three sizes)
 
     struct Radius {
-        /// Hero cards (review card, completion card).
+        /// Hero cards and full-width panels.
         let card: CGFloat = 28
-        /// Stat tiles, chips, inline panels.
+        /// Standalone tiles, chips, typing fields, search rows.
         let tile: CGFloat = 20
-        /// Buttons, text fields, small controls.
-        let control: CGFloat = 14
+        /// Concentric rows inside a panel (`card - spacing.lg`), and compact form controls.
+        let control: CGFloat = 12
     }
 
     // MARK: Reserved heights (pt)

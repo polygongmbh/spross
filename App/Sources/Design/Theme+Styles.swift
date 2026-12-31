@@ -46,18 +46,18 @@ extension View {
     }
 
     /// The one inline PANEL: a block of the page — a table's rows, a ladder, a
-    /// list of notes — set on the surface color at the tile radius, full width,
-    /// with its own inset. A card is a question, a panel is the page around it,
-    /// so it sits at the tile radius rather than the card's.
+    /// list of notes — set on the surface color at the card radius, full width,
+    /// with its own inset and container shape so nested rows draw concentrically.
     func panelSurface(_ fill: Color = Theme.colors.surface,
                       vertical: CGFloat = Theme.spacing.lg) -> some View {
         padding(.horizontal, Theme.spacing.lg)
             .padding(.vertical, vertical)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                RoundedRectangle(cornerRadius: Theme.radius.card, style: .continuous)
                     .fill(fill)
             )
+            .containerShape(.rect(cornerRadius: Theme.radius.card, style: .continuous))
     }
 }
 

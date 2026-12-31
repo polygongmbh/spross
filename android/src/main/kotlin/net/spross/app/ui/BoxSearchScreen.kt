@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -136,6 +137,7 @@ fun BoxSearchScreen(
                 imeAction = ImeAction.Search,
             ),
             modifier = Modifier.fillMaxWidth(),
+            shape = CircleShape,
         )
 
         // why: read once into a local — the state itself is delegated, so the branches
@@ -253,7 +255,7 @@ private fun AreaHit(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth()
-            .panel()
+            .panel(MaterialTheme.shapes.medium)
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onOpen),
     ) {

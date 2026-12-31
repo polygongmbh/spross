@@ -117,7 +117,7 @@ internal fun AreaSection(
         if (open) BoxBrowser.cardsInArea(box, area) else emptyList()
     }
 
-    val shape = MaterialTheme.shapes.medium
+    val shape = MaterialTheme.shapes.large
     // why: the ripple fills what the tap folds — the whole card while shut, only the heading
     // once the words hang under it, so it never bleeds past the card's own corners.
     val headingShape = if (open) shape.copy(bottomStart = CornerSize(0), bottomEnd = CornerSize(0)) else shape

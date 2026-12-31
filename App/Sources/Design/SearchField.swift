@@ -39,7 +39,8 @@ struct SearchField: View {
         }
         .padding(.horizontal, Theme.spacing.lg)
         .frame(minHeight: 52) // card-parity: the control row's own height, not a card reserve
-        .controlSurface()
+        .background(Capsule().fill(Theme.colors.surface))
+        .overlay(Capsule().strokeBorder(Theme.colors.separator, lineWidth: 1))
         .onAppear { focused = true }
     }
 }
