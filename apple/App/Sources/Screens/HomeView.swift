@@ -45,14 +45,15 @@ struct HomeView: View {
             if let panes, split, Self.primaryEdge == .trailing {
                 page(panes.leading) { column(columns.secondary) }
             }
-            page(split ? (Self.primaryEdge == .trailing ? panes?.trailing : panes?.leading) : nil) {
+            page(split ? (Self.primaryEdge == .trailing ? panes?.trailing : panes?.leading) : panes?.single) {
                 column(columns.primary)
             }
             if let panes, split, Self.primaryEdge == .leading {
                 page(panes.trailing) { column(columns.secondary) }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
+        // why: centered at the measured width, so a tab page still sized for the last window cannot stretch the column past the screen.
+        .frame(maxWidth: .infinity, alignment: split ? .trailing : .center)
         .background(Theme.colors.background.ignoresSafeArea())
         .pageTitle(greeting)
         .overlay { ClosedRunConfetti(celebrations: celebrations) }
@@ -175,7 +176,7 @@ struct HomeView: View {
         }
     }
 
-    /// One scrolling page: the pane's readable column, centered in the pane, or the whole width.
+    /// One scrolling page: the pane's readable column, centered in the pane.
     private func page<Content: View>(_ pane: WindowPanes.Pane?,
                                      @ViewBuilder _ content: () -> Content) -> some View {
         ScrollView {

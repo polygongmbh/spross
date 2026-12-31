@@ -64,7 +64,10 @@ struct BoxView: View {
                     detail
                 }
             } else {
+                // why: at the measured width, centered, so a tab page still sized for the last window cannot stretch the list past the screen.
                 list
+                    .frame(width: panes?.single.width)
+                    .frame(maxWidth: .infinity, alignment: .center)
             }
         }
         .background(Theme.colors.background.ignoresSafeArea())

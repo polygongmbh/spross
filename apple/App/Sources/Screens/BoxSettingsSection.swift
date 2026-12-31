@@ -23,13 +23,14 @@ struct BoxSettingsSection: View {
             ? AnyLayout(HStackLayout(alignment: .top, spacing: panes?.gutter))
             : AnyLayout(VStackLayout(spacing: Theme.spacing.lg))
         layout {
-            block(in: split ? panes?.leading : nil) { language }
-            block(in: split ? panes?.trailing : nil) { general }
+            block(in: split ? panes?.leading : panes?.single) { language }
+            block(in: split ? panes?.trailing : panes?.single) { general }
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
+        // why: centered at the measured width, so a tab page still sized for the last window cannot stretch the blocks past the screen.
+        .frame(maxWidth: .infinity, alignment: split ? .trailing : .center)
     }
 
-    /// A block of cards: the pane's readable column, or the whole width.
+    /// A block of cards in the pane's readable column.
     private func block<Content: View>(in pane: WindowPanes.Pane?, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Theme.spacing.lg) { content() }
             // why: side by side, a block is otherwise given a line too little and cuts its hint off.
