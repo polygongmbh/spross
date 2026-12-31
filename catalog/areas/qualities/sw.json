@@ -14,7 +14,7 @@
     "9": "nzuri"
    },
    "notes": {
-    "sw": "mji mzuri · kitanda kizuri · meza nzuri",
+    "sw": "mtu mzuri · kitu kizuri · lugha nzuri",
     "de": "Adjektive bekommen die Vorsilbe der Nomenklasse: mtu mzuri, kitu kizuri, nyumba nzuri. Bei einer Person heißt mzuri oft hübsch, nicht nur gut."
    }
   },
@@ -91,7 +91,7 @@
     "8": "virefu",
     "9": "ndefu"
    },
-   "notes": { "sw": "mtu mrefu · sentensi ndefu · kitanda kirefu" }
+   "notes": { "sw": "mtu mrefu · sentensi ndefu · kitu kirefu" }
   },
   "short": {
    "text": "-fupi",
@@ -120,7 +120,7 @@
     "8": "vyepesi",
     "9": "nyepesi"
    },
-   "notes": { "sw": "kitanda chepesi, sentensi nyepesi" }
+   "notes": { "sw": "kitu chepesi · lugha nyepesi" }
   },
   "difficult": {
    "text": "-gumu",
@@ -133,7 +133,7 @@
     "8": "vigumu",
     "9": "ngumu"
    },
-   "notes": { "sw": "swali gumu, lugha ngumu, kitanda kigumu" }
+   "notes": { "sw": "swali gumu · lugha ngumu · kitu kigumu" }
   },
   "easy": { "text": "rahisi", "notes": { "sw": "swali rahisi · rahisi pia ni bei ndogo" } },
   "clean-adj": { "text": "safi", "notes": { "sw": "maji safi, nyumba safi · Safi! = vizuri!" } },
@@ -153,7 +153,7 @@
     "8": "vingine",
     "9": "nyingine"
    },
-   "notes": { "sw": "neno jingine · meza nyingine · maji mengine = maji zaidi" }
+   "notes": { "sw": "neno jingine · lugha nyingine · maji mengine = maji zaidi" }
   },
   "hot": { "text": "moto" },
   "cold-adj": { "text": "baridi", "notes": { "sw": "maji baridi, usiku baridi · Leo ni baridi." } },

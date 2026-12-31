@@ -84,6 +84,7 @@ the phrases are the teaching.
 
 **Write the note in the language it explains**, example-first, from words the card's learner already holds
 (`../../scripts/notes-vocabulary.py` checks both directions).
+Pick example and phrase carrier words that are already known (or common), short, and natural collocations that illustrate a real use or contrast.
 Key a note to a reader's language only for a card that arrives before the learner can read the target,
 or a quirk that exists only because these two languages met.
 
