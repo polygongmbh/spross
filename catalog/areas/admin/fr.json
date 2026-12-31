@@ -19,7 +19,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "fr": "la carte nationale d'identité (CNI) est celle des Français.",
-    "de": "Der französische Ausweis ist la carte nationale d'identité (CNI); Ausländer bekommen stattdessen un titre de séjour."
+    "de": "la carte nationale d'identité (CNI); Ausländer: un titre de séjour."
    }
   },
   "residence-permit": {
@@ -47,7 +47,7 @@
    "grammar": { "article": "l'", "gender": "f" },
    "notes": {
     "fr": "l'inscription sur les listes électorales, à la Sécu, à l'école.",
-    "de": "In Frankreich gibt es keine Meldepflicht; l'inscription ist die Eintragung in ein Register, etwa auf der Wählerliste oder bei der Krankenkasse."
+    "de": "keine Meldepflicht; l'inscription = Registereintrag (Wählerliste, Kasse)."
    }
   },
   "documents": {
@@ -95,7 +95,7 @@
    "text": "frais",
    "accepts": ["frais de dossier"],
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "toujours au pluriel : les frais de dossier, les frais de port." }
+   "notes": { "fr": "les frais de dossier, les frais de port" }
   },
   "office-hours": {
    "text": "horaires d'accueil",

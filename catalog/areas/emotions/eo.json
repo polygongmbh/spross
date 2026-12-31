@@ -18,7 +18,7 @@
    "text": "senti sin",
    "teaches": ["farti"],
    "accepts": ["sin senti"],
-   "notes": { "eo": "Mi sentas min malbone — senti sin kun vorto · Kiel vi fartas? sola." }
+   "notes": { "eo": "Mi sentas min bone (kun vorto) · Kiel vi fartas?" }
   },
   "to-cry": { "text": "plori" },
   "longing": { "text": "sopiro" },

@@ -15,11 +15,7 @@
   "pupil": { "text": "mwanafunzi", "forms": { "pl": "wanafunzi" } },
   "course": { "text": "kozi", "grammar": { "plural": "=", "class": "N" } },
   "lesson": { "text": "somo", "forms": { "pl": "masomo" } },
-  "period": {
-   "text": "kipindi",
-   "forms": { "pl": "vipindi" },
-   "notes": { "sw": "kipindi = saa moja ya darasa · somo = mada yenyewe" }
-  },
+  "period": { "text": "kipindi", "forms": { "pl": "vipindi" } },
   "page": { "text": "ukurasa", "forms": { "pl": "kurasa" } },
   "grade": { "text": "alama", "grammar": { "plural": "=", "class": "N" } },
   "to-correct": { "text": "kusahihisha" },

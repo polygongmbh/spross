@@ -24,13 +24,7 @@
   },
   "to-wait": { "text": "kusubiri" },
   "to-want": { "text": "kutaka", "notes": { "sw": "kutaka → sitaki, hutaki · kujua → sijui, hujui" } },
-  "to-find": {
-   "text": "kupata",
-   "teaches": ["kukuta"],
-   "notes": {
-    "sw": "nimepata jibu · nimepata msaada · nilipata kazi = ich habe Arbeit bekommen · kukuta = kuona kwa bahati"
-   }
-  },
+  "to-find": { "text": "kupata", "teaches": ["kukuta"], "notes": { "sw": "nimepata jibu · nimepata msaada" } },
   "to-search": { "text": "kutafuta", "notes": { "sw": "kutafuta msaada, kutafuta jibu, kutafuta mahali" } },
   "to-look": { "text": "kuangalia", "notes": { "sw": "Angalia hapa! · Angalia mbele, si nyuma." } },
   "to-stop": { "text": "kuacha", "notes": { "sw": "Acha kelele! · kuacha kuzungumza" } },
@@ -53,7 +47,7 @@
   "to-help": { "text": "kusaidia" },
   "to-get": { "text": "kupokea", "notes": { "sw": "kupokea jibu, kupokea msaada" } },
   "to-bring": { "text": "kuleta" },
-  "to-think": { "text": "kufikiri", "notes": { "sw": "Nafikiri · kufikiria jambo = kulitafakari" } },
+  "to-think": { "text": "kufikiri", "notes": { "sw": "nafikiri · kufikiria kitu" } },
   "do-you-have-water": { "text": "Una maji?" },
   "where-are-you-from": { "text": "Unatoka wapi?" },
   "can-you-see-him": { "text": "Unamwona?" },

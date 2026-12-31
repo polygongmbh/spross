@@ -5,7 +5,7 @@
   "job-application": {
    "text": "maombi ya kazi",
    "grammar": { "plural": "only", "class": "JI_MA" },
-   "notes": { "sw": "maombi ya kazi ni wingi · umoja: ombi la kazi" }
+   "notes": { "sw": "ombi la kazi · maombi ya kazi" }
   },
   "cv": { "text": "wasifu" },
   "contract": { "text": "mkataba", "forms": { "pl": "mikataba" } },

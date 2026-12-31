@@ -7,14 +7,14 @@
    "text": "ir",
    "notes": {
     "es": "ir no dice cómo · a pie: ir andando",
-    "de": "ir = gehen und fahren · zu Fuß betont: ir andando, caminar."
+    "de": "gehen und fahren; zu Fuß: ir andando, caminar."
    }
   },
   "to-come": { "text": "venir" },
   "to-have": {
    "text": "tener",
    "notes": {
-    "es": "tener una casa · hay = existe: no hay problema",
+    "es": "tener algo · no hay problema",
     "de": "haber ist Hilfsverb (he comido) und hay = es gibt — Besitz immer mit tener."
    }
   },
@@ -38,13 +38,9 @@
   "to-wait": { "text": "esperar", "notes": { "es": "esperar una respuesta · Espero que sí." } },
   "to-want": { "text": "querer", "notes": { "de": "querer heißt wollen und lieben: Te quiero." } },
   "to-find": { "text": "encontrar" },
-  "to-search": { "text": "buscar", "notes": { "es": "Sin preposición: buscar ayuda, buscar un lugar." } },
+  "to-search": { "text": "buscar", "notes": { "es": "buscar ayuda, buscar algo" } },
   "to-look": { "text": "mirar", "notes": { "es": "¡Mira aquí! · Miro la ciudad." } },
-  "to-stop": {
-   "text": "dejar de",
-   "accepts": ["parar de"],
-   "notes": { "es": "Con infinitivo detrás: dejar de fumar." }
-  },
+  "to-stop": { "text": "dejar de", "accepts": ["parar de"], "notes": { "es": "dejar de fumar" } },
   "to-come-back": { "text": "volver" },
   "to-have-to": { "text": "tener que", "teaches": ["deber"] },
   "to-be-allowed": { "text": "tener permiso", "notes": { "es": "¿Puedo? = ¿Tengo permiso?" } },

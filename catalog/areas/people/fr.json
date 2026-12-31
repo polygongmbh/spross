@@ -5,13 +5,12 @@
   "person": {
    "text": "personne",
    "grammar": { "article": "la" },
-   "notes": { "fr": "une personne gentille · je ne vois personne = aucune personne." }
+   "notes": { "fr": "une personne gentille · je ne vois personne (aucune)" }
   },
   "human": {
    "text": "être humain",
    "accepts": ["l'être humain"],
-   "grammar": { "article": "l'", "gender": "m" },
-   "notes": { "fr": "l'être humain face aux animaux · une personne, c'est quelqu'un." }
+   "grammar": { "article": "l'", "gender": "m" }
   },
   "family": { "text": "famille", "grammar": { "article": "la" } },
   "mother": { "text": "mère", "grammar": { "article": "la" } },

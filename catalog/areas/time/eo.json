@@ -19,7 +19,7 @@
    "accepts": ["frua"],
    "notes": {
     "eo": "Li venas frue. · la frua mateno.",
-    "de": "frue ist das Adverb (früh), frua das Adjektiv (der frühe Zug: la frua trajno)."
+    "de": "frue (Li venas frue) · frua (la frua trajno)."
    }
   },
   "late": { "text": "malfrue", "accepts": ["malfrua"] },

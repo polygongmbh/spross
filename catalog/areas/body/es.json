@@ -20,7 +20,7 @@
   "hand": {
    "text": "mano",
    "grammar": { "article": "la" },
-   "notes": { "es": "Femenino aunque acabe en -o: la mano derecha." }
+   "notes": { "es": "la mano derecha, las manos" }
   },
   "arm": { "text": "brazo", "grammar": { "article": "el" } },
   "foot": { "text": "pie", "grammar": { "article": "el" } },
@@ -38,7 +38,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "es": "Me duele la garganta (por dentro) · el cuello es la parte de fuera.",
-    "de": "Spanisch trennt, was „Hals“ zusammenfasst: la garganta ist der Rachen (Halsschmerzen), el cuello der äußere Hals."
+    "de": "la garganta = Rachen (Halsschmerzen), el cuello = äußerer Hals."
    }
   },
   "shoulder": { "text": "hombro", "grammar": { "article": "el" } },

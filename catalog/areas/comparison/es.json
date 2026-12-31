@@ -16,7 +16,7 @@
   "same": {
    "text": "mismo",
    "forms": { "f": "misma", "pl": "mismos", "f.pl": "mismas" },
-   "notes": { "es": "el mismo día · lo mismo = una cosa igual." }
+   "notes": { "es": "el mismo día · lo mismo" }
   },
   "similar": { "text": "parecido", "teaches": ["similar"], "forms": { "f": "parecida" } },
   "opposite": {

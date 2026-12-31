@@ -24,16 +24,14 @@
    "text": "-chovu",
    "forms": { "1": "mchovu", "2": "wachovu" },
    "notes": {
-    "sw": "Nimechoka = nina uchovu · mtu mchovu, watu wachovu",
+    "sw": "Nimechoka. · mtu mchovu, watu wachovu",
     "de": "im Alltag sagt man meist das Verb: Nimechoka = ich bin müde."
    }
   },
   "sleep-well": { "text": "Lala salama!" },
   "good-morning-my-love": {
    "text": "Habari za asubuhi, mpenzi wangu!",
-   "notes": {
-    "de": "wörtl. „Neuigkeiten des Morgens?“ — Kiswahili hat keine „guten Morgen“-Konstruktion mit Adjektiv; Habari za asubuhi ist die feste Morgengrußformel."
-   }
+   "notes": { "de": "wörtl. „Neuigkeiten des Morgens?“ — feste Morgengrußformel." }
   },
   "im-tired": { "text": "Nimechoka." },
   "did-you-set-the-alarm": { "text": "Umeweka saa ya kengele?" },

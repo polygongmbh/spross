@@ -3,7 +3,7 @@
  "subtitle": "Kuuliza si ujinga.",
  "words": {
   "straight-ahead": { "text": "moja kwa moja" },
-  "to-turn": { "text": "kugeuka", "notes": { "sw": "Geuka kulia · kugeuza gari = kulizungusha gari" } },
+  "to-turn": { "text": "kugeuka", "notes": { "sw": "Geuka kulia · kugeuza gari" } },
   "corner": { "text": "kona", "grammar": { "plural": "=", "class": "N" } },
   "crossing": { "text": "njia panda", "accepts": ["makutano"], "grammar": { "plural": "=", "class": "N" } },
   "to-cross": { "text": "kuvuka" },

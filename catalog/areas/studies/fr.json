@@ -28,8 +28,8 @@
    "accepts": ["formation"],
    "grammar": { "article": "la" },
    "notes": {
-    "fr": "la formation professionnelle se fait à l'école, l'apprentissage en entreprise.",
-    "de": "Die duale Ausbildung heißt in Frankreich l'apprentissage; la formation professionnelle ist die schulisch organisierte Berufsausbildung."
+    "fr": "à l'école (l'apprentissage : en entreprise)",
+    "de": "dual: l'apprentissage; schulisch: la formation professionnelle."
    }
   },
   "vocational-school": { "text": "lycée professionnel", "grammar": { "article": "le" } },

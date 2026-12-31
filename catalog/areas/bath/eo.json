@@ -3,11 +3,7 @@
  "subtitle": "Brile pura!",
  "words": {
   "washing-machine": { "text": "lavmaŝino", "accepts": ["lavomaŝino"] },
-  "laundry": {
-   "text": "tolaĵo",
-   "teaches": ["lavotaĵo"],
-   "notes": { "eo": "tolaĵo = tolaj vestoj kaj tukoj · lavotaĵo = tio, kion oni ankoraŭ lavos." }
-  },
+  "laundry": { "text": "tolaĵo", "teaches": ["lavotaĵo"] },
   "shower": { "text": "duŝo", "accepts": ["duŝejo"] },
   "sink": { "text": "lavabo", "accepts": ["lavujo"] },
   "mirror": { "text": "spegulo" },
@@ -27,7 +23,7 @@
   "to-dry-off": {
    "text": "sekigi sin",
    "accepts": ["sin sekigi", "viŝi sin"],
-   "notes": { "eo": "sekigi sin per tuko · sekiĝi = fariĝi seka sen ies ago." }
+   "notes": { "eo": "sekigi sin per tuko · sekiĝi mem." }
   },
   "to-hang-up-laundry": { "text": "pendigi la tolaĵon", "accepts": ["pendigi la tolaĵojn", "pendigi tolaĵon"] },
   "to-clean": { "text": "purigi" },

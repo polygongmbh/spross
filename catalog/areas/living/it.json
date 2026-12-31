@@ -67,14 +67,14 @@
    "text": "mobili",
    "accepts": ["mobile"],
    "grammar": { "article": "i", "plural": "only" },
-   "notes": { "it": "quasi sempre al plurale: i mobili · un mobile è uno solo." }
+   "notes": { "it": "i mobili · uno solo: un mobile" }
   },
   "game": { "text": "gioco", "forms": { "pl": "i giochi" }, "grammar": { "article": "il" } },
   "to-stand": {
    "text": "stare in piedi",
    "notes": {
     "it": "sto in piedi · mi alzo in piedi.",
-    "de": "Italienisch hat kein eigenes Verb dafür · alzarsi in piedi = sich hinstellen."
+    "de": "kein eigenes Verb; sich hinstellen: alzarsi in piedi."
    }
   },
   "come-sit-with-me": {

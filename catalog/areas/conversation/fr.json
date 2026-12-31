@@ -10,7 +10,7 @@
   "to-speak": {
    "text": "parler",
    "notes": {
-    "fr": "je parle bien · je ne parle qu'un peu = pas beaucoup.",
+    "fr": "je parle bien · je ne parle qu'un peu (pas beaucoup)",
     "de": "Nur ein bisschen: je ne parle qu'un peu — ne … que umklammert das Verb."
    }
   },
@@ -18,8 +18,8 @@
   "to-ask": {
    "text": "demander",
    "notes": {
-    "fr": "demander pardon · demander de répéter · demander le nom.",
-    "de": "demander heißt fragen und um etwas bitten: demander l'addition · eine Frage stellen ist poser une question."
+    "fr": "demander pardon · demander de répéter",
+    "de": "fragen und bitten (demander l'addition); Frage stellen: poser une question."
    }
   },
   "question": { "text": "question", "grammar": { "article": "la" } },

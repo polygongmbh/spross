@@ -31,7 +31,7 @@
   "to-ring": {
    "text": "sonner",
    "accepts": ["sonner à la porte"],
-   "notes": { "fr": "ça sonne à la porte · il sonne chez moi : un seul verbe." }
+   "notes": { "fr": "ça sonne à la porte · il sonne chez moi" }
   },
   "to-take-off-shoes": { "text": "enlever ses chaussures", "accepts": ["retirer ses chaussures", "se déchausser"] },
   "to-set-off": { "text": "partir de chez soi", "accepts": ["partir de la maison"] },

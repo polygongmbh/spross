@@ -12,7 +12,7 @@
    "text": "aula",
    "grammar": { "article": "el", "gender": "f" },
    "notes": {
-    "es": "Femenino con el en singular: el aula, plural las aulas.",
+    "es": "el aula pequeña · las aulas",
     "de": "aula ist feminin, nimmt im Singular aber el (betontes a-): el aula, Plural las aulas."
    }
   },
@@ -24,7 +24,7 @@
    "grammar": { "article": "el" },
    "notes": {
     "es": "El profesor da clase en el instituto y en los cursos.",
-    "de": "el maestro unterrichtet in der Grundschule, el profesor an weiterführenden Schulen und im Sprachkurs."
+    "de": "el maestro: Grundschule; el profesor: weiterführend und Sprachkurs."
    }
   },
   "board": { "text": "pizarra", "accepts": ["pizarrón"], "grammar": { "article": "la" } },
@@ -33,7 +33,7 @@
    "text": "deberes",
    "accepts": ["tarea", "tareas"],
    "grammar": { "article": "los", "plural": "only" },
-   "notes": { "es": "Solo en plural: hacer los deberes." }
+   "notes": { "es": "hacer los deberes" }
   },
   "exam": {
    "text": "examen",
@@ -55,11 +55,7 @@
   "to-raise-hand": { "text": "levantar la mano", "accepts": ["alzar la mano"] },
   "pupil": { "text": "alumno", "forms": { "f": "la alumna" }, "grammar": { "article": "el" } },
   "course": { "text": "curso", "grammar": { "article": "el" } },
-  "lesson": {
-   "text": "clase",
-   "grammar": { "article": "la" },
-   "notes": { "es": "Casi siempre en singular: hoy tengo clase." }
-  },
+  "lesson": { "text": "clase", "grammar": { "article": "la" }, "notes": { "es": "hoy tengo clase" } },
   "period": { "text": "clase", "grammar": { "article": "la" } },
   "page": { "text": "página", "grammar": { "article": "la" } },
   "grade": { "text": "nota", "grammar": { "article": "la" } },
@@ -68,7 +64,7 @@
   "class-schedule": {
    "text": "horario",
    "grammar": { "article": "el" },
-   "notes": { "es": "El horario sirve para cualquier plan; el del colegio es el horario de clases." }
+   "notes": { "es": "En el colegio: horario de clases." }
   },
   "to-count": { "text": "contar" },
   "to-learn-by-heart": { "text": "aprender de memoria", "teaches": ["memorizar"] },
@@ -83,7 +79,7 @@
   "ask-the-teacher": {
    "text": "Pregunta al profesor.",
    "accepts": ["Pregunte al profesor."],
-   "notes": { "es": "Ante una persona el objeto lleva a: pregunta al profesor, pero mira la pizarra." }
+   "notes": { "es": "Pregunta al profesor · mira la pizarra." }
   },
   "i-have-a-good-grade": { "text": "Tengo una buena nota." },
   "we-go-to-the-classroom": { "text": "Vamos al aula.", "orders": ["Al aula vamos."] },

@@ -60,10 +60,7 @@
    "notes": { "fr": "un dossier sur l'ordinateur, un dossier de papiers sur le bureau." }
   },
   "password": { "text": "mot de passe", "forms": { "pl": "les mots de passe" }, "grammar": { "article": "le" } },
-  "internet": {
-   "text": "internet",
-   "notes": { "fr": "souvent sans article : je n'ai pas internet, il n'y a plus d'internet." }
-  },
+  "internet": { "text": "internet", "notes": { "fr": "je n'ai pas internet · il n'y a plus d'internet" } },
   "charger": { "text": "chargeur", "accepts": ["câble de recharge"], "grammar": { "article": "le" } },
   "calendar": {
    "text": "calendrier",

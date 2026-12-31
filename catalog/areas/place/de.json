@@ -14,7 +14,7 @@
    "text": "zu Hause",
    "notes": {
     "de": "zu Hause heißt daheim, am Ort; wohin man geht, ist nach Hause.",
-    "en": "zu Hause is at home, the place you are; the direction you move is nach Hause.",
+    "en": "zu Hause (at home, place) · nach Hause (homeward).",
     "es": "zu Hause es en casa, el lugar donde estás; la dirección es nach Hause."
    }
   },
@@ -44,9 +44,9 @@
   "go-to-school": {
    "text": "in die Schule gehen",
    "notes": {
-    "de": "wohin? in die Schule · wo? in der Schule — ebenso an, auf, über, unter, vor, hinter, neben, zwischen.",
-    "en": "Two-way prepositions: wohin? (where to) takes the accusative — in die Schule; wo? (where) takes the dative — in der Schule.",
-    "es": "Preposiciones de doble régimen: wohin? (adónde) rige acusativo — in die Schule; wo? (dónde) rige dativo — in der Schule."
+    "de": "wohin? in die Schule · wo? in der Schule.",
+    "en": "wohin? in die Schule (to) · wo? in der Schule (at).",
+    "es": "wohin? in die Schule (hacia) · wo? in der Schule (en)."
    }
   },
   "are-you-going-home-already": {

@@ -3,11 +3,7 @@
  "subtitle": "Las personas más cercanas a ti.",
  "words": {
   "person": { "text": "persona", "grammar": { "article": "la" } },
-  "human": {
-   "text": "ser humano",
-   "grammar": { "article": "el" },
-   "notes": { "es": "El ser humano es la especie · una persona es uno solo." }
-  },
+  "human": { "text": "ser humano", "grammar": { "article": "el" } },
   "family": { "text": "familia", "grammar": { "article": "la" } },
   "mother": { "text": "madre", "grammar": { "article": "la" } },
   "father": { "text": "padre", "grammar": { "article": "el" } },

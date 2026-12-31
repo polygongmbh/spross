@@ -7,7 +7,7 @@
    "text": "aller",
    "notes": {
     "fr": "aller à l'école · aller à Paris en train : un seul mot.",
-    "de": "aller = gehen und fahren · zu Fuß betont: aller à pied."
+    "de": "gehen und fahren; zu Fuß: aller à pied."
    }
   },
   "to-come": { "text": "venir" },
@@ -16,10 +16,7 @@
   "to-take": { "text": "prendre" },
   "to-see": {
    "text": "voir",
-   "notes": {
-    "fr": "voir, c'est par hasard, pas exprès.",
-    "de": "voir = wahrnehmen · regarder = bewusst anschauen."
-   }
+   "notes": { "fr": "voir, c'est par hasard, pas exprès.", "de": "wahrnehmen; bewusst anschauen: regarder." }
   },
   "to-make": {
    "text": "faire",
@@ -33,10 +30,7 @@
    "text": "aimer bien",
    "notes": { "fr": "aimer seul (sans bien) est plus fort — comme dans Je t'aime." }
   },
-  "to-can": {
-   "text": "pouvoir",
-   "notes": { "fr": "je peux entrer ? · tu peux répéter ? · vous pouvez parler." }
-  },
+  "to-can": { "text": "pouvoir", "notes": { "fr": "je peux entrer ? · vous pouvez parler ?" } },
   "to-wait": {
    "text": "attendre",
    "notes": { "fr": "j'attends le train, je t'attends : attendre n'a pas de à." }

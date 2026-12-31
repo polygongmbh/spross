@@ -28,7 +28,7 @@
    "text": "toilettes",
    "accepts": ["WC"],
    "grammar": { "article": "les", "gender": "f", "plural": "only" },
-   "notes": { "fr": "toujours au pluriel : les toilettes · la toilette, c'est se laver." }
+   "notes": { "fr": "les toilettes · la toilette (se laver)" }
   },
   "a-table-for-two": { "text": "Une table pour deux, s'il vous plaît." },
   "id-like-to-order": { "text": "Je voudrais commander." },

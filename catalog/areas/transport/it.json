@@ -16,7 +16,7 @@
    "teaches": ["auto"],
    "accepts": ["l'auto", "un'auto", "automobile"],
    "grammar": { "article": "la" },
-   "notes": { "it": "l'auto viene da automobile ed è femminile: le auto." }
+   "notes": { "it": "l'auto nuova, le auto (da automobile)" }
   },
   "taxi": { "text": "taxi", "accepts": ["tassì"], "grammar": { "article": "il", "plural": "=" } },
   "train-station": { "text": "stazione", "accepts": ["stazione ferroviaria"], "grammar": { "article": "la" } },
@@ -40,7 +40,7 @@
    "text": "moto",
    "accepts": ["motocicletta"],
    "grammar": { "article": "la", "plural": "=" },
-   "notes": { "it": "la moto viene da motocicletta ed è femminile: le moto." }
+   "notes": { "it": "la moto nuova, le moto (da motocicletta)" }
   },
   "truck": { "text": "camion", "grammar": { "article": "il", "plural": "=" } },
   "passenger": { "text": "passeggero", "grammar": { "article": "il" } },

@@ -18,8 +18,8 @@
    "text": "lightweight",
    "accepts": ["light"],
    "notes": {
-    "en": "lightweight = not heavy · light = not dark.",
-    "de": "Alltagswort ist light, das aber auch Licht heißt; lightweight meint immer das Gewicht."
+    "en": "lightweight (not heavy) · light (also: not dark).",
+    "de": "light ist üblicher (auch „hell“); lightweight = nur Gewicht."
    }
   },
   "difficult": { "text": "difficult", "teaches": ["hard"] },

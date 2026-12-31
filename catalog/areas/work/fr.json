@@ -69,7 +69,7 @@
    "text": "horaires de travail",
    "accepts": ["horaire de travail", "temps de travail"],
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "au pluriel : mes horaires de travail · la durée, c'est le temps de travail." }
+   "notes": { "fr": "mes horaires de travail · la durée : le temps" }
   },
   "full-time": {
    "text": "temps plein",

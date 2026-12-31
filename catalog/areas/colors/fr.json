@@ -12,7 +12,7 @@
   "brown": {
    "text": "marron",
    "accepts": ["brun", "brune"],
-   "notes": { "fr": "des tables marron · une table brune · marron ne change pas." }
+   "notes": { "fr": "une chose marron, des choses marron" }
   },
   "gray": { "text": "gris", "forms": { "f": "grise" } },
   "purple": { "text": "violet", "accepts": ["mauve"], "forms": { "f": "violette" } },

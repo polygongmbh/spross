@@ -10,7 +10,7 @@
   "eye": { "text": "jicho", "forms": { "pl": "macho" } },
   "ear": { "text": "sikio", "forms": { "pl": "masikio" } },
   "nose": { "text": "pua", "grammar": { "plural": "=", "class": "N" } },
-  "mouth": { "text": "mdomo", "forms": { "pl": "midomo" }, "notes": { "sw": "mdomo = kinywa" } },
+  "mouth": { "text": "mdomo", "forms": { "pl": "midomo" } },
   "tooth": { "text": "jino", "forms": { "pl": "meno" } },
   "lip": {
    "text": "mdomo",
@@ -69,7 +69,7 @@
   "beautiful": {
    "text": "-rembo",
    "forms": { "1": "mrembo", "2": "warembo", "4": "mirembo", "6": "marembo", "7": "kirembo", "8": "virembo" },
-   "notes": { "sw": "mtu mrembo, nyumba nzuri · urembo = pambo, uzuri" }
+   "notes": { "sw": "mtu mrembo, nyumba nzuri" }
   },
   "my-head-hurts": { "text": "Kichwa kinaniuma." },
   "give-me-your-hand": { "text": "Nipe mkono wako." },

@@ -14,7 +14,7 @@
    "text": "fare male",
    "notes": {
     "it": "mi fa male la testa · mi fanno male i piedi.",
-    "de": "Der Körperteil ist das Subjekt, die Person steht im Dativ: mi fa male la testa = mir tut der Kopf weh."
+    "de": "wie „gefallen“: mi fa male la testa (mir tut der Kopf weh)."
    }
   },
   "to-cough": { "text": "tossire" },
@@ -24,7 +24,7 @@
   "dizziness": {
    "text": "capogiro",
    "grammar": { "article": "il" },
-   "notes": { "it": "ho un capogiro · mi gira la testa · ho le vertigini." }
+   "notes": { "it": "ho un capogiro · mi gira la testa" }
   },
   "wound": { "text": "ferita", "grammar": { "article": "la" } },
   "to-hurt-oneself": { "text": "farsi male", "accepts": ["ferirsi"] },

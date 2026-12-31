@@ -7,7 +7,7 @@
    "accepts": ["buen"],
    "forms": { "f": "buena" },
    "notes": {
-    "es": "un buen día · el día es bueno · una buena casa · todo bien",
+    "es": "un buen día, una buena casa · todo bien",
     "de": "vor männlichem Substantiv verkürzt: un buen amigo · als Adverb bien: todo bien."
    }
   },
@@ -16,7 +16,7 @@
    "accepts": ["mal"],
    "forms": { "f": "mala" },
    "notes": {
-    "es": "un mal día · el día es malo · una mala hora · todo mal",
+    "es": "un mal día, una mala hora · todo mal",
     "de": "vor männlichem Substantiv verkürzt: un mal día · als Adverb mal."
    }
   },
@@ -43,7 +43,7 @@
    "forms": { "f": "lenta" },
    "notes": {
     "es": "habla despacio · una respuesta lenta",
-    "de": "lento = Adjektiv · despacio = Adverb: habla despacio."
+    "de": "lento (langsam), Adverb despacio: habla despacio."
    }
   },
   "fast": { "text": "rápido", "accepts": ["deprisa"], "forms": { "f": "rápida" } },
@@ -66,7 +66,7 @@
    "forms": { "f": "fría" },
    "notes": {
     "es": "¿Tienes frío? · el agua está fría",
-    "de": "mit tener beim Menschen: tengo frío = mir ist kalt · mit estar bei Sachen: el café está frío."
+    "de": "Mensch: tengo frío (mir ist kalt); Sache: el café está frío."
    }
   },
   "empty": { "text": "vacío", "forms": { "f": "vacía" } },
@@ -90,7 +90,7 @@
   },
   "possible": { "text": "posible" },
   "allowed": { "text": "permitido", "forms": { "f": "permitida" } },
-  "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua · mucha agua · el agua fría" } },
+  "a-lot-of-water": { "text": "mucha agua", "notes": { "es": "el agua fría, mucha agua" } },
   "a-new-book": { "text": "Un libro nuevo." },
   "a-good-person": { "text": "Una buena persona." },
   "bad-people": { "text": "Malas personas." },

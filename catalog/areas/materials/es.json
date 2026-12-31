@@ -15,7 +15,7 @@
    "text": "blando",
    "teaches": ["suave"],
    "forms": { "f": "blanda" },
-   "notes": { "es": "blando = almohada, cojín · suave = piel, tela." }
+   "notes": { "es": "blando: cama · suave: agua" }
   },
   "firm": { "text": "firme" },
   "liquid": { "text": "líquido", "forms": { "f": "líquida" } }

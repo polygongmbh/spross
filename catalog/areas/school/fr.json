@@ -35,7 +35,7 @@
   "homework": {
    "text": "devoirs",
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "au pluriel : faire ses devoirs." }
+   "notes": { "fr": "faire ses devoirs" }
   },
   "exam": {
    "text": "examen",
@@ -53,7 +53,7 @@
    "text": "réussir l'examen",
    "notes": {
     "fr": "réussir l'examen, c'est l'avoir · passer un examen, c'est le faire.",
-    "de": "réussir heißt bestehen. passer un examen bedeutet nur „eine Prüfung ablegen“; durchfallen ist rater oder échouer.",
+    "de": "réussir = bestehen; passer un examen = ablegen; durchfallen: rater.",
     "en": "réussir is to pass; passer un examen only means to sit it, and to fail is rater or échouer."
    }
   },
@@ -69,7 +69,7 @@
    "text": "cours",
    "accepts": ["la leçon"],
    "grammar": { "article": "le", "plural": "=" },
-   "notes": { "fr": "souvent sans article : j'ai cours aujourd'hui." }
+   "notes": { "fr": "j'ai cours aujourd'hui" }
   },
   "period": { "text": "cours", "grammar": { "article": "le", "plural": "=" } },
   "page": { "text": "page", "grammar": { "article": "la" } },

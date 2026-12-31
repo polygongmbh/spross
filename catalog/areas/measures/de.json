@@ -8,7 +8,7 @@
    "text": "Paar",
    "forms": { "pl": "die Paare" },
    "grammar": { "article": "das" },
-   "notes": { "de": "ein Paar Schuhe = zwei · ein paar Tage = einige Tage." }
+   "notes": { "de": "ein Paar Schuhe (zwei) · ein paar Tage (einige)." }
   },
   "meter": { "text": "Meter", "grammar": { "article": "der", "plural": "=" } },
   "kilometer": { "text": "Kilometer", "grammar": { "article": "der", "plural": "=" } },

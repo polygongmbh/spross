@@ -10,10 +10,7 @@
    "notes": { "eo": "-in- faras la inan formon: patro → patrino, frato → fratino." }
   },
   "father": { "text": "patro" },
-  "parents": {
-   "text": "gepatroj",
-   "notes": { "eo": "ge- kunigas: patro + patrino → gepatroj · patroj sole = nur viroj." }
-  },
+  "parents": { "text": "gepatroj", "notes": { "eo": "patro + patrino → gepatroj (patroj = nur viroj)." } },
   "child": { "text": "infano" },
   "son": { "text": "filo" },
   "daughter": { "text": "filino" },

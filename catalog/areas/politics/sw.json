@@ -5,7 +5,7 @@
   "war": {
    "text": "vita",
    "grammar": { "plural": "only", "class": "KI_VI" },
-   "notes": { "sw": "Vita huchukua upatanisho wa wingi: vita vikuu, vita vibaya." }
+   "notes": { "sw": "vita vikuu, vita vibaya" }
   },
   "peace": { "text": "amani", "grammar": { "class": "N" } },
   "freedom": { "text": "uhuru", "grammar": { "class": "U" } },

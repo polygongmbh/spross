@@ -15,11 +15,7 @@
   "love": { "text": "amour", "accepts": ["l'amour"], "grammar": { "article": "l'", "gender": "m" } },
   "shame": { "text": "honte", "grammar": { "article": "la" } },
   "jealousy": { "text": "jalousie", "grammar": { "article": "la" } },
-  "smile": {
-   "text": "sourire",
-   "grammar": { "article": "le" },
-   "notes": { "fr": "Le verbe est le même mot : sourire." }
-  },
+  "smile": { "text": "sourire", "grammar": { "article": "le" }, "notes": { "fr": "un sourire, il sourit" } },
   "joke": { "text": "blague", "accepts": ["plaisanterie"], "grammar": { "article": "la" } },
   "to-smile": { "text": "sourire" },
   "to-feel": { "text": "se sentir" },

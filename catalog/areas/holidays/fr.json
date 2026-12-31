@@ -8,7 +8,7 @@
   "luggage": {
    "text": "bagages",
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "au pluriel : les bagages · un bagage, c'est une valise." }
+   "notes": { "fr": "les bagages · un seul bagage" }
   },
   "to-travel": { "text": "voyager" },
   "journey": { "text": "voyage", "grammar": { "article": "le" } },

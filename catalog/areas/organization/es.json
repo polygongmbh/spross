@@ -9,8 +9,8 @@
    "accepts": ["horario", "horario comercial"],
    "grammar": { "article": "el" },
    "notes": {
-    "es": "En singular: el horario de apertura · en el día a día, el horario.",
-    "de": "Spanisch hat keinen Plural wie „die Öffnungszeiten“: el horario de apertura steht im Singular, im Alltag oft nur el horario."
+    "es": "el horario de apertura · o solo: el horario",
+    "de": "Singular: el horario de apertura, im Alltag oft el horario."
    }
   },
   "deadline": { "text": "plazo", "teaches": ["fecha límite"], "grammar": { "article": "el" } },

@@ -12,11 +12,7 @@
   "outdoors": { "text": "fuori", "accepts": ["all'aperto"] },
   "at-home": { "text": "a casa" },
   "in": { "text": "in" },
-  "on": {
-   "text": "sopra",
-   "accepts": ["su"],
-   "notes": { "it": "su: il → sul · la → sulla · lo → sullo." }
-  },
+  "on": { "text": "sopra", "accepts": ["su"], "notes": { "it": "su il → sul, su la → sulla" } },
   "under": { "text": "sotto" },
   "behind": { "text": "dietro" },
   "between": {

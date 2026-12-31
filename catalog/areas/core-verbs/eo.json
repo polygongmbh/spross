@@ -6,7 +6,7 @@
   "to-go": {
    "text": "iri",
    "notes": {
-    "eo": "iri al la urbo · iri hejmen · iri piede.",
+    "eo": "iri al la urbo · iri piede.",
     "de": "iri ist gehen allgemein · mit einem Fahrzeug: veturi."
    }
   },
@@ -30,7 +30,7 @@
   "to-stop": {
    "text": "ĉesi",
    "notes": {
-    "eo": "ĉesi paroli · ĉesi lerni · ĉesi atendi.",
+    "eo": "ĉesi paroli · ĉesi lerni.",
     "de": "ĉesi steht vor dem Infinitiv: ĉesi fumi = aufhören zu rauchen."
    }
   },

@@ -19,11 +19,7 @@
   "fish": { "text": "samaki", "grammar": { "plural": "=", "class": "M_WA" } },
   "chicken": { "text": "kuku", "grammar": { "plural": "=", "class": "M_WA" } },
   "fruit": { "text": "tunda", "forms": { "pl": "matunda" } },
-  "vegetable": {
-   "text": "mboga",
-   "grammar": { "plural": "=", "class": "N" },
-   "notes": { "sw": "mboga ni mimea ya kuliwa na kitoweo cha ugali au wali" }
-  },
+  "vegetable": { "text": "mboga", "grammar": { "plural": "=", "class": "N" } },
   "potato": { "text": "kiazi", "forms": { "pl": "viazi" } },
   "onion": { "text": "kitunguu", "forms": { "pl": "vitunguu" } },
   "tomato": { "text": "nyanya", "grammar": { "plural": "=", "class": "N" } },

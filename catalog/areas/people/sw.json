@@ -3,11 +3,7 @@
  "subtitle": "Watu wa karibu nawe.",
  "words": {
   "person": { "text": "mtu", "forms": { "pl": "watu" } },
-  "human": {
-   "text": "binadamu",
-   "grammar": { "plural": "=", "class": "M_WA" },
-   "notes": { "sw": "binadamu = jamii ya watu wote · mtu = mmoja tu" }
-  },
+  "human": { "text": "binadamu", "grammar": { "plural": "=", "class": "M_WA" } },
   "family": { "text": "familia", "grammar": { "plural": "=", "class": "N" } },
   "mother": {
    "text": "mama",
@@ -28,10 +24,7 @@
   "baby": {
    "text": "mtoto mchanga",
    "forms": { "pl": "watoto wachanga" },
-   "notes": {
-    "sw": "mtoto mchanga = mtoto aliyezaliwa karibuni",
-    "de": "Ein eigenes Wort für Baby gibt es nicht: mtoto mchanga ist der Säugling."
-   }
+   "notes": { "de": "Ein eigenes Wort für Baby gibt es nicht: mtoto mchanga ist der Säugling." }
   },
   "friend": { "text": "rafiki", "forms": { "pl": "marafiki" }, "grammar": { "class": "M_WA" } },
   "grandmother": { "text": "nyanya", "grammar": { "plural": "=", "class": "M_WA" } },

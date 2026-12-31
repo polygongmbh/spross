@@ -10,41 +10,21 @@
   "snow": { "text": "theluji", "grammar": { "class": "N" } },
   "wind": { "text": "upepo", "forms": { "pl": "pepo" } },
   "storm": { "text": "dhoruba", "grammar": { "plural": "=", "class": "N" } },
-  "thunder": {
-   "text": "radi",
-   "grammar": { "plural": "=", "class": "N" },
-   "notes": { "sw": "radi ni mlio wa mvua kubwa · hutumika pia kwa umeme wa angani" }
-  },
+  "thunder": { "text": "radi", "grammar": { "plural": "=", "class": "N" } },
   "lightning": {
    "text": "umeme",
    "grammar": { "class": "U" },
-   "notes": { "sw": "umeme wa angani humulika · Umeme umekatika = taa zimezimika" }
+   "notes": { "sw": "umeme wa angani · Umeme umekatika." }
   },
-  "humid": {
-   "text": "unyevunyevu",
-   "accepts": ["unyevu"],
-   "notes": { "sw": "Kuna unyevunyevu = hewa ina maji" }
-  },
-  "season": {
-   "text": "msimu",
-   "teaches": ["majira"],
-   "forms": { "pl": "misimu" },
-   "notes": { "sw": "masika: mvua nyingi · kiangazi: jua · vuli: mvua kidogo · kipupwe: baridi." }
-  },
+  "humid": { "text": "unyevunyevu", "accepts": ["unyevu"], "notes": { "sw": "Kuna unyevunyevu." } },
+  "season": { "text": "msimu", "teaches": ["majira"], "forms": { "pl": "misimu" } },
   "spring": { "text": "masika", "grammar": { "plural": "=" } },
   "summer": { "text": "kiangazi", "forms": { "pl": "viangazi" } },
   "fall": { "text": "vuli", "grammar": { "plural": "=" } },
   "winter": { "text": "msimu wa baridi", "teaches": ["kipupwe"], "grammar": { "class": "M_MI" } },
   "hows-the-weather-today": { "text": "Hali ya hewa ikoje leo?", "orders": ["Leo hali ya hewa ikoje?"] },
-  "its-raining": {
-   "text": "Mvua inanyesha.",
-   "notes": { "sw": "Mvua inanyesha, jua linawaka: hali ya hewa hudai mtenda" }
-  },
-  "the-rain-has-stopped": {
-   "text": "Mvua imeisha.",
-   "accepts": ["Mvua imekwisha."],
-   "notes": { "sw": "mvua imeisha = imekoma · kuisha = kufikia mwisho" }
-  },
+  "its-raining": { "text": "Mvua inanyesha.", "notes": { "sw": "Mvua inanyesha. · Jua linawaka." } },
+  "the-rain-has-stopped": { "text": "Mvua imeisha.", "accepts": ["Mvua imekwisha."] },
   "the-sun-is-shining": { "text": "Jua linang'aa!" },
   "what-a-beautiful-day": { "text": "Siku nzuri kama nini!" },
   "we-are-staying-home-because-of-the-rain": {

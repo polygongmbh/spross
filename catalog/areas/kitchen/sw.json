@@ -24,11 +24,7 @@
   "to-stir": { "text": "kukoroga" },
   "to-take-out-trash": { "text": "kutoa takataka nje", "accepts": ["kutoa taka nje"] },
   "to-throw-away": { "text": "kutupa" },
-  "caution": {
-   "text": "tahadhari",
-   "accepts": ["angalia"],
-   "notes": { "sw": "Tahadhari! = jihadhari · Angalia! husemwa pia" }
-  },
+  "caution": { "text": "tahadhari", "accepts": ["angalia"], "notes": { "sw": "Tahadhari! · Angalia!" } },
   "cup": { "text": "kikombe", "forms": { "pl": "vikombe" } },
   "bowl": { "text": "bakuli", "forms": { "pl": "mabakuli" } },
   "basket": { "text": "kikapu", "forms": { "pl": "vikapu" } },
@@ -36,12 +32,9 @@
   "gas": {
    "text": "gesi",
    "grammar": { "plural": "=", "class": "N" },
-   "notes": { "sw": "gesi ya kupikia: gesi imeisha = hakuna gesi tena" }
+   "notes": { "sw": "gesi ya kupikia · Gesi imeisha." }
   },
-  "tasty": {
-   "text": "tamu",
-   "notes": { "sw": "chai tamu = yenye sukari · chakula kitamu = chenye ladha nzuri" }
-  },
+  "tasty": { "text": "tamu", "notes": { "sw": "chai tamu · chakula kitamu" } },
   "to-freeze": { "text": "kugandisha" },
   "to-season": { "text": "kukoleza" },
   "to-peel": { "text": "kumenya" },
@@ -50,10 +43,7 @@
   "this-is-very-tasty": { "text": "Hii ni tamu sana!" },
   "are-you-cooking-rice-today": {
    "text": "Unapika wali leo?",
-   "notes": {
-    "sw": "wali = mchele uliopikwa · mpunga ni ule wa shambani",
-    "de": "Reis = mpunga (geerntet) → mchele (roh) → wali (gekocht)!"
-   },
+   "notes": { "de": "Reis = mpunga (geerntet) → mchele (roh) → wali (gekocht)!" },
    "orders": ["Leo unapika wali?"]
   },
   "the-pot-is-still-on-the-stove": { "text": "Sufuria bado iko juu ya jiko." },

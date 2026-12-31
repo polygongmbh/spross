@@ -34,7 +34,7 @@
    "grammar": { "article": "el" },
    "notes": {
     "es": "El empadronamiento se hace en el ayuntamiento.",
-    "de": "Die Wohnsitzanmeldung heißt in Spanien empadronamiento; man meldet sich im ayuntamiento (Rathaus) an."
+    "de": "Wohnsitzanmeldung in Spanien, beim ayuntamiento (Rathaus)."
    }
   },
   "documents": {
@@ -43,7 +43,7 @@
    "accepts": ["papeles"],
    "grammar": { "article": "la" },
    "notes": {
-    "es": "Singular para todos los papeles: trae toda la documentación.",
+    "es": "Toda la documentación: todos los papeles.",
     "de": "la documentación ist Singular und steht für alle Papiere zusammen — anders als „die Unterlagen“."
    }
   },

@@ -12,8 +12,8 @@
    "text": "sehen",
    "notes": {
     "de": "Ich sehe dich · dagegen: ich danke dir, ich antworte dir.",
-    "en": "Like most German verbs, sehen takes the accusative: Ich sehe dich. A small set — helfen, folgen, danken, antworten — takes the dative instead.",
-    "es": "Como casi todos los verbos alemanes, sehen rige acusativo: Ich sehe dich. Un grupo pequeño — helfen, folgen, danken, antworten — rige dativo."
+    "en": "Ich sehe dich · but helfen, folgen, danken, antworten → dir.",
+    "es": "Ich sehe dich · pero helfen, folgen, danken, antworten → dir."
    }
   },
   "to-make": { "text": "machen" },
@@ -32,12 +32,12 @@
   "to-put": {
    "text": "legen",
    "teaches": ["stellen"],
-   "notes": { "de": "legen: liegend (das Buch auf den Tisch) · stellen: stehend (die Tasse auf den Tisch)." }
+   "notes": { "de": "legen (liegend): das Buch · stellen (stehend): die Tasse." }
   },
   "to-help": {
    "text": "helfen",
    "notes": {
-    "de": "helfen steht immer mit Dativ: Ich helfe dir, hilf mir.",
+    "de": "Ich helfe dir, hilf mir — nie dich, nie mich.",
     "en": "helfen always takes the dative: Ich helfe dir, hilf mir.",
     "es": "helfen rige siempre dativo: Ich helfe dir, hilf mir."
    }

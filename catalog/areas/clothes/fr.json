@@ -5,7 +5,7 @@
   "clothes": {
    "text": "vêtements",
    "grammar": { "article": "les", "gender": "m" },
-   "notes": { "fr": "presque toujours au pluriel : les vêtements · un seul, un vêtement." }
+   "notes": { "fr": "les vêtements · un seul : un vêtement" }
   },
   "to-get-dressed": { "text": "s'habiller" },
   "shoe": { "text": "chaussure", "grammar": { "article": "la" } },

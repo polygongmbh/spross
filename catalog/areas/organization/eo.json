@@ -6,7 +6,7 @@
    "text": "rendevuo",
    "notes": {
     "eo": "rendevuo estas ĉiu interkonsentita renkonto, ankaŭ ĉe la kuracisto.",
-    "de": "rendevuo ist jeder vereinbarte Termin — auch beim Amt oder beim Arzt, nicht nur ein Date."
+    "de": "jeder feste Termin (Amt, Arzt) — nicht nur ein Date."
    }
   },
   "date": { "text": "dato" },
@@ -44,10 +44,7 @@
    "notes": { "eo": "komenci la laboron · sen objekto: la laboro komenciĝas." }
   },
   "to-finish": { "text": "fini", "notes": { "eo": "fini la laboron · la laboro mem finiĝas." } },
-  "available": {
-   "text": "havebla",
-   "notes": { "eo": "havebla = oni povas havi ĝin · disponebla = preta por uzo." }
-  },
+  "available": { "text": "havebla", "notes": { "eo": "en butiko: havebla · por uzo: disponebla." } },
   "finished": { "text": "finita" },
   "i-would-like-to-arrange-an-appointment": {
    "text": "Mi ŝatus aranĝi rendevuon.",

@@ -23,7 +23,7 @@
   "to-shop": {
    "text": "faire les courses",
    "teaches": ["faire les magasins"],
-   "notes": { "fr": "faire les courses, c'est acheter à manger · faire les magasins, se promener." }
+   "notes": { "fr": "les courses : manger · les magasins : se promener" }
   },
   "to-deliver": { "text": "livrer" },
   "store": { "text": "magasin", "accepts": ["boutique"], "grammar": { "article": "le" } },

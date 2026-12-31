@@ -5,7 +5,7 @@
   "life": {
    "text": "maisha",
    "grammar": { "plural": "only", "class": "JI_MA" },
-   "notes": { "sw": "maisha ni wingi daima: Maisha ni mazuri" }
+   "notes": { "sw": "Maisha ni mazuri." }
   },
   "to-be-alive": { "text": "kuwa hai" },
   "alive": { "text": "hai" },

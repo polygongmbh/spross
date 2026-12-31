@@ -32,8 +32,7 @@
   "socket": {
    "text": "enchufe",
    "accepts": ["toma de corriente", "tomacorriente"],
-   "grammar": { "article": "el" },
-   "notes": { "es": "El enchufe es la toma de la pared." }
+   "grammar": { "article": "el" }
   },
   "to-print": { "text": "imprimir" },
   "to-save": { "text": "guardar", "accepts": ["almacenar"] },
@@ -59,10 +58,7 @@
   },
   "folder": { "text": "carpeta", "accepts": ["archivador"], "grammar": { "article": "la" } },
   "password": { "text": "contraseña", "grammar": { "article": "la" } },
-  "internet": {
-   "text": "internet",
-   "notes": { "es": "Casi siempre sin artículo: ¿Hay internet? · No tengo internet." }
-  },
+  "internet": { "text": "internet", "notes": { "es": "¿Hay internet? · No tengo internet." } },
   "charger": { "text": "cargador", "accepts": ["cable de carga"], "grammar": { "article": "el" } },
   "calendar": {
    "text": "calendario",

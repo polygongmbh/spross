@@ -4,7 +4,7 @@
  "words": {
   "price": { "text": "bei", "grammar": { "plural": "=", "class": "N" } },
   "to-cost": { "text": "kugharimu" },
-  "expensive": { "text": "ghali", "notes": { "sw": "ghali sana = bei kubwa · ghali mno = bei kupita kiasi" } },
+  "expensive": { "text": "ghali" },
   "cheap": { "text": "rahisi", "notes": { "sw": "gari rahisi = bei ndogo · kazi rahisi = isiyo ngumu" } },
   "to-sell": { "text": "kuuza" },
   "cash": { "text": "pesa taslimu", "accepts": ["taslimu", "fedha taslimu"], "grammar": { "class": "N" } },

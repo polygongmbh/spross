@@ -29,7 +29,7 @@
   "profession": {
    "text": "taaluma",
    "grammar": { "plural": "=", "class": "N" },
-   "notes": { "sw": "taaluma ni fani ya kazi · huulizwa: Unafanya kazi gani?" }
+   "notes": { "sw": "Unafanya kazi gani?" }
   },
   "to-work": { "text": "kufanya kazi" },
   "to-live": { "text": "kuishi" },

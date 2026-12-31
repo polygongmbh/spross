@@ -23,7 +23,7 @@
    "text": "nouveau",
    "accepts": ["nouvel"],
    "forms": { "f": "nouvelle" },
-   "notes": { "fr": "un nouveau livre → un nouvel ami · une table neuve = pas servie." }
+   "notes": { "fr": "un nouvel ami · une table neuve" }
   },
   "old": {
    "text": "vieux",
@@ -66,7 +66,7 @@
   },
   "difficult": { "text": "difficile" },
   "easy": { "text": "facile" },
-  "clean-adj": { "text": "propre", "notes": { "fr": "une chambre propre · ma propre chambre = à moi." } },
+  "clean-adj": { "text": "propre", "notes": { "fr": "une maison propre · ma propre maison (à moi)" } },
   "sharp": {
    "text": "tranchant",
    "teaches": ["aiguisé"],

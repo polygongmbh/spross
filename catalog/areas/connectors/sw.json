@@ -4,7 +4,7 @@
  "words": {
   "but": { "text": "lakini" },
   "also": { "text": "pia" },
-  "and": { "text": "na", "notes": { "sw": "mimi na wewe · kwenda na mimi" } },
+  "and": { "text": "na", "notes": { "sw": "mimi na wewe · zungumza na mimi" } },
   "or": { "text": "au" },
   "if": {
    "text": "kama",
@@ -27,7 +27,7 @@
   "not": {
    "text": "si",
    "notes": {
-    "sw": "Hii si meza · naweza → siwezi · najua → sijui",
+    "sw": "Hii si shida · naweza → siwezi · najua → sijui",
     "de": "si verneint Nomen und Adjektive: Hii si chai · Verben verneint eine Vorsilbe: sijui, hataki."
    }
   },

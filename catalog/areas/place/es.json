@@ -12,11 +12,7 @@
   "outdoors": { "text": "fuera", "accepts": ["afuera"] },
   "at-home": { "text": "en casa" },
   "in": { "text": "en", "notes": { "de": "en deckt in und auf ab: en la caja, en la mesa." } },
-  "on": {
-   "text": "sobre",
-   "accepts": ["encima de"],
-   "notes": { "es": "sobre = encima · en sirve igual" }
-  },
+  "on": { "text": "sobre", "accepts": ["encima de"], "notes": { "es": "en sirve igual" } },
   "under": { "text": "debajo de", "accepts": ["bajo"] },
   "behind": { "text": "detrás de" },
   "between": { "text": "entre" },

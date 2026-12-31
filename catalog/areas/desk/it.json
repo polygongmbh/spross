@@ -6,8 +6,7 @@
   "laptop": {
    "text": "portatile",
    "accepts": ["computer portatile", "laptop"],
-   "grammar": { "article": "il" },
-   "notes": { "it": "il portatile è il computer portatile: ho il portatile in borsa." }
+   "grammar": { "article": "il" }
   },
   "keyboard": { "text": "tastiera", "grammar": { "article": "la" } },
   "screen": { "text": "schermo", "accepts": ["monitor"], "grammar": { "article": "lo" } },
@@ -43,16 +42,13 @@
    "accepts": ["l'e-mail", "un'e-mail", "mail", "posta elettronica"],
    "grammar": { "article": "l'", "gender": "f", "plural": "=" },
    "notes": {
-    "it": "l'e-mail è femminile e non cambia: un'e-mail, le e-mail.",
-    "de": "l'e-mail ist feminin und unveränderlich: un'e-mail, le e-mail. Die förmliche Form ist la posta elettronica."
+    "it": "un'e-mail, le e-mail",
+    "de": "un'e-mail, le e-mail (fem.; förmlich: posta elettronica)."
    }
   },
   "folder": { "text": "cartella", "accepts": ["raccoglitore"], "grammar": { "article": "la" } },
   "password": { "text": "password", "grammar": { "article": "la", "plural": "=" } },
-  "internet": {
-   "text": "internet",
-   "notes": { "it": "di solito senza articolo: c'è internet? · non ho internet." }
-  },
+  "internet": { "text": "internet", "notes": { "it": "c'è internet? · non ho internet." } },
   "charger": {
    "text": "caricabatterie",
    "accepts": ["caricatore", "cavo di ricarica"],

@@ -50,7 +50,7 @@
    "text": "urgence",
    "accepts": ["l'urgence"],
    "grammar": { "article": "l'", "gender": "f" },
-   "notes": { "fr": "à l'hôpital, on va aux urgences, toujours au pluriel." }
+   "notes": { "fr": "à l'hôpital, on va aux urgences" }
   },
   "doctors-note": {
    "text": "arrêt de travail",

@@ -27,9 +27,7 @@
   "to-haggle": {
    "text": "feilschen",
    "teaches": ["handeln"],
-   "notes": {
-    "de": "feilschen meint nur das Handeln um den Preis; handeln heißt auch tun und Handel treiben."
-   }
+   "notes": { "de": "feilschen: nur um den Preis · handeln: auch tun." }
   },
   "market": { "text": "Markt", "forms": { "pl": "die Märkte" }, "grammar": { "article": "der" } },
   "lets-meet-at-the-market": {
@@ -42,8 +40,8 @@
    "text": "Geht da noch was am Preis?",
    "accepts": ["Geht der Preis noch runter?"],
    "notes": {
-    "en": "Idiomatic, not a literal “can you come down a bit?” — asks generally whether there's room to negotiate on the price.",
-    "es": "Es idiomático, no un literal «¿puede bajar un poco?» — pregunta en general si hay margen para negociar el precio."
+    "en": "Idiomatic — asks whether the price is negotiable.",
+    "es": "Idiomático — pregunta si el precio se puede negociar."
    },
    "orders": ["Da geht noch was am Preis?"]
   },

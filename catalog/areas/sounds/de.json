@@ -12,10 +12,7 @@
   "headphones": { "text": "Kopfhörer", "grammar": { "article": "der", "plural": "=" } },
   "microphone": { "text": "Mikrofon", "forms": { "pl": "die Mikrofone" }, "grammar": { "article": "das" } },
   "volume": { "text": "Lautstärke", "grammar": { "article": "die" } },
-  "to-listen-to": {
-   "text": "zuhören",
-   "notes": { "de": "Hör zu! = aufmerksam · Musik hören (nicht: Musik zuhören)." }
-  },
+  "to-listen-to": { "text": "zuhören", "notes": { "de": "Hör zu! (aufmerksam) · Musik hören (nie zuhören)." } },
   "to-listen-to-music": { "text": "Musik hören" },
   "to-play-instrument": { "text": "ein Instrument spielen" },
   "to-sing": { "text": "singen" },

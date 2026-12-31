@@ -26,7 +26,7 @@
   },
   "its-cold-in-the-mountains": {
    "text": "En la montaro estas malvarme.",
-   "notes": { "eo": "Sen -n estas la loko: en la montaro. Kun -n estas la direkto: en la montaron." },
+   "notes": { "eo": "en la montaro (kie) · en la montaron (kien)." },
    "orders": ["Malvarme estas en la montaro."]
   }
  }

@@ -6,11 +6,7 @@
   "to-drink": { "text": "boire" },
   "food": { "text": "nourriture", "grammar": { "article": "la" } },
   "water": { "text": "eau", "accepts": ["l'eau"], "grammar": { "article": "l'", "gender": "f" } },
-  "hunger": {
-   "text": "faim",
-   "grammar": { "article": "la" },
-   "notes": { "fr": "avoir faim, sans article : j'ai faim, tu as faim." }
-  },
+  "hunger": { "text": "faim", "grammar": { "article": "la" }, "notes": { "fr": "j'ai faim, tu as faim" } },
   "thirst": { "text": "soif", "grammar": { "article": "la" } },
   "breakfast": {
    "text": "petit-déjeuner",

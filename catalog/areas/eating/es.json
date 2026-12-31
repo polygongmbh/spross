@@ -8,12 +8,12 @@
   "water": {
    "text": "agua",
    "grammar": { "article": "el", "gender": "f" },
-   "notes": { "es": "Femenino con el en singular: el agua fría · plural, las aguas." }
+   "notes": { "es": "el agua fría · las aguas" }
   },
   "hunger": {
    "text": "hambre",
    "grammar": { "article": "el", "gender": "f" },
-   "notes": { "es": "Femenino con el en singular: el hambre, pero mucha hambre · tener hambre." }
+   "notes": { "es": "el hambre, mucha hambre · tener hambre" }
   },
   "thirst": { "text": "sed", "grammar": { "article": "la" } },
   "breakfast": { "text": "desayuno", "grammar": { "article": "el" } },

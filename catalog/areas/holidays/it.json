@@ -18,7 +18,7 @@
    "text": "ferie",
    "teaches": ["vacanze"],
    "grammar": { "article": "le", "plural": "only" },
-   "notes": { "it": "le ferie sono dal lavoro, sempre al plurale · le vacanze sono di tutti." }
+   "notes": { "it": "le ferie (dal lavoro) · le vacanze (di tutti)" }
   },
   "overnight-stay": { "text": "pernottamento", "grammar": { "article": "il" } },
   "to-book-a-room": { "text": "prenotare una camera" },

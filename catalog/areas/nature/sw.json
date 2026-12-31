@@ -5,13 +5,7 @@
   "tree": { "text": "mti", "forms": { "pl": "miti" } },
   "flower": { "text": "ua", "forms": { "pl": "maua" } },
   "to-go-for-walk": { "text": "kutembea" },
-  "to-jog": {
-   "text": "kukimbia",
-   "notes": {
-    "sw": "kukimbia = kwenda mbio: nakimbia asubuhi",
-    "de": "kukimbia heißt vor allem rennen, laufen."
-   }
-  },
+  "to-jog": { "text": "kukimbia", "notes": { "de": "kukimbia heißt vor allem rennen, laufen." } },
   "to-plant-flowers": { "text": "kupanda maua" },
   "to-grill-meat": { "text": "kuchoma nyama" },
   "mountain": { "text": "mlima", "forms": { "pl": "milima" } },

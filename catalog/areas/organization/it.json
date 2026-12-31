@@ -14,8 +14,8 @@
    "forms": { "pl": "gli orari di apertura" },
    "grammar": { "article": "l'", "gender": "m" },
    "notes": {
-    "it": "di solito al singolare: l'orario di apertura · spesso solo l'orario.",
-    "de": "Italienisch hat keinen festen Plural wie „die Öffnungszeiten“: meist l'orario di apertura, im Alltag oft nur l'orario."
+    "it": "l'orario di apertura · spesso: l'orario",
+    "de": "meist Singular: l'orario di apertura, im Alltag oft l'orario."
    }
   },
   "deadline": { "text": "scadenza", "accepts": ["termine", "data di scadenza"], "grammar": { "article": "la" } },

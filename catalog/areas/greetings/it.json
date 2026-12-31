@@ -6,7 +6,7 @@
   "good-day": {
    "text": "Buongiorno!",
    "accepts": ["Buon giorno!"],
-   "notes": { "it": "Buongiorno! · dalle 14, Buonasera! (= buona sera)." }
+   "notes": { "it": "dalle 14 circa: Buonasera!" }
   },
   "good-morning": { "text": "Buongiorno!", "accepts": ["Buon giorno!"] },
   "good-evening": { "text": "Buonasera!", "accepts": ["Buona sera!"] },
@@ -15,7 +15,7 @@
   "bye": {
    "text": "A presto!",
    "accepts": ["Ciao!", "A dopo!"],
-   "notes": { "it": "A presto! · Ciao! · Arrivederci! è più formale." }
+   "notes": { "it": "A presto! · formale: Arrivederci!" }
   },
   "welcome": { "text": "Benvenuto!", "accepts": ["Benvenuta!", "Benvenuti!", "Benvenute!"] },
   "may-i-come-in": {

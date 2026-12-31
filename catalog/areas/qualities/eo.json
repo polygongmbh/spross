@@ -5,25 +5,19 @@
   "good": {
    "text": "bona",
    "accepts": ["bone"],
-   "notes": {
-    "eo": "bona tago · bona respondo · Ĉio bone · Li parolas bone.",
-    "de": "Adjektive enden auf -a, Adverbien auf -e: bona tago · Ĉio bone."
-   }
+   "notes": { "eo": "bona tago · Li parolas bone.", "de": "bona tago (-a) · Li parolas bone (-e)." }
   },
   "bad": {
    "text": "malbona",
    "accepts": ["malbone"],
-   "notes": { "eo": "bona → malbona · proksima → malproksima · fermi → malfermi." }
+   "notes": { "eo": "bona → malbona · fermi → malfermi." }
   },
   "big": { "text": "granda" },
   "small": { "text": "malgranda" },
   "much": {
    "text": "multe",
    "accepts": ["multa", "multaj"],
-   "notes": {
-    "eo": "multe da akvo · multa akvo · multaj vortoj.",
-    "de": "vor dem Substantiv mit da: multe da akvo · als Adjektiv multa."
-   }
+   "notes": { "eo": "multe da akvo · multaj vortoj.", "de": "multe da akvo (Menge) · multa akvo." }
   },
   "new": { "text": "nova" },
   "old": {

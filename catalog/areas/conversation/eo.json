@@ -21,7 +21,7 @@
   "to-happen": { "text": "okazi" },
   "problem": { "text": "problemo" },
   "to-thank": { "text": "danki" },
-  "to-be-called": { "text": "nomiĝi", "notes": { "eo": "nomi iun → nomiĝi · -iĝ- = al si mem." } },
+  "to-be-called": { "text": "nomiĝi", "notes": { "eo": "nomi iun → nomiĝi (al si mem)." } },
   "i-dont-understand": { "text": "Mi ne komprenas.", "accepts": ["Mi ne komprenas vin."] },
   "can-you-repeat-that": { "text": "Ĉu vi povas ripeti tion?", "orders": ["Ĉu tion vi povas ripeti?"] },
   "slower": { "text": "Pli malrapide!" },

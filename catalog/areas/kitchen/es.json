@@ -70,7 +70,7 @@
   "the-pot-is-still-on-the-stove": {
    "text": "La olla todavía está en el fuego.",
    "accepts": ["La olla sigue en el fuego.", "La olla todavía está al fuego."],
-   "notes": { "es": "en el fuego = encima de la cocina · en la cocina sería el cuarto." },
+   "notes": { "es": "en el fuego: encima de la cocina, no en el cuarto" },
    "orders": ["La olla está todavía en el fuego."]
   },
   "wash-the-dishes-in-the-sink": {

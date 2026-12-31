@@ -7,7 +7,7 @@
    "accepts": ["dottore"],
    "forms": { "f": "la dottoressa", "pl": "i medici" },
    "grammar": { "article": "il" },
-   "notes": { "it": "si dice la dottoressa · medico resta al maschile: è un bravo medico." }
+   "notes": { "it": "la dottoressa · ma: è un bravo medico" }
   },
   "practice": {
    "text": "ambulatorio",
@@ -23,7 +23,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "it": "parlando si dice pastiglia · sulla scatola c'è compressa.",
-    "de": "Alltagswort ist la pastiglia; auf der Packung steht la compressa, und la pillola meint meist die Antibabypille."
+    "de": "Alltag: pastiglia, Packung: compressa (la pillola: Antibabypille)."
    }
   },
   "prescription": { "text": "ricetta", "accepts": ["ricetta medica"], "grammar": { "article": "la" } },
@@ -39,7 +39,7 @@
    "grammar": { "article": "l'", "gender": "f" },
    "notes": {
     "it": "cura tutti il Servizio Sanitario Nazionale · l'assicurazione è privata.",
-    "de": "Eine Krankenkasse wie in Deutschland gibt es nicht: versorgt wird man über den staatlichen Servizio Sanitario Nazionale; un'assicurazione sanitaria ist meist eine private Zusatzversicherung."
+    "de": "Staatlich: Servizio Sanitario Nazionale; meist privat zusätzlich."
    }
   },
   "hospital": { "text": "ospedale", "accepts": ["l'ospedale"], "grammar": { "article": "l'", "gender": "m" } },
@@ -80,7 +80,7 @@
    "accepts": ["odontoiatra"],
    "forms": { "pl": "i dentisti" },
    "grammar": { "article": "il" },
-   "notes": { "it": "il dentista, la dentista: cambia solo l'articolo." }
+   "notes": { "it": "il dentista, la dentista" }
   },
   "vaccination": {
    "text": "vaccino",
@@ -88,7 +88,7 @@
    "grammar": { "article": "il" },
    "notes": {
     "it": "si dice fare il vaccino · la vaccinazione è la parola formale.",
-    "de": "il vaccino ist der Impfstoff und im Alltag die Impfung: fare il vaccino; la vaccinazione ist der formale Vorgang."
+    "de": "Impfstoff und Impfung (fare il vaccino); förmlich: la vaccinazione."
    }
   },
   "ambulance": {

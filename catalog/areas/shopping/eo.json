@@ -12,7 +12,7 @@
   "to-shop": {
    "text": "butikumi",
    "accepts": ["fari aĉetojn"],
-   "notes": { "eo": "butikumi = iri de butiko al butiko · aĉeti = preni unu aĵon." }
+   "notes": { "eo": "butikumi (iri inter butikoj) · aĉeti (unu aĵon)." }
   },
   "to-deliver": { "text": "liveri" },
   "store": { "text": "vendejo", "teaches": ["butiko"] },

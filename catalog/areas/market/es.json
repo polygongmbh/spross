@@ -6,7 +6,7 @@
   "trader": {
    "text": "comerciante",
    "grammar": { "article": "el" },
-   "notes": { "es": "Igual en los dos géneros: el comerciante, la comerciante." }
+   "notes": { "es": "el comerciante, la comerciante" }
   },
   "scales": { "text": "báscula", "grammar": { "article": "la" }, "teaches": ["balanza"] },
   "to-weigh": { "text": "pesar" },

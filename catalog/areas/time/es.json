@@ -39,7 +39,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "es": "¡Buenas tardes! hasta que oscurece · luego, ¡Buenas noches!",
-    "de": "kein eigenes Wort für Abend: bis zum Dunkelwerden la tarde, danach la noche — Guten Abend = buenas tardes bzw. buenas noches."
+    "de": "bis dunkel la tarde, danach la noche (buenas tardes / buenas noches)."
    }
   },
   "night": { "text": "noche", "grammar": { "article": "la" } },

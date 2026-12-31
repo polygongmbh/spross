@@ -11,8 +11,7 @@
    "text": "afisa mhusika",
    "accepts": ["ofisa mhusika", "afisa husika"],
    "forms": { "pl": "maafisa wahusika" },
-   "grammar": { "class": "M_WA" },
-   "notes": { "sw": "afisa = mtumishi wa ofisi · mhusika = anayeshughulikia jambo lako" }
+   "grammar": { "class": "M_WA" }
   },
   "registration": { "text": "usajili", "grammar": { "plural": "=", "class": "U" } },
   "documents": { "text": "nyaraka", "grammar": { "plural": "only", "class": "U" } },

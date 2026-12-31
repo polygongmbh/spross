@@ -11,14 +11,11 @@
   "pen": {
    "text": "skribilo",
    "teaches": ["globkrajono"],
-   "notes": {
-    "eo": "skribilo estas ĉia ilo por skribi.",
-    "de": "skribilo ist jedes Schreibgerät; der Kugelschreiber heißt globkrajono."
-   }
+   "notes": { "de": "skribilo ist jedes Schreibgerät; der Kugelschreiber heißt globkrajono." }
   },
   "notebook": { "text": "notlibro", "accepts": ["notkajero", "notbloko"] },
   "printer": { "text": "presilo", "accepts": ["printilo"] },
-  "socket": { "text": "ŝtopilingo", "notes": { "eo": "ŝtopilingo estas en la muro." } },
+  "socket": { "text": "ŝtopilingo" },
   "to-print": { "text": "presi", "accepts": ["printi"] },
   "to-save": { "text": "konservi" },
   "to-take-break": { "text": "fari paŭzon", "accepts": ["paŭzi"] },

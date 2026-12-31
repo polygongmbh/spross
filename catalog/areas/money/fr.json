@@ -8,13 +8,13 @@
   "cheap": {
    "text": "bon marché",
    "accepts": ["pas cher"],
-   "notes": { "fr": "invariable : une robe bon marché, des chaussures bon marché." }
+   "notes": { "fr": "une robe bon marché, des chaussures bon marché" }
   },
   "to-sell": { "text": "vendre" },
   "cash": {
    "text": "espèces",
    "grammar": { "article": "les", "gender": "f", "plural": "only" },
-   "notes": { "fr": "toujours au pluriel : payer en espèces." },
+   "notes": { "fr": "payer en espèces" },
    "teaches": ["liquide"]
   },
   "bank-card": { "text": "carte bancaire", "accepts": ["carte", "carte bleue"], "grammar": { "article": "la" } },

@@ -17,7 +17,7 @@
   "to-pass-exam": {
    "text": "sukcesi en la ekzameno",
    "accepts": ["sukcesi la ekzamenon", "sukcese trapasi la ekzamenon"],
-   "notes": { "eo": "sukcesi = bona rezulto · malsukcesi = malbona · trapasi = nur fari ĝin." }
+   "notes": { "eo": "sukcesi (bona rezulto) · trapasi (nur fari)." }
   },
   "to-raise-hand": { "text": "levi la manon" },
   "pupil": { "text": "lernanto", "accepts": ["lernejano", "lernejanino"], "forms": { "f": "lernantino" } },

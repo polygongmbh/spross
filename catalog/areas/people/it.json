@@ -6,8 +6,7 @@
   "human": {
    "text": "essere umano",
    "accepts": ["l'essere umano"],
-   "grammar": { "article": "l'", "gender": "m" },
-   "notes": { "it": "l'essere umano è la specie · la persona è una sola." }
+   "grammar": { "article": "l'", "gender": "m" }
   },
   "family": { "text": "famiglia", "grammar": { "article": "la" } },
   "mother": { "text": "madre", "grammar": { "article": "la" } },

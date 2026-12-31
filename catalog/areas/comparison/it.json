@@ -15,7 +15,7 @@
   "same": {
    "text": "stesso",
    "forms": { "f": "stessa", "pl": "stessi", "f.pl": "stesse" },
-   "notes": { "it": "lo stesso giorno, la stessa ora · io stesso = proprio io." }
+   "notes": { "it": "lo stesso giorno · io stesso (proprio io)" }
   },
   "similar": { "text": "simile", "forms": { "pl": "simili" } },
   "opposite": {

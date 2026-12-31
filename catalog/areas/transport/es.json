@@ -42,7 +42,7 @@
    "text": "moto",
    "accepts": ["motocicleta"],
    "grammar": { "article": "la" },
-   "notes": { "es": "La moto es corto de la motocicleta y sigue siendo femenina." }
+   "notes": { "es": "la moto, las motos (de motocicleta)" }
   },
   "truck": { "text": "camión", "grammar": { "article": "el" } },
   "passenger": { "text": "pasajero", "grammar": { "article": "el" } },

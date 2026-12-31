@@ -23,10 +23,7 @@
    "accepts": ["Kia vetero estas hodiaŭ?"],
    "orders": ["Kia estas hodiaŭ la vetero?"]
   },
-  "its-raining": {
-   "text": "Pluvas.",
-   "notes": { "eo": "veteraj verboj ne bezonas subjekton: Pluvas. Neĝas. Ventas." }
-  },
+  "its-raining": { "text": "Pluvas.", "notes": { "eo": "Sen „ĝi“: Pluvas. Neĝas. Ventas." } },
   "the-rain-has-stopped": { "text": "La pluvo ĉesis.", "accepts": ["Ne plu pluvas.", "Ĉesis pluvi."] },
   "the-sun-is-shining": { "text": "La suno brilas!" },
   "what-a-beautiful-day": { "text": "Kia bela tago!" },

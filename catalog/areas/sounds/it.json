@@ -2,7 +2,11 @@
  "title": "Musica e suoni",
  "subtitle": "Apri bene le orecchie!",
  "words": {
-  "loud": { "text": "forte", "accepts": ["alto"], "notes": { "it": "parla più forte! · forte = robusto." } },
+  "loud": {
+   "text": "forte",
+   "accepts": ["alto"],
+   "notes": { "it": "parla più forte! · anche: un uomo forte" }
+  },
   "quiet": {
    "text": "piano",
    "accepts": ["sottovoce", "a bassa voce"],
@@ -22,7 +26,7 @@
    "text": "cuffie",
    "teaches": ["auricolari"],
    "grammar": { "article": "le", "plural": "only" },
-   "notes": { "it": "solo al plurale: le cuffie · gli auricolari stanno nell'orecchio." }
+   "notes": { "it": "le cuffie · nell'orecchio: gli auricolari" }
   },
   "microphone": { "text": "microfono", "grammar": { "article": "il" } },
   "volume": { "text": "volume", "grammar": { "article": "il" } },

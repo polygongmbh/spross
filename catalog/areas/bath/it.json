@@ -9,7 +9,7 @@
    "grammar": { "article": "il" },
    "notes": {
     "it": "il bucato è la roba da lavare: fare il bucato, stendere il bucato.",
-    "de": "il bucato ist die Wäsche als Ladung, die man wäscht oder aufhängt; Kleidung allgemein sind i vestiti."
+    "de": "Wäscheladung; Kleidung allgemein: i vestiti."
    }
   },
   "shower": { "text": "doccia", "forms": { "pl": "le docce" }, "grammar": { "article": "la" } },

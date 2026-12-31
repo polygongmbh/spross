@@ -48,9 +48,9 @@
   "a-good-friend": {
    "text": "ein guter Freund",
    "notes": {
-    "de": "ein/kein/mein guter Freund, ohne Artikel ebenso: kaltes Wasser · nach der/die/das nur -e: der gute Freund.",
-    "en": "After ein/kein/mein the adjective carries the full ending, and with no article too: alte Leute. After der/die/das a plain -e is enough: der gute Freund.",
-    "es": "Tras ein/kein/mein el adjetivo lleva la terminación completa, y sin artículo también: alte Leute. Tras der/die/das basta -e: der gute Freund."
+    "de": "ein guter Freund, kaltes Wasser · der gute Freund (-e).",
+    "en": "ein guter Freund / alte Leute · der gute Freund (after der/die/das: -e).",
+    "es": "ein guter Freund / alte Leute · der gute Freund (tras der/die/das: -e)."
    }
   },
   "my-girlfriend": { "text": "meine Freundin" },
@@ -60,7 +60,7 @@
   "mom-help-me": {
    "text": "Mama, hilf mir!",
    "notes": {
-    "de": "helfen bleibt auch im Imperativ beim Dativ: Hilf deinem Bruder!",
+    "de": "Hilf deinem Bruder — nie deinen.",
     "en": "Even as an imperative helfen keeps the dative: Hilf deinem Bruder!",
     "es": "Incluso en imperativo helfen mantiene el dativo: Hilf deinem Bruder!"
    }

@@ -27,7 +27,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "es": "La tarjeta sanitaria da acceso a la sanidad pública.",
-    "de": "In Spanien ist es die tarjeta sanitaria der öffentlichen Gesundheitsversorgung — sie ersetzt die Versichertenkarte."
+    "de": "öffentliche Gesundheitskarte in Spanien (ersetzt die Versichertenkarte)."
    }
   },
   "health-insurance": {
@@ -36,7 +36,7 @@
    "grammar": { "article": "el" },
    "notes": {
     "es": "La sanidad pública va por la Seguridad Social; el seguro médico es privado.",
-    "de": "Eine Krankenkasse wie in Deutschland gibt es nicht: gesetzlich versichert ist man über la Seguridad Social; un seguro médico ist meist eine private Zusatzversicherung."
+    "de": "Gesetzlich über la Seguridad Social; un seguro médico ist meist privat."
    }
   },
   "hospital": { "text": "hospital", "grammar": { "article": "el" } },
@@ -58,7 +58,7 @@
   "to-call-in-sick": {
    "text": "coger la baja",
    "accepts": ["pedir la baja", "darse de baja", "ponerse de baja"],
-   "notes": { "es": "La da el médico: coger la baja, estar de baja · en América, coger es vulgar." }
+   "notes": { "es": "coger la baja, estar de baja · en América, coger es vulgar." }
   },
   "medicine": { "text": "medicamento", "accepts": ["medicina"], "grammar": { "article": "el" } },
   "nurse": { "text": "enfermero", "forms": { "f": "la enfermera" }, "grammar": { "article": "el" } },

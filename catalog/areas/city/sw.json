@@ -4,11 +4,7 @@
  "words": {
   "street": { "text": "barabara", "grammar": { "plural": "=", "class": "N" } },
   "park": { "text": "bustani", "grammar": { "plural": "=", "class": "N" } },
-  "city": {
-   "text": "mji",
-   "forms": { "pl": "miji" },
-   "notes": { "sw": "mji = mahali penye watu wengi · jiji = mji mkubwa kama Dar" }
-  },
+  "city": { "text": "mji", "forms": { "pl": "miji" } },
   "village": { "text": "kijiji", "forms": { "pl": "vijiji" } },
   "neighborhood": { "text": "mtaa", "forms": { "pl": "mitaa" } },
   "building": { "text": "jengo", "forms": { "pl": "majengo" } },

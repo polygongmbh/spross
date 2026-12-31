@@ -6,7 +6,7 @@
   "to-turn": {
    "text": "turni",
    "accepts": ["turniĝi", "turni sin"],
-   "notes": { "eo": "turni ion · turniĝi aŭ turni sin mem · Turnu maldekstren! sufiĉas." }
+   "notes": { "eo": "turni ion · turniĝi mem: Turnu maldekstren!" }
   },
   "corner": { "text": "angulo" },
   "crossing": { "text": "vojkruciĝo", "accepts": ["kruciĝo", "stratkruciĝo"] },

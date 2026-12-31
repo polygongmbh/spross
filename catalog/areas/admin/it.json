@@ -21,7 +21,7 @@
    "accepts": ["carta di identità"],
    "forms": { "pl": "le carte d'identità" },
    "grammar": { "article": "la" },
-   "notes": { "it": "la carta d'identità è di tutti · gli stranieri hanno il permesso di soggiorno." }
+   "notes": { "it": "per stranieri: il permesso di soggiorno" }
   },
   "residence-permit": { "text": "permesso di soggiorno", "grammar": { "article": "il" } },
   "ticket-number": {
@@ -43,7 +43,7 @@
    "grammar": { "article": "l'", "gender": "f" },
    "notes": {
     "it": "si dice fare la residenza e si fa al comune.",
-    "de": "Die Wohnsitzanmeldung heißt iscrizione anagrafica; im Alltag sagt man fare la residenza, angemeldet wird man beim comune."
+    "de": "Alltag: fare la residenza, Anmeldung beim comune."
    }
   },
   "documents": {
@@ -89,7 +89,7 @@
    "accepts": ["l'orario di ricevimento", "orario di ricevimento al pubblico"],
    "forms": { "pl": "gli orari di ricevimento" },
    "grammar": { "article": "l'", "gender": "m" },
-   "notes": { "it": "di ricevimento = quando ricevono il pubblico · di apertura = quando è aperto." }
+   "notes": { "it": "ricevimento: pubblico · apertura: quando apre" }
   },
   "waiting-room": { "text": "sala d'attesa", "accepts": ["sala di attesa"], "grammar": { "article": "la" } },
   "to-reject": {

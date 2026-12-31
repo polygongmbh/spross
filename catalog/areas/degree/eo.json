@@ -6,10 +6,7 @@
   "lower": { "text": "pli malalte", "accepts": ["pli malalta"] },
   "more": {
    "text": "pli",
-   "notes": {
-    "eo": "pli granda · pli longa · pli da akvo.",
-    "de": "pli vergleicht: pli granda · vor einem Substantiv steht pli da: pli da tempo."
-   }
+   "notes": { "eo": "pli granda · pli da akvo.", "de": "pli granda · bei Mengen: pli da tempo." }
   },
   "less": { "text": "malpli" },
   "always": { "text": "ĉiam" },
@@ -37,7 +34,7 @@
   "i-am-always-there": { "text": "Mi ĉiam estas tie por vi." },
   "hang-it-higher": {
    "text": "Pendigu ĝin pli alte.",
-   "notes": { "eo": "-ig- = fari tia: klara → klarigi · Pendigu ĝin pli alte!" },
+   "notes": { "eo": "klara → klarigi · pendi → pendigi." },
    "orders": ["Pli alte pendigu ĝin."]
   },
   "is-that-enough": { "text": "Ĉu tio sufiĉas?" },

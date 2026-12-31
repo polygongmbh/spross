@@ -71,14 +71,14 @@
   "furniture": {
    "text": "meubles",
    "grammar": { "article": "les", "gender": "m" },
-   "notes": { "fr": "au pluriel : les meubles · un meuble, c'est une chaise, une table." }
+   "notes": { "fr": "les meubles · un meuble : une table" }
   },
   "game": { "text": "jeu", "forms": { "pl": "les jeux" }, "grammar": { "article": "le" } },
   "to-stand": {
    "text": "être debout",
    "notes": {
     "fr": "on dit être debout · elle est debout dans le train.",
-    "de": "Französisch hat kein eigenes Verb dafür · se mettre debout = sich hinstellen."
+    "de": "kein eigenes Verb; sich hinstellen: se mettre debout."
    }
   },
   "come-sit-with-me": {

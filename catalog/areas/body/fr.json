@@ -6,7 +6,7 @@
   "hair": {
    "text": "cheveux",
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "toujours au pluriel : j'ai les cheveux longs." }
+   "notes": { "fr": "j'ai les cheveux longs" }
   },
   "face": { "text": "visage", "accepts": ["figure"], "grammar": { "article": "le" } },
   "eye": {
@@ -36,7 +36,7 @@
    "grammar": { "article": "la" },
    "notes": {
     "fr": "j'ai mal à la gorge · le cou porte la tête.",
-    "de": "Französisch trennt, was „Hals“ zusammenfasst: la gorge ist der Rachen (Halsschmerzen), le cou der äußere Hals."
+    "de": "la gorge = Rachen (Halsschmerzen), le cou = äußerer Hals."
    }
   },
   "shoulder": { "text": "épaule", "accepts": ["l'épaule"], "grammar": { "article": "l'", "gender": "f" } },

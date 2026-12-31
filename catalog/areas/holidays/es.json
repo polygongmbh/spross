@@ -11,7 +11,7 @@
   "vacation": {
    "text": "vacaciones",
    "grammar": { "article": "las", "plural": "only" },
-   "notes": { "es": "Siempre en plural: las vacaciones." }
+   "notes": { "es": "las vacaciones, unas vacaciones" }
   },
   "overnight-stay": { "text": "alojamiento", "grammar": { "article": "el" } },
   "to-book-a-room": { "text": "reservar una habitación" },

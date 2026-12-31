@@ -24,7 +24,7 @@
    "text": "collega",
    "forms": { "pl": "i colleghi" },
    "grammar": { "article": "il" },
-   "notes": { "it": "il collega, la collega: cambia solo l'articolo." }
+   "notes": { "it": "il collega, la collega" }
   },
   "boss": { "text": "capo", "grammar": { "article": "il" } },
   "shift": { "text": "turno", "grammar": { "article": "il" } },

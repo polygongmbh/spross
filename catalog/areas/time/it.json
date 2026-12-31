@@ -5,7 +5,7 @@
   "time": {
    "text": "tempo",
    "grammar": { "article": "il" },
-   "notes": { "it": "Che tempo fa? · Non ho tempo · tre volte, non tre tempi." }
+   "notes": { "it": "Che tempo fa? · Non ho tempo (non: tre tempi)" }
   },
   "day": { "text": "giorno", "accepts": ["giornata"], "grammar": { "article": "il" } },
   "week": { "text": "settimana", "grammar": { "article": "la" } },
@@ -27,7 +27,7 @@
   "soon": {
    "text": "tra poco",
    "accepts": ["fra poco", "presto"],
-   "notes": { "it": "tra poco = fra poco · presto vuol dire anche di buon'ora." }
+   "notes": { "it": "anche: fra poco · presto: di buon'ora" }
   },
   "already": { "text": "già" },
   "noon": { "text": "mezzogiorno", "grammar": { "article": "il" } },

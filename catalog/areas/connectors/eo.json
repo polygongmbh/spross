@@ -9,8 +9,8 @@
   "if": {
    "text": "se",
    "notes": {
-    "eo": "Se vi povas, mi venas · Kiam vi venas? · Ĉu vi venas?",
-    "de": "se = falls · das zeitliche „wenn“ ist kiam · das indirekte „ob“ ist ĉu."
+    "eo": "Se vi povas, mi iras (ne kiam, ne ĉu).",
+    "de": "se = falls (nicht kiam = wenn/wann, ĉu = ob)."
    }
   },
   "because": { "text": "ĉar" },
@@ -35,13 +35,10 @@
    }
   },
   "again": { "text": "denove", "accepts": ["refoje", "ree"] },
-  "still": {
-   "text": "ankoraŭ",
-   "notes": { "eo": "ankoraŭ = daŭre ĝis nun: Li ankoraŭ dormas · ne konfuzu kun ankaŭ." }
-  },
+  "still": { "text": "ankoraŭ", "notes": { "eo": "Li ankoraŭ estas tie (ne ankaŭ)." } },
   "finally": { "text": "fine", "accepts": ["finfine"] },
   "then": { "text": "poste" },
-  "not": { "text": "ne", "notes": { "eo": "ne iras antaŭ sia vorto: Mi ne venas · Ne! = nea respondo." } },
+  "not": { "text": "ne", "notes": { "eo": "ne iras antaŭ sia vorto: Mi ne iras." } },
   "only": { "text": "nur" },
   "together": { "text": "kune" },
   "therefore": { "text": "tial" },

@@ -11,7 +11,7 @@
    "accepts": ["constipado"],
    "grammar": { "article": "el" },
    "notes": {
-    "es": "estar resfriado = estar constipado · constipado no es estreñido.",
+    "es": "estar resfriado, o estar constipado",
     "de": "estar constipado heißt erkältet sein — nicht „verstopft“ (das ist estreñido)."
    }
   },
@@ -19,7 +19,7 @@
    "text": "doler",
    "notes": {
     "es": "Me duele la cabeza · me duelen las piernas.",
-    "de": "doler steht wie „gefallen“: der Körperteil ist Subjekt, die Person steht im Dativ — me duele la cabeza."
+    "de": "wie „gefallen“: me duele la cabeza (der Kopf tut mir weh)."
    }
   },
   "to-cough": { "text": "toser" },

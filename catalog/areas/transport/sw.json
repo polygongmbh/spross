@@ -8,7 +8,7 @@
   "bus-stop": {
    "text": "kituo cha basi",
    "forms": { "pl": "vituo vya basi" },
-   "notes": { "sw": "Kituo ni mahali pa kusimama: kituo cha basi, kituo cha polisi." }
+   "notes": { "sw": "kituo cha basi, kituo cha polisi" }
   },
   "train": { "text": "treni", "grammar": { "plural": "=", "class": "N" } },
   "car": { "text": "gari", "forms": { "pl": "magari" } },

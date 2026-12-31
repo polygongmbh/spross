@@ -6,7 +6,7 @@
    "text": "alto",
    "teaches": ["fuerte"],
    "forms": { "f": "alta" },
-   "notes": { "es": "habla alto = habla fuerte · alto es de mucha altura" }
+   "notes": { "es": "Habla alto (fuerte) · un hombre alto." }
   },
   "quiet": {
    "text": "bajo",
@@ -22,7 +22,7 @@
    "text": "auriculares",
    "teaches": ["cascos"],
    "grammar": { "article": "los", "plural": "only" },
-   "notes": { "es": "Siempre en plural: los auriculares, en España también los cascos." }
+   "notes": { "es": "los auriculares · en España también los cascos" }
   },
   "microphone": { "text": "micrófono", "grammar": { "article": "el" } },
   "volume": { "text": "volumen", "grammar": { "article": "el" } },

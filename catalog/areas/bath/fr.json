@@ -10,7 +10,7 @@
   "laundry": {
    "text": "linge",
    "grammar": { "article": "le" },
-   "notes": { "fr": "le linge, ce sont les vêtements à laver · la lessive, le lavage et le produit." }
+   "notes": { "fr": "laver le linge, étendre le linge" }
   },
   "shower": { "text": "douche", "grammar": { "article": "la" } },
   "sink": {

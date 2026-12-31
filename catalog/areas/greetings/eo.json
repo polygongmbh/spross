@@ -5,9 +5,7 @@
   "hello": { "text": "Saluton!" },
   "good-day": {
    "text": "Bonan tagon!",
-   "notes": {
-    "de": "gilt den ganzen Tag · morgens Bonan matenon!, abends Bonan vesperon!, zur Nacht Bonan nokton!"
-   }
+   "notes": { "de": "morgens Bonan matenon!, abends Bonan vesperon!, nachts Bonan nokton!" }
   },
   "good-morning": { "text": "Bonan matenon!" },
   "good-evening": { "text": "Bonan vesperon!" },
@@ -24,7 +22,7 @@
    "accepts": ["Mi petas!"],
    "notes": {
     "eo": "Bonvolu eniri! · Ĉu mi rajtas eniri? — Jes, bonvolu!",
-    "de": "steht vor dem Verb: Bonvolu ripeti. · die Antwort auf „Dankon“ ist „Ne dankinde“."
+    "de": "Direkt vor -i: Bonvolu ripeti!"
    }
   },
   "excuse-me": { "text": "Pardonu!", "accepts": ["Pardonon!", "Pardonu min!"] },

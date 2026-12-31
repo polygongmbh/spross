@@ -2,11 +2,7 @@
  "title": "Musique et sons",
  "subtitle": "Tends l'oreille !",
  "words": {
-  "loud": {
-   "text": "fort",
-   "forms": { "f": "forte" },
-   "notes": { "fr": "parle fort ! · fort = puissant." }
-  },
+  "loud": { "text": "fort", "forms": { "f": "forte" }, "notes": { "fr": "Parle fort ! · un homme fort." } },
   "quiet": {
    "text": "bas",
    "accepts": ["doucement"],
@@ -22,7 +18,7 @@
    "text": "écouteurs",
    "accepts": ["casque", "casque audio"],
    "grammar": { "article": "les", "gender": "m", "plural": "only" },
-   "notes": { "fr": "au pluriel : les écouteurs dans les oreilles · le casque sur la tête." }
+   "notes": { "fr": "les écouteurs (oreilles) · le casque (tête)" }
   },
   "microphone": { "text": "microphone", "accepts": ["micro"], "grammar": { "article": "le" } },
   "volume": { "text": "volume", "grammar": { "article": "le" } },

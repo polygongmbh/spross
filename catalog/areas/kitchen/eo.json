@@ -63,10 +63,7 @@
   "can-you-set-the-table": {
    "text": "Ĉu vi povas kovri la tablon?",
    "accepts": ["Ĉu vi povas aranĝi la tablon?", "Ĉu vi povas pretigi la tablon?"],
-   "notes": {
-    "eo": "kovri la tablon = meti telerojn kaj manĝilojn sur ĝin.",
-    "de": "den Tisch decken heißt kovri la tablon; kovri allein heißt bedecken."
-   },
+   "notes": { "de": "den Tisch decken heißt kovri la tablon; kovri allein heißt bedecken." },
    "orders": ["Ĉu la tablon vi povas kovri?"]
   },
   "the-water-is-boiling-hot": { "text": "La akvo bolas." },

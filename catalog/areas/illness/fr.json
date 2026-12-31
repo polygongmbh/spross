@@ -14,7 +14,7 @@
    "text": "faire mal",
    "notes": {
     "fr": "j'ai mal à la tête · le genou me fait mal.",
-    "de": "Meist mit avoir und dem Körperteil: j'ai mal à la tête. faire mal steht dort, wo das Körperteil selbst Subjekt ist: la blessure fait mal."
+    "de": "meist j'ai mal à la tête; faire mal, wenn die Stelle schmerzt: ça fait mal."
    }
   },
   "to-cough": { "text": "tousser" },
@@ -25,7 +25,7 @@
    "text": "vertige",
    "accepts": ["vertiges"],
    "grammar": { "article": "le" },
-   "notes": { "fr": "souvent au pluriel : j'ai des vertiges." }
+   "notes": { "fr": "j'ai des vertiges" }
   },
   "wound": { "text": "blessure", "accepts": ["plaie"], "grammar": { "article": "la" } },
   "to-hurt-oneself": { "text": "se blesser", "accepts": ["se faire mal"] },

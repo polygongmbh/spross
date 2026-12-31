@@ -24,7 +24,7 @@
    "accepts": ["gran"],
    "notes": {
     "it": "grande vale per lui e per lei · davanti: un gran giorno.",
-    "de": "gilt für beide Geschlechter · vor dem Substantiv oft gran: un gran giorno · Körpergröße: alto."
+    "de": "beide Geschlechter; vor Nomen oft gran (un gran giorno); Körpergröße: alto."
    }
   },
   "small": { "text": "piccolo", "forms": { "f": "piccola" } },
@@ -33,7 +33,7 @@
    "forms": { "f": "molta", "pl": "molti", "f.pl": "molte" },
    "notes": {
     "it": "molto aiuto, molta acqua, molti posti · molto bene, molto alto.",
-    "de": "richtet sich nach dem Substantiv: molto pane, molta acqua, molti amici · vor Adjektiv oder Verb unveränderlich und heißt sehr: molto bene."
+    "de": "Menge: molto pane, molta acqua, molti amici; „sehr“: molto bene."
    }
   },
   "new": { "text": "nuovo", "forms": { "f": "nuova" } },
@@ -52,7 +52,7 @@
   "short": {
    "text": "corto",
    "forms": { "f": "corta" },
-   "notes": { "it": "corto è la lunghezza · breve è un'ora · basso è chi non è alto." }
+   "notes": { "it": "corto (strada), breve (ora), basso (persona)" }
   },
   "heavy": { "text": "pesante" },
   "lightweight": { "text": "leggero", "forms": { "f": "leggera" } },
@@ -71,7 +71,7 @@
    "forms": { "f": "fredda" },
    "notes": {
     "it": "ho freddo io · l'acqua è fredda.",
-    "de": "mit avere beim Menschen: ho freddo = mir ist kalt · mit essere bei Sachen: il caffè è freddo."
+    "de": "Mensch: ho freddo (mir ist kalt); Sache: il caffè è freddo."
    }
   },
   "empty": { "text": "vuoto", "forms": { "f": "vuota" } },
@@ -84,7 +84,7 @@
    "text": "pronto",
    "forms": { "f": "pronta" },
    "notes": {
-    "it": "sono pronto = posso partire · ho finito = ho terminato.",
+    "it": "sono pronto (posso andare) · ho finito",
     "de": "sono pronto = ich bin fertig (bereit); ho finito = ich bin fertig (damit)."
    }
   },

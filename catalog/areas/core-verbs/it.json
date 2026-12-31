@@ -7,7 +7,7 @@
    "text": "andare",
    "notes": {
     "it": "andare a scuola, andare a casa, andare in città.",
-    "de": "andare = gehen und fahren · zu Fuß betont: andare a piedi."
+    "de": "gehen und fahren; zu Fuß: andare a piedi."
    }
   },
   "to-come": { "text": "venire" },
@@ -16,7 +16,7 @@
   "to-take": { "text": "prendere", "notes": { "it": "prendere posto · prendere la parola." } },
   "to-see": {
    "text": "vedere",
-   "notes": { "it": "vedere è per caso, non si sceglie.", "de": "vedere = sehen · guardare = anschauen." }
+   "notes": { "it": "vedere è per caso, non si sceglie.", "de": "sehen; bewusst anschauen: guardare." }
   },
   "to-make": {
    "text": "fare",
@@ -33,10 +33,7 @@
     "de": "umgekehrt gebaut: Mi piace il caffè = Ich mag Kaffee."
    }
   },
-  "to-can": {
-   "text": "potere",
-   "notes": { "it": "posso entrare? · puoi ripeterlo? · può parlare più forte?" }
-  },
+  "to-can": { "text": "potere", "notes": { "it": "posso entrare? · puoi ripeterlo?" } },
   "to-wait": { "text": "aspettare", "notes": { "it": "aspettare fuori · aspettare una risposta." } },
   "to-want": {
    "text": "volere",
