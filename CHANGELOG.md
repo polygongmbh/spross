@@ -4,6 +4,19 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.3 — 2026-12-31
+
+Summary: Words you know well start teaching in your new language, Ukrainian gains its stress marks, Swahili phrases show adjective agreement, and new everyday words join in.
+Zusammenfassung: Fest gelernte Wörter erklären sich in deiner neuen Sprache, Ukrainisch zeigt seine Betonung, Swahili-Sätze zeigen Adjektivübereinstimmung und neue Alltagswörter kommen dazu.
+
+- Once a word is settled, its note now speaks the language you are learning.
+- Ukrainian now marks where the stress falls, across its words, dates, countries and clock.
+- The alphabet pages now also hint at Swahili and Ukrainian sounds.
+- New Swahili phrases in Qualities show adjectives agreeing with their nouns, from a good person to heavy bags.
+- More everyday words join in, from funny and a joke to boring and serious, and both and neither.
+- Adjusting your level now lives in the Box.
+- Words removed on one device now stay removed on the others.
+
 ## 11.2 — 2026-12-27
 
 Summary: The memory game grows: play countries, numbers and opposites, in any two languages and on bigger boards, now across the whole iPad.
