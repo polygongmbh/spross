@@ -264,6 +264,7 @@ class Catalog internal constructor(
             // language being explained, which every reader can read.
             // Null reader is the PROMPT side, where neither arm has anything to say.
             note = reader?.let { raw.notes[it] ?: raw.notes[lang] },
+            targetNote = reader?.let { raw.notes[lang] },
         )
 
     companion object {

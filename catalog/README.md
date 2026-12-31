@@ -321,6 +321,7 @@ Realization fields — only `text` is required:
   Key it by the FILE'S OWN language and it is the shared wording, which every reader falls to.
   Key it by another language and it is written for that reader alone, beating the shared one for them and reaching nobody else —
   so writing one is a promise to write it for every reader who needs it.
+  When both a reader-language note and a target-language note are authored, the card switches to the target-language note once the word has settled (`Realization.noteFor`).
   Which of the two to write, and what earns a note at all, is `areas/README.md`.
 
 ## Parked areas

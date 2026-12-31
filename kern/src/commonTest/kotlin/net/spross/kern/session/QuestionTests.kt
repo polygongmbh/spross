@@ -76,4 +76,14 @@ class QuestionTests {
         assertEquals(Question.Form.Sound, asking.question.prompt.form)
         assertEquals("kisu", TurnFixture.state(asking, TurnIntent.ShowPromptText).question.prompt.text)
     }
+
+    @Test
+    fun aSettledTurnShowsTheTargetLanguageNote() {
+        val noted = knife.copy(target = knife.target.copy(note = "Messer (de)", targetNote = "kisu kikali (sw)"))
+        assertEquals("Messer (de)", TurnFixture.opened(TurnFixture.recognize(noted)).question.closing.note)
+        assertEquals(
+            "kisu kikali (sw)",
+            TurnFixture.opened(TurnFixture.recognize(noted).copy(wordSettled = true)).question.closing.note,
+        )
+    }
 }

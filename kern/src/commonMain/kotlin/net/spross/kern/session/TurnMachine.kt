@@ -54,6 +54,7 @@ class TurnMachine(
         pool: ChoicePool,
         answer: TurnAnswer = TurnAnswer.Typed,
         cannotListen: Boolean = false,
+        wordSettled: Boolean = false,
     ): TurnState {
         val resolved = if (role.shape.typable) answer else TurnAnswer.Chosen
         val sharers = grading.sharers(card, role.shape, promptForm.text)
@@ -67,7 +68,7 @@ class TurnMachine(
         } else {
             null
         }
-        return opened(card, role, resolved, promptForm, firstExposure, arrived, nowEpochMillis, cannotListen, choices)
+        return opened(card, role, resolved, promptForm, firstExposure, arrived, nowEpochMillis, cannotListen, choices, wordSettled)
             .copy(sharers = sharers)
     }
 
@@ -81,6 +82,7 @@ class TurnMachine(
         nowEpochMillis: Long,
         cannotListen: Boolean,
         choices: TurnChoices?,
+        wordSettled: Boolean,
     ): TurnState = TurnState(
         card = card,
         role = role,
@@ -89,6 +91,7 @@ class TurnMachine(
         promptTag = promptForm.tag,
         firstExposure = firstExposure,
         arrived = arrived,
+        wordSettled = wordSettled,
         feedback = TurnFeedback.Neutral,
         revealed = false,
         pendingRating = null,

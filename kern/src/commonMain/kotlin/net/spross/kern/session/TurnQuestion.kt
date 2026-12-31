@@ -49,7 +49,7 @@ val TurnState.question: Question
                     forms = forms.rightForms,
                 )
             },
-            note = card.target.note,
+            note = card.target.noteFor(wordSettled),
         ),
         otherWord = otherWord,
     )

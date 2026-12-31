@@ -87,6 +87,28 @@ class DisplayTextTest {
         assertEquals(emptyList(), wordDetails(bound).sourceTeaches)
     }
 
+    @Test
+    fun noteForAndWordDetailsSwitchToTargetNoteOnceSettled() {
+        val withBoth = Realization("sw", "mji", note = "Stadt vs Großstadt", targetNote = "jiji = mji mkubwa")
+        assertEquals("Stadt vs Großstadt", withBoth.noteFor(settled = false))
+        assertEquals("jiji = mji mkubwa", withBoth.noteFor(settled = true))
+        val readerOnly = Realization("sw", "mboga", note = "Beilage")
+        assertEquals("Beilage", readerOnly.noteFor(settled = true))
+
+        val card = Card(
+            id = "city",
+            area = "city",
+            kind = CardKind.Noun,
+            emoji = null,
+            components = emptyList(),
+            seedIndex = 0,
+            source = Realization("de", "Stadt"),
+            target = withBoth,
+        )
+        assertEquals("Stadt vs Großstadt", wordDetails(card, settled = false).note)
+        assertEquals("jiji = mji mkubwa", wordDetails(card, settled = true).note)
+    }
+
     private fun realization(text: String, plural: String? = null) = Realization(
         lang = "de",
         text = text,

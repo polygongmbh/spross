@@ -64,7 +64,7 @@ data class WordDetails(
     val sourceTeaches: List<String> = emptyList(),
 )
 
-fun wordDetails(card: Card): WordDetails = WordDetails(
+fun wordDetails(card: Card, settled: Boolean = false): WordDetails = WordDetails(
     plural = pluralForm(card.target),
     nounClass = shownNounClass(card),
     alternates = alternates(
@@ -72,7 +72,7 @@ fun wordDetails(card: Card): WordDetails = WordDetails(
         shown = listOf(card.target.text),
         forms = card.target.forms.filterNot { FormDimension.Number in it.tag.dimensions },
     ),
-    note = card.target.note,
+    note = card.target.noteFor(settled),
     sourceTeaches = if (card.source.text.startsWith("-")) emptyList() else card.source.teaches,
 )
 

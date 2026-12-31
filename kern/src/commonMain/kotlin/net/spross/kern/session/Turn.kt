@@ -117,6 +117,8 @@ data class TurnState(
     val firstExposure: Boolean,
     /** A word past the growing bar is never slowed down by a write-out. */
     val arrived: Boolean,
+    /** Whether the word has cleared the settled stability bar (picks target-language notes). */
+    val wordSettled: Boolean = false,
     val feedback: TurnFeedback,
     /** The card carries the answer: a choice turn was answered, or the write-out stands. */
     val revealed: Boolean,

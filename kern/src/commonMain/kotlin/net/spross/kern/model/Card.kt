@@ -62,7 +62,12 @@ data class Realization(
      * that side's language is the one the learner already speaks.
      */
     val note: String? = null,
-)
+    /** Note written in [lang] itself, shown once the word has settled (`noteFor`). */
+    val targetNote: String? = null,
+) {
+    /** The note for this word: target-language once [settled] (if authored), else [note]. */
+    fun noteFor(settled: Boolean): String? = if (settled) targetNote ?: note else note
+}
 
 /**
  * Derived, language-symmetric card for one (source, target) profile.
