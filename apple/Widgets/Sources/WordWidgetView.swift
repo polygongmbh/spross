@@ -4,7 +4,7 @@ import UIKit
 
 /// Widget rendering. Self-contained styling — a widget extension does not link the
 /// app's design tokens, so the handful it needs are copied below from the canonical
-/// table (`App/Sources/Design/Theme.swift`).
+/// table (`apple/App/Sources/Design/Theme.swift`).
 struct WordWidgetView: View {
     let entry: WordEntry
     @Environment(\.widgetFamily) private var family
@@ -230,7 +230,7 @@ struct WordWidgetView: View {
 }
 
 // The widget target's palette, copied from the canonical table in
-// `App/Sources/Design/Theme.swift` because a widget extension links neither the app's
+// `apple/App/Sources/Design/Theme.swift` because a widget extension links neither the app's
 // design tokens nor Kotlin — kern's `PaletteParityTest` fails the fast gate when this
 // copy drifts from it. Both columns, resolved the way `Theme.swift` resolves them: a
 // home-screen widget follows the phone into dark mode like anything else on that screen.

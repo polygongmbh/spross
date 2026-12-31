@@ -1,10 +1,10 @@
 .DS_Store
 *.xcodeproj
 # xcodegen writes these from project.yml too, so project.yml is their one home
-App/Info.plist
-Widgets/Info.plist
-WatchWidgets/Info.plist
-Downloader/Info.plist
+apple/App/Info.plist
+apple/Widgets/Info.plist
+apple/WatchWidgets/Info.plist
+apple/Downloader/Info.plist
 *.entitlements
 DerivedData/
 xcuserdata/

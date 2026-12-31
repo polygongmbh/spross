@@ -31,7 +31,7 @@ Neighbors: the engine contract `../kern/README.md`, what the watch and widgets d
   so a widget rendered days after the app last ran shows the streak, flame and strip kern would show.
 - Who decodes how:
   the Android Glance widget links Kotlin and reads `WidgetSnapshotBuilder.decode`'s `WidgetSnapshotView`;
-  the iOS extension links no Kotlin and does the same lookup in `Widgets/Sources/WidgetSnapshot.swift`,
+  the iOS extension links no Kotlin and does the same lookup in `apple/Widgets/Sources/WidgetSnapshot.swift`,
   decoding `health` off the serialized case name and reading the flame's grade the snapshot carries per day,
   since it cannot ask the Kotlin enum;
   the watch is pure Swift.

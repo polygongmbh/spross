@@ -77,7 +77,7 @@ Per-pack share-alike status:
   The parser refuses a manifest whose maps do not cover what it credits.
 - **Credits derive from the shipped manifests**, never from a hand-kept list:
   `Catalog.audioCredits()` groups per (language, author, license) with per-file rows,
-  rendered by `App/Sources/Screens/CreditsView.swift` and `android/.../ui/AboutScreen.kt`
+  rendered by `apple/App/Sources/Screens/CreditsView.swift` and `android/.../ui/AboutScreen.kt`
   from that one API.
   A group expands to its recordings, each linking `File:<source>` on Commons
   through a small trailing link of its own, which is what answers the CC 4.0 term to link the licensed material;
@@ -133,7 +133,7 @@ It is synthesized and spoken **at the moment the card asks**, never written to a
 - Apple's System Voices: the macOS SLA confines their output to personal, non-commercial use.
   Live synthesis through `AVSpeechSynthesizer` is ordinary sanctioned API use;
   pre-rendering is not.
-  No synthesis-to-file API is referenced anywhere in `App/Sources/Audio/`.
+  No synthesis-to-file API is referenced anywhere in `apple/App/Sources/Audio/`.
 - iOS speaks only voices the user has installed, and has no Swahili voice at any quality,
   so an unrecorded Swahili word is silent.
 - Android pins Google's engine (`com.google.android.tts`, offline Swahili included)

@@ -95,7 +95,7 @@ Neither is optional once a build leaves the team.
 
 The Impressum carries the registry facts themselves —
 company, address, managing director, register entry, VAT id —
-in `App/Sources/Resources/Localizable.xcstrings` under `legal.*`.
+in `apple/App/Sources/Resources/Localizable.xcstrings` under `legal.*`.
 They are the same values the DSA trader declaration publishes on the App Store product page, so the two say one thing or they contradict each other.
 
 The page is `web/privacy.html`, served at `https://spross.net/privacy`;

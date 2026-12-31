@@ -71,12 +71,12 @@ import sys
 from sibling import load
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, 'App/Sources/Resources/Localizable.xcstrings')
+CATALOG = os.path.join(ROOT, 'apple/App/Sources/Resources/Localizable.xcstrings')
 # The watch app, the complication and the iOS widget: bundles that never see the app's
 # catalog, looked up by the snapshot's chrome language (docs/snapshots.md). Held to
 # the same formatting, translation and plural rules; the %@ twins, the --built diff and
 # the Android tables are the app catalog's alone.
-GLANCE = os.path.join(ROOT, 'Shared/Resources/Glance.xcstrings')
+GLANCE = os.path.join(ROOT, 'apple/Shared/Resources/Glance.xcstrings')
 LANGUAGES = ('de', 'en')
 # CLDR plural categories per chrome language. Both are one/other today; a
 # language with more (uk: one/few/many/other) brings its own list, and every

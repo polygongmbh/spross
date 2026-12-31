@@ -4,7 +4,7 @@
     scripts/android-icon.py            # rewrite the foregrounds and the plate color
     scripts/android-icon.py --check    # exit 1 if either has fallen behind the source
 
-The painted icon (`App/Resources/.../icon-1024.png`) is the one original; Android's
+The painted icon (`apple/App/Resources/.../icon-1024.png`) is the one original; Android's
 adaptive icon is a framing of it, not a second drawing. Two facts make the framing
 lossless: the artwork's plate is one flat color, and `ic_launcher_background` in
 `values/colors.xml` is written from that same color — so whatever a launcher's mask cuts
@@ -22,7 +22,7 @@ import sys
 from PIL import Image, ImageChops
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+SOURCE = ROOT / "apple/App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
 RES = ROOT / "android/src/main/res"
 COLORS = RES / "values/colors.xml"
 PLATE = re.compile(r'(<color name="ic_launcher_background">)#[0-9A-Fa-f]{8}(</color>)')

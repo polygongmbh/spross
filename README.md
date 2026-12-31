@@ -85,11 +85,12 @@ how it is signed and published is `docs/distribution.md`.
   answer normalizer, trainers, snapshot builders, store facade.
   Pure logic, time injected (`nowEpochMillis`/`tzId`), fully unit-tested.
   Engine contract: `kern/README.md`.
-- `App/` — SwiftUI app: design system (poster-derived theme), file-backed store
+- `apple/App/` — SwiftUI app: design system (poster-derived theme), file-backed store
   (one document per target language), screens (Home, Box and Settings as tabs;
   sessions and mini-games open over them).
   The only target that links the Kotlin framework.
-- `Shared/`, `Watch/`, `Widgets/`, `WatchWidgets/` — decode-only Swift surfaces
+- `apple/Downloader/` — fetches the App Store build's recordings, one pack per language
+- `apple/Shared/`, `apple/Watch/`, `apple/Widgets/`, `apple/WatchWidgets/` — decode-only Swift surfaces
   reading phone-built snapshots; no Kotlin linkage.
 - `android/` — Jetpack Compose app on the same engine;
   catalog bundled by a Gradle sync task.

@@ -1,7 +1,7 @@
 name: Spross
 options:
   bundleIdPrefix: net.spross
-  # why: the String Catalog (App/Sources/Resources/Localizable.xcstrings) is
+  # why: the String Catalog (apple/App/Sources/Resources/Localizable.xcstrings) is
   # authored with German as the development language; UI chrome renders in the
   # user's KNOWN language (de, or en until sw/uk UIs are authored).
   developmentLanguage: de
@@ -53,16 +53,16 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App/Sources
-      - App/Resources
-      - Shared/Sources
+      - apple/App/Sources
+      - apple/App/Resources
+      - apple/Shared/Sources
       - path: catalog
         type: folder
         buildPhase: resources
       # why: the required-reason API declaration is read off the bundle root, so
       # every shipped bundle carries its own — the app's does not cover the
       # widget or the watch app, which are separate bundles to App Store Connect.
-      - path: App/PrivacyInfo.xcprivacy
+      - path: apple/App/PrivacyInfo.xcprivacy
         buildPhase: resources
     dependencies:
       - target: SprossWidgets
@@ -89,7 +89,7 @@ targets:
           rm -rf "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/catalog/audio"
         basedOnDependencyAnalysis: false
     entitlements:
-      path: App/Spross.entitlements
+      path: apple/App/Spross.entitlements
       properties:
         com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
         # why: a challenge link (https://spross.net/c?<code>) opens the app;
@@ -101,14 +101,14 @@ targets:
     # key: the listening run is meant for a pocket, and one that stopped at the
     # lock screen would be a mode for staring at a phone that is speaking.
     info:
-      path: App/Info.plist
+      path: apple/App/Info.plist
       properties:
         # why: the shared base settings own the version — xcodegen's own default
         # would freeze this plist at 1.0 and win over MARKETING_VERSION.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIBackgroundModes: [audio]
-        # why: the sync screen scans another device's sign-in QR; German in App/Resources/InfoPlist.xcstrings.
+        # why: the sync screen scans another device's sign-in QR; German in apple/App/Resources/InfoPlist.xcstrings.
         NSCameraUsageDescription: Spross uses the camera to scan the sign-in code another of your devices shows.
         # why: the recordings arrive as Apple-hosted asset packs, one per language
         # (`RecordingPacks`); the downloader extension shares the app group to hand them over.
@@ -156,21 +156,21 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Widgets/Sources
-      - Shared/Sources/AppGroup.swift
-      - Shared/Sources/SnapshotGender.swift
-      - Shared/Sources/GlanceChrome.swift
-      - Shared/Sources/TextConcat.swift
-      - Shared/Sources/WidgetKind.swift
-      - Shared/Resources/Glance.xcstrings
-      - path: Widgets/PrivacyInfo.xcprivacy
+      - apple/Widgets/Sources
+      - apple/Shared/Sources/AppGroup.swift
+      - apple/Shared/Sources/SnapshotGender.swift
+      - apple/Shared/Sources/GlanceChrome.swift
+      - apple/Shared/Sources/TextConcat.swift
+      - apple/Shared/Sources/WidgetKind.swift
+      - apple/Shared/Resources/Glance.xcstrings
+      - path: apple/Widgets/PrivacyInfo.xcprivacy
         buildPhase: resources
     entitlements:
-      path: Widgets/SprossWidgets.entitlements
+      path: apple/Widgets/SprossWidgets.entitlements
       properties:
         com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
     info:
-      path: Widgets/Info.plist
+      path: apple/Widgets/Info.plist
       properties:
         CFBundleDisplayName: Spross
         # why: extensions must match the host app's version or the build warns
@@ -189,13 +189,13 @@ targets:
     type: extensionkit-extension
     platform: iOS
     sources:
-      - Downloader/Sources
+      - apple/Downloader/Sources
     entitlements:
-      path: Downloader/SprossDownloader.entitlements
+      path: apple/Downloader/SprossDownloader.entitlements
       properties:
         com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
     info:
-      path: Downloader/Info.plist
+      path: apple/Downloader/Info.plist
       properties:
         CFBundleDisplayName: Spross
         # why: extensions must match the host app's version or the build warns
@@ -213,19 +213,19 @@ targets:
     platform: watchOS
     deploymentTarget: "10.0"
     sources:
-      - Watch/Sources
-      - Watch/Resources
-      - Shared/Sources
-      - Shared/Resources/Glance.xcstrings
-      - path: Watch/Fixtures
+      - apple/Watch/Sources
+      - apple/Watch/Resources
+      - apple/Shared/Sources
+      - apple/Shared/Resources/Glance.xcstrings
+      - path: apple/Watch/Fixtures
         buildPhase: resources
-      - path: Watch/PrivacyInfo.xcprivacy
+      - path: apple/Watch/PrivacyInfo.xcprivacy
         buildPhase: resources
     dependencies:
       - target: SprossWatchWidgets
         embed: true
     entitlements:
-      path: Watch/SprossWatch.entitlements
+      path: apple/Watch/SprossWatch.entitlements
       properties:
         com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
     settings:
@@ -249,17 +249,17 @@ targets:
     platform: watchOS
     deploymentTarget: "10.0"
     sources:
-      - WatchWidgets/Sources
-      - Shared/Sources
-      - Shared/Resources/Glance.xcstrings
-      - path: WatchWidgets/PrivacyInfo.xcprivacy
+      - apple/WatchWidgets/Sources
+      - apple/Shared/Sources
+      - apple/Shared/Resources/Glance.xcstrings
+      - path: apple/WatchWidgets/PrivacyInfo.xcprivacy
         buildPhase: resources
     entitlements:
-      path: WatchWidgets/SprossWatchWidgets.entitlements
+      path: apple/WatchWidgets/SprossWatchWidgets.entitlements
       properties:
         com.apple.security.application-groups: ["$(APP_GROUP_ID)"]
     info:
-      path: WatchWidgets/Info.plist
+      path: apple/WatchWidgets/Info.plist
       properties:
         CFBundleDisplayName: Spross
         # why: extensions must match the host app's version or the build warns

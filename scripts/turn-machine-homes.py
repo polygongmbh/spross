@@ -65,7 +65,7 @@ def survey(root):
             if REDUCE.search(text):
                 machines.add(stem(name))
     for layer, sub, ext, pattern in (("android", "android/src/main", ".kt", r"Flow\.kt$"),
-                                     ("ios", "App/Sources", ".swift", r"(View|Face)(\+\w+)?\.swift$")):
+                                     ("ios", "apple/App/Sources", ".swift", r"(View|Face)(\+\w+)?\.swift$")):
         for name, path in sources(root, sub, ext):
             if re.search(pattern, name):
                 text = read(path)

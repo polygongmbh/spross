@@ -8,7 +8,7 @@ The repo carries no `LICENSE` file, so it grants nobody anything —
 the code is readable on GitHub and reserved in full.
 "Free and open" is a plan until that file exists.
 The rights holder is Polygon GmbH, the same entity the Impressum names
-(`App/Sources/Resources/Localizable.xcstrings`, `legal.*`).
+(`apple/App/Sources/Resources/Localizable.xcstrings`, `legal.*`).
 
 ## What the choice has to survive
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Watch design tokens — the dark column of the canonical table in
-// `App/Sources/Design/Theme.swift`, copied because the watch target links neither the
+// `apple/App/Sources/Design/Theme.swift`, copied because the watch target links neither the
 // app's design tokens nor Kotlin. kern's `PaletteParityTest` fails the fast gate when
 // this copy drifts from it. watchOS renders on black, so only the dark set is needed.
 

@@ -11,7 +11,7 @@ import java.util.Locale
  *
  * The two tables live beside this file ([ChromeDe], [ChromeEn]) and are GENERATED from
  * the iOS String Catalog by `scripts/chrome.py` — the words themselves are never written
- * here. A new field is worded in `App/Sources/Resources/Localizable.xcstrings` and declared
+ * here. A new field is worded in `apple/App/Sources/Resources/Localizable.xcstrings` and declared
  * below under the name its key camelCases to (`box.card.due` → `boxCardDue`), which is the
  * whole of the binding; a pre-commit check keeps the two in step, so the same surface
  * cannot read differently on the two phones.

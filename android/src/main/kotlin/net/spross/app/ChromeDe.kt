@@ -3,7 +3,7 @@ package net.spross.app
 /**
  * The German chrome table.
  *
- * GENERATED from App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
+ * GENERATED from apple/App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
  * do not edit. Change the wording in the String Catalog, run `scripts/chrome.py --fix`,
  * and both phones say the same sentence by construction.
  */

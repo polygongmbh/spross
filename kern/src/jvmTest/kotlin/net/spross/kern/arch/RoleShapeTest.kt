@@ -45,8 +45,8 @@ class RoleShapeTest {
 private const val MAPPING = "kern/src/commonMain/kotlin/net/spross/kern/model/Presentation.kt"
 
 private val ROOTS = listOf(
-    "kern/src/commonMain", "App/Sources", "android/src/main", "Watch/Sources",
-    "Widgets/Sources", "WatchWidgets/Sources", "Shared/Sources",
+    "kern/src/commonMain", "apple/App/Sources", "android/src/main", "apple/Watch/Sources",
+    "apple/Widgets/Sources", "apple/WatchWidgets/Sources", "apple/Shared/Sources",
 )
 
 /** A role named by its type, as Kotlin and Swift both spell it. */

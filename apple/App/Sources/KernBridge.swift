@@ -27,7 +27,7 @@ extension KotlinInstant {
 // editing one, and Kotlin/Native shares objects between threads freely. Saying
 // so lets the box be encoded off the main actor while the model still holds it
 // — encoding walks every schedule and every review ever logged, and that is not
-// work a tap should wait on (`App/Sources/Store/BoxStore.swift`).
+// work a tap should wait on (`apple/App/Sources/Store/BoxStore.swift`).
 extension BoxState: @retroactive @unchecked Sendable {}
 // The store and one language's box in it: values kern hands over, read off the actor
 // that holds them and opened on a background task.

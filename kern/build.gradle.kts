@@ -82,12 +82,12 @@ tasks.named<Test>("jvmTest") {
     // BOTH app trees whole, which is why these are the roots rather than the design and ui
     // packages the palette check alone would need.
     inputs.files(
-        rootProject.fileTree("App/Sources"),
+        rootProject.fileTree("apple/App/Sources"),
         rootProject.fileTree("android/src/main"),
-        rootProject.fileTree("Shared/Sources"),
-        rootProject.fileTree("Watch/Sources"),
-        rootProject.fileTree("Widgets/Sources"),
-        rootProject.fileTree("WatchWidgets/Sources"),
+        rootProject.fileTree("apple/Shared/Sources"),
+        rootProject.fileTree("apple/Watch/Sources"),
+        rootProject.fileTree("apple/Widgets/Sources"),
+        rootProject.fileTree("apple/WatchWidgets/Sources"),
         rootProject.fileTree("catalog") { exclude("audio/**") },
         rootProject.file("web/site.css"),
         rootProject.file("marketing/print/print.css"),

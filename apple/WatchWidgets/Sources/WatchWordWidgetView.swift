@@ -72,7 +72,7 @@ struct WatchWordWidgetView: View {
     }
 }
 
-// Article tints, copied from the canonical table in `App/Sources/Design/Theme.swift` —
+// Article tints, copied from the canonical table in `apple/App/Sources/Design/Theme.swift` —
 // kern's `PaletteParityTest` fails the fast gate when this copy drifts from it. A
 // complication extension links neither the app's design tokens nor the watch app's.
 private extension Color {

@@ -5,7 +5,7 @@ Neighbors: the engine contract `../kern/README.md`, what may run when `performan
 - Only the app target links Kotlin; the widgets, the watch and its complications decode snapshots in plain Swift (`snapshots.md`).
 - UI-crossing Kotlin types are data classes, so Swift sees value equality.
 - Kotlin `Int` surfaces as `Int32`, and `Date` crosses as epoch milliseconds:
-  `App/Sources/KernBridge.swift` bridges both, never a call site.
+  `apple/App/Sources/KernBridge.swift` bridges both, never a call site.
 - Engine boundary time is `nowEpochMillis: Long` + `tzId: String`,
   since kotlinx-datetime has no Swift `Date` bridging; `Instant` and `TimeZone` are constructed inside.
   The time zone is the device's current one, per call,

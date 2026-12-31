@@ -52,7 +52,7 @@ cp web/app/src/jsMain/resources/* "$SITE/"
 cp "$DIST/spross-web.js" "$SITE/"
 python3 web/app/pack.py "$SITE/catalog.json"
 # why: the app's own bytes, as the marketing site's drill plays them (scripts/build-web.sh).
-cp App/Resources/Sounds/*.wav "$SITE/sounds/"
+cp apple/App/Resources/Sounds/*.wav "$SITE/sounds/"
 ln -s "$(pwd)/catalog/audio" "$SITE/catalog/audio"
 echo "$SITE ready"
 

@@ -29,7 +29,7 @@ ASSETS = ROOT / "assets"
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 URL = "https://spross.net"
-ICON = REPO / "App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+ICON = REPO / "apple/App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
 
 # Trim sizes in mm. A5/A6 halve A4 exactly (148.5 / 105 x 148.5) so a cut sheet leaves
 # no waste; that is 0.5mm over nominal ISO, well inside hand-cut tolerance.

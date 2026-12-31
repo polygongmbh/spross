@@ -2,7 +2,7 @@
 """The card faces may not mint their own spacing, type size or reserve.
 
 Every prompt card on either phone is one composition of shared primitives, and the
-numbers it is built from live in the two token tables — `App/Sources/Design/Theme.swift`
+numbers it is built from live in the two token tables — `apple/App/Sources/Design/Theme.swift`
 and `android/.../ui/Theme.kt`. A raw pt/dp/sp number inside a card file is how a second
 layout gets born — every divergence so far was a sibling file's near-identical code cut fresh.
 
@@ -28,7 +28,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CANON = "App/Sources/Design/Theme.swift"
+CANON = "apple/App/Sources/Design/Theme.swift"
 DROID = "android/src/main/kotlin/net/spross/app/ui/Theme.kt"
 
 # A card FACE is the surface a question is asked on; a card BODY is every other UI file —
@@ -36,8 +36,8 @@ DROID = "android/src/main/kotlin/net/spross/app/ui/Theme.kt"
 # Only a face owes the primitives — everything else is already inside one or beside it.
 # Faces are named by hand, being no property of the filesystem; bodies are derived,
 # so a new UI file is scanned from its first commit.
-IOS_UI = ("App/Sources/Design", "App/Sources/Screens")
-IOS_FACES = ["App/Sources/Design/QuestionCardView.swift", "App/Sources/Design/QuestionCardView+Review.swift"]
+IOS_UI = ("apple/App/Sources/Design", "apple/App/Sources/Screens")
+IOS_FACES = ["apple/App/Sources/Design/QuestionCardView.swift", "apple/App/Sources/Design/QuestionCardView+Review.swift"]
 DROID_UI = "android/src/main/kotlin/net/spross/app/ui/"
 DROID_FACES = [DROID_UI + n for n in ("CardFace.kt", "QuestionCard.kt", "QuestionCardReview.kt")]
 # The token tables themselves (CANON on iOS): their own declarations are the numbers the rules look for.

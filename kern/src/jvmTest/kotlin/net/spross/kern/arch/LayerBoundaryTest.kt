@@ -65,8 +65,8 @@ class LayerBoundaryTest {
 // ---------------------------------------------------------------- the scan
 
 private val PLATFORM_ROOTS = listOf(
-    "App/Sources", "android/src/main", "Watch/Sources",
-    "Widgets/Sources", "WatchWidgets/Sources", "Shared/Sources",
+    "apple/App/Sources", "android/src/main", "apple/Watch/Sources",
+    "apple/Widgets/Sources", "apple/WatchWidgets/Sources", "apple/Shared/Sources",
 )
 
 private const val KERN = "kern/src/commonMain"

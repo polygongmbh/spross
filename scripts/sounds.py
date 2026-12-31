@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Synthesize the review-loop feedback sounds and the finish-screen cheer.
 
-    scripts/sounds.py            # (re)write App/Resources/Sounds/*.wav
+    scripts/sounds.py            # (re)write apple/App/Resources/Sounds/*.wav
 
 The app must NOT use Apple's built-in UISounds ids: on Taptic iPhones those
 ids drag the system alert haptic along with them, and it cannot be suppressed
 per call. Bundled files play silent to the touch, so the sounds are ours to
-author — see App/Sources/Design/Sounds.swift.
+author — see apple/App/Sources/Design/Sounds.swift.
 
 Design grammar, from how the space already trains people:
   correct — ASCENDING major third; the standard positive confirmation
@@ -43,7 +43,7 @@ kern's `Chime` (`kern/.../catalog/Playback.kt`), applied at playback on both pla
 so a level is retuned there without re-rendering. Each `Chime` level is set against
 the file's loudness, so after a re-tune re-measure and move it by the difference:
 
-    ffmpeg -i App/Resources/Sounds/correct.wav \
+    ffmpeg -i apple/App/Resources/Sounds/correct.wav \
       -af 'adelay=500|500,apad=pad_dur=0.5,ebur128=peak=none' -f null -   # read `I:`
 
 (the padding is not decoration: R128 integrates 400 ms blocks, and a tenth-of-a-second file
@@ -55,7 +55,7 @@ import struct
 import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(ROOT, 'App/Resources/Sounds')
+OUT_DIR = os.path.join(ROOT, 'apple/App/Resources/Sounds')
 
 SAMPLE_RATE = 44100
 END_FADE = 0.005     # s — no click when the tail is truncated by the buffer

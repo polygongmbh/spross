@@ -26,7 +26,7 @@ const ADVANCE_GRACE_MS = 350;
 const $ = (id) => document.getElementById(id);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// The app's own review-loop chimes (App/Resources/Sounds, scripts/sounds.py):
+// The app's own review-loop chimes (apple/App/Resources/Sounds, scripts/sounds.py):
 // correct = ascending major third, wrong = descending minor third,
 // reveal = one neutral note, cheer = the correct interval up to the octave.
 const CHIMES = Object.fromEntries(

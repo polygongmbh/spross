@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, 'App/Sources/Resources/Localizable.xcstrings')
+CATALOG = os.path.join(ROOT, 'apple/App/Sources/Resources/Localizable.xcstrings')
 ANDROID = os.path.join(ROOT, 'android/src/main/kotlin/net/spross/app')
 STRUCT = os.path.join(ANDROID, 'Chrome.kt')
 TABLES = {'de': os.path.join(ANDROID, 'ChromeDe.kt'),
@@ -44,7 +44,7 @@ HEADER = '''package net.spross.app
 /**
  * The %(name)s chrome table.%(fallback)s
  *
- * GENERATED from App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
+ * GENERATED from apple/App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
  * do not edit. Change the wording in the String Catalog, run `scripts/chrome.py --fix`,
  * and both phones say the same sentence by construction.
  */

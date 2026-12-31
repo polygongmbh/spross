@@ -52,9 +52,9 @@ class PaletteParityTest {
 }
 
 private const val CANON = "kern/src/commonMain/kotlin/net/spross/kern/design/Palette.kt"
-private const val WATCH = "Watch/Sources/WatchTheme.swift"
-private const val WIDGET = "Widgets/Sources/WordWidgetView.swift"
-private const val WATCH_WIDGET = "WatchWidgets/Sources/WatchWordWidgetView.swift"
+private const val WATCH = "apple/Watch/Sources/WatchTheme.swift"
+private const val WIDGET = "apple/Widgets/Sources/WordWidgetView.swift"
+private const val WATCH_WIDGET = "apple/WatchWidgets/Sources/WatchWordWidgetView.swift"
 private const val SITE = "web/site.css"
 private const val PRINT = "marketing/print/print.css"
 private const val ANDROID_COLORS = "android/src/main/res/values/colors.xml"

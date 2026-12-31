@@ -1,7 +1,7 @@
 import Foundation
 
 /// The locale the watch, the complication and the iOS widget write their chrome in
-/// (`Shared/Resources/Glance.xcstrings`, table `Glance`).
+/// (`apple/Shared/Resources/Glance.xcstrings`, table `Glance`).
 ///
 /// These bundles never see the app's model, so they follow the snapshot's
 /// `chromeLanguage` — kern's answer, the one the phone's own chrome follows — and set

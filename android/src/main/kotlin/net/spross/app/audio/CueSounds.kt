@@ -13,7 +13,7 @@ import net.spross.kern.session.ToneKind
  * round or a new record earns. Every run in the app — cards, the letter drill, the trainer — sounds
  * through this one pool.
  *
- * The clips are the very files iOS plays (`App/Resources/Sounds/`, authored by
+ * The clips are the very files iOS plays (`apple/App/Resources/Sounds/`, authored by
  * `scripts/sounds.py` and synced into the APK by android/build.gradle.kts), so the
  * grammar the script describes — ascending third for correct, descending for wrong, one
  * neutral note for reveal — is heard identically on both platforms and re-tuning it

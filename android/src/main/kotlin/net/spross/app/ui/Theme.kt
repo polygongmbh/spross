@@ -122,7 +122,7 @@ private fun TextStyle.rounded(weight: FontWeight? = null, size: TextUnit? = null
  * the Android cut read denser and paler than the iOS one at the same palette: its two
  * workhorses were 14 sp and 16 sp Regular where the canonical ramp sets body and headline
  * a size up. The point sizes are Android's own — only the ROLE mapping is shared, and the
- * numbers themselves live in `App/Sources/Design/Theme.swift` for the iOS cut.
+ * numbers themselves live in `apple/App/Sources/Design/Theme.swift` for the iOS cut.
  *
  * Built on first composition rather than on class load, so a plain JVM unit test can read
  * the token tables in this file without a type ramp being raised behind it.

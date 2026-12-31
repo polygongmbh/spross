@@ -5,7 +5,7 @@ package net.spross.app
  *
  * Also the one every source without chrome of its own falls back to ([Chrome.forSource]).
  *
- * GENERATED from App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
+ * GENERATED from apple/App/Sources/Resources/Localizable.xcstrings by scripts/chrome.py —
  * do not edit. Change the wording in the String Catalog, run `scripts/chrome.py --fix`,
  * and both phones say the same sentence by construction.
  */

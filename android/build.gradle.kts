@@ -139,7 +139,7 @@ androidComponents {
         // because that is where the script has always put them, and CueSounds plays those
         // very bytes so a re-tune by ear reaches both platforms at once.
         val syncSounds = tasks.register<SyncAssetsTask>("sync${variantName}SoundAssets") {
-            sourceDir.from(rootProject.layout.projectDirectory.dir("App/Resources/Sounds"))
+            sourceDir.from(rootProject.layout.projectDirectory.dir("apple/App/Resources/Sounds"))
             subdir.set("sounds")
         }
         assets?.addGeneratedSourceDirectory(syncSounds, SyncAssetsTask::outputDir)

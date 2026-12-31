@@ -116,7 +116,7 @@ echo "Gates…"
 # The pre-commit hook's text lints run only on a clone that set hooksPath —
 # so a release is where their absence would otherwise first show.
 python3 scripts/catalog-format.py --check >/dev/null
-python3 scripts/strings.py --check-format App/Sources/Resources/Localizable.xcstrings
+python3 scripts/strings.py --check-format apple/App/Sources/Resources/Localizable.xcstrings
 python3 scripts/chrome.py >/dev/null
 python3 scripts/card-parity.py --check
 python3 scripts/doc-header.py --check
