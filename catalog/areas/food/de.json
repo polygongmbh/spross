@@ -14,7 +14,7 @@
   "meat": { "text": "Fleisch", "grammar": { "article": "das" } },
   "fish": { "text": "Fisch", "forms": { "pl": "die Fische" }, "grammar": { "article": "der" } },
   "chicken": { "text": "Hähnchen", "grammar": { "article": "das", "plural": "=" } },
-  "fruit": { "text": "Obst", "grammar": { "article": "das" } },
+  "fruit": { "text": "Obst", "teaches": ["Frucht"], "grammar": { "article": "das" } },
   "vegetable": { "text": "Gemüse", "grammar": { "article": "das" } },
   "potato": { "text": "Kartoffel", "forms": { "pl": "die Kartoffeln" }, "grammar": { "article": "die" } },
   "onion": { "text": "Zwiebel", "forms": { "pl": "die Zwiebeln" }, "grammar": { "article": "die" } },
