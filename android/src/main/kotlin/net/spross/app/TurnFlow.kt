@@ -240,6 +240,7 @@ fun AppModel.newTurn(
             pool = ChoicePool.of(state, languages),
             answer = ui.turnAnswer,
             cannotListen = ui.cannotListen,
+            wordSettled = ui.settled,
         ),
         nowMillis = { System.currentTimeMillis() },
         onAnswer = { answer -> answerCurrent(answer.grade, answer.sharers) },

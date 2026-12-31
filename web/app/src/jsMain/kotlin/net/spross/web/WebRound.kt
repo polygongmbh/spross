@@ -161,6 +161,7 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
         val audible = target in app.voices ||
             app.saying(card.target.lang, card.target.text, null).recordingPath != null
         val role = presentationRole(count, arrived, audible)
+        val settled = BoxEngine.hasSettled(box, card.id)
         val m = TurnMachine(grader, words, meanings)
         machine = m
         turn = m.begin(
@@ -171,8 +172,9 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
             arrived = arrived,
             nowEpochMillis = nowMillis.toLong(),
             pool = ChoicePool.of(box, app.catalog.languages),
-            answer = turnAnswer(card.id, count, BoxEngine.hasSettled(box, card.id)),
+            answer = turnAnswer(card.id, count, settled),
             cannotListen = run.cannotListen,
+            wordSettled = settled,
         )
     }
 

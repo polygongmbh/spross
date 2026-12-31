@@ -29,6 +29,8 @@ data class SessionUi(
     val firstExposure: Boolean = false,
     /** A word that already sticks is never slowed down by a write-out. */
     val arrived: Boolean = false,
+    /** Whether the word has cleared the settled bar (picks target-language notes). */
+    val settled: Boolean = false,
     /** The learner said they cannot listen this run: a card asked by ear starts in writing. */
     val cannotListen: Boolean = false,
     /** Which face carries the picture; null when the word has none. */
@@ -99,19 +101,21 @@ internal fun AppModel.sessionUiFor(active: SessionRunState): SessionUi {
     } else {
         val count = state.scheduling[card.id]?.reviewCount ?: 0
         val arrived = hasArrived(card.id)
+        val settled = hasSettled(card.id)
         val role = presentationRole(count, arrived, audible(card))
         val promptForm = turnPrompt(card, role, count, arrived)
         SessionUi(
             card = card,
             role = role,
             promptForm = promptForm,
-            turnAnswer = turnAnswer(card.id, count, hasSettled(card.id)),
+            turnAnswer = turnAnswer(card.id, count, settled),
             // The two facts the turn's write-out rule is decided on, read where the
             // count already is: a word being taught is written once as it is met,
             // and one past the growing bar is
             // never slowed down.
             firstExposure = count == 0,
             arrived = arrived,
+            settled = settled,
             cannotListen = active.cannotListen,
             emojiCue = card.emoji?.let { emojiCue(role, arrived) },
             segments = active.segments,

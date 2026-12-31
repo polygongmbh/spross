@@ -70,7 +70,7 @@ struct BoxCardRow: View {
     }
 
     private var wordCard: WordCard {
-        let details = SprossKern.wordDetails(card: card)
+        let details = SprossKern.wordDetails(card: card, settled: model.hasSettled(card.id))
         let grammar = CardDisplay.grammarLine(plural: details.plural, nounClass: details.nounClass, locale: locale)
         let alternates = CardDisplay.alsoLine(details.alternates, locale: locale)
         let note = details.note

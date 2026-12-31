@@ -62,13 +62,18 @@ extension AppModel {
         return BoxEngine.shared.hasArrived(state: box, cardId: cardID)
     }
 
+    /// Whether this card has cleared the settled bar (`Statistics.hasSettled`).
+    func hasSettled(_ cardID: String) -> Bool {
+        guard let box else { return false }
+        return BoxEngine.shared.hasSettled(state: box, cardId: cardID)
+    }
+
     /// Whether a produce or hear review of this card is typed or recalled: a word past the
     /// settled bar is typed only every other time (contract §3).
     func turnAnswer(for cardID: String) -> TurnAnswer {
-        let settled = box.map { BoxEngine.shared.hasSettled(state: $0, cardId: cardID) } ?? false
-        return SprossKern.turnAnswer(cardId: cardID,
-                                        reviewCount: Int32(scheduling(for: cardID)?.reviewCount ?? 0),
-                                        settled: settled)
+        SprossKern.turnAnswer(cardId: cardID,
+                              reviewCount: Int32(scheduling(for: cardID)?.reviewCount ?? 0),
+                              settled: hasSettled(cardID))
     }
 
     /// One card's standing, asked by name rather than found in the whole box's `growth`.

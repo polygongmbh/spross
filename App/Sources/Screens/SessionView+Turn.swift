@@ -181,7 +181,8 @@ extension SessionView {
                              nowEpochMillis: Date().epochMillis,
                              pool: ChoicePool.companion.of(state: box, languages: model.catalog?.languages ?? [:]),
                              answer: model.turnAnswer(for: card.id),
-                             cannotListen: model.sessionCannotListen)
+                             cannotListen: model.sessionCannotListen,
+                             wordSettled: model.hasSettled(card.id))
         startRecallPause()
     }
 
