@@ -140,7 +140,16 @@
   "sharp": {
    "text": "-kali",
    "forms": { "1": "mkali", "2": "wakali", "4": "mikali", "6": "makali", "7": "kikali", "8": "vikali" },
-   "notes": { "sw": "mtu mkali · sauti kali", "de": "gilt auch für Menschen (streng): mwalimu mkali." }
+   "notes": {
+    "sw": "kisu kikali · mtu mkali · sauti kali",
+    "de": "auch streng (mtu mkali) oder laut/schrill (sauti kali).",
+    "en": "also strict (mtu mkali) or harsh/loud (sauti kali).",
+    "eo": "ankaŭ severa (mtu mkali) aŭ akra/laŭta (sauti kali).",
+    "es": "también estricto (mtu mkali) o fuerte/estridente (sauti kali).",
+    "fr": "aussi sévère (mtu mkali) ou fort/strident (sauti kali).",
+    "it": "anche severo (mtu mkali) o forte/stridulo (sauti kali).",
+    "uk": "також суворий (mtu mkali) або різкий/гучний (sauti kali)."
+   }
   },
   "other": {
    "text": "-ingine",
