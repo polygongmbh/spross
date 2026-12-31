@@ -62,10 +62,7 @@ data class WordDetails(
     val alternates: List<Alternate> = emptyList(),
     val note: String? = null,
     val sourceTeaches: List<String> = emptyList(),
-) {
-    val hasAnything: Boolean
-        get() = plural != null || nounClass != null || alternates.isNotEmpty() || note != null || sourceTeaches.isNotEmpty()
-}
+)
 
 fun wordDetails(card: Card): WordDetails = WordDetails(
     plural = pluralForm(card.target),
