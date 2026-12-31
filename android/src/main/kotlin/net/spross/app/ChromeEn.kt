@@ -117,9 +117,9 @@ internal object ChromeEn : Chrome {
     override val reminderBodyDue = "%d words are ready for you."
     override val reminderBodyFresh = "Ready to sow some %s?"
     override val reminderTitleLastCall = listOf(
+        "One %s round keeps the fire alive!",
         "Last chance for your streak!",
         "Your flame is flickering!",
-        "One %s round keeps the fire alive!",
     )
     override val creditsTitle = "Legal & Licenses"
     override val creditsRecordings = "%d recordings"
@@ -478,8 +478,8 @@ internal object ChromeEn : Chrome {
         "Plant a few new words!",
     )
     override val headlineStreak = listOf(
-        "Keep up your %s streak!",
         "Feed the flame today!",
+        "Keep up your %s streak!",
         "Stay on track with %s!",
     )
     override val homeTallySomeCards = "A few cards for you."

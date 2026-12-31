@@ -115,8 +115,8 @@ internal object ChromeDe : Chrome {
     override val reminderBodyDue = "%d Wörter sind startklar für dich."
     override val reminderBodyFresh = "Bereit, ein paar Wörter zu säen?"
     override val reminderTitleLastCall = listOf(
-        "Schau noch fix vorbei für %s!",
         "Eine kurze Runde %s geht noch!",
+        "Schau noch fix vorbei für %s!",
         "Noch kurz Zeit, bevor der Tag rum ist?",
     )
     override val creditsTitle = "Impressum & Lizenzen"

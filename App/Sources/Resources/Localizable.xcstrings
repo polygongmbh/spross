@@ -3558,7 +3558,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep up your %@ streak!"
+            "value" : "Feed the flame today!"
           }
         }
       }
@@ -3574,7 +3574,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feed the flame today!"
+            "value" : "Keep up your %@ streak!"
           }
         }
       }
@@ -6187,6 +6187,23 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Eine kurze Runde %@ geht noch!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One %@ round keeps the fire alive!"
+          }
+        }
+      }
+    },
+    "reminder.title.lastCall.1" : {
+      "comment" : "Title of a practice reminder on the day a miss would end the streak; %@ = target language name (optional)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "Schau noch fix vorbei für %@!"
           }
         },
@@ -6194,23 +6211,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last chance for your streak!"
-          }
-        }
-      }
-    },
-    "reminder.title.lastCall.1" : {
-      "comment" : "Title of a practice reminder on the day a miss would end the streak; %@ = target language name",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine kurze Runde %@ geht noch!"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your flame is flickering!"
           }
         }
       }
@@ -6227,7 +6227,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One %@ round keeps the fire alive!"
+            "value" : "Your flame is flickering!"
           }
         }
       }
