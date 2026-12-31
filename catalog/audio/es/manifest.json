@@ -1340,6 +1340,18 @@
       "sha256": "2256e2817a97c3ce10dd72ed05c9be8af0938aaa064c8327efc2c5535fd568ff",
       "source": "LL-Q1321 (spa)-Emanuelps27-abuelos.wav"
     },
+    "aburrido": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/aburrido.mp3",
+      "gain": 3.3,
+      "gate": -71.9,
+      "lead": 260,
+      "matches": "aburrido",
+      "mos": 3.21,
+      "pesq": 2.16,
+      "sha256": "9c9da5c66463741c7f60707b652d9f3592861199d693f144b967e68e93a16aa4",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-aburrido.wav"
+    },
     "aceite": {
       "author": "Millars",
       "file": "words/aceite.mp3",
@@ -3078,6 +3090,18 @@
       "pesq": 2.6,
       "sha256": "75b4dca03db45c45655febf6e6cdcb45bf97b59b2e433c96f8afedba3d72ce49",
       "source": "LL-Q1321 (spa)-AdrianAbdulBaha-chico.wav"
+    },
+    "chiste": {
+      "author": "AdrianAbdulBaha",
+      "file": "words/chiste.mp3",
+      "gain": 5.3,
+      "gate": -70.7,
+      "lead": 230,
+      "matches": "chiste",
+      "mos": 3.09,
+      "pesq": 1.88,
+      "sha256": "3ccbaad670ec49b3bb1e186f821d787a5e788bfee467482c6e81ddede6b57f94",
+      "source": "LL-Q1321 (spa)-AdrianAbdulBaha-chiste.wav"
     },
     "cielo": {
       "author": "Rodelar",

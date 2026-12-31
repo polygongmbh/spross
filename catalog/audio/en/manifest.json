@@ -1801,6 +1801,19 @@
       "sha256": "c8e51a35e3442777a405767a3d63255ca9bb0a287525ee73f0f0270bf4189bf5",
       "source": "En-us-arrive.ogg"
     },
+    "arteries": {
+      "author": "Wodencafe",
+      "cap": 1.8,
+      "file": "words/arteries.mp3",
+      "gain": 6.6,
+      "gate": -63.8,
+      "lead": 190,
+      "matches": "arteries",
+      "mos": 2.68,
+      "pesq": 2.64,
+      "sha256": "4ab5a12324fe547aa00b2f36d8413f1685752dc705dbd57dbf2de03cf15fca23",
+      "source": "LL-Q1860 (eng)-Wodencafe-arteries.wav"
+    },
     "artery": {
       "author": "Dvortygirl",
       "file": "words/artery.mp3",
@@ -1835,6 +1848,18 @@
       "pesq": 3.76,
       "sha256": "eb44887aefc970af53589ff048d377531e20ef4fa78742168463632d1dc09ff0",
       "source": "En-us-aunt.ogg"
+    },
+    "authorities": {
+      "author": "Wodencafe",
+      "file": "words/authorities.mp3",
+      "gain": 8.5,
+      "gate": -71.8,
+      "lead": 190,
+      "matches": "authorities",
+      "mos": 3.27,
+      "pesq": 2.78,
+      "sha256": "c114978661b3e444293fd8ba9df5e973de273f42fe8022ca936cf5a9a3783285",
+      "source": "LL-Q1860 (eng)-Wodencafe-authorities.wav"
     },
     "authority": {
       "author": "Dvortygirl",
@@ -2461,6 +2486,18 @@
       "sha256": "f5709472bd07d1c58c057ebf4853b4250c7f0ce9dcc205298d6cbedafe6efc12",
       "source": "En-us-border.ogg"
     },
+    "boring": {
+      "author": "Dvortygirl",
+      "file": "words/boring.mp3",
+      "gain": -2.9,
+      "gate": -61.0,
+      "lead": 270,
+      "matches": "boring",
+      "mos": 2.62,
+      "pesq": 3.55,
+      "sha256": "f2f2149c2432554e3c3ba0d6808d551ccdb8bb3d2ce1a2d5cbd1c858270ebcc0",
+      "source": "En-us-boring.ogg"
+    },
     "boss": {
       "author": "Dvortygirl",
       "file": "words/boss.mp3",
@@ -2471,6 +2508,18 @@
       "pesq": 3.92,
       "sha256": "c29b99e41ae776b159f1d2efb4abfafc8a83def0ef8e56d12c9bbf6e5d5bed4c",
       "source": "En-us-boss.ogg"
+    },
+    "both": {
+      "author": "Dvortygirl",
+      "file": "words/both.mp3",
+      "gain": 2.4,
+      "gate": -69.1,
+      "lead": 50,
+      "matches": "both",
+      "mos": 2.72,
+      "pesq": 3.6,
+      "sha256": "7c874f4f8214969e23ea2de5cc0f566f4ae772114f51eda8d4adc9ab42bd72f4",
+      "source": "En-us-both.ogg"
     },
     "bowl": {
       "author": "Dvortygirl",
@@ -3637,6 +3686,18 @@
       "pesq": 3.61,
       "sha256": "276d09769e1d7c4c0a41451659031a0fbf5a1f9cec81535aab81b9f3823e9e2b",
       "source": "LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-cough.wav"
+    },
+    "countries": {
+      "author": "Dvortygirl",
+      "file": "words/countries.mp3",
+      "gain": 1.2,
+      "gate": -62.7,
+      "lead": 290,
+      "matches": "countries",
+      "mos": 2.95,
+      "pesq": 3.22,
+      "sha256": "a47794ef52d67a94ef10c62dd9144655f2d94bc872f3b11664abc9871b78260c",
+      "source": "En-us-countries.ogg"
     },
     "country": {
       "author": "Wodencafe",
@@ -5406,6 +5467,18 @@
       "sha256": "5de99c2d3e6dd2b5c416850acedce2493b5757bbf3fc49e0c0e4748af393e6df",
       "source": "LL-Q1860 (eng)-Wodencafe-funeral.wav"
     },
+    "funny": {
+      "author": "Dvortygirl",
+      "file": "words/funny.mp3",
+      "gain": 0.4,
+      "gate": -60.3,
+      "lead": 30,
+      "matches": "funny",
+      "mos": 2.88,
+      "pesq": 3.67,
+      "sha256": "530fd832f03822b64b4db39e491a26f0f472705b33dbe61bd62473cc657b09b2",
+      "source": "En-us-funny.ogg"
+    },
     "furniture": {
       "author": "Dvortygirl",
       "file": "words/furniture.mp3",
@@ -6830,6 +6903,18 @@
       "sha256": "a1f76cd31dad5b9f2034d3699fbb46f3c7f4cdcbaca3ffd435c109051ccb03ab",
       "source": "LL-Q1860 (eng)-Grendelkhan-joint.wav"
     },
+    "joke": {
+      "author": "Dvortygirl",
+      "file": "words/joke.mp3",
+      "gain": -3.6,
+      "gate": -57.2,
+      "lead": 260,
+      "matches": "joke",
+      "mos": 2.38,
+      "pesq": 2.36,
+      "sha256": "35e37707e5e299c7671da678b863141c3dedfb4654728a2118b2f48abc33b5b5",
+      "source": "En-us-joke.ogg"
+    },
     "journey": {
       "author": "Dvortygirl",
       "file": "words/journey.mp3",
@@ -7703,6 +7788,17 @@
       "pesq": 2.99,
       "sha256": "f65664a03691b5123df4a9b51b42c9ea51788945d4513b96b48bd1bc94189a11",
       "source": "LL-Q1860 (eng)-Wodencafe-meet.wav"
+    },
+    "meeting": {
+      "author": "Dvortygirl",
+      "file": "words/meeting.mp3",
+      "gain": -1.0,
+      "gate": -50.6,
+      "matches": "meeting",
+      "mos": 2.6,
+      "pesq": 2.7,
+      "sha256": "46fa2a991413e61f2a69b965652a5f21e7003c9e6f1b73727c06d57628a0d9b2",
+      "source": "En-us-meeting.ogg"
     },
     "men": {
       "author": "Dvortygirl",
@@ -10565,6 +10661,18 @@
       "sha256": "87638f278588d4e9447c3db98f1733c6e367f61781c588dbac203233abdcf58f",
       "source": "LL-Q1860 (eng)-Back ache-sentence.wav"
     },
+    "serious": {
+      "author": "Dvortygirl",
+      "file": "words/serious.mp3",
+      "gain": 0.3,
+      "gate": -61.1,
+      "lead": 50,
+      "matches": "serious",
+      "mos": 2.84,
+      "pesq": 3.36,
+      "sha256": "fd52603ea0b23fafd70fcefd15208975a14473b43f4c121f6113bf7778c9aa68",
+      "source": "En-us-serious.ogg"
+    },
     "sex": {
       "author": "Dvortygirl",
       "file": "words/sex.mp3",
@@ -11615,6 +11723,18 @@
       "sha256": "b30130a4f001b82972a7dd77cfd5627854cac725e7f42353d068ac0e8bef97bf",
       "source": "En-us-store.ogg"
     },
+    "stories": {
+      "author": "Dvortygirl",
+      "file": "words/stories.mp3",
+      "gain": -4.2,
+      "gate": -62.7,
+      "lead": 220,
+      "matches": "stories",
+      "mos": 2.66,
+      "pesq": 3.01,
+      "sha256": "46490fb4552fc08888c69ac316225cff037c152509a6920efc9bfbd1799072a9",
+      "source": "En-us-stories.ogg"
+    },
     "storm": {
       "author": "Dvortygirl",
       "file": "words/storm.mp3",
@@ -11708,6 +11828,18 @@
       "sha256": "ebc1d2757ee6a246041c66697c1defff40df8e6d2621752c13621c4003e9450c",
       "source": "En-us-submit.ogg"
     },
+    "subtitles": {
+      "author": "Grendelkhan",
+      "file": "words/subtitles.mp3",
+      "gain": 1.7,
+      "gate": -78.0,
+      "lead": 110,
+      "matches": "subtitles",
+      "mos": 3.0,
+      "pesq": 3.06,
+      "sha256": "a582c0f20fadfe918e5669ce5477c449fbc5ba50a4960a9bc6ddf56b46d3c3f1",
+      "source": "LL-Q1860 (eng)-Grendelkhan-subtitles.wav"
+    },
     "success": {
       "author": "Dvortygirl",
       "file": "words/success.mp3",
@@ -11755,6 +11887,18 @@
       "pesq": 3.16,
       "sha256": "eb0f1bbedcac811c3dcbdbf47e562ef036d6a4e1a062796f65f0e47a25186077",
       "source": "En-us-suit.ogg"
+    },
+    "summary": {
+      "author": "Neskaya",
+      "file": "words/summary.mp3",
+      "gain": -3.6,
+      "gate": -62.5,
+      "lead": 140,
+      "matches": "summary",
+      "mos": 2.83,
+      "pesq": 3.01,
+      "sha256": "04902611900707767323329844dfa8f1c5ea716e4fa76cefbc08b34d3d0184ee",
+      "source": "En-us-summary.ogg"
     },
     "summer": {
       "author": "Wodencafe",
@@ -14014,6 +14158,17 @@
       "sha256": "30d48a5a6095fed8a2913687b48b5bc0f8905c6f4e2979f6f25513efa065482b",
       "source": "LL-Q1860 (eng)-Wodencafe-world.wav"
     },
+    "worries": {
+      "author": "Dvortygirl",
+      "file": "words/worries.mp3",
+      "gain": 1.0,
+      "gate": -58.7,
+      "matches": "worries",
+      "mos": 2.72,
+      "pesq": 3.36,
+      "sha256": "7b445e8b9b8a088ddcd59240759e73f7b2c28a0ac2af7a722e8cb4b350235616",
+      "source": "En-us-worries.ogg"
+    },
     "worry": {
       "author": "Dvortygirl",
       "file": "words/worry.mp3",
@@ -14131,6 +14286,18 @@
       "pesq": 2.95,
       "sha256": "ce4835db6debc1652237b1310d876edf962db20cca59fa42e66d2b246005200b",
       "source": "LL-Q1860 (eng)-Sayoxime-you all.wav"
+    },
+    "you're right": {
+      "author": "Vealhurl",
+      "file": "words/youu0027re_right.mp3",
+      "gain": 8.3,
+      "gate": -75.7,
+      "lead": 190,
+      "matches": "you're right",
+      "mos": 2.83,
+      "pesq": 2.93,
+      "sha256": "10c6ce59d01c46ebafdae082aafe9076e9edd927e671c3c720d8c6df171f0c6b",
+      "source": "LL-Q1860 (eng)-Vealhurl-you're right.wav"
     },
     "young": {
       "author": "Dvortygirl",

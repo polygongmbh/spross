@@ -2886,6 +2886,18 @@
       "source": "LL-Q188 (deu)-Natschoba-der Winter.wav",
       "word": "Winter"
     },
+    "der Witz": {
+      "author": "Natschoba",
+      "file": "articles/der_witz.mp3",
+      "gain": -2.5,
+      "lead": 170,
+      "matches": "der Witz",
+      "mos": 2.23,
+      "pesq": 3.48,
+      "sha256": "4e2e9efb4ca0546de03f533f9ff8dcd57fe7ebc00a10cd3c8d006a728595c219",
+      "source": "LL-Q188 (deu)-Natschoba-der Witz.wav",
+      "word": "Witz"
+    },
     "der Zahn": {
       "author": "Natschoba",
       "file": "articles/der_zahn.mp3",
@@ -4509,6 +4521,7 @@
   },
   "authors": {
     "Anhezu": "CC BY 3.0",
+    "Bleibein": "CC BY-SA 4.0",
     "Dinock90": "CC BY-SA 4.0",
     "Holunder Gabriel": "CC BY-SA 4.0",
     "Jeuwre": "CC BY-SA 4.0",
@@ -7970,6 +7983,18 @@
       "sha256": "ec3356035da444e67508859ef910d06d33553ce3f6412f1d6bdbb8d1ea3e5dd5",
       "source": "De-Behörden.ogg"
     },
+    "beide": {
+      "author": "Jeuwre",
+      "file": "words/beide.mp3",
+      "gain": -5.0,
+      "gate": -82.9,
+      "lead": 220,
+      "matches": "beide",
+      "mos": 3.03,
+      "pesq": 4.38,
+      "sha256": "c8be27c963e3e44aa7212787ef7c6f181f19688445117466ee18fbcfbcf1ac92",
+      "source": "De-beide.ogg"
+    },
     "bein": {
       "author": "Jeuwre",
       "end": 1390,
@@ -10627,6 +10652,17 @@
       "pesq": 4.14,
       "sha256": "4fb201240335d08eb3a4e28ca257953261ec69cd79309664015500722dfcbb2b",
       "source": "De-erledigen.ogg"
+    },
+    "ernst": {
+      "author": "Kampy",
+      "file": "words/ernst.mp3",
+      "gain": 0.5,
+      "gate": -67.7,
+      "matches": "ernst",
+      "mos": 3.0,
+      "pesq": 3.28,
+      "sha256": "fc35150d36fb7a9810769c3f16d8166308bdf3253be1076b82be5d3171cbf6b9",
+      "source": "De-ernst.ogg"
     },
     "erreichen": {
       "author": "Jeuwre",
@@ -16091,6 +16127,17 @@
       "sha256": "4a5cc5349436f8e80485416ba1aa5ca758a8e877eb31552ae14e4d39cedd34dd",
       "source": "De-langsamer.ogg"
     },
+    "langweilig": {
+      "author": "Bleibein",
+      "file": "words/langweilig.mp3",
+      "gain": 5.6,
+      "gate": -65.8,
+      "matches": "langweilig",
+      "mos": 3.15,
+      "pesq": 3.18,
+      "sha256": "636aa4a05b9b63143772cf463ec32cd59feb5f7aa7f0ba2607d2d5e92bd9856e",
+      "source": "De-langweilig.ogg"
+    },
     "laptop": {
       "author": "User:Tosca",
       "file": "words/laptop.mp3",
@@ -16617,6 +16664,17 @@
       "sha256": "fe3362350d05fce1a0a2414da6aa3cd11bf86ea0c12fc5c6e18e64343abf8a23",
       "source": "De-Lungen.ogg"
     },
+    "lustig": {
+      "author": "Kampy",
+      "file": "words/lustig.mp3",
+      "gain": 7.7,
+      "gate": -63.3,
+      "matches": "lustig",
+      "mos": 2.75,
+      "pesq": 3.14,
+      "sha256": "f1a157e7586c5eb04966b6b9cbc6ef0bdf34940e0cb76eb5d1a421817b8075a1",
+      "source": "De-lustig.ogg"
+    },
     "lächeln": {
       "author": "Jeuwre",
       "end": 1400,
@@ -16890,6 +16948,30 @@
       "pesq": 3.24,
       "sha256": "a4258b2bed9ac4dbfd641915352f7ca233154294942a8fd7ef8ad76cfd63d565",
       "source": "De-Meere.ogg"
+    },
+    "meeting": {
+      "author": "Jeuwre",
+      "end": 1570,
+      "file": "words/meeting.mp3",
+      "gain": -0.5,
+      "lead": 430,
+      "matches": "meeting",
+      "mos": 2.99,
+      "pesq": 3.59,
+      "sha256": "458e66615a9741235eb1381255000f1873a185556119e7e3b115a621af87bca9",
+      "source": "De-Meeting.ogg"
+    },
+    "meetings": {
+      "author": "Jeuwre",
+      "end": 1750,
+      "file": "words/meetings.mp3",
+      "gain": -1.5,
+      "lead": 440,
+      "matches": "meetings",
+      "mos": 3.23,
+      "pesq": 3.57,
+      "sha256": "e45ac4ba9d9a1da34df38b4ff3c91b7eb955a96cda95561688cb0682a6fe7157",
+      "source": "De-Meetings.ogg"
     },
     "mehl": {
       "author": "Jeuwre",
@@ -23663,6 +23745,18 @@
       "sha256": "4ae18492da979f79a1e7bec0013223afc6462b61bd35f311324b96392fd708da",
       "source": "De-untersuchen2.ogg"
     },
+    "untertitel": {
+      "author": "Jeuwre",
+      "end": 1780,
+      "file": "words/untertitel.mp3",
+      "gain": 0.7,
+      "lead": 440,
+      "matches": "untertitel",
+      "mos": 3.14,
+      "pesq": 3.79,
+      "sha256": "4ee9fad713b94b111935464863e0d3bfaa6f287002061e6e4e669bcf6e5733a4",
+      "source": "De-untertitel.ogg"
+    },
     "unterwäsche": {
       "author": "Jeuwre",
       "end": 1550,
@@ -25224,6 +25318,31 @@
       "sha256": "7ccda2f7553c8e002ceddb8839a102bf903f61a7bd35b595f2e6d15f14f8a446",
       "source": "De-wissen.ogg"
     },
+    "witz": {
+      "author": "Jeuwre",
+      "end": 1190,
+      "file": "words/witz.mp3",
+      "gain": 1.6,
+      "gate": -91.6,
+      "lead": 250,
+      "matches": "witz",
+      "mos": 2.83,
+      "pesq": 3.83,
+      "sha256": "94762694b4c61597b4cbff31bda20b1cc1e97f43e9c38ed0cd3edec7015451c6",
+      "source": "De-Witz.ogg"
+    },
+    "witze": {
+      "author": "Jeuwre",
+      "end": 1550,
+      "file": "words/witze.mp3",
+      "gain": -1.2,
+      "lead": 430,
+      "matches": "witze",
+      "mos": 3.33,
+      "pesq": 3.9,
+      "sha256": "a01fd727631198e65877b0042c6347ff7bd49bcdd8191092f93f64cd3d53679b",
+      "source": "De-Witze.ogg"
+    },
     "wo": {
       "author": "Jeuwre",
       "end": 1140,
@@ -25932,6 +26051,30 @@
       "pesq": 3.74,
       "sha256": "948038c9188e3ffe334c57f765d498ffd596a98c86ea1149371e0071bf23ff5a",
       "source": "De-zusammen.ogg"
+    },
+    "zusammenfassung": {
+      "author": "Jeuwre",
+      "end": 2050,
+      "file": "words/zusammenfassung.mp3",
+      "gain": -0.4,
+      "lead": 400,
+      "matches": "zusammenfassung",
+      "mos": 3.19,
+      "pesq": 3.97,
+      "sha256": "a8d13361b6fce2cef9932641899216109accdcce0c0cab89d43615dcb9836224",
+      "source": "De-Zusammenfassung.ogg"
+    },
+    "zusammenfassungen": {
+      "author": "Jeuwre",
+      "end": 2310,
+      "file": "words/zusammenfassungen.mp3",
+      "gain": 0.7,
+      "lead": 440,
+      "matches": "zusammenfassungen",
+      "mos": 3.37,
+      "pesq": 3.7,
+      "sha256": "c20e02492cdb3422d77f0349b091352a264bd4ce5846034b75ae94f6309f7787",
+      "source": "De-Zusammenfassungen.ogg"
     },
     "zuständig": {
       "author": "Jeuwre",

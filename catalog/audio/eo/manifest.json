@@ -2024,6 +2024,18 @@
       "sha256": "6f6253cbba6810b5e99dbdb23d77d01f8e1114a52431e9ca3001489b776fd5a7",
       "source": "LL-Q143 (epo)-Lepticed7-alveni.wav"
     },
+    "ambaŭ": {
+      "author": "Lepticed7",
+      "file": "words/ambau016d.mp3",
+      "gain": 9.8,
+      "gate": -80.0,
+      "lead": 220,
+      "matches": "ambaŭ",
+      "mos": 3.3,
+      "pesq": 2.63,
+      "sha256": "57c697e21ef737c577bafb54d16aeee55d6d5718eecfd69db6eb5feaa103ab3f",
+      "source": "LL-Q143 (epo)-Lepticed7-ambaŭ.wav"
+    },
     "ambulanco": {
       "author": "Lepticed7",
       "file": "words/ambulanco.mp3",
@@ -2084,6 +2096,18 @@
       "pesq": 2.52,
       "sha256": "74f33d9edf5841702378f937490aa8aa8df937034d7a4536bb061c778ba6ede1",
       "source": "LL-Q143 (epo)-Lepticed7-amo.wav"
+    },
+    "amuza": {
+      "author": "Lepticed7",
+      "file": "words/amuza.mp3",
+      "gain": 5.0,
+      "gate": -73.1,
+      "lead": 80,
+      "matches": "amuza",
+      "mos": 3.17,
+      "pesq": 2.58,
+      "sha256": "fa02eebbf4de0b9fa4a6213eb85bec3c8ea28fc2313dc565d2bb6ff86705ad7b",
+      "source": "LL-Q143 (epo)-Lepticed7-amuza.wav"
     },
     "angulo": {
       "author": "Lepticed7",
@@ -4100,6 +4124,18 @@
       "pesq": 2.73,
       "sha256": "095474282daff2df38c9789942188defd267c49204f3263d8531d6c85fedf4ba",
       "source": "LL-Q143 (epo)-Lepticed7-entombigo.wav"
+    },
+    "enuiga": {
+      "author": "Lepticed7",
+      "file": "words/enuiga.mp3",
+      "gain": 6.1,
+      "gate": -75.1,
+      "lead": 220,
+      "matches": "enuiga",
+      "mos": 3.04,
+      "pesq": 2.66,
+      "sha256": "38e5359159b951c6fb85cd149134d25982b40c5711688837cc317aa5f9173a1b",
+      "source": "LL-Q143 (epo)-Lepticed7-enuiga.wav"
     },
     "erari": {
       "author": "Lepticed7",
@@ -6857,6 +6893,18 @@
       "pesq": 2.93,
       "sha256": "aa6c255acc94b926b1dcb283850efd585570e1a052caba9aaf239722c2553ce1",
       "source": "LL-Q143 (epo)-Lepticed7-kunporti.wav"
+    },
+    "kunsido": {
+      "author": "Lepticed7",
+      "file": "words/kunsido.mp3",
+      "gain": 12.0,
+      "gate": -81.4,
+      "lead": 180,
+      "matches": "kunsido",
+      "mos": 3.06,
+      "pesq": 2.68,
+      "sha256": "fab96312eeca55919439540889a1b5f6f66b3850640891592640de14800b00b8",
+      "source": "LL-Q143 (epo)-Lepticed7-kunsido.wav"
     },
     "kuracistino": {
       "author": "Robin van der Vliet",
@@ -11124,6 +11172,18 @@
       "sha256": "ce5ae72db7d9c061cff4fb46d35511a3aef5c451e027f105ad5bfd3eba9e20a0",
       "source": "LL-Q143 (epo)-Lepticed7-restoracio.wav"
     },
+    "resumo": {
+      "author": "Lepticed7",
+      "file": "words/resumo.mp3",
+      "gain": 4.0,
+      "gate": -79.5,
+      "lead": 200,
+      "matches": "resumo",
+      "mos": 2.91,
+      "pesq": 3.16,
+      "sha256": "2d889090add15c86efbb8b2be86442e8a9cf6fef5eb1c6a2e9484463a3de2203",
+      "source": "LL-Q143 (epo)-Lepticed7-resumo.wav"
+    },
     "retpoŝto": {
       "author": "Lepticed7",
       "file": "words/retpou015dto.mp3",
@@ -11716,6 +11776,18 @@
       "pesq": 3.46,
       "sha256": "5947c33fb5b648635f3cdeca7b33ffa8956ba0689d197af8152f251d908bf9f7",
       "source": "LL-Q143 (epo)-Lepticed7-senŝeligi.wav"
+    },
+    "serioza": {
+      "author": "Lepticed7",
+      "file": "words/serioza.mp3",
+      "gain": 0.9,
+      "gate": -70.7,
+      "lead": 200,
+      "matches": "serioza",
+      "mos": 2.94,
+      "pesq": 3.94,
+      "sha256": "1a6654e8f7885cc7e77be63eb1e230f4584f3f8d092f18c841f2a7d1990efb26",
+      "source": "LL-Q143 (epo)-Lepticed7-serioza.wav"
     },
     "serpento": {
       "author": "Poslovitch",
@@ -14019,6 +14091,18 @@
       "pesq": 2.2,
       "sha256": "2e9461960fbefa73d76fe8d96bdc4ca6d914e409974248525129585e01d9f5df",
       "source": "LL-Q143 (epo)-Ookap-ŝatokupo.wav"
+    },
+    "ŝerco": {
+      "author": "Lepticed7",
+      "file": "words/u015derco.mp3",
+      "gain": 5.2,
+      "gate": -80.6,
+      "lead": 200,
+      "matches": "ŝerco",
+      "mos": 2.87,
+      "pesq": 2.82,
+      "sha256": "a54770d8da58f7fa980b061d4be4d903eb3ee9cd3194a9d4575dd15f052b66ca",
+      "source": "LL-Q143 (epo)-Lepticed7-ŝerco.wav"
     },
     "ŝi": {
       "author": "Lepticed7",

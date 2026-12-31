@@ -2899,6 +2899,18 @@
       "sha256": "90afb88924d45c09d2bdd8792f679f0d6f75dcb56df9efe2fa8005d9d5605cf4",
       "source": "LL-Q652 (ita)-LangPao-barca.wav"
     },
+    "barzelletta": {
+      "author": "LangPao",
+      "file": "words/barzelletta.mp3",
+      "gain": 4.2,
+      "gate": -80.8,
+      "lead": 170,
+      "matches": "barzelletta",
+      "mos": 3.05,
+      "pesq": 1.66,
+      "sha256": "dcb75fa39e1d20fb11ff65b12b4dbab1e256cd7051702ced56eb161fce72d5ce",
+      "source": "LL-Q652 (ita)-LangPao-barzelletta.wav"
+    },
     "bastone": {
       "author": "LangPao",
       "cap": 1.4,
@@ -4974,6 +4986,17 @@
       "sha256": "1a000b17f59c628821bbeb82728ebf16a39f738a15609e3cfd975b8c8b62723f",
       "source": "LL-Q652 (ita)-Crunchy Cloaky Crackdown-diverso.wav"
     },
+    "divertente": {
+      "author": "LangPao",
+      "file": "words/divertente.mp3",
+      "gain": 3.0,
+      "lead": 140,
+      "matches": "divertente",
+      "mos": 2.97,
+      "pesq": 3.38,
+      "sha256": "c0c46c9393fa5592fc0dce8b1dd40bdb14b3bc4191541a627139dc9cb9a2c510",
+      "source": "LL-Q652 (ita)-LangPao-divertente.wav"
+    },
     "dizionario": {
       "author": "Crunchy Cloaky Crackdown",
       "file": "words/dizionario.mp3",
@@ -5229,6 +5252,29 @@
       "pesq": 3.44,
       "sha256": "92907ff599f001936133e491c299ffe47e609101dd2ee435347ce1d2ecd8e4f6",
       "source": "LL-Q652 (ita)-LangPao-emergenza.wav"
+    },
+    "entrambe": {
+      "author": "LangPao",
+      "file": "words/entrambe.mp3",
+      "gain": 1.9,
+      "lead": 190,
+      "matches": "entrambe",
+      "mos": 3.0,
+      "pesq": 4.17,
+      "sha256": "b1a8dfd61b6f7abcddc60058aa32077e0bfa4de09e5afe65ad95dd3a684e0164",
+      "source": "LL-Q652 (ita)-LangPao-entrambe.wav"
+    },
+    "entrambi": {
+      "author": "XANA000",
+      "file": "words/entrambi.mp3",
+      "gain": -5.6,
+      "gate": -72.7,
+      "lead": 190,
+      "matches": "entrambi",
+      "mos": 2.43,
+      "pesq": 2.72,
+      "sha256": "36f99d8e70ef367eb6ebf117d2a5fbba7383b0a23e6160d7226b7018d3336ac2",
+      "source": "LL-Q652 (ita)-XANA000-entrambi.wav"
     },
     "entrare": {
       "author": "Ciampix",
@@ -7221,6 +7267,17 @@
       "sha256": "de6d019778e996a4a68ae4bafe5614cfb251b89f69fa6c308742512395f7065e",
       "source": "LL-Q652 (ita)-DivoLetto-maturo.wav"
     },
+    "medici": {
+      "author": "XANA000",
+      "file": "words/medici.mp3",
+      "gain": 3.2,
+      "lead": 250,
+      "matches": "medici",
+      "mos": 2.94,
+      "pesq": 3.47,
+      "sha256": "46ca6c07f3978ccb7e9adc92e5ffd85bad1489d9175a41913ed730eff104d008",
+      "source": "LL-Q652 (ita)-XANA000-Medici.wav"
+    },
     "medicina": {
       "author": "Happypheasant",
       "file": "words/medicina.mp3",
@@ -7864,6 +7921,17 @@
       "pesq": 2.62,
       "sha256": "6a430925e09f4117cbeb42b248eb0df232b4d29bdc378bba68d16debbd2b1451",
       "source": "LL-Q652 (ita)-XANA000-noi.wav"
+    },
+    "noioso": {
+      "author": "LangPao",
+      "file": "words/noioso.mp3",
+      "gain": 3.1,
+      "lead": 270,
+      "matches": "noioso",
+      "mos": 2.99,
+      "pesq": 3.34,
+      "sha256": "e6c50d6f1ad9fe904649b8878620fc6ac8b99af6dc26fbd2db3fd74e0cad94de",
+      "source": "LL-Q652 (ita)-LangPao-noioso.wav"
     },
     "nome": {
       "author": "LangPao",
@@ -9646,6 +9714,18 @@
       "sha256": "55f6f2f5bf7b47a48b9dae8b3afccfb02324676f6308a31d31fabd93710a7070",
       "source": "LL-Q652 (ita)-LangPao-respirare.wav"
     },
+    "riassunto": {
+      "author": "LangPao",
+      "file": "words/riassunto.mp3",
+      "gain": 2.2,
+      "gate": -70.3,
+      "lead": 180,
+      "matches": "riassunto",
+      "mos": 3.19,
+      "pesq": 2.24,
+      "sha256": "febed23fe1cd8625af6860c725a8c4bd81706bc67b31e3e92f5121c28eafe476",
+      "source": "LL-Q652 (ita)-LangPao-riassunto.wav"
+    },
     "ricco": {
       "author": "LangPao",
       "cap": 2.1,
@@ -9844,6 +9924,17 @@
       "pesq": 2.71,
       "sha256": "8436884f2569c599126b2b56972e29619a69ab7d15c334247ebc8801a9d72ca2",
       "source": "LL-Q652 (ita)-LangPao-risultato.wav"
+    },
+    "riunione": {
+      "author": "LangPao",
+      "file": "words/riunione.mp3",
+      "gain": 4.2,
+      "lead": 230,
+      "matches": "riunione",
+      "mos": 3.03,
+      "pesq": 3.82,
+      "sha256": "5371013791e961d3b8fdbc4f845322e5c2b4ebcc104d6a1fa258a74a9474d567",
+      "source": "LL-Q652 (ita)-LangPao-riunione.wav"
     },
     "rompere": {
       "author": "LangPao",
@@ -10366,6 +10457,19 @@
       "pesq": 2.45,
       "sha256": "2175fb4043dc567505bb2e7b07cc634609d21726a948c03d4d207c9fa88d75bb",
       "source": "LL-Q652 (ita)-LangPao-sera.wav"
+    },
+    "serio": {
+      "author": "LangPao",
+      "cap": 1.3,
+      "file": "words/serio.mp3",
+      "gain": 2.5,
+      "gate": -62.6,
+      "lead": 190,
+      "matches": "serio",
+      "mos": 2.69,
+      "pesq": 1.57,
+      "sha256": "38cbfcb6c24f9ddf35a3447e2340290c284536af83cb023424e505835aaaafd9",
+      "source": "LL-Q652 (ita)-LangPao-serio.wav"
     },
     "serpente": {
       "author": "XANA000",
