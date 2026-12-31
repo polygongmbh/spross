@@ -1,37 +1,16 @@
 import SwiftUI
 import SprossKern
 
-/// The words answered last, each with its latest answers: what the search screen
-/// shows until something is typed. Which words and how many are kern's (`RecentReviews`).
-struct RecentReviewsList: View {
-    let model: AppModel
-    let recent: [RecentReview]
-    /// Hand an area back to the box, as a search hit does.
-    let showInBox: (String) -> Void
-
-    @State private var showsAll = false
-
-    var body: some View {
-        let glance = Int(RecentReviews.shared.GLANCE)
-        ForEach(showsAll ? recent : Array(recent.prefix(glance)), id: \.card.id) { review in
-            RecentReviewRow(model: model, review: review) { showInBox(review.card.area) }
-        }
-        if !showsAll, recent.count > glance {
-            Button("box.recent.more") { showsAll = true }
-                .secondaryAction()
-        }
-    }
-}
-
-/// The box's own row for the word, over a line of its log.
-private struct RecentReviewRow: View {
+/// The box's own row for a recently answered word, over a compact line of its log.
+/// Rendered directly in `BoxSearchView`'s `LazyVStack` so expanding the list stays lazy.
+struct RecentReviewRow: View {
     let model: AppModel
     let review: RecentReview
     let showInBox: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            BoxCardRow(model: model, card: review.card, showInBox: showInBox)
+            BoxCardRow(model: model, card: review.card, showInBox: showInBox, embedded: true)
             HStack(alignment: .firstTextBaseline, spacing: Theme.spacing.sm) {
                 HStack(spacing: Theme.spacing.xs) {
                     ForEach(Array(review.outcomes.enumerated()), id: \.offset) { _, outcome in
@@ -41,12 +20,15 @@ private struct RecentReviewRow: View {
                             .accessibilityLabel(outcome.label)
                     }
                 }
-                facts.foregroundStyle(Theme.colors.textSecondary)
+                facts
+                    .foregroundStyle(Theme.colors.textSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
             }
             .font(Theme.typography.caption)
             .accessibilityElement(children: .combine)
             .padding(.horizontal, Theme.spacing.md)
-            .padding(.bottom, Theme.spacing.sm)
+            .padding(.bottom, Theme.spacing.xs + 2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
@@ -70,7 +52,8 @@ private struct RecentReviewRow: View {
 
     private func relative(_ epochMillis: Int64) -> String {
         Date(epochMillis: epochMillis)
-            .formatted(.relative(presentation: .numeric).locale(model.knownLocale))
+            .formatted(.relative(presentation: .numeric, unitsStyle: .abbreviated)
+                .locale(model.knownLocale))
     }
 }
 

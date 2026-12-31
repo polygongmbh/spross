@@ -43,6 +43,9 @@ object BoxSearch {
      */
     const val CARD_LIMIT: Int = 60
 
+    /** Typing pause before scanning the box, so a word typed at speed scans once. */
+    const val SETTLE_MILLIS: Long = 120L
+
     fun search(state: BoxState, areas: List<SearchableArea>, query: String): BoxSearchResults {
         val needle = hyphensAndApostrophesStripped(caseFolded(query))
         if (needle.isEmpty()) return BoxSearchResults(emptyList(), emptyList())

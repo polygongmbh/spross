@@ -21,7 +21,7 @@ data class RecentReview(
 /** The words the learner answered last, for looking back over them; reading it moves no schedule. */
 object RecentReviews {
     /** How many stand before the learner asks for more. */
-    const val GLANCE: Int = 4
+    const val GLANCE: Int = 3
 
     /** How far back the opened list reaches. */
     const val LIMIT: Int = 60

@@ -30,6 +30,8 @@ struct BoxCardRow: View {
     /// Handed on to the long-press menu, where a search hit earns its jump to the
     /// shelf it lives on (`BoxRowMenu.showInBox`).
     var showInBox: (() -> Void)?
+    /// True inside a taller container (`RecentReviewRow`) that draws the shared background itself.
+    var embedded = false
 
     /// The sheet the long-press menu asked for, if any (`BoxRowMenu`).
     @State private var sheet: BoxRowSheet?
@@ -173,13 +175,16 @@ struct BoxCardRow: View {
             standing
         }
         .padding(.horizontal, Theme.spacing.md)
-        .padding(.vertical, Theme.spacing.xs + 2)
-        .background(
+        .padding(.top, Theme.spacing.xs + 2)
+        .padding(.bottom, embedded ? 0 : Theme.spacing.xs + 2)
+        .background {
             // why: the row sits INSIDE the area card now — surface on surface
             // would leave the rows without an edge of their own.
-            RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
-                .fill(Theme.colors.surfaceTint)
-        )
+            if !embedded {
+                RoundedRectangle(cornerRadius: Theme.radius.control, style: .continuous)
+                    .fill(Theme.colors.surfaceTint)
+            }
+        }
         .saysOnTap(pronounce)
         .paneSheet(item: $sheet) { sheetBody($0) }
     }

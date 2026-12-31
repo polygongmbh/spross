@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import net.spross.app.AppModel
 import net.spross.app.Chrome
 import net.spross.app.countLine
@@ -34,7 +35,7 @@ internal fun RecentReviewRow(
         Modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small),
     ) {
-        BoxCardRow(model, review.card, onWriteOwn = onWriteOwn, onShowInBox = onShowInBox)
+        BoxCardRow(model, review.card, onWriteOwn = onWriteOwn, onShowInBox = onShowInBox, embedded = true)
         Row(
             modifier = Modifier
                 .padding(horizontal = Theme.spacing.md)
@@ -58,6 +59,8 @@ internal fun RecentReviewRow(
                 facts(review, model.now(), chrome),
                 style = small,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -66,11 +69,11 @@ internal fun RecentReviewRow(
 private fun facts(review: RecentReview, now: Long, chrome: Chrome): String {
     val due = review.dueAtEpochMillis
     return listOfNotNull(
-        relativeTime(review.reviewedAtEpochMillis, now, chrome.locale),
+        relativeTime(review.reviewedAtEpochMillis, now, chrome.locale, short = true),
         chrome.countLine(chrome.homeTallyReviewsOne, chrome.homeTallyReviews, review.reviewCount),
         when {
             review.isDue(now) -> chrome.boxCardDue
-            due != null -> chrome.boxRecentNext.format(relativeTime(due, now, chrome.locale))
+            due != null -> chrome.boxRecentNext.format(relativeTime(due, now, chrome.locale, short = true))
             else -> null
         },
     ).joinToString(" · ")

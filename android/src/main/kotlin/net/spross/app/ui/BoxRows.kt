@@ -75,6 +75,8 @@ fun BoxCardRow(
     onWriteOwn: ((OwnWordDraft) -> Unit)? = null,
     /** Sends the box to this word's shelf; offered where the row was not reached from one. */
     onShowInBox: (() -> Unit)? = null,
+    /** True inside a taller container ([RecentReviewRow]) that draws the shared background itself. */
+    embedded: Boolean = false,
 ) {
     val chrome = model.chrome
     val state = model.box ?: return
@@ -102,14 +104,20 @@ fun BoxCardRow(
         chrome.a11yReportReported.takeIf { reported },
     ).joinToString(", ")
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
+    val surfaceModifier = if (embedded) {
+        Modifier
+    } else {
+        Modifier
             .sizeIn(minHeight = 48.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceVariant,
                 MaterialTheme.shapes.small,
             )
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(surfaceModifier)
             // why: the row is one stop, its paused and reported marks folded in as its state.
             .semantics {
                 customActions = actions
@@ -123,7 +131,12 @@ fun BoxCardRow(
                 onLongClick = { menuOpen = true },
                 onClick = pronounce ?: {},
             )
-            .padding(horizontal = Theme.spacing.md, vertical = Theme.spacing.sm),
+            .padding(
+                start = Theme.spacing.md,
+                end = Theme.spacing.md,
+                top = Theme.spacing.sm,
+                bottom = if (embedded) 0.dp else Theme.spacing.sm,
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Theme.spacing.md),
     ) {

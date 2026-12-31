@@ -19,6 +19,8 @@ struct BoxSearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var results: BoxSearchResults?
+    @State private var recent: [RecentReview]?
+    @State private var showsAllRecent = false
     @State private var writingOwnWord = false
     /// Set once a word has been written; the box is then sent to the area holding it.
     @State private var wrote = false
@@ -30,7 +32,7 @@ struct BoxSearchView: View {
                     .barAwarePadding(.horizontal, Theme.spacing.xl)
                     .padding(.bottom, Theme.spacing.lg)
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: Theme.spacing.lg) {
+                    LazyVStack(alignment: .leading, spacing: Theme.spacing.sm) {
                         content
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,13 +47,27 @@ struct BoxSearchView: View {
             .presentationActions(confirm: BarAction("common.done", .done) { dismiss() })
         }
         .tint(Theme.colors.accent)
-        // why: searching in the body would re-run on every unrelated redraw —
-        // queuing a word redraws its row, and the whole box does not need
-        // re-scanning for it. A blank field asked nothing, so it gets the hint
-        // back rather than an empty answer to an empty question.
-        .onChange(of: query) { _, typed in
-            results = typed.trimmingCharacters(in: .whitespaces).isEmpty
-                ? nil : model.searchBox(typed)
+        // why: recent reviews depend only on the box snapshot, never on the typed query —
+        // caching them avoids recomputing `RecentReviews.of` on every keystroke.
+        .task(id: model.box.map(ObjectIdentifier.init)) {
+            recent = model.recentReviews ?? []
+        }
+        // why: searching off the main actor, a beat behind typing — scanning every card
+        // synchronously per keystroke blocks the text field, and queuing a hit redraws
+        // its row without needing a re-scan.
+        .task(id: query) {
+            let typed = query.trimmingCharacters(in: .whitespaces)
+            if typed.isEmpty {
+                results = nil
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(Int(BoxSearch.shared.SETTLE_MILLIS)))
+            guard !Task.isCancelled, let snapshot = model.searchSnapshot else { return }
+            let found = await Task.detached(priority: .userInitiated) {
+                BoxSearch.shared.search(state: snapshot.box, areas: snapshot.areas, query: typed)
+            }.value
+            guard !Task.isCancelled else { return }
+            results = found
         }
         // why: the reveal waits for the form to be gone — two sheets closing at
         // once leaves the box scrolling behind one of them.
@@ -101,13 +117,20 @@ struct BoxSearchView: View {
                     .secondaryAction()
             }
             .padding(.top, Theme.spacing.lg)
-        } else if let recent = model.recentReviews, !recent.isEmpty {
+        } else if let recent, !recent.isEmpty {
+            let glance = Int(RecentReviews.shared.GLANCE)
             heading("box.recent.heading")
-            RecentReviewsList(model: model, recent: recent) { area in
-                reveal(area)
-                dismiss()
+            ForEach(showsAllRecent ? recent : Array(recent.prefix(glance)), id: \.card.id) { review in
+                RecentReviewRow(model: model, review: review) {
+                    reveal(review.card.area)
+                    dismiss()
+                }
             }
-        } else {
+            if !showsAllRecent, recent.count > glance {
+                Button("box.recent.more") { showsAllRecent = true }
+                    .secondaryAction()
+            }
+        } else if recent != nil {
             Text("box.search.hint")
                 .font(Theme.typography.subheadline)
                 .foregroundStyle(Theme.colors.textSecondary)

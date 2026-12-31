@@ -36,6 +36,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import android.icu.text.DisplayContext
 import android.icu.text.RelativeDateTimeFormatter
 import android.icu.util.ULocale
 import java.util.Locale
@@ -245,8 +246,14 @@ private fun lastSyncedLine(chrome: Chrome, lastSynced: Long?): String {
 }
 
 /** [at] against [now] in words, past or ahead. */
-internal fun relativeTime(at: Long, now: Long, locale: Locale): String {
-    val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
+internal fun relativeTime(at: Long, now: Long, locale: Locale, short: Boolean = false): String {
+    val style = if (short) RelativeDateTimeFormatter.Style.SHORT else RelativeDateTimeFormatter.Style.LONG
+    val formatter = RelativeDateTimeFormatter.getInstance(
+        ULocale.forLocale(locale),
+        null,
+        style,
+        DisplayContext.CAPITALIZATION_NONE,
+    )
     val seconds = abs(now - at) / 1000
     val direction = if (at > now) RelativeDateTimeFormatter.Direction.NEXT else RelativeDateTimeFormatter.Direction.LAST
     val (count, unit) = when {

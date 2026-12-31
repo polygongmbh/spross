@@ -6,10 +6,10 @@ import SprossKern
 
 extension AppModel {
 
-    /// Words and areas matching a typed query — nil before a box exists.
-    func searchBox(_ query: String) -> BoxSearchResults? {
+    /// Snapshot of box and localized area headings for scanning off the main actor.
+    var searchSnapshot: (box: BoxState, areas: [SearchableArea])? {
         guard let box else { return nil }
-        return BoxSearch.shared.search(state: box, areas: searchableAreas, query: query)
+        return (box, searchableAreas)
     }
 
     /// The words answered last, newest first — nil before a box exists.

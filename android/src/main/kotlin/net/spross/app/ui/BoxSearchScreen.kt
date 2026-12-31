@@ -98,7 +98,7 @@ fun BoxSearchScreen(
             results = null
             return@LaunchedEffect
         }
-        delay(SEARCH_SETTLE_MS)
+        delay(BoxSearch.SETTLE_MILLIS)
         results = withContext(Dispatchers.Default) {
             BoxSearch.search(box, naming.searchable(areas), query)
         }
@@ -277,10 +277,3 @@ private fun AreaHit(
         }
     }
 }
-
-/**
- * How long the field settles before the box is scanned. Below a comfortable typing
- * interval, so a pause reads as instant; above the gap between two quick letters, so a
- * word typed at speed is searched once rather than once a letter.
- */
-private const val SEARCH_SETTLE_MS = 120L
