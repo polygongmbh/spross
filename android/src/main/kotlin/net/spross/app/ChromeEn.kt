@@ -478,9 +478,9 @@ internal object ChromeEn : Chrome {
         "Plant a few new words!",
     )
     override val headlineStreak = listOf(
-        "Keep the streak burning!",
+        "Keep up your %s streak!",
         "Feed the flame today!",
-        "A little %s keeps it going!",
+        "Stay on track with %s!",
     )
     override val homeTallySomeCards = "A few cards for you."
     override val homeOfferHeldBack = "%d more ready for you."
