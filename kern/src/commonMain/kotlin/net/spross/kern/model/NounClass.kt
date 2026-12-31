@@ -35,6 +35,22 @@ fun nounClass(card: Card): NounClass? {
     return nounClass(noun.text, plural.text)
 }
 
+/**
+ * The noun class worth printing beside the plural: null when the card's own
+ * singular/plural pair already derives the same class ([nounClass(String, String)]),
+ * save `U-` nouns with a `ma-` plural (`ugonjwa` → `magonjwa`) that would read like `JI-/MA-`.
+ * Shows whenever there is no plural form (`= Pl. · Klasse N-`) or agreement overrides
+ * the prefix (`Pl. marafiki · Klasse M-/WA-`).
+ */
+fun shownNounClass(card: Card): NounClass? {
+    val actual = nounClass(card) ?: return null
+    val plural = card.target.forms.firstOrNull { it.tag == FormTag.PLURAL }?.text ?: return actual
+    val derived = nounClass(card.target.text, plural)
+    if (derived != actual) return actual
+    if (actual == NounClass.U && plural.startsWith("ma")) return actual
+    return null
+}
+
 /** The class a pair settles, read off its first words; null where singular and plural do not tell. */
 internal fun nounClass(singular: String, plural: String): NounClass? {
     val (one, link) = singular.split(" ").let { it.first() to it.getOrNull(1) }

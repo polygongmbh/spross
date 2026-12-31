@@ -66,7 +66,7 @@ data class WordDetails(
 
 fun wordDetails(card: Card): WordDetails = WordDetails(
     plural = pluralForm(card.target),
-    nounClass = nounClass(card),
+    nounClass = shownNounClass(card),
     alternates = alternates(
         realization = card.target,
         shown = listOf(card.target.text),

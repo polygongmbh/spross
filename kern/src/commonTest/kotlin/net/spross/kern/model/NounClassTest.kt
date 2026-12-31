@@ -33,6 +33,16 @@ class NounClassTest {
         assertNull(nounClass(noun("kiti", "viti").copy(kind = CardKind.Phrase)))
     }
 
+    @Test
+    fun shownNounClassHidesRegularPrefixPluralsAndKeepsExceptions() {
+        assertNull(shownNounClass(noun("tunda", "matunda")))
+        assertNull(shownNounClass(noun("kiti", "viti")))
+        assertNull(shownNounClass(noun("ufunguo", "funguo")))
+        assertEquals(NounClass.M_WA, shownNounClass(noun("rafiki", "marafiki", mapOf("class" to "M_WA"))))
+        assertEquals(NounClass.M_WA, shownNounClass(noun("samaki", null, mapOf("plural" to "=", "class" to "M_WA"))))
+        assertEquals(NounClass.U, shownNounClass(noun("ugonjwa", "magonjwa")))
+    }
+
     private fun noun(text: String, plural: String?, grammar: Map<String, String> = emptyMap()) = Card(
         id = text, kind = CardKind.Noun, area = "home", emoji = null, seedIndex = 0, components = emptyList(),
         source = Realization("de", text),

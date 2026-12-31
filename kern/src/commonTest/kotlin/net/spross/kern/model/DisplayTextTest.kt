@@ -39,9 +39,20 @@ class DisplayTextTest {
         )
         val details = wordDetails(card)
         assertEquals(PluralForm.Form("matunda"), details.plural)
-        assertEquals(NounClass.JI_MA, details.nounClass)
+        assertNull(details.nounClass)
         assertEquals(emptyList(), details.alternates)
         assertEquals(listOf("Frucht"), details.sourceTeaches)
+
+        val rafiki = card.copy(
+            id = "friend",
+            target = Realization(
+                lang = "sw",
+                text = "rafiki",
+                grammar = mapOf("class" to "M_WA"),
+                forms = listOf(TaggedForm(FormTag.PLURAL, "marafiki")),
+            ),
+        )
+        assertEquals(NounClass.M_WA, wordDetails(rafiki).nounClass)
     }
 
     @Test
