@@ -24,6 +24,7 @@ import net.spross.kern.box.BoxBrowser
 import net.spross.kern.box.BoxEngine
 import net.spross.kern.box.CardRowState
 import net.spross.kern.model.Card
+import net.spross.kern.model.wordDetails
 
 /**
  * Everything a learner might want to do to ONE word, on the long press every box row carries.
@@ -138,24 +139,30 @@ internal fun BoxRowMenu(
 
 /**
  * What the long press hands over beyond the row itself, in the reveal's own order:
- * the other words for the same thing ("auch: …", exactly as [CardDisplay.alsoLine]
- * offers them mid-round), the catalog's gloss in the line the reveal wears
- * ([PauseLine]), and how long the word keeps.
+ * extra source meanings when present, the plural and noun class ([CardDisplay.grammarLine]),
+ * the remaining non-plural family ([CardDisplay.alsoLine]), the catalog's note ([PauseLine]),
+ * and how long the word keeps.
  *
- * Draws nothing at all — not even its divider — where the word carries none of the
- * three, so the menu is not opened by an empty header.
+ * Draws nothing at all — not even its divider — where the word carries none of them,
+ * so the menu is not opened by an empty header.
  */
 @Composable
 private fun WordCardLines(model: AppModel, card: Card, chrome: Chrome) {
-    val also = CardDisplay.alsoLine(card.target, chrome, card.target.text)
-    val note = card.target.note
+    val details = wordDetails(card)
+    val sourceLine = details.sourceTeaches.takeIf { it.isNotEmpty() }
+        ?.let { (listOf(card.source.text) + it).joinToString(" / ") }
+    val grammar = CardDisplay.grammarLine(details.plural, details.nounClass, chrome)
+    val also = CardDisplay.alsoLine(details.alternates, chrome)
+    val note = details.note
     val lasts = model.cardGrowth(card.id)?.lastsDays
-    if (also == null && note == null && lasts == null) return
+    if (sourceLine == null && grammar == null && also == null && note == null && lasts == null) return
     Column(
         Modifier.widthIn(max = 280.dp).padding(Theme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(Theme.spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        sourceLine?.let { CardCue(it, Modifier.fillMaxWidth()) }
+        grammar?.let { CardLine(it, Modifier.fillMaxWidth()) }
         also?.let { CardLine(it, Modifier.fillMaxWidth()) }
         note?.let { PauseLine(it) }
         lasts?.let {

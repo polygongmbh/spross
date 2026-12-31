@@ -13,7 +13,6 @@ import net.spross.app.CardDisplay
 import net.spross.app.Chrome
 import net.spross.app.countryAsk
 import net.spross.app.dateAsk
-import net.spross.kern.model.PluralForm
 import net.spross.kern.session.Question
 import net.spross.kern.session.QuestionAsk
 import net.spross.kern.session.QuestionHint
@@ -78,17 +77,8 @@ internal fun hintText(hint: QuestionHint, chrome: Chrome): String = when (hint) 
 internal fun CardContext.noteText(): String? = question.closing.note
 
 /** "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; null where it has neither. */
-internal fun CardContext.grammarText(): String? = listOfNotNull(
-    question.closing.plural?.let { pluralText(it, chrome) },
-    question.closing.nounClass?.let { chrome.sessionGrammarClass.format(it.label) },
-).takeIf { it.isNotEmpty() }?.joinToString(" · ")
-
-/** Which plural is a sentinel is kern's ([PluralForm]); the labels each one wears are chrome. */
-private fun pluralText(plural: PluralForm, chrome: Chrome): String = when (plural) {
-    PluralForm.SameAsSingular -> chrome.sessionGrammarPluralEquals
-    PluralForm.PluralOnly -> chrome.sessionGrammarPluralOnly
-    is PluralForm.Form -> chrome.sessionGrammarPlural.format(plural.text)
-}
+internal fun CardContext.grammarText(): String? =
+    CardDisplay.grammarLine(question.closing.plural, question.closing.nounClass, chrome)
 
 /** "auch: Amt / Verwaltung" — the word's family beyond the forms already on the card. */
 internal fun CardContext.alternatesText(): String? = CardDisplay.alsoLine(question.closing.alternates, chrome)

@@ -2,8 +2,8 @@ package net.spross.app
 
 import net.spross.kern.model.Alternate
 import net.spross.kern.model.FormTag
-import net.spross.kern.model.Realization
-import net.spross.kern.model.alternates
+import net.spross.kern.model.NounClass
+import net.spross.kern.model.PluralForm
 import net.spross.kern.model.formGlyph
 
 /**
@@ -16,9 +16,18 @@ import net.spross.kern.model.formGlyph
  */
 object CardDisplay {
 
-    /** "auch: …" — the word's family beyond every form already standing on screen. */
-    fun alsoLine(realization: Realization, chrome: Chrome, shown: Collection<String>): String? =
-        alsoLine(alternates(realization, shown.toList(), realization.forms), chrome)
+    /** "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; null where it has neither. */
+    fun grammarLine(plural: PluralForm?, nounClass: NounClass?, chrome: Chrome): String? = listOfNotNull(
+        plural?.let { pluralText(it, chrome) },
+        nounClass?.let { chrome.sessionGrammarClass.format(it.label) },
+    ).takeIf { it.isNotEmpty() }?.joinToString(" · ")
+
+    /** Which plural is a sentinel is kern's ([PluralForm]); the labels each one wears are chrome. */
+    private fun pluralText(plural: PluralForm, chrome: Chrome): String = when (plural) {
+        PluralForm.SameAsSingular -> chrome.sessionGrammarPluralEquals
+        PluralForm.PluralOnly -> chrome.sessionGrammarPluralOnly
+        is PluralForm.Form -> chrome.sessionGrammarPlural.format(plural.text)
+    }
 
     /** "auch: die Lehrerin ♀ / …" — each form with the marker that says which one it is. */
     fun alsoLine(family: List<Alternate>, chrome: Chrome): String? =
@@ -52,7 +61,4 @@ object CardDisplay {
             "voc" -> chrome.formMarkerVoc
             else -> chrome.formMarkerClass.format(part)
         }
-
-    fun alsoLine(realization: Realization, chrome: Chrome, shown: String): String? =
-        alsoLine(realization, chrome, listOf(shown))
 }

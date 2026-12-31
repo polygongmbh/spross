@@ -35,15 +35,15 @@ struct BoxCardRow: View {
 
     /// The sheet the long-press menu asked for, if any (`BoxRowMenu`).
     @State private var sheet: BoxRowSheet?
+    @State private var rowWidth: CGFloat = 0
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        // why: the three things the row has no width to say, and the long press
-        // is already where a word is asked about itself. A word that carries
-        // none of them keeps the system's own preview — a copy of the row would
-        // say nothing the row is not already saying.
-        if wordCard.hasAnything {
+        // why: the long-press preview unfolds the row in place onto the details
+        // the collapsed row has no width for — keeping the same leading layout as
+        // `RecentReviewRow`. An embedded row always supplies a solid preview surface.
+        if wordCard.hasDetails || embedded {
             row.contextMenu { menu } preview: { preview }
         } else {
             row.contextMenu { menu }
@@ -54,60 +54,81 @@ struct BoxCardRow: View {
         BoxRowMenu(model: model, card: card, open: { sheet = $0 }, showInBox: showInBox)
     }
 
-    /// What the long press hands over beyond the row itself: the other words for
-    /// the same thing, the catalog's gloss, and how long the word keeps.
+    /// What the long press unfolds onto beyond the collapsed row: extra source
+    /// meanings, plural and noun class, remaining non-plural family, catalog note,
+    /// and how long the word keeps.
     private struct WordCard {
+        var sourceLine: String
+        var grammar: String?
         var alternates: String?
         var note: String?
         /// Whole days the word keeps (`CardGrowth.lastsDays`), absent for an untouched word.
         var lasts: Int?
+        var hasDetails: Bool
 
-        var hasAnything: Bool { alternates != nil || note != nil || lasts != nil }
+        var hasBottomLines: Bool { grammar != nil || alternates != nil || note != nil || lasts != nil }
     }
 
     private var wordCard: WordCard {
-        WordCard(
-            alternates: CardDisplay.alternates(of: card.target, shown: card.target.text,
-                                               locale: locale),
-            note: card.target.note,
-            lasts: model.cardGrowth(card.id)?.lastsDays?.intValue
+        let details = SprossKern.wordDetails(card: card)
+        let grammar = CardDisplay.grammarLine(plural: details.plural, nounClass: details.nounClass, locale: locale)
+        let alternates = CardDisplay.alsoLine(details.alternates, locale: locale)
+        let note = details.note
+        let lasts = model.cardGrowth(card.id)?.lastsDays?.intValue
+        return WordCard(
+            sourceLine: ([card.source.text] + details.sourceTeaches).joined(separator: " / "),
+            grammar: grammar,
+            alternates: alternates,
+            note: note,
+            lasts: lasts,
+            hasDetails: grammar != nil || alternates != nil || note != nil || lasts != nil || !details.sourceTeaches.isEmpty
         )
     }
 
-    /// The word as it explains itself: picture, both sides with the target's
-    /// remaining family under it exactly as the reveal draws it, the catalog's
-    /// note in the same line the card's reveal wears (`noteLine`), and last how
-    /// long the word keeps — so a gloss read here and a gloss read mid-round are
-    /// the same line.
+    /// The row unfolded in place at its own width, mirroring `RecentReviewRow`:
+    /// unwrapped citation and meanings over grammar, remaining family, note, and retention.
     private var preview: some View {
         let word = wordCard
-        return VStack(spacing: Theme.spacing.sm) {
-            Text(card.displayEmoji)
-                .font(.largeTitle)
-                .accessibilityHidden(true)
-            citation
-                .multilineTextAlignment(.center)
-            if let alternates = word.alternates {
-                Text(alternates)
-                    .font(Theme.typography.subheadline)
-                    .foregroundStyle(Theme.colors.textSecondary)
-                    .multilineTextAlignment(.center)
-            }
-            Text(card.source.text)
-                .font(Theme.typography.caption)
-                .foregroundStyle(Theme.colors.textSecondary)
-            if let note = word.note {
-                Text(note).noteLine()
-            }
-            if let lasts = word.lasts {
-                Text("box.card.lasts \(lasts)")
-                    .font(Theme.typography.caption)
-                    .foregroundStyle(Theme.colors.textSecondary)
+        let pronounce = model.pronounceAction(
+            for: card.target.text, lang: card.target.lang,
+            article: CardDisplay.spokenArticle(of: card.target, shown: card.target.text)
+        )
+        return VStack(alignment: .leading, spacing: 0) {
+            rowContent(pronounce: pronounce, expanded: true)
+                .padding(.horizontal, Theme.spacing.md)
+                .padding(.top, Theme.spacing.xs + 2)
+                .padding(.bottom, word.hasBottomLines ? Theme.spacing.xs : Theme.spacing.xs + 2)
+            if word.hasBottomLines {
+                VStack(alignment: .leading, spacing: Theme.spacing.xs) {
+                    if let grammar = word.grammar {
+                        Text(grammar)
+                            .font(Theme.typography.caption)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                    if let alternates = word.alternates {
+                        Text(alternates)
+                            .font(Theme.typography.caption)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                    if let note = word.note {
+                        Text(note)
+                            .font(Theme.typography.caption)
+                            .italic()
+                            .foregroundStyle(Theme.colors.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let lasts = word.lasts {
+                        Text("box.card.lasts \(lasts)")
+                            .font(Theme.typography.caption)
+                            .foregroundStyle(Theme.colors.textSecondary)
+                    }
+                }
+                .padding(.horizontal, Theme.spacing.md)
+                .padding(.bottom, Theme.spacing.sm)
             }
         }
-        .padding(Theme.spacing.lg)
-        .frame(maxWidth: 300)
-        .background(Theme.colors.surface)
+        .frame(width: rowWidth > 0 ? rowWidth : nil, alignment: .leading)
+        .background(Theme.colors.surfaceTint)
     }
 
     @ViewBuilder
@@ -133,37 +154,67 @@ struct BoxCardRow: View {
             article: CardDisplay.spokenArticle(of: card.target, shown: card.target.text)
         )
 
-        HStack(spacing: Theme.spacing.md) {
+        rowContent(pronounce: pronounce, expanded: false)
+            .padding(.horizontal, Theme.spacing.md)
+            .padding(.top, Theme.spacing.xs + 2)
+            .padding(.bottom, embedded ? 0 : Theme.spacing.xs + 2)
+            .background {
+                // why: standalone search hits match the tile radius of sibling rows;
+                // rows inside a panel draw concentrically against that panel's corners.
+                if !embedded {
+                    if queue != nil {
+                        RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
+                            .fill(Theme.colors.surfaceTint)
+                    } else {
+                        ConcentricRectangle(corners: .concentric(minimum: .fixed(Theme.radius.control)), isUniform: true)
+                            .fill(Theme.colors.surfaceTint)
+                    }
+                }
+            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rowWidth = $0 }
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: queue != nil ? Theme.radius.tile : Theme.radius.control, style: .continuous))
+            .saysOnTap(pronounce)
+            .paneSheet(item: $sheet) { sheetBody($0) }
+    }
+
+    private func rowContent(pronounce: (() -> Void)?, expanded: Bool) -> some View {
+        let labelStack = VStack(alignment: .leading, spacing: 2) {
+            // Exposure surfaces render the TARGET side first (`Card.pairLine`).
+            HStack(spacing: Theme.spacing.xs) {
+                citation
+                    .lineLimit(expanded ? nil : 1)
+                // why: `pronounce` is nil for exactly the words neither a
+                // recording nor the device's own voice can say — the one
+                // state where the row's tap-to-speak does nothing, so it is
+                // the one that needs to say so.
+                if pronounce == nil {
+                    Image(systemName: "speaker.slash")
+                        .font(.caption2)
+                        .foregroundStyle(Theme.colors.textSecondary)
+                        .accessibilityHidden(true)
+                }
+            }
+            Text(expanded ? wordCard.sourceLine : card.source.text)
+                .font(Theme.typography.caption)
+                .foregroundStyle(Theme.colors.textSecondary)
+                .lineLimit(expanded ? nil : 1)
+        }
+
+        return HStack(spacing: Theme.spacing.md) {
             Text(card.displayEmoji)
                 .font(.title3)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                // Exposure surfaces render the TARGET side first (`Card.pairLine`).
-                HStack(spacing: Theme.spacing.xs) {
-                    citation
-                        .lineLimit(1)
-                    // why: `pronounce` is nil for exactly the words neither a
-                    // recording nor the device's own voice can say — the one
-                    // state where the row's tap-to-speak does nothing, so it is
-                    // the one that needs to say so.
-                    if pronounce == nil {
-                        Image(systemName: "speaker.slash")
-                            .font(.caption2)
-                            .foregroundStyle(Theme.colors.textSecondary)
-                            .accessibilityHidden(true)
-                    }
-                }
-                Text(card.source.text)
-                    .font(Theme.typography.caption)
-                    .foregroundStyle(Theme.colors.textSecondary)
-                    .lineLimit(1)
+            if expanded {
+                labelStack
+            } else {
+                // why: the word's two lines are the one element that speaks, its paused and
+                // reported marks folded in as its value; the row's unsuspend and queue
+                // controls stay elements of their own beside it.
+                labelStack
+                    .accessibilityElement(children: .combine)
+                    .accessibilityValue(markings)
+                    .pronounceOnTap(pronounce)
             }
-            // why: the word's two lines are the one element that speaks, its paused and
-            // reported marks folded in as its value; the row's unsuspend and queue
-            // controls stay elements of their own beside it.
-            .accessibilityElement(children: .combine)
-            .accessibilityValue(markings)
-            .pronounceOnTap(pronounce)
             Spacer(minLength: Theme.spacing.sm)
             // why: standing apart from `standing` on purpose — a report says
             // nothing about where the word stands, and a reported word keeps
@@ -174,24 +225,6 @@ struct BoxCardRow: View {
             }
             standing
         }
-        .padding(.horizontal, Theme.spacing.md)
-        .padding(.top, Theme.spacing.xs + 2)
-        .padding(.bottom, embedded ? 0 : Theme.spacing.xs + 2)
-        .background {
-            // why: standalone search hits match the tile radius of sibling rows;
-            // rows inside a panel draw concentrically against that panel's corners.
-            if !embedded {
-                if queue != nil {
-                    RoundedRectangle(cornerRadius: Theme.radius.tile, style: .continuous)
-                        .fill(Theme.colors.surfaceTint)
-                } else {
-                    ConcentricRectangle(corners: .concentric(minimum: .fixed(Theme.radius.control)), isUniform: true)
-                        .fill(Theme.colors.surfaceTint)
-                }
-            }
-        }
-        .saysOnTap(pronounce)
-        .paneSheet(item: $sheet) { sheetBody($0) }
     }
 
     /// The row's 💤 and 🚩 in words, spoken as the word's own value.

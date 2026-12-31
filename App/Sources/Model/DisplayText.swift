@@ -100,13 +100,23 @@ enum CardDisplay {
                      targetText: realization.text)
     }
 
-    /// "auch: Amt / Verwaltung" — the realization's remaining family beyond
-    /// `shown`, for reveal display. Which forms are left is kern's
-    /// (`model/DisplayText.kt`); the label and the " / " are chrome.
-    static func alternates(of realization: Realization, shown: String,
-                           locale: Locale) -> String? {
-        alsoLine(SprossKern.alternates(realization: realization, shown: [shown], forms: realization.forms),
-                 locale: locale)
+    /// "Pl. viti · Klasse KI-/VI-" — whichever of the two the word has; nil where it has neither.
+    static func grammarLine(plural: PluralForm?, nounClass: NounClass?, locale: Locale) -> String? {
+        let nounClassText = nounClass.map {
+            String(format: ChromeStrings.string("session.grammar.class %@", locale: locale), $0.label)
+        }
+        let parts = [plural.map { pluralText($0, locale: locale) }, nounClassText].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// Which plural is a sentinel is kern's (`PluralForm`); the labels each one wears are chrome.
+    private static func pluralText(_ plural: PluralForm, locale: Locale) -> String {
+        switch onEnum(of: plural) {
+        case .sameAsSingular: return ChromeStrings.string("session.grammar.plural.equals", locale: locale)
+        case .pluralOnly: return ChromeStrings.string("session.grammar.plural.only", locale: locale)
+        case .form(let form):
+            return String(format: ChromeStrings.string("session.grammar.plural %@", locale: locale), form.text)
+        }
     }
 
     /// "also: die Lehrerin ♀ / …" — each form with the marker that says which one it is.
