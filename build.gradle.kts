@@ -9,3 +9,11 @@ plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
 }
+
+// why: the yarn lock is generated and stays out of git; a dependency change replaces it.
+plugins.withType<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin> {
+    extensions.configure<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension> {
+        lockFileDirectory = layout.buildDirectory.dir("kotlin-js-store").get().asFile
+        yarnLockAutoReplace = true
+    }
+}
