@@ -171,7 +171,7 @@ struct BoxSettingsSection: View {
                 startReset()
             } label: {
                 LinkLabel("settings.reset.button \(targetName)", icon: "arrow.counterclockwise",
-                          color: Theme.colors.wrong, font: Theme.typography.subheadline)
+                          color: .red, font: Theme.typography.subheadline)
             }
             .buttonStyle(.plain)
             .backupExporter($pendingResetExport, onCancellation: { confirmingReset = true }) { _ in

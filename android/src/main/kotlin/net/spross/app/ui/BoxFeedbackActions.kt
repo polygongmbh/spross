@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -71,7 +72,7 @@ internal fun ScopedAction(
                 // why: the lot has just gone to the clipboard or into a draft, so there is
                 // nothing left to lose and nothing to ask about.
                 DropdownMenuItem(
-                    text = { Text(chrome.reportExportScopeAllClear, color = Theme.colors.wrong) },
+                    text = { Text(chrome.reportExportScopeAllClear, color = MaterialTheme.colorScheme.error) },
                     onClick = { open = false; run(false, whole); model.clearFeedback() },
                 )
             }
@@ -88,7 +89,7 @@ internal fun ClearAction(model: AppModel) {
     val chrome = model.chrome
     var confirming by remember { mutableStateOf(false) }
     TextButton(onClick = { confirming = true }) {
-        Text(chrome.commonClear, color = Theme.colors.wrong)
+        Text(chrome.commonClear, color = MaterialTheme.colorScheme.error)
     }
     if (confirming) {
         AlertDialog(
@@ -99,7 +100,7 @@ internal fun ClearAction(model: AppModel) {
                 TextButton(onClick = {
                     confirming = false
                     model.clearFeedback()
-                }) { Text(chrome.commonClear, color = Theme.colors.wrong) }
+                }) { Text(chrome.commonClear, color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(onClick = { confirming = false }) { Text(chrome.commonCancel) }

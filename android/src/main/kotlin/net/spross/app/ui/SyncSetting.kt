@@ -196,7 +196,7 @@ private fun SignedIn(chrome: Chrome, sync: SyncStanding, account: SyncAccount) {
             onClick = { confirmingDelete = true },
             enabled = !sync.busy,
             contentPadding = SETTINGS_BUTTON_PADDING,
-        ) { Text(chrome.settingsSyncDelete, color = Theme.colors.wrong) }
+        ) { Text(chrome.settingsSyncDelete, color = MaterialTheme.colorScheme.error) }
     }
 
     if (confirmingSignOut) {
@@ -222,7 +222,7 @@ private fun SignedIn(chrome: Chrome, sync: SyncStanding, account: SyncAccount) {
                 TextButton(onClick = {
                     confirmingDelete = false
                     sync.deleteAccount()
-                }) { Text(chrome.settingsSyncDeleteButton, color = Theme.colors.wrong) }
+                }) { Text(chrome.settingsSyncDeleteButton, color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmingDelete = false }) { Text(chrome.commonCancel) }

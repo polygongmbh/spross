@@ -138,7 +138,7 @@ struct FeedbackExportActions: View {
         Button(role: .destructive) {
             confirmingClear = true
         } label: {
-            LinkLabel("common.clear", icon: "trash", color: Theme.colors.wrong, font: Theme.typography.subheadline)
+            LinkLabel("common.clear", icon: "trash", color: .red, font: Theme.typography.subheadline)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }

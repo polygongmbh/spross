@@ -151,7 +151,7 @@ struct SyncRow: View {
                 action("settings.sync.signOut", icon: "rectangle.portrait.and.arrow.right", enabled: !working) {
                     confirmingSignOut = true
                 }
-                action("settings.sync.delete", icon: "trash", color: Theme.colors.wrong, enabled: !working) {
+                action("settings.sync.delete", icon: "trash", color: .red, enabled: !working) {
                     confirmingDelete = true
                 }
             }

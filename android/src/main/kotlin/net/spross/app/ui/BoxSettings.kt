@@ -153,7 +153,7 @@ fun LanguageSettings(model: AppModel, catalog: Catalog, box: BoxState) {
                 },
                 contentPadding = SETTINGS_BUTTON_PADDING,
             ) {
-                SettingButtonLabel(SprossIcons.Reset, chrome.settingsResetButton.format(targetName), Theme.colors.wrong)
+                SettingButtonLabel(SprossIcons.Reset, chrome.settingsResetButton.format(targetName), MaterialTheme.colorScheme.error)
             }
             SettingHint(chrome.settingsResetHint.format(targetName))
         }
@@ -186,7 +186,7 @@ fun LanguageSettings(model: AppModel, catalog: Catalog, box: BoxState) {
                     // and tallies go, the join, the configuration and the learner's own
                     // words stay.
                     model.updateBox { BoxEngine.reset(it, model.now()) }
-                }) { Text(chrome.commonReset, color = Theme.colors.wrong) }
+                }) { Text(chrome.commonReset, color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmingReset = false }) { Text(chrome.commonCancel) }
