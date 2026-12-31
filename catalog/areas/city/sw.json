@@ -4,7 +4,14 @@
  "words": {
   "street": { "text": "barabara", "grammar": { "plural": "=", "class": "N" } },
   "park": { "text": "bustani", "grammar": { "plural": "=", "class": "N" } },
-  "city": { "text": "mji", "forms": { "pl": "miji" } },
+  "city": {
+   "text": "mji",
+   "forms": { "pl": "miji" },
+   "notes": {
+    "sw": "jiji = mji mkubwa (kama Nairobi)",
+    "de": "mji = Stadt; jiji = Großstadt (wie Nairobi)."
+   }
+  },
   "village": { "text": "kijiji", "forms": { "pl": "vijiji" } },
   "neighborhood": { "text": "mtaa", "forms": { "pl": "mitaa" } },
   "building": { "text": "jengo", "forms": { "pl": "majengo" } },

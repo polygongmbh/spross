@@ -41,14 +41,7 @@
   "is-it-far": { "text": "Ist es weit?", "orders": ["Es ist weit?"] },
   "is-there-still-space": { "text": "Gibt es noch Platz?" },
   "at-school": { "text": "in der Schule" },
-  "go-to-school": {
-   "text": "in die Schule gehen",
-   "notes": {
-    "de": "wohin? in die Schule · wo? in der Schule.",
-    "en": "wohin? in die Schule (to) · wo? in der Schule (at).",
-    "es": "wohin? in die Schule (hacia) · wo? in der Schule (en)."
-   }
-  },
+  "go-to-school": { "text": "in die Schule gehen", "notes": { "de": "wohin? in die Schule · wo? in der Schule." } },
   "are-you-going-home-already": {
    "text": "Geht ihr schon nach Hause?",
    "accepts": ["Gehen Sie schon nach Hause?", "Gehst du schon nach Hause?"],

@@ -10,11 +10,7 @@
   "to-take": { "text": "nehmen" },
   "to-see": {
    "text": "sehen",
-   "notes": {
-    "de": "Ich sehe dich · dagegen: ich danke dir, ich antworte dir.",
-    "en": "Ich sehe dich · but helfen, folgen, danken, antworten → dir.",
-    "es": "Ich sehe dich · pero helfen, folgen, danken, antworten → dir."
-   }
+   "notes": { "de": "Ich sehe dich · aber: Ich helfe / folge / danke / antworte dir." }
   },
   "to-make": { "text": "machen" },
   "to-do": { "text": "tun" },
@@ -34,14 +30,7 @@
    "teaches": ["stellen"],
    "notes": { "de": "legen (liegend): das Buch · stellen (stehend): die Tasse." }
   },
-  "to-help": {
-   "text": "helfen",
-   "notes": {
-    "de": "Ich helfe dir, hilf mir — nie dich, nie mich.",
-    "en": "helfen always takes the dative: Ich helfe dir, hilf mir.",
-    "es": "helfen rige siempre dativo: Ich helfe dir, hilf mir."
-   }
-  },
+  "to-help": { "text": "helfen", "notes": { "de": "Ich helfe dir, hilf mir — nie dich, nie mich." } },
   "to-get": { "text": "bekommen", "accepts": ["kriegen"] },
   "to-bring": { "text": "mitbringen" },
   "to-think": { "text": "denken" },

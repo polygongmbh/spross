@@ -22,11 +22,7 @@
   "we-are-going-to-the-mountains": { "text": "Wir fahren in die Berge.", "orders": ["In die Berge fahren wir."] },
   "its-cold-in-the-mountains": {
    "text": "In den Bergen ist es kalt.",
-   "notes": {
-    "de": "wo? im Wald · wohin? in den Wald.",
-    "en": "wo? im Wald (where) · wohin? in den Wald (where to).",
-    "es": "wo? (dónde) rige dativo, wohin? (adónde) acusativo: im Wald, in den Wald."
-   },
+   "notes": { "de": "wo? im Wald · wohin? in den Wald." },
    "orders": ["Es ist in den Bergen kalt.", "Es ist kalt in den Bergen."]
   }
  }

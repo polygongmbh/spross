@@ -47,24 +47,13 @@
   "how-is-your-grandmother": { "text": "Wie geht es deiner Oma?", "accepts": ["Wie geht es Ihrer Oma?"] },
   "a-good-friend": {
    "text": "ein guter Freund",
-   "notes": {
-    "de": "ein guter Freund, kaltes Wasser · der gute Freund (-e).",
-    "en": "ein guter Freund / alte Leute · der gute Freund (after der/die/das: -e).",
-    "es": "ein guter Freund / alte Leute · der gute Freund (tras der/die/das: -e)."
-   }
+   "notes": { "de": "ein guter Freund, kaltes Wasser · der gute Freund (-e)." }
   },
   "my-girlfriend": { "text": "meine Freundin" },
   "her-boyfriend": { "text": "ihr Freund" },
   "old-people": { "text": "alte Leute", "accepts": ["alte Menschen"] },
   "many-friends": { "text": "viele Freunde" },
-  "mom-help-me": {
-   "text": "Mama, hilf mir!",
-   "notes": {
-    "de": "Hilf deinem Bruder — nie deinen.",
-    "en": "Even as an imperative helfen keeps the dative: Hilf deinem Bruder!",
-    "es": "Incluso en imperativo helfen mantiene el dativo: Hilf deinem Bruder!"
-   }
-  },
+  "mom-help-me": { "text": "Mama, hilf mir!", "notes": { "de": "Hilf deinem Bruder — nie deinen." } },
   "dad-where-are-you": { "text": "Papa, wo bist du?" },
   "help-your-brother": { "text": "Hilf deinem Bruder!" },
   "this-is-my-parents-house": { "text": "Das ist das Haus meiner Eltern." },

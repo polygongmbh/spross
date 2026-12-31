@@ -19,7 +19,14 @@
   "fish": { "text": "samaki", "grammar": { "plural": "=", "class": "M_WA" } },
   "chicken": { "text": "kuku", "grammar": { "plural": "=", "class": "M_WA" } },
   "fruit": { "text": "tunda", "forms": { "pl": "matunda" } },
-  "vegetable": { "text": "mboga", "grammar": { "plural": "=", "class": "N" } },
+  "vegetable": {
+   "text": "mboga",
+   "grammar": { "plural": "=", "class": "N" },
+   "notes": {
+    "sw": "mboga ya ugali · mboga ya wali",
+    "de": "mboga ist auch die Beilage zu Ugali oder Reis, nicht nur Gemüse."
+   }
+  },
   "potato": { "text": "kiazi", "forms": { "pl": "viazi" } },
   "onion": { "text": "kitunguu", "forms": { "pl": "vitunguu" } },
   "tomato": { "text": "nyanya", "grammar": { "plural": "=", "class": "N" } },

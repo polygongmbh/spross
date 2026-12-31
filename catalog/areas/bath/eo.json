@@ -3,7 +3,11 @@
  "subtitle": "Brile pura!",
  "words": {
   "washing-machine": { "text": "lavmaŝino", "accepts": ["lavomaŝino"] },
-  "laundry": { "text": "tolaĵo", "teaches": ["lavotaĵo"] },
+  "laundry": {
+   "text": "tolaĵo",
+   "teaches": ["lavotaĵo"],
+   "notes": { "eo": "tolaĵo (vestoj, tukoj) · lavotaĵo (por lavi)." }
+  },
   "shower": { "text": "duŝo", "accepts": ["duŝejo"] },
   "sink": { "text": "lavabo", "accepts": ["lavujo"] },
   "mirror": { "text": "spegulo" },

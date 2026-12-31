@@ -11,14 +11,7 @@
   "city-map": { "text": "Stadtplan", "forms": { "pl": "die Stadtpläne" }, "grammar": { "article": "der" } },
   "entrance": { "text": "Eingang", "forms": { "pl": "die Eingänge" }, "grammar": { "article": "der" } },
   "exit": { "text": "Ausgang", "forms": { "pl": "die Ausgänge" }, "grammar": { "article": "der" } },
-  "to-follow": {
-   "text": "folgen",
-   "notes": {
-    "de": "Folgen Sie mir, folgen Sie dem Schild — nie mich.",
-    "en": "folgen takes the dative: Folgen Sie mir, folgen Sie dem Schild.",
-    "es": "folgen rige dativo: Folgen Sie mir, folgen Sie dem Schild."
-   }
-  },
+  "to-follow": { "text": "folgen", "notes": { "de": "Folgen Sie mir, folgen Sie dem Schild — nie mich." } },
   "way": { "text": "Weg", "forms": { "pl": "die Wege" }, "grammar": { "article": "der" } },
   "north": { "text": "Norden", "grammar": { "article": "der" } },
   "south": { "text": "Süden", "grammar": { "article": "der" } },

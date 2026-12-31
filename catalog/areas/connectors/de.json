@@ -13,29 +13,11 @@
   "after": { "text": "nach" },
   "until": { "text": "bis" },
   "without": { "text": "ohne" },
-  "with": {
-   "text": "mit",
-   "notes": {
-    "de": "mit dem Bus, mit dir, mit uns — nie mit den, nie mit dich.",
-    "en": "mit always takes the dative: mit dem Bus, mit meiner Frau.",
-    "es": "mit siempre rige dativo: mit dem Bus, mit meiner Frau."
-   }
-  },
-  "for": {
-   "text": "für",
-   "notes": {
-    "de": "für den Bus, für dich, für uns — nie für dem, nie für dir.",
-    "en": "für always takes the accusative: für den Antrag, für dich.",
-    "es": "für siempre rige acusativo: für den Antrag, für dich."
-   }
-  },
+  "with": { "text": "mit", "notes": { "de": "mit dem Bus, mit dir, mit uns — nie mit den, nie mit dich." } },
+  "for": { "text": "für", "notes": { "de": "für den Bus, für dich, für uns — nie für dem, nie für dir." } },
   "because-of": {
    "text": "wegen",
-   "notes": {
-    "de": "wegen des Problems — umgangssprachlich auch wegen dem Problem.",
-    "en": "wegen des Wetters (colloquially also: wegen dem Wetter).",
-    "es": "wegen des Wetters (coloquial también: wegen dem Wetter)."
-   }
+   "notes": { "de": "wegen des Problems — umgangssprachlich auch wegen dem Problem." }
   },
   "again": { "text": "wieder" },
   "still": { "text": "noch" },

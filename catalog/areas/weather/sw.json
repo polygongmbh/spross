@@ -10,14 +10,26 @@
   "snow": { "text": "theluji", "grammar": { "class": "N" } },
   "wind": { "text": "upepo", "forms": { "pl": "pepo" } },
   "storm": { "text": "dhoruba", "grammar": { "plural": "=", "class": "N" } },
-  "thunder": { "text": "radi", "grammar": { "plural": "=", "class": "N" } },
+  "thunder": {
+   "text": "radi",
+   "grammar": { "plural": "=", "class": "N" },
+   "notes": { "sw": "radi: mlio na umeme wa angani", "de": "radi meint Donner und oft auch den Blitz." }
+  },
   "lightning": {
    "text": "umeme",
    "grammar": { "class": "U" },
    "notes": { "sw": "umeme wa angani · Umeme umekatika." }
   },
   "humid": { "text": "unyevunyevu", "accepts": ["unyevu"], "notes": { "sw": "Kuna unyevunyevu." } },
-  "season": { "text": "msimu", "teaches": ["majira"], "forms": { "pl": "misimu" } },
+  "season": {
+   "text": "msimu",
+   "teaches": ["majira"],
+   "forms": { "pl": "misimu" },
+   "notes": {
+    "sw": "masika: mvua nyingi · kiangazi: jua · vuli: mvua kidogo · kipupwe: baridi.",
+    "de": "Regenzeiten (masika > vuli) und Trockenzeiten (kiangazi > kipupwe)."
+   }
+  },
   "spring": { "text": "masika", "grammar": { "plural": "=" } },
   "summer": { "text": "kiangazi", "forms": { "pl": "viangazi" } },
   "fall": { "text": "vuli", "grammar": { "plural": "=" } },
