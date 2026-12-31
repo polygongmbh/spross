@@ -26,9 +26,12 @@ struct MemoryGameView: View {
             if let pool, let game {
                 MemoryBoardView(model: model, game: game, next: NextStep.companion.afterBoard(pool: pool, setup: game.setup, offered: drills),
                                 practice: practice, close: { dismiss() }, again: {
-                    self.game = pool.deal(setup: game.setup, seed: Date().epochMillis)
+                    let fresh = model.memoryPool() ?? pool
+                    self.pool = fresh
+                    self.game = fresh.deal(setup: game.setup, seed: Date().epochMillis)
                     deals += 1
                 }, change: {
+                    if let fresh = model.memoryPool() { self.pool = fresh }
                     setup = game.setup
                     self.game = nil
                 })

@@ -65,6 +65,12 @@ sealed class MemoryDeck {
 
     /** Every word of the pair, met or not, from every area the catalog holds. */
     data object Everything : MemoryDeck()
+
+    /**
+     * Whether a recalled unmet word on this deck is introduced into the box rather than deferred:
+     * upcoming words and reached areas are already in reach, while [Everything] pulls words from far ahead.
+     */
+    val introduces: Boolean get() = this is Shaky || this is Area
 }
 
 /**

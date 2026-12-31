@@ -19,8 +19,9 @@ import net.spross.kern.session.ToneKind
  * Most pairs wins, a tie is shared; solo, the time from the first flip to the last pair is the score,
  * and the best one per board size and faces is a record ([MemoryResult.recordKey]).
  *
- * A cleared board books the pairs found by knowing the word as Good reviews ([MemoryResult.recalled], [MemoryGames.book]):
- * a small push that leaves the word's FSRS difficulty alone. The board's later pairs fall by elimination
+ * A cleared board books the pairs found by knowing the word ([MemoryResult.recalled], [MemoryGames.book]):
+ * Good for met words — a small push that leaves the word's FSRS difficulty alone — and Easy for unmet ones
+ * introduced from an in-reach deck, so a word known on sight leaves shaky right away. The board's later pairs fall by elimination
  * and a picture-matched pair by its shared picture, so they count to the day only.
  */
 data class MemoryGame(
@@ -169,6 +170,8 @@ data class MemoryResult(
     val recalled: List<String>,
     /** The languages the board showed ([MemorySetup.languages]). */
     val languages: Set<String>,
+    /** Whether a recalled unmet word is introduced into the box ([MemoryDeck.introduces]). */
+    val introduces: Boolean = false,
 ) {
     /** Whether [elapsedMs] beats [bestMs], the time kept under [recordKey]; a first solo game always does. */
     fun beats(bestMs: Long?): Boolean = recordKey != null && (bestMs == null || elapsedMs < bestMs)
@@ -180,14 +183,19 @@ object MemoryGames {
     const val RECALLED_SHARE: Double = 0.5
 
     /**
-     * [result] booked to [box]: a Good review per met word it [MemoryResult.recalled], and a day's answer for every other pair;
+     * [result] booked to [box]: a Good review per met [MemoryResult.recalled] word,
+     * an Easy review per unmet one when [MemoryResult.introduces] (known on sight, so it clears shaky at once),
+     * and a day's answer for every other pair;
      * the pairs of a [MemoryDeck.Topic] count to the day only, as its drill's answers do.
      * A board without the learned language practiced none of it and books nothing.
      */
     fun book(box: BoxState, result: MemoryResult, nowEpochMillis: Long, tzId: String): BoxState {
         if (box.joinStamp.target !in result.languages) return box
-        val reviewed = result.recalled.filter { it in box.scheduling }
-        val booked = reviewed.fold(box) { state, id -> BoxEngine.answer(state, id, Rating.Good, nowEpochMillis) }
+        val reviewed = result.recalled.filter { it in box.cards && (result.introduces || it in box.scheduling) }
+        val booked = reviewed.fold(box) { state, id ->
+            val rating = if (id in state.scheduling) Rating.Good else Rating.Easy
+            BoxEngine.answer(state, id, rating, nowEpochMillis)
+        }
         return BoxEngine.bookDrillAnswers(booked, result.found.size - reviewed.size, nowEpochMillis, tzId)
     }
 
@@ -248,6 +256,7 @@ object MemoryGames {
             found = done.found.keys.toList(),
             recalled = if (game.setup.faces.playsOpen) done.found.keys.take((done.found.size * RECALLED_SHARE).toInt()) else emptyList(),
             languages = game.setup.languages,
+            introduces = game.setup.deck.introduces,
         )
         return MemoryReduction(done, effects + MemoryEffect.Finished(result))
     }

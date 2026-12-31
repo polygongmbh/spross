@@ -97,7 +97,7 @@ import net.spross.kern.trainer.Drill
 @Composable
 fun MemoryScreen(model: AppModel, topic: MemoryTopic? = null) {
     val box = model.box ?: return
-    val pool = remember(box.joinStamp) { MemoryPool.of(model.catalog, box, model.trainer.store) }
+    val pool = remember(box) { MemoryPool.of(model.catalog, box, model.trainer.store) }
     var setup by remember { mutableStateOf(MemorySetup.opening(pool, model.memoryRecords.table()).let { if (topic == null) it else pool.dealing(it, MemoryDeck.Topic(topic)) }) }
     var game by remember { mutableStateOf<MemoryGame?>(null) }
     var deals by remember { mutableIntStateOf(0) }

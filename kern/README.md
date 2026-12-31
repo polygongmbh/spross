@@ -178,7 +178,7 @@ the numbers behind each setting are on `BoxConfig` itself, and the three stabili
   a Hard raises FSRS difficulty for good, since no Good lowers it again, and a high difficulty shortens every later interval.
   Hard is booked only for a typed typo (`Match.producedRating`), a retype after the reveal (`TurnMachine`),
   a wrongly picked partner on a pairs board (`PairsBoard`) and a far too slow right pick (`AnswerPace`);
-  a game whose finds are partly luck books Good or nothing (`MemoryGames.book`).
+  a game whose finds are partly luck books Good for met words, Easy for introduced ones, or nothing (`MemoryGames.book`).
 - **The word levels are stability bars** (`box/StabilityBars.kt`, read through `Statistics`):
   arrived gates support and unlocks, a word short of it is shaky, settled is the stricter display bar, deliberately distinct;
   both read stability alone, so one lapse costs a bar only where it drops the stability under it.
@@ -327,7 +327,7 @@ deterministic orderings, and the `yyyy-MM-dd` day key. Beyond those:
   The pool, the ladder, the deal, the beats and the bedtime fade are the KDoc in `net.spross.kern.listen`.
 - **The memory game plays the owner's words face down** (`net.spross.kern.memory`) --
   solo or pass-and-play, the owner's learned words beside their translations in one language the table picks.
-  Only pairs found by knowing the word book a review, and never for a word not yet met: a game never introduces one.
+  Only pairs found by knowing the word book a review, introducing unmet words on decks already in reach (`MemoryDeck.introduces`) while deferring them on All words.
   Topics such as countries, numbers and opposites come from the drills and widen with their ladders (`MemoryTopic`).
   The deal, the mix, the faces and the turn rules are the KDoc on `MemoryPool` and `MemoryGame`.
 - **Reminders are opt-in and minted here** (`net.spross.kern.reminder.Reminders`) --

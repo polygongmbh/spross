@@ -378,6 +378,33 @@ class MemoryGameTests {
         assertEquals(StreakHealth.Earned, BoxEngine.statistics(booked, now, Box.TZ).streakHealth)
     }
 
+    /** Recalled upcoming words on Shaky are introduced; on Everything, unmet words from ahead stay deferred. */
+    @Test
+    fun shakyIntroducesRecalledUpcomingWordsWhileEverythingDefersThem() {
+        fun clear(board: MemoryGame): MemoryResult {
+            var reduction = MemoryReduction(board, emptyList())
+            for (i in reduction.game.cards.indices) {
+                val g = reduction.game
+                if (g.state(i) == MemoryCardState.Found) continue
+                reduction = MemoryGames.reduce(g, MemoryIntent.Flip(i, now))
+                reduction = MemoryGames.reduce(reduction.game, MemoryIntent.Flip(g.partnerOf(i), now))
+            }
+            return assertNotNull(reduction.effects.filterIsInstance<MemoryEffect.Finished>().singleOrNull()).result
+        }
+
+        val state = box(words = 24, met = 0)
+        val pool = MemoryPool.of(null, state)
+
+        val shaky = clear(assertNotNull(pool.deal(setup(deck = MemoryDeck.Shaky), seed = 1)))
+        val bookedShaky = MemoryGames.book(state, shaky, now, Box.TZ)
+        assertTrue(shaky.recalled.all { bookedShaky.scheduling[it]?.log?.last()?.rating == Rating.Easy })
+        assertTrue((shaky.found - shaky.recalled.toSet()).none { it in bookedShaky.scheduling })
+
+        val everything = clear(assertNotNull(pool.deal(setup(deck = MemoryDeck.Everything), seed = 1)))
+        val bookedEverything = MemoryGames.book(state, everything, now, Box.TZ)
+        assertTrue(bookedEverything.scheduling.isEmpty())
+    }
+
     @Test
     fun aSharedBoardKeepsNoRecordAndATieIsShared() {
         var game = game(pair)
