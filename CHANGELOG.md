@@ -4,6 +4,15 @@ Neighbors: what earns an entry and its wording `docs/release.md`.
 
 ## Unreleased
 
+## 11.3.1 — 2027-01-01
+
+Summary: Streak reminders wait for the evening, Orchard rows show meanings at a glance, and multiple-choice answers match the prompt's form.
+Zusammenfassung: Die Streak-Erinnerung wartet auf den Abend, im Hain zeigt jede Zeile gleich die Bedeutung, und Multiple-Choice-Antworten passen zur Form der Frage.
+
+- Streak reminders now wait until the evening.
+- Orchard lists now show what each word means in your language.
+- Multiple-choice answers now match the form the question asks for.
+
 ## 11.3 — 2026-12-31
 
 Summary: Words you know well start teaching in your new language, Ukrainian gains its stress marks, Swahili phrases show adjective agreement, and new everyday words join in.

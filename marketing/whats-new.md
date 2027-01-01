@@ -4,10 +4,10 @@ Neighbors: the product page `store-listing.md`, the entries it draws from `../CH
 
 ## en-US
 
-• Settled words now teach in your new language.
-• Ukrainian stress marks, Swahili phrases, and new words.
+• Streak reminders now wait until the evening.
+• Orchard rows show meanings at a glance.
 
 ## de-DE
 
-• Fest gelernte Wörter lehren jetzt in deiner neuen Sprache.
-• Ukrainische Betonung, Swahili-Sätze und neue Wörter.
+• Die Streak-Erinnerung wartet jetzt auf den Abend.
+• Im Hain zeigt jede Zeile gleich die Bedeutung in deiner Sprache.
