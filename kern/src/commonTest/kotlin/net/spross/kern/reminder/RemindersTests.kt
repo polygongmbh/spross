@@ -89,4 +89,12 @@ class RemindersTests {
         assertEquals(0, withDue(1))
         assertEquals(5, withDue(5))
     }
+
+    @Test
+    fun streakOnlySpeaksUpInTheEvening() {
+        val runDays = mapOf("2026-07-04" to 10)
+        assertEquals(ReminderTone.Practice, Reminders.tone(runDays, at(5, 1).toEpochMilliseconds(), tz))
+        assertEquals(ReminderTone.Practice, Reminders.tone(runDays, at(5, 12).toEpochMilliseconds(), tz))
+        assertEquals(ReminderTone.Streak, Reminders.tone(runDays, at(5, 19).toEpochMilliseconds(), tz))
+    }
 }

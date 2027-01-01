@@ -66,7 +66,7 @@ data class ReminderPlan(val fires: List<ReminderFire>, val paused: Boolean)
  * - A reminder is dropped once the learner has answered since the one before it that day, or since midnight.
  * - Days without an answer since the last practice day (or since reminders were turned on) thin them out:
  *   from [THIN_AFTER_DAYS] on they come every other day, and from [STOP_AFTER_DAYS] on they stop until the learner answers again.
- * - A reminder past the morning on a day that has not yet renewed the streak speaks for the streak ([ReminderTone]),
+ * - A reminder from the evening on, on a day that has not yet renewed the streak, speaks for the streak ([ReminderTone]),
  *   read off the run across every language, as the home card's headline does; its phrasing turns with the day.
  *
  * The platform calls [plan] whenever the box is saved and posts [ReminderPlan.fires] in place of what it posted before,

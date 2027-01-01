@@ -96,7 +96,7 @@ data class SessionOffer(
     /**
      * Which line names this round right now, and which of its phrasings it takes.
      *
-     * A run today has not renewed takes the card over once the morning is past ([streakSpeaksUp]):
+     * A run today has not renewed takes the card over once the evening starts ([streakSpeaksUp]):
      * the round's own words say the same thing every day, and on the day the streak is actually
      * exposed that is the one thing they fail to say. A run that is safe or absent never nags at all.
      */

@@ -478,7 +478,7 @@ internal object ChromeDe : Chrome {
     override val headlineStreak = listOf(
         "Bleib heute am Ball!",
         "Heute geht noch etwas %s!",
-        "Gönne dir noch ein wenig %s!",
+        "Gönne dir ein wenig %s!",
     )
     override val homeTallySomeCards = "Ein paar Karten für dich."
     override val homeOfferHeldBack = "%d weitere sind startklar."
