@@ -4,6 +4,7 @@ import kotlin.concurrent.Volatile
 import kotlin.time.Instant
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.minus
@@ -37,9 +38,13 @@ internal fun zoneOf(tzId: String): TimeZone {
     return zone
 }
 
+/** Local date and time of the instant in the caller's zone. */
+internal fun localDateTime(epochMillis: Long, tzId: String): LocalDateTime =
+    Instant.fromEpochMilliseconds(epochMillis).toLocalDateTime(zoneOf(tzId))
+
 /** Local calendar date of the instant in the caller's zone. */
-internal fun localDate(nowEpochMillis: Long, tzId: String): LocalDate =
-    Instant.fromEpochMilliseconds(nowEpochMillis).toLocalDateTime(zoneOf(tzId)).date
+internal fun localDate(epochMillis: Long, tzId: String): LocalDate =
+    localDateTime(epochMillis, tzId).date
 
 /**
  * The clock the box writes down, floored to the whole second it fell in — every stamp the
@@ -85,7 +90,7 @@ enum class DayPart { Morning, Day, Evening, Night }
 fun dayPart(nowEpochMillis: Long, tzId: String, language: Language?): DayPart =
     greetingPart(
         language,
-        Instant.fromEpochMilliseconds(nowEpochMillis).toLocalDateTime(zoneOf(tzId)).hour,
+        localDateTime(nowEpochMillis, tzId).hour,
     )
 
 /**
@@ -97,7 +102,7 @@ fun dayPart(nowEpochMillis: Long, tzId: String, language: Language?): DayPart =
  * teaching `usiku`, not for deciding when the app calls someone a night owl.
  */
 fun chromePart(nowEpochMillis: Long, tzId: String): DayPart {
-    val hour = Instant.fromEpochMilliseconds(nowEpochMillis).toLocalDateTime(zoneOf(tzId)).hour
+    val hour = localDateTime(nowEpochMillis, tzId).hour
     return when (hour) {
         in MORNING_HOUR..10 -> DayPart.Morning
         in 11..16 -> DayPart.Day
@@ -111,7 +116,7 @@ fun chromePart(nowEpochMillis: Long, tzId: String): DayPart {
  * count consecutively, so a rotation keyed on it moves on at every turn of the greeting.
  */
 internal fun chromeStretch(nowEpochMillis: Long, tzId: String): Long {
-    val local = Instant.fromEpochMilliseconds(nowEpochMillis).toLocalDateTime(zoneOf(tzId))
+    val local = localDateTime(nowEpochMillis, tzId)
     // why: the night runs past midnight, so its small hours count with the evening before.
     val day = if (local.hour < MORNING_HOUR) local.date.minus(1, DateTimeUnit.DAY) else local.date
     return day.toEpochDays() * DayPart.entries.size + chromePart(nowEpochMillis, tzId).ordinal

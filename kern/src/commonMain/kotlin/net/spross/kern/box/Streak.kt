@@ -1,10 +1,8 @@
 package net.spross.kern.box
 
-import kotlin.time.Instant
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.minus
-import kotlinx.datetime.toLocalDateTime
 
 /** How the streak rule reads one day of the trailing window. */
 enum class StreakRole {
@@ -77,12 +75,10 @@ fun streakHealth(
 
 /**
  * Whether the day is far enough along for an exposed run to speak up — on the home card's headline and in reminders alike.
- * Morning and daytime stay quiet; the streak only speaks up once the evening starts (17:00 onward, never past midnight).
+ * Morning and midday stay quiet; the streak speaks up from late afternoon on (16:00 onward, never past midnight).
  */
 fun streakSpeaksUp(nowEpochMillis: Long, tzId: String): Boolean =
-    Instant.fromEpochMilliseconds(nowEpochMillis).toLocalDateTime(zoneOf(tzId)).hour >= STREAK_SPEAKS_UP_HOUR
-
-private const val STREAK_SPEAKS_UP_HOUR = 17
+    localDateTime(nowEpochMillis, tzId).hour > 15
 
 /** One day of the activity window: what the box recorded, and how the streak rule reads it. */
 data class ActivityDay(
