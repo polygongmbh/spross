@@ -45,13 +45,21 @@ object MultipleChoice {
 
     /**
      * One word as it can be offered: the [text] a learner reads on the asked
-     * side, plus the two facts that decide whether it can stand beside the
-     * answer without being told apart from it by anything but meaning.
+     * side, plus the facts that decide whether it can stand beside the answer
+     * without being told apart from it by anything but meaning.
      *
      * [fresh] is whether the word is still new to the learner — not yet
      * growing, in the box's own sense — and null where nobody knows.
+     * [formMatched] is whether this tile inflects for the asked form rather than
+     * falling back to its citation, so a plural answer sits beside plurals.
      */
-    data class Option(val text: String, val kind: CardKind, val area: String, val fresh: Boolean? = null)
+    data class Option(
+        val text: String,
+        val kind: CardKind,
+        val area: String,
+        val fresh: Boolean? = null,
+        val formMatched: Boolean = true,
+    )
 
     /**
      * How a text closes itself — the one thing besides word class that a tile
@@ -136,28 +144,30 @@ object MultipleChoice {
                     text = it.text,
                     otherKind = it.kind != answer.kind,
                     otherShape = sentenceShape(it.text) != shape,
+                    otherForm = it.formMatched != answer.formMatched,
                     staler = answer.fresh == true && it.fresh != true,
                     otherArea = it.area != answer.area,
                     distance = shapeDistance(it.text, answer.text),
                 )
             }
             .sortedWith(
-                compareBy({ it.otherKind }, { it.otherShape }, { it.staler }, { it.otherArea }, { it.distance }),
+                compareBy({ it.otherKind }, { it.otherShape }, { it.otherForm }, { it.staler }, { it.otherArea }, { it.distance }),
             )
             .take(limit)
         if (answer.fresh != true) return ranked.map { it.text }
-        // Only fresh company of the same class and shape counts:
+        // Only fresh company of the same class, shape and form counts:
         // a fresh verb beside a fresh noun is ruled out by its class first.
-        val peers = ranked.count { !it.otherKind && !it.otherShape && !it.staler }
+        val peers = ranked.count { !it.otherKind && !it.otherShape && !it.otherForm && !it.staler }
         val kept = if (peers == 0) ranked else ranked.take(peers + PER_QUESTION - 1)
         return kept.map { it.text }
     }
 
-    /** One candidate with its five ranking keys already settled. */
+    /** One candidate with its ranking keys already settled. */
     private data class Ranked(
         val text: String,
         val otherKind: Boolean,
         val otherShape: Boolean,
+        val otherForm: Boolean,
         val staler: Boolean,
         val otherArea: Boolean,
         val distance: Int,

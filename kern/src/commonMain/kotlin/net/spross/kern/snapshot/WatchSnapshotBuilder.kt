@@ -9,6 +9,7 @@ import net.spross.kern.box.Urgency
 import net.spross.kern.model.Card
 import net.spross.kern.model.CardScheduling
 import net.spross.kern.model.EmojiCue
+import net.spross.kern.model.FormTag
 import net.spross.kern.model.Language
 import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.PromptSide
@@ -16,7 +17,7 @@ import net.spross.kern.model.shape
 import net.spross.kern.model.article
 import net.spross.kern.model.emojiCue
 import net.spross.kern.model.presentationRole
-import net.spross.kern.model.recognitionPromptForm
+import net.spross.kern.model.recognitionPrompt
 import net.spross.kern.session.AnswerPace
 import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.MultipleChoice
@@ -126,7 +127,7 @@ object WatchSnapshotBuilder {
      * Whether every form [card] can put on the watch clears [MAX_TEXT_CHARS].
      * Both sides count, since either can be the option side once the role flips,
      * and their `teaches` count with them — a rotated prompt form
-     * (`recognitionPromptForm`) or tile is rendered just as the canonical one is.
+     * (`recognitionPrompt`) or tile is rendered just as the canonical one is.
      */
     private fun fitsOnWatch(card: Card): Boolean =
         listOf(card.source, card.target).all { side ->
@@ -135,23 +136,26 @@ object WatchSnapshotBuilder {
 
     private data class Ranked(val isDue: Boolean, val sched: CardScheduling)
 
+    private data class BuiltEntry(val dto: WatchEntryDto, val promptTag: FormTag?)
+
     /**
-     * [entry] with its multiple-choice options resolved: the wrong ones ranked out
+     * [built] with its multiple-choice options resolved: the wrong ones ranked out
      * of [pool], and its own [WatchEntryDto.optionForm] whenever the form it is
      * offered in differs from the form it is taught in. Every option is read on
-     * ENTRY's side — never on its own, or the watch would offer source meanings
-     * and target words in the same question.
+     * ENTRY's side and form — never on its own, or the watch would offer source meanings
+     * and target words, or singulars and plurals, in the same question.
      */
     private fun offer(
-        entry: WatchEntryDto,
+        built: BuiltEntry,
         state: BoxState,
         options: ChoicePool,
         shared: SharedForms,
         prompts: SharedForms,
     ): WatchEntryDto {
+        val entry = built.dto
         val role = entry.nextRole
         val card = state.cards.getValue(entry.cardId)
-        val answer = options.own(role == RECOGNIZE, card)
+        val answer = options.own(role == RECOGNIZE, card, built.promptTag)
         // why: a concept the prompt stands for as well answers it too — offered as the wrong tile,
         // it marks a right answer wrong — and shares the review. Asked what a word means, that is every concept printing
         // the word; asked for the word, every concept whose meaning shows alike — the phone's rule (`TurnGrading.sharers`).
@@ -164,7 +168,7 @@ object WatchSnapshotBuilder {
             optionForm = answer.text.takeIf { it != sideText(entry, role) },
             distractors = MultipleChoice.distractors(
                 answer = answer,
-                candidates = options.candidates(role == RECOGNIZE, entry.cardId, sharers.toSet()),
+                candidates = options.candidates(role == RECOGNIZE, entry.cardId, sharers.toSet(), built.promptTag),
             ),
             sharers = sharers,
         )
@@ -177,25 +181,31 @@ object WatchSnapshotBuilder {
     private fun sideText(dto: WatchEntryDto, role: String): String =
         if (role == RECOGNIZE) dto.sourceText else dto.targetText
 
-    private fun entry(sched: CardScheduling, card: Card, arrived: Boolean): WatchEntryDto {
+    private fun entry(sched: CardScheduling, card: Card, arrived: Boolean): BuiltEntry {
         val reviewCount = sched.reviewCount
         // The watch plays nothing, so a hear turn falls back to recognition as on a silent phone.
         val nextRole = presentationRole(reviewCount, arrived, audible = false)
         val cue = emojiCue(nextRole, arrived)
-        return WatchEntryDto(
-            cardId = card.id,
-            sourceText = card.source.text,
-            targetText = card.target.text,
-            // The picture rides on the field that names WHEN it may be seen, so the
-            // watch cannot show a reveal one early by reading the wrong key. Exactly
-            // one of the two is ever set, and neither for a card with no emoji.
-            emoji = card.emoji?.takeIf { cue == EmojiCue.Upfront },
-            revealEmoji = card.emoji?.takeIf { cue == EmojiCue.OnReveal },
-            article = card.target.article,
-            gender = wireGender(card),
-            due = sched.due!!.toEpochMilliseconds(),
-            nextRole = if (nextRole.shape.asks == PromptSide.Source) "produce" else "recognize",
-            promptForm = recognitionPromptForm(card, reviewCount, arrived),
+        val prompt = recognitionPrompt(card, reviewCount, arrived)
+        val isRecognize = nextRole.shape.asks != PromptSide.Source
+        return BuiltEntry(
+            dto = WatchEntryDto(
+                cardId = card.id,
+                sourceText = card.source.text,
+                targetText = card.target.text,
+                // The picture rides on the field that names WHEN it may be seen, so the
+                // watch cannot show a reveal one early by reading the wrong key. Exactly
+                // one of the two is ever set, and neither for a card with no emoji.
+                emoji = card.emoji?.takeIf { cue == EmojiCue.Upfront },
+                revealEmoji = card.emoji?.takeIf { cue == EmojiCue.OnReveal },
+                article = card.target.article,
+                gender = wireGender(card),
+                due = sched.due!!.toEpochMilliseconds(),
+                nextRole = if (isRecognize) RECOGNIZE else "produce",
+                promptForm = prompt.text,
+            ),
+            // A produce watch entry always prompts `sourceText` (citation), never an inflected form.
+            promptTag = if (isRecognize) prompt.tag else null,
         )
     }
 }

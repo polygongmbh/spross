@@ -107,12 +107,9 @@ fun turnAnswer(cardId: String, reviewCount: Int, settled: Boolean): TurnAnswer {
     return if ((reviewCount / roleCycle(arrived = true) + offset) % 2 == 0) TurnAnswer.Chosen else TurnAnswer.Typed
 }
 
-/**
- * The target form to PROMPT on a recognition review — [turnPrompt]'s, without its tag.
- * `accepts` never rotates (accept-only).
- */
-fun recognitionPromptForm(card: Card, reviewCount: Int, arrived: Boolean): String =
-    turnPrompt(card, PresentationRole.Recognize, reviewCount, arrived).text
+/** The target form (and its tag) to PROMPT on a recognition review; `accepts` never rotates. */
+fun recognitionPrompt(card: Card, reviewCount: Int, arrived: Boolean): PromptForm =
+    turnPrompt(card, PresentationRole.Recognize, reviewCount, arrived)
 
 /** The member of [forms] that review [reviewCount] of [cardId] shows, rotating once per two reviews. */
 fun rotatedForm(cardId: String, forms: List<String>, reviewCount: Int): String =

@@ -101,6 +101,7 @@ class TurnMachine(
                 meaningSide = role.shape.asks == PromptSide.Target,
                 alsoRight = sharers.toSet(),
                 random = Random(nowEpochMillis),
+                promptTag = promptForm.tag,
             )
         } else {
             null
