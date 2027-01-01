@@ -46,6 +46,7 @@ import net.spross.kern.model.Realization
 import net.spross.kern.model.article
 import net.spross.kern.model.kindEmoji
 import net.spross.kern.model.shownArticle
+import net.spross.kern.model.sourceMeanings
 
 /**
  * One word as the box lists it: its picture, the TARGET citation over the word the learner
@@ -172,7 +173,7 @@ fun BoxCardRow(
                 }
             }
             Text(
-                card.source.text,
+                remember(card.source) { sourceMeanings(card.source).joinToString(" / ") },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

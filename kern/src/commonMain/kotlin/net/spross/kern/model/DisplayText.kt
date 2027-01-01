@@ -64,6 +64,13 @@ data class WordDetails(
     val sourceTeaches: List<String> = emptyList(),
 )
 
+/**
+ * The known side's taught meanings in display order — headword first, then `teaches`
+ * (omitted for bound stems, whose `teaches` are inflected agreements rather than meanings).
+ */
+fun sourceMeanings(source: Realization): List<String> =
+    if (source.text.startsWith("-")) listOf(source.text) else listOf(source.text) + source.teaches
+
 fun wordDetails(card: Card, settled: Boolean = false): WordDetails = WordDetails(
     plural = pluralForm(card.target),
     nounClass = shownNounClass(card),
@@ -73,7 +80,7 @@ fun wordDetails(card: Card, settled: Boolean = false): WordDetails = WordDetails
         forms = card.target.forms.filterNot { FormDimension.Number in it.tag.dimensions },
     ),
     note = card.target.noteFor(settled),
-    sourceTeaches = if (card.source.text.startsWith("-")) emptyList() else card.source.teaches,
+    sourceTeaches = sourceMeanings(card.source).drop(1),
 )
 
 /** What stands between two halves of one word on a single line, the learning side first. */

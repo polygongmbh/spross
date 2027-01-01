@@ -54,8 +54,8 @@ struct BoxCardRow: View {
         BoxRowMenu(model: model, card: card, open: { sheet = $0 }, showInBox: showInBox)
     }
 
-    /// What the long press unfolds onto beyond the collapsed row: extra source
-    /// meanings, plural and noun class, remaining non-plural family, catalog note,
+    /// What the row and its long-press preview show: source meanings (unwrapped in
+    /// the preview), plural and noun class, remaining non-plural family, catalog note,
     /// and how long the word keeps.
     private struct WordCard {
         var sourceLine: String
@@ -77,7 +77,7 @@ struct BoxCardRow: View {
         let note = details.note
         let lasts = model.cardGrowth(card.id)?.lastsDays?.intValue
         return WordCard(
-            sourceLine: ([card.source.text] + details.sourceTeaches).joined(separator: " / "),
+            sourceLine: sourceMeanings(source: card.source).joined(separator: " / "),
             grammar: grammar,
             alternates: alternates,
             note: note,
@@ -195,7 +195,7 @@ struct BoxCardRow: View {
                         .accessibilityHidden(true)
                 }
             }
-            Text(expanded ? wordCard.sourceLine : card.source.text)
+            Text(wordCard.sourceLine)
                 .font(Theme.typography.caption)
                 .foregroundStyle(Theme.colors.textSecondary)
                 .lineLimit(expanded ? nil : 1)

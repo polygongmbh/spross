@@ -42,6 +42,7 @@ class DisplayTextTest {
         assertNull(details.nounClass)
         assertEquals(emptyList(), details.alternates)
         assertEquals(listOf("Frucht"), details.sourceTeaches)
+        assertEquals(listOf("Obst", "Frucht"), sourceMeanings(card.source))
 
         val rafiki = card.copy(
             id = "friend",
@@ -85,6 +86,7 @@ class DisplayTextTest {
 
         val bound = card.copy(source = Realization("sw", "-ake", teaches = listOf("wake", "yake")))
         assertEquals(emptyList(), wordDetails(bound).sourceTeaches)
+        assertEquals(listOf("-ake"), sourceMeanings(bound.source))
     }
 
     @Test
