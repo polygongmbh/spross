@@ -221,7 +221,6 @@ fun AppModel.newTurn(
     onReleaseFocus: () -> Unit = {},
 ): TurnFlow? {
     val card = ui.card ?: return null
-    val role = ui.role ?: return null
     val pair = grading ?: return null
     val state = box ?: return null
     val languages = catalog?.languages ?: return null
@@ -231,16 +230,12 @@ fun AppModel.newTurn(
     return TurnFlow(
         machine = machine,
         start = machine.begin(
+            box = state,
             card = card,
-            role = role,
-            promptForm = ui.promptForm ?: return null,
-            firstExposure = ui.firstExposure,
-            arrived = ui.arrived,
+            audible = audible(card),
+            languages = languages,
             nowEpochMillis = System.currentTimeMillis(),
-            pool = ChoicePool.of(state, languages),
-            answer = ui.turnAnswer,
             cannotListen = ui.cannotListen,
-            wordSettled = ui.settled,
         ),
         nowMillis = { System.currentTimeMillis() },
         onAnswer = { answer -> answerCurrent(answer.grade, answer.sharers) },

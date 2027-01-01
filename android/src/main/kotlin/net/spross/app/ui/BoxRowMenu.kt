@@ -148,7 +148,7 @@ internal fun BoxRowMenu(
  */
 @Composable
 private fun WordCardLines(model: AppModel, card: Card, chrome: Chrome) {
-    val details = wordDetails(card, settled = model.box?.let { BoxEngine.hasSettled(it, card.id) } == true)
+    val details = model.box?.let { BoxBrowser.wordDetails(it, card) } ?: wordDetails(card)
     val sourceLine = details.sourceTeaches.takeIf { it.isNotEmpty() }
         ?.let { (listOf(card.source.text) + it).joinToString(" / ") }
     val grammar = CardDisplay.grammarLine(details.plural, details.nounClass, chrome)

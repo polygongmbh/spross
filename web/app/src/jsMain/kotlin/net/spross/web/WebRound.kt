@@ -2,17 +2,12 @@
 
 package net.spross.web
 
-import net.spross.kern.box.BoxEngine
 import net.spross.kern.catalog.LanguageChoices
 import net.spross.kern.design.ChoiceTile
 import net.spross.kern.model.PluralForm
-import net.spross.kern.model.presentationRole
-import net.spross.kern.model.turnAnswer
-import net.spross.kern.model.turnPrompt
 import net.spross.kern.session.AnswerControls
 import net.spross.kern.session.AnswerNormalizer
 import net.spross.kern.session.CatalogAnswerGrader
-import net.spross.kern.session.ChoicePool
 import net.spross.kern.session.Cue
 import net.spross.kern.session.PairsBoard
 import net.spross.kern.session.PairsBoards
@@ -157,24 +152,17 @@ class WebRound private constructor(private val app: WebApp, private var run: Ses
         pairs = run.boardCardIds?.let { PairsBoards.deal(box, it, nowMillis.toLong(), nowMillis.toLong()) }
         val card = run.currentCardId?.let { box.cards[it] } ?: return
         val count = box.scheduling[card.id]?.reviewCount ?: 0
-        val arrived = BoxEngine.hasArrived(box, card.id)
         val audible = target in app.voices ||
             app.saying(card.target.lang, card.target.text, null).recordingPath != null
-        val role = presentationRole(count, arrived, audible)
-        val settled = BoxEngine.hasSettled(box, card.id)
         val m = TurnMachine(grader, words, meanings)
         machine = m
         turn = m.begin(
+            box = box,
             card = card,
-            role = role,
-            promptForm = turnPrompt(card, role, count, arrived),
-            firstExposure = count == 0,
-            arrived = arrived,
+            audible = audible,
+            languages = app.catalog.languages,
             nowEpochMillis = nowMillis.toLong(),
-            pool = ChoicePool.of(box, app.catalog.languages),
-            answer = turnAnswer(card.id, count, settled),
             cannotListen = run.cannotListen,
-            wordSettled = settled,
         )
     }
 

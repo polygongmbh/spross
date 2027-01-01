@@ -3,6 +3,8 @@ package net.spross.kern.box
 import net.spross.kern.catalog.Catalog
 import net.spross.kern.model.Card
 import net.spross.kern.model.Language
+import net.spross.kern.model.WordDetails
+import net.spross.kern.model.wordDetails
 
 /**
  * One shelf of the box as the browser lists it:
@@ -224,4 +226,8 @@ object BoxBrowser {
         }
         return if (sched.suspended) CardRowState.Suspended else CardRowState.Standing(activeStageOf(sched))
     }
+
+    /** Citation details for a listed word, switching to target-language notes once settled in [state]. */
+    fun wordDetails(state: BoxState, card: Card): WordDetails =
+        wordDetails(card, settled = BoxEngine.hasSettled(state, card.id))
 }

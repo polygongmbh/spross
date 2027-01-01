@@ -40,21 +40,6 @@ extension AppModel {
         box?.scheduling[cardID]
     }
 
-    /// How this card's NEXT review is presented (the role cycle, per log count).
-    /// A turn on screen keeps the role it began with (`TurnState.role`):
-    /// audibility can change under a card.
-    func presentationRole(for card: Card) -> PresentationRole {
-        SprossKern.presentationRole(reviewCount: scheduling(for: card.id)?.reviewCount ?? 0,
-                                    arrived: hasArrived(card.id),
-                                    audible: isAudible(card))
-    }
-
-    /// Whether this card has never been answered — the review that TEACHES the
-    /// word rather than testing it (always recognition, contract §3).
-    func isFirstExposure(_ cardID: String) -> Bool {
-        (scheduling(for: cardID)?.reviewCount ?? 0) == 0
-    }
-
     /// Whether this card has cleared the growing bar — gate (a): phrase unlock,
     /// the drill pools, and the support a word gets on its way in.
     func hasArrived(_ cardID: String) -> Bool {
@@ -62,39 +47,11 @@ extension AppModel {
         return BoxEngine.shared.hasArrived(state: box, cardId: cardID)
     }
 
-    /// Whether this card has cleared the settled bar (`Statistics.hasSettled`).
-    func hasSettled(_ cardID: String) -> Bool {
-        guard let box else { return false }
-        return BoxEngine.shared.hasSettled(state: box, cardId: cardID)
-    }
-
-    /// Whether a produce or hear review of this card is typed or recalled: a word past the
-    /// settled bar is typed only every other time (contract §3).
-    func turnAnswer(for cardID: String) -> TurnAnswer {
-        SprossKern.turnAnswer(cardId: cardID,
-                              reviewCount: Int32(scheduling(for: cardID)?.reviewCount ?? 0),
-                              settled: hasSettled(cardID))
-    }
-
     /// One card's standing, asked by name rather than found in the whole box's `growth`.
     func cardGrowth(_ cardID: String) -> CardGrowth? {
         guard let box else { return nil }
         return BoxEngine.shared.cardGrowth(state: box, cardId: cardID,
                                            nowEpochMillis: Date().epochMillis, tzId: currentTzId())
-    }
-
-    /// Which face carries the picture: the prompt only where it cannot give the
-    /// answer away, otherwise the reveal (contract §3).
-    func emojiCue(for card: Card) -> EmojiCue {
-        SprossKern.emojiCue(role: presentationRole(for: card),
-                                  arrived: hasArrived(card.id))
-    }
-
-    /// The form a turn asks with, and which inflected form it is (`turnPrompt`).
-    func promptForm(for card: Card, role: PresentationRole) -> PromptForm {
-        SprossKern.turnPrompt(card: card, role: role,
-                              reviewCount: scheduling(for: card.id)?.reviewCount ?? 0,
-                              arrived: hasArrived(card.id))
     }
 
     /// Typed-answer grader for the profile's target (produce only).

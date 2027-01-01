@@ -36,19 +36,14 @@ fun nounClass(card: Card): NounClass? {
 }
 
 /**
- * The noun class worth printing beside the plural: null when the card's own
- * singular/plural pair already derives the same class ([nounClass(String, String)]),
- * save `U-` nouns with a `ma-` plural (`ugonjwa` → `magonjwa`) that would read like `JI-/MA-`.
- * Shows whenever there is no plural form (`= Pl. · Klasse N-`) or agreement overrides
- * the prefix (`Pl. marafiki · Klasse M-/WA-`).
+ * The noun class worth printing beside the plural: only when the catalog explicitly
+ * authored `grammar.class` — because the catalog authors it only where the plural
+ * does not already settle the class (`= Pl.`, `nur Pl.`, uncountables, and prefix overrides
+ * like `rafiki` → `marafiki` = `M-/WA-`).
  */
 fun shownNounClass(card: Card): NounClass? {
-    val actual = nounClass(card) ?: return null
-    val plural = card.target.forms.firstOrNull { it.tag == FormTag.PLURAL }?.text ?: return actual
-    val derived = nounClass(card.target.text, plural)
-    if (derived != actual) return actual
-    if (actual == NounClass.U && plural.startsWith("ma")) return actual
-    return null
+    if (card.kind != CardKind.Noun || card.target.lang != "sw") return null
+    return card.target.grammar["class"]?.let(NounClass::of)
 }
 
 /** The class a pair settles, read off its first words; null where singular and plural do not tell. */

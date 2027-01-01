@@ -1,13 +1,20 @@
 package net.spross.kern.session
 
 import kotlin.random.Random
+import net.spross.kern.box.BoxEngine
+import net.spross.kern.box.BoxState
 import net.spross.kern.model.Card
+import net.spross.kern.model.Language
+import net.spross.kern.model.LanguageInfo
 import net.spross.kern.model.PresentationRole
-import net.spross.kern.model.PromptSide
-import net.spross.kern.model.TurnAnswer
 import net.spross.kern.model.PromptForm
+import net.spross.kern.model.PromptSide
 import net.spross.kern.model.Rating
+import net.spross.kern.model.TurnAnswer
+import net.spross.kern.model.presentationRole
 import net.spross.kern.model.shape
+import net.spross.kern.model.turnAnswer
+import net.spross.kern.model.turnPrompt
 
 /**
  * The produce/recognize turn as pure state plus one reducer, the one machine both apps drive.
@@ -38,6 +45,36 @@ class TurnMachine(
     private val grading = TurnGrading(grader, normalizer, meaningNormalizer)
 
     private val writeOut = TurnWriteOut(normalizer, grading)
+
+    /**
+     * A card goes on screen from [box]: kern derives role, prompt form, maturity,
+     * answer mode, and choice pool in one place so platforms never thread schedule flags.
+     */
+    fun begin(
+        box: BoxState,
+        card: Card,
+        audible: Boolean,
+        languages: Map<Language, LanguageInfo>,
+        nowEpochMillis: Long,
+        cannotListen: Boolean = false,
+    ): TurnState {
+        val count = box.scheduling[card.id]?.reviewCount ?: 0
+        val arrived = BoxEngine.hasArrived(box, card.id)
+        val settled = BoxEngine.hasSettled(box, card.id)
+        val role = presentationRole(count, arrived, audible)
+        return begin(
+            card = card,
+            role = role,
+            promptForm = turnPrompt(card, role, count, arrived),
+            firstExposure = count == 0,
+            arrived = arrived,
+            nowEpochMillis = nowEpochMillis,
+            pool = ChoicePool.of(box, languages),
+            answer = turnAnswer(card.id, count, settled),
+            cannotListen = cannotListen,
+            wordSettled = settled,
+        )
+    }
 
     /**
      * A card goes on screen: nothing answered, and the recall attempt starts now.

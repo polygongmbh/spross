@@ -38,9 +38,9 @@ class NounClassTest {
         assertNull(shownNounClass(noun("tunda", "matunda")))
         assertNull(shownNounClass(noun("kiti", "viti")))
         assertNull(shownNounClass(noun("ufunguo", "funguo")))
+        assertNull(shownNounClass(noun("ugonjwa", "magonjwa")))
         assertEquals(NounClass.M_WA, shownNounClass(noun("rafiki", "marafiki", mapOf("class" to "M_WA"))))
         assertEquals(NounClass.M_WA, shownNounClass(noun("samaki", null, mapOf("plural" to "=", "class" to "M_WA"))))
-        assertEquals(NounClass.U, shownNounClass(noun("ugonjwa", "magonjwa")))
     }
 
     private fun noun(text: String, plural: String?, grammar: Map<String, String> = emptyMap()) = Card(

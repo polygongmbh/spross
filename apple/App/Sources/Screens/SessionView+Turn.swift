@@ -171,18 +171,13 @@ extension SessionView {
         }
         let machine = TurnMachine(grader: grader, normalizer: normalizer,
                                   meaningNormalizer: meanings)
-        let role = model.presentationRole(for: card)
         self.machine = machine
-        turn = machine.begin(card: card,
-                             role: role,
-                             promptForm: model.promptForm(for: card, role: role),
-                             firstExposure: model.isFirstExposure(card.id),
-                             arrived: model.hasArrived(card.id),
+        turn = machine.begin(box: box,
+                             card: card,
+                             audible: model.isAudible(card),
+                             languages: model.catalog?.languages ?? [:],
                              nowEpochMillis: Date().epochMillis,
-                             pool: ChoicePool.companion.of(state: box, languages: model.catalog?.languages ?? [:]),
-                             answer: model.turnAnswer(for: card.id),
-                             cannotListen: model.sessionCannotListen,
-                             wordSettled: model.hasSettled(card.id))
+                             cannotListen: model.sessionCannotListen)
         startRecallPause()
     }
 
